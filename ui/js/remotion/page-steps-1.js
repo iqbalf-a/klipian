@@ -62,8 +62,6 @@ function optionsHTML(opts, id) {
     <label class="ws-field">Look ${sel("look", LOOK_LABELS)}</label>
     <video class="rm-look-img" muted loop autoplay playsinline ${opts.look && opts.look !== "auto" ? `src="/ui/img/looks/${opts.look}.mp4"` : "hidden"}></video>
     <span class="rm-hint">Automatic: Claude Code picks the look from the topic.</span>
-    <label class="ws-field">Who builds the video ${sel("maker", MAKER_LABELS)}</label>
-    <span class="rm-hint">Another AI: klipian gives you a pack (zip) and a brief, an AI outside this repo writes the narration, you make the voice, the AI builds the picture and hands back a zip that klipian imports. Always voice first.</span>
     <label class="ws-field">Order ${sel("flow", FLOW_LABELS)}</label>
     <span class="rm-hint">Picture first: Claude Code builds the story and the picture, then you add the voice. Voice first: the story text, then the voice, then the picture is built to the voice. Change it only before the voice is made.</span>
     <label class="ws-field">Story ${sel("story", STORY_LABELS)}</label>
@@ -92,11 +90,16 @@ document.addEventListener("change", (e) => {
   if (img.hidden) img.pause(); else { img.src = `/ui/img/looks/${e.target.value}.mp4`; img.title = `Sample: ${e.target.selectedOptions[0].text}`; img.play().catch(() => {}); }
 });
 
-// another AI builds the video outside this repo: its story and voice always come first
+// the maker of a new video (its own section of the form, not an option): the zip route is always voice first and shows its steps
+function syncMakerFlow() {
+  const form = byId("rmNew");
+  const zip = form.querySelector('input[name="rmMaker"]:checked').value === "zip";
+  const flow = form.querySelector('[data-opt="flow"]');
+  if (flow) { if (zip) flow.value = form.querySelector('[data-opt="look"]').value === "ricks" ? "voice" : "picture"; flow.disabled = zip; }
+  byId("rmMakerSteps").hidden = !zip;
+}
 document.addEventListener("change", (e) => {
-  if (!e.target.matches || !e.target.matches('select[data-opt="maker"]') || e.target.value !== "zip") return;
-  const flow = e.target.closest(".rm-group")?.querySelector('[data-opt="flow"]');
-  if (flow) flow.value = "voice";
+  if (e.target.matches && (e.target.matches('input[name="rmMaker"]') || e.target.matches('#rmNew select[data-opt="look"]'))) syncMakerFlow();
 });
 
 // at least one app stays checked: unchecking the last one is undone, with the reason
@@ -131,15 +134,18 @@ function bodyBrief(d) {
 // voice first, the last step: the build brief (made after the voice is matched) and then the folder it makes
 function bodyBuild(d) {
   const ready = d.voice && d.voice.aligned;
+  if (isZip(d)) return !ready
+    ? `<p class="rm-hint">Make the voice and match it in the steps before this one. Then this step gives the voice kit for the AI.</p>`
+    : zipVoiceHTML(d) + bodyStory(d);
   if (!ready) return `<p class="rm-hint">The picture is built after the voice: make the voice in the step before this one and match it, and this step gives the build brief.</p>`;
   return `
-    ${isZip(d) ? zipPackHTML(d, 2) : `<p>The voice is matched, so Claude Code now builds the picture to it. Copy the build brief into Claude Code opened in the klipian folder.</p>`}
+    <p>The voice is matched, so Claude Code now builds the picture to it. Copy the build brief into Claude Code opened in the klipian folder.</p>
     <div class="rm-actions">
       <button class="btn main" id="rmCopyBuild" data-act="rmCopyBuild" type="button">Copy the build brief</button>
       <button class="btn" id="rmDownBuild" data-act="rmDownBuild" type="button">Download the build brief</button>
       <span class="rm-err" id="rmBriefErr" role="alert"></span>
     </div>
-    <p class="rm-hint">${isZip(d) ? "When the AI hands back the zip: import it below, then match the voice again (the story file changed)." : "When Claude Code is done: choose the folder it made, load the story, then match the voice again (the story file changed)."}</p>
+    <p class="rm-hint">When Claude Code is done: choose the folder it made, load the story, then match the voice again (the story file changed).</p>
     ${bodyStory(d)}`;
 }
 
@@ -450,36 +456,88 @@ async function startPreview() {
 
 const isZip = (d) => !!d && d.kind === "custom" && !!d.options && d.options.maker === "zip";
 
-function zipPackHTML(d, stage) {
-  const what = stage === 1
-    ? "Give the AI the pack (once, as project files) and the brief. It writes the story and the narration text; paste its answer in the next step."
-    : "The voice is matched. Give the AI the pack again (a new chat does not have it) and the build brief. It builds the picture to the voice and hands back <code>&lt;slug&gt;.zip</code>.";
+function zipPackHTML(d) {
+  const look = (d.options && d.options.look) || "";
+  const packLink = `<a class="btn main" href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}`)}" download="klipian-motion-pack.zip">Download the small pack (zip)</a>`;
+  const fullLink = `<a href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}&full=1`)}" download="klipian-motion-pack-full.zip">Full pack</a>`;
+  if (look !== "ricks") return `<div class="rm-zip">
+    <b>The whole route: one message, one zip</b>
+    <ol class="rm-zip-steps">
+      <li><b>One message</b> to the AI (Claude web or any AI that reads a zip): attach the pack ${packLink} and paste the brief (button above). The small pack holds only the look ${esc(look)}, the rules summary and its example, so it costs few tokens (good for a free account). ${fullLink} (all the code, much more tokens) only if the AI cannot work from the small one.</li>
+      <li>The AI replies with <code>&lt;slug&gt;.zip</code>: the story (narration, claims with sources, titles) and the video folder in one file. Download it.</li>
+      <li>In the next step (Story): <b>Import the zip</b>. klipian loads the story, the narration and the claims. Check the claims, then make the storyboard pictures if you want to see them.</li>
+      <li>Make the voice from the Script step (Google AI Studio or another app), import the audio in the Voice step and match it: the beats follow the voice. Then preview and render.</li>
+    </ol>
+    <p class="rm-hint">You paste nothing back into the AI chat. If the AI asks you for the topic, the look or a slug, it did not get the brief: paste the brief again in the same message as the zip. The -create command is not used on this route.</p>
+  </div>`;
   return `<div class="rm-zip">
-    <p>${what}</p>
-    <div class="rm-actions"><a class="btn main" href="${API}/pack" download="klipian-motion-pack.zip">Download the pack (zip)</a></div>
-    <p class="rm-hint">The pack holds the rules, the code the videos import, the template and one approved example per look (iso, 2d, text, ricks), so the AI copies the channel's style. The -create command is not used on this route.</p>
+    <b>The whole route, in one chat with the AI</b>
+    <ol class="rm-zip-steps">
+      <li><b>One message</b> to the AI (Claude web or any AI that reads a zip): attach the pack <a class="btn main" href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}`)}" download="klipian-motion-pack.zip">Download the small pack (zip)</a> and paste the brief (button above). The small pack holds only the look ${esc(look)}, the rules summary and its example, so it costs few tokens (good for a free account). <a href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}&full=1`)}" download="klipian-motion-pack-full.zip">Full pack</a> (all the code and DESIGN.md, much more tokens) only if the AI cannot work from the small one.</li>
+      <li>The AI replies with the story JSON and the narration text. Paste the story in the next step, then make the voice and match it (steps Facts, Script, Voice).</li>
+      <li>In the Build step: download the <b>voice kit</b> and drop it in the <b>same chat</b>. You paste no second brief: the first one already says what to do.</li>
+      <li>The AI replies with <code>&lt;slug&gt;.zip</code>. Import it in the Build step, then preview and render.</li>
+    </ol>
+    <p class="rm-hint">If the AI asks you for the topic, the look or a slug, it did not get the brief: paste the brief again in the same message as the zip. The -create command is not used on this route.</p>
+  </div>`;
+}
+
+function zipVoiceHTML(d) {
+  return `<div class="rm-zip">
+    <b>Step 3 of the route: give the AI the voice</b>
+    <ol class="rm-zip-steps">
+      <li>Download the voice kit: <a class="btn main" href="${profileUrl(`${API}/voice-kit?id=${encodeURIComponent(d.id)}`)}" download="voice-kit.zip">Download the voice kit (zip)</a> It holds your voice and the story with the time of every beat.</li>
+      <li>Drop it in the <b>same chat</b> where the AI wrote the narration. Nothing else to paste: its first brief already tells it to build the picture when the kit arrives. A new chat does not know the brief: attach the pack and paste the brief again, then drop the kit.</li>
+      <li>The AI replies with <code>&lt;slug&gt;.zip</code>. Download it and import it below.</li>
+    </ol>
+    <p class="rm-hint">If you change the narration or match the voice again, download the voice kit again: it always holds the current voice.</p>
   </div>`;
 }
 
 function zipImportHTML(d) {
   const f = d.folder || { slug: "", state: "not-chosen" };
   return `<div class="rm-zip">
-    <p>Import the zip the AI handed back. klipian checks it (the story, the imports, the style rules) before it keeps anything.</p>
+    <p>Import the zip the AI handed back. klipian checks it (the story, the imports, the style rules) before it keeps anything, then loads the story with its narration and claims.</p>
     <div class="rm-actions"><span class="rm-chip" data-state="${esc(folderChip(f.state))}">${esc(folderLabel(f.state))}</span>
       <label class="btn main" for="rmZipFile">${f.state === "loaded" ? "Import the zip again…" : "Import the zip…"}</label><input id="rmZipFile" type="file" accept=".zip,application/zip" hidden></div>
     <div class="rm-result" id="rmTakeResult"></div>
   </div>`;
 }
 
+let ZIP_REPLACE = false;        // the person chose to overwrite an existing folder: kept for the next send ("Import anyway")
+let ZIP_PENDING = null;         // the zip the style check refused only for reuse rules: kept so "Import anyway" can send it again
 async function uploadZip(e) {
   const file = e.target.files[0];
   e.target.value = "";
   if (!file || !CUR) return;
+  ZIP_REPLACE = false;
+  return sendZip(file, false);
+}
+
+async function sendZip(file, force) {
   const out = byId("rmTakeResult");
-  if (out) out.textContent = "Checking the zip…";
-  const r = await fetch(`${API}/zip-upload?id=${encodeURIComponent(CUR.id)}`, { method: "POST", body: file });
+  if (out) out.textContent = force ? "Importing anyway…" : "Checking the zip…";
+  const r = await fetch(`${API}/zip-upload?id=${encodeURIComponent(CUR.id)}${force ? "&force=1" : ""}${ZIP_REPLACE ? "&replace=1" : ""}`, { method: "POST", body: file });
   const j = await r.json().catch(() => ({}));
+  if (!r.ok && j.code === "exists") {
+    ZIP_PENDING = file;
+    if (out) out.innerHTML = `<b>The folder remotion/videos/${esc(j.slug || "")} already exists</b> (another video, or an earlier import).
+      <div class="rm-actions"><button class="btn main" type="button" data-act="zipReplace">Overwrite the folder</button></div>
+      <div class="rm-hint">Overwrite: the new zip replaces that folder. The old copy is kept in the Motion .tmp folder until the next overwrite. If another video of yours uses that folder, it will show the new content.</div>`;
+    return;
+  }
+  if (!r.ok && j.code === "style" && j.overridable) {
+    ZIP_PENDING = file;
+    if (out) out.innerHTML = `<b>The style check refused this video</b>, only because it reuses things the last videos used (the video itself works):
+      <ul>${j.fails.map((w) => `<li>${esc(w.replace(/^FAIL\s*/, "").slice(0, 600))}</li>`).join("")}</ul>
+      <div class="rm-actions"><button class="btn" type="button" data-act="zipFix">Copy a fix message for the AI</button>
+      <button class="btn main" type="button" data-act="zipAnyway">Import anyway</button></div>
+      <div class="rm-hint">Fix message: the AI sends a new zip with only these changed (costs another reply). Import anyway: the video is kept as it is and these rule breaks are accepted (the channel asks for no repeated sound names, so it may sound like a recent video).</div>`;
+    out.querySelector("[data-act=zipFix]")._fix = j.fix;
+    return;
+  }
   if (!r.ok || j.error) { if (out) out.textContent = j.error || "Could not import the zip."; return; }
+  ZIP_PENDING = null;
   if (j.ok === false) {
     if (out) out.innerHTML = `<b>The story was not saved</b> (${j.errors.length} problem${j.errors.length === 1 ? "" : "s"})${errorsHTML(j.errors)}
       <div class="rm-hint">Send the problems back to the AI, ask for a new zip, then import it again.</div>`;
@@ -491,3 +549,10 @@ async function uploadZip(e) {
   if (box && (j.warnings || []).length) box.innerHTML = `<b>Style flags</b><ul>${j.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>`;
 }
 document.addEventListener("change", (e) => { if (e.target.id === "rmZipFile") uploadZip(e); });
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest && e.target.closest("[data-act=zipFix],[data-act=zipAnyway],[data-act=zipReplace]");
+  if (!b) return;
+  if (b.dataset.act === "zipReplace") { ZIP_REPLACE = true; return ZIP_PENDING ? sendZip(ZIP_PENDING, false) : toast("Choose the zip again."); }
+  if (b.dataset.act === "zipAnyway") return ZIP_PENDING ? sendZip(ZIP_PENDING, true) : toast("Choose the zip again.");
+  (await copyText(b._fix || "")) ? toast("Fix message copied: paste it in the AI chat.") : toast("Could not copy.");
+});

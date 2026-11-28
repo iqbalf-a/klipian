@@ -1,0 +1,63 @@
+"""The Claude skill for another AI: python -m klipian.motion_skill [out.zip]
+Upload it in claude.ai (Plugins, Add, Upload plugin). After that the person types `-create 2d "topic"` and Claude works from the skill: no brief to paste, no pack
+to attach. The zip holds SKILL.md plus, per look, the brief (topic left as <TOPIC>) and the small pack files. Claude reads only the chosen look, so it stays cheap.
+The brief carries a snapshot of the recently used sounds, sets and faces: download the skill again now and then."""
+import sys
+import zipfile
+from pathlib import Path
+
+from . import motion_brief, motion_pack
+
+ROOT = "klipian-create"
+LOOKS = motion_pack.EXAMPLES
+
+SKILL = """---
+name: klipian-create
+description: Make one klipian intip short vertical explainer video and hand it back as ONE zip for klipian to import. Use when the person writes `-create` (for example `-create 2d "kenapa langit biru?"`, looks iso, 2d, text or ricks) or asks for a klipian video.
+---
+
+# klipian-create
+
+The person's message is `-create [iso|2d|text|ricks] [seconds] "<topic>"`. Everything after the options is the topic. Seconds default to 40. Without a look, choose iso, 2d or text from the topic (never ricks).
+
+1. Read `references/<look>/brief.md` and follow it exactly. It is the klipian brief: where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, and the length is the seconds above.
+2. Read `references/<look>/pack/HOW-TO.md`. It says what else to read in `references/<look>/pack/` (rules summary, API names, template, one approved example). Read ONLY the look chosen: every token costs the person.
+3. There is no `klipian-motion-pack.zip` to ask for: the pack is already the folder `references/<look>/pack/`, open it with your file tools. Where the brief says `remotion/X`, read it as `X` in that folder. You cannot run `npm` or a render: do every step that needs only files, list each skipped check under "Not checked".
+4. Checks you cannot run (the recent videos, the style check, validation, a render) are NEVER a reason to stop or to reply with the story only: `pack/recent-used.md` and `pack/sfx-names.md` replace the lookups, the rest goes under "Not checked". Always finish the folder and hand back the zip.
+5. Design rules that break most often (the import refuses all of them): NO literal colour (`#hex`, `rgb(`, gradients): only the tokens of `pack/tokens.ts`; EVERY token or component you use must be imported from `"../../src/design/index.ts"`; top text is `TopText`, bottom caption is `CaptionLayer`, never `<Banner>`; story.json beats: the first is kind `hook`, the SECOND is kind `sting` with the text "Intip yuk!" (not for ricks), the LAST is kind `outro`; a beat's `kicker` needs a `headline` (or leave both out); sound names only from `pack/sfx-names.md` and none from `pack/recent-used.md`; `index.tsx` is a real scene of 7 to 31 KB, never a stub. Before you zip, RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK.
+6. Hand back ONE zip (the folder `<slug>/` with story.json, meta.json, index.tsx and the rest, as HOW-TO.md says). Nothing else to paste: the person imports the zip in klipian.
+7. Ricks only: the brief has a part A (story) and a part B (the picture after the person gives you `voice-kit.zip`): do part A, stop, wait.
+"""
+
+
+def build(out: Path, chatgpt: bool = False) -> Path:
+    """Claude: klipian-create/SKILL.md. ChatGPT (Codex plugins) only accepts a plugin archive whose content is skills/<name>/SKILL.md."""
+    root = f"skills/{ROOT}" if chatgpt else ROOT
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr(f"{root}/SKILL.md", SKILL)
+        for look in LOOKS:
+            p = {"id": "skill", "topic": "ZZTOPIC", "duration": 40, "options": {"kind": "khusus", "maker": "zip", "look": look}}
+            brief = motion_brief.build_brief(p).replace("zztopic", "<slug>").replace("ZZTOPIC", "<TOPIC>")
+            old = "The person gave you `klipian-motion-pack.zip`: unzip it and read `HOW-TO.md` first"
+            assert old in brief                                         # in the skill the pack is the folder `pack/` beside this brief: there is no zip to ask for
+            brief = brief.replace(old, "The pack is the folder `pack/` right next to this brief, already unzipped (there is NO klipian-motion-pack.zip: never ask for it): read `pack/HOW-TO.md` first")
+            z.writestr(f"{root}/references/{look}/brief.md", brief)
+            tmp = Path(out).with_suffix(f".{look}.tmp")
+            try:
+                motion_pack.build(tmp, look, lite=True)
+                with zipfile.ZipFile(tmp) as pk:
+                    for n in pk.namelist():
+                        z.writestr(f"{root}/references/{look}/pack/{n}", pk.read(n))
+            finally:
+                tmp.unlink(missing_ok=True)
+    return out
+
+
+def main(argv: list[str] | None = None) -> None:
+    a = argv if argv is not None else sys.argv[1:]
+    out = Path(a[0] if a else "klipian-create-claude.zip")
+    print(f"{build(out, "--chatgpt" in a)}  ({out.stat().st_size // 1024} KB)")
+
+
+if __name__ == "__main__":
+    main()

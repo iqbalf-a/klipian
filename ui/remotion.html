@@ -33,6 +33,24 @@
       <!-- ═════════ home: the form for a new topic and the table of the topics already made ═════════ -->
       <section class="rm-home" id="rmHome" aria-label="Motion video">
         <div class="rm-listhead"><h1 class="rm-h1">Create Motion</h1><button class="btn main" id="rmNewBtn" type="button" aria-expanded="false" aria-controls="rmNew">+ New video</button></div>
+        <div class="rm-tabs" role="tablist" aria-label="Create Motion" id="rmHomeTabs">
+          <button class="btn" type="button" role="tab" data-home="videos" aria-selected="true" aria-pressed="true">Videos</button>
+          <button class="btn" type="button" role="tab" data-home="skill" aria-selected="false" aria-pressed="false">klipian skill</button>
+        </div>
+        <div class="ws-panel rm-skill" id="rmSkillPane" role="tabpanel" hidden>
+          <h2 class="rm-h2">klipian skill: make videos without pasting a brief</h2>
+          <p>One skill, uploaded once to claude.ai, for <b>every</b> topic. In a chat you write <code>-create 2d "your topic"</code> (looks: iso, 2d, text, ricks; a number such as 45 sets the seconds) and Claude makes the whole video and hands back one zip. You import that zip in a video's Story step (route: Special, another AI).</p>
+          <ol class="rm-hint rm-maker-steps">
+            <li>Download the one for your AI below (a snapshot of today's rules, the approved example of each look and the recently used sounds, sets and faces).</li>
+            <li>Upload the zip once (claude.ai: Plugins, Add, Upload plugin; ChatGPT: upload plugin).</li>
+            <li>In any chat: <code>-create 2d "kenapa langit biru?"</code>. No brief to paste and no pack to attach, so it costs far fewer tokens.</li>
+            <li>Download the zip Claude hands back and import it here. Download the skill again now and then: the recent-use lists go stale and the import refuses reused sounds (you can still accept them).</li>
+          </ol>
+          <div class="rm-actions"><a class="btn main" id="rmSkillLink" href="/api/motion/skill" download="klipian-create-claude.zip">Download skill for Claude (zip)</a>
+            <a class="btn main" id="rmSkillLinkGpt" href="/api/motion/skill?for=chatgpt" download="klipian-create-chatgpt.zip">Download plugin for ChatGPT (zip)</a></div>
+          <p class="rm-hint">Claude: claude.ai, Plugins, Add, Upload plugin. ChatGPT: the plugins page, upload plugin (the zip holds <code>skills/klipian-create/SKILL.md</code>, the layout ChatGPT asks for). Both zips hold the same rules.</p>
+        </div>
+        <div id="rmVideosPane">
         <form class="ws-panel rm-new" id="rmNew" autocomplete="off" hidden>
           <h2 class="rm-h2">New video</h2>
           <div class="rm-row">
@@ -58,9 +76,6 @@
               <div class="rm-row rm-row-opts">
                 <label class="ws-field" title="Automatic: Claude Code chooses the look that fits the topic best">Look
                   <select class="ws-input rm-boxed" data-opt="look"><option value="auto" selected>Automatic (chosen from the topic)</option><option value="iso">2.5D isometric</option><option value="2d">2D</option><option value="text">Text</option><option value="ricks">Ricks (3D diorama + stick cast)</option></select>
-                </label>
-                <label class="ws-field" title="Another AI: klipian gives you a pack (zip) and a brief, an AI outside this repo (Claude web ...) writes the narration, you make the voice, the AI builds the picture and hands back a zip that klipian imports. Always voice first.">Who builds the video
-                  <select class="ws-input rm-boxed" data-opt="maker"><option value="claude-code" selected>Claude Code (in the klipian folder)</option><option value="zip">Another AI (zip import: Claude web or any AI outside this repo)</option></select>
                 </label>
                 <label class="ws-field" title="Picture first: Claude Code builds the story and the picture, then you add the voice (the quick way). Voice first: the story text, then the voice, then Claude Code builds the picture to the voice, so every shot lands on a word.">Order
                   <select class="ws-input rm-boxed" data-opt="flow"><option value="picture" selected>Picture first</option><option value="voice">Voice first</option></select>
@@ -90,6 +105,20 @@
               </label>
             </div>
           </details>
+          <div class="rm-maker" role="group" aria-labelledby="rmMakerTitle">
+            <span class="rm-maker-title" id="rmMakerTitle">How will this video be made?</span>
+            <label class="rm-maker-opt"><input type="radio" name="rmMaker" value="claude-code" checked>
+              <span><b>Normal: Claude Code in the klipian folder</b><span class="rm-hint">The usual route. Everything is built inside this repo.</span></span></label>
+            <label class="rm-maker-opt"><input type="radio" name="rmMaker" value="zip">
+              <span><b>Special: import from another AI (zip)</b><span class="rm-hint">For an AI outside this repo (Claude web or any AI that reads a zip). A different route with its own steps. Always voice first.</span></span></label>
+            <ol class="rm-hint rm-maker-steps" id="rmMakerSteps" hidden>
+              <li>Choose a look (iso, 2d, text or ricks) in Optional first: the pack for the AI only holds that look, so it stays small.</li>
+              <li>klipian gives you a small pack (zip) and a brief. ONE message to the AI: attach the pack and paste the brief.</li>
+              <li>The AI replies with one zip: the story (narration, claims, titles) and the video folder. You import it here.</li>
+              <li>You make the voice from the Script step (Google AI Studio ...), import it and match it: the beats follow the voice. Then preview and render.</li>
+              <li>Look ricks is the exception: the picture is built to the voice, so it takes two parts in the same chat (the story first, then you drop a voice kit).</li>
+            </ol>
+          </div>
           <div class="flex items-center gap-2">
             <button class="btn main" type="submit">Create</button>
             <button class="btn" type="button" id="rmNewCancel">Cancel</button>
@@ -100,6 +129,7 @@
         <div id="rmList" class="rm-list" role="list"></div>
         <div class="pager" id="rmPager" hidden></div>
         <p class="rm-hint">Tip: the steps are explained in the <a class="rm-link" href="/guide#motion" target="_blank" rel="noopener">Guide</a>. klipian needs no API key; its AI is Claude Code on this computer.</p>
+        </div>
       </section>
 
       <!-- ═════════ one video: the steps ═════════ -->

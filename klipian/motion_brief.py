@@ -372,6 +372,25 @@ def _produce_text(slug: str, stage: int | None = None) -> str:
 | The narration text | printed in your reply, one block per target voice app |
 
 **The only file you may write is `remotion/stories/{slug}.json`.** No video folder, no stills, no code, nothing in `workspace/`, no push."""
+    if stage == 4:
+        return f"""## 2. What you must produce (one zip)
+
+| What | Where |
+| --- | --- |
+| The video | `{slug}.zip`: one top folder `{slug}/` with `index.tsx`, `plan.ts`, `sfx.ts`, `meta.json`, `story.json` (+ `set.json`, `words.json` as the example has) |
+| The story | the `story.json` inside the folder (narration, claims with sources, titles, post): the whole story |
+
+Write nothing else: no note, log or scratch file, nothing of `src/`, no narration text in your reply. (`{slug}` is a suggested name; keep the same name everywhere.)"""
+    if stage == 3:
+        return f"""## 2. What you must produce (two parts)
+
+| What | Where |
+| --- | --- |
+| Part A: the story | the whole story JSON in your reply as one fenced `json` block |
+| Part A: the narration text | in your reply, one block per target voice app |
+| Part B (after `voice-kit.zip`): the video | `{slug}.zip`: one top folder `{slug}/` with `index.tsx`, `plan.ts`, `sfx.ts`, `meta.json`, `story.json` (+ `set.json`, `words.json` as the example has) |
+
+Write nothing else: no note, log or scratch file, nothing of `src/`. (`{slug}` is a suggested name; keep the same name everywhere.)"""
     return f"""## 2. What you must produce (exact files)
 
 | What | Exact path (from {REPO_ROOT}) |
@@ -438,6 +457,8 @@ Expected: your reply ends with these instructions."""
 def brief_stage(p: dict, opts: dict) -> int | None:
     """Voice first (the option "flow"): stage 1 is the story and the narration text only, stage 2 (once the voice is matched in klipian) builds the picture
     to the voice. None for picture first, where one brief does everything."""
+    if opts.get("maker") == "zip":                                      # another AI outside the repo, ONE brief: ricks has two parts (it waits for the voice kit in between), any other look is one shot
+        return 3 if opts.get("look") == "ricks" else 4
     if opts.get("flow") != "voice":
         return None
     return 2 if (p.get("voice") or {}).get("aligned") else 1
@@ -449,6 +470,10 @@ def _stage_steps(text: str, slug: str, stage: int, p: dict) -> str:
     head, *parts = text.split("\n\n" + STEP_MARK)
     sec = {int(x.split(":", 1)[0]): x for x in parts}
     pdir = _m.project_dir(p["id"]) if stage == 2 else None
+    if stage == 3:
+        return _zip_steps(head, sec, slug)
+    if stage == 4:
+        return _zip_shot_steps(head, sec, slug)
     if stage == 1:
         sec[1] = sec[1].replace("Save it as", "Print the whole story JSON as one fenced `json` block in your reply (the person pastes it into klipian) and save it as", 1)
         sec[8] = ("8: tell the person\nIn plain words: open `/create-motion`, go to the step \"The AI's answer and the storyboard\", paste the story JSON, check the claims and choose a title, "
@@ -468,9 +493,6 @@ def _stage_steps(text: str, slug: str, stage: int, p: dict) -> str:
         sec[4] = sec[4].replace("Do: read", "Do: build every beat to the times of the voice-timed story. Read", 1)
         sec[8] = (f"8: tell the person\nIn plain words: open `/create-motion`, choose the folder `remotion/videos/{slug}` of the repository, press \"Load the story from the folder\", "
                   "press \"Match with the narration\" again (the story file changed), look at the preview, then Render.\nExpected: your reply ends with these instructions.")
-        if _m.options_of(p)["maker"] == "zip":
-            sec[8] = (f"8: hand back the zip\nDo: zip the folder `{slug}/` as `{slug}.zip` (one top folder, no other file) and give it to the person. In plain words: in `/create-motion` press \"Import the zip\" in the build step, "
-                      "press \"Match with the narration\" again (the story file changed), look at the preview, then Render.\nExpected: `{slug}.zip` exists and your reply lists what you could not check.".replace("{slug}", slug))
         keep = (1, 2, 3, 4, 5, 6, 8)
     out = [head]
     for n, k in enumerate(keep, 1):
@@ -478,22 +500,74 @@ def _stage_steps(text: str, slug: str, stage: int, p: dict) -> str:
     return "\n\n".join(out)
 
 
-ZIP_NOTE = """**Zip mode: you work outside klipian's repository.** The person gave you `klipian-motion-pack.zip`: unzip it and read `HOW-TO.md` first, then `DESIGN.md` (and `DESIGN-iso.md` for the iso look) and the example of your look under `examples/`. Where this brief says `remotion/X`, read it as `X` of the pack (`src/`, `templates/`, `DESIGN.md`). You probably cannot run `npm`, a render or the checkers (there is no `node_modules` in the pack): do every step that needs only files, skip the ones that need a render or `npm`, and list each skipped check under "Not checked" in your reply. Never invent a command's output.
+def _zip_steps(head: str, sec: dict, slug: str) -> str:
+    """The zip route (stage 3): ONE brief for the whole conversation. Part A (now): the story and the narration text, then stop. Part B (after the person drops
+    voice-kit.zip: the voice and the voice-timed story): build the folder to the voice and hand it back as one zip. The person never pastes a second brief."""
+    a1 = sec[1].replace("Save it as", "Print the whole story JSON as one fenced `json` block in your reply (the person pastes it into klipian) and save it as", 1)
+    a_stop = ("A4: stop and wait\n"
+              "Do: end your reply with these words to the person: make the voice from the narration text in your own voice app, import it in klipian "
+              "(step \"Import the voice and match it\"), then download the voice kit (`voice-kit.zip`) from klipian's Build step and drop it in this same chat. "
+              "Make nothing else until it arrives: no video folder, no pictures, no code.\n"
+              "Expected: your reply ends with that request.")
+    b1 = ("B1: read the voice kit\n"
+          "Do: the person drops `voice-kit.zip`. Unzip it: `story.voiced.json` is the voice-timed story, so the narration is FINAL and every beat already has its time "
+          f"from the voice. Save it exactly as `remotion/stories/{slug}.json` (never change a narration, a beat, a time or a claim: a change would make the voice not fit) and build the picture to "
+          "these times. `voice.wav` is the audio of the narration; you cannot play it and do not need to, the times are in the JSON.\n"
+          f"Expected: the file `remotion/stories/{slug}.json` exists and is plain JSON.")
+    b4 = sec[4].replace("Do: read", "Do: build every beat to the times of the voice-timed story. Read", 1)
+    b_last = (f"B7: hand back the zip\n"
+              f"Do: zip the folder `{slug}/` as `{slug}.zip` (one top folder, no other file) and give it to the person. In plain words: in klipian's Build step press "
+              "\"Import the zip\", then \"Match with the narration\" again (the story file changed), look at the preview, then Render.\n"
+              f"Expected: `{slug}.zip` exists and your reply lists what you could not check.")
+    steps = [("A1", a1), ("A2", sec[2]), ("A3", sec[7]), ("A4", a_stop), ("B1", b1), ("B2", sec[2]), ("B3", sec[3]), ("B4", b4), ("B5", sec[5]), ("B6", sec[6]), ("B7", b_last)]
+    out = [head, "## PART A: now (story and narration text)"]
+    for label, text in steps:
+        if label == "B1":
+            out.append("## PART B: after the person drops voice-kit.zip (build the picture)")
+        out.append(f"{STEP_MARK}{label}:{text.split(':', 1)[1]}")
+    return "\n\n".join(out)
+
+
+def _zip_shot_steps(head: str, sec: dict, slug: str) -> str:
+    """The zip route, one shot (every look but ricks): the story, its claims, the video folder and the zip, all now. The narration text is not printed: klipian makes it
+    from the story, and the voice is made and matched in klipian afterwards, so the beats are written to the length of their seconds."""
+    last = (f"8: hand back the zip\n"
+            f"Do: zip the folder `{slug}/` as `{slug}.zip` (one top folder, no other file) and give it to the person. In plain words: in klipian press 'Import the zip', then check the claims, "
+            f"make the voice from the Script step, import it and match it, look at the preview, then Render.\n"
+            f"Expected: `{slug}.zip` exists and your reply lists what you could not check.")
+    out = [head]
+    for n, text in enumerate([sec[1], sec[2], sec[3], sec[4], sec[5], sec[6], last], 1):
+        out.append(f"{STEP_MARK}{n}:{text.split(':', 1)[1]}")
+    return "\n\n".join(out)
+
+
+ZIP_NOTE = """**Zip mode: you work outside klipian's repository.** The person gave you `klipian-motion-pack.zip`: unzip it and read `HOW-TO.md` first: it says which rules files this pack holds and what to read (read as little as it allows, every token costs the person). Where this brief says `remotion/X`, read it as `X` of the pack. You probably cannot run `npm`, a render or the checkers (there is no `node_modules` in the pack): do every step that needs only files, skip the ones that need a render or `npm`, and list each skipped check under "Not checked" in your reply. Never invent a command's output.
+
+**Step budget (an assistant can run out of steps before the zip exists):** read the pack once, write ALL the files of the folder in as few steps as you can (index.tsx is the biggest: write it in one go, not piece by piece), and zip right after. Do not retry a command that failed or try the checkers. If you run short, still zip what you have and say which file is missing: a zip with a gap is better than none.
 """
 
 
 def _zip_note(opts: dict, stage: int | None) -> str:
     if opts.get("maker") != "zip":
         return ""
-    if stage == 2:
-        return ZIP_NOTE + ("**Deliver one zip** named `{slug}.zip` with exactly one top folder `{slug}/` holding the video's files (index.tsx, story.json, meta.json, plus plan.ts, sfx.ts, set.json, words.json as the example of your look has). "
-                           "Its story.json is the voice-timed story given in step 1, unchanged. Put nothing of `src/` in it. The person imports the zip in klipian.\n\n")
-    return ZIP_NOTE + "Stage 1 delivers no zip: the story JSON and the narration texts go in your reply.\n\n"
+    if stage == 4:
+        return ZIP_NOTE + ("**One shot, one zip:** do the whole video now. Deliver **one zip** named `{slug}.zip` with exactly one top folder `{slug}/` holding the video's files (index.tsx, story.json, meta.json, "
+                           "plus plan.ts, sfx.ts, set.json, words.json as the example of your look has). Its story.json is the WHOLE story (the narration of every beat, the claims with their sources, "
+                           "titles, post, music): klipian reads the facts and the narration text from it. The voice is made afterwards in klipian and the beats are fitted to it, so write every beat's narration "
+                           "to the length of its seconds. Put nothing of `src/` in it.\n\n")
+    return ZIP_NOTE + ("**One conversation, two parts, one brief:** this is the only brief you get. Part A now: the story JSON and the narration texts in your reply, then stop and wait. "
+                       "Part B once the person drops `voice-kit.zip`: build the picture to the voice and deliver **one zip** named `{slug}.zip` with exactly one top folder `{slug}/` holding the video's files "
+                       "(index.tsx, story.json, meta.json, plus plan.ts, sfx.ts, set.json, words.json as the example of your look has). Its story.json is the voice-timed story from the voice kit, unchanged. "
+                       "Put nothing of `src/` in it. The person imports the zip in klipian.\n\n")
 
 
 def _stage_note(stage: int | None) -> str:
+    if stage == 4:
+        return "**One shot (picture first):** write the story and build the video folder now, in this one reply. The voice comes later in klipian, which fits the beats to it.\n\n"
     if stage == 1:
         return "**This is stage 1 of 2 (voice first):** write the story and the narration text only. The picture is built in stage 2, after the voice is made. Do not make the video folder, the stills or any code in this stage.\n\n"
+    if stage == 3:
+        return "**Two parts (voice first):** part A now writes the story and the narration text; part B starts only when the voice kit arrives. Do not make the video folder, the stills or any code before it.\n\n"
     if stage == 2:
         return "**This is stage 2 of 2 (voice first):** the story and its voice already exist. Build the video folder and the picture to the voice; the narration is final.\n\n"
     return ""

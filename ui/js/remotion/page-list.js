@@ -160,6 +160,17 @@ function showNewForm(on) {
   if (on) byId("rmTopic").focus();
 }
 byId("rmNewBtn").addEventListener("click", () => showNewForm(byId("rmNew").hidden));
+byId("rmHomeTabs").addEventListener("click", (e) => {            // Videos / klipian skill
+  const b = e.target.closest("[data-home]");
+  if (!b) return;
+  const skill = b.dataset.home === "skill";
+  byId("rmSkillLink").href = profileUrl("/api/motion/skill");
+  byId("rmSkillLinkGpt").href = profileUrl("/api/motion/skill?for=chatgpt");        // a plain link carries no profile header
+  for (const t of byId("rmHomeTabs").children) { const on = t === b; t.setAttribute("aria-selected", String(on)); t.setAttribute("aria-pressed", String(on)); }
+  byId("rmSkillPane").hidden = !skill;
+  byId("rmVideosPane").hidden = skill;
+  byId("rmNewBtn").hidden = skill;
+});
 byId("rmNewCancel").addEventListener("click", () => showNewForm(false));
 
 byId("rmDur").addEventListener("click", (e) => {
@@ -181,8 +192,10 @@ byId("rmNew").addEventListener("submit", async (e) => {
   const err = byId("rmNewErr");
   err.textContent = "";
   try {
-    const j = await call(`${API}/create`, { topic: byId("rmTopic").value, duration: newDuration, notes: byId("rmNotes").value, options: readOptions(byId("rmOptsNew")) });
+    const j = await call(`${API}/create`, { topic: byId("rmTopic").value, duration: newDuration, notes: byId("rmNotes").value, options: { ...readOptions(byId("rmOptsNew")), maker: byId("rmNew").querySelector('input[name="rmMaker"]:checked').value } });
     byId("rmTopic").value = ""; byId("rmNotes").value = "";
+    const normal = byId("rmNew").querySelector('input[name="rmMaker"][value="claude-code"]');      // the next video starts on the normal route
+    normal.checked = true; normal.dispatchEvent(new Event("change", { bubbles: true }));
     await loadList(j.project.id);
   } catch (ex) { err.textContent = ex.message; }
 });

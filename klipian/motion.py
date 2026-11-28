@@ -29,6 +29,7 @@ import subprocess
 import threading
 import time
 import uuid
+import zipfile
 from pathlib import Path
 
 from . import hashtags as hashtags_mod, motion_voice as voicelib, paths, profiles, roundtrip, sched, schedule, thumbnail
@@ -252,6 +253,8 @@ def next_step(f: dict) -> dict:
                 return {"key": "folder", "text": "Copy the build brief into the other AI, then import the zip it hands back" if zip_route else "Copy the build brief into Claude Code, then choose the folder it made", "action": "brief"}
             if f.get("story"):                                          # the story was pasted by an agent that could not make the folder (the fallback)
                 return {"key": "folder", "text": "The video is not made yet: open the brief in a Claude Code session that can run commands, then choose the folder it made", "action": "brief"}
+            if zip_route:
+                return {"key": "folder", "text": "Copy the brief into the other AI, then import the zip it hands back", "action": "brief"}
             return {"key": "folder", "text": "Copy the brief into Claude Code, then choose the folder it made", "action": "brief"}
         if state in ("not-loaded", "incomplete") or not f.get("story"):
             return {"key": "take", "text": "Load the story from the folder", "action": "take"}
@@ -409,10 +412,13 @@ def create(topic: str, duration=DEFAULT_DURATION, notes: str = "", options: dict
         duration = 0
     if not valid_duration(duration):
         raise MotionError("duration", duration_error())
+    opts = normalize_options({**(options or {}), "music": suggest_music(topic) if (options or {}).get("music") in (None, "auto") else options["music"]})
+    if opts["maker"] == "zip" and opts["look"] == "auto":               # the pack holds the examples and code of ONE look only (small), so the look must be known
+        raise MotionError("options", "The zip route needs a look: open Optional and choose iso, 2d, text or ricks. The pack for the other AI only holds that look.")
     pid = f"{_slug(topic)}-{uuid.uuid4().hex[:4]}"
     now = int(time.time())
     p = {"id": pid, "topic": topic, "duration": duration, "notes": str(notes or "").strip()[:2000], "status": "draft",
-         "title": "", "created": now, "updated": now, "needs": [], "render": None, "composition": "", "options": normalize_options({**(options or {}), "music": suggest_music(topic) if (options or {}).get("music") in (None, "auto") else options["music"]})}
+         "title": "", "created": now, "updated": now, "needs": [], "render": None, "composition": "", "options": opts}
     with _LOCK:
         project_dir(pid).mkdir(parents=True, exist_ok=True)
         save(p)
@@ -1087,6 +1093,20 @@ def render_story(pid: str) -> dict | None:
     return story
 
 
+def voice_kit(pid: str) -> Path:
+    """voice-kit.zip for the other AI (the zip route): the narration audio and the voice-timed story (the final story, with the time of every beat). Built
+    when asked; needs the voice matched to the current story."""
+    voiced, audio = story_file(pid), voice_file(pid)
+    if audio is None or voiced.name == "story.json":
+        raise MotionError("voice", "Make and match the voice first (steps Voice and Build), then download the voice kit.")
+    out = motion_dir() / ".tmp" / f"voice-kit-{pid}.zip"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(audio, "voice.wav")
+        z.write(voiced, "story.voiced.json")
+    return out
+
+
 def story_file(pid: str) -> Path:
     story = story_of(pid)
     voiced = project_dir(pid) / ("story.fitted.json" if _fit_active(pid) else "story.voiced.json")
@@ -1321,7 +1341,8 @@ STORY_KINDS = {"fakta": "Fact (explain it)", "dongeng": "Story + fact (a made-up
 FLOW_CHOICES = {"picture": "Picture first (Claude Code builds the story and the picture, then you add the voice)",
                 "voice": "Voice first (story text, then the voice, then Claude Code builds the picture to the voice)"}
 # who builds a Khusus video: Claude Code in this checkout, or another AI outside it (Claude web ...) that is given the pack zip and hands a video zip back (motion_import);
-# the zip route is always voice first: the AI writes the narration, the person makes the voice, then the AI builds the picture to it
+# the zip route is one shot (the AI hands back story, narration, claims and the video folder in ONE zip; the voice is made and matched afterwards in klipian);
+# only a ricks video is voice first: the AI writes the narration, the person makes the voice, then the AI builds the picture to it (the voice kit)
 MAKER_CHOICES = {"claude-code": "Claude Code (in the klipian folder)", "zip": "Another AI (zip import: the AI works outside this repo)"}
 DEFAULT_OPTIONS = {"loop": True, "sting": True, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "auto", "flow": "picture", "maker": "claude-code"}
 
@@ -1384,8 +1405,8 @@ def normalize_options(raw) -> dict:
             if raw[key] not in choices:
                 raise MotionError("options", f"{key}: choose one of {', '.join(choices)}.")
             out[key] = raw[key]
-    if out["maker"] == "zip":
-        out["flow"] = "voice"                                            # the other AI never sees this repo: its story and voice come first
+    if out["maker"] == "zip":                                            # one shot (picture first, klipian fits the voice afterwards) except ricks, which is built to its voice (B46)
+        out["flow"] = "voice" if out["look"] == "ricks" else "picture"
     return out
 
 

@@ -832,6 +832,8 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         "/api/motion/narration": MotionRoutes._get_motion_narration,
         "/api/motion/voice-file": MotionRoutes._get_motion_voice_file,
         "/api/motion/pack": MotionRoutes._get_motion_pack,
+        "/api/motion/skill": MotionRoutes._get_motion_skill,
+        "/api/motion/voice-kit": MotionRoutes._get_motion_voice_kit,
         "/api/ytdl/status": ServiceRoutes._get_ytdl_status,
         "/api/ytdl/state": ServiceRoutes._get_ytdl_state,
         "/api/youtube/status": ServiceRoutes._get_youtube_status,

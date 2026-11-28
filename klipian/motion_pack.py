@@ -1,6 +1,10 @@
-"""The pack to give Claude web: python -m klipian.motion_pack [out.zip]
-It holds the rules (DESIGN.md, DESIGN-iso.md), the code the videos import (remotion/src), the video template and one approved example per look
-(iso, 2d, text, ricks), plus HOW-TO.md: what to build and the zip to hand back (the format motion_import reads). Upload it as project files, then send the brief."""
+"""The pack to give Claude web: python -m klipian.motion_pack [out.zip] [iso|2d|text|ricks]
+It holds the rules (DESIGN.md, DESIGN-iso.md for iso), ONLY the code the chosen look imports (remotion/src, followed from the example's imports), the video
+template, the approved example of that look, plus HOW-TO.md (the one conversation and the zip to hand back: the format motion_import reads). Without a look
+it holds the four looks (the page always passes one). Upload it with the brief in ONE message."""
+import json
+import re
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -10,44 +14,194 @@ from . import paths
 REMOTION = paths.ROOT / "remotion"
 EXAMPLES = {"iso": "kenapa-ac-meneteskan-air", "2d": "bunyi-krek-saat-jari-ditekuk-i", "text": "kenapa-kita-menguap-saat-melih", "ricks": "anak-begadang-yang-jajan-tiap"}
 TEXT = {".ts", ".tsx", ".json", ".mjs", ".md", ".txt"}
+ALWAYS = ("schema.ts", "catalog.ts")                  # the story schema and the lists of what exists: every video is written against them
+IMPORT = re.compile(r"""(?:from\s*|import\s*\(\s*|import\s+)["'](\.{1,2}/[^"']+)["']""")
+SUFFIXES = ("", ".ts", ".tsx", ".mjs", ".js", ".json", "/index.ts", "/index.tsx")
 
-HOWTO = """# HOW-TO: make a klipian video outside the repo
+HOWTO = """# HOW-TO: make a klipian video outside the repo (look: {looks})
 
-You make ONE video for klipian. Read DESIGN.md in full first (and DESIGN-iso.md for look iso). The look is one of: **iso** (2.5D isometric), **2d**, **text**, **ricks**
-(3D diorama + stick cast, voice first). The brief names it; the examples/ folder holds one approved video per look. Copy their structure and their style, do not invent a new one.
+{flow}
+
+## Where the brief is
+The person sends the brief as the text of the message that carries this zip. The brief holds the topic, the look, the length and the words, and it is the ONLY brief you get. If you see only the zip and no brief, ask for the brief and do nothing else.
+
+## What is in this pack
+- `DESIGN.md` (read it in full first){design_iso}, the rules of the channel.
+- `src/`: only the code the look **{looks}** imports (components, kit, schema, catalog). Other looks are not in this pack on purpose.
+- `examples/{looks}/`: one approved video of the look. Copy its structure and its style, do not invent a new one.
+- `templates/video/`: the empty video folder.
 
 ## Hard rules
-- Write only a new folder `<slug>/` with the same files as the example of the look: index.tsx, story.json, meta.json, plus plan.ts, sfx.ts, set.json, words.json where the example has them.
-- Import only from files that exist in `src/` (spell the path and its case exactly, as the examples do). Add no dependency. Do not edit anything in `src/`.
-- story.json must pass the schema in `src/schema.ts` (its `look` field is the look). Keep the checked words of the brief as the words.
+- Write only a new folder `<slug>/` with the same files as the example: index.tsx, story.json, meta.json, plus plan.ts, sfx.ts, set.json, words.json where the example has them.
+- Import only from files that exist in `src/` (spell the path and its case exactly, as the example does). Add no dependency. Do not edit anything in `src/`.
+- story.json must pass the story schema (its `look` field is the look). {story_rule}
 - Sounds only by names in `src/catalog.ts` (SFX). Every DESIGN.md rule applies as written: B rules, the three musts (B16), uniqueness (B42, B60, B70).
 - The slug: lowercase letters, digits, hyphens, 2 to 39 characters; the video id is `video-<slug>`.
 
-## What you hand back
+## What you hand back (part B)
 One zip named `<slug>.zip` with exactly one top folder `<slug>/` (no other files, no `..`, no absolute paths). Allowed types: .tsx .ts .json .md .txt .png .jpg .webp .svg .wav .mp3.
-Then say: look, slug, and which DESIGN.md rules you could not check without a render. The person imports it with `python -m klipian.motion_import <slug>.zip` (ricks: add `--wav voice.wav`).
+Then say: look, slug, and which DESIGN.md rules you could not check without a render. The person imports it in klipian.
 """
 
 
-def build(out: Path) -> Path:
+LITE_HOWTO = HOWTO.split("## What is in this pack")[0] + """## What is in this pack (the SMALL pack: made to cost few tokens)
+- `DESIGN-lite.md`: the rules you must follow (the spec table, layout, text, the quality bar, the hand-back checklist). Read all of it, nothing else is needed.
+- `examples/{looks}/`: one approved video of the look. **Read it whole (index.tsx, plan.ts, sfx.ts, set.json, story.json) and copy its structure, its imports and its style.** This is the main reference.
+- `design-api.md`: every name you may import from `../../src/design/index.ts`. Import only names listed there.
+- `sfx-names.md`: the ONLY sound names that exist (and their families). A name that is not in it fails the import (B15): never invent one.
+- `tokens.ts`: THE colours (BLACK, YELLOW, G1 to G4, WHITE, RED, SKIN_A, WALL, FLOOR, THEMES ...). Every colour comes from it, imported from the design API: a literal `#hex`, `rgb(` or gradient FAILS the import (must 3a), so never write one. Every token or component you use must be IMPORTED from "../../src/design/index.ts" (an unimported name builds fine and dies at render with "X is not defined").
+- `check.py`: RUN `python check.py <your-video-folder>` before you zip, fix every FAIL line, run it again until it prints OK. It runs the same checks as the import (stub, colours, unimported tokens, text format, sound names, reuse, kicker/headline). Cannot run Python? Check those by hand.
+- Story rule: the beats are hook (first), sting with the text "Intip yuk!" (second, not for ricks), then the explain beats, outro (last): the import refuses a story without them (B16). A beat's `kicker` needs a `headline` too (the import refuses a kicker alone). Simplest: leave `kicker` and `headline` out of story.json, as the example does: the top text is drawn from the beat's `text`.
+- `recent-used.md`: what the 10 most recent videos use (set kinds, music tracks, sound names). You cannot read those videos: use NONE of it (B42, B48, B60), or the import refuses your zip.
+- `templates/video/`: the empty video folder. The item types are in the brief's catalogue.
+- The code of `src/` is NOT in this pack. Do not invent a component or a prop the example does not use; klipian checks the video when it is imported.
+
+""" + "## Hard rules" + HOWTO.split("## Hard rules")[1].replace("Every DESIGN.md rule applies as written", "Every rule of DESIGN-lite.md applies as written").replace("Sounds only by names in `src/catalog.ts` (SFX).", "Sounds only by names in `sfx-names.md`.")
+
+
+def _recent_used() -> str:
+    """What the 10 most recent videos use (the same order and reading as scripts/styleCheck.mjs --b48): the outside AI cannot read the repo, and the import
+    FAILs a reused set kind, music track or sound name (B48/B60), so it gets the list instead of finding out after the import."""
+    t = (REMOTION / "src" / "catalog.ts").read_text(encoding="utf-8")
+    keys = re.findall(r'^\s*"([a-z0-9-]+)":\s*\{', t[t.index("export const SFX = {"):t.index("} as const satisfies")], re.M)
+    root = REMOTION / "videos"
+
+    def when(d: Path) -> float:
+        r = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ct", "--", f"remotion/videos/{d.name}/index.tsx"], cwd=paths.ROOT, capture_output=True, text=True)
+        c = [x for x in r.stdout.split() if x]
+        return float(c[-1]) if c else (d / "index.tsx").stat().st_mtime
+    vids = sorted((d for d in root.iterdir() if d.is_dir() and d.name != "selftest-tiny" and (d / "index.tsx").exists()), key=when, reverse=True)[:10]
+    sets, tracks, names = set(), set(), set()
+    for d in vids:
+        sfx = (d / "sfx.ts").read_text(encoding="utf-8") if (d / "sfx.ts").exists() else ""
+        try:
+            sets.add(json.loads((d / "set.json").read_text(encoding="utf-8")).get("kind", ""))
+        except (OSError, ValueError):
+            pass
+        m = re.search(r'track:\s*"([\w-]+)"', sfx)
+        if m:
+            tracks.add(m.group(1))
+        names |= {k for k in keys if f'"{k}"' in sfx and not k.startswith("jingle-")}
+    nl = "\n"
+    return (f"# Used by the 10 most recent videos: use NONE of these (B42, B48, B60){nl}{nl}"
+            "You cannot read the other videos, so this is their list. The import REFUSES a video that reuses a set kind, a music track or a sound name below "
+            "(only `jingle-sting` and `jingle-outro` may repeat). Pick sound names from `sfx-names.md` that are NOT in the list; draw your own set, hero and props."
+            f"{nl}{nl}## Videos (newest first){nl}{nl}" + ", ".join(d.name for d in vids)
+            + f"{nl}{nl}## Set kinds{nl}{nl}" + ", ".join(sorted(s for s in sets if s))
+            + f"{nl}{nl}## Music tracks{nl}{nl}" + ", ".join(sorted(tracks))
+            + f"{nl}{nl}## Sound names{nl}{nl}" + ", ".join(sorted(names)) + nl)
+
+
+def _sfx_names() -> str:
+    """The sound names of src/catalog.ts (the SFX keys and the SFX_FAMILIES table) without their numbers: the lite pack carries no catalog.ts, but an AI that is not
+    told the names invents them (B15 FAIL)."""
+    t = (REMOTION / "src" / "catalog.ts").read_text(encoding="utf-8")
+    sfx = t[t.index("export const SFX = {"):t.index("} as const satisfies")]
+    names = re.findall(r'^\s*"([a-z0-9-]+)":\s*\{', sfx, re.M)
+    fam = t[t.index("export const SFX_FAMILIES = {"):]
+    fam = fam[:fam.index("} as const")].rstrip()
+    return ("# Sound names (the only ones that exist)\n\nAn event in sfx.ts and an item's `sfx` may use ONLY these names (or none). Any other name FAILS the import.\n\n## All names\n\n"
+            + ", ".join(names) + "\n\n## Families (sounds that do the same job: spread your events over them)\n\n```\n" + fam + "\n};\n```\n")
+
+
+def _lite_design(look: str | None = None) -> str:
+    """The rules the AI needs for one look: the spec table, layout, text, the quality bar, the hand-back checklist, and the reuse rules B60 and B61 (the ones
+    the import most often refuses). The B51 to B63 rules of section 12 are about the ricks cast, so only a ricks pack keeps them."""
+    t = (REMOTION / "DESIGN.md").read_text(encoding="utf-8").split("\n")
+    a = next(i for i, ln in enumerate(t) if ln.startswith("## 0b."))
+    b = next(i for i, ln in enumerate(t) if ln.startswith("## 8. Layout"))
+    e = next(i for i, ln in enumerate(t) if ln.startswith("## 12."))
+    checklist = t[b:e + 13]                                              # sections 8 to 11 and the start of 12 (the hand-back checklist)
+    extra = t[e + 13:e + 40] if look == "ricks" else [ln for ln in t[e + 13:e + 40] if ln.startswith(("**B60.", "**B61."))]
+    note = ["", "(The full DESIGN.md is not in the small pack. The rules are summarised in the table above and in the brief.)", ""]
+    return "\n".join(t[:a] + note + checklist + [""] + extra)
+
+
+FLOW_TWO_PARTS = """You make ONE video for klipian, in ONE conversation with two parts (look ricks: the picture is built to the voice):
+- **Part A (now):** write the story and the narration text, in your reply. Then stop and wait.
+- **Part B (when the person drops `voice-kit.zip`):** build the video to the voice and hand it back as one zip."""
+FLOW_ONE_SHOT = """You make ONE video for klipian, in ONE reply: the whole story (narration of every beat, claims with sources, titles) **and** the video folder, handed back as one zip.
+The voice is NOT your job: the person makes it afterwards in klipian, which fits the beats to it. So write every beat's narration to the length of its seconds."""
+RULE_TWO_PARTS = "In part B its content is the `story.voiced.json` of the voice kit, unchanged."
+RULE_ONE_SHOT = "It is the WHOLE story: klipian reads the narration, the claims with their sources and the titles from it."
+
+
+def _flow(look: str | None) -> dict:
+    return {"flow": FLOW_TWO_PARTS, "story_rule": RULE_TWO_PARTS} if look == "ricks" else {"flow": FLOW_ONE_SHOT, "story_rule": RULE_ONE_SHOT}
+
+
+def _resolve(base: Path, spec: str) -> Path | None:
+    target = (base.parent / spec).resolve()
+    for suffix in SUFFIXES:
+        f = Path(str(target) + suffix)
+        if f.is_file():
+            return f
+    return None
+
+
+def src_closure(starts: list[Path]) -> set[Path]:
+    """The files of remotion/src/ that `starts` import, directly or not (relative imports only)."""
+    src, seen, todo = (REMOTION / "src").resolve(), set(), list(starts)
+    while todo:
+        f = todo.pop()
+        if f is None or f in seen:
+            continue
+        seen.add(f)
+        if f.suffix in (".ts", ".tsx", ".mjs"):
+            todo += [_resolve(f, m) for m in IMPORT.findall(f.read_text(encoding="utf-8", errors="ignore"))]
+    return {f for f in seen if src in f.parents}
+
+
+def build(out: Path, look: str | None = None, lite: bool = False) -> Path:
+    if lite:
+        return _build_lite(out, look)
+    looks = [look] if look in EXAMPLES else list(EXAMPLES)
+    starts = [(REMOTION / "videos" / EXAMPLES[k] / "index.tsx").resolve() for k in looks] + [(REMOTION / "src" / f).resolve() for f in ALWAYS]
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("HOW-TO.md", HOWTO)
-        for f in ("DESIGN.md", "DESIGN-iso.md", "package.json", "tsconfig.json"):
+        z.writestr("HOW-TO.md", HOWTO.format(looks="/".join(looks), design_iso=" (and `DESIGN-iso.md`, the iso rules)" if "iso" in looks else "", **_flow(look)))
+        for f in ("DESIGN.md", "package.json", "tsconfig.json") + (("DESIGN-iso.md",) if "iso" in looks else ()):
             z.write(REMOTION / f, f)
-        for root in (REMOTION / "src", REMOTION / "templates"):
-            for f in sorted(root.rglob("*")):
-                if f.is_file() and f.suffix in TEXT:
-                    z.write(f, f.relative_to(REMOTION).as_posix())
-        for look, slug in EXAMPLES.items():
+        for f in sorted(src_closure(starts)):
+            z.write(f, f.relative_to(REMOTION).as_posix())
+        for f in sorted((REMOTION / "templates").rglob("*")):
+            if f.is_file() and f.suffix in TEXT:
+                z.write(f, f.relative_to(REMOTION).as_posix())
+        for k in looks:
+            slug = EXAMPLES[k]
             for f in sorted((REMOTION / "videos" / slug).iterdir()):
                 if f.is_file() and f.suffix in TEXT:
-                    z.write(f, f"examples/{look}/{slug}/{f.name}")
+                    z.write(f, f"examples/{k}/{slug}/{f.name}")
+    return out
+
+
+def _build_lite(out: Path, look: str | None) -> Path:
+    """The small pack (a free account has few tokens): the rules summary, the API names, catalog.ts, the template and the example of ONE look. No src/ code."""
+    looks = [look] if look in EXAMPLES else list(EXAMPLES)
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("HOW-TO.md", LITE_HOWTO.format(looks="/".join(looks), design_iso="", **_flow(look)))
+        z.writestr("DESIGN-lite.md", _lite_design(look))
+        if "iso" in looks:
+            z.write(REMOTION / "DESIGN-iso.md", "DESIGN-iso.md")
+        z.write(REMOTION / "src" / "design" / "index.ts", "design-api.md")
+        z.write(REMOTION / "src" / "tokens.ts", "tokens.ts")
+        z.write(Path(__file__).with_name("pack_check.py"), "check.py")
+        z.writestr("sfx-names.md", _sfx_names())
+        z.writestr("recent-used.md", _recent_used())
+        for f in sorted((REMOTION / "templates").rglob("*")):
+            if f.is_file() and f.suffix in TEXT:
+                z.write(f, f.relative_to(REMOTION).as_posix())
+        for k in looks:
+            slug = EXAMPLES[k]
+            for f in sorted((REMOTION / "videos" / slug).iterdir()):
+                if f.is_file() and f.suffix in TEXT:
+                    z.write(f, f"examples/{k}/{slug}/{f.name}")
     return out
 
 
 def main(argv: list[str] | None = None) -> None:
-    out = Path((argv if argv is not None else sys.argv[1:] or ["klipian-motion-pack.zip"])[0])
-    print(f"{build(out)}  ({out.stat().st_size // 1024} KB)")
+    a = argv if argv is not None else sys.argv[1:]
+    out = Path(a[0] if a else "klipian-motion-pack.zip")
+    print(f"{build(out, a[1] if len(a) > 1 else None, lite='--lite' in a)}  ({out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

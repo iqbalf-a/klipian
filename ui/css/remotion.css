@@ -89,6 +89,13 @@
 .rm-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0; }
 .rm-kv dt { font-size: var(--t-12); color: var(--text-faint); }
 .rm-kv dd { overflow-wrap: anywhere; }
+.rm-maker { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--glass-border); border-radius: var(--r-s); padding: 12px 14px; margin: 4px 0 16px; }
+.rm-maker-title { font-size: var(--t-13); font-weight: 600; }
+.rm-maker-opt { display: flex; align-items: flex-start; gap: 10px; font-size: var(--t-13); cursor: pointer; }
+.rm-maker-opt > span { display: flex; flex-direction: column; gap: 2px; }
+.rm-maker-opt:has(input:checked) b { color: var(--accent); }
+.rm-maker-steps, .rm-zip-steps { list-style: decimal; margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.rm-zip { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--glass-border); border-radius: var(--r-s); padding: 12px 14px; }
 .rm-adv, .rm-fallback { display: flex; flex-direction: column; gap: 12px; }
 .rm-fallback > summary,
 .rm-adv > summary { cursor: pointer; font-size: var(--t-13); font-weight: 600; color: var(--text-muted); }
@@ -215,3 +222,5 @@ label.btn { display: inline-flex; align-items: center; cursor: pointer; }
 @media (max-width: 700px) { .rm-item-act { grid-column: 1 / -1; } }
 .rm-dur-custom { width: 84px; }
 .rm-dup { font-weight: 500; font-size: var(--t-11); color: var(--text-faint); margin-left: 6px; }
+.rm-skill { margin-top: 12px; display: grid; gap: 12px; }
+#rmHomeTabs { margin: 12px 0; }

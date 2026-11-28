@@ -11,6 +11,7 @@ from .server_json import read_json
 from . import motion as _motion
 from . import motion_import as _import
 from . import motion_pack as _pack
+from . import motion_skill as _skill
 from . import motion_studio as _studio
 from . import paths as _paths
 from . import profiles as _profiles
@@ -145,15 +146,42 @@ class MotionRoutes:
         return self._motion_reply(lambda: {"voice": _motion.import_voice(pid, data=bytes(data), name=name)})
 
     def _get_motion_pack(self):
-        """The pack for another AI (motion_pack): rules, code, template and one example per look. Built on each request, so it is never older than the checkout."""
+        """The pack for another AI (motion_pack), for the look of the video in ?id= (all four looks without one). Built on each request, so it is never older than the checkout."""
+        q = parse_qs(urlparse(self.path).query)
+        pid = (q.get("id") or [""])[0]
+
         def build():
+            look = _motion.options_of(_motion.load(pid))["look"] if pid else None
             out = _motion.motion_dir() / ".tmp" / "klipian-motion-pack.zip"
             out.parent.mkdir(parents=True, exist_ok=True)
-            return _pack.build(out)
+            return _pack.build(out, look, lite=(q.get("full") or [""])[0] != "1")        # the small pack unless ?full=1
         try:
             f = build()
+        except _motion.MotionError as exc:
+            return self._send_json({"error": exc.message}, 404 if exc.code == "not_found" else 400)
         except OSError as exc:
             return self._send_json({"error": f"could not build the pack: {exc}"}, 500)
+        return self._send_file(f, "application/zip")
+
+    def _get_motion_skill(self):
+        """The Claude skill (motion_skill): upload it once in claude.ai, then `-create 2d "topic"` there needs no brief and no pack. Built on each request."""
+        chatgpt = (parse_qs(urlparse(self.path).query).get("for") or [""])[0] == "chatgpt"
+        out = _motion.motion_dir() / ".tmp" / ("klipian-create-chatgpt.zip" if chatgpt else "klipian-create-claude.zip")
+        try:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            return self._send_file(_skill.build(out, chatgpt), "application/zip")
+        except (_motion.MotionError, OSError) as exc:
+            return self._send_json({"error": f"could not build the skill: {getattr(exc, 'message', exc)}"}, 500)
+
+    def _get_motion_voice_kit(self):
+        """voice-kit.zip for the other AI: the voice and the voice-timed story of the video in ?id=."""
+        q = parse_qs(urlparse(self.path).query)
+        try:
+            f = _motion.voice_kit((q.get("id") or [""])[0])
+        except _motion.MotionError as exc:
+            return self._send_json({"error": exc.message}, 404 if exc.code == "not_found" else 400)
+        except OSError as exc:
+            return self._send_json({"error": f"could not build the voice kit: {exc}"}, 500)
         return self._send_file(f, "application/zip")
 
     def _post_motion_zip_upload(self):
@@ -177,7 +205,9 @@ class MotionRoutes:
                         break
                     fh.write(chunk)
                     left -= len(chunk)
-            return self._motion_reply(lambda: _import.import_for_project(pid, str(tmp)))
+            force = (q.get("force") or [""])[0] == "1"                     # the person accepted the reuse rules the style check refused
+            replace = (q.get("replace") or [""])[0] == "1"                 # the person chose to overwrite an existing video folder
+            return self._motion_reply(lambda: _import.import_for_project(pid, str(tmp), force, replace))
         finally:
             tmp.unlink(missing_ok=True)
 
