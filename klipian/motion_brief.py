@@ -468,11 +468,27 @@ def _stage_steps(text: str, slug: str, stage: int, p: dict) -> str:
         sec[4] = sec[4].replace("Do: read", "Do: build every beat to the times of the voice-timed story. Read", 1)
         sec[8] = (f"8: tell the person\nIn plain words: open `/create-motion`, choose the folder `remotion/videos/{slug}` of the repository, press \"Load the story from the folder\", "
                   "press \"Match with the narration\" again (the story file changed), look at the preview, then Render.\nExpected: your reply ends with these instructions.")
+        if _m.options_of(p)["maker"] == "zip":
+            sec[8] = (f"8: hand back the zip\nDo: zip the folder `{slug}/` as `{slug}.zip` (one top folder, no other file) and give it to the person. In plain words: in `/create-motion` press \"Import the zip\" in the build step, "
+                      "press \"Match with the narration\" again (the story file changed), look at the preview, then Render.\nExpected: `{slug}.zip` exists and your reply lists what you could not check.".replace("{slug}", slug))
         keep = (1, 2, 3, 4, 5, 6, 8)
     out = [head]
     for n, k in enumerate(keep, 1):
         out.append(f"{STEP_MARK}{n}:{sec[k].split(':', 1)[1]}")
     return "\n\n".join(out)
+
+
+ZIP_NOTE = """**Zip mode: you work outside klipian's repository.** The person gave you `klipian-motion-pack.zip`: unzip it and read `HOW-TO.md` first, then `DESIGN.md` (and `DESIGN-iso.md` for the iso look) and the example of your look under `examples/`. Where this brief says `remotion/X`, read it as `X` of the pack (`src/`, `templates/`, `DESIGN.md`). You probably cannot run `npm`, a render or the checkers (there is no `node_modules` in the pack): do every step that needs only files, skip the ones that need a render or `npm`, and list each skipped check under "Not checked" in your reply. Never invent a command's output.
+"""
+
+
+def _zip_note(opts: dict, stage: int | None) -> str:
+    if opts.get("maker") != "zip":
+        return ""
+    if stage == 2:
+        return ZIP_NOTE + ("**Deliver one zip** named `{slug}.zip` with exactly one top folder `{slug}/` holding the video's files (index.tsx, story.json, meta.json, plus plan.ts, sfx.ts, set.json, words.json as the example of your look has). "
+                           "Its story.json is the voice-timed story given in step 1, unchanged. Put nothing of `src/` in it. The person imports the zip in klipian.\n\n")
+    return ZIP_NOTE + "Stage 1 delivers no zip: the story JSON and the narration texts go in your reply.\n\n"
 
 
 def _stage_note(stage: int | None) -> str:
@@ -608,7 +624,7 @@ Work in this order: 1 the rules, 2 the files you must produce, 3 the steps, then
 
 {_produce_text(slug, stage)}
 
-{_stage_note(stage)}{_steps_for(p, slug, opts, stage).replace(READ_MARK, read_text(look))}
+{_stage_note(stage)}{_zip_note(opts, stage).replace("{slug}", slug)}{_steps_for(p, slug, opts, stage).replace(READ_MARK, read_text(look))}
 
 {FALLBACK}
 

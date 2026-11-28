@@ -41,13 +41,16 @@ def _members(z: zipfile.ZipFile) -> tuple[str, dict[str, zipfile.ZipInfo]]:
     return slug, rel
 
 
-def import_zip(zip_path: str, wav: str | None = None, replace: bool = False, profile: str | None = None) -> dict:
-    """Returns {slug, id, created, voice, warnings}. Nothing is left in remotion/videos/ when a check fails."""
+def _open(zip_path: str) -> zipfile.ZipFile:
     try:
-        z = zipfile.ZipFile(zip_path)
+        return zipfile.ZipFile(zip_path)
     except (OSError, zipfile.BadZipFile) as e:
         raise motion.MotionError("zip", f"Not a readable zip: {e}") from None
-    with z:
+
+
+def check_zip(zip_path: str, replace: bool = False) -> tuple[str, list[str]]:
+    """Checks the zip and copies its folder into remotion/videos/<slug>/. Returns (slug, FLAG lines). Nothing is left there when a check fails."""
+    with _open(zip_path) as z:
         slug, rel = _members(z)
         try:
             story = json.loads(z.read(rel["story.json"]).decode("utf-8"))
@@ -59,10 +62,11 @@ def import_zip(zip_path: str, wav: str | None = None, replace: bool = False, pro
         dest = motion.videos_root() / slug
         if dest.exists() and not replace:
             raise motion.MotionError("exists", f"remotion/videos/{slug} already exists (pass --replace to overwrite it).")
-        backup = dest.with_name(f".{slug}.old")
+        backup = motion.motion_dir() / ".tmp" / f"{slug}.old"          # outside remotion/videos/, so the old copy is never taken for a video
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.rmtree(backup, ignore_errors=True)
         if dest.exists():
-            shutil.rmtree(backup, ignore_errors=True)
-            dest.rename(backup)
+            shutil.move(str(dest), str(backup))
         try:
             for name, info in rel.items():
                 out = dest / name
@@ -72,11 +76,26 @@ def import_zip(zip_path: str, wav: str | None = None, replace: bool = False, pro
         except Exception:
             shutil.rmtree(dest, ignore_errors=True)
             if backup.exists():
-                backup.rename(dest)
+                shutil.move(str(backup), str(dest))
             raise
     shutil.rmtree(backup, ignore_errors=True)
-    r = motion_register.register(slug, wav, profile)
-    return {"slug": slug, **r, "warnings": warnings}
+    return slug, warnings
+
+
+def import_zip(zip_path: str, wav: str | None = None, replace: bool = False, profile: str | None = None) -> dict:
+    """The command line: the zip becomes a NEW Motion project. Returns {slug, id, created, voice, warnings}."""
+    slug, warnings = check_zip(zip_path, replace)
+    return {"slug": slug, **motion_register.register(slug, wav, profile), "warnings": warnings}
+
+
+def import_for_project(pid: str, zip_path: str) -> dict:
+    """The page: the zip becomes the folder of THIS project (its story is loaded like "Load the story from the folder"). A folder this project already
+    took is replaced; a folder of anything else is refused. Returns take_folder's answer plus {slug, warnings}."""
+    with _open(zip_path) as z:
+        slug = _members(z)[0]
+    replace = (motion.load(pid).get("composition") or "") == slug
+    slug, warnings = check_zip(zip_path, replace)
+    return {**motion.take_folder(pid, slug), "slug": slug, "warnings": warnings}
 
 
 def _style_check(slug: str) -> list[str]:

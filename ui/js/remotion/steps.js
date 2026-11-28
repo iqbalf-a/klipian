@@ -101,6 +101,7 @@ const STORY_LABELS = [["fakta", "Fact (explain it)"], ["dongeng", "Story + fact 
 // the look of a Khusus video (B28): auto leaves the choice to Claude Code; the others force it
 // the order of a Khusus video: klipian/motion.py FLOW_CHOICES
 const FLOW_LABELS = [["picture", "Picture first"], ["voice", "Voice first"]];
+const MAKER_LABELS = [["claude-code", "Claude Code (in the klipian folder)"], ["zip", "Another AI (zip import: Claude web or any AI outside this repo)"]];
 const LOOK_LABELS = [["auto", "Automatic (chosen from the topic)"], ["iso", "2.5D isometric"], ["2d", "2D"], ["text", "Text"], ["ricks", "Ricks (3D diorama + stick cast)"]];
 
 function optionsSummary(o) {
@@ -108,7 +109,7 @@ function optionsSummary(o) {
   const music = (typeof MUSIC_LABELS !== "undefined" && MUSIC_LABELS[o.music]) || o.music;
   const apps = (o.voiceTargets || []).length;
   const look = o.look && o.look !== "auto" ? (LOOK_LABELS.find(([v]) => v === o.look) || [])[1] : "";
-  return [...(o.flow === "voice" ? ["voice first"] : []), ...(look ? [`look ${look}`] : []), o.loop ? "loop" : "no loop", o.sting ? '"Intip yuk!"' : 'no "Intip yuk!"', ...(o.direct ? ["hook straight in"] : []), ...(o.story === "dongeng" ? ["story + fact"] : []), ...(o.story === "kisah" ? ["true story"] : []), `music ${music}`, `${apps} voice app${apps === 1 ? "" : "s"}`].join(", ");
+  return [...(o.maker === "zip" ? ["another AI (zip)"] : []), ...(o.flow === "voice" ? ["voice first"] : []), ...(look ? [`look ${look}`] : []), o.loop ? "loop" : "no loop", o.sting ? '"Intip yuk!"' : 'no "Intip yuk!"', ...(o.direct ? ["hook straight in"] : []), ...(o.story === "dongeng" ? ["story + fact"] : []), ...(o.story === "kisah" ? ["true story"] : []), `music ${music}`, `${apps} voice app${apps === 1 ? "" : "s"}`].join(", ");
 }
 
 function stepSummary(id, d) {

@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import html
+import uuid
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from .server_json import read_json
 from . import motion as _motion
+from . import motion_import as _import
+from . import motion_pack as _pack
 from . import motion_studio as _studio
 from . import paths as _paths
 from . import profiles as _profiles
@@ -140,6 +143,43 @@ class MotionRoutes:
                 break
             data += chunk
         return self._motion_reply(lambda: {"voice": _motion.import_voice(pid, data=bytes(data), name=name)})
+
+    def _get_motion_pack(self):
+        """The pack for another AI (motion_pack): rules, code, template and one example per look. Built on each request, so it is never older than the checkout."""
+        def build():
+            out = _motion.motion_dir() / ".tmp" / "klipian-motion-pack.zip"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            return _pack.build(out)
+        try:
+            f = build()
+        except OSError as exc:
+            return self._send_json({"error": f"could not build the pack: {exc}"}, 500)
+        return self._send_file(f, "application/zip")
+
+    def _post_motion_zip_upload(self):
+        """The video zip of another AI as a raw body (the project's id in the query): checked, copied into remotion/videos/ and loaded as this project's story."""
+        q = parse_qs(urlparse(self.path).query)
+        pid = (q.get("id") or [""])[0]
+        try:
+            n = int(self.headers.get("Content-Length", 0))
+        except ValueError:
+            n = 0
+        if n <= 0 or n > _import.MAX_BYTES:
+            return self._motion_reply(lambda: (_ for _ in ()).throw(_motion.MotionError("zip", f"The zip must be 1 byte to {_import.MAX_BYTES // 2**20} MB.")))
+        tmp = _motion.motion_dir() / ".tmp" / f"upload-{uuid.uuid4().hex[:8]}.zip"
+        tmp.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with open(tmp, "wb") as fh:
+                left = n
+                while left > 0:
+                    chunk = self.rfile.read(min(1 << 20, left))
+                    if not chunk:
+                        break
+                    fh.write(chunk)
+                    left -= len(chunk)
+            return self._motion_reply(lambda: _import.import_for_project(pid, str(tmp)))
+        finally:
+            tmp.unlink(missing_ok=True)
 
     @read_json
     def _post_motion(self, req):

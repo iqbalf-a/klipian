@@ -253,7 +253,7 @@ def _claude_parts(name: str, mode: str = "", at_most: bool = False):
 
 
 # POSTs whose body is a file, not JSON (see Handler._guard).
-RAW_UPLOADS = {"/api/video-upload", "/api/project-asset-upload", "/api/workspace/clips/file", "/api/motion/voice-upload"}
+RAW_UPLOADS = {"/api/video-upload", "/api/project-asset-upload", "/api/workspace/clips/file", "/api/motion/voice-upload", "/api/motion/zip-upload"}
 
 
 
@@ -831,6 +831,7 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         "/api/motion/preview-file": MotionRoutes._get_motion_preview_file,
         "/api/motion/narration": MotionRoutes._get_motion_narration,
         "/api/motion/voice-file": MotionRoutes._get_motion_voice_file,
+        "/api/motion/pack": MotionRoutes._get_motion_pack,
         "/api/ytdl/status": ServiceRoutes._get_ytdl_status,
         "/api/ytdl/state": ServiceRoutes._get_ytdl_state,
         "/api/youtube/status": ServiceRoutes._get_youtube_status,
@@ -1085,6 +1086,7 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         "/api/motion/briefed": MotionRoutes._post_motion,
         "/api/motion/take-folder": MotionRoutes._post_motion,
         "/api/motion/voice-upload": MotionRoutes._post_motion_voice_upload,
+        "/api/motion/zip-upload": MotionRoutes._post_motion_zip_upload,
         "/api/ytdl/preview": ServiceRoutes._post_ytdl,
         "/api/ytdl/start": ServiceRoutes._post_ytdl,
         "/api/ytdl/cancel": ServiceRoutes._post_ytdl,

@@ -62,6 +62,8 @@ function optionsHTML(opts, id) {
     <label class="ws-field">Look ${sel("look", LOOK_LABELS)}</label>
     <video class="rm-look-img" muted loop autoplay playsinline ${opts.look && opts.look !== "auto" ? `src="/ui/img/looks/${opts.look}.mp4"` : "hidden"}></video>
     <span class="rm-hint">Automatic: Claude Code picks the look from the topic.</span>
+    <label class="ws-field">Who builds the video ${sel("maker", MAKER_LABELS)}</label>
+    <span class="rm-hint">Another AI: klipian gives you a pack (zip) and a brief, an AI outside this repo writes the narration, you make the voice, the AI builds the picture and hands back a zip that klipian imports. Always voice first.</span>
     <label class="ws-field">Order ${sel("flow", FLOW_LABELS)}</label>
     <span class="rm-hint">Picture first: Claude Code builds the story and the picture, then you add the voice. Voice first: the story text, then the voice, then the picture is built to the voice. Change it only before the voice is made.</span>
     <label class="ws-field">Story ${sel("story", STORY_LABELS)}</label>
@@ -90,6 +92,13 @@ document.addEventListener("change", (e) => {
   if (img.hidden) img.pause(); else { img.src = `/ui/img/looks/${e.target.value}.mp4`; img.title = `Sample: ${e.target.selectedOptions[0].text}`; img.play().catch(() => {}); }
 });
 
+// another AI builds the video outside this repo: its story and voice always come first
+document.addEventListener("change", (e) => {
+  if (!e.target.matches || !e.target.matches('select[data-opt="maker"]') || e.target.value !== "zip") return;
+  const flow = e.target.closest(".rm-group")?.querySelector('[data-opt="flow"]');
+  if (flow) flow.value = "voice";
+});
+
 // at least one app stays checked: unchecking the last one is undone, with the reason
 document.addEventListener("change", (e) => {
   if (!e.target.matches || !e.target.matches("[data-opt-app]")) return;
@@ -103,14 +112,14 @@ document.addEventListener("change", (e) => {
 function bodyBrief(d) {
   return `
     <p>One file that stands alone: the task, the structure for ${d.duration} s, the channel and fact rules, the catalogue of things that can be rendered, and the answer format.</p>
-    <p class="rm-hint">Paste the brief into Claude Code opened in the klipian folder (or download it and give the file's path). It searches the web itself. No API key.</p>
+    <p class="rm-hint">${isZip(d) ? "Paste the brief into the AI you chose (Claude web or any AI that can read a zip and search the web). No API key." : "Paste the brief into Claude Code opened in the klipian folder (or download it and give the file's path). It searches the web itself. No API key."}</p>
     <div class="rm-actions">
       <button class="btn main" id="rmCopyBrief" data-act="rmCopyBrief" type="button">Copy the full brief</button>
       <button class="btn" id="rmDownBrief" data-act="rmDownBrief" type="button">Download the brief</button>
       <span class="rm-err" id="rmBriefErr" role="alert"></span>
     </div>
-    <div class="rm-short" id="rmShort">${shortHTML(briefCache.get(`${d.id}:main`))}</div>
-    <p class="rm-hint">The full brief: paste it into any AI. The -create command: paste it into Claude Code (local in the klipian folder, or a cloud session); it builds the video and saves it on main. Then git pull and go on to step 3.</p>
+    ${isZip(d) ? zipPackHTML(d, 1) : `<div class="rm-short" id="rmShort">${shortHTML(briefCache.get(`${d.id}:main`))}</div>
+    <p class="rm-hint">The full brief: paste it into any AI. The -create command: paste it into Claude Code (local in the klipian folder, or a cloud session); it builds the video and saves it on main. Then git pull and go on to step 3.</p>`}
     <details class="rm-adv">
       <summary>Change the video options</summary>
       ${optionsHTML(d.options || {}, "rmOptsProject")}
@@ -124,13 +133,13 @@ function bodyBuild(d) {
   const ready = d.voice && d.voice.aligned;
   if (!ready) return `<p class="rm-hint">The picture is built after the voice: make the voice in the step before this one and match it, and this step gives the build brief.</p>`;
   return `
-    <p>The voice is matched, so Claude Code now builds the picture to it. Copy the build brief into Claude Code opened in the klipian folder.</p>
+    ${isZip(d) ? zipPackHTML(d, 2) : `<p>The voice is matched, so Claude Code now builds the picture to it. Copy the build brief into Claude Code opened in the klipian folder.</p>`}
     <div class="rm-actions">
       <button class="btn main" id="rmCopyBuild" data-act="rmCopyBuild" type="button">Copy the build brief</button>
       <button class="btn" id="rmDownBuild" data-act="rmDownBuild" type="button">Download the build brief</button>
       <span class="rm-err" id="rmBriefErr" role="alert"></span>
     </div>
-    <p class="rm-hint">When Claude Code is done: choose the folder it made, load the story, then match the voice again (the story file changed).</p>
+    <p class="rm-hint">${isZip(d) ? "When the AI hands back the zip: import it below, then match the voice again (the story file changed)." : "When Claude Code is done: choose the folder it made, load the story, then match the voice again (the story file changed)."}</p>
     ${bodyStory(d)}`;
 }
 
@@ -200,6 +209,7 @@ async function downloadBrief(kind) {
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 function bodyStory(d) {
+  if (isZip(d)) return zipImportHTML(d) + (d.story ? storyboardHTML(d) : "");
   const f = d.folder || { slug: "", path: "", state: "not-chosen" };
   const picked = f.slug || "";
   const taken = f.state === "loaded";
@@ -432,3 +442,52 @@ async function startPreview() {
   drawSteps();
   startPoll();
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// the zip route: another AI outside this repo (option "maker" = zip). Stage 1: the pack and the brief go to the AI, its story text comes back (step "answer");
+// stage 2: the pack and the build brief go to it again and a video zip comes back, imported here.
+// ---------------------------------------------------------------------------------------------------------------------------------------
+
+const isZip = (d) => !!d && d.kind === "custom" && !!d.options && d.options.maker === "zip";
+
+function zipPackHTML(d, stage) {
+  const what = stage === 1
+    ? "Give the AI the pack (once, as project files) and the brief. It writes the story and the narration text; paste its answer in the next step."
+    : "The voice is matched. Give the AI the pack again (a new chat does not have it) and the build brief. It builds the picture to the voice and hands back <code>&lt;slug&gt;.zip</code>.";
+  return `<div class="rm-zip">
+    <p>${what}</p>
+    <div class="rm-actions"><a class="btn main" href="${API}/pack" download="klipian-motion-pack.zip">Download the pack (zip)</a></div>
+    <p class="rm-hint">The pack holds the rules, the code the videos import, the template and one approved example per look (iso, 2d, text, ricks), so the AI copies the channel's style. The -create command is not used on this route.</p>
+  </div>`;
+}
+
+function zipImportHTML(d) {
+  const f = d.folder || { slug: "", state: "not-chosen" };
+  return `<div class="rm-zip">
+    <p>Import the zip the AI handed back. klipian checks it (the story, the imports, the style rules) before it keeps anything.</p>
+    <div class="rm-actions"><span class="rm-chip" data-state="${esc(folderChip(f.state))}">${esc(folderLabel(f.state))}</span>
+      <label class="btn main" for="rmZipFile">${f.state === "loaded" ? "Import the zip again…" : "Import the zip…"}</label><input id="rmZipFile" type="file" accept=".zip,application/zip" hidden></div>
+    <div class="rm-result" id="rmTakeResult"></div>
+  </div>`;
+}
+
+async function uploadZip(e) {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file || !CUR) return;
+  const out = byId("rmTakeResult");
+  if (out) out.textContent = "Checking the zip…";
+  const r = await fetch(`${API}/zip-upload?id=${encodeURIComponent(CUR.id)}`, { method: "POST", body: file });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) { if (out) out.textContent = j.error || "Could not import the zip."; return; }
+  if (j.ok === false) {
+    if (out) out.innerHTML = `<b>The story was not saved</b> (${j.errors.length} problem${j.errors.length === 1 ? "" : "s"})${errorsHTML(j.errors)}
+      <div class="rm-hint">Send the problems back to the AI, ask for a new zip, then import it again.</div>`;
+    return;
+  }
+  toast(`Imported ${j.slug}.${(j.warnings || []).length ? ` ${j.warnings.length} style flag(s): see below.` : ""}`);
+  await refresh();
+  const box = byId("rmTakeResult");
+  if (box && (j.warnings || []).length) box.innerHTML = `<b>Style flags</b><ul>${j.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>`;
+}
+document.addEventListener("change", (e) => { if (e.target.id === "rmZipFile") uploadZip(e); });

@@ -243,12 +243,13 @@ def next_step(f: dict) -> dict:
     Picture first (Khusus): the folder Claude Code made gives the story, the voice comes after. Voice first: the story is pasted as text, the voice is made
     and matched, and only then Claude Code builds the folder (to the voice) and its story is loaded."""
     voice_first = bool(f.get("custom")) and f.get("flow") == "voice"
+    zip_route = f.get("maker") == "zip"                                 # another AI builds it outside this repo: it hands back a zip
 
     def folder_step() -> dict | None:
         state = f.get("folder")
         if state in (None, "not-chosen"):
             if voice_first:
-                return {"key": "folder", "text": "Copy the build brief into Claude Code, then choose the folder it made", "action": "brief"}
+                return {"key": "folder", "text": "Copy the build brief into the other AI, then import the zip it hands back" if zip_route else "Copy the build brief into Claude Code, then choose the folder it made", "action": "brief"}
             if f.get("story"):                                          # the story was pasted by an agent that could not make the folder (the fallback)
                 return {"key": "folder", "text": "The video is not made yet: open the brief in a Claude Code session that can run commands, then choose the folder it made", "action": "brief"}
             return {"key": "folder", "text": "Copy the brief into Claude Code, then choose the folder it made", "action": "brief"}
@@ -264,8 +265,8 @@ def next_step(f: dict) -> dict:
             return step
     if not f.get("story"):
         if not f.get("briefed"):
-            return {"key": "brief", "text": "Salin brief ke Claude Code", "action": "brief"}
-        return {"key": "paste", "text": "Paste the answer from Claude Code", "action": "paste"}
+            return {"key": "brief", "text": "Salin brief ke AI lain" if zip_route else "Salin brief ke Claude Code", "action": "brief"}
+        return {"key": "paste", "text": "Paste the answer from the other AI" if zip_route else "Paste the answer from Claude Code", "action": "paste"}
     if f.get("rejected"):
         return {"key": "fix", "text": f"Fix the {f['rejected']} rejected claim(s)", "action": "facts"}
     if f.get("pending"):
@@ -481,7 +482,7 @@ def _gather(pid: str, p: dict, deep: bool = True) -> dict:
     f = {"story": story is not None, "pending": sum(1 for x in facts if x.get("status") not in ("checked", "rejected")),
          "rejected": sum(1 for x in facts if x.get("status") == "rejected"), "title": bool(p.get("title")), "custom": kind_of(p) == "custom",
          "folder": folder["state"] if folder else None, "composition": bool(p.get("composition")), "slug": _slug(p.get("topic", ""))[:39],
-         "flow": options_of(p)["flow"], "voice": bool(voice and voice.get("name")), "aligned": bool(voice and voice.get("aligned")), "voiceStale": bool(voice and voice.get("stale")),
+         "flow": options_of(p)["flow"], "maker": options_of(p)["maker"], "voice": bool(voice and voice.get("name")), "aligned": bool(voice and voice.get("aligned")), "voiceStale": bool(voice and voice.get("stale")),
          "render": "none" if not render_now else "current" if render_now["current"] else "stale", "gate": problems,
          "briefed": bool(p.get("briefAt")), "storyPath": str(project_dir(pid) / "story.json"),
          "stills": "none" if not stills.get("files") else "stale" if stills.get("stale") else "ok",
@@ -1319,7 +1320,10 @@ STORY_KINDS = {"fakta": "Fact (explain it)", "dongeng": "Story + fact (a made-up
 # then the voice, then the picture is built to the voice (ricks always was made like that, B46)
 FLOW_CHOICES = {"picture": "Picture first (Claude Code builds the story and the picture, then you add the voice)",
                 "voice": "Voice first (story text, then the voice, then Claude Code builds the picture to the voice)"}
-DEFAULT_OPTIONS = {"loop": True, "sting": True, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "auto", "flow": "picture"}
+# who builds a Khusus video: Claude Code in this checkout, or another AI outside it (Claude web ...) that is given the pack zip and hands a video zip back (motion_import);
+# the zip route is always voice first: the AI writes the narration, the person makes the voice, then the AI builds the picture to it
+MAKER_CHOICES = {"claude-code": "Claude Code (in the klipian folder)", "zip": "Another AI (zip import: the AI works outside this repo)"}
+DEFAULT_OPTIONS = {"loop": True, "sting": True, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "auto", "flow": "picture", "maker": "claude-code"}
 
 
 # the words that make a topic a technology topic (PLAN P28-R phase 4): its default bed is a technology bed, any other topic gets the cheerful one
@@ -1372,7 +1376,7 @@ def normalize_options(raw) -> dict:
         out["voiceTargetFirst"] = out["voiceTargets"][0]
     if "music" not in raw:
         out["music"] = LEGACY_MUSIC                              # a project saved before the choice keeps its bed: calm
-    for key, choices in (("music", MUSIC_TRACKS), ("kind", KINDS), ("look", LOOK_CHOICES), ("story", STORY_KINDS), ("flow", FLOW_CHOICES)):
+    for key, choices in (("music", MUSIC_TRACKS), ("kind", KINDS), ("look", LOOK_CHOICES), ("story", STORY_KINDS), ("flow", FLOW_CHOICES), ("maker", MAKER_CHOICES)):
         if key in raw:
             if key == "music" and raw[key] == "auto":                     # "sesuai topik" is resolved when the video is made (create); here it is the default
                 out[key] = DEFAULT_OPTIONS["music"]
@@ -1380,6 +1384,8 @@ def normalize_options(raw) -> dict:
             if raw[key] not in choices:
                 raise MotionError("options", f"{key}: choose one of {', '.join(choices)}.")
             out[key] = raw[key]
+    if out["maker"] == "zip":
+        out["flow"] = "voice"                                            # the other AI never sees this repo: its story and voice come first
     return out
 
 
