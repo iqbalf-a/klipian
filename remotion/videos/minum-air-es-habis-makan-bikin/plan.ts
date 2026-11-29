@@ -1,6 +1,6 @@
 /* Minum air es habis makan bikin gemuk? — the timing and the camera of this video (pure: no React). Look 2d (B28), dongeng (B47), 100 s (B74: the voice decides the real length).
    The story: Bu Sumi's warung bans iced tea after a meal; her nephew Dimas bets it is only water; a month of weigh-ins shows the sweet HOT tea drinker gaining and the iced-water
-   drinker not; the sugar jar is the cause. Places (B73): only the warung and its wall. The hook is a plain yellow frame with a ban ring round a glass; the ring and the glass fly onto the sign
+   drinker not; the sugar jar is the cause. Places (B73, B75): three, side by side in one world: the warung (x 0), the tea counter (PLACE.tea) and the inside of the belly (PLACE.belly); the camera whips between them at 54 s, 69 s and 80 s. The hook is a plain yellow frame with a ban ring round a glass; the ring and the glass fly onto the sign
    board of the warung wall as the camera comes out (B44) and fly back for the loop (B41).
    Every number here is read by index.tsx and sfx.ts so the picture and the sound agree.
    // signature-moment: sains | the slash jumps to the sugar jar */
@@ -26,10 +26,15 @@ export const FY = 1500;
 export const CAST = { sumi: { x: 300, u: 108 }, joko: { x: 600, u: 108 }, tari: { x: 1010, u: 104 }, dimas: { x: 830, u: 86 } };
 export const DIMAS_X: Key[] = [{ t: 0, v: 1340 }, { t: 17.0, v: 1340 }, { t: 19.8, v: CAST.dimas.x }, { t: 100, v: CAST.dimas.x }];
 
+/** B75: three places side by side in one world. The warung is at x 0; the tea counter and the inside of the belly sit further right and the camera whips (pans) to them and back. */
+export const PLACE = { tea: 2600, belly: 5400 };
+/** The belly place: the iced water pours at `pour`, three ice cubes fall (`ice`), melt from `melt`, and the snowflake with its slash pops at `snow`. */
+export const WATER = { pour: 70.6, ice: [70.9, 71.3, 71.7], melt: 72.6, snow: 76.4 };
+
 /** The camera (a push or a pan inside the warung, per beat; the feet always stay above the caption band). */
-export const ZOOM: Key[] = [{ t: 0, v: 1 }, { t: 4.6, v: 1 }, { t: 6.5, v: 1.2 }, { t: 15, v: 1.2 }, { t: 18, v: 1.15 }, { t: 40, v: 1.15 }, { t: 48, v: 1.25 }, { t: 54, v: 1.25 }, { t: 56.5, v: 1.3 }, { t: 69, v: 1.3 }, { t: 71, v: 1.2 }, { t: 83, v: 1.2 }, { t: 85, v: 1.1 }, { t: 94, v: 1.1 }, { t: 97, v: 1 }, { t: 100, v: 1 }];
-export const CX: Key[] = [{ t: 0, v: 540 }, { t: 4.6, v: 540 }, { t: 6.5, v: 420 }, { t: 15, v: 420 }, { t: 18, v: 700 }, { t: 54, v: 700 }, { t: 56.5, v: 720 }, { t: 69, v: 720 }, { t: 71, v: 400 }, { t: 83, v: 400 }, { t: 85, v: 560 }, { t: 94, v: 560 }, { t: 97, v: 540 }, { t: 100, v: 540 }];
-export const CY: Key[] = [{ t: 0, v: 960 }, { t: 4.6, v: 960 }, { t: 6.5, v: 1070 }, { t: 15, v: 1070 }, { t: 18, v: 1050 }, { t: 40, v: 1050 }, { t: 48, v: 1085 }, { t: 54, v: 1085 }, { t: 56.5, v: 1100 }, { t: 69, v: 1100 }, { t: 71, v: 1070 }, { t: 83, v: 1070 }, { t: 85, v: 1020 }, { t: 94, v: 1020 }, { t: 97, v: 960 }, { t: 100, v: 960 }];
+export const ZOOM: Key[] = [{ t: 0, v: 1 }, { t: 4.6, v: 1 }, { t: 6.5, v: 1.2 }, { t: 15, v: 1.2 }, { t: 18, v: 1.15 }, { t: 40, v: 1.15 }, { t: 48, v: 1.25 }, { t: 53.6, v: 1.25 }, { t: 54.8, v: 1 }, { t: 70.2, v: 1 }, { t: 79.4, v: 1 }, { t: 80.9, v: 1.2 }, { t: 83, v: 1.2 }, { t: 85, v: 1.1 }, { t: 94, v: 1.1 }, { t: 97, v: 1 }, { t: 100, v: 1 }];
+export const CX: Key[] = [{ t: 0, v: 540 }, { t: 4.6, v: 540 }, { t: 6.5, v: 420 }, { t: 15, v: 420 }, { t: 18, v: 700 }, { t: 53.6, v: 700 }, { t: 54.8, v: PLACE.tea + 540 }, { t: 69.0, v: PLACE.tea + 540 }, { t: 70.2, v: PLACE.belly + 540 }, { t: 79.4, v: PLACE.belly + 540 }, { t: 80.9, v: 400 }, { t: 83, v: 400 }, { t: 85, v: 560 }, { t: 94, v: 560 }, { t: 97, v: 540 }, { t: 100, v: 540 }];
+export const CY: Key[] = [{ t: 0, v: 960 }, { t: 4.6, v: 960 }, { t: 6.5, v: 1070 }, { t: 15, v: 1070 }, { t: 18, v: 1050 }, { t: 40, v: 1050 }, { t: 48, v: 1085 }, { t: 53.6, v: 1085 }, { t: 54.8, v: 960 }, { t: 79.4, v: 960 }, { t: 80.9, v: 1070 }, { t: 83, v: 1070 }, { t: 85, v: 1020 }, { t: 94, v: 1020 }, { t: 97, v: 960 }, { t: 100, v: 960 }];
 export const camAt = (t: number) => ({ z: through(ZOOM, t), x: through(CX, t), y: through(CY, t) });
 
 /** 1 = the plain yellow hook frame (the ban ring is big), 0 = the warung. It comes back for the loop. */

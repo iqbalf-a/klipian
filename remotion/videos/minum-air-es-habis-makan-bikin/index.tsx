@@ -11,7 +11,9 @@ import {
   YELLOW_D, clamp01, springAt, type SceneProps, type StoryT,
 } from "../../src/design/index.ts";
 import storyJson from "./story.json";
-import { BOARD, BUBBLES, CARDS, CAST, CUBES, DIMAS_X, FY, MORE_GLASSES, ambTime, camAt, heroPose, hookAt, slashAt, through } from "./plan.ts";
+import { BOARD, BUBBLES, CARDS, CAST, CUBES, DIMAS_X, FY, MORE_GLASSES, PLACE, ambTime, camAt, heroPose, hookAt, slashAt, through } from "./plan.ts";
+import { Tumbler, Jar } from "./things.tsx";
+import { PlaceC, PlaceTea } from "./places.tsx";
 import { StingMark } from "../../src/components/StingMark.tsx";
 
 export const story = storyJson as unknown as StoryT;
@@ -21,39 +23,6 @@ const KICKER: Record<string, string> = { aturan: "LARANGAN", ragu: "KERAGUAN", p
 const bold = (w = 700) => ({ fontFamily: `"${FONT_BOLD}", sans-serif`, fontWeight: w }) as const;
 const win = (t: number, a: number, b: number, f = 0.3) => clamp01((t - a) / f) * (1 - clamp01((t - b) / f));
 const pop = (now: number, a: number) => Math.max(0, springAt(now, a, true));
-
-/* ---------- small things: a glass, ice, a jar, steam ---------- */
-type TumblerKind = "hot" | "ice" | "water";
-/** A tumbler about 0.55 u high with its base at (0,0); `s` scales it. Hot tea steams, iced tea and water carry ice cubes. */
-const Tumbler: React.FC<{ kind: TumblerKind; s: number; amb: number; tea?: boolean }> = ({ kind, s, amb, tea = true }) => {
-  const liquid = kind === "water" ? STEAM : COFFEE_LIGHT, body = "M -32 0 L 32 0 L 40 -100 L -40 -100 Z", fill = "M -30 -6 L 30 -6 L 37 -82 L -37 -82 Z";
-  return (
-    <g transform={`scale(${s})`}>
-      <path d={body} fill={STEAM} opacity={0.6} />
-      {tea && <path d={fill} fill={liquid} />}
-      {tea && <path d={fill} fill={BLACK} opacity={0.08} transform="translate(8 0)" />}
-      {kind !== "hot" && tea && [[-14, -66, 12], [10, -74, -8], [-2, -40, 20]].map(([x, y, r], i) => {
-        const dy = 4 * Math.sin(amb * TAU * 20 + i * 2);
-        return <g key={i} transform={`translate(${x} ${y + dy}) rotate(${r})`}><rect x={-14} y={-14} width={28} height={28} rx={5} fill={WHITE} opacity={0.9} /><rect x={-14} y={-14} width={28} height={10} rx={5} fill={STEAM} opacity={0.5} /></g>;
-      })}
-      <path d="M -26 -4 L -32 -96" stroke={WHITE} strokeWidth={6} strokeLinecap="round" opacity={0.7} />
-      {kind === "hot" && [-14, 4, 22].map((x, i) => {
-        const k = (amb * 20 + i / 3) % 1;
-        return <path key={i} d={`M ${x} ${-104 - 40 * k} q 8 -14 0 -26 t 0 -26`} stroke={WHITE} strokeWidth={6} strokeLinecap="round" fill="none" opacity={(1 - k) * 0.8} />;
-      })}
-    </g>
-  );
-};
-const Jar: React.FC<{ s: number }> = ({ s }) => (
-  <g transform={`scale(${s})`}>
-    <rect x={-46} y={-100} width={92} height={100} rx={18} fill={WHITE} opacity={0.6} />
-    <rect x={-40} y={-80} width={80} height={74} rx={12} fill={WHITE} />
-    {[[-22, -26], [4, -30], [22, -18], [-6, -52], [18, -56], [-24, -58]].map(([x, y], i) => <rect key={i} x={x - 8} y={y - 8} width={16} height={16} rx={3} fill={G4} />)}
-    <rect x={-48} y={-118} width={96} height={22} rx={8} fill={G2} />
-    <rect x={-48} y={-118} width={96} height={8} rx={4} fill={G3} opacity={0.7} />
-    <path d="M -34 -8 L -34 -72" stroke={WHITE} strokeWidth={6} strokeLinecap="round" opacity={0.6} />
-  </g>
-);
 
 /** The ban ring round the glass (hook hero): a red ring and a slash in units where the ring has radius 100. */
 const Ban: React.FC = () => (
@@ -73,16 +42,16 @@ const Gedek: React.FC = () => (
         <rect y={30} width={64} height={4} fill={BLACK} opacity={0.08} />
       </pattern>
     </defs>
-    <rect x={-500} y={0} width={2200} height={640} fill={PLASTER} />
-    <rect x={-500} y={0} width={2200} height={120} fill={SKIN_B} opacity={0.35} />
-    <rect x={-500} y={618} width={2200} height={26} fill={COFFEE_LIGHT} />
-    <rect x={-500} y={644} width={2200} height={FY - 644} fill={PLASTER} />
-    <rect x={-500} y={644} width={2200} height={FY - 644} fill="url(#gedek)" />
-    <rect x={-500} y={644} width={2200} height={FY - 644} fill={SKIN_B} opacity={0.2} />
+    <rect x={-500} y={0} width={2700} height={640} fill={PLASTER} />
+    <rect x={-500} y={0} width={2700} height={120} fill={SKIN_B} opacity={0.35} />
+    <rect x={-500} y={618} width={2700} height={26} fill={COFFEE_LIGHT} />
+    <rect x={-500} y={644} width={2700} height={FY - 644} fill={PLASTER} />
+    <rect x={-500} y={644} width={2700} height={FY - 644} fill="url(#gedek)" />
+    <rect x={-500} y={644} width={2700} height={FY - 644} fill={SKIN_B} opacity={0.2} />
     {[0, 1, 2, 3].map((i) => <rect key={i} x={30 + i * 560 - 14} y={644} width={28} height={FY - 644} fill={COFFEE} opacity={0.85} />)}
-    <rect x={-500} y={FY - 30} width={2200} height={30} fill={COFFEE} />
-    <rect x={-500} y={FY} width={2200} height={H - FY + 200} fill={FLOOR} />
-    <rect x={-500} y={FY} width={2200} height={26} fill={G3} opacity={0.55} />
+    <rect x={-500} y={FY - 30} width={2700} height={30} fill={COFFEE} />
+    <rect x={-500} y={FY} width={2700} height={H - FY + 200} fill={FLOOR} />
+    <rect x={-500} y={FY} width={2700} height={26} fill={G3} opacity={0.55} />
     {[-300, 80, 460, 840, 1220].map((x) => <rect key={x} x={x} y={FY + 90} width={300} height={8} fill={G3} opacity={0.45} />)}
   </g>
 );
@@ -361,6 +330,8 @@ const Scene = (props: SceneProps) => {
           hand={(now >= 19.6 && now < 55.4) ? () => <Phone u={CAST.dimas.u} /> : dimasGlass ? () => <g transform={`translate(0 ${0.1 * CAST.dimas.u})`}><Tumbler kind="hot" s={CAST.dimas.u / 120} amb={amb} /></g> : now >= 86 && now < 96 ? () => <Tumbler kind="ice" s={CAST.dimas.u / 150} amb={amb} /> : undefined} />
         <Bubble x={dx - 40} y={1085} text="Bu, es itu cuma air biasa!" a={BUBBLES.dimas.a} b={BUBBLES.dimas.b} now={now} tail={-10} />
         <Bubble x={CAST.sumi.x + 90} y={1060} text="Buktikan dulu!" a={BUBBLES.sumi.a} b={BUBBLES.sumi.b} now={now} tail={-40} />
+        {now > 52 && now < 82 && <g transform={`translate(${PLACE.tea} 0)`}><PlaceTea now={now} amb={amb} /></g>}
+        {now > 68.6 && now < 82 && <g transform={`translate(${PLACE.belly} 0)`}><PlaceC now={now} amb={amb} /></g>}
         <rect x={-3000} y={-3000} width={7000} height={7000} fill={YELLOW} opacity={hook} />
         {/* the hero: a glass of iced tea and the ban ring round it; both fly onto the sign board, the ring later jumps to the sugar jar */}
         <g transform={`translate(${hp.glass.x} ${hp.glass.y}) scale(${hp.glass.s})`}><g transform="translate(0 55)"><Tumbler kind="ice" s={1.1} amb={amb} /></g></g>

@@ -1,13 +1,13 @@
 /* The sound of "Minum air es habis makan bikin gemuk?" (100 s), written by hand against the scenes: a sound on the frame of every headline, bubble, card, board number, sugar cube and the ring
    that jumps to the jar. Names only from the locked catalog (src/catalog.ts).
    B60: the free pool is nearly empty: the 10 most recent videos use 211 of the 216 names, so only wind-gust, error-buzz, brick-click-lo, brick-clack-hi and quindar-tone are free. Every
-   name here is one of them (plus the two channel jingles); no name has more than a quarter of the events. ian: the pool needs new catalog sounds (B60 c); this file is rewritten against them.
+   name here is one of them (plus the two channel jingles); the whips between the three places (B75) are wind-gust; no name has more than a quarter of the events. ian: the pool needs new catalog sounds (B60 c); this file is rewritten against them.
    B71 a: no event in the 0.5 s before the turn (the "sains" beat starts at 69.0) and the first sound after it (brick-clack-hi, volume 1) is the strongest of the video. */
 import type { SfxEvent } from "../../src/sfx.ts";
 import type { SfxName } from "../../src/catalog.ts";
 import type { StoryT } from "../../src/schema.ts";
 import { FPS } from "../../src/timeline.ts";
-import { BOARD, BUBBLES, CARDS, CUBES, MORE_GLASSES, makePlan } from "./plan.ts";
+import { BOARD, BUBBLES, CARDS, CUBES, MORE_GLASSES, WATER, makePlan } from "./plan.ts";
 
 export const music = { track: "bed-march", level: 0.8 } as const;
 
@@ -63,27 +63,28 @@ export function sfx(story: StoryT): SfxEvent[] {
   add(CARDS.tari.a + 0.05, CK, "the second card", 0.5);
   add(49.0, Q, "Dimas cheers", 0.3);
   add(51.0, CL, "Bu Sumi stares", 0.35);
-  add(53.0, WG, "the camera pulls toward the sugar jar", 0.35);
+  add(54.0, WG, "the camera whips to the tea counter", 0.45);
   // gula: counting the sugar
   add(S[6] + 0.05, Q, "headline of gula", 0.35);
-  add(56.0, WG, "the camera pushes in", 0.45);
-  add(57.5, CL, "Dimas lifts the hot glass", 0.4);
+    add(56.2, CL, "the arm with the spoon comes in", 0.4);
   add(CARDS.gula.a + 0.02, CK, "the sugar card", 0.5);
   add(CUBES[0], CL, "cube one", 0.4);
   add(CUBES[1], CL, "cube two", 0.4);
   add(CUBES[2], CL, "cube three", 0.4);
   add(MORE_GLASSES, CK, "three glasses a day", 0.5);
   add(64.6, Q, "the sum sinks in", 0.3);
-  add(66.0, EB, "Bu Sumi stares at the jar", 0.22);
+  add(66.0, EB, "the sugar sinks in", 0.22);
   add(67.3, CL, "the jar on the table", 0.3);
   // sains: the turn; nothing in 68.5 to 69.0
   add(S[7] + 0.05, CK, "the turn: headline of sains, the strongest sound", 1.0);
   add(CARDS.nol.a + 0.02, Q, "the card: zero calories", 0.5);
-  add(72.0, WG, "the camera eases to the sign", 0.4);
+  add(69.4, WG, "the camera whips into the belly", 0.4);
+  add(WATER.pour, CL, "the iced water pours in", 0.4);
+  add(WATER.ice[1], CL, "ice drops into the stomach", 0.35);
   add(CARDS.suhu.a + 0.02, CL, "the card: 37 degrees", 0.45);
-  add(76.5, CK, "the fat stays soft", 0.4);
+  add(WATER.snow, CK, "the fat stays soft: the snowflake is banned", 0.45);
   add(78.2, CL, "a drop of tea", 0.35);
-  add(80.0, Q, "the card goes", 0.35);
+  add(79.6, WG, "the camera whips back to the warung", 0.4);
   add(CARDS.kalori.a + 0.02, CK, "the card: too many calories", 0.5);
   add(81.6, WG, "the ban ring lifts off the glass", 0.55);
   add(82.5, CK, "the ring lands on the sugar jar", 0.7);
