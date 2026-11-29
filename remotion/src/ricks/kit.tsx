@@ -157,6 +157,8 @@ export type Outfit = {
   /** more of the face (ian, 2026-11-25: a face is an asset too, B61): eyebrows, freckles, a mole, wrinkles, eye bags, a small chin beard */
   /** the clothes (ian, 2026-11-25, B62: the channel's people wear very different things, not one shirt in another colour): the garment, a scarf, a belt, a tie, a badge, a chest pocket, and for a woman lashes and lips */
   garment?: "shirt" | "vest" | "dress" | "apron" | "jacket" | "uniform" | "guard" | "prisoner" | "chef"; chain?: boolean; radio?: boolean; shades?: boolean; grill?: boolean; scarf?: string; belt?: string; tie?: string; badge?: boolean; pocket?: boolean; lashes?: boolean; lips?: boolean;
+  /** ian 2026-11-29 (the Ricks channel): the head is a shape per person, not one circle, and the torso a build per person */
+  head?: "round" | "wide" | "tall" | "egg" | "big" | "small"; build?: "thin" | "barrel" | "pear";
   brows?: "thick" | "arched" | "bushy"; freckles?: boolean; mole?: boolean; wrinkles?: boolean; eyebags?: boolean; goatee?: boolean;
 };
 
@@ -179,6 +181,8 @@ const torso = (c: CanvasRenderingContext2D, bx: number) => {
   c.beginPath(); c.moveTo(214, 418); c.quadraticCurveTo(bx + 4, 420, bx - 4, 520); c.quadraticCurveTo(bx - 16, 640, bx + 14, 714); c.quadraticCurveTo(256, 748, ex - 14, 714);
   c.quadraticCurveTo(ex + 16, 640, ex + 4, 520); c.quadraticCurveTo(ex - 4, 420, 298, 418); c.closePath();
 };
+/** head scale [x, y, shift down in px]: a wide, a tall, an egg (narrow on top is the tall one with a shift), a big and a small head */
+const HEAD_SCALE = { round: [1, 1, 0], wide: [1.14, 0.92, 8], tall: [0.88, 1.12, -10], egg: [0.94, 1.08, -4], big: [1.12, 1.12, -14], small: [0.9, 0.9, 12] } as const;
 export function drawStick(c: CanvasRenderingContext2D, expr: Expr, arms: Arms, blink: boolean, wob: number, outfit: Outfit, m: Motion = {}) {
   c.clearRect(0, 0, 512, 1024);
   c.lineCap = c.lineJoin = "round";
@@ -209,7 +213,7 @@ export function drawStick(c: CanvasRenderingContext2D, expr: Expr, arms: Arms, b
   else { const as = m.step ? sw * 46 : 0; c.moveTo(190, 470); c.lineTo(140 - as * 0.6, 640); c.lineTo(150 - as, 700 - Math.abs(as) * 0.3); c.moveTo(322, 470); c.lineTo(372 + as * 0.6, 640); c.lineTo(362 + as, 700 - Math.abs(as) * 0.3); }   // walking: the arms swing against the legs
   c.stroke();
   }
-  const bx = outfit.body === "wide" ? 156 : 180, bw = 512 - 2 * bx;
+  const bx = outfit.build === "thin" ? 198 : outfit.build === "barrel" ? 136 : outfit.build === "pear" ? 168 : outfit.body === "wide" ? 156 : 180, bw = 512 - 2 * bx;
   c.save(); torso(c, bx); c.clip();
   c.fillStyle = outfit.shirt; c.fillRect(bx - 10, 410, bw + 20, 320);
   c.fillStyle = outfit.stripe;
@@ -265,6 +269,7 @@ export function drawStick(c: CanvasRenderingContext2D, expr: Expr, arms: Arms, b
     c.stroke();
   }
   c.save(); c.translate(256, 410 + (m.nod ?? 0)); c.rotate(m.tilt ?? 0); c.translate(-256, -410);   // the head tilts and nods on its neck
+  { const hs = HEAD_SCALE[outfit.head ?? "round"]; c.translate(256, 260 + hs[2]); c.scale(hs[0], hs[1]); c.translate(-256, -260); }   // the head shape (hair, hat and face scale with it)
   if (outfit.hair === "long") {   // the back of a bob: a rounded mass behind the head down to the jaw line, so the hair hugs the head
     c.fillStyle = outfit.hairColor ?? INK; c.lineWidth = 12; c.beginPath(); c.moveTo(96, 270); c.arc(256, 270, 160, Math.PI, Math.PI * 2); c.lineTo(416, 340); c.quadraticCurveTo(414, 388, 372, 384); c.lineTo(140, 384); c.quadraticCurveTo(98, 388, 96, 340); c.closePath(); c.fill(); c.stroke();
   }

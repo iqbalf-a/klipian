@@ -135,11 +135,11 @@ const hsl = (h: number, sat: number, l: number) => { const a = sat * Math.min(l,
 /** each person is drawn for their ROLE (ian 2026-11-29: face, clothes, hair, face shape and body shape fit who the person is) with random colours and a random pick inside the role's own options;
     the seeds are fixed so every render is identical. `w` widens or narrows the whole figure and `h` is the height in metres. */
 type Role = "keeper" | "parkir" | "elder" | "child";
-const ROLE: Record<Role, { garment: Outfit["garment"][]; hair: Outfit["hair"][]; hat: Outfit["hat"][]; w: [number, number]; h: [number, number]; body: Outfit["body"][]; nose: Outfit["nose"][]; brows: Outfit["brows"][] }> = {
-  keeper: { garment: ["apron"], hair: ["bun", "braid", "long"], hat: ["none"], w: [0.95, 1.12], h: [1.58, 1.66], body: ["slim", "wide"], nose: ["dot", "none"], brows: ["arched", "thick"] },
-  parkir: { garment: ["vest", "jacket"], hair: ["spiky", "quiff", "sidepart"], hat: ["cap", "beanie", "bucket"], w: [1.12, 1.3], h: [1.74, 1.84], body: ["wide"], nose: ["big", "dot"], brows: ["bushy", "thick"] },
-  elder: { garment: ["shirt", "jacket"], hair: ["bald", "sidepart"], hat: ["peci", "straw"], w: [0.82, 0.92], h: [1.55, 1.64], body: ["slim"], nose: ["big", "dot"], brows: ["bushy", "thick"] },
-  child: { garment: ["uniform"], hair: ["pigtails", "ponytail"], hat: ["none", "headband"], w: [0.88, 0.98], h: [1.26, 1.34], body: ["slim"], nose: ["none", "dot"], brows: ["arched", "thick"] },
+const ROLE: Record<Role, { head: NonNullable<Outfit["head"]>[]; build: NonNullable<Outfit["build"]>[]; garment: Outfit["garment"][]; hair: Outfit["hair"][]; hat: Outfit["hat"][]; w: [number, number]; h: [number, number]; body: Outfit["body"][]; nose: Outfit["nose"][]; brows: Outfit["brows"][] }> = {
+  keeper: { head: ["round", "egg"], build: ["pear", "thin"], garment: ["apron"], hair: ["bun", "braid", "long"], hat: ["none"], w: [0.95, 1.12], h: [1.58, 1.66], body: ["slim", "wide"], nose: ["dot", "none"], brows: ["arched", "thick"] },
+  parkir: { head: ["wide", "round"], build: ["barrel"], garment: ["vest", "jacket"], hair: ["spiky", "quiff", "sidepart"], hat: ["cap", "beanie", "bucket"], w: [1.12, 1.3], h: [1.74, 1.84], body: ["wide"], nose: ["big", "dot"], brows: ["bushy", "thick"] },
+  elder: { head: ["tall", "egg"], build: ["thin"], garment: ["shirt", "jacket"], hair: ["bald", "sidepart"], hat: ["peci", "straw"], w: [0.82, 0.92], h: [1.55, 1.64], body: ["slim"], nose: ["big", "dot"], brows: ["bushy", "thick"] },
+  child: { head: ["big", "round"], build: ["thin"], garment: ["uniform"], hair: ["pigtails", "ponytail"], hat: ["none", "headband"], w: [0.88, 0.98], h: [1.26, 1.34], body: ["slim"], nose: ["none", "dot"], brows: ["arched", "thick"] },
 };
 const randOutfit = (seed: number, role: Role): Outfit & { w: number; h: number } => {
   const R = ROLE[role], r = (k: number) => rnd(seed * 13 + k), hue = r(1) * 360, man = role === "parkir" || role === "elder";
@@ -148,6 +148,7 @@ const randOutfit = (seed: number, role: Role): Outfit & { w: number; h: number }
     pattern: pick(["stripe", "plain", "dots", "check", "collar"], r(9)), garment: pick(R.garment, r(10)),
     hair: pick(R.hair, r(11)), hairColor: pick({ keeper: ["#1d1514", "#2b1a14"], parkir: ["#3a2417", "#1d1514"], elder: ["#cfcfcf", "#e6e6e6"], child: ["#c9822a", "#a0522d", "#d9a441"] }[role], r(2)),
     hat: pick(R.hat, r(3)), hatColor: hsl((hue + 200) % 360, 0.6, 0.35 + r(12) * 0.2),
+    head: pick(R.head, r(23)), build: pick(R.build, r(24)),
     nose: pick(R.nose, r(13)), brows: pick(R.brows, r(14)), body: pick(R.body, r(15)),
     glasses: role === "elder", mustache: role === "parkir", beard: role === "elder" && r(18) > 0.3, goatee: role === "parkir" && r(19) > 0.5, eyebags: role === "parkir",
     freckles: role === "child", wrinkles: role === "elder", mole: role === "keeper" && r(20) > 0.4, blush: !man, lashes: !man && role !== "child", lips: role === "keeper", pocket: role === "keeper",
@@ -220,14 +221,27 @@ const ACTORS: { id: string; o: Outfit & { w: number; h: number }; tracks: Track[
     { a: 57.0, b: FOREVER, flip: true, pos: stay(-1.75, -1.35), faces: [[57.0, "shocked", "cheer"], [59.5, "grin", "down"]]  },
   ] },
 ];
-type AState = { rig: Pose; x: number; z: number; flip: boolean; expr: Expr; hop: number; h: number; talk: number };
+type AState = { rig: Pose; x: number; z: number; flip: boolean; expr: Expr; hop: number; h: number; talk: number; lean: number; tilt: number; nod: number };
+const PHASE: Record<string, number> = { dewi: 0.3, jaka: 1.7, haji: 3.1, sari: 4.4 };
+/** the body language of a person: a slow weight shift and head tilt all the time, and a reaction that matches the face (puzzled tilts the head, shocked leans back and starts, a grin bounces and nods, talking nods in time) */
+const body = (id: string, expr: Expr, t: number, talk: number) => {
+  const ph = PHASE[id] ?? 0, a = Math.sin(t * 1.25 + ph), b = Math.sin(t * 0.7 + ph * 2);
+  let lean = 0.022 * a, tilt = 0.05 * b, nod = 2 * Math.sin(t * 1.8 + ph), hop = 0;
+  if (expr === "puzzled") { tilt += 0.2; lean += 0.02; }
+  else if (expr === "sly") tilt -= 0.12;
+  else if (expr === "shocked") { lean -= 0.06; nod = -8; hop += 0.012 * Math.abs(Math.sin(t * 14)); }
+  else if (expr === "grin") { nod = 5 * Math.sin(t * 6 + ph); hop += 0.014 * Math.abs(Math.sin(t * 6 + ph)); lean += 0.03 * Math.sin(t * 3 + ph); }
+  if (talk > 0) { nod += 7 * Math.sin(t * 9); tilt += 0.06 * Math.sin(t * 3.1); lean += 0.03 * Math.sin(t * 5); }
+  return { lean, tilt, nod, hop };
+};
 const stateOf = (a: { id: string; o: { h: number }; tracks: Track[] }, t: number): AState | null => {
   const tr = a.tracks.find((k) => t >= k.a && t < k.b);
   if (!tr) return null;
   const [bx, z] = tr.pos(t), ch = tr.ch ? choreoAt(tr.ch, t, a.o.h) : null, x = ch ? (tr.dir ?? 1) * ch.x : bx;
   const [, expr, armName] = stepAt(tr.faces, t);
   const rig = ch ? ch.pose : poseNamed(armName, t) ?? poseAt(tr.faces.map(([ta, , ar]) => [ta, ar] as [number, string]), t, 0.28);
-  return { rig, x, z, flip: tr.flip ?? false, expr, h: a.o.h, talk: talkAt(a.id, t), hop: beatsAt(tr.beats ?? [], t) + (ch ? ch.hop : 0) };
+  const talk = talkAt(a.id, t), bd = body(a.id, expr, t, talk);
+  return { rig, x, z, flip: tr.flip ?? false, expr, h: a.o.h, talk, lean: bd.lean, tilt: bd.tilt, nod: bd.nod, hop: beatsAt(tr.beats ?? [], t) + (ch ? ch.hop : 0) + bd.hop };
 };
 const actor = (id: string) => ACTORS.find((q) => q.id === id)!;
 const handAt = (id: string, side: "l" | "r", t: number) => {
@@ -556,7 +570,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
   const actors = ACTORS.map((a) => {
     const s = stateOf(a, t);
     if (!s || (t >= 61.3 && t < 74.34)) return null;   // the cat is explained alone: nobody stands in the frame (ian 2026-11-29)
-    return <Sized key={a.id} x={s.x} z={s.z} w={a.o.w}><StickHero pos={V(0, 0, 0)} expr={s.expr} arms="down" f={f} outfit={a.o} height={s.h} hop={s.hop} flip={s.flip} rig={s.rig} talk={s.talk} breath={0} /></Sized>;
+    return <Sized key={a.id} x={s.x} z={s.z} w={a.o.w}><StickHero pos={V(0, 0, 0)} expr={s.expr} arms="down" f={f} outfit={a.o} height={s.h} hop={s.hop} flip={s.flip} rig={s.rig} talk={s.talk} lean={s.lean} tilt={s.tilt} nod={s.nod} breath={1} /></Sized>;
   });
   return (
     <AbsoluteFill style={{ backgroundColor: "#e9a77a" }}>

@@ -54,4 +54,6 @@ original work.
 
 **The growth of 2026-11-28:** 19 more sounds in `sfx/more3.mjs` (brick click, clack and tumble, stick creak, deep rumble, quindar tone, rising pop, tiny step, long ding, purr hum, three log drums, three plips, shaker tick). The recipes are ported from the synthesis code of the lemo-opuscar library (`core/audio/sfx.py` and the films' `audio.py`, MIT licence, Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab); only the recipes are used, none of its sample libraries or recordings. The sounds are generated here from sines and noise like all the others, and are open until ian approves them (B15).
 
+**The growth of 2026-11-29:** 68 more sounds in `sfx/more4.mjs` (animals, the warung and the house, the street, cartoon and story, slow motion, the phone and the lab, everyday foley), synthesised from sines, noise and filters like the rest (no sample, no download), CC0, open until ian approves them.
+
 No voice is synthesised or sampled anywhere: the voice-over is a separate task (P28-C).

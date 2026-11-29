@@ -11,6 +11,7 @@ import { writeWav } from "./wav.mjs";
 import { moreRecipes } from "./more.mjs";
 import { more2Recipes } from "./more2.mjs";
 import { more3Recipes } from "./more3.mjs";
+import { more4Recipes } from "./more4.mjs";
 
 const TAU = Math.PI * 2;
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "wav");
@@ -162,6 +163,8 @@ const recipes = {
 Object.assign(recipes, moreRecipes({ make, sine, osc, noiseOf, rng, bandpass, lowpass1, lowpass2, highpass1, bell, pluck, clamp01, TAU }));  // the 2026-11-23 growth (B48)
 Object.assign(recipes, more2Recipes({ make, sine, osc, noiseOf, rng, bandpass, lowpass1, lowpass2, highpass1, bell, pluck, clamp01, TAU }));  // the 2026-11-25 growth (ian: more sounds)
 Object.assign(recipes, more3Recipes({ make, sine, osc, noiseOf, rng, bandpass, lowpass1, lowpass2, highpass1, bell, pluck, clamp01, TAU }));  // the 2026-11-28 growth (lemo-opuscar recipes)
+
+Object.assign(recipes, more4Recipes({ make, sine, osc, noiseOf, rng, bandpass, lowpass1, lowpass2, highpass1, bell, pluck, clamp01, TAU }));  // the 2026-11-29 growth (68 sounds)
 
 mkdirSync(OUT, { recursive: true });
 for (const name of Object.keys(SFX)) {
