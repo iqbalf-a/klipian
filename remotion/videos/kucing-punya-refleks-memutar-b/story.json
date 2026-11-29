@@ -1,0 +1,244 @@
+{
+  "bible": 1,
+  "question": "Kenapa kucing hampir selalu mendarat dengan kaki?",
+  "titles": [
+    "Kucing Warung yang Selalu Mendarat di Kakinya Mbak Dewi",
+    "Mochi Jatuh dari Rak, Kakinya Selalu di Bawah",
+    "Hoki atau Ilmu? Kucing Selalu Mendarat dengan Kaki"
+  ],
+  "duration": 84.12,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 5.3,
+      "narration": "Kucing Mbak Dewi jatuh dari rak satu meter, lalu mendarat di kakinya.",
+      "text": "Jatuh, tetap mendarat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jatuh, tetap mendarat",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "dunia",
+      "kind": "normal",
+      "dur": 8.14,
+      "narration": "Mochi, kucing belang warung Mbak Dewi, tidur di rak setinggi satu meter. Hampir tiap hari dia jatuh, dan selalu mendarat di keempat kakinya.",
+      "text": "Mochi tidur di rak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mochi tidur di rak",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ragu",
+      "kind": "normal",
+      "dur": 9.34,
+      "narration": "Bang Jaka, tukang parkir yang pegang hape terus, geleng kepala. Dia bilang, \"Itu hoki, Mbak, bukan ilmu!\" Mbak Dewi cuma senyum, lalu mengelap gelas.",
+      "text": "Hoki, bukan ilmu?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hoki, bukan ilmu?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rekam",
+      "kind": "normal",
+      "dur": 11.16,
+      "narration": "Jaka pasang hapenya di meja, mode gerak lambat, dan merekam tiap Mochi jatuh. Lima hari, lima kali jatuh, lima kali mendarat di kaki. Jaka mulai garuk kepala.",
+      "text": "5 jatuh, 5 mendarat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "5 jatuh, 5 mendarat",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "putar",
+      "kind": "normal",
+      "dur": 10.42,
+      "narration": "Jaka putar ulang rekamannya pelan-pelan. Mochi tidak jatuh seperti batu. Ada yang berputar di udara. Jaka gengsi, \"Itu kebetulan, Mbak!\" Mbak Dewi jawab, \"Lihat lagi, Bang.\"",
+      "text": "Ada yang berputar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ada yang berputar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "senggol",
+      "kind": "normal",
+      "dur": 7.58,
+      "narration": "Sore itu Mochi kesenggol kardus dan terpeleset dari rak satu meter. Jaka kebetulan sedang merekam, hapenya tepat mengarah ke Mochi.",
+      "text": "Mochi terpeleset",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mochi terpeleset",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mendarat",
+      "kind": "normal",
+      "dur": 9.2,
+      "narration": "Di layar gerak lambat, Mochi memelintir badannya di udara. Empat kaki menghadap lantai, dia mendarat tanpa suara, dan seluruh warung ikut bengong.",
+      "text": "Mendarat tanpa suara",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mendarat tanpa suara",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sains",
+      "kind": "normal",
+      "dur": 13.2,
+      "narration": "Peneliti di Universitas Yamaguchi, Jepang, menemukan punggung dada kucing hampir tiga kali lebih lentur daripada pinggangnya. Bagian depan berputar duluan, belakang menyusul kurang dari sepersepuluh detik kemudian. Telinga dalam memberi tahu mana atas.",
+      "text": "Depan duluan, belakang menyusul",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Depan duluan, belakang menyusul",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "result",
+      "dur": 9.08,
+      "narration": "Besoknya Jaka tempel kertas di rak: ilmu, bukan hoki. Dia traktir Mbak Dewi es teh, sambil menonton rekamannya lagi. Mochi jatuh lagi, mendarat di kaki Mbak Dewi.",
+      "text": "Ilmu, bukan hoki",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ilmu, bukan hoki",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "Jatuh, tetap mendarat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jatuh, tetap mendarat",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Dalam penelitian tim Universitas Yamaguchi (Jepang), tubuh bagian depan (anterior trunk) kucing berputar lebih dulu dan bagian belakang menyusul sekitar 72 sampai 94 milidetik kemudian.",
+      "beats": [
+        "mendarat",
+        "sains"
+      ],
+      "sources": [
+        "https://www.discovermagazine.com/cats-flexible-spines-help-them-pull-off-the-mid-air-twist-and-land-on-their-feet-48825",
+        "https://www.jpost.com/science/article-889703"
+      ]
+    },
+    {
+      "text": "Tulang punggung dada (toraks) kucing jauh lebih lentur terhadap putaran daripada tulang punggung pinggang, hampir tiga kali lebih lentur.",
+      "beats": [
+        "sains"
+      ],
+      "sources": [
+        "https://www.jpost.com/science/article-889703",
+        "https://www.discovermagazine.com/cats-flexible-spines-help-them-pull-off-the-mid-air-twist-and-land-on-their-feet-48825"
+      ]
+    },
+    {
+      "text": "Kucing mengetahui mana atas dan bawah saat jatuh lewat penglihatan atau alat keseimbangan (vestibular) di telinga dalam, lalu memutar badan sampai kakinya menghadap ke bawah (righting reflex).",
+      "beats": [
+        "sains",
+        "mendarat"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cat_righting_reflex"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Kucing warung Mbak Dewi jatuh dari rak dan selalu mendarat dengan kaki. Bang Jaka bilang hoki, tapi rekaman gerak lambat menunjukkan badan bagian depan berputar duluan, belakang menyusul kurang dari sepersepuluh detik kemudian. Ceritanya karangan, ilmunya nyata. Sumber: Discover Magazine, Jerusalem Post, Wikipedia.",
+    "hashtags": [
+      "#kucing",
+      "#faktaseru",
+      "#sains",
+      "#shorts"
+    ]
+  },
+  "thumb": "Kucing jatuh, kok selalu *mendarat* di kaki?",
+  "needs": [],
+  "stage": "round",
+  "theme": "mint",
+  "look": "ricks",
+  "captions": true,
+  "music": {
+    "track": "bed-study",
+    "level": 0.8
+  }
+}

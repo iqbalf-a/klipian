@@ -7,7 +7,7 @@
   "Mochi Jatuh dari Rak, Kakinya Selalu di Bawah",
   "Hoki atau Ilmu? Kucing Selalu Mendarat dengan Kaki"
  ],
- "duration": 100,
+ "duration": 84.12,
  "theme": "mint",
  "stage": "round",
  "captions": true,
@@ -63,7 +63,7 @@
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 5,
+   "dur": 5.3,
    "narration": "Kucing Mbak Dewi jatuh dari rak satu meter, lalu mendarat di kakinya.",
    "text": "Jatuh, tetap mendarat",
    "scene": {
@@ -81,7 +81,7 @@
   {
    "id": "dunia",
    "kind": "normal",
-   "dur": 10,
+   "dur": 8.14,
    "narration": "Mochi, kucing belang warung Mbak Dewi, tidur di rak setinggi satu meter. Hampir tiap hari dia jatuh, dan selalu mendarat di keempat kakinya.",
    "text": "Mochi tidur di rak",
    "scene": {
@@ -99,7 +99,7 @@
   {
    "id": "ragu",
    "kind": "normal",
-   "dur": 12,
+   "dur": 9.34,
    "narration": "Bang Jaka, tukang parkir yang pegang hape terus, geleng kepala. Dia bilang, \"Itu hoki, Mbak, bukan ilmu!\" Mbak Dewi cuma senyum, lalu mengelap gelas.",
    "text": "Hoki, bukan ilmu?",
    "scene": {
@@ -117,7 +117,7 @@
   {
    "id": "rekam",
    "kind": "normal",
-   "dur": 13,
+   "dur": 11.16,
    "narration": "Jaka pasang hapenya di meja, mode gerak lambat, dan merekam tiap Mochi jatuh. Lima hari, lima kali jatuh, lima kali mendarat di kaki. Jaka mulai garuk kepala.",
    "text": "5 jatuh, 5 mendarat",
    "scene": {
@@ -135,7 +135,7 @@
   {
    "id": "putar",
    "kind": "normal",
-   "dur": 12,
+   "dur": 10.42,
    "narration": "Jaka putar ulang rekamannya pelan-pelan. Mochi tidak jatuh seperti batu. Ada yang berputar di udara. Jaka gengsi, \"Itu kebetulan, Mbak!\" Mbak Dewi jawab, \"Lihat lagi, Bang.\"",
    "text": "Ada yang berputar",
    "scene": {
@@ -153,7 +153,7 @@
   {
    "id": "senggol",
    "kind": "normal",
-   "dur": 10,
+   "dur": 7.58,
    "narration": "Sore itu Mochi kesenggol kardus dan terpeleset dari rak satu meter. Jaka kebetulan sedang merekam, hapenya tepat mengarah ke Mochi.",
    "text": "Mochi terpeleset",
    "scene": {
@@ -171,7 +171,7 @@
   {
    "id": "mendarat",
    "kind": "normal",
-   "dur": 10,
+   "dur": 9.2,
    "narration": "Di layar gerak lambat, Mochi memelintir badannya di udara. Empat kaki menghadap lantai, dia mendarat tanpa suara, dan seluruh warung ikut bengong.",
    "text": "Mendarat tanpa suara",
    "scene": {
@@ -189,7 +189,7 @@
   {
    "id": "sains",
    "kind": "normal",
-   "dur": 16,
+   "dur": 13.2,
    "narration": "Peneliti di Universitas Yamaguchi, Jepang, menemukan punggung dada kucing hampir tiga kali lebih lentur daripada pinggangnya. Bagian depan berputar duluan, belakang menyusul kurang dari sepersepuluh detik kemudian. Telinga dalam memberi tahu mana atas.",
    "text": "Depan duluan, belakang menyusul",
    "scene": {
@@ -207,7 +207,7 @@
   {
    "id": "akhir",
    "kind": "result",
-   "dur": 11.3,
+   "dur": 9.08,
    "narration": "Besoknya Jaka tempel kertas di rak: ilmu, bukan hoki. Dia traktir Mbak Dewi es teh, sambil menonton rekamannya lagi. Mochi jatuh lagi, mendarat di kaki Mbak Dewi.",
    "text": "Ilmu, bukan hoki",
    "scene": {
