@@ -99,41 +99,62 @@ const POV = [-0.46, 0.66, 1.1, -1.75, 0.5, -0.6] as const;   // what the phone s
 const SHOTS: Shot[] = [
   K(0, -1.9, 1.25, 3.5, -1.9, 0.95, -0.6, 0, 0, 0),                                                          // LOCKED: the hook (and the last shot): the shelf, the cat, Mbak Dewi
   K(5.3, -1.5, 1.25, 2.6, -2.4, 1.15, -0.8, -0.35, -0.05, -0.55, 0, 0, 0, "out"),                           // PUSH-IN: Mochi asleep on the shelf
-  K(9.05, 0.8, 1.6, 7.8, 0.2, 1.3, -1.0, 0, 0, 0),                                                          // LOCKED: the whole warung from the street
+  K(9.05, 0.8, 1.5, 11.5, 0.2, 1.2, -1.0, 0, 0, 0),                                                          // LOCKED: the whole warung from the street
   K(11.0, -1.0, 0.4, 2.9, -1.7, 0.6, -0.5, 0, 0, 0),                                                        // LOCKED: low, the paws on the floor
-  K(13.44, 0.9, 1.2, 3.6, 0.4, 1.1, 1.2, 0, 0, -0.9, 0, 0, 0, "out"),                                       // PUSH-IN: Bang Jaka on his stool
-  K(16.86, 0.55, 1.35, 3.4, 0.3, 1.3, 1.2, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Jaka says it is luck
+  K(13.44, 0.6, 1.3, 4.6, 0.15, 1.0, 1.2, 0, 0, -0.7, 0, 0, 0, "out"),                                       // PUSH-IN: Bang Jaka on his stool
+  K(16.86, 0.5, 1.3, 4.0, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Jaka says it is luck
   K(19.8, -1.0, 1.3, 3.0, -1.4, 1.2, -0.8, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Mbak Dewi wipes a glass
   K(22.78, 0.9, 1.0, 3.5, -0.2, 0.85, 1.2, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Jaka sets up the phone
   K(25.54, ...POV, 0, 0, 0, 0, 0, 0),                                                                       // LOCKED: the phone's view (five days)
-  K(31.74, 1.3, 1.3, 3.3, 0.3, 1.2, 1.2, 0, 0, 0, 0, 0, 0),                                                 // LOCKED: Jaka scratches his head
+  K(31.74, 0.7, 1.3, 4.0, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                                 // LOCKED: Jaka scratches his head
   K(33.94, 0.55, 1.05, 2.3, -0.2, 0.85, 1.2, 0, 0, -0.35, 0, 0, 0, "inout"),                                // PUSH-IN: the replay on the phone
-  K(35.86, 1.3, 1.25, 2.9, 0.3, 1.2, 1.2, 0, 0, 0, 0, 0, 0),                                                // LOCKED: not like a stone
+  K(35.86, 0.7, 1.25, 3.9, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                                // LOCKED: not like a stone
   K(37.74, 0.2, 1.0, 1.7, -0.45, 0.6, 1.2, 0, 0, 0, 0, 0, 0, "snap"),                                       // SWOOP: to the phone screen ("ada yang berputar")
-  K(39.76, 1.2, 1.25, 3.2, 0.2, 1.2, 1.2, 0, 0, 0, 0, 0, 0),                                                // LOCKED: Jaka insists it is chance
+  K(39.76, 0.7, 1.25, 4.0, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                                // LOCKED: Jaka insists it is chance
   K(42.06, -0.8, 1.3, 3.4, -1.4, 1.2, -0.8, 0, 0, 0, 0, 0, 0),                                              // LOCKED: Mbak Dewi: look again
   K(44.36, -1.7, 1.35, 2.6, -2.4, 1.15, -0.85, -0.2, 0, -0.5, 0, 0, 0, "in"),                               // PUSH-IN: the box on the shelf
   K(46.8, -0.9, 1.2, 3.4, -1.9, 0.9, -0.6, -0.5, -0.2, -1.0, -0.1, -0.1, 0, "snap"),                       // SWOOP: to the falling cat
-  K(48.04, 1.5, 1.25, 2.9, 0.2, 1.1, 1.2, -0.05, 0, -0.7, 0, 0, 0, "out"),                                  // PUSH-IN: Jaka was filming
+  K(48.04, 0.8, 1.25, 4.0, 0.15, 1.05, 1.2, -0.05, 0, -0.6, 0, 0, 0, "out"),                                  // PUSH-IN: Jaka was filming
   K(50.0, 0.1, 0.8, 1.9, -0.45, 0.55, 1.2, 0, 0, 0, 0, 0, 0),                                               // LOCKED: the phone, aimed
   K(51.94, ...POV, -0.25, 0.04, 0.25, 0.2, 0, -0.1, "inout"),                                               // DRIFT: slow motion on the phone
-  K(55.22, -0.7, 0.3, 1.7, -1.7, 0.55, -0.4, 0, 0, 0, 0, 0, 0),                                             // LOCKED: low, four paws turn to the floor
+  K(55.22, -1.3, 0.3, 2.0, -1.7, 0.55, -0.4, 0, 0, 0, 0, 0, 0),                                             // LOCKED: low, four paws turn to the floor
   K(58.06, 0.3, 1.55, 5.6, -0.4, 1.1, -0.2, 0, 0, 0, 0, 0, 0),                                              // LOCKED: the whole warung stares
   K(61.14, -0.3, 1.3, 3.4, -0.3, 1.25, 0.4, 0, 0, 0, 0, 0, 0),                                              // LOCKED: the X-ray cat floats up
   K(63.5, -0.3, 1.35, 3.0, -0.4, 1.3, 0.4, 0, 0, -0.8, 0, 0, 0, "out"),                                     // PUSH-IN: the chest spine
   K(67.4, -1.6, 1.4, 2.4, -0.4, 1.3, 0.4, 0.9, 0, 0, 0, 0, 0, "inout"),                                     // TRACK: from the front to the back
   K(72.0, 0.5, 1.5, 1.8, -0.5, 1.45, 0.4, 0, 0, 0, 0, 0, 0, "snap"),                                        // SWOOP: to the ear
-  K(74.34, -1.6, 1.3, 2.8, -2.3, 1.15, -0.7, 0, 0, 0, 0, 0, 0),                                             // LOCKED: Jaka pins the note on the shelf
-  K(76.5, -2.0, 1.2, 1.8, -2.3, 1.2, -0.7, 0, 0, 0, 0, 0, 0, "snap"),                                        // SWOOP: to the note
+  K(74.34, -1.6, 1.3, 2.8, -2.8, 1.3, -0.85, 0, 0, 0, 0, 0, 0),                                             // LOCKED: Jaka pins the note on the shelf
+  K(76.5, -0.5, 1.5, 1.6, -3.1, 1.5, -0.85, -0.5, 0, -0.7, 0, 0, 0, "snap"),                                        // SWOOP: to the note
   K(78.38, -0.6, 1.3, 3.9, -0.9, 1.0, 0.0, 0, 0, 0, 0, 0, 0),                                               // LOCKED: es teh for Mbak Dewi
   K(81.4, -1.9, 1.25, 3.5, -1.9, 0.95, -0.6, 0, 0, 0, 0, 0, 0),                                            // LOCKED: the hook's framing: one more fall (the loop)
 ];
 
 // ---------- the cast: every person is their own design (B61, B62, B63, B70), none borrowed from an earlier video ----------------------------------------------------------------
-const DEWI_O: Outfit = { shirt: "#1fa7a0", stripe: "#f2a0c0", garment: "apron", hair: "bun", hairColor: "#2a1c1a", lashes: true, lips: true, brows: "arched", blush: true, nose: "dot", pocket: true };
-const JAKA_O: Outfit = { shirt: "#f07a1a", stripe: "#2e3a4a", garment: "vest", hat: "cap", hatColor: "#1f6f4a", mustache: true, brows: "bushy", nose: "dot", glasses: true };
-const HAJI_O: Outfit = { shirt: "#f4efe0", stripe: "#8a8f98", pattern: "collar", garment: "shirt", hat: "peci", hatColor: "#2b2b30", beard: true, hairColor: "#d9d9d9", glasses: true, wrinkles: true, brows: "bushy", nose: "dot" };
-const SARI_O: Outfit = { shirt: "#fbf7ee", stripe: "#d9352a", garment: "uniform", hair: "pigtails", hairColor: "#22181a", blush: true, freckles: true, brows: "arched", nose: "dot", lashes: true };
+const pick = <T,>(a: T[], k: number): T => a[Math.floor(rnd(k) * a.length) % a.length];
+const hsl = (h: number, sat: number, l: number) => { const a = sat * Math.min(l, 1 - l), f = (n: number) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, "0"); }; return `#${f(0)}${f(8)}${f(4)}`; };
+/** each person is drawn for their ROLE (ian 2026-11-29: face, clothes, hair, face shape and body shape fit who the person is) with random colours and a random pick inside the role's own options;
+    the seeds are fixed so every render is identical. `w` widens or narrows the whole figure and `h` is the height in metres. */
+type Role = "keeper" | "parkir" | "elder" | "child";
+const ROLE: Record<Role, { garment: Outfit["garment"][]; hair: Outfit["hair"][]; hat: Outfit["hat"][]; w: [number, number]; h: [number, number]; body: Outfit["body"][]; nose: Outfit["nose"][]; brows: Outfit["brows"][] }> = {
+  keeper: { garment: ["apron"], hair: ["bun", "braid", "long"], hat: ["none"], w: [0.95, 1.12], h: [1.58, 1.66], body: ["slim", "wide"], nose: ["dot", "none"], brows: ["arched", "thick"] },
+  parkir: { garment: ["vest", "jacket"], hair: ["spiky", "quiff", "sidepart"], hat: ["cap", "beanie", "bucket"], w: [1.12, 1.3], h: [1.74, 1.84], body: ["wide"], nose: ["big", "dot"], brows: ["bushy", "thick"] },
+  elder: { garment: ["shirt", "jacket"], hair: ["bald", "sidepart"], hat: ["peci", "straw"], w: [0.82, 0.92], h: [1.55, 1.64], body: ["slim"], nose: ["big", "dot"], brows: ["bushy", "thick"] },
+  child: { garment: ["uniform"], hair: ["pigtails", "ponytail"], hat: ["none", "headband"], w: [0.88, 0.98], h: [1.26, 1.34], body: ["slim"], nose: ["none", "dot"], brows: ["arched", "thick"] },
+};
+const randOutfit = (seed: number, role: Role): Outfit & { w: number; h: number } => {
+  const R = ROLE[role], r = (k: number) => rnd(seed * 13 + k), hue = r(1) * 360, man = role === "parkir" || role === "elder";
+  return {
+    shirt: hsl(hue, 0.55 + r(4) * 0.25, 0.42 + r(5) * 0.16), stripe: hsl((hue + 120 + r(6) * 120) % 360, 0.5 + r(7) * 0.3, 0.45 + r(8) * 0.25),
+    pattern: pick(["stripe", "plain", "dots", "check", "collar"], r(9)), garment: pick(R.garment, r(10)),
+    hair: pick(R.hair, r(11)), hairColor: pick({ keeper: ["#1d1514", "#2b1a14"], parkir: ["#3a2417", "#1d1514"], elder: ["#cfcfcf", "#e6e6e6"], child: ["#c9822a", "#a0522d", "#d9a441"] }[role], r(2)),
+    hat: pick(R.hat, r(3)), hatColor: hsl((hue + 200) % 360, 0.6, 0.35 + r(12) * 0.2),
+    nose: pick(R.nose, r(13)), brows: pick(R.brows, r(14)), body: pick(R.body, r(15)),
+    glasses: role === "elder", mustache: role === "parkir", beard: role === "elder" && r(18) > 0.3, goatee: role === "parkir" && r(19) > 0.5, eyebags: role === "parkir",
+    freckles: role === "child", wrinkles: role === "elder", mole: role === "keeper" && r(20) > 0.4, blush: !man, lashes: !man && role !== "child", lips: role === "keeper", pocket: role === "keeper",
+    w: R.w[0] + r(21) * (R.w[1] - R.w[0]), h: R.h[0] + r(22) * (R.h[1] - R.h[0]),
+  };
+};
+const DEWI_O = randOutfit(4817, "keeper"), JAKA_O = randOutfit(9231, "parkir"), HAJI_O = randOutfit(1576, "elder"), SARI_O = randOutfit(6402, "child");
 
 // the three quoted lines (B46 n): only these words move a mouth
 const TALK: Record<string, [number, number][]> = { jaka: [[17.45, 19.5], [40.7, 41.95]], dewi: [[43.15, 44.15]] };
@@ -162,7 +183,7 @@ const poseNamed = (name: string, t: number): Pose | null => {
   }
 };
 const FOREVER = 1000;
-const ACTORS: { id: string; o: Outfit; tracks: Track[] }[] = [
+const ACTORS: { id: string; o: Outfit & { w: number; h: number }; tracks: Track[] }[] = [
   { id: "dewi", o: DEWI_O, tracks: [
     { a: 0, b: 19.8, pos: stay(DEWI.x, DEWI.z), faces: [[0, "calm", "wipe"], [11.9, "calm", "hips"], [12.6, "calm", "wipe"]], beats: [["hop", 12.2, 12.5, 0.05]] },
     { a: 19.8, b: 42.06, pos: stay(DEWI.x, DEWI.z), faces: [[19.8, "sly", "wipe"], [31.0, "calm", "wipe"], [38.0, "calm", "down"]] },
@@ -193,27 +214,27 @@ const ACTORS: { id: string; o: Outfit; tracks: Track[] }[] = [
     { a: 57.0, b: FOREVER, flip: true, pos: stay(1.15, -1.4), faces: [[57.0, "shocked", "cheer"], [59.5, "grin", "down"], [75.0, "calm", "down"]] },
   ] },
   { id: "sari", o: SARI_O, tracks: [
-    { a: 0, b: 43.7, pos: stay(-0.55, -1.3), faces: [[0, "calm", "down"], [12.3, "puzzled", "hips"], [30.0, "calm", "down"]], h: 1.3 },
-    withGait({ a: 43.7, b: 45.3, pos: go(43.7, 45.3, -0.55, -1.3, -1.75, -1.35), faces: [[43.7, "calm", "down"]], h: 1.3 }, "walk", 0.1),
+    { a: 0, b: 43.7, pos: stay(-0.55, -1.3), faces: [[0, "calm", "down"], [12.3, "puzzled", "hips"], [30.0, "calm", "down"]]  },
+    withGait({ a: 43.7, b: 45.3, pos: go(43.7, 45.3, -0.55, -1.3, -1.75, -1.35), faces: [[43.7, "calm", "down"]]  }, "walk", 0.1),
     { a: 45.3, b: 57.0, flip: true, pos: stay(-1.75, -1.35), faces: [[45.3, "shocked", "bump"], [46.2, "shocked", "gasp"]], h: 1.3, beats: [["hop", 45.3, 45.6, 0.12]] },
-    { a: 57.0, b: FOREVER, flip: true, pos: stay(-1.75, -1.35), faces: [[57.0, "shocked", "cheer"], [59.5, "grin", "down"]], h: 1.3 },
+    { a: 57.0, b: FOREVER, flip: true, pos: stay(-1.75, -1.35), faces: [[57.0, "shocked", "cheer"], [59.5, "grin", "down"]]  },
   ] },
 ];
 type AState = { rig: Pose; x: number; z: number; flip: boolean; expr: Expr; hop: number; h: number; talk: number };
-const stateOf = (a: { id: string; tracks: Track[] }, t: number): AState | null => {
+const stateOf = (a: { id: string; o: { h: number }; tracks: Track[] }, t: number): AState | null => {
   const tr = a.tracks.find((k) => t >= k.a && t < k.b);
   if (!tr) return null;
-  const [bx, z] = tr.pos(t), ch = tr.ch ? choreoAt(tr.ch, t, tr.h ?? 1.7) : null, x = ch ? (tr.dir ?? 1) * ch.x : bx;
+  const [bx, z] = tr.pos(t), ch = tr.ch ? choreoAt(tr.ch, t, a.o.h) : null, x = ch ? (tr.dir ?? 1) * ch.x : bx;
   const [, expr, armName] = stepAt(tr.faces, t);
   const rig = ch ? ch.pose : poseNamed(armName, t) ?? poseAt(tr.faces.map(([ta, , ar]) => [ta, ar] as [number, string]), t, 0.28);
-  return { rig, x, z, flip: tr.flip ?? false, expr, h: tr.h ?? 1.7, talk: talkAt(a.id, t), hop: beatsAt(tr.beats ?? [], t) + (ch ? ch.hop : 0) };
+  return { rig, x, z, flip: tr.flip ?? false, expr, h: a.o.h, talk: talkAt(a.id, t), hop: beatsAt(tr.beats ?? [], t) + (ch ? ch.hop : 0) };
 };
 const actor = (id: string) => ACTORS.find((q) => q.id === id)!;
 const handAt = (id: string, side: "l" | "r", t: number) => {
   const s = stateOf(actor(id), t);
   if (!s) return null;
-  const hd = handOffset(s.rig, side, s.h), sg = s.flip ? -1 : 1;
-  return { x: s.x + sg * hd.x, y: hd.y + s.hop * s.h, z: s.z + 0.09 };
+  const hd = handOffset(s.rig, side, s.h), sg = s.flip ? -1 : 1, w = actor(id).o.w;
+  return { x: s.x + sg * hd.x * w, y: hd.y + s.hop * s.h, z: s.z + 0.09 };
 };
 
 // ---------- Mochi: a 3D cat in two halves (the front and the back roll about the body axis on their own clocks) -------------------------------------------------------------
@@ -231,7 +252,7 @@ const FALLS: Fall[] = [
   { t0: 81.9, dur: 0.6, hold: FOREVER, to: [LAND.x, LAND.z] },
 ];
 type CatS = { x: number; y: number; z: number; pitch: number; rf: number; rr: number; ext: number; tail: number; head: number; sleep: number };
-const REST_Y = RAK.top + 0.1, STAND_Y = 0.27, LAND_Y = 0.21, RHO0 = (125 * Math.PI) / 180;
+const REST_Y = RAK.top + 0.16, STAND_Y = 0.35, LAND_Y = 0.35, RHO0 = (125 * Math.PI) / 180;
 /** the cat at picture time t: asleep on the shelf, falling (u 0..0.95 is the air, the front half turns first, the back half 0.18 later), crouching on landing, then standing */
 function catAt(t: number): CatS {
   const rest: CatS = { x: RAK.x + 0.05, y: REST_Y, z: RAK.z, pitch: 0, rf: 0, rr: 0, ext: 0, tail: 0.3 * Math.sin(t * 1.3), head: 0.4, sleep: 1 };
@@ -243,7 +264,7 @@ function catAt(t: number): CatS {
   const x = lerp(RAK.x + 0.12, ev.to[0], air), z = lerp(RAK.z, ev.to[1], air);
   const yAir = LAND_Y + (REST_Y - LAND_Y) * (1 - air * air);
   const settle = prog(u, 0.95, 1.3);
-  const crouch = u > 0.95 ? Math.sin(Math.min(1, (u - 0.95) / 0.12) * Math.PI) * 0.05 : 0;
+  const crouch = u > 0.95 ? Math.sin(Math.min(1, (u - 0.95) / 0.12) * Math.PI) * 0.012 : 0;
   const y = u < 0.95 ? yAir : lerp(LAND_Y - crouch, STAND_Y, sm(settle));
   const rf = RHO0 * tip * (1 - sm((u - 0.14) / 0.36)), rr = RHO0 * tip * (1 - sm((u - 0.28) / 0.4));
   const ext = sm((u - 0.5) / 0.3);
@@ -251,8 +272,8 @@ function catAt(t: number): CatS {
 }
 const FUR = "#e58a2e", FUR_D = "#7a3f12", CREAM = "#f6ecd9";
 const Cat: React.FC<{ s: CatS; ghost?: boolean; t: number }> = ({ s, ghost, t }) => {
-  const op = ghost ? 0.45 : 1;
-  const mat = (c: string, r = 0.9) => <meshStandardMaterial color={ghost ? "#8fd0ff" : c} roughness={r} transparent={!!ghost} opacity={op} emissive={ghost ? "#4aa8ff" : "#000"} emissiveIntensity={ghost ? 0.9 : 0} depthWrite={!ghost} />;
+  const op = ghost ? 0.7 : 1;
+  const mat = (c: string, r = 0.9) => <meshStandardMaterial color={ghost ? "#5aa6e8" : c} roughness={r} transparent={!!ghost} opacity={op} emissive={ghost ? "#1f6fc0" : "#000"} emissiveIntensity={ghost ? 0.35 : 0} depthWrite={!ghost} />;
   const breath = 1 + 0.03 * Math.sin(t * 2.2) * s.sleep;
   const leg = (x: number, zz: number, tuck: number, front: boolean) => (
     <group key={`${x}${zz}`} position={[x, -0.06, zz]} rotation={[0, 0, (1 - s.ext) * tuck]}>
@@ -261,7 +282,7 @@ const Cat: React.FC<{ s: CatS; ghost?: boolean; t: number }> = ({ s, ghost, t })
     </group>
   );
   return (
-    <group position={[s.x, s.y, s.z]} rotation={[0, 0, s.pitch]} scale={ghost ? 2.6 : 1}>
+    <group position={[s.x, s.y, s.z]} rotation={[0, 0, s.pitch]} scale={ghost ? 1.4 : 1} renderOrder={ghost ? 5 : 0}>
       <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.085, 0.08, 0.22, 14]} />{mat(FUR)}</mesh>
       {/* the front half: chest, head, ears, front legs; it rolls first */}
       <group rotation={[s.rf, 0, 0]} scale={[1, breath, 1]}>
@@ -285,7 +306,7 @@ const Cat: React.FC<{ s: CatS; ghost?: boolean; t: number }> = ({ s, ghost, t })
       </group>
       {ghost && Array.from({ length: 20 }, (_, i) => {
         const front = i < 13, x = front ? 0.2 - i * 0.032 : -0.04 - (i - 13) * 0.034, grp = front ? s.rf : s.rr;
-        return <group key={i} rotation={[grp, 0, 0]}><mesh position={[x, 0.02, 0]}><sphereGeometry args={[0.017, 8, 6]} /><meshBasicMaterial color={front ? "#ffb347" : "#5a9bff"} toneMapped={false} /></mesh></group>;
+        return <group key={i} rotation={[grp, 0, 0]}><mesh position={[x, 0.02, 0]}><sphereGeometry args={[0.017, 8, 6]} /><meshBasicMaterial color={front ? "#ffb347" : "#7ab0ff"} transparent toneMapped={false} /></mesh></group>;
       })}
     </group>
   );
@@ -322,21 +343,43 @@ const useTex = (): TexSet => useMemo(() => ({
   soft: painted(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); }),
   leaf: painted(64, 256, (c) => { const g = c.createLinearGradient(0, 0, 64, 0); g.addColorStop(0, "#2f7d2b"); g.addColorStop(0.5, "#5cb83a"); g.addColorStop(1, "#2a6e27"); c.fillStyle = g; c.beginPath(); c.moveTo(32, 0); c.quadraticCurveTo(70, 120, 32, 256); c.quadraticCurveTo(-6, 120, 32, 0); c.fill(); c.strokeStyle = "rgba(20,70,20,.6)"; c.lineWidth = 3; c.beginPath(); c.moveTo(32, 4); c.lineTo(32, 250); c.stroke(); }),
   banner: painted(512, 128, (c) => { c.fillStyle = "#f0508c"; c.fillRect(0, 0, 512, 128); c.fillStyle = "#fff6d8"; c.font = "bold 78px Arial"; c.fillText("WARUNG DEWI", 20, 90); c.fillStyle = "#ffe14a"; c.fillRect(0, 108, 512, 20); }),
-  note: painted(256, 128, (c) => { c.fillStyle = "#fff6c6"; c.fillRect(0, 0, 256, 128); c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 3; c.strokeRect(2, 2, 252, 124); c.fillStyle = "#17141c"; c.font = "bold 44px Arial"; c.fillText("ILMU,", 22, 56); c.fillStyle = "#d9352a"; c.fillText("BUKAN HOKI", 22, 108); }),
+  note: painted(512, 256, (c) => { c.scale(2, 2); c.fillStyle = "#fff6c6"; c.fillRect(0, 0, 256, 128); c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 3; c.strokeRect(2, 2, 252, 124); c.fillStyle = "#17141c"; c.font = "bold 44px Arial"; c.fillText("ILMU,", 22, 56); c.fillStyle = "#d9352a"; c.font = "bold 33px Arial"; c.fillText("BUKAN HOKI", 22, 108); }),
   calendar: painted(128, 160, (c) => { c.fillStyle = "#fffaf0"; c.fillRect(0, 0, 128, 160); c.fillStyle = "#d9352a"; c.fillRect(0, 0, 128, 30); c.fillStyle = "#fff"; c.font = "bold 20px Arial"; c.fillText("NOVEMBER", 14, 22); c.strokeStyle = "#999"; c.lineWidth = 1; for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) c.strokeRect(8 + i * 22, 44 + j * 34, 22, 34); }),
   sack: painted(128, 128, (c) => { c.fillStyle = "#e8dcc0"; c.fillRect(0, 0, 128, 128); c.fillStyle = "rgba(0,0,0,.08)"; for (let y = 0; y < 128; y += 4) c.fillRect(0, y, 128, 1); c.fillStyle = "#2fb36b"; c.fillRect(20, 30, 88, 40); c.fillStyle = "#fff"; c.font = "bold 28px Arial"; c.fillText("BERAS", 26, 60); }),
 }), []);
 
 // ---------- the world: Warung Dewi ----------------------------------------------------------------------------------------------------------
+const xrayK = (t: number) => (t >= 61.14 && t < 74.34 ? sm(prog(t, 61.14, 61.5)) * (1 - sm(prog(t, 73.2, 74.2))) : 0);
+/** what the phone's camera sees (the warung's shelf and floor, Mochi on it), painted per frame so the screen shows the real fall */
+const drawFeed = (t: number) => (c: CanvasRenderingContext2D) => {
+  const cat = catAt(t), X = (x: number) => (x + 3.1) * 150, Y = (y: number) => 400 - y * 150;
+  c.fillStyle = "#f2e6c8"; c.fillRect(0, 0, 256, 512);
+  c.fillStyle = "#2aa39a"; c.fillRect(0, Y(1.3), 256, 512);
+  c.fillStyle = "#c9663f"; c.fillRect(0, Y(0.1), 256, 512);
+  c.fillStyle = "#8a5a30"; for (const y of [0.33, 0.66, 1.0]) c.fillRect(X(-3.02), Y(y), X(-2.18) - X(-3.02), 6);
+  c.fillRect(X(-3.0), Y(1.0), 6, Y(0.1) - Y(1.0)); c.fillRect(X(-2.2), Y(1.0), 6, Y(0.1) - Y(1.0));
+  c.fillStyle = "#f06fa0"; c.fillRect(X(-2.8), Y(1.07), 55, 10);
+  c.save(); c.translate(X(cat.x - 0.02), Y(cat.y - 0.03)); c.rotate(-cat.pitch - (cat.rf - cat.rr) * 0.25);
+  c.fillStyle = "#e58a2e"; c.beginPath(); c.ellipse(0, 0, 25, 13, 0, 0, 7); c.fill();
+  c.fillStyle = "#f6ecd9"; c.beginPath(); c.ellipse(14, 2, 10, 9, 0, 0, 7); c.fill();
+  c.fillStyle = "#e58a2e"; c.beginPath(); c.arc(34, -6 + 4 * Math.cos(cat.rf), 11, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(30, -15); c.lineTo(35, -24); c.lineTo(39, -15); c.fill();
+  c.strokeStyle = "#7a3f12"; c.lineWidth = 5; c.beginPath(); c.moveTo(-24, 0); c.quadraticCurveTo(-42, -10 + 8 * Math.sin(t * 9), -50, -22); c.stroke();
+  c.strokeStyle = "#f6ecd9"; c.lineWidth = 5; const lg = cat.ext > 0.5 ? 20 : 8; for (const x of [-16, -8, 12, 20]) { c.beginPath(); c.moveTo(x, 8); c.lineTo(x, 8 + lg); c.stroke(); }
+  c.restore();
+  c.fillStyle = "#ff3030"; c.beginPath(); c.arc(26, 30, 7, 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = "bold 22px Arial"; c.fillText("REC", 40, 38);
+  c.strokeStyle = "rgba(255,255,255,.6)"; c.lineWidth = 3; c.strokeRect(10, 10, 236, 492);
+};
 const Phone: React.FC<{ t: number; hand: { x: number; y: number; z: number } | null }> = ({ t, hand }) => {
   const held = t < 23.6 || t >= 78.38;
   const k = prog(t, 23.0, 23.6), h = hand ? V(hand.x, hand.y, hand.z) : PHONE;
   const pos = !held ? PHONE : t >= 78.38 ? h : t < 23.0 ? h : h.clone().lerp(PHONE, k);
   const rec = t >= 25.5 && t < 74;
+  const feed = useMemo(() => painted(256, 512, drawFeed(t)), [Math.round(t * 30)]);   // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <group position={pos.toArray()} rotation={[0, held ? 0.4 : 0.9, held ? 0.2 : 0]}>
       <RBox size={[0.075, 0.15, 0.012]} pos={[0, 0.075, 0]} color="#1a1c22" r={0.01} />
-      <RBox size={[0.066, 0.135, 0.002]} pos={[0, 0.078, 0.0075]} color={rec ? "#0d2b1c" : "#2b3a52"} emissive={rec ? "#3be07a" : "#6a9bff"} ei={0.5} r={0.001} />
+      <mesh position={[0, 0.078, 0.0085]}><planeGeometry args={[0.066, 0.135]} /><meshBasicMaterial map={feed} toneMapped={false} /></mesh>
       {rec && <mesh position={[0, 0.136, 0.0105]}><circleGeometry args={[0.006, 10]} /><meshBasicMaterial color="#ff3030" toneMapped={false} /></mesh>}
       <RBox size={[0.01, 0.09, 0.01]} pos={[0, 0.0, -0.01]} color="#2c2f36" r={0.003} />
     </group>
@@ -348,7 +391,7 @@ const World: React.FC<{ t: number; f: number; amb: number }> = ({ t, f, amb }) =
   const boxFall = prog(t, 45.28, 45.9), boxOn = t < 45.28;
   const day = t < 27.7 ? 0 : t < 28.65 ? 1 : t < 29.6 ? 2 : t < 30.55 ? 3 : t < 31.5 ? 4 : 5;
   const dayKeep = t >= 27.7 && t < 74 ? day : 0;
-  const xrk = t >= 61.14 && t < 74.34 ? sm(prog(t, 61.14, 62.4)) * (1 - sm(prog(t, 73.2, 74.2))) : 0;
+  const xrk = xrayK(t);
   const cyc = ((t - 61.2) % 3.6) / 3.6;   // the X-ray cat twists: the front leads, the back follows 0.18 later (the sourced lag)
   const xs: CatS = { x: -0.3, y: 1.25 + 0.03 * Math.sin(t * 1.6), z: 0.3, pitch: 0, rf: RHO0 * (1 - sm((cyc - 0.15) / 0.3)) * (cyc < 0.8 ? 1 : 0), rr: RHO0 * (1 - sm((cyc - 0.33) / 0.32)) * (cyc < 0.8 ? 1 : 0), ext: 0.6, tail: 0.4, head: 0, sleep: 0 };
   const noteIn = prog(t, 75.3, 75.7);
@@ -401,13 +444,12 @@ const World: React.FC<{ t: number; f: number; amb: number }> = ({ t, f, amb }) =
       <Cyl r={0.17} r2={0.14} h={0.32} pos={[-2.1, 0.2, 1.9]} color="#2f6fff" seg={16} rough={0.5} />
       {/* Jaka's red plastic stool and the plastic crate with the phone */}
       <Cyl r={0.16} r2={0.19} h={0.24} pos={[STOOL.x, 0.17, STOOL.z]} color="#d9352a" seg={16} rough={0.5} />
-      <RBox size={[0.55, 0.04, 0.5]} pos={[CRATE.x, 0.5, CRATE.z]} color="#dcdcdc" r={0.02} />
-      {[[-0.22, -0.2], [0.22, -0.2], [-0.22, 0.2], [0.22, 0.2]].map(([dx, dz], i) => <RBox key={i} size={[0.04, 0.48, 0.04]} pos={[CRATE.x + dx, 0.25, CRATE.z + dz]} color="#bdbdbd" r={0.01} />)}
+      <RBox size={[0.55, 0.42, 0.5]} pos={[CRATE.x, 0.31, CRATE.z]} color="#d9a21a" r={0.05} />
       <Phone t={t} hand={phoneHand} />
       {t >= 79.2 && <RBox size={[0.5, 0.3, 0.34]} pos={[-0.95, 0.15, -0.35]} color="#3a8fd9" r={0.04} />}
       {t >= 79.2 && [0, 1].map((i) => <group key={i} position={[-1.05 + i * 0.18, 0.3, -0.35]}><Cyl r={0.04} r2={0.032} h={0.11} pos={[0, 0.055, 0]} color="#d89a3a" seg={12} rough={0.2} /><Cyl r={0.028} h={0.03} pos={[0, 0.115, 0]} color="#fff" seg={10} /></group>)}
       {/* the shelf note (B53: built before its word, held) */}
-      {noteIn > 0 && t < 80 && <mesh position={[RAK.x + 0.05, 0.9, RAK.z + 0.63]} scale={[noteIn, noteIn, 1]}><planeGeometry args={[0.42, 0.21]} /><meshBasicMaterial map={tex.note} /></mesh>}
+      {noteIn > 0 && t < 80 && <mesh position={[-3.11, 1.5, RAK.z]} rotation={[0, Math.PI / 2, 0]} scale={[noteIn, noteIn, 1]}><planeGeometry args={[0.56, 0.28]} /><meshBasicMaterial map={tex.note} color="#cfc8a2" /></mesh>}
       {/* the street: a cart with an umbrella, chickens, banana plants, far houses, the sky, a passing cyclist */}
       <group position={[2.8, 0, 5.2]}>
         <RBox size={[1.3, 0.12, 0.7]} pos={[0, 0.82, 0]} map={tex.wood} tile={0.7} /><RBox size={[1.2, 0.5, 0.6]} pos={[0, 0.5, 0]} color="#3a8fd9" r={0.04} />
@@ -425,11 +467,22 @@ const World: React.FC<{ t: number; f: number; amb: number }> = ({ t, f, amb }) =
       {/* dust motes in the low sun; they drift slowly, and almost hang in the slow motion */}
       {motes.map((m, i) => <sprite key={i} position={[m.x + 0.2 * Math.sin(amb * m.s * 6 + i), m.y + 0.15 * Math.sin(amb * m.s * 5 + i * 2), m.z]} scale={[0.06, 0.06, 1]}><spriteMaterial map={tex.soft} color="#fff0c4" transparent opacity={0.55} depthWrite={false} toneMapped={false} /></sprite>)}
       <Cat s={cat} t={t} />
-      {xrk > 0.01 && <group scale={[xrk, xrk, xrk]}><Cat s={xs} t={t} ghost /><pointLight position={[-0.3, 1.3, 0.8]} color="#7fbfff" intensity={5 * xrk} distance={3} /></group>}
+      {xrk > 0.01 && (
+        <>
+          <mesh position={[-0.3, 1.25, 0.3]} renderOrder={-5}><sphereGeometry args={[3.4, 24, 16]} /><meshBasicMaterial color="#0b1830" side={THREE.BackSide} transparent opacity={0.95 * xrk} depthTest={false} depthWrite={false} fog={false} toneMapped={false} /></mesh>
+          <group scale={[0.6 + 0.4 * xrk, 0.6 + 0.4 * xrk, 0.6 + 0.4 * xrk]} position={[-0.3 * 0.4 * (1 - xrk), 0, 0]}><Cat s={xs} t={t} ghost /></group>
+        </>
+      )}
     </group>
   );
 };
 
+/** widens a person along the camera's own right axis (not the world x): the billboard keeps facing the camera, so a side angle never squashes or stretches the figure (B62) */
+const Sized: React.FC<{ x: number; z: number; w: number; children: React.ReactNode }> = ({ x, z, w, children }) => {
+  const camera = useThree((q: { camera: THREE.Camera }) => q.camera), outer = React.useRef<THREE.Group>(null), inner = React.useRef<THREE.Group>(null);
+  React.useLayoutEffect(() => { const yaw = Math.atan2(camera.position.x - x, camera.position.z - z); outer.current!.rotation.y = yaw; inner.current!.rotation.y = -yaw; });
+  return <group position={[x, 0, z]}><group ref={outer} scale={[w, 1, 1]}><group ref={inner}>{children}</group></group></group>;
+};
 export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
   const fr = useCurrentFrame();
   const t0 = fr / FPS;
@@ -442,8 +495,8 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
   const flash = Math.max(0, 1 - Math.abs(t0 - (SLOW[0] + 0.02)) / 0.16);
   const actors = ACTORS.map((a) => {
     const s = stateOf(a, t);
-    if (!s) return null;
-    return <StickHero key={a.id} pos={V(s.x, 0, s.z)} expr={s.expr} arms="down" f={f} outfit={a.o} height={s.h} hop={s.hop} flip={s.flip} rig={s.rig} talk={s.talk} breath={0} />;
+    if (!s || (t >= 61.3 && t < 73.6)) return null;   // the cat is explained alone: nobody stands in the frame (ian 2026-11-29)
+    return <Sized key={a.id} x={s.x} z={s.z} w={a.o.w}><StickHero pos={V(0, 0, 0)} expr={s.expr} arms="down" f={f} outfit={a.o} height={s.h} hop={s.hop} flip={s.flip} rig={s.rig} talk={s.talk} breath={0} /></Sized>;
   });
   return (
     <AbsoluteFill style={{ backgroundColor: "#f3d9a8" }}>
@@ -453,7 +506,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
           <fog attach="fog" args={["#f1dcb6", 40, 150]} />
           <Sun cam={cam} />
           <RicksCamera cam={cam} />
-          <RicksPost cam={cam} bloom={0.35} occlude ao={0.7} />
+          <RicksPost cam={cam} bloom={xrayK(t) > 0.01 ? 0.08 : 0.35} occlude ao={0.7} />
           <World t={t} f={f} amb={amb} />
           {actors}
         </ThreeCanvas>
@@ -468,7 +521,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
       )}
       <div style={{ position: "absolute", left: 0, right: 0, top: 260, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, opacity: hookA }}>
         {HOOK_LINES.map((l) => (
-          <div key={l.text} style={{ background: "#000", padding: "10px 34px", fontFamily: FONT_BOLD + ", Arial Black, sans-serif", fontWeight: 900, fontSize: 124, color: "#fff", lineHeight: 1.05, whiteSpace: "nowrap" }}>
+          <div key={l.text} style={{ background: "#000", padding: "10px 34px", fontFamily: FONT_BOLD + ", Arial Black, sans-serif", fontWeight: 900, fontSize: 108, color: "#fff", lineHeight: 1.05, whiteSpace: "nowrap" }}>
             {l.text}<span style={{ color: "#ffd447" }}>{l.key}</span>
           </div>
         ))}
