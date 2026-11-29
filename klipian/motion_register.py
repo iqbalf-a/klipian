@@ -1,7 +1,7 @@
 """Put a finished video folder on the Motion page: python -m klipian.motion_register <slug> [--wav FILE] [--workspace DIR] [--videos DIR] [--profile ID]
 The /create skill runs it after the push, from ian's checkout, so the video shows up in /create-motion with the story taken (and the voice, when a wav is given)
 without the steps "choose the folder" and "load the story". The folder is read from --videos (the worktree's remotion/videos, which holds the new video before
-ian pulls); the project is written into --workspace (ian's workspace/). A project that already uses the slug is reused, never duplicated."""
+ian pulls); the project is written into --workspace (ian's workspace/). A project that already uses the slug is reused, and so is an empty one made by hand for the same topic (no folder, no story): never duplicated."""
 import argparse
 import json
 import sys
@@ -11,6 +11,10 @@ from . import motion, paths
 
 DEFAULT_PROFILES = {"ricks": "sebatang-cerita"}      # a ricks video is its own channel; every other video is an intip one
 FALLBACK_PROFILE = "klipian-intip"
+
+
+def _norm(t) -> str:
+    return " ".join(str(t or "").lower().split())
 
 
 def register(slug: str, wav: str | None = None, profile: str | None = None) -> dict:
@@ -31,6 +35,8 @@ def register(slug: str, wav: str | None = None, profile: str | None = None) -> d
                 pass
             titles = story.get("titles") or []
             topic = str(meta.get("title") or (titles[0] if titles else "") or slug)
+            names = {_norm(x) for x in (topic, story.get("question"), *titles) if x}
+            empty = [p for p in motion.list_projects() if not (p.get("composition") or p.get("slug")) and not p.get("hasStory") and _norm(p.get("topic")) in names]
             seconds = float(story.get("duration") or 0)
             duration = min(motion.DURATIONS, key=lambda d: abs(d - seconds))   # ricks runs 45 to 60 s and need not be exactly a length of the list
             options = {"kind": "khusus", "look": look if look in motion.LOOK_CHOICES else "auto", "loop": True, "sting": look != "ricks",
@@ -39,7 +45,8 @@ def register(slug: str, wav: str | None = None, profile: str | None = None) -> d
                 motion.normalize_options(options)
             except motion.MotionError:
                 options["music"] = "auto"
-            pid = motion.create(topic, duration, options=options)["id"]
+            # ian 2026-11-29: a project he made by hand for the same topic (no folder, no story) is filled, never duplicated
+            pid = max(empty, key=lambda p: p.get("created") or 0)["id"] if empty else motion.create(topic, duration, options=options)["id"]
             with motion._LOCK:                                            # taken like take_folder, without its length check (a ricks story lasts what its voice lasts)
                 motion._accept(pid, story)
                 p = motion.load(pid)

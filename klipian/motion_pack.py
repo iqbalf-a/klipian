@@ -12,7 +12,11 @@ from pathlib import Path
 from . import paths
 
 REMOTION = paths.ROOT / "remotion"
-EXAMPLES = {"iso": "kenapa-ac-meneteskan-air", "2d": "bunyi-krek-saat-jari-ditekuk-i", "text": "kenapa-kita-menguap-saat-melih", "ricks": "anak-begadang-yang-jajan-tiap"}
+# two approved videos per look, the FIRST is the main model: they differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
+# 2d: the first has several places (B75), the second is an older one-place video kept for its drawing style only.
+EXAMPLES = {"iso": ("kenapa-ac-meneteskan-air", "kenapa-soda-menyembur-kalau-di"), "2d": ("kenapa-perut-bunyi-saat-lapar", "bunyi-krek-saat-jari-ditekuk-i"),
+            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("anak-begadang-yang-jajan-tiap", "kantor-berhantu")}
+SKIP_FILES = {"TREATMENT.md"}                          # the treatment text of a video is not part of the example
 TEXT = {".ts", ".tsx", ".json", ".mjs", ".md", ".txt"}
 ALWAYS = ("schema.ts", "catalog.ts")                  # the story schema and the lists of what exists: every video is written against them
 IMPORT = re.compile(r"""(?:from\s*|import\s*\(\s*|import\s+)["'](\.{1,2}/[^"']+)["']""")
@@ -28,7 +32,7 @@ The person sends the brief as the text of the message that carries this zip. The
 ## What is in this pack
 - `DESIGN.md` (read it in full first){design_iso}, the rules of the channel.
 - `src/`: only the code the look **{looks}** imports (components, kit, schema, catalog). Other looks are not in this pack on purpose.
-- `examples/{looks}/`: one approved video of the look. Copy its structure and its style, do not invent a new one.
+- `examples/{looks}/`: two approved videos of the look (the first is the main model, the second solves the same job another way). Copy their structure and style, do not invent a new one, and do not copy either one's set, hero or props.
 - `templates/video/`: the empty video folder.
 
 ## Hard rules
@@ -46,7 +50,7 @@ Then say: look, slug, and which DESIGN.md rules you could not check without a re
 
 LITE_HOWTO = HOWTO.split("## What is in this pack")[0] + """## What is in this pack (the SMALL pack: made to cost few tokens)
 - `DESIGN-lite.md`: the rules you must follow (the spec table, layout, text, the quality bar, the hand-back checklist). Read all of it, nothing else is needed.
-- `examples/{looks}/`: one approved video of the look. **Read it whole (index.tsx, plan.ts, sfx.ts, set.json, story.json) and copy its structure, its imports and its style.** This is the main reference.
+- `examples/{looks}/`: TWO approved videos of the look. **Read the first one whole (index.tsx, plan.ts, sfx.ts, set.json, story.json) and copy its structure, its imports and its style: it is the main reference.** Read the second one for how it differs (another set, another hero, another way to time the parts): the two exist so that yours is not a copy of either. Never reuse their set, hero or props.
 - `design-api.md`: every name you may import from `../../src/design/index.ts`. Import only names listed there.
 - `sfx-names.md`: the ONLY sound names that exist (and their families). A name that is not in it fails the import (B15): never invent one.
 - `tokens.ts`: THE colours (BLACK, YELLOW, G1 to G4, WHITE, RED, SKIN_A, WALL, FLOOR, THEMES ...). Every colour comes from it, imported from the design API: a literal `#hex`, `rgb(` or gradient FAILS the import (must 3a), so never write one. Every token or component you use must be IMPORTED from "../../src/design/index.ts" (an unimported name builds fine and dies at render with "X is not defined").
@@ -113,6 +117,8 @@ def _lite_design(look: str | None = None) -> str:
     e = next(i for i, ln in enumerate(t) if ln.startswith("## 12."))
     checklist = t[b:e + 13]                                              # sections 8 to 11 and the start of 12 (the hand-back checklist)
     extra = t[e + 13:e + 40] if look == "ricks" else [ln for ln in t[e + 13:e + 40] if ln.startswith(("**B60.", "**B61."))]
+    if look == "2d":
+        extra += [""] + [ln for ln in t if ln.startswith("**B75.")]                  # several places, not one still set (ian, 2026-11-29)
     note = ["", "(The full DESIGN.md is not in the small pack. The rules are summarised in the table above and in the brief.)", ""]
     return "\n".join(t[:a] + note + checklist + [""] + extra)
 
@@ -156,7 +162,7 @@ def build(out: Path, look: str | None = None, lite: bool = False) -> Path:
     if lite:
         return _build_lite(out, look)
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
-    starts = [(REMOTION / "videos" / EXAMPLES[k] / "index.tsx").resolve() for k in looks] + [(REMOTION / "src" / f).resolve() for f in ALWAYS]
+    starts = [(REMOTION / "videos" / s / "index.tsx").resolve() for k in looks for s in EXAMPLES[k]] + [(REMOTION / "src" / f).resolve() for f in ALWAYS]
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("HOW-TO.md", HOWTO.format(looks="/".join(looks), design_iso=" (and `DESIGN-iso.md`, the iso rules)" if "iso" in looks else "", **_flow(look)))
         for f in ("DESIGN.md", "package.json", "tsconfig.json") + (("DESIGN-iso.md",) if "iso" in looks else ()):
@@ -167,10 +173,10 @@ def build(out: Path, look: str | None = None, lite: bool = False) -> Path:
             if f.is_file() and f.suffix in TEXT:
                 z.write(f, f.relative_to(REMOTION).as_posix())
         for k in looks:
-            slug = EXAMPLES[k]
-            for f in sorted((REMOTION / "videos" / slug).iterdir()):
-                if f.is_file() and f.suffix in TEXT:
-                    z.write(f, f"examples/{k}/{slug}/{f.name}")
+            for slug in EXAMPLES[k]:
+                for f in sorted((REMOTION / "videos" / slug).iterdir()):
+                    if f.is_file() and f.suffix in TEXT and f.name not in SKIP_FILES:
+                        z.write(f, f"examples/{k}/{slug}/{f.name}")
     return out
 
 
@@ -191,10 +197,10 @@ def _build_lite(out: Path, look: str | None) -> Path:
             if f.is_file() and f.suffix in TEXT:
                 z.write(f, f.relative_to(REMOTION).as_posix())
         for k in looks:
-            slug = EXAMPLES[k]
-            for f in sorted((REMOTION / "videos" / slug).iterdir()):
-                if f.is_file() and f.suffix in TEXT:
-                    z.write(f, f"examples/{k}/{slug}/{f.name}")
+            for slug in EXAMPLES[k]:
+                for f in sorted((REMOTION / "videos" / slug).iterdir()):
+                    if f.is_file() and f.suffix in TEXT and f.name not in SKIP_FILES:
+                        z.write(f, f"examples/{k}/{slug}/{f.name}")
     return out
 
 

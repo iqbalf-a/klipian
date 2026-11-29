@@ -251,6 +251,10 @@ const SO = loadSetOwners(path.join(ROOT, "videos"));
 const freeIds = freeSets(SO.owners, SO.kinds).map((k) => k.id).join(", ");
 const borrowed = borrowedSets(sources, slug, SO.owners, SO.kinds);
 add(borrowed.length === 0 ? "PASS" : "FAIL", `B27.15: the set is the video's own (${borrowed.length ? borrowed.map(({ set, found, owner }) => `it draws "${set.id}", the set of ${owner} (${found.join(", ")}). Design a new set around this hero: free kinds are ${freeIds}; see src/sets.ts`).join("; ") : "no other video's set is drawn"})`);
+if (look === "2d" && !/^selftest/.test(slug)) {                    // B75: a 2d video has at least 3 places, listed in set.json
+  let places = []; try { places = JSON.parse(readFileSync(path.join(dir, "set.json"), "utf8")).places ?? []; } catch { /* no set.json */ }
+  add(Array.isArray(places) && new Set(places).size >= 3 ? "PASS" : "FLAG", `B75: a 2d video has at least 3 places (set.json "places": [...], now ${Array.isArray(places) ? new Set(places).size : 0}); a push over one drawing is not a place`);
+}
 if (look === "text") add("INFO", "B27.15: look text has no set, so no set.json is needed");
 else if (look === "ricks") add("INFO", "B27.15: look ricks builds its set in three.js in the video's own files (no iso set kind, no set.json); B42 still applies");
 else if (!/^selftest/.test(slug)) {

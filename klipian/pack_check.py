@@ -65,6 +65,13 @@ def check(folder: Path) -> list[str]:
         kind = json.loads((folder / "set.json").read_text(encoding="utf-8")).get("kind", "")
     except (OSError, ValueError):
         kind = ""
+    if story.get("look") == "2d":                                    # B75: a 2d video has several places, not one still set
+        try:
+            places = json.loads((folder / "set.json").read_text(encoding="utf-8")).get("places", [])
+        except (OSError, ValueError):
+            places = []
+        if not isinstance(places, list) or len({str(x) for x in places}) < 3:
+            out.append('FAIL set.json: a 2d video has at least 3 places (B75): add "places": ["...", "...", "..."] (another room, a cross section, another side, a zoom into a lens), each drawn in index.tsx; a camera push over one drawing is not a place')
     if kind and kind in section(rec, "Set kinds"):
         out.append(f"FAIL set.json: the set kind \"{kind}\" is used by a recent video: draw a different set")
     return out

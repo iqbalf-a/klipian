@@ -118,7 +118,8 @@ class RoundTrip(unittest.TestCase):
         if not ok:
             self.skipTest(why)
         paths.use_workspace(tempfile.mkdtemp())
-        for look, slug in motion_pack.EXAMPLES.items():
+        for look, slugs in motion_pack.EXAMPLES.items():
+            slug = slugs[0]
             src = motion.videos_root() / slug
             new = f"zz-test-{look}".replace("2d", "twod")
             buf = io.BytesIO()
@@ -149,7 +150,7 @@ class RoundTrip(unittest.TestCase):
         if not ok:
             self.skipTest(why)
         paths.use_workspace(tempfile.mkdtemp())
-        slug = motion_pack.EXAMPLES["iso"]
+        slug = motion_pack.EXAMPLES["iso"][0]
         src = motion.videos_root() / slug
         story = json.loads((src / "story.json").read_text(encoding="utf-8"))
         near = min(motion.DURATIONS, key=lambda d: abs(d - float(story["duration"])))
@@ -214,7 +215,7 @@ class RoundTrip(unittest.TestCase):
         if not ok:
             self.skipTest(why)
         paths.use_workspace(tempfile.mkdtemp())
-        slug, new = motion_pack.EXAMPLES["iso"], "zz-exists-test"
+        slug, new = motion_pack.EXAMPLES["iso"][0], "zz-exists-test"
         src, d = motion.videos_root() / slug, motion.videos_root() / new
         self.addCleanup(shutil.rmtree, d, True)
         d.mkdir()
@@ -253,9 +254,24 @@ class RoundTrip(unittest.TestCase):
                 self.assertIn(need, names)
             self.assertFalse([n for n in names if n.startswith("src/")])          # no code: the brief carries the catalogue
             self.assertEqual({n.split("/")[1] for n in names if n.startswith("examples/")}, {look})
+            self.assertEqual(len({n.split("/")[2] for n in names if n.startswith("examples/")}), 2, look)      # two samples per look
+            self.assertFalse([n for n in names if n.endswith("TREATMENT.md")])
+            self.assertEqual(look == "2d", "**B75." in zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "d.zip", look, lite=True)).read("DESIGN-lite.md").decode(), look)
         everything = motion_pack.build(Path(tempfile.mkdtemp()) / "all.zip")
         with zipfile.ZipFile(everything) as z:
             self.assertGreater(sum(i.file_size for i in z.infolist()), max(sizes.values()))
+
+
+    def test_check_py_needs_places_for_2d(self):
+        from klipian import pack_check
+        d = Path(tempfile.mkdtemp()) / "zz"
+        shutil.copytree(motion.videos_root() / motion_pack.EXAMPLES["2d"][0], d)
+        self.assertFalse([x for x in pack_check.check(d) if "places" in x])          # the reference video lists its places
+        s = json.loads((d / "set.json").read_text(encoding="utf-8"))
+        s["places"] = ["one"]
+        (d / "set.json").write_text(json.dumps(s), encoding="utf-8")
+        self.assertTrue([x for x in pack_check.check(d) if "places" in x])
+
 
 
 if __name__ == "__main__":

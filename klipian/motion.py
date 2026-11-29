@@ -1483,7 +1483,7 @@ def _stills_state(pid: str, story) -> dict:
     if not story or not isinstance(meta, dict):
         return {"files": {}, "stale": bool(story)}
     folder = project_dir(pid) / "out" / "stills"
-    files = {b: f"/api/motion/still?id={pid}&beat={b}&v={meta.get('hash')}" for b in meta.get("beats", []) if (folder / f"{b}.png").is_file()}
+    files = {b: f"/api/motion/still?id={pid}&beat={b}&v={meta.get('hash')}-{meta.get('at')}" for b in meta.get("beats", []) if (folder / f"{b}.png").is_file()}
     return {"files": files, "stale": meta.get("hash") != _story_hash({"story": story, "composition": (_read(project_dir(pid) / "project.json", {}) or {}).get("composition", "")}), "at": meta.get("at")}
 
 
