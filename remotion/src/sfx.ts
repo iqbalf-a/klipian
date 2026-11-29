@@ -64,8 +64,8 @@ function itemEvents(item: ItemT, ii: number, beat: BeatT, b: number, add: Add): 
   }
 
   // --- the face it comes with: a surprised or an ouch mascot says so (the mascot is rare now, so its first face is its reaction) ---------------------
-  if ((item.type === "mascot" || item.type === "chibi") && plan.kind !== "none") {
-    const table: Record<string, SfxName | undefined> = item.type === "mascot" ? SFX_FOR.mascotExpr : SFX_FOR.chibiExpr;
+  if (item.type === "mascot" && plan.kind !== "none") {
+    const table: Record<string, SfxName | undefined> = SFX_FOR.mascotExpr;
     const face = table[item.expr];
     if (face && !item.sfx) add(b + plan.delay + 0.15, face, `${item.type} looks ${item.expr} (${beat.id})`);
   }
@@ -88,7 +88,7 @@ function itemEvents(item: ItemT, ii: number, beat: BeatT, b: number, add: Add): 
     if (a.kind === "highlight") add(b + a.at, SFX_FOR.action.highlight, `${label} pulses`);
     else if (a.kind === "shake") add(b + a.at, SFX_FOR.action.shake, `${label} shakes (danger)`);
     else if (a.kind === "expr") {
-      const table: Record<string, SfxName | undefined> = item.type === "mascot" ? SFX_FOR.mascotExpr : item.type === "chibi" ? SFX_FOR.chibiExpr : {};
+      const table: Record<string, SfxName | undefined> = item.type === "mascot" ? SFX_FOR.mascotExpr : {};
       const name = table[a.expr];
       if (name) add(b + a.at, name, `${item.type} looks ${a.expr} (${beat.id})`);
     }

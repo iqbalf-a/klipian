@@ -34,15 +34,6 @@
             "variant": "plain"
           },
           {
-            "type": "chibi",
-            "x": 730,
-            "y": 1625,
-            "u": 185,
-            "role": "pemuda",
-            "expr": "surprised",
-            "pose": "point"
-          },
-          {
             "type": "mascot",
             "x": 200,
             "y": 1470,

@@ -60,19 +60,18 @@ def _stand_in(kind: str) -> str:
 
 
 def _catalog_text(cat: dict, kind: str = "template") -> str:
-    e, ch, lim, mo = cat["enums"], cat["characters"], cat["limits"], cat["motion"]
+    e, lim, mo = cat["enums"], cat["limits"], cat["motion"]
     fmt = cat["format"]
     sa = lim["safeArea"]
     story = "\n".join(f"- `{k}`: {v}" for k, v in cat["story"]["fields"].items())
     beat = "\n".join(f"- `{k}`: {v}" for k, v in cat["story"]["beat"].items())
     custom = kind == "custom"
-    people = "" if custom else f"**Characters:** one person (`chibi`): roles {', '.join(ch['roles'])}; expressions {', '.join(ch['expressions'])}; poses {', '.join(ch['poses'])}; costumes {', '.join(ch['costumes'])}.\n"
     sockets = "" if custom else (f"**Sockets:** views {', '.join(e['socketViews'])}; outside variants {', '.join(e['outsideVariants'])}; cutaway variants {', '.join(e['cutawayVariants'])}; `heat` 0..1 glows red at the contact; `plug.route` is a list of 2-6 [x, y] points the cable follows (it is drawn as a smooth curve).\n"
                                  f"**Parts a label or arrow can follow** (`follow`): {', '.join(e['anchors'])}. Label colours: {', '.join(e['labelColors'])}; arrow colours: {', '.join(e['arrowColors'])}.\n")
     # a Khusus story names no sound (its sfx.ts does): the names are the keys of SFX in remotion/src/catalog.ts, grouped in SFX_FAMILIES, so they are not listed twice (the catalog grew to 100+ names, B48)
     sfx_names = (f"the {len(cat['sfx']['names'])} sounds are the keys of `SFX` in `remotion/src/catalog.ts` (the same ones for every video; `SFX_FAMILIES` groups the ones that do the same job)" if custom
                  else f"{', '.join(cat['sfx']['names'])}, or \"none\"")
-    rules = [r for r in cat["rules"] if not custom or not any(w in r for w in ("socket", "`pose`", "exit before"))]      # Khusus: no socket, chibi or item motion in the story
+    rules = [r for r in cat["rules"] if not custom or not any(w in r for w in ("socket", "exit before"))]      # Khusus: no socket or item motion in the story
     return f"""## Catalogue: the only things a video can contain
 
 Use only what is listed here. If the story needs an object that is not in this catalogue, **do not invent it**: write what
@@ -90,7 +89,7 @@ y {sa['top']}..{sa['bottom']} ({sa['note']}).
 **Items** (`type` picks which; the fields after it belong to that type; `?` = optional):
 {_items_text(cat, kind)}
 
-{people}**The mascot** (the yellow bubble with the magnifying glass, no body): expressions {', '.join(cat['mascot']['expressions'])}.
+**The mascot** (the yellow bubble with the magnifying glass, no body): expressions {', '.join(cat['mascot']['expressions'])}.
 **Backgrounds:** {', '.join(e['backgrounds'])} (`brand` = the sky and the far back behind the set, with its yellow spot, never behind the top text; `lab` = the dark room inside the lens and for cutaways; `room`, `black` = plain).
 **Beat kinds:** {', '.join(e['beatKinds'])}.
 {sockets}**Motion words:** enter {', '.join(mo['enter'])}; exit {', '.join(mo['exit'])}; directions {', '.join(mo['directions'])}; actions {', '.join(mo['actions'])}; camera {', '.join(mo['camera'])}; transitions {', '.join(mo['transitions'])}. {mo['notes']}
@@ -206,8 +205,8 @@ HARD_RULES = [
     "The hero is the topic's object. Use `socket` only when the topic is an electrical socket or plug.",
     LOOK_MARK,
     "**No reuse in the short term (B42):** use no backdrop, set, hook hero, supporting object or prop that appears in any of the 10 most recent videos (order `remotion/videos/*` by the commit date that first added each `index.tsx`: `git log --diff-filter=A --format=%ct -- remotion/videos/<slug>/index.tsx`); grep those videos' `index.tsx` and `set.json` first, not even a \"same thing\" piece that B27.15(c) would allow, and draw your own pieces. Say in the answer which pieces you avoided and which video each came from. **B48 widens this to every asset:** also no effect, sound effect choice, music track, colour set, icon, texture or font treatment of those 10 videos; run `node scripts/styleCheck.mjs <slug> --b48` (from `remotion`) before you draw and fix every FLAG (the music and sound lines bind only once the catalog has 30 beds and 100 sounds, until then INFO), and say in the answer what it found.",
-    "**A body or a jointed hero (B43, placeholder):** it will be the channel's Chibi cast on a 2D rig (fixed skeleton, locked proportions, contact and no-clip tests; sheets in `remotion/docs/chibi/`), reused on purpose (the exception to B42), with only its hair, clothes, face and accessories changing. Until the rig exists, never build a topic that needs a full body or a sitting or standing person: answer with the reason and stop (a body part per B36 is fine, but B56: drawn whole, a hand with a palm, a thumb, four fingers with joints and nails and a wrist, in a sensible pose, never one finger alone; check its flat silhouette and a 2x close-up on the stills).",
-    "**The feed look (B44):** frame 0 is the thumbnail: a hook text of 2 to 5 words at about 120 to 150 px (a black box per line, the key words yellow, the rest white, in the top third) on a plain hook background (one saturated palette colour or a clean off-white); the hero fills 70 to 80 % of the width at frame 0 (this overrides 60 to 70 % for the hook beat only); the set comes in only after the hook as the camera pulls back and goes out again at the loop end; objects never get faces (only the mascot and the Chibi have faces); look at a 200 px wide still of frame 0 before you answer.",
+    "**People (B43, ian 2026-11-29):** there is no fixed character in the repo. Each video draws its own people inside its own `index.tsx`, and a new video draws NEW ones (body shape, hair, clothes, face extras differ from the last 10 videos, B70); only the style stays: flat, two tones, no outlines, light from the top left, colours from the tokens. A body part per B36 is fine, but B56: drawn whole, a hand with a palm, a thumb, four fingers with joints and nails and a wrist, in a sensible pose, never one finger alone; check its flat silhouette and a 2x close-up on the stills).",
+    "**The feed look (B44):** frame 0 is the thumbnail: a hook text of 2 to 5 words at about 120 to 150 px (a black box per line, the key words yellow, the rest white, in the top third) on a plain hook background (one saturated palette colour or a clean off-white); the hero fills 70 to 80 % of the width at frame 0 (this overrides 60 to 70 % for the hook beat only); the set comes in only after the hook as the camera pulls back and goes out again at the loop end; objects never get faces (only the mascot and the people you draw have faces); look at a 200 px wide still of frame 0 before you answer.",
     "**Words and picture split the work (B45):** the narration never says what the picture already shows (it says why or how); every number the narration says is on screen as a label or pill, with an everyday comparison when the number is big (a comparison is from a source or plain arithmetic on sourced numbers); an element that illustrates a word comes in 0 to 3 frames before that word (use the beat's `words` timings).",
     "**Own set per video (B27.15; looks iso and 2d, text needs no set):** read `remotion/src/sets.ts` (the set kinds); each `remotion/videos/*/set.json` names the kind a video stands in, and a kind with a set.json is taken (the nature diorama belongs to `cara-kerja-hujan-buatan`). Pick the kind where the topic really happens, not where its weather is (a rainbow: a sky over a horizon). Never reuse another video's scene or set as a background, the far layer included. Reuse a single piece only when it is the same thing (a cloud in a lightning video), adapted in size, colour or state; never bend the topic around an asset. Declare `remotion/videos/<slug>/set.json` (`{\"kind\": \"<id>\"}`, or a new kind with `name` and `fits`); never edit `src/sets.ts`. The style check FAILs a taken set and FLAGs a missing set.json.",
     "**A shape with a real form is drawn in that form (B27.16):** check from a source the real shape and draw that, not the postcard version (a rainbow is a ring cut by the horizon). Where the picture shows part of a shape, something in the set cuts it. Say in the answer which shapes you checked.",
@@ -242,7 +241,7 @@ COMPOSITION = """- Every beat except the sting and the outro shows the top text 
 - Backgrounds: the set fills the frame; `brand` shows only in the sky or far back, never behind the top text; `lab` only inside the lens and in cutaway beats.
 - **One hero:** one main object for the whole video, big (about 60 to 70 % of the width at the main shot, x about 540). The other things are simple supporting elements: parts, arrows, short labels, numbered badges. Empty space is filled by the object, never by people.
 - **Kinds of fact:** an object is opened up (the lens, only if the narration goes inside); a process follows its flow; a cause is a chain of arrows; a myth check ends with `MITOS`, `FAKTA` or `SEBAGIAN` in the text of the `result` or `tips` beat (the verdict stamp is not drawn yet).
-- **People are optional:** a `chibi` only when a person is the point.
+- **People are optional:** a person only when a person is the point; a custom video draws its own.
 - **The mascot is rare:** the sting is voice-only (B31): the narration "Intip yuk!" and its sound, and no mascot or pill is drawn for it; at most two short reactions. **The outro has no mascot.** In a custom video the sting beat keeps the `StingMark` line (`remotion/src/components/StingMark.tsx`, B31); it draws nothing, so never draw a mascot and a pill for the sting yourself.
 - **Source cards** (`source`): one claim with its source for 2 to 3 seconds, only for a fact that needs to be seen.
 - Optional: a `headline` (2 to 4 bold words, with a small `kicker`), `"captions": true`, and `music` (`{"track": ...}`)."""
@@ -260,7 +259,7 @@ def _kind_text(kind: str) -> str:
                 "with `TopText` and the sting beat keeps its `StingMark` line (it draws nothing), never a `<Banner` box and never a mascot and pill. Do not fill a "
                 "scene with catalogue objects to look busy. List every object the video must show in `needs`; section 3 (Steps) tells how the video folder is built.")
     return ("**Kind Otomatis:** the template draws only what the catalogue lists. Use `socket` and `lens` only for a topic about an electrical socket or "
-            "plug. For any other topic prefer `stack`, `label`, `arrow`, `badge`, `banner`, `source` (and `chibi` only if a person is the point). List "
+            "plug. For any other topic prefer `stack`, `label`, `arrow`, `badge`, `banner`, `source` . List "
             "the objects the topic needs in `needs`; expect a plain result.")
 
 

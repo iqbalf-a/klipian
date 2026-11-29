@@ -27,7 +27,6 @@ const crowd: ItemT[] = [
   { type: "banner", text: "Banner", fs: 77 } as ItemT,
   { type: "socket", x: 540, y: 900, s: 1.2, view: "outside", variant: "plain" } as ItemT,
   { type: "mascot", x: 200, y: 1470, w: 300, expr: "curious", persist: true } as ItemT,
-  { type: "chibi", x: 760, y: 1625, u: 150, role: "pemuda", expr: "calm", pose: "idle" } as ItemT,
   ...["satu", "dua tiga", "empat lima", "enam", "tujuh delapan", "sembilan", "sepuluh", "sebelas"].map((t) => L(t, 540, 900)),
 ];
 const crowded = applyLayout(crowd);
@@ -44,7 +43,7 @@ for (const s of crowded.report.boxes.filter((b) => b.role === "text")) {
 const hujan = story("layout-crowded").beats[0].scene.items;
 const before = conflicts(specsOfItems(hujan));
 const need = (what: string, c: string[]) => c.filter((x) => x.includes(what));
-yes(need("chibi", before).length >= 1 && need("mascot", before).length >= 1 && need("banner", before).length >= 1, `before: texts cover the chibi, the mascot and the banner (${before.length} conflicts)`);
+yes(need("mascot", before).length >= 1 && need("banner", before).length >= 1, `before: texts cover the mascot and the banner (${before.length} conflicts)`);
 const fixed = applyLayout(hujan);
 const after = conflicts(fixed.report.boxes);
 yes(after.length === 0, `after: nothing covers anything (${after.join("; ")})`);
@@ -53,7 +52,7 @@ const boxOf = (id: string) => fixed.report.boxes.find((b) => b.id === id)!.box;
 const kinds = hujan.map((it, i) => ({ it, i })).filter(({ it }) => it.type === "label" || it.type === "pill");
 for (const { it, i } of kinds) {
   const mine = boxOf(`${i}:${it.type}`);
-  for (const other of ["chibi", "mascot", "banner"]) {
+  for (const other of ["mascot", "banner"]) {
     const j = hujan.findIndex((x) => x.type === other), o = boxOf(`${j}:${other}`);
     yes(!(mine.x0 < o.x1 && mine.x1 > o.x0 && mine.y0 < o.y1 && mine.y1 > o.y0), `${it.type} ${i} does not cover the ${other}`);
   }
@@ -78,7 +77,7 @@ yes(JSON.stringify(applyLayout(hujan).items) === JSON.stringify(applyLayout(huja
 const again = applyLayout(fixed.items);
 yes(again.report.moved.size === 0, "a scene that was laid out is not moved again");
 const specs = specsOfItems(hujan), res = resolve(specs);
-for (const s of specs.filter((x) => x.role === "banner" || x.role === "hero" || x.role === "mascot" || x.role === "chibi")) yes(!res.moved.has(s.id), `${s.id} is fixed: it never moves`);
+for (const s of specs.filter((x) => x.role === "banner" || x.role === "hero" || x.role === "mascot")) yes(!res.moved.has(s.id), `${s.id} is fixed: it never moves`);
 const arrowScene: ItemT[] = [
   { type: "banner", text: "x", fs: 77 } as ItemT, { type: "mascot", x: 540, y: 900, w: 600, expr: "curious" } as ItemT,
   L("air jatuh", 540, 900, 70), { type: "arrow", x: 540, y: 960, x2: 540, y2: 1300, w: 12 } as ItemT];
@@ -103,9 +102,9 @@ const lb = labelBox("rapat", 733, 560, 66);
 yes(lb.x1 - lb.x0 > 150 && lb.x1 - lb.x0 < 400 && lb.y1 - lb.y0 > 60 && lb.y1 - lb.y0 < 140, "a label's box is about its size");
 yes(itemBox({ type: "arrow", x: 1, y: 1, x2: 2, y2: 2 } as ItemT) === null, "an arrow is a line: no box");
 
-// the mascot and the chibi are optional: without them the hero is bigger and lower, and the callouts use the whole height
-const withKids = zonesFor({ mascot: true, chibi: true }), alone = zonesFor();
-yes(alone.hero.x1 - alone.hero.x0 > withKids.hero.x1 - withKids.hero.x0 && alone.hero.y1 > withKids.hero.y1, "without a mascot or a chibi the hero is bigger and lower");
+// the mascot is optional: without them the hero is bigger and lower, and the callouts use the whole height
+const withKids = zonesFor({ mascot: true }), alone = zonesFor();
+yes(alone.hero.x1 - alone.hero.x0 > withKids.hero.x1 - withKids.hero.x0 && alone.hero.y1 > withKids.hero.y1, "without a mascot the hero is bigger and lower");
 yes(alone.calloutLeft.y1 > withKids.calloutLeft.y1 && alone.calloutLeft.y1 === SAFE.bottom, "and the callouts reach down to the safe area");
 yes(alone.hero.x1 - alone.hero.x0 <= 0.75 * 1080 && withKids.hero.x1 - withKids.hero.x0 >= 0.6 * 1080, "the hero stays at 60-75 % of the width");
 

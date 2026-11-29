@@ -1,5 +1,5 @@
 /* Kenapa perut bunyi saat lapar? — the timing and the camera of this video (pure: no React). Look 2d (B28), 100 s.
-   The story is a trip: a Chibi person holds a growling belly (plain background, the hook), a round x-ray lens opens on the belly and shows the stomach and the small
+   The story is a trip: a person drawn in the video holds a growling belly (plain background, the hook), a round x-ray lens opens on the belly and shows the stomach and the small
    intestine, the camera zooms into the lens and on into the stomach (the inside of the stomach), then out through the exit (pylorus) into the small intestine (a tunnel),
    and finally back out: the lens zooms out to the person again. No lift, no room: the only places are the outside (plain) and the inside of the organs, as the story says.
    Every number here is read by index.tsx and sfx.ts so the picture and the sound agree.

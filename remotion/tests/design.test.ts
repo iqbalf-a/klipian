@@ -34,7 +34,7 @@ const imported = [...guide.matchAll(/import\s*\{([^}]*)\}\s*from\s*"\.\.\/\.\.\/
 yes(imported.length >= 15, `the guide's examples import ${imported.length} names`);
 for (const name of imported) yes(exported.has(name), `${name} (imported in DESIGN.md) is exported`);
 const barrel = readFileSync(path.join(ROOT, "src", "design", "index.ts"), "utf8");
-for (const name of ["StoryVideo", "SourceCard", "PointerLabel", "Onomatopoeia", "CaptionLayer", "TopText", "Host3D", "shots", "viewAt", "WallSocket3D", "Mascot", "Chibi", "Brand", "Lab"]) yes(barrel.includes(name), `the design barrel exports ${name}`);
+for (const name of ["StoryVideo", "SourceCard", "PointerLabel", "Onomatopoeia", "CaptionLayer", "TopText", "Host3D", "shots", "viewAt", "WallSocket3D", "Mascot", "Brand", "Lab"]) yes(barrel.includes(name), `the design barrel exports ${name}`);
 
 // what the guide says about the rules is what the code says
 yes(guide.includes(`at most **${MAX_MASCOT_REACTIONS} short reactions**`) && guide.includes(`${MAX_MASCOT_REACTION_S} s`), "the mascot rule in the guide is the validator's");

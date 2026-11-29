@@ -121,7 +121,7 @@ def check_motion() -> tuple[str, str]:
         for t in cat["items"]:
             if f"**{t}**" not in text:
                 problems.append(f"the brief lacks the item type {t}")
-        for word in (cat["mascot"]["expressions"] + cat["characters"]["poses"] + cat["motion"]["transitions"] + cat["sfx"]["names"][:5]):
+        for word in (cat["mascot"]["expressions"] + cat["motion"]["transitions"] + cat["sfx"]["names"][:5]):
             if word not in text:
                 problems.append(f"the brief lacks the catalogue word {word}")
         for rule in cat["rules"]:

@@ -1,4 +1,4 @@
-/* Kenapa perut bunyi saat lapar? — look 2d (B28), 100 s. A trip into the belly: a Chibi person (B43, the channel's cast) holds a growling belly on a plain background (the hook),
+/* Kenapa perut bunyi saat lapar? — look 2d (B28), 100 s. A trip into the belly: a person drawn in this file holds a growling belly on a plain background (the hook),
    a round x-ray lens opens on the belly and shows the stomach and the small intestine drawn whole and flat (B56), the camera zooms into the lens and on into the stomach (its inside:
    walls that squeeze, gas, fluid, a food lump, the exit), pushes through the exit into the small intestine (a tunnel whose rings narrow as the squeeze waves pass), and finally zooms
    back out of the lens to the person. No lift and no room: the only places are the outside (plain) and the inside of the organs, as the story says. No face on any object (B44).
@@ -10,7 +10,7 @@
    a whole number of cycles per video. The last frame is the first frame. */
 import React from "react";
 import {
-  loopClock, blinkClosed, BLACK, BLUSH, CaptionLayer, FONT_BOLD, G1, G3, G4, PLASTER, RED, SAFE, SKIN_B, STEAM, StoryVideo, TopText, WHITE, YELLOW,
+  loopClock, blinkClosed, BLACK, BLUSH, CaptionLayer, FONT_BOLD, G1, G3, G4, PLASTER, RED, SAFE, SKIN_A, SKIN_B, STEAM, StoryVideo, TopText, WHITE, YELLOW,
   clamp01, springAt, type SceneProps, type StoryT,
 } from "../../src/design/index.ts";
 import storyJson from "./story.json";
@@ -19,7 +19,6 @@ import {
   ampAt, camAt, lensAt, stomachAt, through, tremorAt, tunnelAt, waveAt, waveBAt,
 } from "./plan.ts";
 import { StingMark } from "../../src/components/StingMark.tsx";
-import { Chibi } from "../../src/components/Chibi.tsx";
 
 export const story = storyJson as unknown as StoryT;
 
@@ -28,6 +27,40 @@ const KICKER: Record<string, string> = { masuk: "MASUK", lambung: "LAMBUNG", kos
 const bold = (w = 700) => ({ fontFamily: `"${FONT_BOLD}", sans-serif`, fontWeight: w }) as const;
 const win = (t: number, a: number, b: number, f = 0.3) => clamp01((t - a) / f) * (1 - clamp01((t - b) / f));
 const TAU = Math.PI * 2;
+
+
+/* ---------- the person of this video, drawn here (ian 2026-11-29: no shared character; every video draws its own): flat, two tones, no outlines ---------- */
+type Look = { skin: string; skinShade: string; hair: "spiky"; hairColor: string; shirt: string; shirtShade: string; wf: number; extra: "stripe"; brow: number };
+const LOOK: Look = { skin: SKIN_A, skinShade: SKIN_B, hair: "spiky", hairColor: G1, shirt: STEAM, shirtShade: G3, wf: 1, extra: "stripe", brow: 0 };
+const Folk: React.FC<{ u: number; look: Look; expr: "calm" | "happy" | "surprised" | "ouch"; la: number; ra: number; open: number; breath: number }> = ({ u, look: L, expr, la, ra, open, breath }) => {
+  const hip = -0.62 * u, top = hip - 0.95 * u, hy = top - 0.8 * u, bw = 0.62 * u * L.wf, sw = 0.52 * u * L.wf;
+  const arm = (sgn: number, ang: number) => {
+    const a: [number, number] = [sgn * sw, top + 0.28 * u], e: [number, number] = [a[0] + 0.62 * u * Math.cos((ang * Math.PI) / 180), a[1] + 0.62 * u * Math.sin((ang * Math.PI) / 180)];
+    return <g key={sgn}><line x1={a[0]} y1={a[1]} x2={e[0]} y2={e[1]} stroke={L.shirt} strokeWidth={0.3 * u} strokeLinecap="round" /><line x1={a[0] + 0.07 * u} y1={a[1] + 0.05 * u} x2={e[0] + 0.07 * u} y2={e[1] + 0.05 * u} stroke={L.shirtShade} strokeWidth={0.08 * u} strokeLinecap="round" opacity={0.5} /><circle cx={e[0]} cy={e[1]} r={0.17 * u} fill={L.skin} /></g>;
+  };
+  const eye = (x: number) => <g><ellipse cx={x} cy={hy - 0.02 * u} rx={0.1 * u} ry={0.14 * u * open + 0.01 * u} fill={BLACK} /><circle cx={x - 0.03 * u} cy={hy - 0.07 * u} r={0.035 * u} fill={WHITE} opacity={open} /></g>;
+  const mouth = expr === "happy" ? <path d={`M ${-0.17 * u} ${hy + 0.3 * u} Q 0 ${hy + 0.5 * u} ${0.17 * u} ${hy + 0.3 * u}`} stroke={BLACK} strokeWidth={0.05 * u} fill="none" strokeLinecap="round" />
+    : expr === "surprised" || expr === "ouch" ? <ellipse cx={0} cy={hy + 0.38 * u} rx={0.09 * u} ry={0.12 * u} fill={BLACK} />
+    : <path d={`M ${-0.12 * u} ${hy + 0.36 * u} Q 0 ${hy + 0.42 * u} ${0.12 * u} ${hy + 0.36 * u}`} stroke={BLACK} strokeWidth={0.05 * u} fill="none" strokeLinecap="round" />;
+  return (
+    <g transform={`scale(1 ${breath})`}>
+      {[-1, 1].map((sg) => <g key={sg}><rect x={sg * 0.3 * u - 0.17 * u} y={hip} width={0.34 * u} height={-hip - 0.2 * u} rx={0.12 * u} fill={G1} /><rect x={sg * 0.3 * u - 0.24 * u} y={-0.24 * u} width={0.48 * u} height={0.24 * u} rx={0.11 * u} fill={BLACK} /></g>)}
+      {arm(-1, la)}
+      <rect x={-bw} y={top} width={2 * bw} height={hip + 0.1 * u - top} rx={0.34 * u} fill={L.shirt} />
+      <rect x={0.1 * bw} y={top} width={0.9 * bw} height={hip + 0.1 * u - top} rx={0.3 * u} fill={L.shirtShade} opacity={0.3} />
+      {arm(1, ra)}
+      <ellipse cx={0} cy={hy} rx={1.0 * u} ry={0.88 * u} fill={L.skin} />
+      <ellipse cx={0.28 * u} cy={hy + 0.1 * u} rx={0.7 * u} ry={0.76 * u} fill={L.skinShade} opacity={0.25} />
+      <path d={`M ${-0.98 * u} ${hy - 0.1 * u} L ${-0.8 * u} ${hy - 1.0 * u} L ${-0.45 * u} ${hy - 0.7 * u} L ${-0.2 * u} ${hy - 1.2 * u} L ${0.1 * u} ${hy - 0.8 * u} L ${0.45 * u} ${hy - 1.15 * u} L ${0.6 * u} ${hy - 0.7 * u} L ${0.98 * u} ${hy - 0.95 * u} L ${0.98 * u} ${hy - 0.1 * u} Q 0 ${hy - 0.6 * u} ${-0.98 * u} ${hy - 0.1 * u} Z`} fill={L.hairColor} />
+      <rect x={-bw} y={top + 0.5 * u} width={2 * bw} height={0.12 * u} fill={YELLOW} />
+      <ellipse cx={-0.55 * u} cy={hy + 0.25 * u} rx={0.14 * u} ry={0.09 * u} fill={BLUSH} opacity={0.55} /><ellipse cx={0.55 * u} cy={hy + 0.25 * u} rx={0.14 * u} ry={0.09 * u} fill={BLUSH} opacity={0.55} />
+      {eye(-0.34 * u)}{eye(0.34 * u)}
+      <path d={`M ${-0.5 * u} ${hy - 0.26 * u - L.brow * 0.04 * u} L ${-0.2 * u} ${hy - 0.26 * u + L.brow * 0.04 * u}`} stroke={BLACK} strokeWidth={0.05 * u} strokeLinecap="round" />
+      <path d={`M ${0.2 * u} ${hy - 0.26 * u + L.brow * 0.04 * u} L ${0.5 * u} ${hy - 0.26 * u - L.brow * 0.04 * u}`} stroke={BLACK} strokeWidth={0.05 * u} strokeLinecap="round" />
+      {mouth}
+    </g>
+  );
+};
 
 /* ---------- the gut as seen in the x-ray lens: local units, centre (0,0), about 740 px wide and 800 high at scale 1 ---------- */
 /* ---------- the gut: local units, centre (0,0), about 740 px wide and 800 high at scale 1 ---------- */
@@ -107,7 +140,7 @@ const Gut: React.FC<{ amb: number; now: number; amp: number; wave: number; waveB
   );
 };
 
-/* ---------- the person (the outside): the Chibi with a belly that rings; the x-ray lens on the belly shows the gut ---------- */
+/* ---------- the person (the outside): the person with a belly that rings; the x-ray lens on the belly shows the gut ---------- */
 const Person: React.FC<{ now: number; amb: number; amp: number; wave: number; waveB: number }> = ({ now, amb, amp, wave, waveB }) => {
   const expr = now < 4.3 || now >= 96 ? "surprised" : now >= 83.6 ? "happy" : "calm";
   const open = now > 0.5 && now < 99.5 && blinkClosed(now, 3.1) > 0.3 ? 0.15 : 1;
@@ -117,7 +150,7 @@ const Person: React.FC<{ now: number; amb: number; amp: number; wave: number; wa
   return (
     <g>
       <ellipse cx={FEET.x} cy={FEET.y + 10} rx={340} ry={28} fill={BLACK} opacity={0.16} />
-      <g transform={`translate(${FEET.x} ${FEET.y})`}><Chibi u={U} expr={expr} pose="idle" shirt={STEAM} stripe={YELLOW} breath={breath} open={open} /></g>
+      <g transform={`translate(${FEET.x} ${FEET.y})`}><Folk u={U} look={LOOK} expr={expr} la={115} ra={65} breath={breath} open={open} /></g>
       {/* the growl, drawn as rings that leave the belly; small when there is food inside */}
       {[0, 1, 2].map((i) => {
         const k = (amb * 20 + i / 3) % 1, s = 1 + 0.45 * amp * k;

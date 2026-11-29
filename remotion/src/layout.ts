@@ -13,7 +13,7 @@ import { FALLBACK_WIDTH, WIDTHS } from "./fontMetrics.ts";
 export type Box = { x0: number; y0: number; x1: number; y1: number };
 /** What a thing is, for the layout: fixed things are obstacles, movable things are pushed. */
 /** "picture": a card, a tip card, a diagram, a second object: it is pushed like a text (never scaled or wrapped) and must not overlap another picture, the hero or a text. */
-export type Role = "banner" | "hero" | "mascot" | "chibi" | "text" | "badge" | "caption" | "picture";
+export type Role = "banner" | "hero" | "mascot" | "text" | "badge" | "caption" | "picture";
 export type Side = "left" | "right" | "above" | "below";
 /** `pad` is the part of a text's box that is only its backing (it may leave the safe area, the letters may not). `anchor` is the point the box scales about (`wrapBox`: the box of a one-line text broken into two lines); (a label's x, y; a pill's centre); `minScale` below 1 lets a text shrink to fit (never below it). */
 export type Spec = { id: string; role: Role; box: Box; prefer?: Side; pin?: boolean; anchor?: { x: number; y: number }; minScale?: number; wrapBox?: Box; pad?: number };
@@ -33,7 +33,7 @@ export const ZONES = {
   hero: { cx: FRAME.width / 2, cy: 930, width: 0.65 * FRAME.width },       // the middle of the screen: 60-70 % of the width
   calloutLeft: { x0: SAFE.left, x1: 300 }, calloutRight: { x0: 780, x1: SAFE.right },
   mascot: { x: 200, y: 1440, w: 300 },                                     // the persistent mascot, bottom-left
-  chibiRight: { x: 790, y: SAFE.bottom - 5 }, chibiLeft: { x: 290, y: SAFE.bottom - 5 },
+  
   safe: { x0: SAFE.left, y0: SAFE.top, x1: SAFE.right, y1: SAFE.bottom },
 } as const;
 export const bounds = (hasBanner = true): Box => ({ x0: SAFE.left, y0: hasBanner ? BANNER_BOTTOM + GAP : SAFE.top, x1: SAFE.right, y1: SAFE.bottom });
@@ -112,8 +112,6 @@ export function pillBox(text: string, x: number, y: number, fs: number): Box {
   return around(x, y, w / 2, h / 2);
 }
 export const mascotBox = (x: number, y: number, w: number): Box => ({ x0: x - w / 2, y0: y - 0.4 * w, x1: x + w / 2, y1: y + 0.55 * w });     // the bubble and its tail
-/** A chibi stands with its feet at (x, y); u is the half width of its head. Arms out add a little to each side. */
-export const chibiBox = (x: number, y: number, u: number): Box => ({ x0: x - 1.4 * u, y0: y - 3.4 * u, x1: x + 1.4 * u, y1: y + 0.15 * u });
 
 /** The box of an item of a story, or null for what takes no room (an arrow is a line). */
 export function itemBox(item: ItemT): { role: Role; box: Box } | null {
@@ -123,7 +121,6 @@ export function itemBox(item: ItemT): { role: Role; box: Box } | null {
       return { role: "banner", box: { x0: 16 * K, y0: y, x1: FRAME.width - 16 * K, y1: y + h } };
     }
     case "mascot": return { role: "mascot", box: mascotBox(item.x, item.y, item.w) };
-    case "chibi": return { role: "chibi", box: chibiBox(item.x, item.y, item.u) };
     case "socket": {
       if (item.view === "cutaway") return { role: "hero", box: around(item.x, item.y, 125 * K * item.s, 70 * K * item.s) };
       return { role: "hero", box: around(item.x, item.y, 62 * K * item.s) };
@@ -165,7 +162,7 @@ const toward = (side: Side | undefined, dx: number, dy: number): boolean =>
 export function resolve(specs: readonly Spec[], opts: { hasBanner?: boolean } = {}): Report {
   const hasBanner = opts.hasBanner ?? specs.some((s) => s.role === "banner");
   const area0 = bounds(hasBanner);
-  const fixed = specs.filter((s) => s.role === "banner" || s.role === "hero" || s.role === "mascot" || s.role === "chibi" || s.role === "caption" || s.pin);
+  const fixed = specs.filter((s) => s.role === "banner" || s.role === "hero" || s.role === "mascot" || s.role === "caption" || s.pin);
   const hardFor = (keep: number, badge = false) => fixed.filter((s) => !(badge && s.role === "hero")).map((s) => ({ id: s.id, box: grow(s.role === "hero" ? shrink(s.box, keep) : s.box, s.role === "banner" || s.role === "caption" ? GAP : GAP / 2) }));
   const placed: { id: string; box: Box }[] = [];
   const moved: Moves = new Map();
@@ -318,8 +315,8 @@ export function fixedLayers(story: { captions?: boolean; captionStyle?: CaptionS
 
 /** The zones of a scene given what is in it (ian 2026-10-26: people and the mascot are optional): without a mascot or a chibi at the bottom, the hero
     sits lower and bigger and the callouts may use the whole height down to the safe area; with them, the hero keeps clear of their corner. */
-export function zonesFor(present: { mascot?: boolean; chibi?: boolean } = {}): { hero: Box; calloutLeft: Box; calloutRight: Box } {
-  const crowded = !!(present.mascot || present.chibi);
+export function zonesFor(present: { mascot?: boolean } = {}): { hero: Box; calloutLeft: Box; calloutRight: Box } {
+  const crowded = !!present.mascot;
   const cx = ZONES.hero.cx, cy = crowded ? ZONES.hero.cy : 980, hw = (crowded ? 0.65 : 0.72) * FRAME.width / 2, hh = hw;
   const top = BANNER_BOTTOM + GAP, bottom = crowded ? 1340 : SAFE.bottom;
   return {

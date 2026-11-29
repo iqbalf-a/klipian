@@ -37,7 +37,6 @@ export function catalog() {
       beatKinds: C.BEAT_KINDS, backgrounds: C.BACKGROUNDS, socketViews: C.SOCKET_VIEWS, outsideVariants: C.OUTSIDE_VARIANTS, cutawayVariants: C.CUTAWAY_VARIANTS,
       models: C.MODELS, anchors: C.ANCHOR_NAMES, labelColors: C.LABEL_COLORS, arrowColors: C.ARROW_COLORS,
     },
-    characters: { roles: C.CHIBI_ROLES, expressions: C.CHIBI_EXPRESSIONS, poses: C.CHIBI_POSES, costumes: C.CHIBI_COSTUMES },
     mascot: { expressions: C.MASCOT_EXPRESSIONS },
     motion: {
       enter: C.ENTER_KINDS, exit: C.EXIT_KINDS, directions: C.DIRECTIONS, actions: C.ACTION_KINDS, camera: C.CAMERA_KINDS, transitions: C.TRANSITION_KINDS,

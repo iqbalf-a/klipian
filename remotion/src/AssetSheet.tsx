@@ -6,11 +6,10 @@ import { FONT_BOLD, FONT_MONO, FRAME, G1, G3, WALL, WHITE } from "./tokens.ts";
 import { Brand, Lab } from "./components/Backgrounds.tsx";
 import { Arrow, Badge, Banner, Black, Label, Pill, Room } from "./components/UI.tsx";
 import { Mascot } from "./components/Mascot.tsx";
-import { Chibi } from "./components/Chibi.tsx";
 import { Cutaway, HeatWaves, PlugIn, PlugStack, Smoke, SocketOutside } from "./components/Socket.tsx";
 import { FPS } from "./timeline.ts";
 import { useFonts } from "./FunFact.tsx";
-import { CHIBI_EXPRESSIONS, CHIBI_POSES, MASCOT_EXPRESSIONS } from "./catalog.ts";
+import { MASCOT_EXPRESSIONS } from "./catalog.ts";
 import { Host3D, Placed } from "./three/common.tsx";
 import { Cable3D, Cutaway3D, Plug3D, PlugHeat, Smoke3D, WallSocket3D } from "./three/Socket3D.tsx";
 import { HeatRise, IsoBlock, IsoCutaway, IsoPlug, IsoWallSocket, Polys, SmokePuffs, Sparks } from "./components/Iso.tsx";
@@ -23,7 +22,6 @@ import { ISO, LAB } from "./tokens.ts";
 export const ASSET_NAMES = [
   "bg room", "bg brand", "bg lab", "bg black",
   ...MASCOT_EXPRESSIONS.map((e) => `mascot ${e}`),
-  ...CHIBI_EXPRESSIONS.map((e) => `chibi ${e}`), ...CHIBI_POSES.map((p) => `chibi pose ${p}`), "chibi helmet",
   "banner", "pill", "label", "arrow", "badge",
   "socket plain", "socket scorched", "plug", "cutaway tight", "cutaway loose", "plug stack", "heat waves", "smoke",
   "3d socket", "3d plug (heating)", "3d plug out", "3d scorched + smoke", "3d cutaway tight", "3d cutaway loose", "3d cable",
@@ -58,9 +56,6 @@ export const AssetSheet: React.FC = () => {
 
         {MASCOT_EXPRESSIONS.map((e, i) => <Tile key={e} x={40 + i * 170} y={300} w={150} name={`mascot ${e}`}><Mascot x={75} y={72} w={120} expr={e} t={t} /></Tile>)}
 
-        {CHIBI_EXPRESSIONS.map((e, i) => <Tile key={e} x={40 + i * 120} y={500} w={104} h={150} name={e}><g transform="translate(52 128)"><Chibi u={34} expr={e} pose="idle" /></g></Tile>)}
-        <Tile x={540} y={500} w={104} h={150} name="helmet"><g transform="translate(52 128)"><Chibi u={34} expr="happy" pose="idle" costume="helmet" /></g></Tile>
-        {CHIBI_POSES.map((p, i) => <Tile key={p} x={40 + i * 120} y={700} w={104} h={150} name={`pose ${p}`}><g transform="translate(52 128)"><Chibi u={34} expr="calm" pose={p} /></g></Tile>)}
 
         <Tile x={680} y={500} w={360} h={90} name="banner" plate={WALL}><g transform="scale(0.32) translate(0 -45)"><Banner text="Banner teks" t={t} start={0} /></g></Tile>
         <Tile x={680} y={640} w={170} h={70} name="pill"><g transform="translate(85 35)"><Pill text="Intip yuk!" x={0} y={0} fs={36} t={t} start={0} /></g></Tile>

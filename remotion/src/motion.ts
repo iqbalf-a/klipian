@@ -76,18 +76,7 @@ export function lookAt(actions: readonly Action[] | undefined, t: number): { x: 
   return { x: prev.x + (cur.x - prev.x) * m, y: prev.y + (cur.y - prev.y) * m, mix: 1 };
 }
 
-/** The chibi's arms: the pose it was in, the pose it springs to, and how far along it is. */
-export function poseAt(initial: string, actions: readonly Action[] | undefined, t: number): { from: string; to: string; mix: number } {
-  let from = initial, to = initial, mix = 1, last = -1;
-  for (const a of [...(actions ?? [])].sort((p, q) => p.at - q.at)) {
-    if (a.kind !== "pose" || t < a.at) continue;
-    from = to; to = a.pose; last = a.at;
-  }
-  if (last >= 0) mix = springAt(t, last, true);
-  return { from, to, mix };
-}
-
-/** The face (mascot or chibi) after the actions so far, and a small bump (0..1) right after it changed. */
+/** The face (the mascot) after the actions so far, and a small bump (0..1) right after it changed. */
 export function exprAt(initial: string, actions: readonly Action[] | undefined, t: number): { expr: string; bump: number } {
   let expr = initial, at = -1;
   for (const a of actions ?? []) if (a.kind === "expr" && t >= a.at && a.at >= at) { expr = a.expr; at = a.at; }

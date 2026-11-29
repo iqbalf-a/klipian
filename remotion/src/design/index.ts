@@ -35,7 +35,6 @@ export { estimateWords, pagesOf, pageAt, activeWord, wordsOfBeat } from "../capt
 
 // characters
 export { Mascot } from "../components/Mascot.tsx";
-export { Chibi } from "../components/Chibi.tsx";
 
 // objects: flat 2D (components/Socket.tsx) and 3D toon (three/)
 export { Cutaway, HeatWaves, PlugIn, PlugStack, Smoke, SocketOutside, SOCKET_BOX } from "../components/Socket.tsx";

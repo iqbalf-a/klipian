@@ -10,16 +10,15 @@ import { CameraMotionBlur } from "@remotion/motion-blur";
 import { evolvePath } from "@remotion/paths";
 import { FONT_BOLD, FONT_MONO, FRAME, G1, SHEET_TO_VIDEO as K } from "./tokens.ts";
 import type { BeatT, ItemT, StoryT } from "./schema.ts";
-import { breathe, blink, cameraAt, easeOut, emphasisFx, enterFx, exitFx, exprAt, lookAt, poseAt, springAt, clamp01 } from "./motion.ts";
+import { cameraAt, easeOut, emphasisFx, enterFx, exitFx, exprAt, lookAt, springAt, clamp01 } from "./motion.ts";
 import { cameraOf, enterOf, FPS, sequencePlan, transitionInto } from "./timeline.ts";
 import { presentationFor } from "./transitions.tsx";
 import { Mascot } from "./components/Mascot.tsx";
-import { Chibi } from "./components/Chibi.tsx";
 import { Cutaway, HeatWaves, PlugIn, PlugStack, Smoke, SocketOutside, SOCKET_BOX } from "./components/Socket.tsx";
 import { LensReveal } from "./components/LensReveal.tsx";
 import { Arrow, Badge, Banner, Black, Label, Pill, Room } from "./components/UI.tsx";
 import { Brand, Lab } from "./components/Backgrounds.tsx";
-import type { ChibiExpression, ChibiPose, MascotExpression } from "./catalog.ts";
+import type { MascotExpression } from "./catalog.ts";
 import { cablePath, type Pt } from "./cable.ts";
 import { DefaultLookContext, Host3D, Placed, projectToScreen, type Look } from "./three/common.tsx";
 import { ANCHORS, CABLE_EXIT, Cable3D, Cutaway3D, Plug3D, PlugHeat, Smoke3D, WallSocket3D } from "./three/Socket3D.tsx";
@@ -170,14 +169,6 @@ const SceneItem: React.FC<{ item: ItemT; beat: BeatT; index: number; t: number; 
       const squash = plan.kind === "pop" ? 0.28 * clamp01(1 - springAt(t, plan.delay)) : 0;
       return wrap(<Mascot x={item.x} y={item.y} w={item.w} expr={face.expr as MascotExpression} t={t} sparks={item.sparks} rot={item.rot}
         body={item.body} squash={squash} look={lookAt(item.actions, t)} bump={face.bump} phase={(item.persist ? 0 : index) * 1.7} clock={clock} />);
-    }
-    case "chibi": {
-      const face = exprAt(item.expr, item.actions, t), pose = poseAt(item.pose, item.actions, t);
-      return wrap(
-        <g transform={`translate(${item.x} ${item.y})`}>
-          <Chibi u={item.u} expr={face.expr as ChibiExpression} pose={pose.from as ChibiPose} poseTo={pose.to as ChibiPose} mix={pose.mix}
-            costume={item.costume} open={blink(t, 4.1, index * 0.9 + 1.3)} breath={breathe(t)} bump={face.bump} />
-        </g>);
     }
     case "socket": {
       const k = K * item.s;

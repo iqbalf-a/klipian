@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { validateStory } from "../src/schema.ts";
 import { SAFE } from "../src/tokens.ts";
 import { cameraOf, enterOf, framesOf, sequencePlan, totalFrames, transitionInto } from "../src/timeline.ts";
-import { blink, cameraAt, easeInOut, emphasisFx, enterFx, exitFx, exprAt, isKeyword, lookAt, poseAt, springAt } from "../src/motion.ts";
+import { blink, cameraAt, easeInOut, emphasisFx, enterFx, exitFx, exprAt, isKeyword, lookAt, springAt } from "../src/motion.ts";
 
 const raw = JSON.parse(readFileSync(new URL("../stories/colokan-panas.json", import.meta.url), "utf8"));
 const checked = validateStory(raw);
@@ -60,13 +60,9 @@ eq(emphasisFx([{ at: 1, kind: "highlight" }], 2).scale, 1, "and is over");
 yes(Math.abs(emphasisFx([{ at: 1, kind: "shake", danger: true }], 1.05).tx) > 1, "a shake moves");
 near(emphasisFx([{ at: 1, kind: "shake", danger: true }], 3).tx, 0, 1e-9, "and dies away");
 
-// the mascot looks, the chibi changes pose, faces change
+// the mascot looks, faces change
 eq(lookAt([{ at: 2, kind: "look", x: 5, y: 6 }], 1), null, "no look before its time");
 near(lookAt([{ at: 2, kind: "look", x: 5, y: 6 }], 5)!.mix, 1, 0.01, "the look completes");
-eq(poseAt("idle", [{ at: 1, kind: "pose", pose: "point" }], 0.5), { from: "idle", to: "idle", mix: 1 }, "no pose change before its time");
-const mid = poseAt("idle", [{ at: 1, kind: "pose", pose: "point" }], 1.2);
-eq([mid.from, mid.to], ["idle", "point"], "springing from one pose to the next");
-yes(mid.mix > 0 && mid.mix < 1.2, "part way");
 eq(exprAt("curious", [{ at: 2, kind: "expr", expr: "surprised" }], 2.1).expr, "surprised", "the face changes at its time");
 eq(exprAt("curious", [{ at: 2, kind: "expr", expr: "surprised" }], 1).expr, "curious", "and not before");
 
@@ -99,13 +95,11 @@ eq(between.length, 2, "two mascot reactions between the sting and the outro");
 yes(between.every(({ m }) => !(m as { persist?: boolean }).persist), "none of them is parked in the corner");
 yes(between.every(({ m }) => (m.exit?.at ?? 99) - (m.enter?.delay ?? 0) <= 1.5), "each lasts 1.5 s at most");
 eq(between.map(({ m }) => enterOf(m, 4).kind), ["pop", "pop"], "and pops in");
-yes(story.beats.every((b) => b.scene.items.every((i) => i.type !== "chibi")), "no person where the story needs none");
 // 5 the safe area (SAFE, the YouTube profile of B24): faces, text and badges stay inside
 const unsafe: string[] = [];
 for (const b of story.beats) for (const it of b.scene.items) {
   if (it.type === "mascot" && (it.x + it.w / 2 > SAFE.right || it.y + it.w * 0.52 > SAFE.bottom)) unsafe.push(`${b.id} mascot`);
   if ((it.type === "label" || it.type === "pill" || it.type === "badge") && (it.x > SAFE.right || it.y > SAFE.bottom)) unsafe.push(`${b.id} ${it.type}`);
-  if (it.type === "chibi" && (it.x > SAFE.right || it.y > SAFE.bottom)) unsafe.push(`${b.id} chibi`);
 }
 eq(unsafe, [], "nothing key in the bottom 15 % or the right 12 %");
 // 1 the cable never runs on through the lens: in the lens beat it ends inside the lens circle

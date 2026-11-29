@@ -22,7 +22,7 @@ export function through(keys: Key[], t: number): number {
 
 /** The world is the 1080 x 1920 frame at zoom 1; the people's feet stand on FY. */
 export const FY = 1500;
-/** The cast: where each person stands (Dimas walks in from the right) and the height unit u of the Chibi. */
+/** The cast: where each person stands (Dimas walks in from the right) and the height unit u of the people. */
 export const CAST = { sumi: { x: 300, u: 108 }, joko: { x: 600, u: 108 }, tari: { x: 1010, u: 104 }, dimas: { x: 830, u: 86 } };
 export const DIMAS_X: Key[] = [{ t: 0, v: 1340 }, { t: 17.0, v: 1340 }, { t: 19.8, v: CAST.dimas.x }, { t: 100, v: CAST.dimas.x }];
 

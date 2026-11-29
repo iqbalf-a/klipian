@@ -5,7 +5,7 @@ import { z } from "zod";
 import { CAPTION_STYLE_NAMES, PLATFORM_NAMES, THEME_NAMES } from "./tokens.ts";
 import { STAGE_SHAPES } from "./stageShapes.ts";
 import {
-  ANCHOR_NAMES, MUSIC_NAMES, ARROW_COLORS, BACKGROUNDS, BEAT_KINDS, CAMERA_KINDS, CHIBI_COSTUMES, CHIBI_EXPRESSIONS, CHIBI_POSES, CHIBI_ROLES, CUTAWAY_VARIANTS, DIRECTIONS,
+  ANCHOR_NAMES, MUSIC_NAMES, ARROW_COLORS, BACKGROUNDS, BEAT_KINDS, CAMERA_KINDS, CUTAWAY_VARIANTS, DIRECTIONS,
   ENTER_KINDS, EXIT_KINDS, LABEL_COLORS, MASCOT_EXPRESSIONS, MODELS, OUTSIDE_VARIANTS, SFX_NAMES, SOCKET_VIEWS, TRANSITION_KINDS,
 } from "./catalog.ts";
 
@@ -30,12 +30,11 @@ const Enter = z.object({
 }).strict();
 const Exit = z.object({ kind: z.enum(EXIT_KINDS), dir: z.enum(DIRECTIONS).optional(), at: num.min(0).max(60), dur: num.min(0.1).max(3).optional() }).strict();
 const at = num.min(0).max(60);                                           // seconds into the beat
-const EXPRESSIONS = Array.from(new Set<string>([...MASCOT_EXPRESSIONS, ...CHIBI_EXPRESSIONS])) as [string, ...string[]];
+const EXPRESSIONS = [...MASCOT_EXPRESSIONS] as [string, ...string[]];
 export const Action = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("highlight"), at }).strict(),                                   // a pulse
   z.object({ kind: z.literal("shake"), at, danger: z.literal(true) }).strict(),              // only to say danger
   z.object({ kind: z.literal("look"), at, x: num, y: num, snap: z.boolean().optional() }).strict(),   // snap: already looking from the first frame                        // the mascot's lens looks at a point
-  z.object({ kind: z.literal("pose"), at, pose: z.enum(CHIBI_POSES) }).strict(),            // the chibi's arms spring to a pose
   z.object({ kind: z.literal("expr"), at, expr: z.enum(EXPRESSIONS) }).strict(),            // another face
 ]);
 // `sfx` changes the sound of the item's entrance (one name of the closed list), or silences it ("none")
@@ -51,12 +50,6 @@ const Mascot = z.object({
   pop: z.boolean().optional(),                       // the "pop" entrance (squash, stretch, settle)
   persist: z.boolean().optional(),                   // the same mascot as in the beat before: no entrance, its idles carry on from the video's own clock
   body: z.enum(["yellow", "black"]).optional(),
-}).strict();
-
-const Chibi = z.object({
-  type: z.literal("chibi"), ...pos, ...motion, u: num.min(20).max(400),            // x, y = where the feet stand; u = head half-width
-  role: z.enum(CHIBI_ROLES), expr: z.enum(CHIBI_EXPRESSIONS), pose: z.enum(CHIBI_POSES),
-  costume: z.enum(CHIBI_COSTUMES).optional(),
 }).strict();
 
 const Socket = z.object({
@@ -97,7 +90,7 @@ const Badge = z.object({ type: z.literal("badge"), text: z.string().min(1).max(3
 const Source = z.object({ type: z.literal("source"), ...pos, ...motion, claim: z.number().int().min(1).max(40), org: z.string().min(1).max(50), date: z.string().max(20).optional(),
   quote: z.string().min(3).max(160).optional(), w: num.min(400).max(960).optional() }).strict();
 
-export const Item = z.discriminatedUnion("type", [Mascot, Chibi, Socket, Lens, Banner, Pill, Label, Stack, Arrow, Badge, Source]);
+export const Item = z.discriminatedUnion("type", [Mascot, Socket, Lens, Banner, Pill, Label, Stack, Arrow, Badge, Source]);
 
 /** The words of a beat's narration with their times (seconds into the beat), from the voice track (klipian aligns it with faster-whisper): they drive the karaoke captions. */
 export const BeatWord = z.object({ w: z.string().min(1).max(60), a: num.min(0), b: num.min(0) }).strict();
@@ -245,10 +238,9 @@ export const Story = z.object({
         late(a.at, `action ${ai + 1}`);
         const bad = (message: string) => ctx.addIssue({ code: "custom", message, path: [...where, "actions", ai] });
         if (a.kind === "look" && item.type !== "mascot") bad("only a mascot can look at a point");
-        if (a.kind === "pose" && item.type !== "chibi") bad("only a chibi has poses");
         if (a.kind === "expr") {
-          const list: readonly string[] | null = item.type === "mascot" ? MASCOT_EXPRESSIONS : item.type === "chibi" ? CHIBI_EXPRESSIONS : null;
-          if (!list) bad("only a mascot or a chibi has expressions");
+          const list: readonly string[] | null = item.type === "mascot" ? MASCOT_EXPRESSIONS : null;
+          if (!list) bad("only a mascot has expressions");
           else if (!list.includes(a.expr)) bad(`a ${item.type} has no "${a.expr}" expression`);
         }
       });
