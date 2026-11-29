@@ -14,7 +14,7 @@ from . import paths
 REMOTION = paths.ROOT / "remotion"
 # two approved videos per look, the FIRST is the main model: they differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
 # 2d: the first has several places (B75), the second is an older one-place video kept for its drawing style only.
-EXAMPLES = {"iso": ("kenapa-ac-meneteskan-air", "kenapa-soda-menyembur-kalau-di"), "2d": ("kenapa-perut-bunyi-saat-lapar", "bunyi-krek-saat-jari-ditekuk-i"),
+EXAMPLES = {"iso": ("kenapa-ac-meneteskan-air", "kenapa-soda-menyembur-kalau-di"), "2d": ("minum-air-es-habis-makan-bikin", "kenapa-perut-bunyi-saat-lapar"),
             "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("anak-begadang-yang-jajan-tiap", "kantor-berhantu")}
 SKIP_FILES = {"TREATMENT.md"}                          # the treatment text of a video is not part of the example
 TEXT = {".ts", ".tsx", ".json", ".mjs", ".md", ".txt"}
