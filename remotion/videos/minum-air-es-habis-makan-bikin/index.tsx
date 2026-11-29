@@ -1,6 +1,6 @@
 /* Minum air es habis makan bikin gemuk? — look 2d (B28), dongeng (B47), 100 s. A made-up warung story carried by one true fact: iced water is zero calories and does not freeze fat,
    the sugar in sweet tea is what adds weight. Places (B73): only Bu Sumi's warung (a gedek half-wall, a plank table with a sugar jar and a thermos, a glass display case, a sign board
-   and a chalkboard on the wall). The cast is the channel's Chibi (B43), reused on purpose; only shirts, sizes and props differ. Objects have no faces (B44).
+   and a chalkboard on the wall). The cast is drawn for THIS video only (ian 2026-11-29: no fixed character in the repo, every video may draw its own people in the same flat two-tone style): a gran with a bun and an apron, a round man in a peci, a young woman with a ponytail and glasses, a boy in a cap with a backpack. Objects have no faces (B44).
    Hook (B44): a plain yellow frame, a ban ring (red ring and slash) round a glass of iced tea at 74 % of the width; as the camera comes out the glass and the ring fly onto the sign board of
    the wall. The turn (signature, B71 c): the ring and its slash slide from the glass to the sugar jar. For the loop (B41) both fly back and the yellow frame returns.
    Real shapes (B27.16): a drinking glass is a tapered tumbler; ice cubes are cubes (rotated squares with a pale face); a sugar jar is a wide jar with a lid; woven bamboo (gedek) is a
@@ -13,7 +13,6 @@ import {
 import storyJson from "./story.json";
 import { BOARD, BUBBLES, CARDS, CAST, CUBES, DIMAS_X, FY, MORE_GLASSES, ambTime, camAt, heroPose, hookAt, slashAt, through } from "./plan.ts";
 import { StingMark } from "../../src/components/StingMark.tsx";
-import { Chibi } from "../../src/components/Chibi.tsx";
 
 export const story = storyJson as unknown as StoryT;
 
@@ -175,23 +174,74 @@ function poseAt(keys: PoseKey[], t: number) {
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1][0] <= t) i++;
   const cur = keys[i], prev = keys[Math.max(0, i - 1)], mix = clamp01((t - cur[0]) / 0.35);
-  const ra = ANG[prev[1]][1] + (ANG[cur[1]][1] - ANG[prev[1]][1]) * mix;
-  return { pose: prev[1], poseTo: cur[1], mix, expr: cur[2], ra };
+  const ra = ANG[prev[1]][1] + (ANG[cur[1]][1] - ANG[prev[1]][1]) * mix, la = ANG[prev[1]][0] + (ANG[cur[1]][0] - ANG[prev[1]][0]) * mix;
+  return { pose: prev[1], poseTo: cur[1], mix, expr: cur[2], ra, la };
 }
 const SUMI: PoseKey[] = [[0, "idle", "calm"], [22.8, "point", "calm"], [25.8, "idle", "calm"], [44.4, "idle", "surprised"], [52, "idle", "calm"], [65, "idle", "surprised"], [69, "idle", "calm"], [86, "cheer", "happy"], [95.5, "idle", "calm"]];
 const JOKO: PoseKey[] = [[0, "idle", "calm"], [44.6, "idle", "surprised"], [50, "idle", "calm"], [84, "idle", "happy"]];
 const TARI: PoseKey[] = [[0, "idle", "calm"], [47.4, "cheer", "happy"], [52, "idle", "happy"]];
 const DIMAS: PoseKey[] = [[0, "idle", "calm"], [19.6, "point", "happy"], [41, "point", "calm"], [44.6, "cheer", "happy"], [50, "point", "happy"], [55.4, "point", "calm"], [69, "idle", "calm"], [86, "wave", "happy"], [95.5, "idle", "calm"]];
 
-const Person: React.FC<{ tw: number; x: number; u: number; keys: PoseKey[]; now: number; amb: number; shirt: string; stripe: string | null; skin: string; blink: number; hand?: (r: [number, number]) => React.ReactNode }> =
-  ({ tw, x, u, keys, now, amb, shirt, stripe, skin, blink, hand }) => {
-    const p = poseAt(keys, now), top = -1.57 * u, sh: [number, number] = [0.52 * u, top + 0.28 * u];
+
+/* ---------- the cast of this video: flat two-tone people, no outlines, light from the top left ---------- */
+type Look = { skin: string; skinShade: string; hair: "bun" | "peci" | "ponytail" | "cap"; hairColor: string; shirt: string; shirtShade: string; wf: number; extra: "apron" | "belly" | "hoodie" | "backpack"; mustache?: boolean; glasses?: boolean; brow: number };
+const LOOKS: Record<string, Look> = {
+  sumi: { skin: SKIN_B, skinShade: COFFEE_LIGHT, hair: "bun", hairColor: G2, shirt: BLUSH, shirtShade: RED, wf: 1.05, extra: "apron", brow: 0 },
+  joko: { skin: SKIN_B, skinShade: COFFEE_LIGHT, hair: "peci", hairColor: BLACK, shirt: PLASTER, shirtShade: SKIN_B, wf: 1.3, extra: "belly", mustache: true, brow: 0 },
+  tari: { skin: SKIN_A, skinShade: SKIN_B, hair: "ponytail", hairColor: G1, shirt: STEAM, shirtShade: G3, wf: 0.95, extra: "hoodie", glasses: true, brow: 0 },
+  dimas: { skin: SKIN_A, skinShade: SKIN_B, hair: "cap", hairColor: YELLOW, shirt: WHITE, shirtShade: G3, wf: 0.9, extra: "backpack", brow: 0 },
+};
+const Folk: React.FC<{ u: number; look: Look; expr: "calm" | "happy" | "surprised" | "ouch"; la: number; ra: number; open: number; breath: number }> = ({ u, look: L, expr, la, ra, open, breath }) => {
+  const hip = -0.62 * u, top = hip - 0.95 * u, hy = top - 0.8 * u, bw = 0.62 * u * L.wf, sw = 0.52 * u * L.wf;
+  const arm = (sgn: number, ang: number) => {
+    const a: [number, number] = [sgn * sw, top + 0.28 * u], e: [number, number] = [a[0] + 0.62 * u * Math.cos((ang * Math.PI) / 180), a[1] + 0.62 * u * Math.sin((ang * Math.PI) / 180)];
+    return <g key={sgn}><line x1={a[0]} y1={a[1]} x2={e[0]} y2={e[1]} stroke={L.shirt} strokeWidth={0.3 * u} strokeLinecap="round" /><line x1={a[0] + 0.07 * u} y1={a[1] + 0.05 * u} x2={e[0] + 0.07 * u} y2={e[1] + 0.05 * u} stroke={L.shirtShade} strokeWidth={0.08 * u} strokeLinecap="round" opacity={0.5} /><circle cx={e[0]} cy={e[1]} r={0.17 * u} fill={L.skin} /></g>;
+  };
+  const eye = (x: number) => <g><ellipse cx={x} cy={hy - 0.02 * u} rx={0.1 * u} ry={0.14 * u * open + 0.01 * u} fill={BLACK} /><circle cx={x - 0.03 * u} cy={hy - 0.07 * u} r={0.035 * u} fill={WHITE} opacity={open} /></g>;
+  const mouth = expr === "happy" ? <path d={`M ${-0.17 * u} ${hy + 0.3 * u} Q 0 ${hy + 0.5 * u} ${0.17 * u} ${hy + 0.3 * u}`} stroke={BLACK} strokeWidth={0.05 * u} fill="none" strokeLinecap="round" />
+    : expr === "surprised" || expr === "ouch" ? <ellipse cx={0} cy={hy + 0.38 * u} rx={0.09 * u} ry={0.12 * u} fill={BLACK} />
+    : <path d={`M ${-0.12 * u} ${hy + 0.36 * u} Q 0 ${hy + 0.42 * u} ${0.12 * u} ${hy + 0.36 * u}`} stroke={BLACK} strokeWidth={0.05 * u} fill="none" strokeLinecap="round" />;
+  const hairBack = L.hair === "ponytail" ? <path d={`M ${0.85 * u} ${hy - 0.3 * u} q ${0.55 * u} ${0.05 * u} ${0.4 * u} ${0.8 * u} q ${-0.2 * u} ${0.2 * u} ${-0.45 * u} ${-0.05 * u} z`} fill={L.hairColor} /> : null;
+  const cap = (d: string) => <path d={d} fill={L.hairColor} />;
+  return (
+    <g transform={`scale(1 ${breath})`}>
+      {[-1, 1].map((sg) => <g key={sg}><rect x={sg * 0.3 * u - 0.17 * u} y={hip} width={0.34 * u} height={-hip - 0.2 * u} rx={0.12 * u} fill={L.extra === "hoodie" ? G2 : G1} /><rect x={sg * 0.3 * u - 0.24 * u} y={-0.24 * u} width={0.48 * u} height={0.24 * u} rx={0.11 * u} fill={BLACK} /></g>)}
+      {L.extra === "backpack" && <rect x={-bw - 0.16 * u} y={top + 0.1 * u} width={2 * bw + 0.32 * u} height={0.95 * u} rx={0.2 * u} fill={HOT2} />}
+      {arm(-1, la)}
+      <rect x={-bw} y={top} width={2 * bw} height={hip + 0.1 * u - top} rx={0.34 * u} fill={L.shirt} />
+      <rect x={0.1 * bw} y={top} width={0.9 * bw} height={hip + 0.1 * u - top} rx={0.3 * u} fill={L.shirtShade} opacity={0.3} />
+      {L.extra === "apron" && <g><rect x={-0.5 * bw} y={top + 0.5 * u} width={bw} height={0.65 * u} rx={0.12 * u} fill={WHITE} /><rect x={-0.5 * bw} y={top + 0.5 * u} width={0.12 * u} height={0.65 * u} fill={G4} />{[[-0.7, 0.3], [0.7, 0.4], [-0.5, 0.15]].map(([x, y], i) => <circle key={i} cx={x * bw} cy={top + y * u} r={0.06 * u} fill={WHITE} />)}</g>}
+      {L.extra === "belly" && <g><ellipse cx={0} cy={top + 0.78 * u} rx={bw * 0.95} ry={0.5 * u} fill={L.shirt} /><ellipse cx={0.15 * bw} cy={top + 0.9 * u} rx={bw * 0.7} ry={0.4 * u} fill={L.shirtShade} opacity={0.35} /><circle cx={0} cy={top + 0.5 * u} r={0.045 * u} fill={G2} /><circle cx={0} cy={top + 0.7 * u} r={0.045 * u} fill={G2} /></g>}
+      {L.extra === "hoodie" && <g><path d={`M ${-0.4 * u} ${top} Q 0 ${top + 0.3 * u} ${0.4 * u} ${top} Z`} fill={L.shirtShade} /><rect x={-0.4 * bw} y={top + 0.7 * u} width={0.8 * bw} height={0.3 * u} rx={0.1 * u} fill={L.shirtShade} opacity={0.6} /></g>}
+      {L.extra === "backpack" && [-1, 1].map((sg) => <rect key={sg} x={sg * 0.32 * u - 0.05 * u} y={top} width={0.1 * u} height={0.8 * u} fill={HOT2} />)}
+      {arm(1, ra)}
+      {hairBack}
+      <ellipse cx={0} cy={hy} rx={1.0 * u} ry={0.88 * u} fill={L.skin} />
+      <ellipse cx={0.28 * u} cy={hy + 0.1 * u} rx={0.7 * u} ry={0.76 * u} fill={L.skinShade} opacity={0.25} />
+      {L.hair === "bun" && <g><circle cx={0} cy={hy - 0.98 * u} r={0.34 * u} fill={L.hairColor} />{cap(`M ${-0.98 * u} ${hy - 0.1 * u} Q ${-0.9 * u} ${hy - 0.95 * u} 0 ${hy - 0.92 * u} Q ${0.9 * u} ${hy - 0.95 * u} ${0.98 * u} ${hy - 0.1 * u} Q ${0.5 * u} ${hy - 0.55 * u} 0 ${hy - 0.5 * u} Q ${-0.5 * u} ${hy - 0.55 * u} ${-0.98 * u} ${hy - 0.1 * u} Z`)}</g>}
+      {L.hair === "peci" && <g><rect x={-0.72 * u} y={hy - 1.1 * u} width={1.44 * u} height={0.55 * u} rx={0.14 * u} fill={BLACK} /><rect x={-0.72 * u} y={hy - 0.68 * u} width={1.44 * u} height={0.1 * u} fill={YELLOW_D} /></g>}
+      {L.hair === "ponytail" && cap(`M ${-0.98 * u} ${hy - 0.05 * u} Q ${-0.9 * u} ${hy - 0.95 * u} 0 ${hy - 0.92 * u} Q ${0.9 * u} ${hy - 0.95 * u} ${0.98 * u} ${hy - 0.05 * u} Q ${0.4 * u} ${hy - 0.5 * u} ${-0.2 * u} ${hy - 0.45 * u} Q ${-0.7 * u} ${hy - 0.4 * u} ${-0.98 * u} ${hy - 0.05 * u} Z`)}
+      {L.hair === "cap" && <g>{cap(`M ${-0.98 * u} ${hy - 0.3 * u} Q ${-0.9 * u} ${hy - 1.0 * u} 0 ${hy - 0.98 * u} Q ${0.9 * u} ${hy - 1.0 * u} ${0.98 * u} ${hy - 0.3 * u} Z`)}<rect x={-1.25 * u} y={hy - 0.34 * u} width={1.0 * u} height={0.14 * u} rx={0.07 * u} fill={YELLOW_D} /></g>}
+      <ellipse cx={-0.55 * u} cy={hy + 0.25 * u} rx={0.14 * u} ry={0.09 * u} fill={BLUSH} opacity={0.55} /><ellipse cx={0.55 * u} cy={hy + 0.25 * u} rx={0.14 * u} ry={0.09 * u} fill={BLUSH} opacity={0.55} />
+      {eye(-0.34 * u)}{eye(0.34 * u)}
+      <path d={`M ${-0.5 * u} ${hy - 0.26 * u - L.brow * 0.04 * u} L ${-0.2 * u} ${hy - 0.26 * u + L.brow * 0.04 * u}`} stroke={BLACK} strokeWidth={0.05 * u} strokeLinecap="round" />
+      <path d={`M ${0.2 * u} ${hy - 0.26 * u + L.brow * 0.04 * u} L ${0.5 * u} ${hy - 0.26 * u - L.brow * 0.04 * u}`} stroke={BLACK} strokeWidth={0.05 * u} strokeLinecap="round" />
+      {L.glasses && <g fill="none" stroke={G1} strokeWidth={0.05 * u}><circle cx={-0.34 * u} cy={hy - 0.02 * u} r={0.22 * u} /><circle cx={0.34 * u} cy={hy - 0.02 * u} r={0.22 * u} /><line x1={-0.12 * u} y1={hy - 0.02 * u} x2={0.12 * u} y2={hy - 0.02 * u} /></g>}
+      {mouth}
+      {L.mustache && <path d={`M ${-0.3 * u} ${hy + 0.27 * u} Q 0 ${hy + 0.18 * u} ${0.3 * u} ${hy + 0.27 * u} Q 0 ${hy + 0.3 * u} ${-0.3 * u} ${hy + 0.27 * u} Z`} fill={BLACK} />}
+    </g>
+  );
+};
+
+const Person: React.FC<{ who: string; tw: number; x: number; u: number; keys: PoseKey[]; now: number; amb: number; blink: number; hand?: (r: [number, number]) => React.ReactNode }> =
+  ({ who, tw, x, u, keys, now, amb, blink, hand }) => {
+    const p = poseAt(keys, now), top = -1.57 * u, sh: [number, number] = [0.52 * u * LOOKS[who].wf, top + 0.28 * u];
     const r: [number, number] = [sh[0] + 0.62 * u * Math.cos((p.ra * Math.PI) / 180), sh[1] + 0.62 * u * Math.sin((p.ra * Math.PI) / 180)];
     const open = blinkClosed(tw, blink) > 0.3 ? 0.15 : 1, breath = 1 + 0.006 * Math.sin(amb * TAU * 40 + x);
     return (
       <g transform={`translate(${x} ${FY})`}>
         <ellipse cx={0} cy={10} rx={1.6 * u} ry={0.18 * u} fill={BLACK} opacity={0.16} />
-        <Chibi u={u} expr={p.expr} pose={p.pose} poseTo={p.poseTo} mix={p.mix} shirt={shirt} stripe={stripe} skin={skin} breath={breath} open={open} />
+        <Folk u={u} look={LOOKS[who]} expr={p.expr} la={p.la} ra={p.ra} breath={breath} open={open} />
         {hand && <g transform={`translate(${r[0]} ${r[1]})`}>{hand(r)}</g>}
       </g>
     );
@@ -302,12 +352,12 @@ const Scene = (props: SceneProps) => {
         <SignBoard now={now} hook={hook} />
         <Chalkboard now={now} />
         <FoodCase />
-        <Person tw={tw} x={CAST.sumi.x} u={CAST.sumi.u} keys={SUMI} now={now} amb={amb} shirt={BLUSH} stripe={WHITE} skin={SKIN_B} blink={3.1} />
+        <Person who="sumi" tw={tw} x={CAST.sumi.x} u={CAST.sumi.u} keys={SUMI} now={now} amb={amb} blink={3.1} />
         <Table amb={amb} />
-        <Person tw={tw} x={CAST.joko.x} u={CAST.joko.u} keys={JOKO} now={now} amb={amb} shirt={COFFEE} stripe={null} skin={SKIN_B} blink={3.7} hand={jokoHand(CAST.joko.u)} />
-        <Person tw={tw} x={CAST.tari.x} u={CAST.tari.u} keys={TARI} now={now} amb={amb} shirt={STEAM} stripe={YELLOW} skin={SKIN_A} blink={4.3}
+        <Person who="joko" tw={tw} x={CAST.joko.x} u={CAST.joko.u} keys={JOKO} now={now} amb={amb} blink={3.7} hand={jokoHand(CAST.joko.u)} />
+        <Person who="tari" tw={tw} x={CAST.tari.x} u={CAST.tari.u} keys={TARI} now={now} amb={amb} blink={4.3}
           hand={now >= 31 && now < 96 ? () => <g transform={`translate(${0.02 * CAST.tari.u} ${0.12 * CAST.tari.u})`}><Tumbler kind="ice" s={CAST.tari.u / 150} amb={amb} tea={false} /></g> : undefined} />
-        <Person tw={tw} x={dx} u={CAST.dimas.u} keys={DIMAS} now={now} amb={amb} shirt={HOT2} stripe={WHITE} skin={SKIN_A} blink={3.4}
+        <Person who="dimas" tw={tw} x={dx} u={CAST.dimas.u} keys={DIMAS} now={now} amb={amb} blink={3.4}
           hand={(now >= 19.6 && now < 55.4) ? () => <Phone u={CAST.dimas.u} /> : dimasGlass ? () => <g transform={`translate(0 ${0.1 * CAST.dimas.u})`}><Tumbler kind="hot" s={CAST.dimas.u / 120} amb={amb} /></g> : now >= 86 && now < 96 ? () => <Tumbler kind="ice" s={CAST.dimas.u / 150} amb={amb} /> : undefined} />
         <Bubble x={dx - 40} y={1085} text="Bu, es itu cuma air biasa!" a={BUBBLES.dimas.a} b={BUBBLES.dimas.b} now={now} tail={-10} />
         <Bubble x={CAST.sumi.x + 90} y={1060} text="Buktikan dulu!" a={BUBBLES.sumi.a} b={BUBBLES.sumi.b} now={now} tail={-40} />
