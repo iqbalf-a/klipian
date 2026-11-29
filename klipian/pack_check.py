@@ -16,6 +16,57 @@ def section(md: str, title: str) -> set[str]:
     return {x.strip() for x in re.sub(r"```.*?```", "", m.group(1) if m else "", flags=re.S).replace("\n", " ").split(",") if x.strip()}
 
 
+def _nums(txt: str) -> list[float] | None:
+    try:
+        return [float(x) for x in re.split(r"\s*,\s*", txt.strip()) if x != ""]
+    except ValueError:
+        return None
+
+
+def ricks_camera(idx: str) -> list[str]:
+    """B67 and B69, the way scripts/styleCheck.mjs reads them: shots written K(from, ax,ay,az, lx,ly,lz, dx,dy,dz, [dlx,dly,dlz,] ease) or { from, a: C(..), b: C(..), ez }.
+    At least 35 % of the shots locked, no more than 3 moving in a row, nothing above 0.9 m/s (a snap 2.5), no roll, and at least 3 kinds of easing among the moving shots."""
+    shots = []                                                       # (from, ease, speed of the camera, speed of the look-at)
+    for m in re.finditer(r"\bK\(\s*([0-9.]+),\s*([^)]*)\)", idx):
+        parts = [p.strip() for p in m.group(2).split(",")]
+        n = [x for x in (_nums(p) for p in parts[:12]) if x is not None]
+        if len(n) >= 9 and all(len(x) == 1 for x in n):
+            n = [x[0] for x in n] + [0.0] * (12 - len(n))
+            ez = parts[12].strip("\"' ") if len(parts) > 12 else "inout"
+            shots.append((float(m.group(1)), ez, (n[6] ** 2 + n[7] ** 2 + n[8] ** 2) ** .5, (n[9] ** 2 + n[10] ** 2 + n[11] ** 2) ** .5))
+    for m in re.finditer(r"\{\s*from:\s*([0-9.]+),\s*a:\s*C\(([^)]*)\),\s*b:\s*C\(([^)]*)\)", idx):
+        a, b = _nums(m.group(2)), _nums(m.group(3))
+        tail = idx[m.start():idx.find("}", m.end()) + 1]
+        ez = (re.search(r"\bez:\s*[\"'](\w+)[\"']", tail) or [None, "lin" if re.search(r"\blin:\s*true", tail) else "inout"])[1]
+        if a and b and len(a) >= 6 and len(b) >= 6:
+            shots.append((float(m.group(1)), ez, sum((a[i] - b[i]) ** 2 for i in range(3)) ** .5, sum((a[i] - b[i]) ** 2 for i in range(3, 6)) ** .5))
+    if len(shots) < 3:
+        return []
+    shots.sort()
+    total = None
+    rows = []
+    for i, (t, ez, dp, dl) in enumerate(shots):
+        end = shots[i + 1][0] if i + 1 < len(shots) else t + 4
+        d = max(end - t, 0.05)
+        rows.append((t, ez, dp / d, dl / d, dp / d < 0.06 and dl / d < 0.06))
+    out, still = [], [r for r in rows if r[4]]
+    if len(still) < -(-len(rows) * 35 // 100):
+        out.append(f"FAIL camera (B67): {len(still)} locked shots of {len(rows)}, at least 35 % must be locked (a camera that moves in every shot made the viewer dizzy)")
+    run = best = 0
+    for r in rows:
+        run = 0 if r[4] else run + 1
+        best = max(best, run)
+    if best > 3:
+        out.append(f"FAIL camera (B67): {best} moving shots in a row, at most 3")
+    fast = [f"{r[0]}s" for r in rows if max(r[2], r[3]) > (2.5 if r[1] == "snap" else 0.9)]
+    if fast:
+        out.append(f"FAIL camera (B67): too fast at {', '.join(fast[:6])}: at most 0.9 m/s (a snap swoop 2.5)")
+    kinds = {r[1] for r in rows if not r[4]}
+    if len(kinds) < 3:
+        out.append(f"FAIL camera (B69): the moving shots use {len(kinds)} kind(s) of easing ({', '.join(sorted(kinds)) or 'none'}); use at least 3 of inout, out, in, lin, snap: the 13th value of K(...) or `ez:` on a shot")
+    return out
+
+
 def check(folder: Path) -> list[str]:
     out = []
     need = [f for f in ("index.tsx", "story.json", "meta.json") if not (folder / f).exists()]
@@ -25,8 +76,12 @@ def check(folder: Path) -> list[str]:
     src = {f.name: f.read_text(encoding="utf-8") for f in folder.iterdir() if f.suffix in (".ts", ".tsx")}
     if len(idx.encode()) < STUB_BYTES:
         out.append(f"FAIL index.tsx is {len(idx.encode())} bytes: a stub that draws no scene (real ones are 7 to 31 KB). Draw the set, the hero and the parts of every beat like the example.")
-    for f, s in src.items():                                         # must 3a: every colour is a token
-        hits = sorted(set(COLOUR.findall(s)))
+    try:
+        look = json.loads((folder / "story.json").read_text(encoding="utf-8")).get("look")
+    except ValueError:
+        look = None
+    for f, s in src.items():                                         # must 3a: every colour is a token (look ricks paints its own diorama colours, B46: no check)
+        hits = sorted(set(COLOUR.findall(s))) if look != "ricks" else []
         if hits:
             out.append(f"FAIL {f}: literal colour(s) {', '.join(hits[:6])}{' ...' if len(hits) > 6 else ''}: use the tokens of tokens.ts only, imported from the design API")
     toks = set(re.findall(r"^export const ([A-Z][A-Z0-9_]+) =", (HERE / "tokens.ts").read_text(encoding="utf-8"), re.M)) if (HERE / "tokens.ts").exists() else set()
@@ -48,6 +103,8 @@ def check(folder: Path) -> list[str]:
         out.append("FAIL story.json: the first beat must be kind \"hook\"")
     if story.get("look") != "ricks" and (len(beats) < 2 or beats[1].get("kind") != "sting" or not re.search(r"intip yuk", beats[1].get("text", ""), re.I)):
         out.append("FAIL story.json: the SECOND beat must be kind \"sting\" with the text \"Intip yuk!\" (B16 must 1), right after the hook")
+    if look == "ricks":
+        out += ricks_camera(idx)
     if not beats or beats[-1].get("kind") != "outro":
         out.append("FAIL story.json: the LAST beat must be kind \"outro\", the loop-back ending (B16 must 2)")
     for b in beats:

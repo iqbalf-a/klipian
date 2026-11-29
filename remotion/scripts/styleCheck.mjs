@@ -116,7 +116,7 @@ async function b48() {
   if (story.look === "ricks") {
     const OB = 9, srcI = existsSync(path.join(dir, "index.tsx")) ? readFileSync(path.join(dir, "index.tsx"), "utf8") : "";
     const num = (txt) => { try { return new Function("OB", `return [${txt}]`)(OB); } catch { return null; } };
-    const shots = [...srcI.matchAll(/\{\s*from:\s*([0-9.]+),\s*a:\s*C\(([^)]*)\),\s*b:\s*C\(([^)]*)\)/g)].map((m) => ({ from: +m[1], a: num(m[2]), b: num(m[3]) })).filter((x) => x.a && x.b);
+    const shots = [...srcI.matchAll(/\{\s*from:\s*([0-9.]+),\s*a:\s*C\(([^)]*)\),\s*b:\s*C\(([^)]*)\)/g)].map((m) => { const tail = srcI.slice(m.index, srcI.indexOf("}", m.index + m[0].length) + 1), ez = (/\bez:\s*["'](\w+)["']/.exec(tail) ?? [])[1] ?? (/\blin:\s*true/.test(tail) ? "lin" : undefined); return { from: +m[1], a: num(m[2]), b: num(m[3]), ez }; }).filter((x) => x.a && x.b);
     // B65: shots written with the K(from, camera xyz, look-at xyz, change xyz [, look-at change xyz]) helper count too
     for (const m of srcI.matchAll(/\bK\(\s*([0-9.]+),\s*([^)]*)\)/g)) { const n = num(m[2]); if (n && n.length >= 9) { const [ax, ay, az, lx, ly, lz, dx, dy, dz, dlx = 0, dly = 0, dlz = 0, ez = "inout"] = n; shots.push({ from: +m[1], ez, a: [ax, ay, az, lx, ly, lz, 0], b: [ax + dx, ay + dy, az + dz, lx + dlx, ly + dly, lz + dlz, 0] }); } }
     shots.sort((x, y) => x.from - y.from);
@@ -160,7 +160,7 @@ add(total === story.duration ? "PASS" : "FLAG", `the beats add up to ${total} s,
 add(kinds[0] === "hook" ? "PASS" : "FLAG", `the first beat is a hook (it is "${kinds[0]}")`);
 // must 1 (B16): the small "Intip yuk!" sting right after the hook. A broken must is a FAIL, not a flag.
 const stingText = beats[1]?.text ?? "";
-add(kinds[1] === "sting" && /intip yuk/i.test(stingText) ? "PASS" : "FAIL", `must 1: the "Intip yuk!" sting is the second beat, with its text (${kinds[1] === "sting" ? `it is, with "${stingText}"` : `it is "${kinds[1]}"`})`);
+add((kinds[1] === "sting" && /intip yuk/i.test(stingText)) || (story.look === "ricks" && !kinds.includes("sting")) ? "PASS" : "FAIL", `${story.look === "ricks" ? "[look ricks: the sting is opt-in, B46 l] " : ""}must 1: the "Intip yuk!" sting is the second beat, with its text (${kinds[1] === "sting" ? `it is, with "${stingText}"` : `it is "${kinds[1]}"`})`);
 // must 2 (B16): the loop-back ending (the last beat is the outro); its voice and its drawing are checked in section 5
 add(kinds.at(-1) === "outro" ? "PASS" : "FAIL", `must 2: the last beat is the loop-back outro (it is "${kinds.at(-1)}")`);
 const known = new Set(["hook", "sting", "lens", "normal", "loose", "result", "tips", "outro"]);
@@ -287,7 +287,7 @@ for (const { f, src } of sourceFiles) {
   const hits = [...new Set(rest.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|\brgba?\(|\bhsla?\(|linearGradient|radialGradient/g) ?? [])];
   if (hits.length) literals.push(`${f} (${hits.join(", ")})`);
 }
-add(literals.length === 0 ? "PASS" : "FAIL", `must 3 (a): every colour comes from the tokens (${literals.length ? `literal colours: ${literals.join("; ")}` : `none${exceptions.length ? `, except ${exceptions.length} registered exception(s)` : ""}`})`);
+add(literals.length === 0 || story.look === "ricks" ? "PASS" : "FAIL", `${story.look === "ricks" ? "[look ricks: the diorama has its own colours, B46] " : ""}must 3 (a): every colour comes from the tokens (${literals.length ? `literal colours: ${literals.join("; ")}` : `none${exceptions.length ? `, except ${exceptions.length} registered exception(s)` : ""}`})`);
 if (exceptions.length) add("INFO", `registered colour exceptions: ${exceptions.map((e) => `${e.match}: ${e.reason}`).join(" | ")}`);
 
 // B17 (the text style is locked, DESIGN.md section 0b): the fonts are the tokens' (Outfit bold for the text, DM Mono for the labels); a literal font
@@ -315,7 +315,7 @@ const textMiss = look === "ricks"      // B46: the ricks look has its own text: 
   : [!/\bTopText\b/.test(allSrc) && "TopText (kicker + headline)", !/\bCaptionLayer\b/.test(allSrc) && "CaptionLayer (bottom caption, spoken word yellow)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean);
 add(textMiss.length === 0 ? "PASS" : "FAIL", `must 3 (f): the channel's text format (${textMiss.length ? `missing or wrong: ${textMiss.join("; ")}` : "TopText + CaptionLayer, no banner box"})`);
 
-add(fontLits.length === 0 ? "PASS" : "FAIL", `B17: every font is the locked text style's (${fontLits.length ? `literal font names in ${fontLits.join(", ")}` : "the tokens' fonts, or the registered exceptions only"})`);
+add(fontLits.length === 0 || story.look === "ricks" ? "PASS" : "FAIL", `${look === "ricks" ? "[look ricks: its own caption font, B46] " : ""}B17: every font is the locked text style's (${fontLits.length ? `literal font names in ${fontLits.join(", ")}` : "the tokens' fonts, or the registered exceptions only"})`);
 
 const planSrc = existsSync(planFile) ? readFileSync(planFile, "utf8") : "";
 const planExceptions = [...planSrc.matchAll(/motion-exception:\s*([^\n*]+)/g)].map((m) => m[1].trim());
