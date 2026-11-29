@@ -38,6 +38,9 @@ STRUCTURE = {
     60: [("hook", 3, "an everyday hook: a question, a surprising statement or a myth"), ("sting", 1, 'the voice says "Intip yuk!" (no mascot or pill is drawn)'), ("lens or normal", 6, "step 1"), ("normal", 8, "step 2"), ("normal", 8, "step 3"),
          ("loose / normal", 8, "step 4, or the bad case"), ("result", 7, "what happens in the end"), ("normal", 6, "a fact that surprises"), ("tips", 9, "2-3 tips"),
          ("outro", 4, "loop-back: no mascot, no label, no voice; the scene of the first beat again")],
+    100: [("hook", 3, "an everyday hook: a question, a surprising statement or a myth"), ("sting", 1, 'the voice says "Intip yuk!" (no mascot or pill is drawn)'), ("lens or normal", 8, "step 1"), ("normal", 10, "step 2"), ("normal", 10, "step 3"),
+          ("normal", 10, "step 4"), ("loose / normal", 10, "step 5, or the bad case"), ("result", 10, "what happens in the end"), ("normal", 10, "a fact that surprises"), ("normal", 10, "a second turn or a closer look"),
+          ("tips", 14, "2-3 tips"), ("outro", 4, "loop-back: no mascot, no label, no voice; the scene of the first beat again")],
 }
 
 
@@ -102,7 +105,7 @@ y {sa['top']}..{sa['bottom']} ({sa['note']}).
 
 
 def _structure_text(duration: int, opts: dict | None = None) -> str:
-    rows = list(STRUCTURE[min(STRUCTURE, key=lambda k: abs(k - duration))])    # the four lengths; anything else gets the nearest plan
+    rows = list(STRUCTURE[min(STRUCTURE, key=lambda k: abs(k - duration))])    # the five plans; any other length gets the nearest one
     if opts and not opts["sting"]:                                             # no sting: its second goes to the first explain beat, the sum stays
         i = next(n for n, r in enumerate(rows) if r[0] == "sting")
         rows[i:i + 2] = [(rows[i + 1][0], rows[i + 1][1] + rows[i][1], rows[i + 1][2])]

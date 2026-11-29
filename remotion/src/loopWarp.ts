@@ -7,9 +7,9 @@ import type { StoryT } from "./schema.ts";
 type W = { outro: number; total: number; nominal: number };
 let W: W | null = null;
 
-/** The length a video is planned for (30, 40, 45 or 60 s, klipian/motion.py DURATIONS) the smallest one that is at least the voiced length (the warp only stretches a video shorter than its plan; none fits: 60). The voiced story's own `duration` is the voiced total (voice timing rewrites it),
+/** The length a video is planned for (30, 40, 45, 60 or 100 s, klipian/motion.py DURATIONS; a longer custom length is left alone) the smallest one that is at least the voiced length (the warp only stretches a video shorter than its plan; none fits: its own length, no stretch). The voiced story's own `duration` is the voiced total (voice timing rewrites it),
     so it cannot say what the keys were written for. */
-export const nominalOf = (total: number): number => [30, 40, 45, 60].find((d) => d >= total - 0.02) ?? 60;
+export const nominalOf = (total: number): number => [30, 40, 45, 60, 100].find((d) => d >= total - 0.02) ?? Math.ceil(total);
 
 /** Set from the story before the scenes are drawn (a render is one story; with no story set every clock is left alone). */
 export function setLoopWarp(story: StoryT, outro: number): void {

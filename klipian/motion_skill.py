@@ -18,7 +18,7 @@ description: Make one klipian intip short vertical explainer video and hand it b
 
 # klipian-create
 
-The person's message is `-create [iso|2d|text|ricks] [seconds] [dongeng|kisah] [langsung] [noloop] [nointip] "<topic>"`. Everything after the options is the topic. Seconds default to 40 and may be any number from the brief (30, 40, 45, 60, 100): the real length is what the voice makes (B74). `dongeng` (a made-up everyday story carried by one true fact) and `kisah` (a real, sourced story) are the story forms the brief describes. Without a look, choose iso, 2d or text from the topic (never ricks).
+The person's message is `-create [iso|2d|text|ricks] [seconds] [dongeng|kisah] [langsung] [noloop] [nointip] "<topic>"`. Everything after the options is the topic. Seconds default to 40 and may be any number from the brief (30, 40, 45, 60, 100, or any whole number from 15 to 180; ricks never under 45): the real length is what the voice makes (B74). `dongeng` (a made-up everyday story carried by one true fact) and `kisah` (a real, sourced story) are the story forms the brief describes. Without a look, choose iso, 2d or text from the topic (never ricks).
 
 1. Read `references/<look>/brief.md` and follow it exactly. It is the klipian brief: where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, and the length is the seconds above.
 2. Read `references/<look>/pack/HOW-TO.md`. It says what else to read in `references/<look>/pack/` (rules summary, API names, template, one approved example). Read ONLY the look chosen: every token costs the person.

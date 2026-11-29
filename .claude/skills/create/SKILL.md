@@ -5,12 +5,12 @@ description: Runs for a message starting with `-create`. Make one klipian intip 
 
 # -create [options] <topic>
 
-The message is `-create [2.5d|iso|2d|teks|ricks] [30|40|45|60] [noloop] [nointip|intip] [langsung] [dongeng|kisah] [suara=voicestudio,googleai,elevenlabs] [musik=<id>] [catatan="..."] [wav="<path>"] "<topic>"`. Every token before the topic is optional and may come in any order; the topic is the last quoted text, or, when nothing is quoted, all the text after the options (`-create gurita punya tiga jantung`, `-create 2d gurita punya tiga jantung`). One video per run. Nothing is asked of the person.
+The message is `-create [2.5d|iso|2d|teks|ricks] [30|40|45|60|100|<15-180>] [noloop] [nointip|intip] [langsung] [dongeng|kisah] [suara=voicestudio,googleai,elevenlabs] [musik=<id>] [catatan="..."] [wav="<path>"] "<topic>"`. Every token before the topic is optional and may come in any order; the topic is the last quoted text, or, when nothing is quoted, all the text after the options (`-create gurita punya tiga jantung`, `-create 2d gurita punya tiga jantung`). One video per run. Nothing is asked of the person.
 
 | Token | Meaning | Flag for the brief CLI |
 |---|---|---|
 | `2.5d` or `iso` / `2d` / `teks` / `ricks` | force the look (missing: you choose from the topic, B28; `ricks` is never chosen by you, B46) | `--look iso` / `--look 2d` / `--look text` / `--look ricks` |
-| `30` `40` `45` `60` | the duration (missing: 40; look `ricks`: 60, and never under 45, B50) | `--duration 45` |
+| `30` `40` `45` `60` `100` or any whole number `15` to `180` | the duration, a plan the voice may miss by a few seconds (missing: 40; look `ricks`: 60, and never under 45, B50; B74) | `--duration 45` |
 | `noloop` | no loop-back ending (missing: loop) | `--no-loop` |
 | `nointip` | no "Intip yuk!" sting (missing: the voice-only sting; for `ricks` missing means no sting, B46 l) | `--no-sting` |
 | `intip` | look `ricks` only: add the voice-only "Intip yuk!" sting | `--sting` |

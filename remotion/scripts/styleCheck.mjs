@@ -153,7 +153,7 @@ if (process.argv.includes("--b48")) {
 
 // 1. the duration: one of the three lengths, and the beats add up to it exactly
 const total = beats.reduce((a, b) => a + b.dur, 0);
-add(new Set([30, 40, 45, 60]).has(story.duration) ? "PASS" : "FLAG", `duration ${story.duration} s is 30, 40, 45 or 60 s`);
+add(Number.isInteger(story.duration) && story.duration >= 15 && story.duration <= 180 ? "PASS" : "FLAG", `duration ${story.duration} s is a whole number from 15 to 180 s`);
 add(total === story.duration ? "PASS" : "FLAG", `the beats add up to ${total} s, the duration is ${story.duration} s`);
 
 // 2. the beat formula: hook first, sting second (if there is one), outro last; the kinds are known

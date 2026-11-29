@@ -748,7 +748,7 @@ def check_motion_brief() -> tuple[str, str]:
         opt = motion_brief_cli.brief_for("Kenapa colokan panas", duration=45, loop=False)       # the -create tokens: 45 and noloop
         if "about 45 seconds" not in opt or "Loop: no" not in opt:
             problems.append("brief_for(duration=45, loop=False) puts 'about 45 seconds' and 'Loop: no' in the brief")
-        for bad in ({"voice": ["nope"]}, {"music": "nope"}, {"duration": 50}):
+        for bad in ({"voice": ["nope"]}, {"music": "nope"}, {"duration": 7}, {"duration": 181}):
             try:
                 motion_brief_cli.brief_for("Kenapa colokan panas", **bad)
                 problems.append(f"the brief CLI refuses {bad}")
