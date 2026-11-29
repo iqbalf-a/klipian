@@ -152,10 +152,11 @@ const randOutfit = (seed: number, role: Role): Outfit & { w: number; h: number }
     nose: pick(R.nose, r(13)), brows: pick(R.brows, r(14)), body: pick(R.body, r(15)),
     glasses: role === "elder", mustache: role === "parkir", beard: role === "elder" && r(18) > 0.3, goatee: role === "parkir" && r(19) > 0.5, eyebags: role === "parkir",
     freckles: role === "child", wrinkles: role === "elder", mole: role === "keeper" && r(20) > 0.4, blush: !man, lashes: !man && role !== "child", lips: role === "keeper", pocket: role === "keeper",
-    w: R.w[0] + r(21) * (R.w[1] - R.w[0]), h: R.h[0] + r(22) * (R.h[1] - R.h[0]),
+    facial: { sx: { keeper: 0.88, parkir: 1.12, elder: 0.8, child: 1.22 }[role] + r(25) * 0.18, sy: { keeper: 1.12, parkir: 0.82, elder: 0.95, child: 1.18 }[role] + r(26) * 0.2, y: { keeper: -4, parkir: 8, elder: 4, child: 14 }[role] + r(27) * 8, lid: { keeper: 0, parkir: 0.28, elder: 0.18, child: 0 }[role], pupil: 0.7 + r(28) * 0.8 },
+    limbs: "curvy", w: R.w[0] + r(21) * (R.w[1] - R.w[0]), h: R.h[0] + r(22) * (R.h[1] - R.h[0]),
   };
 };
-const DEWI_O = randOutfit(4817, "keeper"), JAKA_O = randOutfit(9231, "parkir"), HAJI_O = randOutfit(1576, "elder"), SARI_O = randOutfit(6402, "child");
+const DEWI_O = randOutfit(7731, "keeper"), JAKA_O = randOutfit(3318, "parkir"), HAJI_O = randOutfit(5904, "elder"), SARI_O = randOutfit(2269, "child");
 
 // the three quoted lines (B46 n): only these words move a mouth
 const TALK: Record<string, [number, number][]> = { jaka: [[17.45, 19.5], [40.7, 41.95]], dewi: [[43.15, 44.15]] };
@@ -222,26 +223,14 @@ const ACTORS: { id: string; o: Outfit & { w: number; h: number }; tracks: Track[
   ] },
 ];
 type AState = { rig: Pose; x: number; z: number; flip: boolean; expr: Expr; hop: number; h: number; talk: number; lean: number; tilt: number; nod: number };
-const PHASE: Record<string, number> = { dewi: 0.3, jaka: 1.7, haji: 3.1, sari: 4.4 };
-/** the body language of a person: a slow weight shift and head tilt all the time, and a reaction that matches the face (puzzled tilts the head, shocked leans back and starts, a grin bounces and nods, talking nods in time) */
-const body = (id: string, expr: Expr, t: number, talk: number) => {
-  const ph = PHASE[id] ?? 0, a = Math.sin(t * 1.25 + ph), b = Math.sin(t * 0.7 + ph * 2);
-  let lean = 0.022 * a, tilt = 0.05 * b, nod = 2 * Math.sin(t * 1.8 + ph), hop = 0;
-  if (expr === "puzzled") { tilt += 0.2; lean += 0.02; }
-  else if (expr === "sly") tilt -= 0.12;
-  else if (expr === "shocked") { lean -= 0.06; nod = -8; hop += 0.012 * Math.abs(Math.sin(t * 14)); }
-  else if (expr === "grin") { nod = 5 * Math.sin(t * 6 + ph); hop += 0.014 * Math.abs(Math.sin(t * 6 + ph)); lean += 0.03 * Math.sin(t * 3 + ph); }
-  if (talk > 0) { nod += 7 * Math.sin(t * 9); tilt += 0.06 * Math.sin(t * 3.1); lean += 0.03 * Math.sin(t * 5); }
-  return { lean, tilt, nod, hop };
-};
 const stateOf = (a: { id: string; o: { h: number }; tracks: Track[] }, t: number): AState | null => {
   const tr = a.tracks.find((k) => t >= k.a && t < k.b);
   if (!tr) return null;
   const [bx, z] = tr.pos(t), ch = tr.ch ? choreoAt(tr.ch, t, a.o.h) : null, x = ch ? (tr.dir ?? 1) * ch.x : bx;
   const [, expr, armName] = stepAt(tr.faces, t);
   const rig = ch ? ch.pose : poseNamed(armName, t) ?? poseAt(tr.faces.map(([ta, , ar]) => [ta, ar] as [number, string]), t, 0.28);
-  const talk = talkAt(a.id, t), bd = body(a.id, expr, t, talk);
-  return { rig, x, z, flip: tr.flip ?? false, expr, h: a.o.h, talk, lean: bd.lean, tilt: bd.tilt, nod: bd.nod, hop: beatsAt(tr.beats ?? [], t) + (ch ? ch.hop : 0) + bd.hop };
+  const talk = talkAt(a.id, t);
+  return { rig, x, z, flip: tr.flip ?? false, expr, h: a.o.h, talk, lean: 0, tilt: 0, nod: 0, hop: beatsAt(tr.beats ?? [], t) + (ch ? ch.hop : 0) };
 };
 const actor = (id: string) => ACTORS.find((q) => q.id === id)!;
 const handAt = (id: string, side: "l" | "r", t: number) => {
@@ -346,7 +335,7 @@ type TexSet = Record<"tile" | "teal" | "cream" | "wood" | "board" | "seng" | "re
 const useTex = (): TexSet => useMemo(() => ({
   tile: painted(256, 256, (c) => { c.fillStyle = "#c9663f"; c.fillRect(0, 0, 256, 256); speck(c, 256, 256, 700, ["rgba(255,255,255,.10)", "rgba(60,20,10,.14)"], 3, 4); c.strokeStyle = "rgba(60,25,15,.55)"; c.lineWidth = 4; c.strokeRect(0, 0, 256, 256); c.beginPath(); c.moveTo(128, 0); c.lineTo(128, 256); c.moveTo(0, 128); c.lineTo(256, 128); c.stroke(); }, 14, 10),
   teal: painted(256, 256, (c) => { c.fillStyle = "#2aa39a"; c.fillRect(0, 0, 256, 256); speck(c, 256, 256, 800, ["rgba(255,255,255,.10)", "rgba(0,40,40,.12)"], 4, 8); const g = c.createLinearGradient(0, 180, 0, 256); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,50,45,.28)"); c.fillStyle = g; c.fillRect(0, 180, 256, 76); }),
-  cream: painted(256, 256, (c) => { c.fillStyle = "#f2e6c8"; c.fillRect(0, 0, 256, 256); speck(c, 256, 256, 900, ["rgba(255,255,255,.12)", "rgba(110,80,40,.10)"], 5, 5); }),
+  cream: painted(256, 256, (c) => { c.fillStyle = "#ffd27a"; c.fillRect(0, 0, 256, 256); for (let x = 0; x < 256; x += 32) { c.fillStyle = "rgba(240,150,60,.28)"; c.fillRect(x, 0, 16, 256); } c.fillStyle = "#e8553d"; c.fillRect(0, 238, 256, 10); c.fillStyle = "rgba(120,60,20,.16)"; for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(20 + i * 43, 20 + (i * 53) % 150, 26, 12 + (i % 3) * 8, 0, 0, 7); c.fill(); } speck(c, 256, 256, 1100, ["rgba(255,255,255,.16)", "rgba(110,60,20,.14)"], 5, 5); }),
   wood: painted(256, 256, (c) => { c.fillStyle = "#9b6a3e"; c.fillRect(0, 0, 256, 256); c.strokeStyle = "rgba(60,35,15,.4)"; c.lineWidth = 2; for (let y = 8; y < 256; y += 16 + rnd(y) * 8) { c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(80, y + 6 * rnd(y + 1), 170, y - 6, 256, y + 3); c.stroke(); } speck(c, 256, 256, 400, ["rgba(255,230,190,.10)", "rgba(40,20,5,.14)"], 3, 6); }),
   board: painted(128, 128, (c) => { c.fillStyle = "#c28d4e"; c.fillRect(0, 0, 128, 128); c.strokeStyle = "rgba(60,35,15,.5)"; c.lineWidth = 3; c.strokeRect(2, 2, 124, 124); c.fillStyle = "#17141c"; c.font = "bold 22px Arial"; c.fillText("MIE", 12, 52); c.font = "bold 14px Arial"; c.fillText("INSTAN", 12, 78); c.fillStyle = "#d9352a"; c.fillRect(12, 92, 60, 10); }),
   seng: painted(256, 256, (c) => { c.fillStyle = "#b8bfc4"; c.fillRect(0, 0, 256, 256); for (let x = 0; x < 256; x += 32) { const g = c.createLinearGradient(x, 0, x + 32, 0); g.addColorStop(0, "rgba(255,255,255,.4)"); g.addColorStop(0.5, "rgba(0,0,0,.18)"); g.addColorStop(1, "rgba(255,255,255,.35)"); c.fillStyle = g; c.fillRect(x, 0, 32, 256); } speck(c, 256, 256, 300, ["rgba(140,70,30,.25)"], 3, 2); }),
@@ -548,15 +537,6 @@ const World: React.FC<{ t: number; f: number; amb: number }> = ({ t, f, amb }) =
   );
 };
 
-/** widens a person along the camera's own right axis (not the world x): the billboard keeps facing the camera, so a side angle never squashes or stretches the figure (B62) */
-const Sized: React.FC<{ x: number; z: number; w: number; children: React.ReactNode }> = ({ x, z, w, children }) => {
-  const camera = useThree((q: { camera: THREE.Camera }) => q.camera), outer = React.useRef<THREE.Group>(null), inner = React.useRef<THREE.Group>(null);
-  React.useLayoutEffect(() => {   // the figure lies PARALLEL to the image plane (the camera's heading), so a figure near the frame edge or a camera beside it never stretches it (ian 2026-11-29)
-    const d = new THREE.Vector3(); camera.getWorldDirection(d);
-    outer.current!.rotation.y = Math.atan2(-d.x, -d.z); inner.current!.rotation.y = -Math.atan2(camera.position.x - x, camera.position.z - z);
-  });
-  return <group position={[x, 0, z]}><group ref={outer} scale={[w, 1, 1]}><group ref={inner}>{children}</group></group></group>;
-};
 export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
   const fr = useCurrentFrame();
   const t0 = fr / FPS;
@@ -569,8 +549,8 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
   const flash = Math.max(0, 1 - Math.abs(t0 - (SLOW[0] + 0.02)) / 0.16);
   const actors = ACTORS.map((a) => {
     const s = stateOf(a, t);
-    if (!s || (t >= 61.3 && t < 74.34)) return null;   // the cat is explained alone: nobody stands in the frame (ian 2026-11-29)
-    return <Sized key={a.id} x={s.x} z={s.z} w={a.o.w}><StickHero pos={V(0, 0, 0)} expr={s.expr} arms="down" f={f} outfit={a.o} height={s.h} hop={s.hop} flip={s.flip} rig={s.rig} talk={s.talk} lean={s.lean} tilt={s.tilt} nod={s.nod} breath={1} /></Sized>;
+    if (!s || (t >= 61.3 && t < 74.34) || (a.id === "dewi" && t >= 51.94 && t < 55.22)) return null;   // the phone's own view of the cat has nobody standing in front of the lens   // the cat is explained alone: nobody stands in the frame (ian 2026-11-29)
+    return <StickHero key={a.id} pos={V(s.x, 0, s.z)} expr={s.expr} arms="down" f={f} outfit={a.o} height={s.h} hop={s.hop} flip={s.flip} rig={s.rig} talk={s.talk} breath={0} align="screen" wide={a.o.w} />;
   });
   return (
     <AbsoluteFill style={{ backgroundColor: "#e9a77a" }}>

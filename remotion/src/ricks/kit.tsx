@@ -159,6 +159,10 @@ export type Outfit = {
   garment?: "shirt" | "vest" | "dress" | "apron" | "jacket" | "uniform" | "guard" | "prisoner" | "chef"; chain?: boolean; radio?: boolean; shades?: boolean; grill?: boolean; scarf?: string; belt?: string; tie?: string; badge?: boolean; pocket?: boolean; lashes?: boolean; lips?: boolean;
   /** ian 2026-11-29 (the Ricks channel): the head is a shape per person, not one circle, and the torso a build per person */
   head?: "round" | "wide" | "tall" | "egg" | "big" | "small"; build?: "thin" | "barrel" | "pear";
+  /** ian 2026-11-29 (the Ricks channel): arms and legs are flexible curves, not straight two-bone lines */
+  limbs?: "curvy";
+  /** the eyes of this person: sx/sy scale (spacing and size), y moves them, lid is a permanent heavy lid (0..0.5), pupil scales the pupil */
+  facial?: { sx: number; sy: number; y: number; lid?: number; pupil?: number };
   brows?: "thick" | "arched" | "bushy"; freckles?: boolean; mole?: boolean; wrinkles?: boolean; eyebags?: boolean; goatee?: boolean;
 };
 
@@ -191,8 +195,8 @@ export function drawStick(c: CanvasRenderingContext2D, expr: Expr, arms: Arms, b
   const g = m.g ?? 0, g2 = Math.max(0, g * 1.4 - 0.4);   // the second arm lags behind the first
   if (m.rig) {   // B52: limbs from joint angles; the whole figure drops so the lower foot always stands on the ground
     const dy = 995 - Math.max(leg(m.rig, "l")[2].y, leg(m.rig, "r")[2].y);
-    c.save(); c.translate(0, dy); drawRigLegs(c, m.rig);
-    c.save(); c.translate(-LEAN_BACK * Math.sin(((m.rig.lean ?? 0) * Math.PI) / 180), 0); c.translate(256, 700); c.rotate(((m.rig.lean ?? 0) * Math.PI) / 180); c.translate(-256, -700); drawRigArms(c, m.rig);   // arms, torso and head lean together
+    c.save(); c.translate(0, dy); drawRigLegs(c, m.rig, outfit.limbs === "curvy");
+    c.save(); c.translate(-LEAN_BACK * Math.sin(((m.rig.lean ?? 0) * Math.PI) / 180), 0); c.translate(256, 700); c.rotate(((m.rig.lean ?? 0) * Math.PI) / 180); c.translate(-256, -700); drawRigArms(c, m.rig, outfit.limbs === "curvy");   // arms, torso and head lean together
   } else {
   c.beginPath(); c.moveTo(230, 700); c.lineTo(212 + sw * 50, 990 - lf); c.moveTo(282, 700); c.lineTo(300 + sw * 50, 990 - rf); c.stroke();
   c.beginPath(); c.ellipse(200 + sw * 50, 995 - lf, 34, 16, 0, 0, 7); c.ellipse(314 + sw * 50, 995 - rf, 34, 16, 0, 0, 7); c.fill();
@@ -276,6 +280,7 @@ export function drawStick(c: CanvasRenderingContext2D, expr: Expr, arms: Arms, b
   c.fillStyle = "#fbf7ee"; c.beginPath(); c.arc(256, 260, 150, 0, 7); c.fill();
   c.lineWidth = 16; c.stroke();
   drawHair(c, outfit);
+  c.save(); { const fc = outfit.facial; if (fc) { c.translate(256, 262 + fc.y); c.scale(fc.sx, fc.sy); c.translate(-256, -262); } }
   c.lineWidth = 13; c.beginPath();
   if (expr === "puzzled" || expr === "calm") { c.moveTo(180, 222); c.lineTo(232, 214); c.moveTo(282, 196); c.quadraticCurveTo(310, 178, 336, 192); }
   else if (expr === "sly") { c.moveTo(180, 214); c.lineTo(232, 226); c.moveTo(282, 226); c.lineTo(334, 214); }
@@ -298,7 +303,8 @@ export function drawStick(c: CanvasRenderingContext2D, expr: Expr, arms: Arms, b
     c.fillStyle = "#fff4d0"; c.beginPath(); c.ellipse(212, 264, 7, 5, 0, 0, 7); c.ellipse(302, 264, 7, 5, 0, 0, 7); c.fill();
   } else if (expr === "shocked" || expr === "hungry") {
     const w = expr === "shocked"; eyeBall(c, 212, 262, w ? 31 : 26, w ? 40 : 33, w ? 7 : 13, 0); eyeBall(c, 302, 262, w ? 31 : 26, w ? 40 : 33, w ? 7 : 13, 0);
-  } else { const lid = expr === "sly" ? 0.42 : 0, lk = (m.tilt ?? 0) * 30; eyeBall(c, 212, 262, 24, 29, 11, lid, lk, 0); eyeBall(c, 302, 262, 24, 29, 11, lid, lk, 0); }
+  } else { const fl = outfit.facial?.lid ?? 0, lid = Math.max(expr === "sly" ? 0.42 : 0, fl), pp = 11 * (outfit.facial?.pupil ?? 1), lk = (m.tilt ?? 0) * 30; eyeBall(c, 212, 262, 24, 29, pp, lid, lk, 0); eyeBall(c, 302, 262, 24, 29, pp, lid, lk, 0); }
+  c.restore();
   c.lineWidth = 9; c.beginPath(); c.fillStyle = INK;
   const tk = m.talk ?? 0;
   if (tk > 0.05 && expr !== "furious") {   // lip-sync: the mouth opens and closes on the spoken word
@@ -333,22 +339,28 @@ export function drawStick(c: CanvasRenderingContext2D, expr: Expr, arms: Arms, b
 }
 
 /** legs and feet from a rig pose */
-function drawRigLegs(c: CanvasRenderingContext2D, p: Pose) {
+/** a limb through three joints as a smooth curve that keeps its ends and passes the middle joint, with a gentle bow so even a straight limb is never a ruler line */
+const softLimb = (c: CanvasRenderingContext2D, a: { x: number; y: number }, m: { x: number; y: number }, b: { x: number; y: number }, bow: number) => {
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, px = -dy / len, py = dx / len;
+  const mx = m.x + px * bow * len, my = m.y + py * bow * len;
+  c.beginPath(); c.moveTo(a.x, a.y); c.quadraticCurveTo(2 * mx - (a.x + b.x) / 2, 2 * my - (a.y + b.y) / 2, b.x, b.y); c.stroke();
+};
+function drawRigLegs(c: CanvasRenderingContext2D, p: Pose, soft = false) {
   c.strokeStyle = INK; c.fillStyle = INK; c.lineWidth = 14;
   for (const side of ["l", "r"] as const) {
     const [h, k, a] = leg(p, side);
-    c.beginPath(); c.moveTo(h.x, h.y); c.lineTo(k.x, k.y); c.lineTo(a.x, a.y); c.stroke();
+    if (soft) softLimb(c, h, k, a, side === "l" ? -0.06 : 0.06); else { c.beginPath(); c.moveTo(h.x, h.y); c.lineTo(k.x, k.y); c.lineTo(a.x, a.y); c.stroke(); }
     c.beginPath(); c.ellipse(a.x + 8, a.y + 5, 34, 16, 0, 0, 7); c.fill();
   }
 }
 /** arms from a rig pose, in the leaned frame (the arms the head layer draws itself are skipped) */
-function drawRigArms(c: CanvasRenderingContext2D, p: Pose) {
+function drawRigArms(c: CanvasRenderingContext2D, p: Pose, soft = false) {
   c.strokeStyle = INK; c.lineWidth = 14;
   const flat = { ...p, lean: 0 };   // the canvas is already rotated
   for (const side of ["l", "r"] as const) {
     if (side === "l" ? p.hideL : p.hideR) continue;
     const [s, e, h] = arm(flat, side);
-    c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(e.x, e.y); c.lineTo(h.x, h.y); c.stroke();
+    if (soft) softLimb(c, s, e, h, side === "l" ? 0.1 : -0.1); else { c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(e.x, e.y); c.lineTo(h.x, h.y); c.stroke(); }
   }
 }
 
@@ -421,9 +433,9 @@ function drawHat(c: CanvasRenderingContext2D, o: Outfit) {
 
 /** A stick figure standing at `pos` (soles), facing the camera, on the CAST layer, with a contact shadow on the floor. */
 /** `talk` opens the mouth (0..1), `act` (0..1) is how lively the person is: arms gesture, the body sways and hops; `step` is a walk phase (omit = standing). */
-export const StickHero: React.FC<{ pos: THREE.Vector3; expr: Expr; arms: Arms; f: number; outfit: Outfit; height?: number; talk?: number; act?: number; step?: number; hop?: number; lean?: number; tilt?: number; nod?: number; flip?: boolean; rig?: Pose; breath?: number }> = ({ pos, expr, arms, f, outfit, height = 1.7, talk = 0, act = 0, step = 0, hop = 0, lean = 0, tilt = 0, nod = 0, flip = false, rig, breath = 1 }) => {
+export const StickHero: React.FC<{ pos: THREE.Vector3; expr: Expr; arms: Arms; f: number; outfit: Outfit; height?: number; talk?: number; act?: number; step?: number; hop?: number; lean?: number; tilt?: number; nod?: number; flip?: boolean; rig?: Pose; breath?: number; align?: "yaw" | "screen"; wide?: number }> = ({ pos, expr, arms, f, outfit, height = 1.7, talk = 0, act = 0, step = 0, hop = 0, lean = 0, tilt = 0, nod = 0, flip = false, rig, breath = 1, align = "yaw", wide = 1 }) => {
   const camera = useThree((x) => x.camera), face = React.useRef<THREE.Group>(null);
-  useLayoutEffect(() => { if (face.current) face.current.rotation.y = Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z); });   // runs after RicksCamera has placed the camera
+  useLayoutEffect(() => { if (!face.current) return; if (align === "screen") face.current.quaternion.copy(camera.quaternion); else face.current.rotation.y = Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z); });   // "screen": the figure lies exactly in the image plane (pitch too), so it is never foreshortened or stretched (ian 2026-11-29)   // runs after RicksCamera has placed the camera
   const blink = expr !== "sleepy" && (f + 40) % 96 < 3;
   const wob = Math.sin(f * 0.5);
   const tex = useMemo(() => painted(512, 1024, () => undefined), []);
@@ -434,7 +446,7 @@ export const StickHero: React.FC<{ pos: THREE.Vector3; expr: Expr; arms: Arms; f
     <group position={pos.toArray()}>
       <group ref={face}>   {/* B62: the drawn person is a billboard that always turns its face to the camera (yaw only), so it is never seen edge-on and never looks flat */}
       <group rotation={[0, 0, lean]}>
-        <mesh position={[0, (height / 2) * breathe + hop * height + Math.abs(Math.sin(step)) * 0.03, 0]} scale={[(flip ? -1 : 1) * (rig ? 1 - Math.min(0.06, hop * 0.4) : 1), breathe * (rig ? 1 + Math.min(0.08, hop * 0.5) : 1), 1]} layers={CAST}><planeGeometry args={[height / 2, height]} /><meshBasicMaterial map={tex} alphaTest={0.5} toneMapped={false} side={THREE.DoubleSide} /></mesh>
+        <mesh position={[0, (height / 2) * breathe + hop * height + Math.abs(Math.sin(step)) * 0.03, 0]} scale={[wide * (flip ? -1 : 1) * (rig ? 1 - Math.min(0.06, hop * 0.4) : 1), breathe * (rig ? 1 + Math.min(0.08, hop * 0.5) : 1), 1]} layers={CAST}><planeGeometry args={[height / 2, height]} /><meshBasicMaterial map={tex} alphaTest={0.5} toneMapped={false} side={THREE.DoubleSide} /></mesh>
       </group>
       </group>
       <mesh position={[0, 0.005, 0.03]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[height * 0.13, 32]} /><meshBasicMaterial color="#000" transparent opacity={0.35} depthWrite={false} /></mesh>
