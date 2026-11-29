@@ -69,7 +69,7 @@ const Sun: React.FC<{ cam: { look: THREE.Vector3 } }> = ({ cam }) => {
   const scene = useThree((s: { scene: THREE.Scene }) => s.scene);
   React.useLayoutEffect(() => {
     target.position.copy(cam.look); target.updateMatrixWorld();
-    light.current!.position.set(cam.look.x + 6, 7, cam.look.z + 6);
+    light.current!.position.set(cam.look.x + 7, 3.4, cam.look.z + 4.5);
     scene.traverse((o: THREE.Object3D) => {
       const m = o as THREE.Mesh;
       if (!m.isMesh || m.layers.isEnabled(CAST)) return;
@@ -80,7 +80,7 @@ const Sun: React.FC<{ cam: { look: THREE.Vector3 } }> = ({ cam }) => {
   });
   return (
     <>
-      <directionalLight ref={light} target={target} intensity={2.1} color="#ffd9a0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-camera-near={0.5} shadow-camera-far={34} shadow-bias={-0.0008} />
+      <directionalLight ref={light} target={target} intensity={2.6} color="#ffab62" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-camera-near={0.5} shadow-camera-far={34} shadow-bias={-0.0008} />
       <primitive object={target} />
     </>
   );
@@ -93,28 +93,28 @@ const LAND = { x: -1.62, z: -0.38 };                         // Mochi lands here
 const STOOL = { x: 0.15, z: 1.2 }, CRATE = { x: -0.62, z: 1.2 };
 const PHONE = V(-0.44, 0.54, 1.2);                           // the phone on its stand, its back camera aimed at the shelf and the landing spot
 const C = (px: number, py: number, pz: number, lx: number, ly: number, lz: number): Cam => ({ pos: V(px, py, pz), look: V(lx, ly, lz) });
-const HOOK = C(-1.9, 1.25, 3.5, -1.9, 0.95, -0.6);
+const HOOK = C(-1.9, 1.3, 4.4, -1.9, 0.95, -0.6);
 const K = (from: number, ax: number, ay: number, az: number, lx: number, ly: number, lz: number, dx: number, dy: number, dz: number, dlx = 0, dly = 0, dlz = 0, ez: Ease = "inout"): Shot => ({ from, ez, a: C(ax, ay, az, lx, ly, lz), b: C(ax + dx, ay + dy, az + dz, lx + dlx, ly + dly, lz + dlz) });
 const POV = [-0.46, 0.66, 1.1, -1.75, 0.5, -0.6] as const;   // what the phone sees
 const SHOTS: Shot[] = [
-  K(0, -1.9, 1.25, 3.5, -1.9, 0.95, -0.6, 0, 0, 0),                                                          // LOCKED: the hook (and the last shot): the shelf, the cat, Mbak Dewi
+  K(0, -1.9, 1.3, 4.4, -1.9, 0.95, -0.6, 0, 0, 0),                                                          // LOCKED: the hook (and the last shot): the shelf, the cat, Mbak Dewi
   K(5.3, -1.5, 1.25, 2.6, -2.4, 1.15, -0.8, -0.35, -0.05, -0.55, 0, 0, 0, "out"),                           // PUSH-IN: Mochi asleep on the shelf
   K(9.05, 0.8, 1.5, 11.5, 0.2, 1.2, -1.0, 0, 0, 0),                                                          // LOCKED: the whole warung from the street
   K(11.0, -1.0, 0.4, 2.9, -1.7, 0.6, -0.5, 0, 0, 0),                                                        // LOCKED: low, the paws on the floor
-  K(13.44, 0.6, 1.3, 4.6, 0.15, 1.0, 1.2, 0, 0, -0.7, 0, 0, 0, "out"),                                       // PUSH-IN: Bang Jaka on his stool
-  K(16.86, 0.5, 1.3, 4.0, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Jaka says it is luck
-  K(19.8, -1.0, 1.3, 3.0, -1.4, 1.2, -0.8, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Mbak Dewi wipes a glass
-  K(22.78, 0.9, 1.0, 3.5, -0.2, 0.85, 1.2, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Jaka sets up the phone
+  K(13.44, 0.6, 1.35, 5.8, 0.15, 1.0, 1.2, 0, 0, -0.7, 0, 0, 0, "out"),                                       // PUSH-IN: Bang Jaka on his stool
+  K(16.86, 0.5, 1.35, 5.6, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Jaka says it is luck
+  K(19.8, -1.0, 1.35, 4.4, -1.4, 1.2, -0.8, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Mbak Dewi wipes a glass
+  K(22.78, 1.4, 1.2, 5.2, -0.2, 0.85, 1.2, 0, 0, 0, 0, 0, 0),                                               // LOCKED: Jaka sets up the phone
   K(25.54, ...POV, 0, 0, 0, 0, 0, 0),                                                                       // LOCKED: the phone's view (five days)
-  K(31.74, 0.7, 1.3, 4.0, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                                 // LOCKED: Jaka scratches his head
+  K(31.74, 0.7, 1.35, 5.5, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                                 // LOCKED: Jaka scratches his head
   K(33.94, 0.55, 1.05, 2.3, -0.2, 0.85, 1.2, 0, 0, -0.35, 0, 0, 0, "inout"),                                // PUSH-IN: the replay on the phone
-  K(35.86, 0.7, 1.25, 3.9, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                                // LOCKED: not like a stone
+  K(35.86, 0.7, 1.35, 5.4, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                                // LOCKED: not like a stone
   K(37.74, 0.2, 1.0, 1.7, -0.45, 0.6, 1.2, 0, 0, 0, 0, 0, 0, "snap"),                                       // SWOOP: to the phone screen ("ada yang berputar")
-  K(39.76, 0.7, 1.25, 4.0, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                                // LOCKED: Jaka insists it is chance
-  K(42.06, -0.8, 1.3, 3.4, -1.4, 1.2, -0.8, 0, 0, 0, 0, 0, 0),                                              // LOCKED: Mbak Dewi: look again
+  K(39.76, 0.7, 1.35, 5.4, 0.15, 1.05, 1.2, 0, 0, 0, 0, 0, 0),                                                // LOCKED: Jaka insists it is chance
+  K(42.06, -0.8, 1.4, 4.6, -1.4, 1.2, -0.8, 0, 0, 0, 0, 0, 0),                                              // LOCKED: Mbak Dewi: look again
   K(44.36, -1.7, 1.35, 2.6, -2.4, 1.15, -0.85, -0.2, 0, -0.5, 0, 0, 0, "in"),                               // PUSH-IN: the box on the shelf
   K(46.8, -0.9, 1.2, 3.4, -1.9, 0.9, -0.6, -0.5, -0.2, -1.0, -0.1, -0.1, 0, "snap"),                       // SWOOP: to the falling cat
-  K(48.04, 0.8, 1.25, 4.0, 0.15, 1.05, 1.2, -0.05, 0, -0.6, 0, 0, 0, "out"),                                  // PUSH-IN: Jaka was filming
+  K(48.04, 0.8, 1.3, 5.4, 0.15, 1.05, 1.2, -0.05, 0, -0.6, 0, 0, 0, "out"),                                  // PUSH-IN: Jaka was filming
   K(50.0, 0.1, 0.8, 1.9, -0.45, 0.55, 1.2, 0, 0, 0, 0, 0, 0),                                               // LOCKED: the phone, aimed
   K(51.94, ...POV, -0.25, 0.04, 0.25, 0.2, 0, -0.1, "inout"),                                               // DRIFT: slow motion on the phone
   K(55.22, -1.3, 0.3, 2.0, -1.7, 0.55, -0.4, 0, 0, 0, 0, 0, 0),                                             // LOCKED: low, four paws turn to the floor
@@ -122,11 +122,11 @@ const SHOTS: Shot[] = [
   K(61.14, -0.3, 1.3, 3.4, -0.3, 1.25, 0.4, 0, 0, 0, 0, 0, 0),                                              // LOCKED: the X-ray cat floats up
   K(63.5, -0.3, 1.35, 3.0, -0.4, 1.3, 0.4, 0, 0, -0.8, 0, 0, 0, "out"),                                     // PUSH-IN: the chest spine
   K(67.4, -1.6, 1.4, 2.4, -0.4, 1.3, 0.4, 0.9, 0, 0, 0, 0, 0, "inout"),                                     // TRACK: from the front to the back
-  K(72.0, 0.5, 1.5, 1.8, -0.5, 1.45, 0.4, 0, 0, 0, 0, 0, 0, "snap"),                                        // SWOOP: to the ear
+  K(72.0, 0.55, 1.45, 1.6, 0.1, 1.35, 0.3, 0, 0, 0, 0, 0, 0, "snap"),                                        // SWOOP: to the ear
   K(74.34, -1.6, 1.3, 2.8, -2.8, 1.3, -0.85, 0, 0, 0, 0, 0, 0),                                             // LOCKED: Jaka pins the note on the shelf
   K(76.5, -0.5, 1.5, 1.6, -3.1, 1.5, -0.85, -0.5, 0, -0.7, 0, 0, 0, "snap"),                                        // SWOOP: to the note
-  K(78.38, -0.6, 1.3, 3.9, -0.9, 1.0, 0.0, 0, 0, 0, 0, 0, 0),                                               // LOCKED: es teh for Mbak Dewi
-  K(81.4, -1.9, 1.25, 3.5, -1.9, 0.95, -0.6, 0, 0, 0, 0, 0, 0),                                            // LOCKED: the hook's framing: one more fall (the loop)
+  K(78.38, -0.6, 1.35, 4.7, -0.9, 1.0, 0.0, 0, 0, 0, 0, 0, 0),                                               // LOCKED: es teh for Mbak Dewi
+  K(81.4, -1.9, 1.3, 4.4, -1.9, 0.95, -0.6, 0, 0, 0, 0, 0, 0),                                            // LOCKED: the hook's framing: one more fall (the loop)
 ];
 
 // ---------- the cast: every person is their own design (B61, B62, B63, B70), none borrowed from an earlier video ----------------------------------------------------------------
@@ -339,7 +339,7 @@ const useTex = (): TexSet => useMemo(() => ({
   renceng: painted(64, 256, (c) => { c.clearRect(0, 0, 64, 256); const cols = ["#e63b2e", "#2f6fff", "#f2c230", "#2fb36b", "#c13ab5", "#ff8a3a"]; for (let i = 0; i < 6; i++) { c.fillStyle = cols[i]; c.fillRect(6, 4 + i * 42, 52, 38); c.fillStyle = "rgba(255,255,255,.7)"; c.fillRect(12, 12 + i * 42, 40, 8); c.strokeStyle = "#17141c"; c.lineWidth = 2; c.strokeRect(6, 4 + i * 42, 52, 38); } }),
   asphalt: painted(256, 256, (c) => { c.fillStyle = "#5a5e66"; c.fillRect(0, 0, 256, 256); speck(c, 256, 256, 1500, ["rgba(255,255,255,.10)", "rgba(0,0,0,.14)", "rgba(210,190,150,.08)"], 3, 2); }, 30, 30),
   grass: painted(128, 128, (c) => { c.fillStyle = "#6aa84f"; c.fillRect(0, 0, 128, 128); speck(c, 128, 128, 500, ["rgba(255,255,200,.15)", "rgba(20,70,20,.2)"], 3, 4); }, 20, 20),
-  sky: painted(16, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, "#7ab8e6"); g.addColorStop(0.55, "#f3d9a8"); g.addColorStop(1, "#f6e6c4"); c.fillStyle = g; c.fillRect(0, 0, 16, 256); }),
+  sky: painted(16, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, "#3b5392"); g.addColorStop(0.45, "#c9738a"); g.addColorStop(0.7, "#f0925f"); g.addColorStop(1, "#f7c98a"); c.fillStyle = g; c.fillRect(0, 0, 16, 256); }),
   soft: painted(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); }),
   leaf: painted(64, 256, (c) => { const g = c.createLinearGradient(0, 0, 64, 0); g.addColorStop(0, "#2f7d2b"); g.addColorStop(0.5, "#5cb83a"); g.addColorStop(1, "#2a6e27"); c.fillStyle = g; c.beginPath(); c.moveTo(32, 0); c.quadraticCurveTo(70, 120, 32, 256); c.quadraticCurveTo(-6, 120, 32, 0); c.fill(); c.strokeStyle = "rgba(20,70,20,.6)"; c.lineWidth = 3; c.beginPath(); c.moveTo(32, 4); c.lineTo(32, 250); c.stroke(); }),
   banner: painted(512, 128, (c) => { c.fillStyle = "#f0508c"; c.fillRect(0, 0, 512, 128); c.fillStyle = "#fff6d8"; c.font = "bold 78px Arial"; c.fillText("WARUNG DEWI", 20, 90); c.fillStyle = "#ffe14a"; c.fillRect(0, 108, 512, 20); }),
@@ -349,7 +349,7 @@ const useTex = (): TexSet => useMemo(() => ({
 }), []);
 
 // ---------- the world: Warung Dewi ----------------------------------------------------------------------------------------------------------
-const xrayK = (t: number) => (t >= 61.14 && t < 74.34 ? sm(prog(t, 61.14, 61.5)) * (1 - sm(prog(t, 73.2, 74.2))) : 0);
+const xrayK = (t: number) => (t >= 61.14 && t < 74.34 ? sm(prog(t, 61.14, 61.5)) * (1 - sm(prog(t, 74.0, 74.34))) : 0);
 /** what the phone's camera sees (the warung's shelf and floor, Mochi on it), painted per frame so the screen shows the real fall */
 const drawFeed = (t: number) => (c: CanvasRenderingContext2D) => {
   const cat = catAt(t), X = (x: number) => (x + 3.1) * 150, Y = (y: number) => 400 - y * 150;
@@ -385,6 +385,62 @@ const Phone: React.FC<{ t: number; hand: { x: number; y: number; z: number } | n
     </group>
   );
 };
+/** the lively extras of the warung and the street (ian 2026-11-29: objects felt dead; study of the ricks channel): a turning fan, a steaming kettle, a swinging bulb with a glow, a glass snack case, clutter on the shelf, a motorbike, a power pole with wires, palms, a skyline and mountains at dusk */
+const Dressing: React.FC<{ tex: TexSet; amb: number; f: number }> = ({ tex, amb, f }) => {
+  const sway = Math.sin(amb * 1.1) * 0.05;
+  return (
+    <group>
+      {/* the table fan on the counter: base, cage ring, three turning blades */}
+      <group position={[0.1, 1.1, -2.25]}>
+        <Cyl r={0.09} h={0.03} pos={[0, 0.015, 0]} color="#3a8fd9" seg={16} /><Cyl r={0.012} h={0.26} pos={[0, 0.15, 0]} color="#9aa4ad" metal={0.6} seg={8} />
+        <group position={[0, 0.3, 0.02]} rotation={[0, 0.5 * Math.sin(amb * 0.5), 0]}>
+          <mesh><torusGeometry args={[0.13, 0.008, 6, 24]} /><meshStandardMaterial color="#9aa4ad" metalness={0.6} roughness={0.4} /></mesh>
+          <group rotation={[0, 0, amb * 14]}>{[0, 1, 2].map((i) => <RBox key={i} size={[0.05, 0.12, 0.006]} pos={[0, 0.06, 0]} rot={[0, 0, (i * Math.PI * 2) / 3]} color="#f2c230" r={0.004} />)}</group>
+          <Ball r={0.02} pos={[0, 0, 0.01]} color="#d9352a" />
+        </group>
+      </group>
+      {/* a kettle with steam (five puffs rise, grow and fade) */}
+      <group position={[-0.5, 1.1, -2.2]}>
+        <Cyl r={0.1} r2={0.08} h={0.18} pos={[0, 0.09, 0]} color="#c9ced3" metal={0.7} rough={0.35} seg={18} /><Cyl r={0.04} h={0.04} pos={[0, 0.2, 0]} color="#222" seg={10} />
+        <RBox size={[0.14, 0.02, 0.02]} pos={[0.13, 0.15, 0]} rot={[0, 0, 0.5]} color="#c9ced3" r={0.005} />
+        {[0, 1, 2, 3, 4].map((i) => { const u = (amb * 0.5 + i / 5) % 1; return <sprite key={i} position={[0.17 + 0.05 * Math.sin(u * 6 + i), 0.2 + u * 0.55, 0]} scale={[0.07 + u * 0.2, 0.07 + u * 0.2, 1]}><spriteMaterial map={tex.soft} color="#ffffff" transparent opacity={0.5 * (1 - u)} depthWrite={false} /></sprite>; })}
+      </group>
+      {/* a glass snack case on the counter */}
+      <group position={[2.05, 1.1, -2.1]}>
+        <RBox size={[0.7, 0.4, 0.36]} pos={[0, 0.2, 0]} color="#bfe8f0" opacity={0.3} r={0.01} />
+        {[0, 1, 2, 3, 4, 5].map((i) => <RBox key={i} size={[0.1, 0.12, 0.08]} pos={[-0.27 + (i % 3) * 0.27, 0.07 + Math.floor(i / 3) * 0.19, 0]} color={["#d9352a", "#f2c230", "#2fb36b", "#2f6fff", "#f0508c", "#ff8a3a"][i]} r={0.015} />)}
+      </group>
+      {/* the bulb sways on its cord and glows */}
+      <group position={[-1.3, 3.0, -0.2]} rotation={[0, 0, sway]}>
+        <sprite position={[0, -0.45, 0]} scale={[0.9, 0.9, 1]}><spriteMaterial map={tex.soft} color="#ffc96a" transparent opacity={0.3} depthWrite={false} toneMapped={false} /></sprite>
+      </group>
+      {/* clutter on the shelf: jars, a potted plant */}
+      {[0, 1, 2].map((i) => <Cyl key={i} r={0.045} h={0.14} pos={[RAK.x - 0.25 + i * 0.12, 0.69 + 0.07, RAK.z - 0.2]} color={["#d9352a", "#f2c230", "#2fb36b"][i]} seg={12} rough={0.3} />)}
+      <Cyl r={0.07} r2={0.055} h={0.12} pos={[RAK.x + 0.3, 0.4, RAK.z + 0.3]} color="#b5603a" seg={12} />
+      {[0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[RAK.x + 0.3, 0.52, RAK.z + 0.3]} rotation={[0.5 + 0.1 * i, i * 1.26, 0]}><planeGeometry args={[0.05, 0.2]} /><meshStandardMaterial color="#3f9a3a" side={THREE.DoubleSide} /></mesh>)}
+      {/* the street at dusk: a motorbike, a power pole with wires, palms, the skyline, mountains, birds */}
+      <group position={[4.4, 0, 4.4]} rotation={[0, -0.5, 0]}>
+        <Cyl r={0.3} h={0.07} pos={[-0.55, 0.3, 0]} rot={[Math.PI / 2, 0, 0]} color="#1d1d21" /><Cyl r={0.3} h={0.07} pos={[0.55, 0.3, 0]} rot={[Math.PI / 2, 0, 0]} color="#1d1d21" />
+        <RBox size={[0.9, 0.3, 0.22]} pos={[0, 0.55, 0]} color="#c8342a" r={0.08} /><RBox size={[0.45, 0.1, 0.24]} pos={[-0.1, 0.76, 0]} color="#1d1d21" r={0.04} />
+        <RBox size={[0.06, 0.5, 0.06]} pos={[0.5, 0.65, 0]} rot={[0, 0, -0.3]} color="#9aa4ad" r={0.01} /><RBox size={[0.04, 0.04, 0.5]} pos={[0.56, 0.9, 0]} color="#222" r={0.01} />
+        <Ball r={0.07} pos={[0.66, 0.78, 0]} color="#fff4c4" emissive="#ffd877" />
+      </group>
+      <group position={[-4.2, 0, 3.4]}>
+        <Cyl r={0.1} r2={0.07} h={5.2} pos={[0, 2.6, 0]} color="#7d6e63" seg={10} /><RBox size={[1.7, 0.08, 0.08]} pos={[0, 4.9, 0]} color="#5f5249" r={0.01} /><RBox size={[1.2, 0.08, 0.08]} pos={[0, 4.4, 0]} color="#5f5249" r={0.01} />
+        {[-0.8, 0, 0.8].map((dx) => <mesh key={dx} position={[dx * 5, 4.8, 0]} rotation={[0, 0, Math.PI / 2 + 0.06]}><cylinderGeometry args={[0.006, 0.006, 10, 4]} /><meshBasicMaterial color="#2a2530" /></mesh>)}
+      </group>
+      {[[-6.5, 8.5], [6.8, 9.5], [-8.5, 3]].map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]}>
+          <mesh position={[0.2, 2.2, 0]} rotation={[0, 0, 0.12]}><cylinderGeometry args={[0.1, 0.17, 4.4, 8]} /><meshStandardMaterial color="#7a5a3a" /></mesh>
+          {Array.from({ length: 8 }, (_, k) => <mesh key={k} position={[0.5, 4.4, 0]} rotation={[0, (k / 8) * Math.PI * 2, -0.9 + 0.05 * Math.sin(f * 0.05 + k)]}><planeGeometry args={[0.35, 2.4]} /><meshStandardMaterial map={tex.leaf} transparent alphaTest={0.4} side={THREE.DoubleSide} /></mesh>)}
+        </group>
+      ))}
+      {Array.from({ length: 22 }, (_, i) => { const x = -26 + i * 2.5 + rnd(i) * 1.5, h = 3 + rnd(i + 9) * 7; return <group key={i} position={[x, 0, -30 - rnd(i + 3) * 6]}><RBox size={[2.2, h, 2.2]} pos={[0, h / 2, 0]} color={["#4a4a78", "#5b4f78", "#6a4f6a"][i % 3]} r={0.05} />{Array.from({ length: 5 }, (_, k) => <mesh key={k} position={[0.3 * ((k % 2) * 2 - 1), 0.8 + k * (h / 6), 1.12]}><planeGeometry args={[0.3, 0.22]} /><meshBasicMaterial color={rnd(i * 7 + k) > 0.4 ? "#ffd27a" : "#3c3a58"} /></mesh>)}</group>; })}
+      {[[-30, -60, 30], [26, -64, 24]].map(([x, z, s], i) => <mesh key={i} position={[x, s / 2 - 1, z]}><coneGeometry args={[s * 1.2, s, 6]} /><meshBasicMaterial color={i ? "#6a5a86" : "#5b4f78"} fog={false} /></mesh>)}
+      {[0, 1, 2, 3].map((i) => <sprite key={i} position={[-6 + i * 3 + ((amb * 1.2 + i * 2) % 14), 12 + Math.sin(amb * 2 + i) * 0.6 + i * 0.8, -22]} scale={[0.9, 0.2 + 0.18 * Math.abs(Math.sin(amb * 9 + i)), 1]}><spriteMaterial color="#2a2530" fog={false} /></sprite>)}
+    </group>
+  );
+};
 const World: React.FC<{ t: number; f: number; amb: number }> = ({ t, f, amb }) => {
   const tex = useTex();
   const cat = catAt(t);
@@ -399,8 +455,8 @@ const World: React.FC<{ t: number; f: number; amb: number }> = ({ t, f, amb }) =
   const motes = Array.from({ length: 26 }, (_, i) => ({ x: -2.8 + rnd(i) * 5.6, y: 0.3 + rnd(i + 20) * 2.0, z: -1.5 + rnd(i + 40) * 3.6, s: 0.04 + rnd(i + 60) * 0.05 }));
   return (
     <group>
-      <hemisphereLight args={["#ffe9c8", "#c9a37a", 1.25]} />
-      <pointLight position={[-1.3, 2.3, -0.2]} color="#ffcf7a" intensity={7} distance={7} />
+      <hemisphereLight args={["#9fb4e8", "#8a5a3a", 1.05]} />
+      <pointLight position={[-1.3, 2.3, -0.2]} color="#ffb454" intensity={9} distance={7.5} />
       {/* ground: asphalt road, a verge, the tiled floor of the warung with a step to the street */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 8]}><planeGeometry args={[160, 120]} /><meshStandardMaterial map={tex.asphalt} roughness={0.95} /></mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -26]}><planeGeometry args={[160, 48]} /><meshStandardMaterial map={tex.grass} roughness={1} /></mesh>
@@ -441,7 +497,7 @@ const World: React.FC<{ t: number; f: number; amb: number }> = ({ t, f, amb }) =
       {Array.from({ length: dayKeep }, (_, i) => <mesh key={i} position={[0.5 - 0.22 + i * 0.088, 1.95 - 0.1, -2.555]} rotation={[0, 0, 0.8]}><boxGeometry args={[0.09, 0.012, 0.004]} /><meshBasicMaterial color="#e63b2e" /></mesh>)}
       <RBox size={[0.5, 0.72, 0.4]} pos={[-2.35, 0.36, 0.55]} map={tex.sack} fit r={0.08} />
       <Cyl r={0.17} h={0.48} pos={[-2.9, 0.26, 1.7]} color="#3aa14a" seg={16} rough={0.4} /><Cyl r={0.05} h={0.08} pos={[-2.9, 0.54, 1.7]} color="#cfd4d8" metal={0.8} seg={10} />
-      <Cyl r={0.17} r2={0.14} h={0.32} pos={[-2.1, 0.2, 1.9]} color="#2f6fff" seg={16} rough={0.5} />
+      
       {/* Jaka's red plastic stool and the plastic crate with the phone */}
       <Cyl r={0.16} r2={0.19} h={0.24} pos={[STOOL.x, 0.17, STOOL.z]} color="#d9352a" seg={16} rough={0.5} />
       <RBox size={[0.55, 0.42, 0.5]} pos={[CRATE.x, 0.31, CRATE.z]} color="#d9a21a" r={0.05} />
@@ -466,6 +522,7 @@ const World: React.FC<{ t: number; f: number; amb: number }> = ({ t, f, amb }) =
       </group>
       {/* dust motes in the low sun; they drift slowly, and almost hang in the slow motion */}
       {motes.map((m, i) => <sprite key={i} position={[m.x + 0.2 * Math.sin(amb * m.s * 6 + i), m.y + 0.15 * Math.sin(amb * m.s * 5 + i * 2), m.z]} scale={[0.06, 0.06, 1]}><spriteMaterial map={tex.soft} color="#fff0c4" transparent opacity={0.55} depthWrite={false} toneMapped={false} /></sprite>)}
+      <Dressing tex={tex} amb={amb} f={f} />
       <Cat s={cat} t={t} />
       {xrk > 0.01 && (
         <>
@@ -480,7 +537,10 @@ const World: React.FC<{ t: number; f: number; amb: number }> = ({ t, f, amb }) =
 /** widens a person along the camera's own right axis (not the world x): the billboard keeps facing the camera, so a side angle never squashes or stretches the figure (B62) */
 const Sized: React.FC<{ x: number; z: number; w: number; children: React.ReactNode }> = ({ x, z, w, children }) => {
   const camera = useThree((q: { camera: THREE.Camera }) => q.camera), outer = React.useRef<THREE.Group>(null), inner = React.useRef<THREE.Group>(null);
-  React.useLayoutEffect(() => { const yaw = Math.atan2(camera.position.x - x, camera.position.z - z); outer.current!.rotation.y = yaw; inner.current!.rotation.y = -yaw; });
+  React.useLayoutEffect(() => {   // the figure lies PARALLEL to the image plane (the camera's heading), so a figure near the frame edge or a camera beside it never stretches it (ian 2026-11-29)
+    const d = new THREE.Vector3(); camera.getWorldDirection(d);
+    outer.current!.rotation.y = Math.atan2(-d.x, -d.z); inner.current!.rotation.y = -Math.atan2(camera.position.x - x, camera.position.z - z);
+  });
   return <group position={[x, 0, z]}><group ref={outer} scale={[w, 1, 1]}><group ref={inner}>{children}</group></group></group>;
 };
 export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
@@ -495,15 +555,15 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
   const flash = Math.max(0, 1 - Math.abs(t0 - (SLOW[0] + 0.02)) / 0.16);
   const actors = ACTORS.map((a) => {
     const s = stateOf(a, t);
-    if (!s || (t >= 61.3 && t < 73.6)) return null;   // the cat is explained alone: nobody stands in the frame (ian 2026-11-29)
+    if (!s || (t >= 61.3 && t < 74.34)) return null;   // the cat is explained alone: nobody stands in the frame (ian 2026-11-29)
     return <Sized key={a.id} x={s.x} z={s.z} w={a.o.w}><StickHero pos={V(0, 0, 0)} expr={s.expr} arms="down" f={f} outfit={a.o} height={s.h} hop={s.hop} flip={s.flip} rig={s.rig} talk={s.talk} breath={0} /></Sized>;
   });
   return (
-    <AbsoluteFill style={{ backgroundColor: "#f3d9a8" }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: FRAME.width, height: FRAME.height, ...whipStyle(WHIPS, t0), filter: slowK > 0 ? `saturate(${1 - 0.18 * slowK}) contrast(${1 + 0.06 * slowK})` : undefined }}>
+    <AbsoluteFill style={{ backgroundColor: "#e9a77a" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: FRAME.width, height: FRAME.height, ...whipStyle(WHIPS, t0), filter: `saturate(${1.1 - 0.28 * slowK}) contrast(${1.07 + 0.06 * slowK})` }}>
         <ThreeCanvas width={FRAME.width} height={FRAME.height} shadows camera={{ fov: 40, near: 0.05, far: 320, position: HOOK.pos.toArray() as [number, number, number] }}>
-          <color attach="background" args={["#f3d9a8"]} />
-          <fog attach="fog" args={["#f1dcb6", 40, 150]} />
+          <color attach="background" args={["#e9a77a"]} />
+          <fog attach="fog" args={["#d99a78", 26, 130]} />
           <Sun cam={cam} />
           <RicksCamera cam={cam} />
           <RicksPost cam={cam} bloom={xrayK(t) > 0.01 ? 0.08 : 0.35} occlude ao={0.7} />
@@ -526,6 +586,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
           </div>
         ))}
       </div>
+      <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,10,30,.42) 100%)" }} />
       <Pills pills={PILLS} t={t0} />
       <WordCaption words={READ} t={t0} />
       <BurstFx bursts={BURSTS} t={t0} />
