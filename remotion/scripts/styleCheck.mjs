@@ -88,12 +88,17 @@ async function b48() {
   const myNames = namesOf(narr(dir));
   const nameClash = [...myNames].map((n) => ({ n, v: others.filter((o) => namesOf(narr(path.join(vroot, o.name))).has(n)) })).filter((x) => x.v.length);
   add(!myNames.size ? "INFO" : nameClash.length ? "FAIL" : "PASS", `B46 i/k: the people's names (${[...myNames].join(", ") || "none"}): ${nameClash.length ? `REUSED from the recent videos: ${nameClash.map((x) => `${x.n} (${list(x.v)})`).join("; ")}` : "none was used by the recent videos"}`);
-  const OUTFIT_KEYS = ["shirt", "pattern", "hair", "hairColor", "hat", "hatColor", "mustache", "beard", "glasses", "body", "nose", "blush", "brows", "freckles", "mole", "wrinkles", "eyebags", "goatee", "garment", "scarf", "belt", "tie", "badge", "pocket", "lashes", "lips"];
-  const FACE_KEYS = ["hair", "hairColor", "mustache", "beard", "glasses", "nose", "blush", "brows", "freckles", "mole", "wrinkles", "eyebags", "goatee", "lashes", "lips"];
+  const OUTFIT_KEYS = ["shirt", "pattern", "hair", "hairColor", "hat", "hatColor", "mustache", "beard", "glasses", "body", "nose", "blush", "brows", "freckles", "mole", "wrinkles", "eyebags", "goatee", "eyes", "garment", "scarf", "belt", "tie", "badge", "pocket", "lashes", "lips"];
+  const FACE_KEYS = ["hair", "hairColor", "mustache", "beard", "glasses", "nose", "blush", "brows", "freckles", "mole", "wrinkles", "eyebags", "goatee", "eyes", "lashes", "lips"];
   const outfitsOf = (d) => { const src = readdirSync(d).filter((f) => /\.tsx?$/.test(f)).map((f) => readFileSync(path.join(d, f), "utf8")).join("\n");
     return [...src.matchAll(/(?:const|let)\s+([A-Z_0-9]+)\s*:\s*Outfit\s*=\s*\{([^}]*)\}/g)].map((m) => ({ id: m[1], o: Object.fromEntries(OUTFIT_KEYS.map((k) => { const v = new RegExp(`\\b${k}\\s*:\\s*("[^"]*"|true|false)`).exec(m[2]); return [k, v ? v[1].replace(/"/g, "") : ""]; })) })); };
   const differ = (a, b, keys = OUTFIT_KEYS) => keys.filter((k) => (a[k] || "") !== (b[k] || "")).length;
   const mineO = outfitsOf(dir);
+  if (story.look === "ricks") {   // B82: the samples are not to be copied, and the cast is not all old men with glasses and moustaches
+    const SAMPLE_NAMES = ["Darto", "Tono", "Karti", "Udin", "Dewi", "Jaka"], used = SAMPLE_NAMES.filter((n) => myNames.has(n));
+    const oldish = mineO.filter((x) => x.o.glasses === "true" || x.o.mustache === "true" || x.o.beard === "true" || x.o.goatee === "true" || x.o.wrinkles === "true");
+    add(used.length || (mineO.length >= 3 && oldish.length * 2 > mineO.length) ? "FLAG" : "PASS", `B82: the cast is mixed, no sample name${used.length ? `; SAMPLE NAME(S): ${used.join(", ")}` : ""}${mineO.length >= 3 && oldish.length * 2 > mineO.length ? `; ${oldish.length} of ${mineO.length} people have glasses, a moustache, a beard or wrinkles: mix the ages and the faces` : ""}`);
+  }
   if (mineO.length) {
     const bad = [];
     mineO.forEach((x, i) => { mineO.slice(i + 1).forEach((y) => { if (differ(x.o, y.o) < 3) bad.push(`${x.id} ~ ${y.id} (inside this video)`); });

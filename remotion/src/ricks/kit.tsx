@@ -161,6 +161,8 @@ export type Outfit = {
   head?: "round" | "wide" | "tall" | "egg" | "big" | "small"; build?: "thin" | "barrel" | "pear";
   /** ian 2026-11-29 (the Ricks channel): arms and legs are flexible curves, not straight two-bone lines */
   limbs?: "curvy";
+  /** the eye style: "ball" (default, white with a pupil and lid), "dot" (a plain black dot, as in the channel) or "ring" (a small circle with a dot) */
+  eyes?: "ball" | "dot" | "ring";
   /** the eyes of this person: sx/sy scale (spacing and size), y moves them, lid is a permanent heavy lid (0..0.5), pupil scales the pupil */
   facial?: { sx: number; sy: number; y: number; lid?: number; pupil?: number };
   brows?: "thick" | "arched" | "bushy"; freckles?: boolean; mole?: boolean; wrinkles?: boolean; eyebags?: boolean; goatee?: boolean;
@@ -176,6 +178,15 @@ const eyeBall = (c: CanvasRenderingContext2D, x: number, y: number, rx: number, 
   c.fillStyle = "#fff"; c.beginPath(); c.arc(x + dx - pr * 0.35, y + dy - pr * 0.4, pr * 0.32, 0, 7); c.fill();
   if (lid > 0) { c.save(); c.beginPath(); c.ellipse(x, y, rx - 1, ry - 1, 0, 0, 7); c.clip(); c.fillStyle = "#fbf7ee"; c.fillRect(x - rx - 4, y - ry - 4, 2 * rx + 8, 2 * ry * lid + 4); c.restore(); c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.moveTo(x - rx, y - ry + 2 * ry * lid); c.lineTo(x + rx, y - ry + 2 * ry * lid); c.stroke(); }
   c.fillStyle = INK;
+};
+/** the plain Ricks eyes: a black dot (a line when the lid is down), or a small ring with a dot */
+const dotEye = (c: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, pr: number, lid: number, dx = 0, dy = 0) => {
+  c.fillStyle = INK; c.strokeStyle = INK; c.lineWidth = 9;
+  if (lid > 0.3) { c.beginPath(); c.moveTo(x - rx * 0.8, y + ry * 0.1); c.lineTo(x + rx * 0.8, y + ry * 0.1); c.stroke(); return; }
+  c.beginPath(); c.ellipse(x + dx, y + dy, Math.max(pr, 9) * 0.95, Math.max(pr, 9) * 0.95, 0, 0, 7); c.fill();
+};
+const ringEye = (c: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, pr: number, lid: number, dx = 0, dy = 0) => {
+  const r = Math.min(rx, ry) * 0.85; eyeBall(c, x, y, r, r, Math.max(pr * 0.6, 6), lid, dx * 0.6, dy * 0.6);
 };
 /** a colour mixed towards black (k < 0) or white (k > 0) */
 const mix = (h: string, k: number) => { const n = parseInt(h.slice(1), 16), t = k < 0 ? 0 : 255, a = Math.abs(k), f = (x: number) => Math.round(x + (t - x) * a); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
@@ -280,6 +291,7 @@ export function drawStick(c: CanvasRenderingContext2D, expr: Expr, arms: Arms, b
   c.fillStyle = "#fbf7ee"; c.beginPath(); c.arc(256, 260, 150, 0, 7); c.fill();
   c.lineWidth = 16; c.stroke();
   drawHair(c, outfit);
+  const eyeBall_ = outfit.eyes === "dot" ? dotEye : outfit.eyes === "ring" ? ringEye : eyeBall;
   c.save(); { const fc = outfit.facial; if (fc) { c.translate(256, 262 + fc.y); c.scale(fc.sx, fc.sy); c.translate(-256, -262); } }
   c.lineWidth = 13; c.beginPath();
   if (expr === "puzzled" || expr === "calm") { c.moveTo(180, 222); c.lineTo(232, 214); c.moveTo(282, 196); c.quadraticCurveTo(310, 178, 336, 192); }
@@ -296,14 +308,14 @@ export function drawStick(c: CanvasRenderingContext2D, expr: Expr, arms: Arms, b
     else { c.moveTo(196, 262); c.lineTo(228, 262); c.moveTo(286, 262); c.lineTo(318, 262); }
     c.stroke();
   } else if (expr === "sleepy") {
-    eyeBall(c, 212, 264, 24, 28, 10, 0.62, 0, 8); eyeBall(c, 302, 264, 24, 28, 10, 0.62, 0, 8);
+    eyeBall_(c, 212, 264, 24, 28, 10, 0.62, 0, 8); eyeBall_(c, 302, 264, 24, 28, 10, 0.62, 0, 8);
   } else if (expr === "furious") {
     for (const x of [212, 302]) { const g = c.createRadialGradient(x, 262, 2, x, 262, 46); g.addColorStop(0, "rgba(255,60,40,.9)"); g.addColorStop(1, "rgba(255,40,20,0)"); c.fillStyle = g; c.fillRect(x - 46, 216, 92, 92); }
     c.fillStyle = "#ff2a1a"; c.beginPath(); c.ellipse(212, 264, 17, 13, 0, 0, 7); c.ellipse(302, 264, 17, 13, 0, 0, 7); c.fill();
     c.fillStyle = "#fff4d0"; c.beginPath(); c.ellipse(212, 264, 7, 5, 0, 0, 7); c.ellipse(302, 264, 7, 5, 0, 0, 7); c.fill();
   } else if (expr === "shocked" || expr === "hungry") {
-    const w = expr === "shocked"; eyeBall(c, 212, 262, w ? 31 : 26, w ? 40 : 33, w ? 7 : 13, 0); eyeBall(c, 302, 262, w ? 31 : 26, w ? 40 : 33, w ? 7 : 13, 0);
-  } else { const fl = outfit.facial?.lid ?? 0, lid = Math.max(expr === "sly" ? 0.42 : 0, fl), pp = 11 * (outfit.facial?.pupil ?? 1), lk = (m.tilt ?? 0) * 30; eyeBall(c, 212, 262, 24, 29, pp, lid, lk, 0); eyeBall(c, 302, 262, 24, 29, pp, lid, lk, 0); }
+    const w = expr === "shocked"; eyeBall_(c, 212, 262, w ? 31 : 26, w ? 40 : 33, w ? 7 : 13, 0); eyeBall_(c, 302, 262, w ? 31 : 26, w ? 40 : 33, w ? 7 : 13, 0);
+  } else { const fl = outfit.facial?.lid ?? 0, lid = Math.max(expr === "sly" ? 0.42 : 0, fl), pp = 11 * (outfit.facial?.pupil ?? 1), lk = (m.tilt ?? 0) * 30; eyeBall_(c, 212, 262, 24, 29, pp, lid, lk, 0); eyeBall_(c, 302, 262, 24, 29, pp, lid, lk, 0); }
   c.restore();
   c.lineWidth = 9; c.beginPath(); c.fillStyle = INK;
   const tk = m.talk ?? 0;

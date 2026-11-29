@@ -2,6 +2,8 @@
 
 > Cara pakai: buka chat baru di claude.ai, tempel SELURUH file ini sebagai pesan pertama, lalu tulis di bawahnya `TOPIK: <topik kamu>`. Claude akan membalas dengan narasi (tahap 1). Kirim narasi final (dan, kalau ada, file suara/wav hasil rekamanmu), lalu Claude membangun videonya (tahap 2). Terakhir Claude memberi judul, deskripsi, hashtag (tahap 3).
 
+> **CATATAN (ian 2026-11-29): semua contoh di file ini (Pak Darto, Tono, wajah, baju, set) hanyalah SAMPLE untuk mempelajari gaya. Jangan pakai ulang aset, wajah, nama, atau tampilan yang sama persis; buat tokoh baru yang beragam (umur, gender, pekerjaan; bukan selalu bapak-bapak berkumis dan berkacamata bernama Pak Darto). Wajah kanal ini sederhana: mata hanya garis atau lingkaran, tanpa hidung, mulut langsung di bawah mata. Gerak tokoh harus ekspresif dan luwes, bukan kaku (aturan B82 dan B83 di DESIGN.md).**
+
 ---
 
 ## 0. Peranmu
