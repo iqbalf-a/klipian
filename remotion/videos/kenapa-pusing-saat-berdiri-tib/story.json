@@ -1,0 +1,251 @@
+{
+  "bible": 1,
+  "question": "Kenapa pusing saat berdiri tiba-tiba?",
+  "titles": [
+    "Kenapa pusing saat berdiri tiba-tiba?",
+    "Tukang cukur ini menyuruh pelanggan berhitung sebelum berdiri",
+    "Mata gelap habis berdiri? Ini yang terjadi pada darahmu"
+  ],
+  "duration": 100,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Kak Laras menyuruh pelanggannya berhitung dulu sebelum berdiri.",
+      "text": "Berdiri? Hitung tiga dulu!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Berdiri? Hitung tiga dulu!",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sting",
+      "kind": "sting",
+      "dur": 1,
+      "narration": "Intip yuk!",
+      "text": "Intip yuk!",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "aturan",
+      "kind": "normal",
+      "dur": 11,
+      "narration": "Di pangkas rambut kecilnya di ujung gang, semua pelanggan nurut. Katanya, biar potongannya awet. Habis dicukur, tangan menepuk kursi: satu, dua, tiga.",
+      "text": "Satu, dua, tiga, baru berdiri",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu, dua, tiga, baru berdiri",
+            "fs": 62
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ragu",
+      "kind": "normal",
+      "dur": 12,
+      "narration": "Galih, anak SMA yang buru-buru mau futsal, nyengir. \"Kak, hitungan itu cuma mitos!\" Kak Laras cuma mengangkat bahu, \"Coba saja.\"",
+      "text": "Galih: itu cuma mitos",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Galih: itu cuma mitos",
+            "fs": 62
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cukur",
+      "kind": "normal",
+      "dur": 11,
+      "narration": "Dua puluh menit Galih duduk bersandar, kakinya selonjor diam. Opa Hendra di bangku tunggu senyum-senyum, seolah tahu yang akan terjadi.",
+      "text": "Dua puluh menit duduk",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dua puluh menit duduk",
+            "fs": 62
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "puncak",
+      "kind": "result",
+      "dur": 13,
+      "narration": "Begitu kain dibuka, Galih loncat berdiri. Pandangannya menggelap, berkunang-kunang, lututnya goyah. Dia mencengkeram cermin, jantungnya berdebar. Beberapa detik kemudian, semuanya normal lagi.",
+      "text": "Pandangan gelap, lutut goyah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pandangan gelap, lutut goyah",
+            "fs": 62
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "opa",
+      "kind": "normal",
+      "dur": 11,
+      "narration": "Opa Hendra terkekeh dari bangku tunggu. \"Makanya dihitung, Nak.\" Galih bengong. Ternyata hitungan Kak Laras bukan buat potongan rambut, tapi buat jantungnya.",
+      "text": "Bukan buat rambutnya",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bukan buat rambutnya",
+            "fs": 62
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "turun",
+      "kind": "normal",
+      "dur": 12,
+      "narration": "Saat kita berdiri mendadak, gravitasi menarik setengah sampai satu liter darah turun ke pembuluh kaki dan perut. Darah yang naik ke otak sesaat berkurang.",
+      "text": "Darah turun ke kaki",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Darah turun ke kaki",
+            "fs": 62
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sensor",
+      "kind": "normal",
+      "dur": 13,
+      "narration": "Sensor di leher dan dada langsung lapor ke otak. Jantung dipacu lebih cepat, pembuluh kaki diperketat, darah didorong naik. Tapi itu butuh beberapa detik.",
+      "text": "Jantung dipacu, darah naik",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jantung dipacu, darah naik",
+            "fs": 62
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "tips",
+      "dur": 8,
+      "narration": "Minggu depannya, Galih datang lagi bawa adiknya. Sebelum berdiri, mereka berdua menepuk kursi: satu, dua, tiga.",
+      "text": "Satu, dua, tiga, berdua",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu, dua, tiga, berdua",
+            "fs": 62
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 4,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Saat berdiri mendadak, gravitasi membuat sekitar setengah sampai satu liter darah berkumpul di pembuluh vena kaki dan batang tubuh.",
+      "beats": [
+        "turun"
+      ],
+      "sources": [
+        "https://www.merckmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/orthostatic-hypotension",
+        "https://www.alodokter.com/pusing-saat-berdiri-ini-penyebab-dan-cara-mencegahnya"
+      ]
+    },
+    {
+      "text": "Baroreseptor di lengkung aorta dan sinus karotis (dada dan leher) memicu refleks saraf yang mempercepat dan memperkuat detak jantung serta mengencangkan pembuluh vena, sehingga tekanan darah kembali normal.",
+      "beats": [
+        "sensor"
+      ],
+      "sources": [
+        "https://www.merckmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/orthostatic-hypotension"
+      ]
+    },
+    {
+      "text": "Pusing saat berdiri umumnya hanya berlangsung beberapa detik dan hilang sendiri; bangkit dari duduk atau berbaring secara perlahan dianjurkan.",
+      "beats": [
+        "puncak",
+        "sensor",
+        "akhir"
+      ],
+      "sources": [
+        "https://www.alodokter.com/pusing-saat-berdiri-ini-penyebab-dan-cara-mencegahnya",
+        "https://www.merckmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/orthostatic-hypotension"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dongeng pangkas rambut: Kak Laras menyuruh pelanggan berhitung tiga sebelum berdiri, Galih menganggapnya mitos. Ilmunya nyata: saat berdiri mendadak, gravitasi menarik setengah sampai satu liter darah ke kaki, dan jantung butuh beberapa detik untuk mendorongnya naik lagi ke otak. Ceritanya karangan, ilmunya nyata.",
+    "hashtags": [
+      "#pusingsaatberdiri",
+      "#faktatubuh",
+      "#kesehatan",
+      "#faktaseru",
+      "#intipyuk",
+      "#shorts"
+    ]
+  },
+  "thumb": "Berdiri mendadak, *mata gelap*?",
+  "needs": [],
+  "stage": "steps",
+  "theme": "cream",
+  "look": "2d",
+  "captions": true,
+  "music": {
+    "track": "bed-campfire"
+  }
+}
