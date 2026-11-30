@@ -1,0 +1,16 @@
+// Bundle entry for the ricks3 set test (kept apart from src/Root.tsx on purpose). Used by scripts/ricks3Set.mjs.
+import React from "react";
+import { Composition, registerRoot, useCurrentFrame } from "remotion";
+import { RicksMotion } from "./Bengkel.tsx";
+import { MOTION_SECONDS } from "./bengkelScene.ts";
+import { RicksSet, SET_SECONDS, type ShotId } from "./SetSheet.tsx";
+
+const Clip: React.FC<{ shot?: ShotId }> = ({ shot = "d" }) => { const f = useCurrentFrame(); return <RicksSet shot={shot} t={f / 30} />; };
+const Root: React.FC = () => (
+  <>
+    <Composition id="RicksSet" component={RicksSet} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ shot: "a" as ShotId, t: 0 }} />
+    <Composition id="RicksSetClip" component={Clip} width={1080} height={1920} fps={30} durationInFrames={Math.round(SET_SECONDS * 30)} defaultProps={{ shot: "d" as ShotId }} />
+    <Composition id="RicksMotion" component={RicksMotion} width={1080} height={1920} fps={30} durationInFrames={Math.round(MOTION_SECONDS * 30)} />
+  </>
+);
+registerRoot(Root);

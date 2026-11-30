@@ -1,0 +1,17 @@
+// Top-view blocking map of the motion test -> out/ricks3/blocking-map.png. Positions are read from src/ricks3/bengkelScene.ts (BLOCKING). x right, z towards the camera (down).
+import { openBrowser } from "@remotion/renderer"; import fs from "node:fs"; import { BLOCKING as B } from "../src/ricks3/bengkelScene.ts";
+const [mx, mz] = B.mech, [kx, kz] = B.kid, [ds, dz] = B.driverStart, [de] = B.driverEnd, [px, pz] = B.pump, [bx, bz] = B.bike, cx = 0.3, gap = (a, b) => Math.abs(a - b).toFixed(2);
+const browser = await openBrowser("chrome"), page = await browser.newPage({ context: null, logLevel: "error", indent: false, pageIndex: 0, onBrowserLog: null, onLog: () => {} });
+const url = await page.evaluate(`(() => { const S = 150, ox = 420, oz = 60, cv = document.createElement("canvas"); cv.width = 900; cv.height = 560; const c = cv.getContext("2d"); c.fillStyle = "#f4efe3"; c.fillRect(0, 0, 900, 560);
+  const X = (x) => ox + x * S, Z = (z) => oz + (z + 0.5) * S * 0.8; c.font = "bold 16px Arial"; c.fillStyle = "#111"; c.fillText("Blocking, seen from above (x to the screen right, camera at the bottom)", 14, 24);
+  c.strokeStyle = "#ccc"; for (let x = -3; x <= 4; x++) { c.beginPath(); c.moveTo(X(x), 40); c.lineTo(X(x), 540); c.stroke(); c.fillStyle = "#888"; c.font = "11px Arial"; c.fillText(x + " m", X(x) - 8, 552); }
+  const dot = (x, z, col, t) => { c.fillStyle = col; c.beginPath(); c.arc(X(x), Z(z), 16, 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = "bold 13px Arial"; c.fillText(t, X(x) - 4, Z(z) + 5); };
+  c.fillStyle = "#222"; c.fillRect(X(${bx - 0.58}), Z(${bz}) - 8, X(${bx + 0.58}) - X(${bx - 0.58}), 16); c.fillStyle = "#fff"; c.font = "11px Arial"; c.fillText("bike (rear tyre = target of the point)", X(${bx - 0.58}), Z(${bz}) + 4);
+  c.fillStyle = "#e0b000"; c.fillRect(X(${px}) - 4, Z(${pz}) - 4, 8, 8); c.fillStyle = "#111"; c.fillText("pump", X(${px}) + 8, Z(${pz}) - 6);
+  c.strokeStyle = "#2fae5a"; c.lineWidth = 3; c.setLineDash([8, 6]); c.beginPath(); c.moveTo(X(${ds}), Z(${dz})); c.lineTo(X(${de}), Z(${dz})); c.stroke(); c.setLineDash([]); c.fillStyle = "#2fae5a"; c.font = "bold 13px Arial"; c.fillText("driver walks in (0 - 3.0 s), own lane z 1.3", X(${de}), Z(${dz}) + 34);
+  dot(${ds}, ${dz}, "#9bd8b0", "D"); dot(${de}, ${dz}, "#2fae5a", "D"); dot(${kx}, ${kz}, "#e0392b", "K"); dot(${mx}, ${mz}, "#3f6fd8", "M");
+  c.fillStyle = "#111"; c.font = "13px Arial"; c.fillText("K kid, listens, laughs 4.85 s", X(${kx - 1.1}), Z(${kz}) + 30); c.fillText("M mechanic, bent over the pump", X(${mx - 1.05}), Z(${mz}) - 24); c.fillText("D driver, speaker", X(${de - 0.45}), Z(${dz}) - 24);
+  c.strokeStyle = "#e07000"; c.lineWidth = 2; c.beginPath(); c.moveTo(X(${kx}), Z(${kz})); c.lineTo(X(${mx}), Z(${mz})); c.lineTo(X(${de}), Z(${dz})); c.stroke(); c.fillStyle = "#e07000"; c.fillText("kid - mechanic ${gap(kx, mx)} m, mechanic - driver ${gap(mx, de)} m", X(${kx}), Z(1.9));
+  c.strokeStyle = "#888"; c.lineWidth = 1; c.beginPath(); c.moveTo(X(${cx}), 520); c.lineTo(X(${cx - 1.3}), Z(0.9)); c.moveTo(X(${cx}), 520); c.lineTo(X(${cx + 1.3}), Z(0.9)); c.stroke(); c.fillStyle = "#666"; c.fillText("camera frame at the cut (about 2.5 m wide at the people)", X(-1.3), 505);
+  return cv.toDataURL("image/png"); })()`);
+fs.writeFileSync("out/ricks3/blocking-map.png", Buffer.from(url.split(",")[1], "base64")); console.log("wrote out/ricks3/blocking-map.png"); await browser.close({ silent: true });

@@ -1,0 +1,236 @@
+{
+ "bible": 1,
+ "look": "ricks",
+ "question": "Kenapa es balok disimpan di dalam serbuk gergaji?",
+ "titles": [
+  "Penjual Es Balok yang Mengubur Esnya di Serbuk Gergaji",
+  "Mas Bagas dan Dua Belas Balok Es yang Dikubur",
+  "Es Dikubur Serbuk Gergaji, Sore Hari Masih Keras"
+ ],
+ "duration": 54.62,
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 3.38,
+   "narration": "Mas Bagas mengubur es dagangannya di serbuk gergaji.",
+   "text": "Es dikubur serbuk kayu",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Es dikubur serbuk kayu",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "dunia",
+   "kind": "normal",
+   "dur": 8.2,
+   "narration": "Dua belas balok es, tertimbun serbuk setebal dua puluh senti. Di seberang, Bang Yoga ngakak. \"Es kok dikubur, Mas? Dikira jenazah?\"",
+   "text": "Es kok dikubur?",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Es kok dikubur?",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "ragu",
+   "kind": "normal",
+   "dur": 7.32,
+   "narration": "Bagas cuma senyum. \"Lihat saja sore nanti.\" Dek Bimo, anak tetangga, jongkok sambil berbisik, \"Nanti esnya sesak napas, Mas!\"",
+   "text": "Lihat saja sore nanti",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Lihat saja sore nanti",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "coba",
+   "kind": "normal",
+   "dur": 8.54,
+   "narration": "Yoga tidak mau kalah. Es kristalnya di bawah kipas. \"Es saya pakai kipas, es Mas pakai karung!\" Siang terik, esnya menciut.",
+   "text": "Es Yoga pakai kipas",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Es Yoga pakai kipas",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "panas",
+   "kind": "normal",
+   "dur": 11.9,
+   "narration": "Sore datang, pembeli minta sebongkah. Bagas menyingkap serbuk, dan baloknya muncul, masih keras, bening, dingin. Di seberang, Yoga cuma punya seember air. Dia melongo.",
+   "text": "Balok masih keras",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Balok masih keras",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "sains",
+   "kind": "normal",
+   "dur": 7.5,
+   "narration": "Serbuk gergaji penuh kantong udara kecil. Udara menghantar panas dengan buruk, dan di kantong sekecil itu ia sulit berputar membawa panas.",
+   "text": "Serbuk menahan panas",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Serbuk menahan panas",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "sejarah",
+   "kind": "normal",
+   "dur": 4.84,
+   "narration": "Kapal es ke India dibungkus serbuk: seratus delapan puluh ton berangkat, seratus sampai.",
+   "text": "180 ton berangkat, 100 sampai",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "180 ton berangkat, 100 sampai",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "akhir",
+   "kind": "result",
+   "dur": 2.24,
+   "narration": "Sore itu, Yoga mengubur esnya di serbuk.",
+   "text": "Yoga ikut mengubur",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Yoga ikut mengubur",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 0.7,
+   "narration": "",
+   "text": "Es dikubur serbuk kayu",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Es dikubur serbuk kayu",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  }
+ ],
+ "theme": "mint",
+ "stage": "strip",
+ "captions": true,
+ "music": {
+  "track": "bed-sunny",
+  "level": 0.8
+ },
+ "claims": [
+  {
+   "text": "Serbuk gergaji dipakai untuk membungkus dan menimbun es: ada yang menyebutnya sisa gratis industri kayu, dan es yang dikemas dengan isolasi (sering jerami atau serbuk gergaji) bertahan beku berbulan-bulan, sering sampai musim dingin berikutnya.",
+   "beats": [
+    "hook",
+    "dunia",
+    "sains",
+    "sejarah"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ice_house_(building)",
+    "https://en.wikipedia.org/wiki/Frederic_Tudor"
+   ]
+  },
+  {
+   "text": "Gas menghantar panas dengan buruk, jadi bahan yang menjebak udara dalam sel-sel kecil mengisolasi: di sel kecil konveksi tidak bekerja baik karena aliran gas diperlambat.",
+   "beats": [
+    "sains"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Thermal_insulation"
+   ]
+  },
+  {
+   "text": "Lapisan serbuk gergaji sekitar 8 sampai 12 inci (kira-kira 20 sampai 30 cm) dibutuhkan untuk menjaga udara tidak sampai ke es; udara yang tidak bergerak di sekitar es tidak membuatnya cepat mencair.",
+   "beats": [
+    "dunia",
+    "sains"
+   ],
+   "sources": [
+    "https://www.sciencing.com/substances-make-ice-melt-slower-8610839"
+   ]
+  },
+  {
+   "text": "Brig Tuscany berangkat dari Boston pada Mei 1833 membawa 180 ton es ke Kalkuta dan masih membawa 100 ton saat tiba pada September 1833; es dikemas dengan serbuk kayu atau sekam di sisi luarnya.",
+   "beats": [
+    "sejarah"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Frederic_Tudor"
+   ]
+  }
+ ],
+ "post": {
+  "description": "Mas Bagas mengubur es dagangannya di serbuk gergaji, dan Bang Yoga mengira itu aneh. Serbuk kayu menjebak udara yang menghantar panas dengan buruk, jadi es tetap keras sampai sore. Ceritanya karangan, ilmunya nyata. Sumber: Wikipedia (Ice house, Frederic Tudor, Thermal insulation) dan Sciencing.",
+  "hashtags": [
+   "#esbalok",
+   "#faktaseru",
+   "#sains",
+   "#shorts"
+  ]
+ },
+ "thumb": "Es dikubur, kok tetap *keras*?",
+ "needs": []
+}

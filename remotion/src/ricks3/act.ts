@@ -1,0 +1,157 @@
+/* ricks3 kit, acting: a cast and a track of BEATS per person, evaluated as a pure function of t (seconds, from the Remotion frame).
+   A beat is one thing a person does, from time `t`. The kit turns the beats into the pose, the face and the place, with the rules of out/ricks-ref/measured-section.md `## Motion`
+   built in: hold then burst, anticipation, overshoot and settle, the head and the hat lag the body, planted feet, bent limbs, blinks and weight shifts when nothing else happens.
+
+     const cast = makeCast([{ name: "ani", person: ANI, at: [2, 1.2] }, ...], { ani: [ {t: 0, walk: [0.8, 1.2], dur: 3}, {t: 3, attend: "budi"}, {t: 3.4, point: [0.3, 0.4, 0.1], dur: 1.4}, ... ] });
+     cast.actors(t)   -> Actor[]  (what Billboard draws)
+
+   Beats (t = start in seconds; a name as a target means that person's chest, a [x, y, z] is a world point in metres, a function is a moving point):
+     { t, walk: [x, z], dur }                       walk to (x, z) in a straight line: planted feet, arm swing, bounce, the stride is fitted so the walk ends on a whole half cycle
+     { t, attend: target | null, amt? }              turn the body and the head to the target (the speaker to the listener, the listeners to the speaker), until the next attend
+     { t, glance: target, dur }                     look at the target for `dur` s, then back to the previous attend
+     { t, stance: "rest"|"chest"|"listen"|"hip", hand?: "l"|"r" }   what the hand(s) do when nothing else asks (the default is rest; a hand never hangs straight in an acted line: use chest/listen/hip)
+     { t, point: target, dur, hand?, lean?, dip? }  anticipate (pull back), thrust at the target with an overshoot, hold `dur` s, release; the body leans `lean` degrees (default 22) to it and the knees dip `dip` m (default 0.12) so the arm really gets there
+     { t, operate: { grip, lean, height, bob?, stance? }, dur }   a repeating job with both hands on a moving point: grip(t) = world point, lean(t) = degrees, height(t) = hip height in W, bob(t) = the signal the head follows a beat later; fades in and out over 0.4 s
+     { t, talk: [[a, b], ...], accents?, beats?, lift?, seed? }     the mouth on the word times (a mouth shape every ~0.15 s), a nod + brow lift + lean on each accent, a free-hand beat at `beats` (default: the accents), the prop hand lifts at `lift`
+     { t, face: "laugh"|"surprise"|"focus"|"talk"|"neutral", dur }   a face state held for dur s (and 0.45 s of grin after a laugh)
+     { t, hop: n, dur, laugh? }                     n hops in dur s (a squash before and after each, arms up with an overshoot, a laugh face)
+     { t, lean: deg }                               an extra base lean from t on (eased 0.3 s) */
+import type { Face, Person, Pose } from "./draw.ts";
+import { FACE, armTo, bump, clamp, idle, kf1, legTo, lerp, mouthAt, reachWorld, walkPose, withBlink, STEP } from "./rig.ts";
+
+export type Pt = [number, number, number];
+export type Target = Pt | string | ((t: number) => Pt);
+type Hand = "l" | "r";
+type Stance = "rest" | "chest" | "listen" | "hip";
+export type Beat =
+  | { t: number; walk: [number, number]; dur: number }
+  | { t: number; attend: Target | null; amt?: number }
+  | { t: number; glance: Target; dur: number }
+  | { t: number; stance: Stance; hand?: Hand }
+  | { t: number; point: Target; dur: number; hand?: Hand; lean?: number; dip?: number }
+  | { t: number; dur: number; operate: { grip: (t: number) => Pt; lean: (t: number) => number; height: (t: number) => number; bob?: (t: number) => number; stance?: number } }
+  | { t: number; talk: [number, number][]; accents?: number[]; beats?: number[]; lift?: number[]; seed?: number }
+  | { t: number; face: "laugh" | "surprise" | "focus" | "talk" | "neutral"; dur: number }
+  | { t: number; hop: number; dur: number; laugh?: boolean }
+  | { t: number; lean: number };
+export type Member = { name: string; person: Person; at: [number, number]; W?: number; seed?: number; prop?: { hand: Hand; kind: NonNullable<Pose["prop"]> } };
+export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number };
+
+/** the walk cycle cannot keep up above this (B64): a longer walk needs more seconds, never a faster walk */
+export const WALK_MAX = 1.1;
+const REST: Record<Stance, [number, number, boolean]> = { rest: [0.14, 0.98, false], chest: [0.42, 0.66, false], listen: [0.38, 0.62, false], hip: [0.3, 0.74, true] };
+const stanceArm = (s: Stance) => armTo(...REST[s]);
+const sgn = (v: number) => clamp(v / 0.3, -1, 1);
+
+type Seg = { t0: number; t1: number; from: [number, number]; to: [number, number]; cycles: number; step: number; dir: number };
+function segsOf(m: Member, beats: Beat[]): Seg[] {
+  const out: Seg[] = []; let at = m.at;
+  for (const b of beats) if ("walk" in b) {
+    const dx = b.walk[0] - at[0], dz = b.walk[1] - at[1], dist = Math.hypot(dx, dz), speed = dist / b.dur;
+    if (speed > WALK_MAX) throw new Error(`B64: a walk of ${speed.toFixed(2)} m/s at ${b.t} s (at most ${WALK_MAX} m/s): give it ${(dist / WALK_MAX).toFixed(1)} s or shorten the distance`);
+    const W = m.W ?? 0.5, cycles = Math.max(0.5, Math.round(dist / (2 * STEP * W) / 0.5) * 0.5);   // whole half cycles, the stride is fitted: no sliding
+    out.push({ t0: b.t, t1: b.t + b.dur, from: at, to: b.walk, cycles, step: dist / cycles / (2 * W), dir: dx >= 0 ? 1 : -1 }); at = b.walk;
+  }
+  return out;
+}
+
+export function makeCast(members: Member[], tracks: Record<string, Beat[]>) {
+  // glance = two attend beats; everything sorted by time
+  const prepared: Record<string, Beat[]> = {};
+  for (const m of members) {
+    const raw = [...(tracks[m.name] ?? [])].sort((a, b) => a.t - b.t); let cur: Target | null = null, amt: number | undefined; const out: Beat[] = [];
+    for (const b of raw) {
+      if ("glance" in b) { out.push({ t: b.t, attend: b.glance }, { t: b.t + b.dur, attend: cur, amt }); }
+      else { if ("attend" in b) { cur = b.attend; amt = b.amt; } out.push(b); }
+    }
+    prepared[m.name] = out.sort((a, b) => a.t - b.t);
+  }
+  const segs: Record<string, Seg[]> = {}; for (const m of members) segs[m.name] = segsOf(m, prepared[m.name]);
+  const byName = Object.fromEntries(members.map((m) => [m.name, m]));
+
+  /** where a person stands at t: x, z, and the walk state */
+  function place(name: string, t: number) {
+    const m = byName[name], ss = segs[name]; let x = m.at[0], z = m.at[1], walk: null | { phase: number; ramp: number; dir: number; step: number; u: number } = null, lastEnd = -9;
+    for (const s of ss) {
+      if (t >= s.t1) { x = s.to[0]; z = s.to[1]; lastEnd = s.t1; continue; }
+      if (t > s.t0) { const u = (t - s.t0) / (s.t1 - s.t0), e = (1 - Math.cos(Math.PI * u)) / 2, phase = 0.25 + s.cycles * e; x = lerp(s.from[0], s.to[0], e); z = lerp(s.from[1], s.to[1], e); walk = { phase, ramp: clamp(u / 0.04) * clamp((1 - u) / 0.06), dir: s.dir, step: s.step, u }; break; }
+      x = s.from[0]; z = s.from[1]; break;
+    }
+    return { x, z, walk, lastEnd };
+  }
+  const where = (tg: Target, t: number): Pt => typeof tg === "string" ? (() => { const p = place(tg, t); return [p.x, 0.95, p.z] as Pt; })() : typeof tg === "function" ? tg(t) : tg;
+
+  function state(m: Member, t: number) {
+    const bs = prepared[m.name], W = m.W ?? 0.5, id = idle(t, m.seed ?? 1), P = place(m.name, t), walking = !!P.walk;
+    const w = P.walk ? walkPose(P.walk.phase, P.walk.dir, P.walk.ramp, P.walk.step) : null;
+    // ---- attend: body and head turn, blended over 0.35 s from the previous target
+    const att = bs.filter((b): b is Extract<Beat, { attend: Target | null }> => "attend" in b && b.t <= t + 1e-9);
+    const hv = (b: Extract<Beat, { attend: Target | null }> | undefined) => { if (!b || b.attend === null) return { turn: 0, lx: 0, ly: 0 }; const tg = where(b.attend, t), sg = sgn(tg[0] - P.x), down = clamp((0.62 * W * 2 + 0.55 - tg[1]) / 0.9, -0.3, 1), amt = (b.amt ?? 0.75) * (1 - 0.6 * Math.max(0, down)); return { turn: sg * amt, lx: sg * 0.9 * (1 - 0.3 * Math.max(0, down)), ly: 0.6 * down }; };
+    const cur = att[att.length - 1], prev = att[att.length - 2], u = cur ? clamp((t - cur.t) / 0.35) : 1, ue = u * u * (3 - 2 * u), a0 = hv(prev), a1 = hv(cur);
+    const head = { turn: lerp(a0.turn, a1.turn, ue), lx: lerp(a0.lx, a1.lx, ue), ly: lerp(a0.ly, a1.ly, ue) };
+    const wk = walking ? 1 : clamp(1 - (t - P.lastEnd) / 0.35), wdir = P.walk ? P.walk.dir : 0;
+    const headTurn = lerp(head.turn, wdir * 0.4, wk * (cur ? 0.5 : 1)), bodyTurn = lerp(head.turn * 0.55, wdir * 0.35, wk);
+    // ---- point
+    let pt = 0, ptBeat: Extract<Beat, { point: Target }> | undefined;
+    for (const b of bs) if ("point" in b) { const e = kf1([[b.t, 0], [b.t + 0.2, -0.4, "io"], [b.t + 0.38, 1, "back"], [b.t + b.dur, 1, "io"], [b.t + b.dur + 0.35, 0, "io"]], t); if (Math.abs(e) > Math.abs(pt) || (e !== 0 && !ptBeat)) { pt = e; ptBeat = b; } }
+    // ---- talk, face states, hop, operate
+    const tk = bs.find((b): b is Extract<Beat, { talk: [number, number][] }> => "talk" in b && t >= b.talk[0][0] - 0.05 && t <= b.talk[b.talk.length - 1][1] + 0.1);
+    const acc = tk ? (tk.accents ?? []).reduce((mx, a) => Math.max(mx, bump(t, a, 0.07, 0.25)), 0) : 0;
+    const beatH = tk ? (tk.beats ?? tk.accents ?? []).reduce((mx, c) => Math.max(mx, bump(t, c - 0.06, 0.12, 0.5)), 0) : 0, liftH = tk ? (tk.lift ?? []).reduce((mx, c) => Math.max(mx, bump(t, c, 0.12, 0.5)), 0) : 0;
+    const fb = bs.find((b): b is Extract<Beat, { face: string }> => "face" in b && t >= b.t && t < b.t + b.dur + (b.face === "laugh" ? 0.45 : 0));
+    const hop = bs.find((b): b is Extract<Beat, { hop: number }> => "hop" in b && t >= b.t - 0.3 && t < b.t + b.dur + 0.5);
+    let hy = 0, hd = 0, hair = 0, hArms = 0;
+    if (hop) { const p = hop.dur / hop.hop, k = (t - hop.t) / p;
+      if (t >= hop.t && t < hop.t + hop.dur) { const i = Math.floor(k), uu = k - i, amp = 1 - 0.3 * i / Math.max(1, hop.hop); if (uu < 0.6) { const a = Math.sin((Math.PI * uu) / 0.6); hy = 0.2 * amp * a; hair = a; hd = 0; } else hd = 0.2 * amp * Math.sin((Math.PI * (uu - 0.6)) / 0.4); }
+      hArms = kf1([[hop.t - 0.2, 0], [hop.t + 0.12, 1, "back"], [hop.t + hop.dur - 0.2, 0.85, "io"], [hop.t + hop.dur + 0.4, 0, "io"]], t); }
+    const ops = bs.filter((b): b is Extract<Beat, { operate: object }> => "operate" in b), opW = ops.reduce((mx, b) => Math.max(mx, kf1([[b.t, 0], [b.t + 0.4, 1, "io"], [b.t + b.dur - 0.4, 1], [b.t + b.dur, 0, "io"]], t)), 0), op = ops.find((b) => t >= b.t && t <= b.t + b.dur)?.operate;
+    // ---- lean
+    const base = bs.filter((b): b is Extract<Beat, { lean: number }> => "lean" in b && !("point" in b)); let baseLean = 0; for (let i = 0; i < base.length; i++) baseLean = lerp(baseLean, base[i].lean, clamp((t - base[i].t) / 0.3));
+    const stopLean = walking ? P.walk!.dir * 3 : kf1([[P.lastEnd, 3], [P.lastEnd + 0.4, -0.5, "io"], [P.lastEnd + 0.8, 0, "io"]], t);
+    const quiet = (walking || opW > 0.05 || pt !== 0 ? 0 : 1);
+    const toward = ptBeat ? sgn(where(ptBeat.point, t)[0] - P.x) : 0;
+    const ptLean = ptBeat ? toward * (ptBeat.lean ?? 22) * pt : 0, ptDip = ptBeat ? (ptBeat.dip ?? 0.12) * pt : 0;
+    const handLean = (tk ? 3 * acc : 0) * (toward || sgn(head.turn));
+    const opLean = op ? op.lean(t) * opW : 0;
+    const lean = baseLean + (walking ? w!.bobLean : stopLean * (P.lastEnd > -9 ? 1 : 0)) + ptLean + handLean + opLean + id.lean * 0.5 * quiet;
+    // ---- body height in W: a walk sets it, standing is slightly bent (1.14), a job sets it, a point dips the knees, a hop squashes
+    const standH = w ? 1.2 - w.drop : 1.14;
+    const hh = lerp(standH, op ? op.height(t) : standH, opW) - ptDip / W - hd;
+    return { m, W, id, P, w, walking, head, headTurn, bodyTurn, pt, ptBeat, tk, acc, beatH, liftH, fb, hy, hd, hair, hArms, hop, op, opW, lean, hh, toward };
+  }
+
+  function actor(m: Member, t: number): Actor {
+    const S = state(m, t), { W, id, P, w, walking } = S, bs = prepared[m.name];
+    // lag: the head follows the body's lean 0.1 s late, the hat 0.2 s
+    const l1 = state(m, t - 0.1).lean, l2 = state(m, t - 0.2).lean, tilt = l1 - S.lean + id.tilt * 0.5, hatTilt = (l2 - l1) * 0.9;
+    const hipM = S.hh * W;   // the hip height in metres
+    // legs
+    const wide = S.opW, sx = lerp(0.16, S.op?.stance ?? 0.4, wide), air = clamp(S.hy / 0.15), fy = S.hh - 0.32 * air;
+    const legs: Pose["leg"] = walking && w ? w.legs : [legTo(-1, -(sx + 0.06 * air), fy, -1), legTo(1, sx + 0.06 * air, fy, 1)];
+    // arms: stance (blended 0.35 s), then walk swing, hop, beat, lift, point, operate on top
+    const stanceBlend = (hand: Hand) => { const l = bs.filter((b): b is Extract<Beat, { stance: Stance }> => "stance" in b && b.t <= t && (!b.hand || b.hand === hand)); const c = l[l.length - 1], p = l[l.length - 2]; const a = stanceArm(c ? c.stance : "rest"), b = stanceArm(p ? p.stance : "rest"), u = c ? clamp((t - c.t) / 0.35) : 1, e = u * u * (3 - 2 * u); return b.map((v, i) => lerp(v, a[i], e)); };
+    const arm = (hand: Hand): number[] => {
+      let a = stanceBlend(hand); const side = hand === "l" ? -1 : 1, prop = m.prop?.hand === hand;
+      if (walking && w) { const swing = w.armSwing * (hand === "l" ? 1 : -1) * (prop ? 0.3 : 1); a = a.map((v, i) => lerp(v, armTo(0.14 + 0.3 * swing, 0.97 - 0.05 * Math.abs(swing))[i], 1)); }
+      const bt = S.beatH * (prop ? 0 : 1) * (S.ptBeat && S.pt && S.ptBeat.hand === hand ? 0 : 1); if (bt > 0) a = a.map((v, i) => lerp(v, armTo(0.66, 0.2, true)[i], bt));
+      if (prop && S.liftH > 0) a = a.map((v, i) => lerp(v, armTo(0.4, 0.4, true)[i], S.liftH));
+      if (S.hArms) { const up = armTo(0.62, -0.55, true), down = armTo(0.3, 1.02), tgt = S.hArms < 0 ? down : up; a = a.map((v, i) => lerp(v, tgt[i], Math.min(1.15, Math.abs(S.hArms)))); }
+      if (S.ptBeat && S.pt !== 0) { const side2 = S.ptBeat.hand ?? (S.toward < 0 ? "l" : "r"); if (side2 === hand) { const tg = where(S.ptBeat.point, t), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, tg[0], tg[1], false, W); a = a.map((v, i) => lerp(v, r[i], S.pt)); } }
+      if (S.op && S.opW > 0) { const g = S.op.grip(t), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, g[0] + (side > 0 ? 0.04 : -0.06), g[1] + 0.03, false, W); a = a.map((v, i) => lerp(v, r[i], S.opW)); }
+      return a;
+    };
+    // the face
+    const f0 = (S.fb ? FACE[S.fb.face]() : S.opW > 0.5 ? FACE.focus() : S.tk ? FACE.talk() : FACE.neutral()); const f = f0;
+    if (S.tk) f.mouth = mouthAt(t, S.tk.talk, S.tk.seed ?? 5); else if (S.fb?.face === "laugh") f.mouth = { shape: Math.floor((t - S.fb.t) / 0.11) % 2 ? "talk" : "grin", x: 0 };
+    if (S.tk) f.browL = f.browR = { angle: -4, lift: 0.03 + 0.08 * S.acc };
+    f.look = { x: S.head.lx + id.look.x * 0.3 * (S.walking ? 0 : 1), y: S.head.ly + id.look.y }; f.turn = S.headTurn + (S.walking || S.tk ? 0 : id.headTurn * 0.3); f.hatTilt = hatTilt;
+    const bobS = S.op?.bob; f.tilt = tilt + (S.toward || Math.sign(S.head.turn) || 1) * (5 * S.acc + 4 * Math.abs(S.pt)) + S.hair * -9 + (bobS ? -4 * (bobS(t - 0.1) - bobS(t)) * S.opW : 0);
+    const laughing = !!S.fb && S.fb.face === "laugh" || S.hair > 0 || S.hArms > 0.2;
+    if (S.hop && (S.hop.laugh ?? true) && (t >= S.hop.t && t < S.hop.t + S.hop.dur + 0.45)) { f.eyeL = f.eyeR = "arc"; f.mouth = { shape: Math.floor((t - S.hop.t) / 0.11) % 2 ? "talk" : "grin", x: 0 }; }
+    const fin = withBlink(f, id.blink && !laughing && !S.tk);
+    const pose: Pose = { legs: S.opW > 0.5 ? "wide" : walking ? "step" : "stand", lean: S.lean, turn: S.bodyTurn, lArm: arm("l") as Pose["lArm"], rArm: arm("r") as Pose["rArm"], leg: legs, prop: m.prop?.hand === "r" ? m.prop.kind : undefined, propL: m.prop?.hand === "l" ? m.prop.kind : undefined };
+    return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose };
+  }
+  return { members, place: (name: string, t: number) => { const p = place(name, t); return [p.x, p.z] as [number, number]; }, actors: (t: number) => members.map((m) => actor(m, t)) };
+}
+export type Cast = ReturnType<typeof makeCast>;
