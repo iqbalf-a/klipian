@@ -84,6 +84,215 @@ def ricks_camera(idx: str) -> list[str]:
     return out
 
 
+
+# ---------------------------------------------------------------- ricks3 (the flat-2D kit, src/ricks3): the same B64 / B67 / B69 rules, read from the video's shot list and cast
+RICKS3_WALK_MAX = 1.1                                                # act.ts WALK_MAX: the walk cycle cannot keep up above this (m/s); the render throws otherwise
+
+
+def _split_top(txt: str) -> list[str]:
+    """split on the commas that are not inside (), [] or {}"""
+    out, depth, cur = [], 0, ""
+    for ch in txt:
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    return out + ([cur] if cur.strip() else [])
+
+
+def _balanced(txt: str, start: int, open_ch: str, close_ch: str) -> int:
+    """index just after the bracket that closes the one at `start` (strings are skipped)"""
+    depth, i, q = 0, start, ""
+    while i < len(txt):
+        ch = txt[i]
+        if q:
+            if ch == "\\":
+                i += 1
+            elif ch == q:
+                q = ""
+        elif ch in "\"'":
+            q = ch
+        elif ch == open_ch:
+            depth += 1
+        elif ch == close_ch:
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return -1
+
+
+class _R3:
+    """reads numbers out of a ricks3 video's source: literals, `T.x` / `SHIP.x0` constants (numeric object literals), wa("word", n) / wb(...) word times from words.json"""
+
+    def __init__(self, src: str, words: list[dict]):
+        self.src, self.words, self.consts = src, words, {}
+        self.cams: dict[str, str] = {}
+        m = re.search(r"\blx\s*=\s*([^,]+),\s*ly\s*=\s*([^,]+),\s*lz\s*=\s*([^)]+?)\s*\)", src)   # the defaults of the cam(x, y, z, lx, ly, lz) helper
+        self.cam_defaults = [x.strip() for x in m.groups()] if m else None
+        for _ in range(3):                                           # objects may use earlier objects
+            for mm in re.finditer(r"(?:export\s+)?const\s+([A-Z][A-Za-z0-9_]*)\s*=\s*\{", src):
+                end = _balanced(src, mm.end() - 1, "{", "}")
+                for part in _split_top(src[mm.end():end - 1]):
+                    if ":" not in part:
+                        continue
+                    k, v = part.split(":", 1)
+                    val = self.num(v)
+                    if val is not None:
+                        self.consts[f"{mm.group(1)}.{k.strip()}"] = val
+        for mm in re.finditer(r"(?:export\s+)?const\s+([A-Z][A-Z0-9_]*)\s*=\s*(cam\()", src):
+            self.cams[mm.group(1)] = src[mm.start(2):_balanced(src, mm.end() - 1, "(", ")")]
+
+    def word(self, tok: str, n: int, end: bool) -> float | None:
+        hits = [w for w in self.words if w["w"] == tok]
+        return float(hits[n]["b" if end else "a"]) if len(hits) > n else None
+
+    def num(self, expr: str) -> float | None:
+        e = re.sub(r"\bw([ab])\(\s*(\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*')\s*(?:,\s*(\d+))?\)", lambda m: repr(self.word(m.group(2)[1:-1].replace('\\"', '"'), int(m.group(3) or 0), m.group(1) == "b")), expr.strip())
+        e = re.sub(r"\b([A-Z][A-Za-z0-9_]*\.[A-Za-z0-9_]+)\b", lambda m: repr(self.consts.get(m.group(1))), e)
+        if "None" in e or not re.fullmatch(r"[0-9+\-*/(). eE]+", e) or not e.strip():
+            return None
+        try:
+            return float(eval(e, {"__builtins__": {}}))              # only digits and + - * / ( ) reach here
+        except Exception:
+            return None
+
+    def cam(self, txt: str) -> list[float] | None:
+        """a camera as [x, y, z, lx, ly, lz]: `cam(x, y, z, lx, ly, lz)` (the rest by the helper's defaults), `{ pos: V(..), look: V(..) }` or the name of a cam constant"""
+        t = txt.strip()
+        if t in self.cams:
+            return self.cam(self.cams[t])
+        m = re.fullmatch(r"cam\((.*)\)", t, re.S)
+        if m:
+            v = [self.num(a) for a in _split_top(m.group(1))]
+            if len(v) < 3 or v[0] is None or v[1] is None or v[2] is None:
+                return None
+            x = v[0]
+            d = self.cam_defaults or ["x", "1.0", "0.7"]
+
+            def arg(i: int, dflt: str):
+                if i < len(v):
+                    return v[i]
+                return x if dflt == "x" else self.num(dflt)
+            out = [x, v[1], v[2], arg(3, d[0]), arg(4, d[1]), arg(5, d[2])]
+            return None if any(o is None for o in out) else out
+        m = re.fullmatch(r"\{\s*pos:\s*V\((.*?)\)\s*,\s*look:\s*V\((.*?)\)\s*\}", t, re.S)
+        if m:
+            p, lk = [self.num(a) for a in _split_top(m.group(1))], [self.num(a) for a in _split_top(m.group(2))]
+            return p + lk if len(p) == 3 and len(lk) == 3 and None not in p + lk else None
+        return None
+
+
+def ricks3_shots(r: _R3, total: float) -> tuple[list[tuple], list[str]]:
+    """the `shots: Shot[] = [ { from, a, b?, ease? } ... ]` list of a ricks3 video as rows (from, ease, camera speed, look-at speed, a, b), and the problems reading it"""
+    m = re.search(r"\bshots\s*:\s*Shot\[\]\s*=\s*\[", r.src)
+    if not m:
+        return [], ["FAIL ricks3 camera: no `shots: Shot[] = [ { from, a, b?, ease } ... ]` list in the video's files (the example's cast.ts has one): the camera cannot be checked"]
+    end = _balanced(r.src, m.end() - 1, "[", "]")
+    body, objs, i, bad = r.src[m.end():end - 1], [], 0, []
+    while True:
+        j = body.find("{", i)
+        if j < 0:
+            break
+        k = _balanced(body, j, "{", "}")
+        objs.append(body[j + 1:k - 1])
+        i = k
+    shots = []
+    for o in objs:
+        kv = {}
+        for p in _split_top(o):
+            mk = re.match(r"\s*(\w+)\s*:(.*)", p, re.S)
+            if mk:
+                kv[mk.group(1)] = mk.group(2).strip()
+        t = r.num(kv.get("from", ""))
+        a = r.cam(kv.get("a", ""))
+        b = r.cam(kv["b"]) if "b" in kv else a
+        if t is None or a is None or b is None:
+            bad.append(f"FAIL ricks3 camera: cannot read the shot `{o.strip()[:70]}`: write `from` as a number, T.x or a word time, and the cameras with cam(x, y, z, lx, ly, lz) or V(...) numbers")
+            continue
+        shots.append((t, kv.get("ease", '"io"').strip("\"' "), a, b))
+    shots.sort(key=lambda x: x[0])
+    rows = []
+    for i, (t, ez, a, b) in enumerate(shots):
+        d = max((shots[i + 1][0] if i + 1 < len(shots) else total) - t, 0.05)
+        dp = sum((a[q] - b[q]) ** 2 for q in range(3)) ** .5
+        dl = sum((a[q] - b[q]) ** 2 for q in range(3, 6)) ** .5
+        rows.append((t, ez, dp / d, dl / d, a, b))
+    return rows, bad
+
+
+def ricks3_camera(r: _R3, total: float) -> list[str]:
+    """B67 / B69 as amended for ricks3 (ian 2026-12-01, an ACTIVE but smooth camera): at least 70 % of the shots move (0.06 m/s or more), none above 0.9 m/s,
+    at least 2 kinds of easing among the moving shots, and the last shot ends on the first shot's framing (the loop)."""
+    rows, out = ricks3_shots(r, total)
+    if not rows:
+        return out
+    moving = [x for x in rows if max(x[2], x[3]) >= 0.06]
+    if len(moving) * 100 < 70 * len(rows):
+        out.append(f"FAIL camera (B67, ricks3): {len(moving)} of {len(rows)} shots move, at least 70 % must (an active camera, 0.06 m/s or more)")
+    fast = [f"{x[0]:.1f}s ({max(x[2], x[3]):.2f} m/s)" for x in rows if max(x[2], x[3]) > 0.9]
+    if fast:
+        out.append(f"FAIL camera (B67): too fast at {', '.join(fast[:6])}: at most 0.9 m/s")
+    kinds = {x[1] for x in moving}
+    if len(kinds) < 2:
+        out.append(f"FAIL camera (B69): the moving shots use {len(kinds)} kind of easing ({', '.join(sorted(kinds)) or 'none'}); use at least 2 of io, lin, out, in")
+    first, last = rows[0][4], rows[-1][5]
+    if max(abs(first[q] - last[q]) for q in range(6)) > 0.05:
+        out.append("FAIL loop (B41, B29): the last shot does not end on the first shot's framing (camera and look-at within 5 cm): the picture must close the loop")
+    return out
+
+
+def ricks3_walks(r: _R3) -> list[str]:
+    """B64 / B84: every `{ t, walk: [x, z], dur }` beat of the cast moves at most 1.1 m/s (act.ts throws at render with the same numbers)"""
+    out, at = [], {}
+    for m in re.finditer(r"\{\s*name:\s*\"(\w+)\"[^{}]*?\bat:\s*\[\s*([-0-9.]+)\s*,\s*([-0-9.]+)\s*\]", r.src):
+        at[m.group(1)] = (float(m.group(2)), float(m.group(3)))
+    tr = re.search(r"\btracks\s*:\s*Record<[^>]*>\s*=\s*\{", r.src)
+    if not tr:
+        return out
+    block = r.src[tr.end() - 1:_balanced(r.src, tr.end() - 1, "{", "}")]
+    for mm in re.finditer(r"^\s{2}(\w+):\s*\[", block, re.M):
+        name, pos = mm.group(1), at.get(mm.group(1))
+        seg = block[mm.end() - 1:_balanced(block, mm.end() - 1, "[", "]")]
+        walks = [(r.num(w.group(1)), w.group(2), w.group(3)) for w in re.finditer(r"\{\s*t:\s*([^,]+?),\s*walk:\s*\[([^\]]*)\]\s*,\s*dur:\s*([^}]+?)\s*\}", seg)]
+        walks.sort(key=lambda x: (x[0] is None, x[0] or 0))
+        for t, xz, dur in walks:
+            to, d = [r.num(v) for v in xz.split(",")], r.num(dur)
+            if pos is None or t is None or d is None or None in to or len(to) != 2:
+                out.append(f"FAIL walk (B64): cannot read a walk of {name} (`{xz.strip()}`, dur `{dur.strip()}`): give the member an `at: [x, z]` and write the walk with numbers")
+                continue
+            dist = ((to[0] - pos[0]) ** 2 + (to[1] - pos[1]) ** 2) ** .5
+            if d <= 0 or dist / d > RICKS3_WALK_MAX + 1e-9:
+                out.append(f"FAIL walk (B64): a walk of {dist / d if d > 0 else 99:.2f} m/s at {t:.1f} s ({name}) is faster than the gait allows ({RICKS3_WALK_MAX} m/s; the render throws): give it {dist / RICKS3_WALK_MAX:.1f} s or shorten the distance")
+            pos = (to[0], to[1])
+    return out
+
+
+def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
+    """every ricks3 check of pack_check; [] means nothing to refuse"""
+    src = "\n".join(f.read_text(encoding="utf-8") for f in sorted(folder.iterdir()) if f.suffix in (".ts", ".tsx") and f.name != "sfx.ts")
+    try:
+        words = json.loads((folder / "words.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        words = []
+    if total is None:
+        try:
+            total = sum(b.get("dur", 0) for b in json.loads((folder / "story.json").read_text(encoding="utf-8")).get("beats", []))
+        except (OSError, ValueError):
+            total = 60.0
+    r = _R3(src, words)
+    return ricks3_camera(r, total) + ricks3_walks(r)
+
+
+def is_ricks3(folder: Path) -> bool:
+    return any("ricks3/" in f.read_text(encoding="utf-8") for f in folder.iterdir() if f.suffix in (".ts", ".tsx"))
+
+
 def check(folder: Path) -> list[str]:
     out = []
     need = [f for f in ("index.tsx", "story.json", "meta.json") if not (folder / f).exists()]
@@ -91,7 +300,7 @@ def check(folder: Path) -> list[str]:
         return [f"FAIL missing file(s): {', '.join(need)}"]
     idx = (folder / "index.tsx").read_text(encoding="utf-8")
     src = {f.name: f.read_text(encoding="utf-8") for f in folder.iterdir() if f.suffix in (".ts", ".tsx")}
-    if len(idx.encode()) < STUB_BYTES:
+    if len(idx.encode()) < STUB_BYTES and not (folder / "cast.ts").exists():
         out.append(f"FAIL index.tsx is {len(idx.encode())} bytes: a stub that draws no scene (real ones are 7 to 31 KB). Draw the set, the hero and the parts of every beat like the example.")
     try:
         look = json.loads((folder / "story.json").read_text(encoding="utf-8")).get("look")
@@ -121,7 +330,7 @@ def check(folder: Path) -> list[str]:
     if story.get("look") != "ricks" and (len(beats) < 2 or beats[1].get("kind") != "sting" or not re.search(r"intip yuk", beats[1].get("text", ""), re.I)):
         out.append("FAIL story.json: the SECOND beat must be kind \"sting\" with the text \"Intip yuk!\" (B16 must 1), right after the hook")
     if look == "ricks":
-        out += ricks_camera(idx) + ricks_walks(idx)
+        out += ricks3_lines(folder) if is_ricks3(folder) else ricks_camera(idx) + ricks_walks(idx)
     if not beats or beats[-1].get("kind") != "outro":
         out.append("FAIL story.json: the LAST beat must be kind \"outro\", the loop-back ending (B16 must 2)")
     for b in beats:

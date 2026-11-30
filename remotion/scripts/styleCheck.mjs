@@ -8,6 +8,7 @@
 // ending, the consistent object style and animation; it is never a flag), INFO, RENDER (needs a render) or HUMAN (ian's eye).
 // Exit code 1 if anything is FLAG or FAIL. The motion language and the colour rule are in src/motionLanguage.ts.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +26,9 @@ const storyFile = path.join(dir, "story.json");
 if (!existsSync(storyFile)) { console.error(`no story at videos/${slug}/story.json`); process.exit(2); }
 const story = JSON.parse(readFileSync(storyFile, "utf8"));
 
+// ian, 2026-12-01: ricks3 (src/ricks3, flat Person billboards) is THE ricks look; videos before that use the old kit (src/ricks/kit). Every ricks check branches on which kit the video imports.
+const usesRicks3 = (d) => { try { return readdirSync(d).some((f) => /\.tsx?$/.test(f) && /ricks3\//.test(readFileSync(path.join(d, f), "utf8"))); } catch { return false; } };
+const isRicks3 = story.look === "ricks" && usesRicks3(dir);
 const out = [];
 const add = (level, what) => out.push({ level, what });
 const words = (s) => (s || "").trim().split(/\s+/).filter(Boolean).length;
@@ -88,16 +92,16 @@ async function b48() {
   const myNames = namesOf(narr(dir));
   const nameClash = [...myNames].map((n) => ({ n, v: others.filter((o) => namesOf(narr(path.join(vroot, o.name))).has(n)) })).filter((x) => x.v.length);
   add(!myNames.size ? "INFO" : nameClash.length ? "FAIL" : "PASS", `B46 i/k: the people's names (${[...myNames].join(", ") || "none"}): ${nameClash.length ? `REUSED from the recent videos: ${nameClash.map((x) => `${x.n} (${list(x.v)})`).join("; ")}` : "none was used by the recent videos"}`);
-  const OUTFIT_KEYS = ["shirt", "pattern", "hair", "hairColor", "hat", "hatColor", "mustache", "beard", "glasses", "body", "nose", "blush", "brows", "freckles", "mole", "wrinkles", "eyebags", "goatee", "eyes", "garment", "scarf", "belt", "tie", "badge", "pocket", "lashes", "lips"];
-  const FACE_KEYS = ["hair", "hairColor", "mustache", "beard", "glasses", "nose", "blush", "brows", "freckles", "mole", "wrinkles", "eyebags", "goatee", "eyes", "lashes", "lips"];
+  const OUTFIT_KEYS = ["headAspect", "scarf", "skin", "shirt2", "pants", "build", "shirt", "pattern", "hair", "hairColor", "hat", "hatColor", "mustache", "beard", "glasses", "body", "nose", "blush", "brows", "freckles", "mole", "wrinkles", "eyebags", "goatee", "eyes", "garment", "scarf", "belt", "tie", "badge", "pocket", "lashes", "lips"];
+  const FACE_KEYS = ["headAspect", "hat", "hatColor", "hair", "hairColor", "mustache", "beard", "glasses", "nose", "blush", "brows", "freckles", "mole", "wrinkles", "eyebags", "goatee", "eyes", "lashes", "lips"];
   const outfitsOf = (d) => { const src = readdirSync(d).filter((f) => /\.tsx?$/.test(f)).map((f) => readFileSync(path.join(d, f), "utf8")).join("\n");
-    return [...src.matchAll(/(?:const|let)\s+([A-Z_0-9]+)\s*:\s*Outfit\s*=\s*\{([^}]*)\}/g)].map((m) => ({ id: m[1], o: Object.fromEntries(OUTFIT_KEYS.map((k) => { const v = new RegExp(`\\b${k}\\s*:\\s*("[^"]*"|true|false)`).exec(m[2]); return [k, v ? v[1].replace(/"/g, "") : ""]; })) })); };
+    return [...src.matchAll(/(?:const|let)\s+([A-Z_0-9]+)\s*:\s*(?:Outfit|Person)\s*=\s*\{([^}]*)\}/g)].map((m) => ({ id: m[1], o: Object.fromEntries(OUTFIT_KEYS.map((k) => { const v = new RegExp(`\\b${k}\\s*:\\s*("[^"]*"|true|false|-?[0-9.]+)`).exec(m[2]); return [k, v ? v[1].replace(/"/g, "") : ""]; })) })); };
   const differ = (a, b, keys = OUTFIT_KEYS) => keys.filter((k) => (a[k] || "") !== (b[k] || "")).length;
   const mineO = outfitsOf(dir);
   if (story.look === "ricks") {   // B82: the samples are not to be copied, and the cast is not all old men with glasses and moustaches
     const SAMPLE_NAMES = ["Darto", "Tono", "Karti", "Udin", "Dewi", "Jaka"], used = SAMPLE_NAMES.filter((n) => myNames.has(n));
     const oldish = mineO.filter((x) => x.o.glasses === "true" || x.o.mustache === "true" || x.o.beard === "true" || x.o.goatee === "true" || x.o.wrinkles === "true");
-    add(used.length || (mineO.length >= 3 && oldish.length * 2 > mineO.length) ? "FLAG" : "PASS", `B82: the cast is mixed, no sample name${used.length ? `; SAMPLE NAME(S): ${used.join(", ")}` : ""}${mineO.length >= 3 && oldish.length * 2 > mineO.length ? `; ${oldish.length} of ${mineO.length} people have glasses, a moustache, a beard or wrinkles: mix the ages and the faces` : ""}`);
+    add(used.length || (mineO.length >= 3 && oldish.length > Math.floor(mineO.length / 5)) ? "FLAG" : "PASS", `B82: the cast is mixed, no sample name${used.length ? `; SAMPLE NAME(S): ${used.join(", ")}` : ""}${mineO.length >= 3 && oldish.length > Math.floor(mineO.length / 5) ? `; ${oldish.length} of ${mineO.length} people have glasses, a moustache, a beard or wrinkles (at most 1 person in 5): mix the ages and the faces` : ""}`);
   }
   if (mineO.length) {
     const bad = [];
@@ -118,7 +122,13 @@ async function b48() {
   const kindHit = KINDS.filter((k) => new RegExp(`\\b${k}s?\\b`).test(mineS)).map((k) => ({ k, v: others.filter((o) => new RegExp(`\\b${k}s?\\b`).test(srcOf(path.join(vroot, o.name)))) })).filter((x) => x.v.length);
   add(kindHit.length ? "FLAG" : "PASS", `B42: prop kinds (word list) ${kindHit.length ? `also in the recent videos: ${kindHit.map((x) => `${x.k} (${x.v.length}: ${x.v.slice(0, 2).map((o) => o.name.slice(0, 12)).join(", ")})`).join("; ")}; drop or replace each, a look-alike counts` : "none is in the recent videos"}`);
   // ian, 2026-11-25 (B62 a, amended by B65): cuts do the variety but a flat locked camera reads as 2D; slow steady moves with parallax, never fast.
-  if (story.look === "ricks") {
+  if (isRicks3) {
+    const py = [path.join(ROOT, "..", ".venv", "Scripts", "python.exe"), path.join(ROOT, "..", ".venv", "bin", "python"), "python"].find((x) => x === "python" || existsSync(x));
+    const r = spawnSync(py, ["-I", "-c", "import sys,json;sys.path.insert(0,sys.argv[1]);from klipian.pack_check import ricks3_lines;from pathlib import Path;print(json.dumps(ricks3_lines(Path(sys.argv[2]))))", path.join(ROOT, ".."), dir], { encoding: "utf8" });
+    let lines = null; try { lines = JSON.parse(r.stdout.trim().split("\n").pop()); } catch { /* python missing */ }
+    if (lines === null) add("INFO", "ricks3 camera and walks: python was not found, run `python -m klipian.pack_check <folder>` (B64, B67, B69)");
+    else add(lines.length ? "FAIL" : "PASS", `B64, B67, B69 (ricks3 shot list and walk beats, klipian/pack_check.py): the camera is active (70 % of the shots move), none above 0.9 m/s, 2 or more easings, the last shot closes the loop; every walk at most 1.1 m/s${lines.length ? `; ${lines.join(" | ")}` : ""}`);
+  } else if (story.look === "ricks") {
     const OB = 9, srcI = existsSync(path.join(dir, "index.tsx")) ? readFileSync(path.join(dir, "index.tsx"), "utf8") : "";
     const num = (txt) => { try { return new Function("OB", `return [${txt}]`)(OB); } catch { return null; } };
     const shots = [...srcI.matchAll(/\{\s*from:\s*([0-9.]+),\s*a:\s*C\(([^)]*)\),\s*b:\s*C\(([^)]*)\)/g)].map((m) => { const tail = srcI.slice(m.index, srcI.indexOf("}", m.index + m[0].length) + 1), ez = (/\bez:\s*["'](\w+)["']/.exec(tail) ?? [])[1] ?? (/\blin:\s*true/.test(tail) ? "lin" : undefined); return { from: +m[1], a: num(m[2]), b: num(m[3]), ez }; }).filter((x) => x.a && x.b);
@@ -139,7 +149,7 @@ async function b48() {
       add(bad.length ? "FAIL" : "PASS", `B67 a: the camera: ${rows.length} shots, ${still.length} locked, ${rows.length - still.length} moving (longest run ${maxRun}), ${orbits.length} orbits, ${rolls.length} with roll, ${snaps.length} snaps, easings: ${[...new Set(rows.filter((r) => !r.still).map((r) => r.ez))].join("/")}, none above 0.9 m/s (snap 2.5)${bad.length ? `; ${bad.join("; ")}` : ""}`);
     }
   }
-  if (story.look === "ricks" && existsSync(path.join(dir, "index.tsx"))) {   // B64: a walk faster than the gait makes withGait throw at render
+  if (story.look === "ricks" && !isRicks3 && existsSync(path.join(dir, "index.tsx"))) {   // B64: a walk faster than the gait makes withGait throw at render
     const src = readFileSync(path.join(dir, "index.tsx"), "utf8"), LIM = { walk: 1.1, jog: 2.6 }, bad = [];
     for (const m of src.matchAll(/withGait\(\s*\{([\s\S]*?)\}\s*,\s*["'](walk|jog)["']/g)) {
       const g = /\bgo\(([^)]*)\)/.exec(m[1]), n = g ? g[1].split(",").map(Number) : [];
@@ -255,7 +265,7 @@ add("INFO", `marks in the video: ${used.map((n) => { const row = DICTIONARY.find
 
 // 10. the new assets: at most three (a human count; the registry is the library)
 add("HUMAN", "B56: a body part is a whole part (hand: palm, thumb, four fingers with joints and nails, wrist), real proportions, a sensible pose; fill its silhouette flat at 200 px for frame 0 and the main beats, open a 2x close-up of the part, and say you did");
-add("HUMAN", "B58: ricks look: a person who is not acting stands completely still (breath 0); sellers stand behind their cart or table (occlude); no shot crops the hero or seller at an edge; props are rounded, textured and made of many parts, compared with real RicksClips3000 frames; open a still of every beat");
+add("HUMAN", isRicks3 ? "B58 (ricks3): nobody sways or bounces without an acted beat (a blink, a rare glance and a small weight shift come from the kit and are fine); sellers stand behind their counter; no shot crops the hero at an edge except while the voice names an object; props are rounded, textured and made of several parts; open a still of every beat and compare with the RicksClips3000 frames; run node scripts/ricks3KitCheck.mts and node scripts/ricks3Frame.mjs" : "B58: ricks look: a person who is not acting stands completely still (breath 0); sellers stand behind their cart or table (occlude); no shot crops the hero or seller at an edge; props are rounded, textured and made of many parts, compared with real RicksClips3000 frames")
 add("HUMAN", "at most three new loose supporting pieces (the hero and its own set are not counted, B27.15); say which pieces are new and which were reused");
 
 // 10b. the set (B27.15): the video stands in its OWN set, declared in videos/<slug>/set.json. Drawing the set of another video, or naming a kind that another video
@@ -319,11 +329,14 @@ const isoCalls = /\b(block|extrudeXZ|extrudeAnyXZ|cylinder|planeXZ|planeYZ)\s*\(
 const isoOk = isoKit.length >= 2 || isoCalls;
 if (look === "2d") add(isoKit.length === 0 && !isoCalls ? "PASS" : "FAIL", `must 3 (e): look "2d" is a flat drawing, no iso projection (${isoKit.length || isoCalls ? `iso helpers used: ${isoKit.join(", ")}${isoCalls ? " iso.ts geometry" : ""}` : "no iso helpers"})`);
 else if (look === "text") add("INFO", 'must 3 (e): look "text": kinetic numbers and words in boxes, no iso geometry needed');
+else if (look === "ricks" && isRicks3) add(/ricks3\/Scene/.test(sources) && /\bRicksScene\b/.test(sources) && /\bmakeCast\b/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "ricks" (ricks3) uses the ricks3 kit (RicksScene for the set, the camera and the post pass; makeCast for the cast, B46)');
 else if (look === "ricks") add(/ricks\/kit/.test(sources) && /\bRicksPost\b/.test(sources) && /\bStickHero\b/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "ricks" uses the ricks kit (RicksPost for DOF + bloom + the sharp cast, StickHero for the cast, B46)');
 else add(isoOk ? "PASS" : "FAIL", `must 3 (e): the set and the hero are drawn in the iso kit (${isoOk ? `${isoKit.length} Iso* component(s)${isoCalls ? ", iso.ts geometry" : ""}` : `${isoKit.length} Iso* component(s) and no iso.ts geometry: a flat side view is not the kit; build the asset from src/iso.ts block/extrude/cylinder and reuse src/design components`})`);
 
 // must 3 (f): the channel's text format: kicker + headline at the top (TopText), the bottom caption with the spoken word yellow (CaptionLayer), no black top banner box.
-const textMiss = look === "ricks"      // B46: the ricks look has its own text: one word at a time (WordCaption) and number pills, no TopText
+const textMiss = look === "ricks" && isRicks3
+  ? [!/\bCaptions\b/.test(allSrc) && "Captions (ricks3: 1 to 3 bold words at a time, B46)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean)
+  : look === "ricks"      // B46: the ricks look has its own text: one word at a time (WordCaption) and number pills, no TopText
   ? [!/\bWordCaption\b/.test(allSrc) && "WordCaption (one word at a time, B46)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean)
   : [!/\bTopText\b/.test(allSrc) && "TopText (kicker + headline)", !/\bCaptionLayer\b/.test(allSrc) && "CaptionLayer (bottom caption, spoken word yellow)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean);
 add(textMiss.length === 0 ? "PASS" : "FAIL", `must 3 (f): the channel's text format (${textMiss.length ? `missing or wrong: ${textMiss.join("; ")}` : "TopText + CaptionLayer, no banner box"})`);

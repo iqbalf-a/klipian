@@ -249,12 +249,14 @@ class RoundTrip(unittest.TestCase):
         for look in motion_pack.EXAMPLES:                                 # the small pack: no src code, the example of the look, far smaller
             with zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "l.zip", look, lite=True)) as z:
                 names = z.namelist()
-                self.assertTrue(sum(i.file_size for i in z.infolist()) < sizes[look] // 2, look)
+                self.assertTrue(sum(i.file_size for i in z.infolist()) < (sizes[look] if look == "ricks" else sizes[look] // 2), look)   # ricks: the small pack still carries the ricks3 kit to read (2026-12-01)
             for need in ("HOW-TO.md", "DESIGN-lite.md", "design-api.md"):
                 self.assertIn(need, names)
-            self.assertFalse([n for n in names if n.startswith("src/")])          # no code: the brief carries the catalogue
+            self.assertFalse([n for n in names if n.startswith("src/") and not (look == "ricks" and n.startswith("src/") )])          # no code: the brief carries the catalogue (look ricks: src/ricks3 and what it imports, to read)
+            if look == "ricks":
+                self.assertTrue([n for n in names if n.startswith("src/ricks3/")] and "examples/ricks/penjual-es-balok-yang-mengubur/cast.ts" in names)
             self.assertEqual({n.split("/")[1] for n in names if n.startswith("examples/")}, {look})
-            self.assertEqual(len({n.split("/")[2] for n in names if n.startswith("examples/")}), 2, look)      # two samples per look
+            self.assertEqual(len({n.split("/")[2] for n in names if n.startswith("examples/")}), 1 if look == "ricks" else 2, look)      # two samples per look (ricks: one, on the ricks3 kit)
             self.assertFalse([n for n in names if n.endswith("TREATMENT.md")])
             self.assertEqual(look == "2d", "**B75." in zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "d.zip", look, lite=True)).read("DESIGN-lite.md").decode(), look)
         everything = motion_pack.build(Path(tempfile.mkdtemp()) / "all.zip")
