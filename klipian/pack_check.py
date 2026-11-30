@@ -23,6 +23,23 @@ def _nums(txt: str) -> list[float] | None:
         return None
 
 
+GAIT = {"walk": 1.1, "jog": 2.6}                                     # B64: the walk cycle cannot keep up above these (m/s), and withGait throws at render
+
+
+def ricks_walks(idx: str) -> list[str]:
+    """B64: every `withGait({ ... go(a, b, x0, z0, x1, z1) ... }, "walk" | "jog")` moves at most 1.1 m/s walking, 2.6 jogging (the render throws otherwise)."""
+    out = []
+    for m in re.finditer(r"withGait\(\s*\{(.*?)\}\s*,\s*[\"'](walk|jog)[\"']", idx, re.S):
+        g = re.search(r"\bgo\(([^)]*)\)", m.group(1))
+        n = _nums(g.group(1)) if g else None
+        if n and len(n) >= 6 and n[1] > n[0]:
+            v = ((n[4] - n[2]) ** 2 + (n[5] - n[3]) ** 2) ** .5 / (n[1] - n[0])
+            if v > GAIT[m.group(2)]:
+                need = ((n[4] - n[2]) ** 2 + (n[5] - n[3]) ** 2) ** .5 / GAIT[m.group(2)]
+                out.append(f"FAIL walk (B64): a {m.group(2)} of {v:.2f} m/s at {n[0]}s is faster than the gait allows ({GAIT[m.group(2)]} m/s; the render throws): give it at least {need:.1f} s or shorten the distance")
+    return out
+
+
 def ricks_camera(idx: str) -> list[str]:
     """B67 and B69, the way scripts/styleCheck.mjs reads them: shots written K(from, ax,ay,az, lx,ly,lz, dx,dy,dz, [dlx,dly,dlz,] ease) or { from, a: C(..), b: C(..), ez }.
     At least 35 % of the shots locked, no more than 3 moving in a row, nothing above 0.9 m/s (a snap 2.5), no roll, and at least 3 kinds of easing among the moving shots."""
@@ -104,7 +121,7 @@ def check(folder: Path) -> list[str]:
     if story.get("look") != "ricks" and (len(beats) < 2 or beats[1].get("kind") != "sting" or not re.search(r"intip yuk", beats[1].get("text", ""), re.I)):
         out.append("FAIL story.json: the SECOND beat must be kind \"sting\" with the text \"Intip yuk!\" (B16 must 1), right after the hook")
     if look == "ricks":
-        out += ricks_camera(idx)
+        out += ricks_camera(idx) + ricks_walks(idx)
     if not beats or beats[-1].get("kind") != "outro":
         out.append("FAIL story.json: the LAST beat must be kind \"outro\", the loop-back ending (B16 must 2)")
     for b in beats:

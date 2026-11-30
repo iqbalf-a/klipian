@@ -139,6 +139,14 @@ async function b48() {
       add(bad.length ? "FAIL" : "PASS", `B67 a: the camera: ${rows.length} shots, ${still.length} locked, ${rows.length - still.length} moving (longest run ${maxRun}), ${orbits.length} orbits, ${rolls.length} with roll, ${snaps.length} snaps, easings: ${[...new Set(rows.filter((r) => !r.still).map((r) => r.ez))].join("/")}, none above 0.9 m/s (snap 2.5)${bad.length ? `; ${bad.join("; ")}` : ""}`);
     }
   }
+  if (story.look === "ricks" && existsSync(path.join(dir, "index.tsx"))) {   // B64: a walk faster than the gait makes withGait throw at render
+    const src = readFileSync(path.join(dir, "index.tsx"), "utf8"), LIM = { walk: 1.1, jog: 2.6 }, bad = [];
+    for (const m of src.matchAll(/withGait\(\s*\{([\s\S]*?)\}\s*,\s*["'](walk|jog)["']/g)) {
+      const g = /\bgo\(([^)]*)\)/.exec(m[1]), n = g ? g[1].split(",").map(Number) : [];
+      if (n.length >= 6 && n.every(Number.isFinite) && n[1] > n[0]) { const v = Math.hypot(n[4] - n[2], n[5] - n[3]) / (n[1] - n[0]); if (v > LIM[m[2]]) bad.push(`${m[2]} of ${v.toFixed(2)} m/s at ${n[0]} s`); }
+    }
+    add(bad.length ? "FAIL" : "PASS", `B64: every walk and jog is at most 1.1 / 2.6 m/s${bad.length ? `; TOO FAST (the render throws): ${bad.join("; ")}` : ""}`);
+  }
   const themed = others.filter((o) => me.theme && o.theme === me.theme).length, staged = others.filter((o) => me.stage && o.stage === me.stage).length;
   add("INFO", `B48: the colour set "${me.theme || "cream"}" is in ${themed} of the recent videos, the stage "${me.stage || "slab"}" in ${staged}; pick the least used (the brief asks not to repeat the one of the video before: ${others[0]?.name ?? "none"} used "${others[0]?.theme || "cream"}" and "${others[0]?.stage || "slab"}")`);
   add("HUMAN", "B48: icon, texture, font treatment, hero, backdrop and every prop are also not in the recent videos (grep their index.tsx and set.json)");
