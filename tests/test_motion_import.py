@@ -254,7 +254,7 @@ class RoundTrip(unittest.TestCase):
                 self.assertIn(need, names)
             self.assertFalse([n for n in names if n.startswith("src/") and not (look == "ricks" and n.startswith("src/") )])          # no code: the brief carries the catalogue (look ricks: src/ricks3 and what it imports, to read)
             if look == "ricks":
-                self.assertTrue([n for n in names if n.startswith("src/ricks3/")] and "examples/ricks/penjual-es-balok-yang-mengubur/cast.ts" in names)
+                self.assertTrue([n for n in names if n.startswith("src/ricks3/")] and "examples/ricks/telur-baru-dibeli-kok-malah-di/cast.ts" in names)
             self.assertEqual({n.split("/")[1] for n in names if n.startswith("examples/")}, {look})
             self.assertEqual(len({n.split("/")[2] for n in names if n.startswith("examples/")}), 1 if look == "ricks" else 2, look)      # two samples per look (ricks: one, on the ricks3 kit)
             self.assertFalse([n for n in names if n.endswith("TREATMENT.md")])
