@@ -7,12 +7,12 @@
   "Telur Segar Susah Dikupas? Ini Hasil Ujinya",
   "36 Telur Dikupas, Umur Telur Bukan Jawabannya"
  ],
- "duration": 100.0,
+ "duration": 93.56000000000002,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 5.49,
+   "dur": 5.16,
    "narration": "Dapur uji coba ini merebus tiga puluh enam telur, lalu mengupas semuanya.",
    "text": "36 telur, dikupas semua",
    "scene": {
@@ -30,7 +30,7 @@
   {
    "id": "setup",
    "kind": "normal",
-   "dur": 10.07,
+   "dur": 10.16,
    "narration": "Seorang juru masak di sana kesal. Tiap telur rebus dikupas, putihnya ikut sobek dan permukaannya bolong-bolong, padahal telur untuk hiasan harus mulus.",
    "text": "Putihnya ikut sobek",
    "scene": {
@@ -48,7 +48,7 @@
   {
    "id": "pepatah",
    "kind": "normal",
-   "dur": 7.32,
+   "dur": 7.1,
    "narration": "Kata pepatah dapur, \"Telur segar lebih susah dikupas.\" Benar, atau cuma dongeng? Dia memutuskan menguji sendiri.",
    "text": "Benar atau dongeng?",
    "scene": {
@@ -66,7 +66,7 @@
   {
    "id": "teori",
    "kind": "normal",
-   "dur": 12.81,
+   "dur": 11.7,
    "narration": "Teorinya begini. Telur segar menyimpan gas karbon dioksida. Makin lama disimpan, gas itu keluar lewat kulit, putihnya makin basa, dan proteinnya saling mengikat, bukan menempel ke selaput kulit.",
    "text": "Teorinya: gas CO2 hilang",
    "scene": {
@@ -84,7 +84,7 @@
   {
    "id": "uji",
    "kind": "normal",
-   "dur": 10.98,
+   "dur": 8.46,
    "narration": "Delapan belas telur segar. Delapan belas telur berumur sebulan. Semua direbus dengan cara yang sama, mulai dari air dingin, lalu dikupas satu per satu.",
    "text": "18 segar, 18 sebulan",
    "scene": {
@@ -102,7 +102,7 @@
   {
    "id": "hasil",
    "kind": "normal",
-   "dur": 5.95,
+   "dur": 6.68,
    "narration": "Telur segar? Banyak yang susah dikupas. Beberapa bahkan mustahil. Pepatah itu kelihatannya menang.",
    "text": "Ada yang mustahil",
    "scene": {
@@ -120,7 +120,7 @@
   {
    "id": "tikung",
    "kind": "normal",
-   "dur": 8.24,
+   "dur": 8.34,
    "narration": "Tapi sang juru masak mengernyit. Dia bergumam, \"Telur lama juga ada yang bandel.\" Berarti, umur telur bukan jawabannya.",
    "text": "Telur lama juga bandel",
    "scene": {
@@ -138,7 +138,7 @@
   {
    "id": "lima",
    "kind": "normal",
-   "dur": 10.98,
+   "dur": 12.1,
    "narration": "Dia ganti arah. Bukan telurnya, tapi cara memasaknya. Lima cara, masing-masing sepuluh telur: dari air dingin, air sudah mendidih, kukus, panci presto, dan oven.",
    "text": "Lima cara, sepuluh telur",
    "scene": {
@@ -156,7 +156,7 @@
   {
    "id": "kunci",
    "kind": "result",
-   "dur": 8.69,
+   "dur": 8.06,
    "narration": "Dua cara menang. Telur langsung masuk air mendidih, atau uap panas. Sembilan dari sepuluh telur terkelupas mulus, putihnya licin.",
    "text": "Langsung ke air panas",
    "scene": {
@@ -174,7 +174,7 @@
   {
    "id": "sains",
    "kind": "normal",
-   "dur": 11.44,
+   "dur": 8.84,
    "narration": "Alasannya, panas mendadak mengeraskan protein terluar putih telur sebelum sempat lengket ke selaput di bawah kulit. Dimasak pelan dari dingin, protein itu sempat menempel dulu.",
    "text": "Protein luar mengeras dulu",
    "scene": {
@@ -192,7 +192,7 @@
   {
    "id": "tutup",
    "kind": "normal",
-   "dur": 7.33,
+   "dur": 6.26,
    "narration": "Cara dingin-pelan dan oven cuma dapat nilai C. Sang juru masak mencatatnya, lalu merebus telur berikutnya.",
    "text": "Cara masak menentukan",
    "scene": {
