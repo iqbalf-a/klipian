@@ -1,0 +1,301 @@
+{
+ "bible": 1,
+ "look": "ricks",
+ "question": "Telur baru dibeli, kok malah disimpan dulu sebelum direbus?",
+ "titles": [
+  "Dapur Uji Coba Rebus 36 Telur, Hasilnya Tak Terduga",
+  "Telur Segar Susah Dikupas? Ini Hasil Ujinya",
+  "36 Telur Dikupas, Umur Telur Bukan Jawabannya"
+ ],
+ "duration": 100.0,
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 5.49,
+   "narration": "Dapur uji coba ini merebus tiga puluh enam telur, lalu mengupas semuanya.",
+   "text": "36 telur, dikupas semua",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "36 telur, dikupas semua",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "setup",
+   "kind": "normal",
+   "dur": 10.07,
+   "narration": "Seorang juru masak di sana kesal. Tiap telur rebus dikupas, putihnya ikut sobek dan permukaannya bolong-bolong, padahal telur untuk hiasan harus mulus.",
+   "text": "Putihnya ikut sobek",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Putihnya ikut sobek",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "pepatah",
+   "kind": "normal",
+   "dur": 7.32,
+   "narration": "Kata pepatah dapur, \"Telur segar lebih susah dikupas.\" Benar, atau cuma dongeng? Dia memutuskan menguji sendiri.",
+   "text": "Benar atau dongeng?",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Benar atau dongeng?",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "teori",
+   "kind": "normal",
+   "dur": 12.81,
+   "narration": "Teorinya begini. Telur segar menyimpan gas karbon dioksida. Makin lama disimpan, gas itu keluar lewat kulit, putihnya makin basa, dan proteinnya saling mengikat, bukan menempel ke selaput kulit.",
+   "text": "Teorinya: gas CO2 hilang",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Teorinya: gas CO2 hilang",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "uji",
+   "kind": "normal",
+   "dur": 10.98,
+   "narration": "Delapan belas telur segar. Delapan belas telur berumur sebulan. Semua direbus dengan cara yang sama, mulai dari air dingin, lalu dikupas satu per satu.",
+   "text": "18 segar, 18 sebulan",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "18 segar, 18 sebulan",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "hasil",
+   "kind": "normal",
+   "dur": 5.95,
+   "narration": "Telur segar? Banyak yang susah dikupas. Beberapa bahkan mustahil. Pepatah itu kelihatannya menang.",
+   "text": "Ada yang mustahil",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Ada yang mustahil",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tikung",
+   "kind": "normal",
+   "dur": 8.24,
+   "narration": "Tapi sang juru masak mengernyit. Dia bergumam, \"Telur lama juga ada yang bandel.\" Berarti, umur telur bukan jawabannya.",
+   "text": "Telur lama juga bandel",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Telur lama juga bandel",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "lima",
+   "kind": "normal",
+   "dur": 10.98,
+   "narration": "Dia ganti arah. Bukan telurnya, tapi cara memasaknya. Lima cara, masing-masing sepuluh telur: dari air dingin, air sudah mendidih, kukus, panci presto, dan oven.",
+   "text": "Lima cara, sepuluh telur",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Lima cara, sepuluh telur",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "kunci",
+   "kind": "result",
+   "dur": 8.69,
+   "narration": "Dua cara menang. Telur langsung masuk air mendidih, atau uap panas. Sembilan dari sepuluh telur terkelupas mulus, putihnya licin.",
+   "text": "Langsung ke air panas",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Langsung ke air panas",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "sains",
+   "kind": "normal",
+   "dur": 11.44,
+   "narration": "Alasannya, panas mendadak mengeraskan protein terluar putih telur sebelum sempat lengket ke selaput di bawah kulit. Dimasak pelan dari dingin, protein itu sempat menempel dulu.",
+   "text": "Protein luar mengeras dulu",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Protein luar mengeras dulu",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tutup",
+   "kind": "normal",
+   "dur": 7.33,
+   "narration": "Cara dingin-pelan dan oven cuma dapat nilai C. Sang juru masak mencatatnya, lalu merebus telur berikutnya.",
+   "text": "Cara masak menentukan",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Cara masak menentukan",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 0.7,
+   "narration": "",
+   "text": "36 telur, dikupas semua",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "36 telur, dikupas semua",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  }
+ ],
+ "theme": "cream",
+ "stage": "steps",
+ "captions": true,
+ "music": {
+  "track": "bed-wonder",
+  "level": 0.8
+ },
+ "claims": [
+  {
+   "text": "Dapur uji coba America's Test Kitchen merebus 18 telur segar dan 18 telur berumur sebulan dengan cara yang sama, lalu mengupas semuanya; banyak telur segar sulit dikupas dan beberapa mustahil, tetapi sebagian telur yang lebih tua juga cukup sulit.",
+   "beats": [
+    "hook",
+    "uji",
+    "hasil",
+    "tikung"
+   ],
+   "sources": [
+    "https://www.americastestkitchen.com/articles/168-easy-peel-hard-cooked-eggs"
+   ]
+  },
+  {
+   "text": "Teori di balik pepatah: karbon dioksida terlarut menghilang seiring umur telur, putih makin basa, dan protein putih saling berikatan, bukan pada selaput di bawah kulit; artikel itu sendiri menyebutnya \"teorinya\".",
+   "beats": [
+    "pepatah",
+    "teori"
+   ],
+   "sources": [
+    "https://www.americastestkitchen.com/articles/168-easy-peel-hard-cooked-eggs"
+   ]
+  },
+  {
+   "text": "Dari lima cara memasak (masing-masing sepuluh telur), merebus dalam air yang sudah mendidih dan mengukus mendapat nilai A, sembilan dari sepuluh telur terkelupas mulus; cara dingin-pelan dan oven mendapat nilai C; panci presto nilai B.",
+   "beats": [
+    "lima",
+    "kunci",
+    "tutup"
+   ],
+   "sources": [
+    "https://www.americastestkitchen.com/articles/168-easy-peel-hard-cooked-eggs"
+   ]
+  },
+  {
+   "text": "Panas mendadak mengeraskan protein terluar putih telur sehingga kurang mampu berikatan dengan selaput, dan putih menyusut menjauh dari selaput; pada pemasakan lambat protein sempat berikatan dengan selaput lebih dulu.",
+   "beats": [
+    "sains"
+   ],
+   "sources": [
+    "https://www.americastestkitchen.com/articles/168-easy-peel-hard-cooked-eggs"
+   ]
+  },
+  {
+   "text": "Selaput di antara kulit dan putih telur, bukan kulitnya, penyebab telur sulit dikupas; telur rebus yang dikupas buruk meninggalkan permukaan putih yang bolong.",
+   "beats": [
+    "setup"
+   ],
+   "sources": [
+    "https://www.americastestkitchen.com/articles/168-easy-peel-hard-cooked-eggs"
+   ]
+  }
+ ],
+ "post": {
+  "description": "Sebuah dapur uji coba merebus tiga puluh enam telur untuk membuktikan pepatah dapur bahwa telur segar lebih susah dikupas. Hasilnya: telur segar memang sering bandel, tetapi telur sebulan juga ada yang bandel; yang paling menentukan ternyata cara memasaknya, yaitu langsung ke air mendidih atau uap panas. Kisah nyata, bersumber: America's Test Kitchen, Easy-Peel Hard-Cooked Eggs (2 Maret 2016). Ucapan dalam tanda kutip hanyalah ilustrasi.",
+  "hashtags": [
+   "#telurrebus",
+   "#sains",
+   "#fakta",
+   "#sebatangcerita",
+   "#shorts"
+  ]
+ },
+ "thumb": "36 telur dikupas, hasilnya *mengejutkan*",
+ "needs": []
+}
