@@ -459,8 +459,8 @@ Expected: your reply ends with these instructions."""
 def brief_stage(p: dict, opts: dict) -> int | None:
     """Voice first (the option "flow"): stage 1 is the story and the narration text only, stage 2 (once the voice is matched in klipian) builds the picture
     to the voice. None for picture first, where one brief does everything."""
-    if opts.get("maker") == "zip":                                      # another AI outside the repo, ONE brief: ricks has two parts (it waits for the voice kit in between), any other look is one shot
-        return 3 if opts.get("look") == "ricks" else 4
+    if opts.get("maker") == "zip":                                      # another AI outside the repo, ONE brief: two parts (it waits for the voice kit in between); 4 = one shot, only a zip project made before B88 (flow "picture")
+        return 3 if opts.get("flow") == "voice" else 4
     if opts.get("flow") != "voice":
         return None
     return 2 if (p.get("voice") or {}).get("aligned") else 1

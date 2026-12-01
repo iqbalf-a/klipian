@@ -62,8 +62,6 @@ function optionsHTML(opts, id) {
     <label class="ws-field">Look ${sel("look", LOOK_LABELS)}</label>
     <video class="rm-look-img" muted loop autoplay playsinline ${opts.look && opts.look !== "auto" ? `src="/ui/img/looks/${opts.look}.mp4"` : "hidden"}></video>
     <span class="rm-hint">Automatic: Claude Code picks the look from the topic.</span>
-    <label class="ws-field">Order ${sel("flow", FLOW_LABELS)}</label>
-    <span class="rm-hint">Picture first: Claude Code builds the story and the picture, then you add the voice. Voice first: the story text, then the voice, then the picture is built to the voice. Change it only before the voice is made.</span>
     <label class="ws-field">Story ${sel("story", STORY_LABELS)}</label>
     <span class="rm-hint">Story + fact: made-up people, one true fact explained near the end.</span>
     <label class="ws-field">Music ${sel("music", Object.entries(MUSIC_LABELS))}</label>
@@ -82,20 +80,16 @@ document.addEventListener("change", (e) => {
   if (sting) sting.checked = e.target.value !== "ricks";              // ricks has its own channel: no "Intip yuk!" unless ticked again (B46 l)
   const direct = group?.querySelector('[data-opt="direct"]');
   if (direct && e.target.value === "ricks") direct.checked = true;    // ricks always goes straight into the topic
-  const flow = group?.querySelector('[data-opt="flow"]');
-  if (flow && e.target.value === "ricks") flow.value = "voice";       // ricks is built to its voice (B46)
   const img = group?.querySelector(".rm-look-img");
   if (!img) return;
   img.hidden = e.target.value === "auto";
   if (img.hidden) img.pause(); else { img.src = `/ui/img/looks/${e.target.value}.mp4`; img.title = `Sample: ${e.target.selectedOptions[0].text}`; img.play().catch(() => {}); }
 });
 
-// the maker of a new video (its own section of the form, not an option): the zip route is always voice first and shows its steps
+// the maker of a new video (its own section of the form, not an option): the zip route shows its steps (every route is voice first, B88)
 function syncMakerFlow() {
   const form = byId("rmNew");
   const zip = form.querySelector('input[name="rmMaker"]:checked').value === "zip";
-  const flow = form.querySelector('[data-opt="flow"]');
-  if (flow) { if (zip) flow.value = form.querySelector('[data-opt="look"]').value === "ricks" ? "voice" : "picture"; flow.disabled = zip; }
   byId("rmMakerSteps").hidden = !zip;
 }
 document.addEventListener("change", (e) => {
@@ -460,16 +454,6 @@ function zipPackHTML(d) {
   const look = (d.options && d.options.look) || "";
   const packLink = `<a class="btn main" href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}`)}" download="klipian-motion-pack.zip">Download the small pack (zip)</a>`;
   const fullLink = `<a href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}&full=1`)}" download="klipian-motion-pack-full.zip">Full pack</a>`;
-  if (look !== "ricks") return `<div class="rm-zip">
-    <b>The whole route: one message, one zip</b>
-    <ol class="rm-zip-steps">
-      <li><b>One message</b> to the AI (Claude web or any AI that reads a zip): attach the pack ${packLink} and paste the brief (button above). The small pack holds only the look ${esc(look)}, the rules summary and its example, so it costs few tokens (good for a free account). ${fullLink} (all the code, much more tokens) only if the AI cannot work from the small one.</li>
-      <li>The AI replies with <code>&lt;slug&gt;.zip</code>: the story (narration, claims with sources, titles) and the video folder in one file. Download it.</li>
-      <li>In the next step (Story): <b>Import the zip</b>. klipian loads the story, the narration and the claims. Check the claims, then make the storyboard pictures if you want to see them.</li>
-      <li>Make the voice from the Script step (Google AI Studio or another app), import the audio in the Voice step and match it: the beats follow the voice. Then preview and render.</li>
-    </ol>
-    <p class="rm-hint">You paste nothing back into the AI chat. If the AI asks you for the topic, the look or a slug, it did not get the brief: paste the brief again in the same message as the zip. The -create command is not used on this route.</p>
-  </div>`;
   return `<div class="rm-zip">
     <b>The whole route, in one chat with the AI</b>
     <ol class="rm-zip-steps">
@@ -486,7 +470,7 @@ function zipVoiceHTML(d) {
   return `<div class="rm-zip">
     <b>Step 3 of the route: give the AI the voice</b>
     <ol class="rm-zip-steps">
-      <li>Download the voice kit: <a class="btn main" href="${profileUrl(`${API}/voice-kit?id=${encodeURIComponent(d.id)}`)}" download="voice-kit.zip">Download the voice kit (zip)</a> It holds your voice and the story with the time of every beat.</li>
+      <li>Download the voice kit: <a class="btn main" href="${profileUrl(`${API}/voice-kit?id=${encodeURIComponent(d.id)}`)}" download="voice-kit.zip">Download the voice kit (zip)</a> <a class="btn" href="${profileUrl(`${API}/voice-kit?id=${encodeURIComponent(d.id)}&text=1`)}" download="story.voiced.txt">For Gemini: the voice-timed story (txt)</a> It holds your voice and the story with the time of every beat.</li>
       <li>Drop it in the <b>same chat</b> where the AI wrote the narration. Nothing else to paste: its first brief already tells it to build the picture when the kit arrives. A new chat does not know the brief: attach the pack and paste the brief again, then drop the kit.</li>
       <li>The AI replies with <code>&lt;slug&gt;.zip</code>. Download it and import it below.</li>
     </ol>
@@ -500,6 +484,10 @@ function zipImportHTML(d) {
     <p>Import the zip the AI handed back. klipian checks it (the story, the imports, the style rules) before it keeps anything, then loads the story with its narration and claims.</p>
     <div class="rm-actions"><span class="rm-chip" data-state="${esc(folderChip(f.state))}">${esc(folderLabel(f.state))}</span>
       <label class="btn main" for="rmZipFile">${f.state === "loaded" ? "Import the zip again…" : "Import the zip…"}</label><input id="rmZipFile" type="file" accept=".zip,application/zip" hidden></div>
+    <details><summary>The AI cannot make a zip (Gemini)? Paste its reply here</summary>
+      <p class="rm-hint">Paste the whole reply (the <code>=== FILE: … ===</code> blocks). klipian builds the zip itself.</p>
+      <textarea id="rmReplyText" rows="6" style="width:100%" placeholder="=== FILE: slug/story.json ==="></textarea>
+      <div class="rm-actions"><button class="btn main" type="button" data-act="replyImport">Import the reply</button></div></details>
     <div class="rm-result" id="rmTakeResult"></div>
   </div>`;
 }
@@ -550,8 +538,9 @@ async function sendZip(file, force) {
 }
 document.addEventListener("change", (e) => { if (e.target.id === "rmZipFile") uploadZip(e); });
 document.addEventListener("click", async (e) => {
-  const b = e.target.closest && e.target.closest("[data-act=zipFix],[data-act=zipAnyway],[data-act=zipReplace]");
+  const b = e.target.closest && e.target.closest("[data-act=zipFix],[data-act=zipAnyway],[data-act=zipReplace],[data-act=replyImport]");
   if (!b) return;
+  if (b.dataset.act === "replyImport") { const t = (byId("rmReplyText") || {}).value || ""; if (!t.trim() || !CUR) return toast("Paste the AI's reply first."); ZIP_REPLACE = false; return sendZip(new Blob([t], { type: "text/plain" }), false); }
   if (b.dataset.act === "zipReplace") { ZIP_REPLACE = true; return ZIP_PENDING ? sendZip(ZIP_PENDING, false) : toast("Choose the zip again."); }
   if (b.dataset.act === "zipAnyway") return ZIP_PENDING ? sendZip(ZIP_PENDING, true) : toast("Choose the zip again.");
   (await copyText(b._fix || "")) ? toast("Fix message copied: paste it in the AI chat.") : toast("Could not copy.");

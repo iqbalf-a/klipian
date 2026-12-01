@@ -165,6 +165,7 @@ byId("rmHomeTabs").addEventListener("click", (e) => {            // Videos / kli
   if (!b) return;
   const skill = b.dataset.home === "skill";
   byId("rmSkillLink").href = profileUrl("/api/motion/skill");
+  byId("rmSkillLinkGem").href = profileUrl("/api/motion/skill?for=gemini");
   byId("rmSkillLinkGpt").href = profileUrl("/api/motion/skill?for=chatgpt");        // a plain link carries no profile header
   for (const t of byId("rmHomeTabs").children) { const on = t === b; t.setAttribute("aria-selected", String(on)); t.setAttribute("aria-pressed", String(on)); }
   byId("rmSkillPane").hidden = !skill;

@@ -129,17 +129,15 @@ def _lite_design(look: str | None = None) -> str:
     return "\n".join(t[:a] + note + checklist + [""] + extra)
 
 
-FLOW_TWO_PARTS = """You make ONE video for klipian, in ONE conversation with two parts (look ricks: the picture is built to the voice):
+FLOW_TWO_PARTS = """You make ONE video for klipian, in ONE conversation with two parts (every look: the picture is built to the voice, never before it, B88):
 - **Part A (now):** write the story and the narration text, in your reply. Then stop and wait.
 - **Part B (when the person drops `voice-kit.zip`):** build the video to the voice and hand it back as one zip."""
-FLOW_ONE_SHOT = """You make ONE video for klipian, in ONE reply: the whole story (narration of every beat, claims with sources, titles) **and** the video folder, handed back as one zip.
-The voice is NOT your job: the person makes it afterwards in klipian, which fits the beats to it. So write every beat's narration to the length of its seconds."""
 RULE_TWO_PARTS = "In part B its content is the `story.voiced.json` of the voice kit, unchanged."
-RULE_ONE_SHOT = "It is the WHOLE story: klipian reads the narration, the claims with their sources and the titles from it."
+
 
 
 def _flow(look: str | None) -> dict:
-    return {"flow": FLOW_TWO_PARTS, "story_rule": RULE_TWO_PARTS} if look == "ricks" else {"flow": FLOW_ONE_SHOT, "story_rule": RULE_ONE_SHOT}
+    return {"flow": FLOW_TWO_PARTS, "story_rule": RULE_TWO_PARTS}
 
 
 def _resolve(base: Path, spec: str) -> Path | None:

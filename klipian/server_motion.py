@@ -165,11 +165,12 @@ class MotionRoutes:
 
     def _get_motion_skill(self):
         """The Claude skill (motion_skill): upload it once in claude.ai, then `-create 2d "topic"` there needs no brief and no pack. Built on each request."""
-        chatgpt = (parse_qs(urlparse(self.path).query).get("for") or [""])[0] == "chatgpt"
-        out = _motion.motion_dir() / ".tmp" / ("klipian-create-chatgpt.zip" if chatgpt else "klipian-create-claude.zip")
+        who = (parse_qs(urlparse(self.path).query).get("for") or [""])[0]
+        chatgpt = who == "chatgpt"
+        out = _motion.motion_dir() / ".tmp" / f"klipian-create-{who if who in ('chatgpt', 'gemini') else 'claude'}.zip"
         try:
             out.parent.mkdir(parents=True, exist_ok=True)
-            return self._send_file(_skill.build(out, chatgpt), "application/zip")
+            return self._send_file(_skill.build_gemini(out) if who == "gemini" else _skill.build(out, chatgpt), "application/zip")
         except (_motion.MotionError, OSError) as exc:
             return self._send_json({"error": f"could not build the skill: {getattr(exc, 'message', exc)}"}, 500)
 
@@ -177,6 +178,8 @@ class MotionRoutes:
         """voice-kit.zip for the other AI: the voice and the voice-timed story of the video in ?id=."""
         q = parse_qs(urlparse(self.path).query)
         try:
+            if (q.get("text") or [""])[0] == "1":                          # an AI that takes no zip (Gemini: PDF, CSV, PY, TXT, MD): the voice-timed story as plain text
+                return self._send_file(_motion.voice_story((q.get("id") or [""])[0]), "text/plain; charset=utf-8")
             f = _motion.voice_kit((q.get("id") or [""])[0])
         except _motion.MotionError as exc:
             return self._send_json({"error": exc.message}, 404 if exc.code == "not_found" else 400)
@@ -205,6 +208,11 @@ class MotionRoutes:
                         break
                     fh.write(chunk)
                     left -= len(chunk)
+            if tmp.read_bytes()[:2] != b"PK":                              # not a zip: the text reply of an AI that cannot make one (Gemini): `=== FILE: path ===` blocks
+                try:
+                    _skill.unbundle(tmp.read_text(encoding="utf-8", errors="replace"), tmp)
+                except ValueError as exc:
+                    return self._motion_reply(lambda: (_ for _ in ()).throw(_motion.MotionError("zip", f"That is not a zip, and not an AI reply with files either: {exc}.")))
             force = (q.get("force") or [""])[0] == "1"                     # the person accepted the reuse rules the style check refused
             replace = (q.get("replace") or [""])[0] == "1"                 # the person chose to overwrite an existing video folder
             return self._motion_reply(lambda: _import.import_for_project(pid, str(tmp), force, replace))

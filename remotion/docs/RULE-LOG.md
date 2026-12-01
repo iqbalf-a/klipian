@@ -62,3 +62,5 @@ Every report adds its rows (B14). The date is the day ian asked; a row without a
 | seeding set | the aircraft and the seed grains are dictionary marks (`aircraft`, `seed`: `src/components/IsoSeeding.tsx`, neutral tones only, never the nature tones); the growing drop is a water mark (`IsoDrop`). A story label that only names the object (the placeholder `AWAN`) is not pointer text once the object is drawn. The lens inside a cloud shows the claim as small objects: salt draws vapour, silver iodide is an ice-like crystal, the drop grows heavy and falls | hujan buatan video | 2026-10-28 | this video |
 
 Pilots 1 and 2 are the first checked against these rows: pilot 1 passes every must except the outro's voice (its story still has narration in the outro, ian's edit); pilot 2's nature kit is not in a video yet, and its checks run on its own tests.
+
+| B88 voice first | every look and every route (repo, -create, zip for Claude, ChatGPT, Gemini) asks for the wav before any picture; `/create-motion` has no Order choice; old projects keep picture first | ian | 2026-12-01 | this commit |

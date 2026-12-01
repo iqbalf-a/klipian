@@ -1093,12 +1093,17 @@ def render_story(pid: str) -> dict | None:
     return story
 
 
-def voice_kit(pid: str) -> Path:
-    """voice-kit.zip for the other AI (the zip route): the narration audio and the voice-timed story (the final story, with the time of every beat). Built
-    when asked; needs the voice matched to the current story."""
-    voiced, audio = story_file(pid), voice_file(pid)
-    if audio is None or voiced.name == "story.json":
+def voice_story(pid: str) -> Path:
+    """The voice-timed story (the final story, with the time of every beat); needs the voice matched to the current story."""
+    voiced = story_file(pid)
+    if voice_file(pid) is None or voiced.name == "story.json":
         raise MotionError("voice", "Make and match the voice first (steps Voice and Build), then download the voice kit.")
+    return voiced
+
+
+def voice_kit(pid: str) -> Path:
+    """voice-kit.zip for the other AI (the zip route): the narration audio and the voice-timed story. Built when asked."""
+    voiced, audio = voice_story(pid), voice_file(pid)
     out = motion_dir() / ".tmp" / f"voice-kit-{pid}.zip"
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
@@ -1336,15 +1341,15 @@ LOOK_CHOICES = {"auto": "Automatic (chosen from the topic)", "iso": "2.5D isomet
 # what the video tells (B47, B49): a fact explained, a made-up everyday story carried by one true fact, or a real sourced story with a twist
 STORY_KINDS = {"fakta": "Fact (explain it)", "dongeng": "Story + fact (a made-up story carried by one true fact)",
                "kisah": "True story (a sourced real event with a twist, B49)"}
-# the order of a Khusus video: the picture is built first and the voice comes after (every video made before this choice), or the story's text comes first,
-# then the voice, then the picture is built to the voice (ricks always was made like that, B46)
+# the order of a Khusus video: every NEW video is voice first (B88, ian 2026-12-01): the story's text, then the voice (a wav), then the picture is built to the voice.
+# "picture" (the picture first, the voice after) only survives in the projects made before B88; the page has no choice for it any more
 FLOW_CHOICES = {"picture": "Picture first (Claude Code builds the story and the picture, then you add the voice)",
                 "voice": "Voice first (story text, then the voice, then Claude Code builds the picture to the voice)"}
 # who builds a Khusus video: Claude Code in this checkout, or another AI outside it (Claude web ...) that is given the pack zip and hands a video zip back (motion_import);
-# the zip route is one shot (the AI hands back story, narration, claims and the video folder in ONE zip; the voice is made and matched afterwards in klipian);
-# only a ricks video is voice first: the AI writes the narration, the person makes the voice, then the AI builds the picture to it (the voice kit)
+# the zip route is voice first for every look (B88): the AI writes the story and the narration, the person makes the voice, then the AI builds the picture to it (the voice kit);
+# only a zip project made before B88 (flow "picture") was one shot
 MAKER_CHOICES = {"claude-code": "Claude Code (in the klipian folder)", "zip": "Another AI (zip import: the AI works outside this repo)"}
-DEFAULT_OPTIONS = {"loop": True, "sting": True, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "auto", "flow": "picture", "maker": "claude-code"}
+DEFAULT_OPTIONS = {"loop": True, "sting": True, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "auto", "flow": "voice", "maker": "claude-code"}
 
 
 # the words that make a topic a technology topic (PLAN P28-R phase 4): its default bed is a technology bed, any other topic gets the cheerful one
@@ -1405,8 +1410,6 @@ def normalize_options(raw) -> dict:
             if raw[key] not in choices:
                 raise MotionError("options", f"{key}: choose one of {', '.join(choices)}.")
             out[key] = raw[key]
-    if out["maker"] == "zip":                                            # one shot (picture first, klipian fits the voice afterwards) except ricks, which is built to its voice (B46)
-        out["flow"] = "voice" if out["look"] == "ricks" else "picture"
     return out
 
 
@@ -1420,6 +1423,8 @@ def options_of(p: dict) -> dict:
     opts = normalize_options(raw)
     if "kind" not in raw:
         opts["kind"] = "khusus" if p.get("composition") else "otomatis"
+    if "flow" not in raw:                                                # a project saved before voice first became the only order keeps its order (zip + ricks was voice first)
+        opts["flow"] = "voice" if opts["maker"] == "zip" and opts["look"] == "ricks" else "picture"
     return opts
 
 

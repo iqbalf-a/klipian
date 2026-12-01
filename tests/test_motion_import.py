@@ -65,9 +65,12 @@ class ZipChecks(unittest.TestCase):
 
 class ZipRoute(unittest.TestCase):
     def test_flow_of_the_zip_route(self):
-        o = motion.normalize_options({"maker": "zip", "look": "2d", "flow": "voice"})
-        self.assertEqual((o["maker"], o["flow"]), ("zip", "picture"))      # one shot: klipian fits the voice afterwards
-        self.assertEqual(motion.normalize_options({"maker": "zip", "look": "ricks", "flow": "picture"})["flow"], "voice")    # ricks is built to its voice (B46)
+        for look in ("2d", "iso", "text", "ricks"):                       # B88: every look is voice first, the new default
+            self.assertEqual(motion.normalize_options({"maker": "zip", "look": look})["flow"], "voice")
+        self.assertEqual(motion.normalize_options({})["flow"], "voice")
+        self.assertEqual(motion.options_of({"options": {"maker": "zip", "look": "2d"}})["flow"], "picture")      # a project saved before B88 keeps its order
+        self.assertEqual(motion.options_of({"options": {"maker": "zip", "look": "ricks"}})["flow"], "voice")     # (ricks was voice first already)
+        self.assertEqual(motion.options_of({"options": {"maker": "zip", "look": "2d", "flow": "voice"}})["flow"], "voice")
         self.assertEqual(motion.normalize_options({})["maker"], "claude-code")
         with self.assertRaises(motion.MotionError):
             motion.normalize_options({"maker": "nope"})
@@ -100,14 +103,15 @@ class ZipRoute(unittest.TestCase):
         p = motion.create("kenapa langit biru", 40, options={"maker": "zip", "look": "2d"})
         text = motion.build_brief(motion.load(p["id"]))
         self.assertIn("Zip mode", text)
-        self.assertIn("One shot", text)                                 # every look but ricks: the story and the folder in ONE zip, no second part
-        self.assertNotIn("PART A", text)
-        self.assertNotIn("voice-kit.zip", text)
-        self.assertIn("hand back the zip", text)
-        ricks = motion.build_brief(motion.load(motion.create("kenapa langit biru", 40, options={"maker": "zip", "look": "ricks"})["id"]))
-        self.assertIn("PART A", ricks)                                  # ricks: one brief, two parts, the voice kit in between
-        self.assertIn("PART B", ricks)
-        self.assertIn("voice-kit.zip", ricks)
+        self.assertNotIn("One shot", text)                              # B88: every look waits for the voice, one brief, two parts, the voice kit in between
+        self.assertIn("PART A", text)
+        self.assertIn("PART B", text)
+        self.assertIn("voice-kit.zip", text)
+        old = motion.load(motion.create("kenapa langit biru", 40, options={"maker": "zip", "look": "2d"})["id"])
+        old["options"]["flow"] = "picture"                              # a project made before B88 stays one shot
+        old_text = motion.build_brief(old)
+        self.assertIn("One shot", old_text)
+        self.assertNotIn("PART A", old_text)
         plain = motion.create("kenapa laut biru", 40)
         self.assertNotIn("Zip mode", motion.build_brief(motion.load(plain["id"])))
 
@@ -179,9 +183,9 @@ class RoundTrip(unittest.TestCase):
         def howto(look):
             with zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "h.zip", look, lite=True)) as z:
                 return z.read("HOW-TO.md").decode("utf-8")
-        self.assertIn("ONE reply", howto("2d"))
-        self.assertNotIn("voice-kit.zip", howto("2d"))
-        self.assertIn("voice-kit.zip", howto("ricks"))
+        for look in ("2d", "iso", "text", "ricks"):
+            self.assertIn("voice-kit.zip", howto(look))                  # B88: every look is two parts
+            self.assertNotIn("ONE reply", howto(look))
 
     def test_skill_zip(self):
         from klipian import motion_skill
@@ -196,6 +200,19 @@ class RoundTrip(unittest.TestCase):
         with zipfile.ZipFile(motion_skill.build(Path(tempfile.mkdtemp()) / "g.zip", chatgpt=True)) as z:     # ChatGPT wants skills/<name>/SKILL.md
             self.assertIn("skills/klipian-create/SKILL.md", z.namelist())
             self.assertFalse([n for n in z.namelist() if not n.startswith("skills/")])
+
+    def test_gemini_gem_files_and_unbundle(self):
+        from klipian import motion_skill
+        tmp = Path(tempfile.mkdtemp())
+        with zipfile.ZipFile(motion_skill.build_gemini(tmp / "g.zip")) as z:
+            names = z.namelist()
+            self.assertEqual(sorted(names), ["SKILL.md", "knowledge-2d.md", "knowledge-iso.md", "knowledge-text.md"])   # only .md/.txt, no ricks
+            self.assertIn("=== FILE: pack/HOW-TO.md ===", z.read("knowledge-2d.md").decode("utf-8"))
+        reply = "intro\n=== FILE: abc/story.json ===\n```json\n{\"a\": 1}\n```\n**=== FILE: abc/index.tsx ===**\n```tsx\nconst x = 1;\n```\nNot checked: render"
+        with zipfile.ZipFile(motion_skill.unbundle(reply, tmp / "abc.zip")) as z:
+            self.assertEqual(z.namelist(), ["abc/story.json", "abc/index.tsx"])
+            self.assertEqual(z.read("abc/story.json").decode("utf-8"), '{"a": 1}\n')
+            self.assertEqual(z.read("abc/index.tsx").decode("utf-8"), "const x = 1;\n")      # the prose after the last fence is not part of the file
 
     def test_missing_token_import_is_found(self):
         ok = 'import { WHITE, Brand } from "../../src/design/index.ts";' + chr(10) + 'const a = WHITE;'

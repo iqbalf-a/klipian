@@ -1146,8 +1146,8 @@ def check_motionstate() -> tuple[str, str]:
                         ({**vf, "voice": True, "aligned": True, "folder": "changed"}, "retake"), ({**base, "custom": True, "flow": "picture", "folder": None}, "folder")):
         if motion.next_step(facts)["key"] != want:
             problems.append(f"voice first: the next step should be {want}: {motion.next_step(facts)}")
-    if motion.normalize_options({})["flow"] != "picture" or motion.normalize_options({"flow": "voice"})["flow"] != "voice":
-        problems.append("the order option defaults to picture first and accepts voice first")
+    if motion.normalize_options({})["flow"] != "voice" or motion.normalize_options({"flow": "picture"})["flow"] != "picture" or motion.options_of({"options": {}})["flow"] != "picture":
+        problems.append("B88: a new video is voice first by default, and a project saved before keeps picture first")
     try:
         motion.normalize_options({"flow": "x"})
         problems.append("an unknown order is refused")
@@ -1191,13 +1191,13 @@ def check_motionstate() -> tuple[str, str]:
         problems.append("a render whose Clips row was deleted still counts as rendered")
 
     # a fresh video: its detail has the next step and the chips; the brief copied moves on to paste
-    k = motion.create("kenapa tes khusus", 30, "")                      # a new video is Khusus: it asks for the brief, then the folder
+    k = motion.create("kenapa tes khusus", 30, "")                      # a new video is Khusus and voice first (B88): it asks for the brief (story and narration), then the pasted story
     dk = motion.detail(k["id"])
-    if dk["kind"] != "custom" or dk["next"]["key"] != "folder":
-        problems.append(f"a new video is Khusus and asks for the brief and the folder: {dk['kind']} {dk['next']}")
+    if dk["kind"] != "custom" or dk["next"]["key"] != "brief":
+        problems.append(f"a new video is Khusus and voice first, and asks for the brief: {dk['kind']} {dk['next']}")
     motion.note_brief(k["id"])
-    if motion.detail(k["id"])["chip"]["label"] != "Waiting for the folder":
-        problems.append("a Khusus video whose brief was copied waits for its folder")
+    if motion.detail(k["id"])["next"]["key"] != "paste":
+        problems.append("a Khusus voice-first video whose brief was copied waits for the pasted story, not for a folder")
     p = motion.create("kenapa tes rincian", 30, "", {"kind": "otomatis"})
     d = motion.detail(p["id"])
     if d["next"]["key"] != "brief" or len(d["stages"]) != 7 or d["kind"] != "template":
@@ -1515,7 +1515,7 @@ def check_khusus() -> tuple[str, str]:
     profiles.ensure_dirs("kh1")
     tok = paths.set_profile("kh1")
     try:
-        pid = motion.create("contoh folder khusus", 12, "", {"kind": "khusus"})["id"]
+        pid = motion.create("contoh folder khusus", 12, "", {"kind": "khusus", "flow": "picture"})["id"]       # the picture-first path still exists for projects made before B88
         # nothing chosen yet: the command, then the folder
         if motion.folder_state(pid)["state"] != "not-chosen" or motion.detail(pid)["next"]["key"] != "folder":
             problems.append("a Khusus video with no folder asks for the command and the folder")
@@ -1834,7 +1834,7 @@ def check_briefsteps() -> tuple[str, str]:
     sizes = []
     for d in (30, 45, 60):
         for targets in (["voicestudio"], ["voicestudio", "elevenlabs", "googleai"]):
-            p = {"topic": "Kenapa kopi bikin melek", "duration": d, "notes": "", "options": {"kind": "khusus", "voiceTargets": targets}}
+            p = {"topic": "Kenapa kopi bikin melek", "duration": d, "notes": "", "options": {"kind": "khusus", "flow": "picture", "voiceTargets": targets}}
             text = motion.build_brief(p)
             slug = motion.video_slug(p["topic"])
             problems += [f"{d} s {len(targets)} apps: {x}" for x in parse_brief_checklist(text, slug)]
@@ -1851,7 +1851,7 @@ def check_briefsteps() -> tuple[str, str]:
     old_durations = motion.DURATIONS
     motion.DURATIONS = (2,) + tuple(old_durations)                        # the tiny fixture story lasts 2 seconds
     try:
-        p = motion.create("Kenapa kopi bikin melek", 2, "", {"kind": "khusus"})
+        p = motion.create("Kenapa kopi bikin melek", 2, "", {"kind": "khusus", "flow": "picture"})       # legacy picture-first
         story = json.loads((FIXTURES / "motion" / "tiny-story.json").read_text(encoding="utf-8"))
         r = motion.paste(p["id"], "FALLBACK: story only, no video folder\n```json\n" + json.dumps(story) + "\n```\n```text\nhalo\n```", "main")
     finally:
