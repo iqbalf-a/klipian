@@ -1,4 +1,5 @@
-/* Ricks flat 2D in ONE bright, stylised 3D set (2026-11-30): a roadside motorbike repair stall (bengkel) in a cartoon game world. Plain three.js, no downloaded assets:
+/* RICKS3 v1 TEXTURES (videos before B87: painted noise, strokes and dark crevices; the look "v1"). The B87 cartoon look draws flat textures instead (flat.ts) and is the default.
+   Ricks flat 2D in ONE bright, stylised 3D set (2026-11-30): a roadside motorbike repair stall (bengkel) in a cartoon game world. Plain three.js, no downloaded assets:
    every surface is a painted canvas texture (saturated base, soft gradient, painted noise and strokes, light edges, dark crevices), shapes are chunky and bevelled
    (rounded boxes), the motorbike is built from primitives, grass and weeds are instanced crossed planes with painted blades, trees are toon-shaded blobs, the sky is a
    gradient dome with painted cloud sprites. Built to the measured spec (out/ricks-ref/measured-section.md): 2-4 dominant hues (rust orange + teal + sky blue + grass green),
@@ -9,6 +10,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { V, painted, rnd } from "./core.ts";
+import { flatGrain, flatPlanks, flatSky, flatTiles } from "./flat.ts";
 
 export const SUN = V(8, 6, 2.6).normalize();
 
@@ -99,14 +101,16 @@ const blades = (greens: string[], flowers: boolean) => (c: CanvasRenderingContex
     if (flowers && i % 3 === 1) { c.fillStyle = "#ffe14a"; c.beginPath(); c.arc(x + lean, 126 - h - 4, 7, 0, 7); c.fill(); c.fillStyle = "#fff6c0"; c.beginPath(); c.arc(x + lean, 126 - h - 4, 3, 0, 7); c.fill(); } }
 };
 
+
 export type Tx = Record<string, THREE.Texture>;
-export const useTextures = (): Tx => useMemo(() => ({
+export const useTextures = (toon = false): Tx => useMemo(() => ({
   wallOrange: painted(512, 512, corrugated(18, 92, 56)), roofTeal: painted(512, 512, corrugated(182, 70, 46)), brick: painted(512, 512, bricks(10)), planks: painted(256, 256, planks),
   concrete: painted(512, 512, concrete), asphalt: painted(512, 512, asphalt), grass: painted(512, 512, grass), dirt: painted(256, 256, dirt),
   sign: painted(1024, 180, sign), peg: painted(512, 256, pegboard), sky: painted(2048, 1024, skyDome),
   houseA: painted(256, 256, facade(40)), houseB: painted(256, 256, facade(8)), houseC: painted(256, 256, facade(170)), houseD: painted(256, 256, facade(330)),
   tuft: painted(128, 128, blades(["#8fe05a", "#4fb644", "#2f9440", "#b6ee6c"], false)), weed: painted(128, 128, blades(["#58c04a", "#35a047", "#86d85c"], true)),
-}), []);
+  ...(toon ? { planks: flatPlanks(), concrete: flatTiles(), asphalt: flatGrain("#6d7fb0", "#5a6a9a", 1, 1, 12), grass: flatGrain("#6fd04a", "#58bb3e", 1, 1, 36), dirt: flatGrain(), sky: flatSky() } : {}),
+}), [toon]);
 const toonMap = (() => { const d = new Uint8Array([120, 120, 120, 255, 200, 200, 200, 255, 255, 255, 255, 255]), t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 
 // ---------- chunky shapes ----------------------------------------------------------------------------------------------------------

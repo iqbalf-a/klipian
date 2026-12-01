@@ -15,9 +15,10 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { CAST, type Cam } from "./core.ts";
 
 const DEPTH_ONLY = new THREE.MeshBasicMaterial({ colorWrite: false });
-export const Post: React.FC<{ cam: Cam; ao?: number; bloom?: number; blur?: number; exposure?: number; sat?: number; contrast?: number; focus?: number }> = ({ cam, ao = 0.3, bloom = 0.15, blur = 1, exposure = 1, sat = 1.28, contrast = 1.08, focus }) => {
+export const Post: React.FC<{ cam: Cam; ao?: number; bloom?: number; blur?: number; exposure?: number; sat?: number; contrast?: number; focus?: number; toon?: boolean }> = ({ cam, ao = 0.3, bloom = 0.15, blur = 1, exposure = 1, sat = 1.28, contrast = 1.08, focus, toon }) => {
+  if (toon) { bloom = 0.04; blur = 0.2; sat = 1.08; contrast = 1.0; }   // cartoon look test: weak DOF, no ACES, a light grade
   const { gl, scene, camera, size } = useThree();
-  useLayoutEffect(() => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = exposure; }, [gl, exposure]);
+  useLayoutEffect(() => { gl.toneMapping = toon ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping; gl.toneMappingExposure = exposure; }, [gl, exposure, toon]);
   const fx = useMemo(() => {
     const composer = new EffectComposer(gl);
     const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.002, maxblur: 0.012 });

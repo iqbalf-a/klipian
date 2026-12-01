@@ -127,7 +127,12 @@ async function b48() {
     const r = spawnSync(py, ["-I", "-c", "import sys,json;sys.path.insert(0,sys.argv[1]);from klipian.pack_check import ricks3_lines;from pathlib import Path;print(json.dumps(ricks3_lines(Path(sys.argv[2]))))", path.join(ROOT, ".."), dir], { encoding: "utf8" });
     let lines = null; try { lines = JSON.parse(r.stdout.trim().split("\n").pop()); } catch { /* python missing */ }
     if (lines === null) add("INFO", "ricks3 camera and walks: python was not found, run `python -m klipian.pack_check <folder>` (B64, B67, B69)");
-    else add(lines.length ? "FAIL" : "PASS", `B64, B67, B69, B86 (ricks3 shot list and walk beats, klipian/pack_check.py): the camera is active (60 % of the shots move; a new video: every shot has a target, no 3 in a row at one size, a top or high shot, an aerial, a low angle, nothing steeper than 30 degrees at medium or close), none above 0.9 m/s, 2 or more easings, the last shot closes the loop; every walk at most 1.1 m/s${lines.length ? `; ${lines.join(" | ")}` : ""}`);
+    else add(lines.length ? "FAIL" : "PASS", `B64, B67, B69, B86, B87 (ricks3 shot list, walk beats and set look, klipian/pack_check.py): the camera is active (60 % of the shots move; a new video: every shot has a target, no 3 in a row at one size, a top or high shot, an aerial, a low angle, nothing steeper than 30 degrees at medium or close), none above 0.9 m/s, 2 or more easings, the last shot closes the loop; every walk at most 1.1 m/s; a new video: no meshStandardMaterial / meshPhysicalMaterial, no look v1 pin${lines.length ? `; ${lines.join(" | ")}` : ""}`);
+    if (lines !== null) {   // B87: a painted() texture that loops a lot is noise (a WARN, new videos only)
+      const w = spawnSync(py, ["-I", "-c", "import sys,json;sys.path.insert(0,sys.argv[1]);from klipian.pack_check import ricks3_look_warnings, RICKS3_LOOK_V1;from pathlib import Path;p=Path(sys.argv[2]);print(json.dumps([] if p.name in RICKS3_LOOK_V1 else ricks3_look_warnings(p)))", path.join(ROOT, ".."), dir], { encoding: "utf8" });
+      let ws = []; try { ws = JSON.parse(w.stdout); } catch { /* no python output: nothing to warn */ }
+      add(ws.length ? "WARN" : "PASS", `B87 (ricks3 set look: cartoon textures, klipian/pack_check.py): flat graphic textures, no painted() noise loop${ws.length ? `; ${ws.join(" | ")}` : ""}`);
+    }
   } else if (story.look === "ricks") {
     const OB = 9, srcI = existsSync(path.join(dir, "index.tsx")) ? readFileSync(path.join(dir, "index.tsx"), "utf8") : "";
     const num = (txt) => { try { return new Function("OB", `return [${txt}]`)(OB); } catch { return null; } };

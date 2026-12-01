@@ -23,8 +23,8 @@ const FPS = 30;
 const READ = WORDS as CapWord[];
 
 const parts: SceneDef["parts"] = [{ part: "sky" }, { part: "ground" }, { part: "far" }];
-const mainDef: SceneDef = { seconds: LOOP_AT, cast, shots, parts, extras: (t, cam) => <World t={t} cam={cam} />, ao: 0.15 };
-const outroDef: SceneDef = { seconds: TOTAL - LOOP_AT, cast, shots: outroShots, parts, extras: (t, cam) => <World t={t} cam={cam} />, ao: 0.15 };
+const mainDef: SceneDef = { seconds: LOOP_AT, cast, shots, parts, extras: (t, cam) => <World t={t} cam={cam} />, ao: 0.15, look: "v1" };
+const outroDef: SceneDef = { seconds: TOTAL - LOOP_AT, cast, shots: outroShots, parts, extras: (t, cam) => <World t={t} cam={cam} />, ao: 0.15, look: "v1" };
 
 // ---------- the hook claim at frame 0 (B41): 2 to 5 words, big, in the top third; it fades after 2.6 s and comes back over the last 0.5 s (the loop) ----------
 const HOOK_LINES = [{ text: "ES DIKUBUR", key: "" }, { text: "DI SERBUK", key: "" }, { text: "", key: "GERGAJI" }];

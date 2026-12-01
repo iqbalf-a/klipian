@@ -86,6 +86,7 @@ def ricks_camera(idx: str) -> list[str]:
 
 
 # ---------------------------------------------------------------- ricks3 (the flat-2D kit, src/ricks3): the same B64 / B67 / B69 rules, read from the video's shot list and cast
+RICKS3_LOOK_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di"]   # ricks3 videos made before B87 (the cartoon set): they pin look "v1" and keep the realistic set
 RICKS3_CAMERA_V1 = ["penjual-es-balok-yang-mengubur"]               # ricks3 videos made before B86 (narrative camera): they keep the old camera checks only
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
 RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)
@@ -415,6 +416,45 @@ def ricks3_foreground(folder: Path) -> list[str]:
     return out
 
 
+def _paren(src: str, i: int) -> str:
+    """the text of the parenthesis that opens at src[i] (string-unaware, enough for a painted() call)"""
+    d = 0
+    for j in range(i, len(src)):
+        d += (src[j] == "(") - (src[j] == ")")
+        if d == 0:
+            return src[i:j + 1]
+    return src[i:]
+
+
+def _own_sources(folder: Path):
+    return [(f, f.read_text(encoding="utf-8")) for f in sorted(folder.iterdir()) if f.suffix in (".ts", ".tsx") and f.name not in ("sfx.ts", "cast.ts", "plan.ts")]
+
+
+def ricks3_look(folder: Path) -> list[str]:
+    """B87 FAILs (new videos only): no PBR material written out in the video, no look \"v1\" pin"""
+    out = []
+    for f, txt in _own_sources(folder):
+        for n, ln in enumerate(txt.split(chr(10)), 1):
+            code = ln.split("//")[0]
+            if re.search(r"mesh(Standard|Physical)Material", code):
+                out.append(f"FAIL set look (B87): {f.name}:{n} writes a `meshStandardMaterial` / `meshPhysicalMaterial`: the set is a cartoon, build with `RBox`, `Cyl`, a toon material or a flat colour and the `flat.ts` helper textures (`flatPlanks`, `flatTiles`, `flatSlats`, `flatGrain`, `flatStripes`)")
+            if re.search(r"""\blook\s*:\s*["']v1["']""", code):
+                out.append(f"FAIL set look (B87): {f.name}:{n} pins look \"v1\" (the pre-B87 realistic set): only the videos made before B87 pin it, a new video uses the default cartoon set")
+    return out
+
+
+def ricks3_look_warnings(folder: Path) -> list[str]:
+    """B87 WARNs: a painted() drawing that loops more than about 60 times is a noise texture (grain, flakes, grit); use a flat helper or fewer marks"""
+    out = []
+    for f, txt in _own_sources(folder):
+        for m in re.finditer(r"\bpainted\(", txt):
+            body = _paren(txt, m.end() - 1)
+            big = [int(k) for k in re.findall(r"\w\s*<\s*(\d+)", body) if int(k) > 60]
+            if big:
+                out.append(f"WARN set texture (B87): {f.name}:{txt.count(chr(10), 0, m.start()) + 1} a painted() texture loops {max(big)} times (noise): graphic textures are one flat colour and a few marks, use the `flat.ts` helpers")
+    return out
+
+
 def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
     """every ricks3 check of pack_check; [] means nothing to refuse"""
     src = "\n".join(f.read_text(encoding="utf-8") for f in sorted(folder.iterdir()) if f.suffix in (".ts", ".tsx") and f.name != "sfx.ts")
@@ -428,7 +468,7 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
         except (OSError, ValueError):
             total = 60.0
     r = _R3(src, words)
-    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ricks3_foreground(folder)
+    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_LOOK_V1 else ricks3_look(folder))
 
 
 def is_ricks3(folder: Path) -> bool:
