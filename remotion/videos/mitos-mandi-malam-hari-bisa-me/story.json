@@ -1,0 +1,214 @@
+{
+  "bible": 1,
+  "question": "Mitos mandi malam hari bisa menyebabkan penyakit paru-paru basah pada tubuh",
+  "titles": [
+    "Mandi Malam Bikin Paru-Paru Basah? Cek Faktanya",
+    "Benarkah Mandi Malam Sebabkan Paru-Paru Basah?",
+    "Mitos Mandi Malam dan Paru-Paru Basah Dibongkar"
+  ],
+  "duration": 60,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Mandi malam bikin paru terendam?",
+      "kicker": "MITOS ATAU FAKTA",
+      "headline": "Mandi Malam Paru Basah?",
+      "text": "Mandi Malam Paru Basah?",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sting",
+      "kind": "sting",
+      "dur": 1,
+      "narration": "Intip yuk!",
+      "text": "Intip yuk!",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "konflik",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Mas Raka pulang kerja malam dan mau mandi, tapi Bude Ani langsung melarangnya.",
+      "kicker": "DI KAMAR MANDI",
+      "headline": "Pulang malam, dilarang mandi",
+      "text": "Pulang malam, dilarang mandi",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "dugaan",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Banyak orang mengira air dingin di malam hari bisa meresap lewat kulit masuk ke dada.",
+      "kicker": "ANGGAPAN UMUM",
+      "headline": "Air masuk lewat kulit?",
+      "text": "Air masuk lewat kulit?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "transition": {
+        "kind": "wipe",
+        "dur": 0.45,
+        "dir": "left"
+      }
+    },
+    {
+      "id": "kulit",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Padahal kulit kita punya lapisan luar yang sangat rapat untuk menahan air dari luar tubuh.",
+      "kicker": "LAPISAN KULIT",
+      "headline": "Kulit menahan air luar",
+      "text": "Kulit menahan air luar",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "transition": {
+        "kind": "zoom",
+        "dur": 0.5
+      }
+    },
+    {
+      "id": "jalur",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Satu-satunya jalan masuk ke paru-paru hanyalah lewat tenggorokan saat kita bernapas, bukan pori-pori kulit.",
+      "kicker": "JALUR NAPAS",
+      "headline": "Jalan cuma lewat napas",
+      "text": "Jalan cuma lewat napas",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "suhu",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Mandi air dingin malam hari cuma bikin pembuluh darah menyempit sebentar dan tubuh terasa menggigil.",
+      "kicker": "REAKSI DINGIN",
+      "headline": "Pembuluh menyempit, tubuh menggigil",
+      "text": "Pembuluh menyempit, tubuh menggigil",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "transition": {
+        "kind": "wipe",
+        "dur": 0.45,
+        "dir": "right"
+      }
+    },
+    {
+      "id": "fakta",
+      "kind": "result",
+      "dur": 8,
+      "narration": "Vonisnya mitos! Paru-paru basah itu radang atau tumpukan cairan akibat infeksi bakteri dan virus.",
+      "kicker": "HASIL CEK",
+      "headline": "MITOS! Akibat infeksi kuman",
+      "text": "MITOS! Akibat infeksi kuman",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tips",
+      "kind": "tips",
+      "dur": 7,
+      "narration": "Jadi tetap boleh mandi malam, pakai saja air hangat kalau dingin, lalu keringkan badan.",
+      "kicker": "TIPS AMAN",
+      "headline": "Pakai air hangat, keringkan",
+      "text": "Pakai air hangat, keringkan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 4,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Istilah paru-paru basah merujuk pada kondisi medis seperti pneumonia, edema paru, atau efusi pleura akibat infeksi atau gangguan organ, bukan karena mandi malam.",
+      "beats": [
+        "dugaan",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.alodokter.com/paru-paru-basah"
+      ]
+    },
+    {
+      "text": "Pneumonia umumnya disebabkan oleh infeksi bakteri, virus, atau jamur yang memicu peradangan dan penumpukan cairan di paru-paru.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://www.nhs.uk/conditions/pneumonia/",
+        "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
+      ]
+    },
+    {
+      "text": "Cairan atau benda asing hanya bisa masuk ke paru-paru melalui saluran napas (aspirasi), bukan meresap melalui kulit saat mandi.",
+      "beats": [
+        "kulit",
+        "jalur"
+      ],
+      "sources": [
+        "https://www.nhs.uk/conditions/pneumonia/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Benarkah mandi malam bikin paru-paru basah? Faktanya itu mitos. Kulit manusia menahan air dari luar, dan paru-paru basah (seperti pneumonia atau efusi pleura) dipicu infeksi bakteri, virus, atau gangguan organ, bukan air mandi malam.",
+    "hashtags": [
+      "#mandimalam",
+      "#paruparubasah",
+      "#mitosfakta",
+      "#kesehatan",
+      "#edukasi",
+      "#shorts"
+    ]
+  },
+  "thumb": "Mandi malam bikin *paru basah*?",
+  "needs": [],
+  "stage": "strip",
+  "theme": "sky",
+  "look": "2d",
+  "captions": true,
+  "music": {
+    "track": "bed-groove"
+  }
+}

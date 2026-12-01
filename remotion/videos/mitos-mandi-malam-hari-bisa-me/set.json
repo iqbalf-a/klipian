@@ -1,0 +1,11 @@
+{
+  "kind": "kamar-mandi-malam-tubuh",
+  "name": "a flat 2D night bathroom, a skin cross-section, and a chest airway cutaway",
+  "fits": "any myth about night bathing, water, skin absorption, and lung health",
+  "recipe": "flat 2D front view, no iso: two tones per part from tokens.ts, three distinct places connected by camera moves and wipes",
+  "places": [
+    "the night bathroom: tiled wall, shower head with pipe, towel rail, soap shelf, and Mas Raka with Bude Ani",
+    "the skin cross-section: tight outer epidermis barrier repelling water droplets above dermis and subcutaneous layer",
+    "the chest cutaway: trachea, bronchi, two lungs inside ribcage, and blood vessels showing airway vs infection fluid"
+  ]
+}
