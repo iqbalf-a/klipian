@@ -108,13 +108,13 @@ document.addEventListener("change", (e) => {
 
 function bodyBrief(d) {
   return `
-    <p>One file that stands alone: the task, the structure for ${d.duration} s, the channel and fact rules, the catalogue of things that can be rendered, and the answer format.</p>
-    <p class="rm-hint">${isZip(d) ? "Paste the brief into the AI you chose (Claude web or any AI that can read a zip and search the web). No API key." : "Paste the brief into Claude Code opened in the klipian folder (or download it and give the file's path). It searches the web itself. No API key."}</p>
-    <div class="rm-actions">
+    <p>${isZip(d) ? `A short command: the skill in the AI already holds the task, the rules and the pack.` : `One file that stands alone: the task, the structure for ${d.duration} s, the channel and fact rules, the catalogue of things that can be rendered, and the answer format.`}</p>
+    <p class="rm-hint">${isZip(d) ? "Paste the short command into the AI you chose (Claude, ChatGPT or Gemini with the klipian-create skill installed). No API key." : "Paste the brief into Claude Code opened in the klipian folder (or download it and give the file's path). It searches the web itself. No API key."}</p>
+    ${isZip(d) ? `<div class="rm-short" id="rmShort">${shortHTML(briefCache.get(`${d.id}:main`))}</div>` : `<div class="rm-actions">
       <button class="btn main" id="rmCopyBrief" data-act="rmCopyBrief" type="button">Copy the full brief</button>
       <button class="btn" id="rmDownBrief" data-act="rmDownBrief" type="button">Download the brief</button>
       <span class="rm-err" id="rmBriefErr" role="alert"></span>
-    </div>
+    </div>`}
     ${isZip(d) ? zipPackHTML(d, 1) : `<div class="rm-short" id="rmShort">${shortHTML(briefCache.get(`${d.id}:main`))}</div>
     <p class="rm-hint">The full brief: paste it into any AI. The -create command: paste it into Claude Code (local in the klipian folder, or a cloud session); it builds the video and saves it on main. Then git pull and go on to step 3.</p>`}
     <details class="rm-adv">
@@ -128,9 +128,7 @@ function bodyBrief(d) {
 // voice first, the last step: the build brief (made after the voice is matched) and then the folder it makes
 function bodyBuild(d) {
   const ready = d.voice && d.voice.aligned;
-  if (isZip(d)) return !ready
-    ? `<p class="rm-hint">Make the voice and match it in the steps before this one. Then this step gives the voice kit for the AI.</p>`
-    : zipVoiceHTML(d) + bodyStory(d);
+  if (isZip(d)) return `<p class="rm-hint">The AI built the picture from your wav: import its zip in the Story step, import the same wav in the Voice step and match it, then preview and render. Nothing to build here.</p>` + bodyStory(d);
   if (!ready) return `<p class="rm-hint">The picture is built after the voice: make the voice in the step before this one and match it, and this step gives the build brief.</p>`;
   return `
     <p>The voice is matched, so Claude Code now builds the picture to it. Copy the build brief into Claude Code opened in the klipian folder.</p>
@@ -455,26 +453,23 @@ function zipPackHTML(d) {
   const packLink = `<a class="btn main" href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}`)}" download="klipian-motion-pack.zip">Download the small pack (zip)</a>`;
   const fullLink = `<a href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}&full=1`)}" download="klipian-motion-pack-full.zip">Full pack</a>`;
   return `<div class="rm-zip">
-    <b>The whole route, in one chat with the AI</b>
+    <b>The whole route, in one chat with the AI (the skill <code>klipian-create</code> is installed in it)</b>
     <ol class="rm-zip-steps">
-      <li><b>One message</b> to the AI (Claude web or any AI that reads a zip): attach the pack <a class="btn main" href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}`)}" download="klipian-motion-pack.zip">Download the small pack (zip)</a> and paste the brief (button above). The small pack holds only the look ${esc(look)}, the rules summary and its example, so it costs few tokens (good for a free account). <a href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}&full=1`)}" download="klipian-motion-pack-full.zip">Full pack</a> (all the code and DESIGN.md, much more tokens) only if the AI cannot work from the small one.</li>
-      <li>The AI replies with the story JSON and the narration text. Paste the story in the next step, then make the voice and match it (steps Facts, Script, Voice).</li>
-      <li>In the Build step: download the <b>voice kit</b> and drop it in the <b>same chat</b>. You paste no second brief: the first one already says what to do.</li>
-      <li>The AI replies with <code>&lt;slug&gt;.zip</code>. Import it in the Build step, then preview and render.</li>
+      <li>Copy the short command above and paste it in the AI.</li>
+      <li>The AI replies with the narration text and the voice settings. It builds no picture yet.</li>
+      <li>Make the voice (a wav) from that text (Google AI Studio, Generate speech) and <b>attach the wav to the same chat</b>. There is no kit to download or import first.</li>
+      <li>The AI times the story to the wav and replies with <code>&lt;slug&gt;.zip</code> (Gemini replies with the files as text: paste its reply in the next step).</li>
+      <li>In the next step (Story): <b>Import the zip</b>. Check the claims, import your wav in the Voice step and match it, then preview and render.</li>
     </ol>
-    <p class="rm-hint">If the AI asks you for the topic, the look or a slug, it did not get the brief: paste the brief again in the same message as the zip. The -create command is not used on this route.</p>
-  </div>`;
-}
-
-function zipVoiceHTML(d) {
-  return `<div class="rm-zip">
-    <b>Step 3 of the route: give the AI the voice</b>
-    <ol class="rm-zip-steps">
-      <li>Download the voice kit: <a class="btn main" href="${profileUrl(`${API}/voice-kit?id=${encodeURIComponent(d.id)}`)}" download="voice-kit.zip">Download the voice kit (zip)</a> <a class="btn" href="${profileUrl(`${API}/voice-kit?id=${encodeURIComponent(d.id)}&text=1`)}" download="story.voiced.txt">For Gemini: the voice-timed story (txt)</a> It holds your voice and the story with the time of every beat.</li>
-      <li>Drop it in the <b>same chat</b> where the AI wrote the narration. Nothing else to paste: its first brief already tells it to build the picture when the kit arrives. A new chat does not know the brief: attach the pack and paste the brief again, then drop the kit.</li>
-      <li>The AI replies with <code>&lt;slug&gt;.zip</code>. Download it and import it below.</li>
-    </ol>
-    <p class="rm-hint">If you change the narration or match the voice again, download the voice kit again: it always holds the current voice.</p>
+    <details class="rm-adv"><summary>The skill is not installed in the AI? Use the full brief and the pack</summary>
+      <p class="rm-hint">One message: attach the pack ${packLink} (the small pack holds only the look ${esc(look)}; ${fullLink} has all the code, much more tokens) and paste the full brief. The AI then works the same two parts.</p>
+      <div class="rm-actions">
+        <button class="btn main" id="rmCopyBrief" data-act="rmCopyBrief" type="button">Copy the full brief</button>
+        <button class="btn" id="rmDownBrief" data-act="rmDownBrief" type="button">Download the brief</button>
+        <span class="rm-err" id="rmBriefErr" role="alert"></span>
+      </div>
+    </details>
+    <p class="rm-hint">If the AI asks you for the topic, the look or a slug, it did not get the command: paste it again. The -create command is not used on this route.</p>
   </div>`;
 }
 

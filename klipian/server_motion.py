@@ -81,7 +81,7 @@ class MotionRoutes:
             reply = {"brief": text, "file": f"{p['id']}-{'revisi' if kind == 'revise' else 'brief'}.md"}
             if kind == "main":                                # the short -create command, and whether this checkout has the skill that runs it
                 reply["short"] = _motion.short_command(p)
-                reply["createSkill"] = (Path(__file__).resolve().parent.parent / ".claude" / "skills" / "create" / "SKILL.md").is_file()
+                reply["createSkill"] = _motion.options_of(p)["maker"] == "zip" or (Path(__file__).resolve().parent.parent / ".claude" / "skills" / "create" / "SKILL.md").is_file()   # on the zip route the skill is in the AI, not here
             return reply
         return self._motion_reply(brief)
 
@@ -173,19 +173,6 @@ class MotionRoutes:
             return self._send_file(_skill.build_gemini(out) if who == "gemini" else _skill.build(out, chatgpt), "application/zip")
         except (_motion.MotionError, OSError) as exc:
             return self._send_json({"error": f"could not build the skill: {getattr(exc, 'message', exc)}"}, 500)
-
-    def _get_motion_voice_kit(self):
-        """voice-kit.zip for the other AI: the voice and the voice-timed story of the video in ?id=."""
-        q = parse_qs(urlparse(self.path).query)
-        try:
-            if (q.get("text") or [""])[0] == "1":                          # an AI that takes no zip (Gemini: PDF, CSV, PY, TXT, MD): the voice-timed story as plain text
-                return self._send_file(_motion.voice_story((q.get("id") or [""])[0]), "text/plain; charset=utf-8")
-            f = _motion.voice_kit((q.get("id") or [""])[0])
-        except _motion.MotionError as exc:
-            return self._send_json({"error": exc.message}, 404 if exc.code == "not_found" else 400)
-        except OSError as exc:
-            return self._send_json({"error": f"could not build the voice kit: {exc}"}, 500)
-        return self._send_file(f, "application/zip")
 
     def _post_motion_zip_upload(self):
         """The video zip of another AI as a raw body (the project's id in the query): checked, copied into remotion/videos/ and loaded as this project's story."""

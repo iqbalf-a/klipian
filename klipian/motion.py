@@ -268,8 +268,8 @@ def next_step(f: dict) -> dict:
             return step
     if not f.get("story"):
         if not f.get("briefed"):
-            return {"key": "brief", "text": "Salin brief ke AI lain" if zip_route else "Salin brief ke Claude Code", "action": "brief"}
-        return {"key": "paste", "text": "Paste the answer from the other AI" if zip_route else "Paste the answer from Claude Code", "action": "paste"}
+            return {"key": "brief", "text": "Copy the short command into the AI (its klipian-create skill does the rest)" if zip_route else "Salin brief ke Claude Code", "action": "brief"}
+        return {"key": "paste", "text": "Make the voice, attach the wav in the AI's chat, then import the zip it hands back" if zip_route else "Paste the answer from Claude Code", "action": "paste"}
     if f.get("rejected"):
         return {"key": "fix", "text": f"Fix the {f['rejected']} rejected claim(s)", "action": "facts"}
     if f.get("pending"):
@@ -277,7 +277,7 @@ def next_step(f: dict) -> dict:
     if not f.get("title"):
         return {"key": "title", "text": "Choose a title", "action": "title"}
     if voice_first and not f.get("voice"):
-        return {"key": "voice", "text": "Make the voice from the script and import it", "action": "voice"}
+        return {"key": "voice", "text": "Import the wav you gave the AI" if zip_route else "Make the voice from the script and import it", "action": "voice"}
     if f.get("voice") and not f.get("aligned"):
         return {"key": "align", "text": "Match the narration", "action": "align"}
     if voice_first:                                                     # the voice is matched: now the picture is built to it
@@ -1093,25 +1093,6 @@ def render_story(pid: str) -> dict | None:
     return story
 
 
-def voice_story(pid: str) -> Path:
-    """The voice-timed story (the final story, with the time of every beat); needs the voice matched to the current story."""
-    voiced = story_file(pid)
-    if voice_file(pid) is None or voiced.name == "story.json":
-        raise MotionError("voice", "Make and match the voice first (steps Voice and Build), then download the voice kit.")
-    return voiced
-
-
-def voice_kit(pid: str) -> Path:
-    """voice-kit.zip for the other AI (the zip route): the narration audio and the voice-timed story. Built when asked."""
-    voiced, audio = voice_story(pid), voice_file(pid)
-    out = motion_dir() / ".tmp" / f"voice-kit-{pid}.zip"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.write(audio, "voice.wav")
-        z.write(voiced, "story.voiced.json")
-    return out
-
-
 def story_file(pid: str) -> Path:
     story = story_of(pid)
     voiced = project_dir(pid) / ("story.fitted.json" if _fit_active(pid) else "story.voiced.json")
@@ -1346,7 +1327,7 @@ STORY_KINDS = {"fakta": "Fact (explain it)", "dongeng": "Story + fact (a made-up
 FLOW_CHOICES = {"picture": "Picture first (Claude Code builds the story and the picture, then you add the voice)",
                 "voice": "Voice first (story text, then the voice, then Claude Code builds the picture to the voice)"}
 # who builds a Khusus video: Claude Code in this checkout, or another AI outside it (Claude web ...) that is given the pack zip and hands a video zip back (motion_import);
-# the zip route is voice first for every look (B88): the AI writes the story and the narration, the person makes the voice, then the AI builds the picture to it (the voice kit);
+# the zip route is voice first for every look (B88): the AI writes the story and the narration, the person makes the voice, then the AI builds the picture to it;
 # only a zip project made before B88 (flow "picture") was one shot
 MAKER_CHOICES = {"claude-code": "Claude Code (in the klipian folder)", "zip": "Another AI (zip import: the AI works outside this repo)"}
 DEFAULT_OPTIONS = {"loop": True, "sting": True, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "auto", "flow": "voice", "maker": "claude-code"}

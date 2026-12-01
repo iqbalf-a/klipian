@@ -80,33 +80,16 @@ class ZipRoute(unittest.TestCase):
         with self.assertRaises(motion.MotionError):
             motion.create("kenapa langit biru", 40, options={"maker": "zip"})
 
-    def test_voice_kit_needs_the_matched_voice(self):
-        paths.use_workspace(tempfile.mkdtemp())
-        p = motion.create("kenapa langit biru", 40, options={"maker": "zip", "look": "2d"})
-        with self.assertRaises(motion.MotionError):
-            motion.voice_kit(p["id"])
-
-    def test_voice_kit_holds_voice_and_timed_story(self):
-        d = Path(tempfile.mkdtemp())
-        (d / "narration.wav").write_bytes(b"RIFFfake")
-        (d / "story.voiced.json").write_text("{}", encoding="utf-8")
-        real = motion.story_file, motion.voice_file
-        motion.story_file, motion.voice_file = (lambda pid: d / "story.voiced.json"), (lambda pid: d / "narration.wav")
-        try:
-            with zipfile.ZipFile(motion.voice_kit("x")) as z:
-                self.assertEqual(sorted(z.namelist()), ["story.voiced.json", "voice.wav"])
-        finally:
-            motion.story_file, motion.voice_file = real
-
     def test_brief_says_zip_mode(self):
         paths.use_workspace(tempfile.mkdtemp())
         p = motion.create("kenapa langit biru", 40, options={"maker": "zip", "look": "2d"})
         text = motion.build_brief(motion.load(p["id"]))
         self.assertIn("Zip mode", text)
-        self.assertNotIn("One shot", text)                              # B88: every look waits for the voice, one brief, two parts, the voice kit in between
+        self.assertNotIn("One shot", text)                              # B88: every look waits for the voice, one brief, two parts, the wav attached in between
         self.assertIn("PART A", text)
         self.assertIn("PART B", text)
-        self.assertIn("voice-kit.zip", text)
+        self.assertIn("kit/timewav.py", text)
+        self.assertNotIn("voice-kit.zip", text)
         old = motion.load(motion.create("kenapa langit biru", 40, options={"maker": "zip", "look": "2d"})["id"])
         old["options"]["flow"] = "picture"                              # a project made before B88 stays one shot
         old_text = motion.build_brief(old)
@@ -184,7 +167,7 @@ class RoundTrip(unittest.TestCase):
             with zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "h.zip", look, lite=True)) as z:
                 return z.read("HOW-TO.md").decode("utf-8")
         for look in ("2d", "iso", "text", "ricks"):
-            self.assertIn("voice-kit.zip", howto(look))                  # B88: every look is two parts
+            self.assertIn("kit/timewav.py", howto(look))                  # B88: every look is two parts, the kit times the story to the wav
             self.assertNotIn("ONE reply", howto(look))
 
     def test_skill_zip(self):
@@ -206,7 +189,7 @@ class RoundTrip(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         with zipfile.ZipFile(motion_skill.build_gemini(tmp / "g.zip")) as z:
             names = z.namelist()
-            self.assertEqual(sorted(names), ["SKILL.md", "knowledge-2d.md", "knowledge-iso.md", "knowledge-text.md"])   # only .md/.txt, no ricks
+            self.assertEqual(sorted(names), ["SKILL.md", "knowledge-2d.md", "knowledge-iso.md", "knowledge-ricks.md", "knowledge-text.md", "timewav.py", "voicelib.py"])   # only .md/.txt, every look
             self.assertIn("=== FILE: pack/HOW-TO.md ===", z.read("knowledge-2d.md").decode("utf-8"))
         reply = "intro\n=== FILE: abc/story.json ===\n```json\n{\"a\": 1}\n```\n**=== FILE: abc/index.tsx ===**\n```tsx\nconst x = 1;\n```\nNot checked: render"
         with zipfile.ZipFile(motion_skill.unbundle(reply, tmp / "abc.zip")) as z:

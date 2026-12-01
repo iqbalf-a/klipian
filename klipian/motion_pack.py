@@ -130,9 +130,22 @@ def _lite_design(look: str | None = None) -> str:
 
 
 FLOW_TWO_PARTS = """You make ONE video for klipian, in ONE conversation with two parts (every look: the picture is built to the voice, never before it, B88):
-- **Part A (now):** write the story and the narration text, in your reply. Then stop and wait.
-- **Part B (when the person drops `voice-kit.zip`):** build the video to the voice and hand it back as one zip."""
-RULE_TWO_PARTS = "In part B its content is the `story.voiced.json` of the voice kit, unchanged."
+- **Part A (now):** write the story and the narration text, in your reply. Then stop and wait for the voice.
+- **Part B (when the person attaches the voice, a wav, to this chat):** time the story to it with `kit/timewav.py`, build the video to those times and hand it back as one zip. There is no other kit to wait for."""
+RULE_TWO_PARTS = "In part B its content is the `story.voiced.json` that `kit/timewav.py` made from the wav, unchanged."
+KIT_NOTE = """- `kit/`: `timewav.py` and `voicelib.py` (Python standard library only). Part B: `python kit/timewav.py <story.json> <voice.wav> <out-folder>` writes `<out-folder>/story.voiced.json` (the voice-timed story: every beat has its time from the voice) and `<out-folder>/words.json` (the word times, for the video's `words.json`). You cannot hear the wav: these files are how you know the times. Cannot run Python? Spread each beat's words over the wav's length by hand, in proportion to the words' lengths, and say so under "Not checked"."""
+EXTRAS_NOTE = """- `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` as in the small pack: RUN `python check.py <your-video-folder>` before you zip and fix every FAIL; sound names only from `sfx-names.md` and none from `recent-used.md`; import only names listed in `design-api.md`."""
+
+
+def _howto(text: str, extras: bool = False) -> str:
+    """HOW-TO.md with the kit (and, for the complete pack, the extras) listed before the hard rules."""
+    head, rule = text.split("\n## Hard rules", 1)
+    return head.rstrip("\n") + "\n" + KIT_NOTE + ("\n" + EXTRAS_NOTE if extras else "") + "\n\n## Hard rules" + rule
+
+
+def _kit_files() -> list[tuple[str, bytes]]:
+    here = Path(__file__).parent
+    return [("kit/timewav.py", (here / "kit_timewav.py").read_bytes()), ("kit/voicelib.py", (here / "motion_voice.py").read_bytes())]
 
 
 
@@ -162,13 +175,22 @@ def src_closure(starts: list[Path]) -> set[Path]:
     return {f for f in seen if src in f.parents}
 
 
-def build(out: Path, look: str | None = None, lite: bool = False) -> Path:
+def build(out: Path, look: str | None = None, lite: bool = False, extras: bool = False) -> Path:
+    """The pack. lite: the small one (few tokens). extras: the complete pack (all the code and DESIGN.md) PLUS the small pack's check.py, sound names, recent
+    list and API names, for an AI that takes many files (the Claude and ChatGPT skills)."""
     if lite:
         return _build_lite(out, look)
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
     starts = [(REMOTION / "videos" / s / "index.tsx").resolve() for k in looks for s in EXAMPLES[k]] + [(REMOTION / "src" / f).resolve() for f in ALWAYS]
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("HOW-TO.md", HOWTO.format(looks="/".join(looks), design_iso=" (and `DESIGN-iso.md`, the iso rules)" if "iso" in looks else "", **_flow(look)))
+        z.writestr("HOW-TO.md", _howto(HOWTO.format(looks="/".join(looks), design_iso=" (and `DESIGN-iso.md`, the iso rules)" if "iso" in looks else "", **_flow(look)), extras))
+        for name, data in _kit_files():
+            z.writestr(name, data)
+        if extras:
+            z.write(REMOTION / "src" / "design" / "index.ts", "design-api.md")
+            z.write(Path(__file__).with_name("pack_check.py"), "check.py")
+            z.writestr("sfx-names.md", _sfx_names())
+            z.writestr("recent-used.md", _recent_used())
         for f in ("DESIGN.md", "package.json", "tsconfig.json") + (("DESIGN-iso.md",) if "iso" in looks else ()):
             z.write(REMOTION / f, f)
         for f in sorted(src_closure(starts)):
@@ -188,7 +210,9 @@ def _build_lite(out: Path, look: str | None) -> Path:
     """The small pack (a free account has few tokens): the rules summary, the API names, catalog.ts, the template and the example of ONE look. No src/ code."""
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("HOW-TO.md", LITE_HOWTO.format(looks="/".join(looks), design_iso="", ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE, **_flow(look)))
+        z.writestr("HOW-TO.md", _howto(LITE_HOWTO.format(looks="/".join(looks), design_iso="", ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE, **_flow(look))))
+        for name, data in _kit_files():
+            z.writestr(name, data)
         z.writestr("DESIGN-lite.md", _lite_design(look))
         if "iso" in looks:
             z.write(REMOTION / "DESIGN-iso.md", "DESIGN-iso.md")

@@ -349,7 +349,7 @@ def _for_options(items: list[str], opts: dict) -> list[str]:
     if sting and loop:
         return items
     order = ('The first beat is `hook`; the second is `sting` with the narration exactly "Intip yuk!"; the last is `outro`.' if sting else
-             "The first beat is `hook` and the last is `outro`; there is no `sting` beat (the option turns it off). The style check's `must 1` FAIL is then expected: copy it into your report, do not fix it.")
+             "The first beat is `hook` and the last is `outro`; there is no `sting` beat (the option turns it off) and the words `Intip yuk` appear nowhere: not in a narration, a text, a title or a label. The style check's `must 1` FAIL is then expected: copy it into your report, do not fix it.")
     outro = "The outro has an empty narration and no mascot, label or pill" + ("; its scene repeats the first beat's scene so the video loops." if loop else
                                                                                 "; it does not return to the first beat's scene (the option turns the loop off).")
     mistake = ("The sting's narration is not exactly \"Intip yuk!\", or the" if sting else "A `sting` beat although the option turns it off, or the") + " outro has narration, a mascot, a label or a pill."
@@ -390,7 +390,7 @@ Write nothing else: no note, log or scratch file, nothing of `src/`, no narratio
 | --- | --- |
 | Part A: the story | the whole story JSON in your reply as one fenced `json` block |
 | Part A: the narration text | in your reply, one block per target voice app |
-| Part B (after `voice-kit.zip`): the video | `{slug}.zip`: one top folder `{slug}/` with `index.tsx`, `plan.ts`, `sfx.ts`, `meta.json`, `story.json` (+ `set.json`, `words.json` as the example has) |
+| Part B (after the person attaches the wav): the video | `{slug}.zip`: one top folder `{slug}/` with `index.tsx`, `plan.ts`, `sfx.ts`, `meta.json`, `story.json` (+ `set.json`, `words.json` as the example has) |
 
 Write nothing else: no note, log or scratch file, nothing of `src/`. (`{slug}` is a suggested name; keep the same name everywhere.)"""
     return f"""## 2. What you must produce (exact files)
@@ -459,7 +459,7 @@ Expected: your reply ends with these instructions."""
 def brief_stage(p: dict, opts: dict) -> int | None:
     """Voice first (the option "flow"): stage 1 is the story and the narration text only, stage 2 (once the voice is matched in klipian) builds the picture
     to the voice. None for picture first, where one brief does everything."""
-    if opts.get("maker") == "zip":                                      # another AI outside the repo, ONE brief: two parts (it waits for the voice kit in between); 4 = one shot, only a zip project made before B88 (flow "picture")
+    if opts.get("maker") == "zip":                                      # another AI outside the repo, ONE brief: two parts (it waits for the wav, attached in its chat, in between); 4 = one shot, only a zip project made before B88 (flow "picture")
         return 3 if opts.get("flow") == "voice" else 4
     if opts.get("flow") != "voice":
         return None
@@ -503,29 +503,29 @@ def _stage_steps(text: str, slug: str, stage: int, p: dict) -> str:
 
 
 def _zip_steps(head: str, sec: dict, slug: str) -> str:
-    """The zip route (stage 3): ONE brief for the whole conversation. Part A (now): the story and the narration text, then stop. Part B (after the person drops
-    voice-kit.zip: the voice and the voice-timed story): build the folder to the voice and hand it back as one zip. The person never pastes a second brief."""
-    a1 = sec[1].replace("Save it as", "Print the whole story JSON as one fenced `json` block in your reply (the person pastes it into klipian) and save it as", 1)
+    """The zip route (stage 3): ONE brief for the whole conversation. Part A (now): the story and the narration text, then stop. Part B (after the person attaches the wav: it times the story to it with the kit): build the folder to the voice and hand it back as one zip. The person never pastes a second brief."""
+    a1 = sec[1].replace("Save it as", "Print the whole story JSON as one fenced `json` block in your reply (you read it again in part B; the person does not paste it anywhere) and save it as", 1)
     a_stop = ("A4: stop and wait\n"
-              "Do: end your reply with these words to the person: make the voice from the narration text in your own voice app, import it in klipian "
-              "(step \"Import the voice and match it\"), then download the voice kit (`voice-kit.zip`) from klipian's Build step and drop it in this same chat. "
+              "Do: end your reply with these words to the person: make the voice (a wav) from the narration text in your own voice app (Google AI Studio, Generate speech) and attach the wav "
+              "to this same chat. Nothing to import or download first. "
               "Make nothing else until it arrives: no video folder, no pictures, no code.\n"
               "Expected: your reply ends with that request.")
-    b1 = ("B1: read the voice kit\n"
-          "Do: the person drops `voice-kit.zip`. Unzip it: `story.voiced.json` is the voice-timed story, so the narration is FINAL and every beat already has its time "
-          f"from the voice. Save it exactly as `remotion/stories/{slug}.json` (never change a narration, a beat, a time or a claim: a change would make the voice not fit) and build the picture to "
-          "these times. `voice.wav` is the audio of the narration; you cannot play it and do not need to, the times are in the JSON.\n"
+    b1 = ("B1: time the story to the voice\n"
+          "Do: the person attaches the voice, a wav. Run `python kit/timewav.py <the story json file> <the wav> <out-folder>` (the kit is in the pack and needs only Python): "
+          "`<out-folder>/story.voiced.json` is the voice-timed story, so the narration is FINAL and every beat has its time from the voice. "
+          f"Save it exactly as `remotion/stories/{slug}.json` (never change a narration, a beat, a time or a claim: a change would make the voice not fit), `<out-folder>/words.json` as the video's `words.json`, and build the picture to "
+          "these times. You cannot hear the wav and do not need to: the times are how you know it. Cannot run Python? Spread each beat's words over the wav's length by hand in proportion to the words' lengths, and list that under \"Not checked\".\n"
           f"Expected: the file `remotion/stories/{slug}.json` exists and is plain JSON.")
     b4 = sec[4].replace("Do: read", "Do: build every beat to the times of the voice-timed story. Read", 1)
     b_last = (f"B7: hand back the zip\n"
-              f"Do: zip the folder `{slug}/` as `{slug}.zip` (one top folder, no other file) and give it to the person. In plain words: in klipian's Build step press "
-              "\"Import the zip\", then \"Match with the narration\" again (the story file changed), look at the preview, then Render.\n"
+              f"Do: zip the folder `{slug}/` as `{slug}.zip` (one top folder, no other file) and give it to the person. In plain words: in klipian press "
+              "\"Import the zip\" (the story, the claims and the video come from it), import your wav in the Voice step and press \"Match with the narration\", look at the preview, then Render.\n"
               f"Expected: `{slug}.zip` exists and your reply lists what you could not check.")
     steps = [("A1", a1), ("A2", sec[2]), ("A3", sec[7]), ("A4", a_stop), ("B1", b1), ("B2", sec[2]), ("B3", sec[3]), ("B4", b4), ("B5", sec[5]), ("B6", sec[6]), ("B7", b_last)]
     out = [head, "## PART A: now (story and narration text)"]
     for label, text in steps:
         if label == "B1":
-            out.append("## PART B: after the person drops voice-kit.zip (build the picture)")
+            out.append("## PART B: after the person attaches the voice, a wav (build the picture)")
         out.append(f"{STEP_MARK}{label}:{text.split(':', 1)[1]}")
     return "\n\n".join(out)
 
@@ -558,8 +558,8 @@ def _zip_note(opts: dict, stage: int | None) -> str:
                            "titles, post, music): klipian reads the facts and the narration text from it. The voice is made afterwards in klipian and the beats are fitted to it, so write every beat's narration "
                            "to the length of its seconds. Put nothing of `src/` in it.\n\n")
     return ZIP_NOTE + ("**One conversation, two parts, one brief:** this is the only brief you get. Part A now: the story JSON and the narration texts in your reply, then stop and wait. "
-                       "Part B once the person drops `voice-kit.zip`: build the picture to the voice and deliver **one zip** named `{slug}.zip` with exactly one top folder `{slug}/` holding the video's files "
-                       "(index.tsx, story.json, meta.json, plus plan.ts, sfx.ts, set.json, words.json as the example of your look has). Its story.json is the voice-timed story from the voice kit, unchanged. "
+                       "Part B once the person attaches the voice (a wav): time the story to it with `kit/timewav.py`, build the picture to the voice and deliver **one zip** named `{slug}.zip` with exactly one top folder `{slug}/` holding the video's files "
+                       "(index.tsx, story.json, meta.json, plus plan.ts, sfx.ts, set.json, words.json as the example of your look has). Its story.json is the voice-timed story that `kit/timewav.py` made from the wav, unchanged. "
                        "Put nothing of `src/` in it. The person imports the zip in klipian.\n\n")
 
 
@@ -569,7 +569,7 @@ def _stage_note(stage: int | None) -> str:
     if stage == 1:
         return "**This is stage 1 of 2 (voice first):** write the story and the narration text only. The picture is built in stage 2, after the voice is made. Do not make the video folder, the stills or any code in this stage.\n\n"
     if stage == 3:
-        return "**Two parts (voice first):** part A now writes the story and the narration text; part B starts only when the voice kit arrives. Do not make the video folder, the stills or any code before it.\n\n"
+        return "**Two parts (voice first):** part A now writes the story and the narration text; part B starts only when the person attaches the voice (a wav). Do not make the video folder, the stills or any code before it.\n\n"
     if stage == 2:
         return "**This is stage 2 of 2 (voice first):** the story and its voice already exist. Build the video folder and the picture to the voice; the narration is final.\n\n"
     return ""
@@ -866,10 +866,7 @@ def short_command(p: dict) -> str:
         parts.append(opts["story"])
     if opts.get("direct") and look != "ricks":                       # ricks always goes straight in (B46 l)
         parts.append("langsung")
-    if look == "ricks":                                               # ricks has no sting unless asked (B46 l)
-        if opts["sting"]:
-            parts.append("intip")
-    elif not opts["sting"]:
+    if look != "ricks" and not opts["sting"]:                          # ricks never has the sting, so it has no token (B46 l)
         parts.append("nointip")
     if opts["voiceTargets"] != list(_m.VOICE_TARGETS):
         parts.append("suara=" + ",".join(opts["voiceTargets"]))

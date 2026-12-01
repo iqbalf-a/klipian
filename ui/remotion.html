@@ -49,7 +49,7 @@
           <div class="rm-actions"><a class="btn main" id="rmSkillLink" href="/api/motion/skill" download="klipian-create-claude.zip">Download skill for Claude (zip)</a>
             <a class="btn main" id="rmSkillLinkGpt" href="/api/motion/skill?for=chatgpt" download="klipian-create-chatgpt.zip">Download plugin for ChatGPT (zip)</a>
             <a class="btn main" id="rmSkillLinkGem" href="/api/motion/skill?for=gemini" download="klipian-create-gemini.zip">Download skill for Gemini (zip)</a></div>
-          <p class="rm-hint">Gemini: upload the zip as a skill (<code>SKILL.md</code> sits at its first level; Gemini takes only PDF, CSV, PY, TXT, MD; no ricks look). As a Gem instead: unzip, paste <code>SKILL.md</code> as the instructions and upload the <code>knowledge-*.md</code> files. Gemini cannot hand back a zip: in step 3 (Story) paste its whole reply into "Paste its reply here" and klipian builds the zip itself.</p>
+          <p class="rm-hint">Gemini: upload the zip as a skill (<code>SKILL.md</code> sits at its first level; Gemini takes only PDF, CSV, PY, TXT, MD). As a Gem instead: unzip, paste <code>SKILL.md</code> as the instructions and upload the <code>knowledge-*.md</code> files. Gemini cannot hand back a zip: in step 3 (Story) paste its whole reply into "Paste its reply here" and klipian builds the zip itself.</p>
           <p class="rm-hint">Claude: claude.ai, Plugins, Add, Upload plugin. ChatGPT: the plugins page, upload plugin (the zip holds <code>skills/klipian-create/SKILL.md</code>, the layout ChatGPT asks for). Both zips hold the same rules.</p>
         </div>
         <div id="rmVideosPane">
@@ -109,13 +109,13 @@
             <label class="rm-maker-opt"><input type="radio" name="rmMaker" value="claude-code" checked>
               <span><b>Normal: Claude Code in the klipian folder</b><span class="rm-hint">The usual route. Everything is built inside this repo.</span></span></label>
             <label class="rm-maker-opt"><input type="radio" name="rmMaker" value="zip">
-              <span><b>Special: import from another AI (zip)</b><span class="rm-hint">For an AI outside this repo (Claude web or any AI that reads a zip). A different route with its own steps. Always voice first.</span></span></label>
+              <span><b>Special: import from another AI (zip)</b><span class="rm-hint">For an AI outside this repo (Claude web or any AI that reads a zip). A different route with its own steps. Always voice first: the wav goes to the AI.</span></span></label>
             <ol class="rm-hint rm-maker-steps" id="rmMakerSteps" hidden>
-              <li>Choose a look (iso, 2d, text or ricks) in Optional first: the pack for the AI only holds that look, so it stays small.</li>
-              <li>klipian gives you a small pack (zip) and a brief. ONE message to the AI: attach the pack and paste the brief.</li>
-              <li>The AI replies with the story (narration, claims, titles) and the narration text, then waits. You paste the story here.</li>
-              <li>You make the voice (a wav) from the Script step (Google AI Studio ...), import it and match it. The picture is never built before the voice.</li>
-              <li>You give the AI the voice kit (or, for Gemini, the voice-timed story as text) in the same chat. It builds the picture to the voice and hands back one zip. You import it, preview and render.</li>
+              <li>Choose a look (iso, 2d, text or ricks) in Optional first, then create the topic.</li>
+              <li>Copy the SHORT command (the skill <code>klipian-create</code> is installed in your AI) and paste it there. No pack to attach, no long brief.</li>
+              <li>The AI replies with the narration text and the voice settings. You make the voice (a wav) from it (Google AI Studio ...).</li>
+              <li>You attach the wav to the same chat (no kit to export). The AI times the story to it, builds the picture and hands back one zip (Gemini: its reply as text).</li>
+              <li>You import it here (Story step), import the same wav in the Voice step and match it, then preview and render.</li>
             </ol>
           </div>
           <div class="flex items-center gap-2">

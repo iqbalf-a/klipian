@@ -418,8 +418,9 @@
         <b>Paste the story and the storyboard</b>, check the facts, make the voice (a wav) from the script and match it; then the step
         <b>Build the picture to the voice</b> gives a second brief (stage 2, with the voice-timed story inside it, so any Claude Code session can use it).
         Choose the folder it made, load the story, press <b>Match with the narration</b> once more (the story file changed), then Preview and Render.
-        Another AI (zip route: Claude web, ChatGPT, Gemini) works the same way in one chat: part A the story and the narration text, then you drop the voice kit
-        (Gemini takes no zip: use the voice-timed story as text), then part B hands back the zip. The <code>-create</code> command also stops after stage 1 and builds with
+        Another AI (zip route: Claude, ChatGPT, Gemini) works the same way in one chat, with the skill <code>klipian-create</code> installed in it: you paste a short command,
+        it replies with the narration text, you attach the wav, it times the story to the wav with the kit inside its skill and hands back the zip (Gemini: its reply as text).
+        There is no kit to export from klipian. The <code>-create</code> command also stops after stage 1 and builds with
         <code>wav=</code>. Videos made before B88 keep the old picture-first order.</p>
       <p><b>Video kind.</b> The main flow is <i>Custom</i>: the video is built in a Claude Code session (read <code>remotion/DESIGN.md</code>). The
         <i>Template</i> kind (klipian's template from a pasted AI answer) is hidden under <b>Advanced settings</b> and still works for

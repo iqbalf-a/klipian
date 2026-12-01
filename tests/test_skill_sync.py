@@ -1,0 +1,97 @@
+"""The four `-create` skills say the same: the repo's .claude/skills/create/SKILL.md and the SKILL.md of the Claude, ChatGPT and Gemini zips (ian 2026-12-02).
+What `-create` means is written once in klipian/create_contract.py. If this fails: edit the block there, run `python -m klipian.create_contract --write`
+(the repo skill) and rebuild the zips. Also checks the kit (word times from a wav) works from the zip alone."""
+import json
+import math
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+import wave
+import zipfile
+from pathlib import Path
+
+from klipian import create_contract, motion, motion_brief, motion_skill, paths
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def zip_texts(build, *args) -> tuple[zipfile.ZipFile, dict[str, str]]:
+    z = zipfile.ZipFile(build(Path(tempfile.mkdtemp()) / "s.zip", *args))
+    return z, {n: z.read(n).decode("utf-8", "replace") for n in z.namelist() if n.endswith((".md", ".py"))}
+
+
+class SkillSync(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.repo = (REPO / ".claude" / "skills" / "create" / "SKILL.md").read_text(encoding="utf-8")
+        cls.claude_zip, cls.claude = zip_texts(motion_skill.build)
+        cls.chatgpt_zip, cls.chatgpt = zip_texts(motion_skill.build, True)
+        cls.gemini_zip, cls.gemini = zip_texts(motion_skill.build_gemini)
+
+    def test_every_skill_carries_every_contract_block(self):
+        skills = {"repo": self.repo, "claude": self.claude["klipian-create/SKILL.md"], "chatgpt": self.chatgpt["skills/klipian-create/SKILL.md"], "gemini": self.gemini["SKILL.md"]}
+        for name, text in skills.items():
+            self.assertEqual(create_contract.check(text), [], f"{name} skill is out of sync with klipian/create_contract.py (run: python -m klipian.create_contract --write, rebuild the zips)")
+
+    def test_zip_formats(self):
+        self.assertIn("klipian-create/SKILL.md", self.claude_zip.namelist())                     # Claude: folder/SKILL.md
+        self.assertTrue(all(n.startswith("skills/klipian-create/") for n in self.chatgpt_zip.namelist()))      # ChatGPT: skills/<name>/SKILL.md
+        self.assertEqual(self.claude["klipian-create/SKILL.md"], self.chatgpt["skills/klipian-create/SKILL.md"])
+        self.assertIn("SKILL.md", self.gemini_zip.namelist())                                    # Gemini: SKILL.md at the first level, only PDF/CSV/PY/TXT/MD
+        self.assertTrue(all(Path(n).suffix in {".md", ".py", ".txt", ".csv", ".pdf"} for n in self.gemini_zip.namelist()), self.gemini_zip.namelist())
+        self.assertEqual(sorted(n for n in self.gemini_zip.namelist() if n.startswith("knowledge-")), [f"knowledge-{k}.md" for k in sorted(motion_skill.LOOKS)])
+
+    def test_claude_and_chatgpt_hold_the_complete_pack_gemini_the_small_one(self):
+        names = set(self.claude_zip.namelist())
+        for look in motion_skill.LOOKS:
+            base = f"klipian-create/references/{look}/"
+            for f in ("brief.md", "pack/HOW-TO.md", "pack/DESIGN.md", "pack/check.py", "pack/sfx-names.md", "pack/recent-used.md", "pack/design-api.md", "pack/kit/timewav.py", "pack/kit/voicelib.py", "pack/src/catalog.ts"):
+                self.assertIn(base + f, names, f"{look}: {f}")
+        self.assertNotIn("klipian-create/references/2d/pack/DESIGN-lite.md", names)                # the complete pack, not the small one
+        self.assertIn("=== FILE: pack/kit/timewav.py ===", self.gemini["knowledge-2d.md"])
+        self.assertIn("timewav.py", self.gemini_zip.namelist())
+
+    def test_no_skill_waits_for_a_voice_kit_export(self):
+        every = {**{"repo": self.repo}, **self.claude, **self.gemini}
+        for name, text in every.items():
+            self.assertNotIn("voice-kit.zip", text, name)
+            self.assertNotIn("voice kit", text.replace("There is no voice kit to export from klipian.", "").lower(), name)      # rule B88 itself says so, in DESIGN.md
+        self.assertIn("attach", self.claude["klipian-create/references/2d/brief.md"].lower())
+
+    def test_ricks_has_no_sting_everywhere(self):
+        for text in (self.claude["klipian-create/references/ricks/brief.md"], self.gemini["knowledge-ricks.md"]):
+            self.assertIn("Intip yuk!: no (no sting beat)", text)
+        self.assertIn("Intip yuk!: yes", self.claude["klipian-create/references/2d/brief.md"])
+        paths.use_workspace(tempfile.mkdtemp())
+        p = motion.create("kenapa langit biru", 60, "", {"kind": "khusus", "maker": "zip", "look": "ricks", "sting": True})
+        self.assertNotIn("intip", motion_brief.short_command(motion.load(p["id"])).split())
+
+    def test_kit_times_a_wav_from_the_zip_alone(self):
+        rate = 24000
+        tone = lambda sec: [int(9000 * math.sin(2 * math.pi * 220 * i / rate)) for i in range(int(sec * rate))]       # noqa: E731
+        samples = [0] * 7200 + tone(2.0) + [0] * 12000 + tone(3.0) + [0] * 14400 + tone(1.5) + [0] * 9600
+        d = Path(tempfile.mkdtemp())
+        with wave.open(str(d / "v.wav"), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(rate)
+            w.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+        story = {"duration": 9, "beats": [{"id": "hook", "kind": "hook", "dur": 3, "narration": "Satu dua tiga empat lima enam"},
+                                          {"id": "b", "kind": "explain", "dur": 3, "narration": "Tujuh delapan sembilan sepuluh sebelas dua belas tiga belas empat belas"},
+                                          {"id": "c", "kind": "explain", "dur": 2, "narration": "Lima belas enam belas tujuh belas"}, {"id": "outro", "kind": "outro", "dur": 1, "narration": ""}]}
+        (d / "story.json").write_text(json.dumps(story), encoding="utf-8")
+        self.claude_zip.extractall(d / "skill")
+        kit = d / "skill" / "klipian-create" / "references" / "2d" / "pack" / "kit"
+        r = subprocess.run([sys.executable, "-I", str(kit / "timewav.py"), str(d / "story.json"), str(d / "v.wav"), str(d / "out")], capture_output=True, text=True, cwd=d)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        voiced = json.loads((d / "out" / "story.voiced.json").read_text(encoding="utf-8"))
+        dur = {b["id"]: b["dur"] for b in voiced["beats"]}
+        self.assertAlmostEqual(dur["hook"], 2.8, delta=0.15)                   # the hook runs to where the second beat's speech starts (after the real pause)
+        self.assertAlmostEqual(dur["b"], 3.6, delta=0.15)
+        self.assertTrue(json.loads((d / "out" / "words.json").read_text(encoding="utf-8"))[0]["a"] >= 0.25)      # the speech starts after the leading silence
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -236,7 +236,10 @@ def match_table(planned: list[dict], timed: dict, target: float) -> dict:
 # "fit": cut the recording at the subtitle lines and lay the pieces into the planned beats (the narration is shorter than the plan)
 # --------------------------------------------------------------------------
 
-_WIDTHS = json.loads((Path(__file__).parent / "caption_widths.json").read_text(encoding="utf-8"))   # made from remotion/src/fontMetrics.ts
+try:
+    _WIDTHS = json.loads((Path(__file__).parent / "caption_widths.json").read_text(encoding="utf-8"))   # made from remotion/src/fontMetrics.ts
+except OSError:                                                  # the kit for an AI outside the repo has voicelib.py alone: it only times words, it never lays captions out
+    _WIDTHS = {}
 # the caption looks of remotion/src/layout.ts CAPTION_VARIANTS: font size, text width, lines, words a page
 CAPTION_LOOKS = {"classic": (56, 720, 2, 10**9), "wide": (46, 720, 1, 10**9), "punch": (76, 700, 1, 3)}
 FIT_LEAD = 0.15              # a piece starts this long before its first word (less when the neighbour is closer)
