@@ -86,18 +86,40 @@ def ricks_camera(idx: str) -> list[str]:
 
 
 # ---------------------------------------------------------------- ricks3 (the flat-2D kit, src/ricks3): the same B64 / B67 / B69 rules, read from the video's shot list and cast
+RICKS3_CAMERA_V1 = ["penjual-es-balok-yang-mengubur"]               # ricks3 videos made before B86 (narrative camera): they keep the old camera checks only
+RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
+RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)
 RICKS3_WALK_MAX = 1.1                                                # act.ts WALK_MAX: the walk cycle cannot keep up above this (m/s); the render throws otherwise
 
 
+def frame_cam(pos: list[float], h: float, size: str, angle: str, side: float | None = None, w: float | None = None) -> list[float]:
+    """core.ts frame(): the camera [x, y, z, lx, ly, lz] for a target at `pos` (its base) of height `h`"""
+    import math
+    cy = 0.75 * h if size == "close" else 0.5 * h if size == "insert" else 0.55 * h
+    d = h * RICKS3_FRAME[size]
+    if w:
+        d = max(d, w / (0.409 * 0.8))
+    e = math.radians(max(RICKS3_ELEV[angle], 25) if size == "aerial" else RICKS3_ELEV[angle])
+    az = math.radians(side if side is not None else (30 if angle == "threeq" else 0))
+    look = [pos[0], pos[1] + cy, pos[2]]
+    p = [look[0] + math.sin(az) * math.cos(e) * d, max(look[1] + math.sin(e) * d, 0.12), look[2] + math.cos(az) * math.cos(e) * d]
+    return p + look
+
+
 def _split_top(txt: str) -> list[str]:
-    """split on the commas that are not inside (), [] or {}"""
-    out, depth, cur = [], 0, ""
+    """split on the commas that are not inside (), [] or {} or a string"""
+    out, depth, cur, q = [], 0, "", ""
     for ch in txt:
-        if ch in "([{":
+        if q:
+            if ch == q:
+                q = ""
+        elif ch in "\"'":
+            q = ch
+        elif ch in "([{":
             depth += 1
         elif ch in ")]}":
             depth -= 1
-        if ch == "," and depth == 0:
+        if ch == "," and depth == 0 and not q:
             out.append(cur)
             cur = ""
         else:
@@ -145,7 +167,7 @@ class _R3:
                     val = self.num(v)
                     if val is not None:
                         self.consts[f"{mm.group(1)}.{k.strip()}"] = val
-        for mm in re.finditer(r"(?:export\s+)?const\s+([A-Z][A-Z0-9_]*)\s*=\s*(cam\()", src):
+        for mm in re.finditer(r"(?:export\s+)?const\s+([A-Za-z_]\w*)\s*=\s*((?:cam|frame|orbit|dolly|tiltTo)\()", src):
             self.cams[mm.group(1)] = src[mm.start(2):_balanced(src, mm.end() - 1, "(", ")")]
 
     def word(self, tok: str, n: int, end: bool) -> float | None:
@@ -161,6 +183,37 @@ class _R3:
             return float(eval(e, {"__builtins__": {}}))              # only digits and + - * / ( ) reach here
         except Exception:
             return None
+
+    def target(self, txt: str) -> tuple[list[float], float] | None:
+        """a frame() target: V(x, y, z) (a person, 1.7 m), { pos: V(..), h: n } or the name of a constant that is one of those"""
+        t = txt.strip()
+        mm = re.search(r"(?:\bconst|,)\s+" + re.escape(t) + r"\s*(?::[^=]+)?=\s*([V{])", self.src) if re.fullmatch(r"[A-Za-z_]\w*", t) else None
+        if mm:
+            a = mm.end() - 1
+            t = self.src[a:_balanced(self.src, a + 1, "(", ")")] if mm.group(1) == "V" else self.src[a:_balanced(self.src, a, "{", "}")]
+        m = re.fullmatch(r"V\((.*)\)", t, re.S)
+        if m:
+            v = [self.num(a) for a in _split_top(m.group(1))]
+            return (v, 1.7) if len(v) == 3 and None not in v else None
+        m = re.fullmatch(r"\{\s*pos:\s*V\((.*?)\)\s*(?:,\s*h:\s*([^,}]+?))?\s*,?\s*\}", t, re.S)
+        if m:
+            v, h = [self.num(a) for a in _split_top(m.group(1))], self.num(m.group(2)) if m.group(2) else 1.7
+            return (v, h) if len(v) == 3 and None not in v and h is not None else None
+        return None
+
+    def meta(self, txt: str) -> tuple[str | None, str | None]:
+        """(size, angle) a frame() call declares, looking through orbit / dolly / tiltTo"""
+        t = txt.strip()
+        if t in self.cams:
+            return self.meta(self.cams[t])
+        m = re.fullmatch(r"(orbit|dolly|tiltTo)\((.*)\)", t, re.S)
+        if m:
+            return self.meta(_split_top(m.group(2))[0])
+        m = re.fullmatch(r"frame\((.*)\)", t, re.S)
+        if m:
+            a = _split_top(m.group(1))
+            return (a[1].strip("\"' "), a[2].strip("\"' ")) if len(a) >= 3 else (None, None)
+        return None, None
 
     def cam(self, txt: str) -> list[float] | None:
         """a camera as [x, y, z, lx, ly, lz]: `cam(x, y, z, lx, ly, lz)` (the rest by the helper's defaults), `{ pos: V(..), look: V(..) }` or the name of a cam constant"""
@@ -181,6 +234,39 @@ class _R3:
                 return x if dflt == "x" else self.num(dflt)
             out = [x, v[1], v[2], arg(3, d[0]), arg(4, d[1]), arg(5, d[2])]
             return None if any(o is None for o in out) else out
+        m = re.fullmatch(r"frame\((.*)\)", t, re.S)
+        if m:
+            a = _split_top(m.group(1))
+            tg = self.target(a[0]) if len(a) >= 3 else None
+            sz, ag = (a[1].strip("\"' "), a[2].strip("\"' ")) if len(a) >= 3 else ("", "")
+            if tg is None or sz not in RICKS3_FRAME or ag not in RICKS3_ELEV:
+                return None
+            side = w = None
+            for kv in _split_top(a[3].strip().strip("{}")) if len(a) > 3 else []:
+                k, _, v = kv.partition(":")
+                if k.strip() == "side":
+                    side = self.num(v)
+                elif k.strip() == "w":
+                    w = self.num(v)
+            return frame_cam(tg[0], tg[1], sz, ag, side, w)
+        m = re.fullmatch(r"(orbit|dolly|tiltTo)\((.*)\)", t, re.S)
+        if m:
+            a = _split_top(m.group(2))
+            base = self.cam(a[0]) if len(a) == 2 else None
+            if base is None:
+                return None
+            if m.group(1) == "tiltTo":
+                tg = self.target(a[1]) if a[1].strip().startswith(("V(", "{")) or re.fullmatch(r"\s*[A-Za-z_]\w*\s*", a[1]) else None
+                return base[:3] + tg[0] if tg else None
+            k = self.num(a[1])
+            if k is None:
+                return None
+            import math
+            if m.group(1) == "dolly":
+                return [base[q] + (base[3 + q] - base[q]) * k for q in range(3)] + base[3:]
+            r = math.radians(k)
+            dx, dz = base[0] - base[3], base[2] - base[5]
+            return [base[3] + dx * math.cos(r) + dz * math.sin(r), base[1], base[5] - dx * math.sin(r) + dz * math.cos(r)] + base[3:]
         m = re.fullmatch(r"\{\s*pos:\s*V\((.*?)\)\s*,\s*look:\s*V\((.*?)\)\s*\}", t, re.S)
         if m:
             p, lk = [self.num(a) for a in _split_top(m.group(1))], [self.num(a) for a in _split_top(m.group(2))]
@@ -215,26 +301,28 @@ def ricks3_shots(r: _R3, total: float) -> tuple[list[tuple], list[str]]:
         if t is None or a is None or b is None:
             bad.append(f"FAIL ricks3 camera: cannot read the shot `{o.strip()[:70]}`: write `from` as a number, T.x or a word time, and the cameras with cam(x, y, z, lx, ly, lz) or V(...) numbers")
             continue
-        shots.append((t, kv.get("ease", '"io"').strip("\"' "), a, b))
+        sz, ag = r.meta(kv.get("a", ""))
+        meta = {"target": kv.get("target", "").strip("\"' "), "size": kv.get("size", sz or "").strip("\"' ") or None, "angle": kv.get("angle", ag or "").strip("\"' ") or None}
+        shots.append((t, kv.get("ease", '"io"').strip("\"' "), a, b, meta))
     shots.sort(key=lambda x: x[0])
     rows = []
-    for i, (t, ez, a, b) in enumerate(shots):
+    for i, (t, ez, a, b, meta) in enumerate(shots):
         d = max((shots[i + 1][0] if i + 1 < len(shots) else total) - t, 0.05)
         dp = sum((a[q] - b[q]) ** 2 for q in range(3)) ** .5
         dl = sum((a[q] - b[q]) ** 2 for q in range(3, 6)) ** .5
-        rows.append((t, ez, dp / d, dl / d, a, b))
+        rows.append((t, ez, dp / d, dl / d, a, b, meta))
     return rows, bad
 
 
 def ricks3_camera(r: _R3, total: float) -> list[str]:
-    """B67 / B69 as amended for ricks3 (ian 2026-12-01, an ACTIVE but smooth camera): at least 70 % of the shots move (0.06 m/s or more), none above 0.9 m/s,
+    """B67 / B69 as amended for ricks3 (ian 2026-12-01, an ACTIVE but smooth camera): at least 60 % of the shots move (0.06 m/s or more; B86: a static hold is allowed for an insert to read), none above 0.9 m/s,
     at least 2 kinds of easing among the moving shots, and the last shot ends on the first shot's framing (the loop)."""
     rows, out = ricks3_shots(r, total)
     if not rows:
         return out
     moving = [x for x in rows if max(x[2], x[3]) >= 0.06]
-    if len(moving) * 100 < 70 * len(rows):
-        out.append(f"FAIL camera (B67, ricks3): {len(moving)} of {len(rows)} shots move, at least 70 % must (an active camera, 0.06 m/s or more)")
+    if len(moving) * 100 < 60 * len(rows):
+        out.append(f"FAIL camera (B67, B86): {len(moving)} of {len(rows)} shots move, at least 60 % must (an active camera, 0.06 m/s or more; the rest are inserts held to be read)")
     fast = [f"{x[0]:.1f}s ({max(x[2], x[3]):.2f} m/s)" for x in rows if max(x[2], x[3]) > 0.9]
     if fast:
         out.append(f"FAIL camera (B67): too fast at {', '.join(fast[:6])}: at most 0.9 m/s")
@@ -244,6 +332,49 @@ def ricks3_camera(r: _R3, total: float) -> list[str]:
     first, last = rows[0][4], rows[-1][5]
     if max(abs(first[q] - last[q]) for q in range(6)) > 0.05:
         out.append("FAIL loop (B41, B29): the last shot does not end on the first shot's framing (camera and look-at within 5 cm): the picture must close the loop")
+    return out
+
+
+def _pitch(c: list[float]) -> float:
+    """degrees the camera looks down (negative = looks up)"""
+    import math
+    return math.degrees(math.atan2(c[1] - c[4], math.hypot(c[0] - c[3], c[2] - c[5]) or 1e-9))
+
+
+def _size_of(c: list[float]) -> str:
+    """the shot size of a hand-written camera, from its distance to the look-at point (used when a shot declares no size and no frame())"""
+    d = sum((c[q] - c[3 + q]) ** 2 for q in range(3)) ** .5
+    return "aerial" if c[1] >= 4 and d > 12 else "wide" if d > 6.5 else "medium" if d > 4 else "close" if d > 2.5 else "insert"
+
+
+def ricks3_narrative(r: _R3, total: float) -> list[str]:
+    """B86 (ian 2026-12-01, from his analysis of three Ricks videos): the camera picks the subject of the word. For videos made after B86: every shot names its `target`,
+    no 3 shots in a row at one size, a top or steep high shot, an aerial, a low angle, a small detail followed by a wide, and the billboard limit (people only small in steep shots)."""
+    rows, out = ricks3_shots(r, total)
+    if not rows:
+        return []
+    miss = [f"{x[0]:.1f}s" for x in rows if not x[6]["target"]]
+    if miss:
+        out.append(f"FAIL camera (B86): {len(miss)} shot(s) have no `target` ({', '.join(miss[:6])}): write the word or thing the voice names at that time (`target: \"es\"`), the shot list follows the target list")
+    sizes = [x[6]["size"] or _size_of(x[4]) for x in rows]
+    for i in range(len(rows) - 2):
+        if sizes[i] == sizes[i + 1] == sizes[i + 2]:
+            out.append(f"FAIL camera (B86): 3 shots in a row at the size `{sizes[i]}` ({rows[i][0]:.1f}s to {rows[i + 2][0]:.1f}s): change the size when the target changes (macro, medium, wide)")
+            break
+    pit = [(_pitch(x[4]), _pitch(x[5])) for x in rows]
+    top = any(max(p) >= 45 for p in pit) or any(x[6]["angle"] in ("top", "high") for x in rows)
+    aer = any(max(x[4][1], x[5][1]) >= 4 for x in rows) or any(s == "aerial" for s in sizes)
+    low = any(min(p) <= -8 for p in pit) or any(x[6]["angle"] == "low" for x in rows)
+    for ok, what in ((top, "no top-down or steep high-angle insert (45 degrees or more down) on the contents or layout"), (aer, "no aerial or establishing shot (camera 4 m or more up)"), (low, "no low angle (camera under the subject's chest, looking up)")):
+        if not ok:
+            out.append(f"FAIL camera (B86): the video has {what}: the angle follows what the voice names")
+    if not any(sizes[i] in ("insert", "close") and sizes[i + 1] in ("wide", "aerial") for i in range(len(sizes) - 1)):
+        out.append("FAIL camera (B86): no small detail (insert or close-up) is followed by a wide or aerial shot: a macro, then the large consequence, at least once")
+    for x, p, sz in zip(rows, pit, sizes):
+        if max(abs(p[0]), abs(p[1])) > 30 and sz in ("close", "medium"):
+            out.append(f"FAIL camera (B86): the shot at {x[0]:.1f}s is {max(abs(p[0]), abs(p[1])):.0f} degrees steep at size `{sz}`: people are flat cards that turn by yaw only, so a shot steeper than 30 degrees is an `insert` of a prop or a `wide` / `aerial` with people small")
+        elif sz == "close" and max(abs(p[0]), abs(p[1])) > 20:
+            out.append(f"FAIL camera (B86): the close-up at {x[0]:.1f}s is {max(abs(p[0]), abs(p[1])):.0f} degrees off level: a person's close-up stays within 20 degrees")
     return out
 
 
@@ -297,7 +428,7 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
         except (OSError, ValueError):
             total = 60.0
     r = _R3(src, words)
-    return ricks3_camera(r, total) + ricks3_walks(r) + ricks3_foreground(folder)
+    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ricks3_foreground(folder)
 
 
 def is_ricks3(folder: Path) -> bool:

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { makeCast } from "../src/ricks3/act.ts";
 import { captionGroups, captionAt } from "../src/ricks3/captionLogic.ts";
-import { camAt, V } from "../src/ricks3/core.ts";
+import { camAt, dolly, frame, orbit, tiltTo, V } from "../src/ricks3/core.ts";
 import { KID } from "../src/ricks3/bengkelScene.ts";
 const m = { name: "a", person: KID, at: [3, 1] as [number, number] };
 const c = makeCast([m], { a: [{ t: 1, walk: [0.5, 1], dur: 3 }] });
@@ -19,4 +19,12 @@ assert.deepEqual(g.map((x) => x.text), ["Ani", "lari", "ke", "pasar", "Lalu"]); 
 const cam = (x: number) => ({ pos: V(x, 1, 5), look: V(x, 1, 0) });
 const shots = [{ from: 0, a: cam(0), b: cam(1) }, { from: 2, a: cam(5) }];
 assert.equal(camAt(shots, 1.999, 4).pos.x > 0.9, true); assert.equal(camAt(shots, 2, 4).pos.x, 5);   // a cut, no blend
+// B86 frame(): a 1.7 m person at "close" has its head (0.5 m) 30-47 % of the frame width, "top" looks 80+ degrees down, "low" looks up, orbit keeps the distance
+const dist = (c: { pos: any; look: any }) => c.pos.distanceTo(c.look), pitch = (c: { pos: any; look: any }) => (Math.atan2(c.pos.y - c.look.y, Math.hypot(c.pos.x - c.look.x, c.pos.z - c.look.z)) * 180) / Math.PI;
+const hw = (c: { pos: any; look: any }) => 0.5 / (0.409 * dist(c));
+const P = { pos: V(0, 0, 0), h: 1.7 }, cl = frame(P, "close", "eye"), md = frame(P, "medium", "eye");
+assert.ok(hw(cl) >= 0.30 && hw(cl) <= 0.47, `close head ${hw(cl)}`); assert.ok(hw(md) >= 0.20 && hw(md) <= 0.33, `medium head ${hw(md)}`);
+assert.ok(pitch(frame({ pos: V(0, 0.8, 0), h: 0.3 }, "insert", "top")) >= 80); assert.ok(pitch(frame(P, "medium", "low")) < -5);
+assert.ok(frame(P, "aerial", "high").pos.y >= 4); assert.ok(1.7 / (0.728 * dist(frame(P, "wide", "eye"))) >= 0.15 && 1.7 / (0.728 * dist(frame(P, "wide", "eye"))) <= 0.35);
+assert.ok(Math.abs(dist(orbit(md, 30)) - dist(md)) < 1e-9); assert.ok(dolly(md, 0.5).pos.distanceTo(md.look) < dist(md)); assert.equal(tiltTo(md, V(1, 1, 1)).look.x, 1); assert.ok(frame(P, "medium", "low").pos.y >= 0.12);
 console.log("ricks3 kit check: ok");

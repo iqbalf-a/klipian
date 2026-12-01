@@ -127,7 +127,7 @@ async function b48() {
     const r = spawnSync(py, ["-I", "-c", "import sys,json;sys.path.insert(0,sys.argv[1]);from klipian.pack_check import ricks3_lines;from pathlib import Path;print(json.dumps(ricks3_lines(Path(sys.argv[2]))))", path.join(ROOT, ".."), dir], { encoding: "utf8" });
     let lines = null; try { lines = JSON.parse(r.stdout.trim().split("\n").pop()); } catch { /* python missing */ }
     if (lines === null) add("INFO", "ricks3 camera and walks: python was not found, run `python -m klipian.pack_check <folder>` (B64, B67, B69)");
-    else add(lines.length ? "FAIL" : "PASS", `B64, B67, B69 (ricks3 shot list and walk beats, klipian/pack_check.py): the camera is active (70 % of the shots move), none above 0.9 m/s, 2 or more easings, the last shot closes the loop; every walk at most 1.1 m/s${lines.length ? `; ${lines.join(" | ")}` : ""}`);
+    else add(lines.length ? "FAIL" : "PASS", `B64, B67, B69, B86 (ricks3 shot list and walk beats, klipian/pack_check.py): the camera is active (60 % of the shots move; a new video: every shot has a target, no 3 in a row at one size, a top or high shot, an aerial, a low angle, nothing steeper than 30 degrees at medium or close), none above 0.9 m/s, 2 or more easings, the last shot closes the loop; every walk at most 1.1 m/s${lines.length ? `; ${lines.join(" | ")}` : ""}`);
   } else if (story.look === "ricks") {
     const OB = 9, srcI = existsSync(path.join(dir, "index.tsx")) ? readFileSync(path.join(dir, "index.tsx"), "utf8") : "";
     const num = (txt) => { try { return new Function("OB", `return [${txt}]`)(OB); } catch { return null; } };
