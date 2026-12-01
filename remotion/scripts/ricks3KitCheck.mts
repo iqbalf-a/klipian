@@ -14,8 +14,8 @@ const foot = (t: number) => { const a = w.actors(t)[0], l = a.pose.leg!, st = l[
 let worst = 0; for (let t = 0.3; t < 2.7; t += 1 / 30) { const p = foot(t), q = foot(t + 1 / 30); if (p.id === q.id) worst = Math.max(worst, Math.abs(q.x - p.x)); }
 assert.ok(worst < 0.012, `a planted foot slides ${worst.toFixed(3)} m in one frame`);
 assert.throws(() => makeCast([m], { a: [{ t: 0, walk: [-3, 1], dur: 2 }] }), /B64/);
-const g = captionGroups([{ w: "Ani", a: 0, b: 0.3 }, { w: "lari", a: 0.3, b: 0.6 }, { w: "ke", a: 0.6, b: 0.8 }, { w: "pasar.", a: 0.8, b: 1.2 }, { w: "Lalu", a: 1.3, b: 1.5 }]);
-assert.deepEqual(g.map((x) => x.text), ["Ani lari ke", "pasar", "Lalu"]); assert.equal(captionAt(g, 0.1), "Ani lari ke"); assert.equal(captionAt(g, 1.0), "pasar");
+const g = captionGroups([{ w: "Ani", a: 0, b: 0.3 }, { w: "lari", a: 0.3, b: 0.6 }, { w: "ke", a: 0.6, b: 0.8 }, { w: "pasar.", a: 0.8, b: 1.2 }, { w: "Lalu", a: 1.9, b: 2.1 }]);
+assert.deepEqual(g.map((x) => x.text), ["Ani", "lari", "ke", "pasar", "Lalu"]); assert.equal(captionAt(g, 0.1), "Ani"); assert.equal(captionAt(g, 0.3), "lari"); assert.equal(captionAt(g, 1.0), "pasar"); assert.equal(captionAt(g, 1.6), "", "a sentence end clears 0.25 s after the word");
 const cam = (x: number) => ({ pos: V(x, 1, 5), look: V(x, 1, 0) });
 const shots = [{ from: 0, a: cam(0), b: cam(1) }, { from: 2, a: cam(5) }];
 assert.equal(camAt(shots, 1.999, 4).pos.x > 0.9, true); assert.equal(camAt(shots, 2, 4).pos.x, 5);   // a cut, no blend

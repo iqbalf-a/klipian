@@ -8,7 +8,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { V, painted, rnd, type Cam } from "./core.ts";
+import { V, painted, rnd } from "./core.ts";
 
 export const SUN = V(8, 6, 2.6).normalize();
 
@@ -292,11 +292,4 @@ export const Clutter: React.FC<{ tx: Tx; bikeX: number }> = ({ tx, bikeX }) => {
 
 /** the whole bengkel in one go (ground, shed, clutter) */
 export const Stall: React.FC<{ tx: Tx; bikeX: number }> = ({ tx, bikeX }) => <><Ground tx={tx} /><Shed tx={tx} /><Clutter tx={tx} bikeX={bikeX} /></>;
-
-/** Objects at the two bottom edges of the frame, placed relative to the camera so they are always partly cut by the frame. */
-export const Edges: React.FC<{ cam: Cam; tx: Tx }> = ({ cam, tx }) => {
-  const f = cam.look.clone().sub(cam.pos).setY(0).normalize(), r = new THREE.Vector3().crossVectors(f, V(0, 1, 0)).normalize(), at = (d: number, side: number) => cam.pos.clone().addScaledVector(f, d).addScaledVector(r, side);
-  const L = at(3.0, -0.7), R = at(3.2, 0.72);
-  return <><Barrel p={[L.x, 0, L.z]} col="#2aa8b8" /><Crate p={[R.x, 0, R.z]} rot={0.4 + Math.atan2(f.x, f.z)} s={0.8} tx={tx} /></>;
-};
 

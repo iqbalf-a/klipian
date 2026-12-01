@@ -21,7 +21,7 @@ const Pump: React.FC<{ t: number }> = ({ t }) => {
 
 export const bengkel: SceneDef = {
   seconds: MOTION_SECONDS, cast, shots,
-  parts: [{ part: "sky" }, { part: "ground" }, { part: "shed" }, { part: "clutter", bikeX: (t) => 10 - 3 * t }, { part: "far" }, { part: "edges" }, { part: "bike", at: [BIKE.x, BIKE.z], col: "#e0392b" }],
+  parts: [{ part: "sky" }, { part: "ground" }, { part: "shed" }, { part: "clutter", bikeX: (t) => 10 - 3 * t }, { part: "far" }, { part: "bike", at: [BIKE.x, BIKE.z], col: "#e0392b" }],
   extras: (t) => <Pump t={t} />,
 };
 export const RicksMotion: React.FC = () => <RicksScene def={bengkel} />;

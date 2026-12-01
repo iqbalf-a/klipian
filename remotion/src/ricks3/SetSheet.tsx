@@ -7,7 +7,7 @@ import { RicksCamera } from "./Scene.tsx";
 import { Post } from "./Post.tsx";
 import { V, type Cam } from "./core.ts";
 import { FACES, POSES, type Face, type Person, type Pose } from "./draw.ts";
-import { Edges, FarLayer, SUN, Sky, Stall, useTextures } from "./Set.tsx";
+import { FarLayer, SUN, Sky, Stall, useTextures } from "./Set.tsx";
 const HAZE = "#d4ebfb";
 const smooth = (u: number) => u * u * (3 - 2 * u);
 // ---------- people -----------------------------------------------------------------------------------------------------------
@@ -56,7 +56,7 @@ export const RicksSet: React.FC<{ shot?: ShotId; t?: number; mask?: boolean; onl
         <directionalLight position={SUN.clone().multiplyScalar(14).toArray()} intensity={2.8} color="#ffe6b0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={1} shadow-camera-far={40} shadow-bias={-0.0004} shadow-normalBias={0.03} />
         <RicksCamera cam={cam} />
         <Post cam={cam} ao={0.15} />
-        {!mask && <><Sky tx={tx} /><Stall tx={tx} bikeX={bikeX} /><FarLayer tx={tx} />{shot !== "c" && <Edges cam={cam} tx={tx} />}</>}
+        {!mask && <><Sky tx={tx} /><Stall tx={tx} bikeX={bikeX} /><FarLayer tx={tx} /></>}
         {people.map((w, i) => only !== undefined && i !== only ? null : <Billboard key={i} pos={V(...w.at)} person={CAST_P[w.who]} face={faceOf(w)} pose={poseOf(w)} cam={cam} sun={SUN} px={px} />)}
       </ThreeCanvas>
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 62%, rgba(20,20,60,.22) 100%)", pointerEvents: "none" }} />

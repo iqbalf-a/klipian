@@ -273,6 +273,17 @@ def ricks3_walks(r: _R3) -> list[str]:
     return out
 
 
+def ricks3_foreground(folder: Path) -> list[str]:
+    """B85: a foreground object is a prop at a fixed world position; geometry positioned from the camera (`cam.pos`, `cam.look`) rides along with every shot and reads as a render bug"""
+    out = []
+    for f in sorted(folder.iterdir()):
+        if f.suffix in (".ts", ".tsx") and f.name not in ("sfx.ts", "cast.ts", "plan.ts"):
+            for n, ln in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
+                if re.search(r"\bcam\.(pos|look)\b", ln.split("//")[0]):
+                    out.append(f"FAIL foreground (B85): {f.name}:{n} positions something from the camera (`cam.pos` / `cam.look`): a foreground object is a prop at a FIXED world position (textured, readable where the frame cuts it), never placed from the camera")
+    return out
+
+
 def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
     """every ricks3 check of pack_check; [] means nothing to refuse"""
     src = "\n".join(f.read_text(encoding="utf-8") for f in sorted(folder.iterdir()) if f.suffix in (".ts", ".tsx") and f.name != "sfx.ts")
@@ -286,7 +297,7 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
         except (OSError, ValueError):
             total = 60.0
     r = _R3(src, words)
-    return ricks3_camera(r, total) + ricks3_walks(r)
+    return ricks3_camera(r, total) + ricks3_walks(r) + ricks3_foreground(folder)
 
 
 def is_ricks3(folder: Path) -> bool:

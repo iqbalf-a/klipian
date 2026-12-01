@@ -4,7 +4,7 @@
      <RicksScene def={{ seconds: 8, cast, shots, parts: [{ part: "sky" }, { part: "ground" }, { part: "shed" }, { part: "clutter" }, { part: "far" }, { part: "bike", at: [-0.3, 0.1] }], words }} />
 
    Set parts (painted cartoon textures, plain three.js): sky, far (hills, trees, a building), ground, shed, clutter, stall (= ground + shed + clutter), and loose objects: bike, tyre, barrel, crate,
-   plant, edges (small objects cut by the two bottom corners of the frame, placed from the camera). `extras(t, cam)` draws anything else (a pump, a sign) as three.js children. */
+   plant (B85: a foreground object is a prop at a fixed world position, never placed from the camera). `extras(t, cam)` draws anything else (a pump, a sign) as three.js children. */
 import React, { useLayoutEffect } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
@@ -25,7 +25,7 @@ export const RicksCamera: React.FC<{ cam: Cam }> = ({ cam }) => {
 
 type P2 = [number, number];
 export type SetPart =
-  | { part: "sky" | "far" | "ground" | "shed" | "stall" | "edges" }
+  | { part: "sky" | "far" | "ground" | "shed" | "stall" }
   | { part: "clutter"; bikeX?: number | ((t: number) => number) }
   | { part: "bike"; at: P2; rot?: number; col?: string }
   | { part: "tyre"; at: [number, number, number]; s?: number; flat?: boolean; rot?: number; col?: string; wall?: string }
@@ -40,11 +40,6 @@ export type SceneDef = {
 };
 export const sceneFrames = (d: SceneDef, fps = 30) => Math.round(d.seconds * fps);
 
-/** small objects cut by the two bottom corners of the frame, relative to the camera, so they never hide the acting */
-const Corner: React.FC<{ cam: Cam; tx: Tx }> = ({ cam, tx }) => {
-  const f = cam.look.clone().sub(cam.pos).setY(0).normalize(), r = new THREE.Vector3().crossVectors(f, V(0, 1, 0)).normalize(), at = (d: number, s: number) => cam.pos.clone().addScaledVector(f, d).addScaledVector(r, s), L = at(3.1, -0.86), R = at(3.3, 0.9);
-  return <><Barrel p={[L.x, 0, L.z]} col="#2aa8b8" h={0.55} /><Crate p={[R.x, 0, R.z]} rot={0.4 + Math.atan2(f.x, f.z)} s={0.42} tx={tx} /></>;
-};
 const PartView: React.FC<{ p: SetPart; tx: Tx; cam: Cam; t: number }> = ({ p, tx, cam, t }) => {
   switch (p.part) {
     case "sky": return <Sky tx={tx} />;
@@ -53,7 +48,6 @@ const PartView: React.FC<{ p: SetPart; tx: Tx; cam: Cam; t: number }> = ({ p, tx
     case "shed": return <Shed tx={tx} />;
     case "clutter": return <Clutter tx={tx} bikeX={typeof p.bikeX === "function" ? p.bikeX(t) : p.bikeX ?? 10 - 3 * t} />;
     case "stall": return <Stall tx={tx} bikeX={10 - 3 * t} />;
-    case "edges": return <Corner cam={cam} tx={tx} />;
     case "bike": return <Bike p={[p.at[0], 0, p.at[1]]} rot={p.rot ?? 0} col={p.col} />;
     case "tyre": return <Tyre p={p.at} s={p.s} flat={p.flat} rot={p.rot} col={p.col} wall={p.wall} />;
     case "barrel": return <Barrel p={[p.at[0], 0, p.at[1]]} col={p.col} h={p.h} />;

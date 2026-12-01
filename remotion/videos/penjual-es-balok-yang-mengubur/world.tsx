@@ -5,7 +5,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { Cyl, RBox } from "../../src/ricks3/Set.tsx";
-import { V, painted, rnd, type Cam } from "../../src/ricks3/core.ts";
+import { painted, rnd, type Cam } from "../../src/ricks3/core.ts";
 import { BIN, BUCKET, CELL, FAN, REVEAL_CELL, SHIP, SHIP_AT, TABLE, T } from "./cast.ts";
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -146,27 +146,14 @@ const ShipSet: React.FC<{ t: number; tx: Tx }> = ({ t, tx }) => {
   );
 };
 
-// ---------- foreground: a sack and a bucket cut by the bottom corners of the frame, placed from the camera (never over the acting) -------------
-const Corner: React.FC<{ cam: Cam; tx: Tx }> = ({ cam, tx }) => {
-  const f = cam.look.clone().sub(cam.pos).setY(0).normalize(), r = new THREE.Vector3().crossVectors(f, V(0, 1, 0)).normalize(), at = (d: number, s: number) => cam.pos.clone().addScaledVector(f, d).addScaledVector(r, s), L = at(3.0, -0.8), R = at(3.2, 0.82);
-  return (
-    <>
-      <group position={[L.x, 0, L.z]}><RBox size={[0.5, 0.62, 0.36]} pos={[0, 0.31, 0]} color="#e8d8b0" r={0.15} rough={1} /><RBox size={[0.2, 0.1, 0.18]} pos={[0, 0.66, 0]} color="#e8d8b0" r={0.05} rough={1} /></group>
-      <group position={[R.x, 0, R.z]}><Cyl r={0.22} rb={0.18} h={0.42} pos={[0, 0.21, 0]} color="#e86aa8" rough={0.4} /></group>
-      {tx && null}
-    </>
-  );
-};
-
 export const World: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
-  const tx = useTx(), near = cam.pos.x < 30;
+  const tx = useTx();
   return (
     <>
       <Lane t={t} tx={tx} />
       <BinSet t={t} tx={tx} />
       <YogaSet t={t} tx={tx} />
       <ShipSet t={t} tx={tx} />
-      {near && <Corner cam={cam} tx={tx} />}
     </>
   );
 };
