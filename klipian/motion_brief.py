@@ -355,7 +355,7 @@ def _for_options(items: list[str], opts: dict) -> list[str]:
     outro = "The outro has an empty narration and no mascot, label or pill" + ("; its scene repeats the first beat's scene so the video loops." if loop else
                                                                                 "; it does not return to the first beat's scene (the option turns the loop off).")
     mistake = ("The sting's narration is not exactly \"Intip yuk!\", or the" if sting else "A `sting` beat although the option turns it off, or the") + " outro has narration, a mascot, a label or a pill."
-    swap = {HARD_RULES[2]: order, HARD_RULES[3]: outro, MISTAKES[2]: mistake}
+    swap = {HARD_RULES[2]: order, HARD_RULES[4]: outro, MISTAKES[2]: mistake}
     return [swap.get(i, i) for i in items]
 
 
