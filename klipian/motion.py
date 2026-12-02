@@ -1414,8 +1414,6 @@ def option_warnings(opts: dict, look: str | None = None) -> list[str]:
     out = []
     if not opts["loop"]:
         out.append("this channel requires the loop: the end of the video returns to the first scene. A video without the loop only with ian's approval.")
-    if not opts["sting"] and "ricks" not in (opts.get("look"), look):   # ricks (sebatang cerita) has no sting by design (B46 l)
-        out.append('this channel requires "Intip yuk!" right after the hook. A video without the sting only with ian\'s approval.')
     return out
 
 

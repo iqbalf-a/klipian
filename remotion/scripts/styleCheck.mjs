@@ -192,7 +192,7 @@ add(total === story.duration ? "PASS" : "FLAG", `the beats add up to ${total} s,
 add(kinds[0] === "hook" ? "PASS" : "FLAG", `the first beat is a hook (it is "${kinds[0]}")`);
 // must 1 (B16): the small "Intip yuk!" sting right after the hook. A broken must is a FAIL, not a flag.
 const stingText = beats[1]?.text ?? "";
-add((kinds[1] === "sting" && /intip yuk/i.test(stingText)) || (story.look === "ricks" && !kinds.includes("sting")) ? "PASS" : "FAIL", `${story.look === "ricks" ? "[look ricks: the sting is opt-in, B46 l] " : ""}must 1: the "Intip yuk!" sting is the second beat, with its text (${kinds[1] === "sting" ? `it is, with "${stingText}"` : `it is "${kinds[1]}"`})`);
+add((kinds[1] === "sting" && /intip yuk/i.test(stingText)) || !kinds.includes("sting") ? "PASS" : "FAIL", `the "Intip yuk!" sting is optional (nointip): ${kinds.includes("sting") ? `when present it is the second beat, with its text (it is "${kinds[1]}", "${stingText}")` : "this video has none"}`);
 // must 2 (B16): the loop-back ending (the last beat is the outro); its voice and its drawing are checked in section 5
 add(kinds.at(-1) === "outro" ? "PASS" : "FAIL", `must 2: the last beat is the loop-back outro (it is "${kinds.at(-1)}")`);
 const known = new Set(["hook", "sting", "lens", "normal", "loose", "result", "tips", "outro"]);

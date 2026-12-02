@@ -1002,8 +1002,8 @@ def check_motionopts() -> tuple[str, str]:
     if motion.option_warnings(motion.DEFAULT_OPTIONS):
         problems.append("the defaults give no warning")
     off = motion.option_warnings({**motion.DEFAULT_OPTIONS, "loop": False, "sting": False})
-    if len(off) != 2 or "loop" not in off[0] or "Intip yuk" not in off[1]:
-        problems.append(f"turning the musts off warns about each: {off}")
+    if len(off) != 1 or "loop" not in off[0]:   # the sting is optional: only the loop warns
+        problems.append(f"turning the loop off warns, turning the sting off does not: {off}")
 
     # the brief for every combination (the catalogue is read once, the hashtag rule is fixed)
     cat = motion._catalog()
@@ -1026,7 +1026,7 @@ def check_motionopts() -> tuple[str, str]:
                                 if any(w not in text for w in want):
                                     problems.append(f"the {d} s brief for {opts} lacks {[w for w in want if w not in text]}")
                                     break
-                                if (not loop or not sting) and "Warning:" not in text:
+                                if not loop and "Warning:" not in text:
                                     problems.append(f"the {d} s brief for {opts} has no warning")
                                 if "`music`" not in text:
                                     problems.append("the answer format asks for the music track")
@@ -1101,7 +1101,7 @@ def check_motionopts() -> tuple[str, str]:
     if motion.options_of(p)["loop"] is not False or motion.options_of(p)["music"] != "tech" or motion.options_of(p)["sting"] is not True:
         problems.append(f"the options are kept on the project: {motion.options_of(p)}")
     changed = motion.set_options(p["id"], {"sting": False})
-    if motion.options_of(motion.load(p["id"]))["sting"] is not False or len(changed["warnings"]) != 2:
+    if motion.options_of(motion.load(p["id"]))["sting"] is not False or len(changed["warnings"]) != 1:
         problems.append(f"the options change and warn: {changed}")
     if motion.options_of(motion.load(p["id"]))["music"] != "tech":
         problems.append("changing one option keeps the others")

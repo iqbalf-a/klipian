@@ -509,8 +509,8 @@ def check(folder: Path) -> list[str]:
     beats = story.get("beats", [])                                   # B16: the beats the channel always has
     if not beats or beats[0].get("kind") != "hook":
         out.append("FAIL story.json: the first beat must be kind \"hook\"")
-    if story.get("look") != "ricks" and (len(beats) < 2 or beats[1].get("kind") != "sting" or not re.search(r"intip yuk", beats[1].get("text", ""), re.I)):
-        out.append("FAIL story.json: the SECOND beat must be kind \"sting\" with the text \"Intip yuk!\" (B16 must 1), right after the hook")
+    if any(b.get("kind") == "sting" for b in beats) and (len(beats) < 2 or beats[1].get("kind") != "sting" or not re.search(r"intip yuk", beats[1].get("text", ""), re.I)):   # the sting is optional (nointip)
+        out.append("FAIL story.json: a sting beat must be the SECOND beat with the text \"Intip yuk!\" (B16), right after the hook")
     if look == "ricks":
         out += ricks3_lines(folder) if is_ricks3(folder) else ricks_camera(idx) + ricks_walks(idx)
     if not beats or beats[-1].get("kind") != "outro":
