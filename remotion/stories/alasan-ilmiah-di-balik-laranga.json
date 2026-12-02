@@ -13,7 +13,7 @@
       "id": "hook",
       "kind": "hook",
       "dur": 5.7,
-      "narration": "Nadia membuka payung enam belas jari-jari di ruang tamu, dan Salsa langsung memekik.",
+      "narration": "Rafi membuka payung enam belas jari-jari di ruang tamu, dan Farel langsung memekik.",
       "text": "Payung dibuka dalam rumah",
       "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Payung dibuka dalam rumah", "fs": 66 } ] },
       "sfx": "none"
@@ -22,7 +22,7 @@
       "id": "setup",
       "kind": "normal",
       "dur": 10.5,
-      "narration": "Salsa bilang, \"Pamali! Rumah ini bakal sial!\" Taruhannya cuci piring seminggu. Nadia melawan Rizal, yang yakin itu cuma takhayul. Nadia tidak menjelaskan apa-apa.",
+      "narration": "Farel bilang, \"Pamali! Rumah ini bakal sial!\" Taruhannya cuci piring seminggu. Rafi melawan Rizal, yang yakin itu cuma takhayul. Rafi tidak menjelaskan apa-apa.",
       "text": "Taruhan: cuci piring seminggu",
       "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Taruhan: cuci piring seminggu", "fs": 66 } ] },
       "sfx": "none"
@@ -31,7 +31,7 @@
       "id": "doubt",
       "kind": "normal",
       "dur": 9.2,
-      "narration": "Rizal terbahak, \"Payung doang bisa bikin sial? Mana buktinya?\" Salsa menutup mata. Nadia tetap memegang payung yang terbuka lebar itu.",
+      "narration": "Rizal terbahak, \"Payung doang bisa bikin sial? Mana buktinya?\" Farel menutup mata. Rafi tetap memegang payung yang terbuka lebar itu.",
       "text": "Mana buktinya?",
       "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Mana buktinya?", "fs": 66 } ] },
       "sfx": "none"
@@ -67,9 +67,9 @@
       "id": "button",
       "kind": "normal",
       "dur": 5.3,
-      "narration": "Rizal mencuci piring seminggu. Nadia membuka payungnya lagi, kali ini di teras.",
-      "text": "Nadia buka payung lagi",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Nadia buka payung lagi", "fs": 66 } ] },
+      "narration": "Rizal mencuci piring seminggu. Rafi membuka payungnya lagi, kali ini di teras.",
+      "text": "Rafi buka payung lagi",
+      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Rafi buka payung lagi", "fs": 66 } ] },
       "sfx": "none"
     },
     {
