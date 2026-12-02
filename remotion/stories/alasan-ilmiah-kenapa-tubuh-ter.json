@@ -12,12 +12,12 @@
   "Ketindihan bukan genderuwo: saklar otot yang telat mati",
   "Kenapa badan lumpuh saat ketindihan? Ini kata sains"
  ],
- "duration": 60,
+ "duration": 58.46,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 4,
+   "dur": 4.8,
    "narration": "Bang Tigor bangun, mata terbuka, tapi badannya terkunci.",
    "text": "Badan terkunci!",
    "scene": {
@@ -30,12 +30,54 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Bang",
+     "a": 0.0,
+     "b": 0.9
+    },
+    {
+     "w": "Tigor",
+     "a": 0.9,
+     "b": 1.24
+    },
+    {
+     "w": "bangun,",
+     "a": 1.24,
+     "b": 1.64
+    },
+    {
+     "w": "mata",
+     "a": 2.14,
+     "b": 2.42
+    },
+    {
+     "w": "terbuka,",
+     "a": 2.42,
+     "b": 2.92
+    },
+    {
+     "w": "tapi",
+     "a": 3.12,
+     "b": 3.56
+    },
+    {
+     "w": "badannya",
+     "a": 3.56,
+     "b": 3.84
+    },
+    {
+     "w": "terkunci.",
+     "a": 3.84,
+     "b": 4.28
+    }
+   ]
   },
   {
    "id": "warnet",
    "kind": "normal",
-   "dur": 7,
+   "dur": 7.34,
    "narration": "Tigor jaga warnet malam. Tiap begadang, dia ketiduran telentang, lalu bangun tanpa bisa gerak.",
    "text": "Bangun, tak bisa gerak",
    "scene": {
@@ -48,12 +90,84 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Tigor",
+     "a": 0.0,
+     "b": 0.76
+    },
+    {
+     "w": "jaga",
+     "a": 0.76,
+     "b": 1.04
+    },
+    {
+     "w": "warnet",
+     "a": 1.04,
+     "b": 1.42
+    },
+    {
+     "w": "malam.",
+     "a": 1.42,
+     "b": 1.78
+    },
+    {
+     "w": "Tiap",
+     "a": 2.1,
+     "b": 2.56
+    },
+    {
+     "w": "begadang,",
+     "a": 2.56,
+     "b": 3.04
+    },
+    {
+     "w": "dia",
+     "a": 3.22,
+     "b": 3.44
+    },
+    {
+     "w": "ketiduran",
+     "a": 3.44,
+     "b": 3.9
+    },
+    {
+     "w": "telentang,",
+     "a": 3.9,
+     "b": 4.48
+    },
+    {
+     "w": "lalu",
+     "a": 4.72,
+     "b": 5.26
+    },
+    {
+     "w": "bangun",
+     "a": 5.26,
+     "b": 5.72
+    },
+    {
+     "w": "tanpa",
+     "a": 5.72,
+     "b": 6.2
+    },
+    {
+     "w": "bisa",
+     "a": 6.2,
+     "b": 6.42
+    },
+    {
+     "w": "gerak.",
+     "a": 6.42,
+     "b": 6.76
+    }
+   ]
   },
   {
    "id": "garam",
    "kind": "normal",
-   "dur": 7,
+   "dur": 6.76,
    "narration": "Kang Asep, teman shiftnya, yakin itu genderuwo. Katanya, \"Taruh garam di bawah bantal, Gor!\"",
    "text": "Kata Asep: genderuwo",
    "scene": {
@@ -66,12 +180,84 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Kang",
+     "a": 0.0,
+     "b": 0.56
+    },
+    {
+     "w": "Asep,",
+     "a": 0.56,
+     "b": 1.06
+    },
+    {
+     "w": "teman",
+     "a": 1.2,
+     "b": 1.42
+    },
+    {
+     "w": "shiftnya,",
+     "a": 1.42,
+     "b": 1.84
+    },
+    {
+     "w": "yakin",
+     "a": 2.08,
+     "b": 2.48
+    },
+    {
+     "w": "itu",
+     "a": 2.48,
+     "b": 2.66
+    },
+    {
+     "w": "genderuwo.",
+     "a": 2.66,
+     "b": 3.16
+    },
+    {
+     "w": "Katanya,",
+     "a": 3.52,
+     "b": 3.88
+    },
+    {
+     "w": "taruh",
+     "a": 4.36,
+     "b": 4.62
+    },
+    {
+     "w": "garam",
+     "a": 4.62,
+     "b": 4.98
+    },
+    {
+     "w": "di",
+     "a": 4.98,
+     "b": 5.08
+    },
+    {
+     "w": "bawah",
+     "a": 5.08,
+     "b": 5.3
+    },
+    {
+     "w": "bantal,",
+     "a": 5.3,
+     "b": 5.76
+    },
+    {
+     "w": "Gor.",
+     "a": 5.9,
+     "b": 6.06
+    }
+   ]
   },
   {
    "id": "klue",
    "kind": "normal",
-   "dur": 8,
+   "dur": 8.56,
    "narration": "Tigor ngotot ini bukan hantu. Matanya bisa gerak, napasnya jalan, tapi jarinya macet total.",
    "text": "Mata jalan, jari macet",
    "scene": {
@@ -84,12 +270,84 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Tigor",
+     "a": 0.0,
+     "b": 0.74
+    },
+    {
+     "w": "ngotot,",
+     "a": 0.74,
+     "b": 1.32
+    },
+    {
+     "w": "ini",
+     "a": 1.5,
+     "b": 1.68
+    },
+    {
+     "w": "bukan",
+     "a": 1.68,
+     "b": 1.98
+    },
+    {
+     "w": "hantu.",
+     "a": 1.98,
+     "b": 2.58
+    },
+    {
+     "w": "Matanya",
+     "a": 3.14,
+     "b": 3.5
+    },
+    {
+     "w": "bisa",
+     "a": 3.5,
+     "b": 3.76
+    },
+    {
+     "w": "gerak,",
+     "a": 3.76,
+     "b": 4.32
+    },
+    {
+     "w": "napasnya",
+     "a": 4.6,
+     "b": 5.06
+    },
+    {
+     "w": "jalan,",
+     "a": 5.06,
+     "b": 5.56
+    },
+    {
+     "w": "tapi",
+     "a": 6.0,
+     "b": 6.22
+    },
+    {
+     "w": "jarinya",
+     "a": 6.22,
+     "b": 6.76
+    },
+    {
+     "w": "macet",
+     "a": 6.76,
+     "b": 7.48
+    },
+    {
+     "w": "total.",
+     "a": 7.48,
+     "b": 7.8
+    }
+   ]
   },
   {
    "id": "giliran",
    "kind": "result",
-   "dur": 9,
+   "dur": 10.92,
    "narration": "Kang Asep tidur di sebelahnya, lalu ketindihan juga. Matanya melotot, mulutnya kaku. Tigor bisik, \"Saklarnya telat mati, Kang.\"",
    "text": "Giliran Asep",
    "scene": {
@@ -102,30 +360,259 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Kang",
+     "a": 0.0,
+     "b": 0.76
+    },
+    {
+     "w": "Asep",
+     "a": 0.76,
+     "b": 1.24
+    },
+    {
+     "w": "tidur",
+     "a": 1.24,
+     "b": 1.66
+    },
+    {
+     "w": "di",
+     "a": 1.66,
+     "b": 1.78
+    },
+    {
+     "w": "sebelahnya.",
+     "a": 1.78,
+     "b": 2.28
+    },
+    {
+     "w": "Lalu",
+     "a": 2.28,
+     "b": 3.1
+    },
+    {
+     "w": "ketindihan",
+     "a": 3.1,
+     "b": 3.56
+    },
+    {
+     "w": "juga,",
+     "a": 3.56,
+     "b": 3.82
+    },
+    {
+     "w": "matanya",
+     "a": 4.34,
+     "b": 4.64
+    },
+    {
+     "w": "melotot,",
+     "a": 4.64,
+     "b": 5.3
+    },
+    {
+     "w": "mulutnya",
+     "a": 5.52,
+     "b": 6.0
+    },
+    {
+     "w": "kaku.",
+     "a": 6.0,
+     "b": 6.54
+    },
+    {
+     "w": "Tigor",
+     "a": 7.08,
+     "b": 7.32
+    },
+    {
+     "w": "bisik,",
+     "a": 7.32,
+     "b": 7.62
+    },
+    {
+     "w": "saklarnya",
+     "a": 8.22,
+     "b": 8.82
+    },
+    {
+     "w": "telat",
+     "a": 8.82,
+     "b": 9.14
+    },
+    {
+     "w": "mati,",
+     "a": 9.14,
+     "b": 9.58
+    },
+    {
+     "w": "Kang.",
+     "a": 9.6,
+     "b": 9.72
+    }
+   ]
   },
   {
    "id": "sains",
    "kind": "normal",
-   "dur": 14,
+   "dur": 13.2,
    "narration": "Waktu mimpi, otak melepas GABA dan glisin yang mematikan saraf otot, diduga agar badan tak memainkan mimpi. Ketindihan itu otak yang sudah bangun, tapi saklarnya belum lepas.",
-   "text": "Otak bangun, otot belum",
+   "text": "Otot masih dimatikan",
    "scene": {
     "bg": "brand",
     "items": [
      {
       "type": "banner",
-      "text": "Otak bangun, otot belum",
+      "text": "Otot masih dimatikan",
       "fs": 66
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Waktu",
+     "a": 0.0,
+     "b": 0.74
+    },
+    {
+     "w": "mimpi,",
+     "a": 0.74,
+     "b": 1.24
+    },
+    {
+     "w": "otak",
+     "a": 1.56,
+     "b": 1.86
+    },
+    {
+     "w": "melepas",
+     "a": 1.86,
+     "b": 2.3
+    },
+    {
+     "w": "GABA",
+     "a": 2.3,
+     "b": 2.9
+    },
+    {
+     "w": "dan",
+     "a": 2.9,
+     "b": 3.24
+    },
+    {
+     "w": "glisin",
+     "a": 3.24,
+     "b": 3.7
+    },
+    {
+     "w": "yang",
+     "a": 3.7,
+     "b": 3.88
+    },
+    {
+     "w": "mematikan",
+     "a": 3.88,
+     "b": 4.52
+    },
+    {
+     "w": "saraf",
+     "a": 4.52,
+     "b": 4.88
+    },
+    {
+     "w": "otot,",
+     "a": 4.88,
+     "b": 5.22
+    },
+    {
+     "w": "diduga",
+     "a": 5.68,
+     "b": 6.12
+    },
+    {
+     "w": "agar",
+     "a": 6.12,
+     "b": 6.54
+    },
+    {
+     "w": "badan",
+     "a": 6.54,
+     "b": 6.88
+    },
+    {
+     "w": "tak",
+     "a": 6.88,
+     "b": 7.0
+    },
+    {
+     "w": "memainkan",
+     "a": 7.0,
+     "b": 7.44
+    },
+    {
+     "w": "mimpi.",
+     "a": 7.44,
+     "b": 7.8
+    },
+    {
+     "w": "Ketindihan",
+     "a": 8.4,
+     "b": 8.94
+    },
+    {
+     "w": "itu",
+     "a": 8.94,
+     "b": 9.18
+    },
+    {
+     "w": "otak",
+     "a": 9.18,
+     "b": 9.62
+    },
+    {
+     "w": "yang",
+     "a": 9.62,
+     "b": 9.7
+    },
+    {
+     "w": "sudah",
+     "a": 9.7,
+     "b": 9.9
+    },
+    {
+     "w": "bangun,",
+     "a": 9.9,
+     "b": 10.32
+    },
+    {
+     "w": "tapi",
+     "a": 10.52,
+     "b": 10.96
+    },
+    {
+     "w": "saklarnya",
+     "a": 10.96,
+     "b": 11.56
+    },
+    {
+     "w": "belum",
+     "a": 11.56,
+     "b": 11.88
+    },
+    {
+     "w": "lepas.",
+     "a": 11.88,
+     "b": 12.4
+    }
+   ]
   },
   {
    "id": "akhir",
    "kind": "result",
-   "dur": 7,
+   "dur": 6.18,
    "narration": "Garam Kang Asep akhirnya dipakai goreng ikan. Dan malam ini, Tigor bangun lagi, mata terbuka.",
    "text": "Garam jadi goreng ikan",
    "scene": {
@@ -138,12 +625,89 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Garam",
+     "a": 0.0,
+     "b": 0.74
+    },
+    {
+     "w": "Kang",
+     "a": 0.74,
+     "b": 0.86
+    },
+    {
+     "w": "Asep",
+     "a": 0.86,
+     "b": 1.24
+    },
+    {
+     "w": "akhirnya",
+     "a": 1.24,
+     "b": 1.64
+    },
+    {
+     "w": "dipakai",
+     "a": 1.64,
+     "b": 1.96
+    },
+    {
+     "w": "goreng",
+     "a": 1.96,
+     "b": 2.24
+    },
+    {
+     "w": "ikan.",
+     "a": 2.24,
+     "b": 2.6
+    },
+    {
+     "w": "Dan",
+     "a": 2.78,
+     "b": 3.18
+    },
+    {
+     "w": "malam",
+     "a": 3.18,
+     "b": 3.5
+    },
+    {
+     "w": "ini,",
+     "a": 3.5,
+     "b": 3.8
+    },
+    {
+     "w": "Tigor",
+     "a": 4.16,
+     "b": 4.4
+    },
+    {
+     "w": "bangun",
+     "a": 4.4,
+     "b": 4.68
+    },
+    {
+     "w": "lagi,",
+     "a": 4.68,
+     "b": 5.02
+    },
+    {
+     "w": "mata",
+     "a": 5.44,
+     "b": 5.72
+    },
+    {
+     "w": "terbuka.",
+     "a": 5.72,
+     "b": 6.18
+    }
+   ]
   },
   {
    "id": "outro",
    "kind": "outro",
-   "dur": 4,
+   "dur": 0.7,
    "narration": "",
    "text": "Badan terkunci!",
    "scene": {
