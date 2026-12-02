@@ -1261,8 +1261,7 @@ def render_problems(pid: str) -> list[str]:
     v = voice_info(pid)
     if v and v.get("name") and not v.get("aligned"):
         out.append("The story changed since the voice was matched: match it again." if v.get("stale") else "The voice is not matched with the narration yet: match it first.")
-    elif v and v.get("aligned") and not v.get("lengthOk") and v.get("lengthChoice") != "continue":
-        out.append(f"The narration makes the video {v['total']:.1f} seconds, {v['table']['percent']:+.0f}% against the {v['target']} seconds chosen: edit the narration, or choose to continue with this length.")
+    # the length never blocks a render (ian 2026-12-02): the duration chosen is an estimate, the voice decides the real length
     return out
 
 

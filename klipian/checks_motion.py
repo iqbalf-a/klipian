@@ -110,7 +110,7 @@ def check_motion() -> tuple[str, str]:
         cat = motion._catalog()
         if st != 200 or not text:
             problems.append(f"brief: {st}")
-        for needle, what in (("fakta seru tentang colokan listrik panas", "the topic"), ("fokus ke rumah biasa", "the notes"), ("exactly 30 seconds", "the length"),
+        for needle, what in (("fakta seru tentang colokan listrik panas", "the topic"), ("fokus ke rumah biasa", "the notes"), ("about 30 seconds", "the length"),
                              ("kenapa", "the task"), ("source URL", "the fact rule"), ("`needs`", "needs"),
                              (hashtags.brief_rule(profiles.hashtag_settings()), "the profile's hashtag rule"), ("at most 6 words", "the screen text rule"),
                              ("at most once", "the one look inside"), ("hook", "the structure"), ("People are optional", "the rule on people"), ("The mascot is rare", "the rule on the mascot")):
@@ -132,7 +132,7 @@ def check_motion() -> tuple[str, str]:
         if not block or not motion.validate_story(json.loads(block[-1])).get("ok"):
             problems.append("the example story in the brief must itself be valid")
         for d in (45, 60):
-            if f"exactly {d} seconds" not in motion.build_brief({**motion.load(p30), "duration": d}):
+            if f"about {d} seconds" not in motion.build_brief({**motion.load(p30), "duration": d}):
                 problems.append(f"the brief for {d} seconds")
         if call("GET", f"/api/motion/brief?id={p30}&kind=revise")[0] != 400:
             problems.append("a revision brief with nothing rejected is refused")
@@ -623,10 +623,7 @@ def check_voice() -> tuple[str, str]:
         if job["state"] != "done" or d["stills"]["stale"] or sorted(d["stills"]["files"]) != ["hook", "outro"]:
             problems.append(f"the stills of the voiced story: {job}")
         # the narration (6 s) is far from the story's 2 s: the render waits for the person's choice (the 15 % policy), then follows the voice
-        st_r, j_r = post("render", {"id": pid})
-        if st_r != 409 or "continue" not in str(j_r.get("error", "")):
-            problems.append(f"a render beyond the length policy waits for the choice: {st_r} {str(j_r)[:120]}")
-        post("voice-length", {"id": pid, "choice": "continue"})
+        # the length never blocks a render (ian 2026-12-02)
         st, j = post("render", {"id": pid})
         job = wait(pid)
         if job["state"] != "done":
@@ -926,12 +923,6 @@ def check_voiceparts() -> tuple[str, str]:
             problems.append(f"a length beyond 15 % of the chosen one is not accepted: {table.get('percent')}")
         if [u["w"] for u in info.get("unmatched", [])] != [dropped.strip(",.?!").lower()]:
             problems.append(f"the words the recogniser could not match are shown: {info.get('unmatched')}")
-        try:
-            motion.render(pid)
-            problems.append("a render beyond the length policy is refused until the person chooses")
-        except motion.MotionError as exc:
-            if exc.code != "gate" or "continue" not in exc.message:
-                problems.append(f"the render refusal says the choice: {exc.code} {exc.message[:120]}")
         motion.choose_length(pid, "continue")
         if motion.voice_info(pid)["lengthChoice"] != "continue":
             problems.append("the choice to continue is kept")

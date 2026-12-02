@@ -197,8 +197,8 @@ def look_text(look: str | None) -> str:
 
 
 HARD_RULES = [
-    "The beats' seconds add up to exactly the duration.",
-    "**The narration fits its beat:** a voice app reads about 2 words a second, pauses included, so aim each beat's narration at about 2 words for each of its seconds (a 7 s beat: 14 words; 80 % to 110 % is fine; the hook may be shorter) and the whole video at about 110 words for 60 s, 80 for 45 s, 70 for 40 s, 50 for 30 s (the sting and the outro are not counted). **Look ricks reads faster, about 2.3 words a second:** 130 words for 60 s, 100 for 45 s (B50). Count the words before you save. A longer narration makes the voice, and so the video, longer than the duration (the picture is stretched); a shorter one makes it shorter, and klipian refuses to render a voice more than 15 % over or under the duration.",
+    "The beats' seconds add up to the `duration` you write in the story (the duration of the story is the sum of its beats). The length the person chose is only an estimate: a story that ends up shorter or longer is fine, never pad or cut a good story to hit it.",
+    "**The narration fits its beat:** a voice app reads about 2 words a second, pauses included, so aim each beat's narration at about 2 words for each of its seconds (a 7 s beat: 14 words; 80 % to 110 % is fine; the hook may be shorter) and the whole video at about 110 words for 60 s, 80 for 45 s, 70 for 40 s, 50 for 30 s (the sting and the outro are not counted). **Look ricks reads faster, about 2.3 words a second:** 130 words for 60 s, 100 for 45 s (B50). Count the words before you save. The chosen length is an estimate: let the story take the length it needs, and the voice decides the real length of the video.",
     'The first beat is `hook`; the second is `sting` with the narration exactly "Intip yuk!"; the last is `outro`.',
     "**The hook (B41):** frame 0 already shows the hook claim as big, high-contrast text over the subject (no scene-setting shot, no explanation text in frame 0); the first spoken word starts at 0 s; the hook is a claim or a stake about the viewer's own body or home (\"Kakimu bukan tidur. Sarafnya kejepit.\"), not a bare \"Kenapa X?\"; the main answer stays hidden until about 70 % of the duration and the earlier beats build the question; the YouTube title never starts with \"Intip\"; the looping ending stays, and to make the last frame equal frame 0 the hook text fades back in over the last 0.5 s of the outro (the one text B12 allows there).",
     "The outro has an empty narration and no mascot, label or pill; its scene repeats the first beat's scene so the video loops.",
@@ -596,7 +596,7 @@ def _reference(cat: dict, p: dict, d: int, kind: str) -> str:
 
 {_structure_text(d, _m.options_of(p))}
 
-Adapt the kinds and seconds to the topic if needed, but the beats must add up to exactly {d} seconds; each beat has 2 to 4 moments of movement. {d} seconds is the plan: the voice and the render decide the real length, so a few seconds more or less in the final video is fine.
+Adapt the kinds and seconds to the topic if needed, and let the beats add up to about {d} seconds (an estimate, any length the story needs is fine; write the sum in `duration`); each beat has 2 to 4 moments of movement. {d} seconds is the plan: the voice and the render decide the real length, so a few seconds more or less in the final video is fine.
 
 ## Beat kinds
 
