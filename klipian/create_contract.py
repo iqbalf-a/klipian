@@ -30,12 +30,14 @@ VOICE_FIRST = """Every look and every route is VOICE FIRST (B88): the picture is
 - **Stage 1 (no wav): the story and the text for the voice.** Research, write the story JSON, validate it. Do NOT make the video folder, a still, any code or a picture.
 - **Stage 2 (a wav): the picture to the voice.** Time the story to the wav, then build."""
 
-STAGE1_ANSWER = """Stage 1 ends with these, in this order:
+STAGE1_ANSWER = """Stage 1 ends with these, in this order. The narration is the story's own narration, word for word; only the tags, the pauses and the settings differ per voice app:
 1. the slug and the look
-2. a fenced block `Voice: Puck (or Fenrir)`
-3. a fenced block with the style instructions for the voice app: `Narrate in Indonesian like an energetic YouTube Shorts storyteller: fast, punchy, playful and a bit dramatic, as if telling a friend a crazy fact. Smile while talking. Hit the first line hard. Short beat pauses at "...". Rise in excitement on the numbers, and slow down slightly with suspense on the last sentence.`
-4. a fenced block with the narration text: every beat's narration in order, one paragraph each (the outro has none)
-5. one line: make the voice in Google AI Studio (Generate speech, single-speaker) and send the wav, in the same conversation"""
+2. ONE section per voice app of `suara=` (missing: all three), each with a heading line and fenced blocks, never a bare paragraph of text. In every section the narration is one paragraph per beat in story order (the outro has none), the tags exist only in this text and never in the story.
+   - **Google AI Studio** (Generate speech, single-speaker): a block `Voice: Puck (or Fenrir)`; a block `Style instructions` (English, in its own field, not inside the script): `Narrate in Indonesian like an energetic YouTube Shorts storyteller: fast, punchy, playful and a bit dramatic, as if telling a friend a crazy fact. Smile while talking. Hit the first line hard. Short beat pauses at "...". Rise in excitement on the numbers, and slow down slightly with suspense on the last sentence.` (add one sentence for this story's tone, e.g. who laughs or shrieks); a block `Script`: the narration with tags in angle brackets from this list only: `<short pause>` before every beat after the first, `<long pause>` before the reveal (the turn that gives the fact), and at most 6 expression tags (`<chuckle>`, `<gasp>`, `<laugh>`, `<sigh>`, `<whispers>`, `<shout>`), each at the start of a sentence, none inside a quote's words, none after the last sentence.
+   - **ElevenLabs**: a block `Settings`: `Model: Eleven v4 (Eleven v3 if v4 is not there). Stability: low to medium. Similarity: medium. Test without tags first.`; a block `Script`: the narration with tags in square brackets from this list only: `[curious]`, `[laughs]`, `[sighs]`, `[excited]`, `[exhales]`, `[pause]`, at most 6, each at the start of a sentence; pauses are made with `...` (a beat's last full stop becomes `...`) and `[pause]` once before the reveal, never `<break>`.
+   - **VoiceStudio** (the voice lab): a block `Script`, plain narration only: no tag, no marker, no header, no bracket, because it reads every character aloud; one paragraph per beat.
+3. one line: tags on Indonesian text are not verified, so if a voice app reads a tag aloud, delete the expression tags and keep the pauses
+4. one line: make the voice in the app(s) above and send the wav, in the same conversation"""
 
 STAGE2_RETIME = """Stage 2 starts by timing the story to the wav: every word gets its time, each beat runs from its first word to the next beat's first word (the hook from 0), the outro ends 0.7 s after the last word, `duration` is their sum, and the story is validated again. Then every beat, move, caption and sound is built to those times. The narration is FINAL in stage 2: never change a narration, a beat, a time or a claim, a change would make the voice not fit."""
 
