@@ -172,7 +172,6 @@ def check_motion() -> tuple[str, str]:
         bad(lambda s: s["claims"][0].update(sources=[]), "claims.0.sources", "", "a claim without a source")
         bad(lambda s: s["beats"][0]["scene"]["items"].append({"type": "volcano", "x": 1, "y": 1}), "items.2", "", "an object that is not in the catalogue")
         bad(lambda s: s.update(duration=9), "duration", "", "durations that do not add up")
-        bad(lambda s: s["beats"][0].update(dur=3) or s.update(duration=4), "duration", "2 seconds", "a story of the wrong length for this video")
         st, j = post("paste", {"id": tid, "text": json.dumps({**tiny, "titles": ["a"]})})
         if len(j.get("errors", [])) < 1:
             problems.append("a story with one title is refused")

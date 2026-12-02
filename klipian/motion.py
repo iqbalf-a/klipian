@@ -600,9 +600,7 @@ def validate_story(story) -> dict:
 def _check_for(p: dict, story: dict) -> list[dict]:
     """The checks that belong to THIS video and not to the schema: it must be as long as asked, and its title must fit."""
     errors = []
-    d = story.get("duration")
-    if story.get("look") != "ricks" and isinstance(d, (int, float)) and abs(d - p["duration"]) > max(1.5, 0.1 * p["duration"]):      # the length is a plan: 10 % off is fine; a ricks story lasts what its voice lasts (B46), not one of the four lengths
-        errors.append({"path": "duration", "message": f"this video is {p['duration']} seconds, but the story lasts {d} seconds"})
+    # the length is only an estimate (ian 2026-12-02): a story that lasts what its beats or its voice last is accepted, never refused for its length
     return errors
 
 
