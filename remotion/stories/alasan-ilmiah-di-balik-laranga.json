@@ -7,69 +7,132 @@
     "Pamali Payung di Dalam Rumah, Ini Alasan Ilmiahnya",
     "Taruhan Cuci Piring Seminggu Gara-Gara Payung Terbuka"
   ],
-  "duration": 60,
+  "duration": 60.48,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 5.7,
+      "dur": 4.98,
       "narration": "Rafi membuka payung enam belas jari-jari di ruang tamu, dan Farel langsung memekik.",
       "text": "Payung dibuka dalam rumah",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Payung dibuka dalam rumah", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Payung dibuka dalam rumah",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "setup",
       "kind": "normal",
-      "dur": 10.5,
+      "dur": 11.24,
       "narration": "Farel bilang, \"Pamali! Rumah ini bakal sial!\" Taruhannya cuci piring seminggu. Rafi melawan Rizal, yang yakin itu cuma takhayul. Rafi tidak menjelaskan apa-apa.",
       "text": "Taruhan: cuci piring seminggu",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Taruhan: cuci piring seminggu", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Taruhan: cuci piring seminggu",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "doubt",
       "kind": "normal",
-      "dur": 9.2,
+      "dur": 9.9,
       "narration": "Rizal terbahak, \"Payung doang bisa bikin sial? Mana buktinya?\" Farel menutup mata. Rafi tetap memegang payung yang terbuka lebar itu.",
       "text": "Mana buktinya?",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Mana buktinya?", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mana buktinya?",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "escalate",
       "kind": "normal",
-      "dur": 9.7,
+      "dur": 9.78,
       "narration": "Ujung jari-jarinya menyenggol lampu gantung, dan lampu itu berayun. Air hujan menetes ke keramik, membentuk tiga genangan kecil. Rizal masih tertawa.",
       "text": "Tiga genangan kecil",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Tiga genangan kecil", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga genangan kecil",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "turn",
       "kind": "normal",
-      "dur": 6.6,
+      "dur": 6.18,
       "narration": "Lalu Rizal berlari masuk dari teras, menginjak genangan itu, dan terpeleset sampai duduk di lantai.",
       "text": "Rizal terpeleset",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Rizal terpeleset", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rizal terpeleset",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "reveal",
       "kind": "result",
-      "dur": 12.3,
+      "dur": 12.5,
       "narration": "Bukan kutukan. Payung lama berangka logam berpegas. Dibuka di ruang sempit, bisa memukul orang atau memecahkan barang. Konon dari situlah pamali ini lahir, dan air menetesnya bikin lantai licin.",
       "text": "Rangka logam berpegas",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Rangka logam berpegas", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rangka logam berpegas",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "button",
       "kind": "normal",
-      "dur": 5.3,
+      "dur": 5.2,
       "narration": "Rizal mencuci piring seminggu. Rafi membuka payungnya lagi, kali ini di teras.",
       "text": "Rafi buka payung lagi",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Rafi buka payung lagi", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rafi buka payung lagi",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
@@ -78,29 +141,58 @@
       "dur": 0.7,
       "narration": "",
       "text": "Payung dibuka dalam rumah",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Payung dibuka dalam rumah", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Payung dibuka dalam rumah",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     }
   ],
   "theme": "sky",
   "stage": "steps",
   "captions": true,
-  "music": { "track": "bed-breeze", "level": 0.8 },
+  "music": {
+    "track": "bed-breeze",
+    "level": 0.8
+  },
   "claims": [
     {
       "text": "Penjelasan praktis yang paling sering disebut untuk pamali ini: payung berangka baja dengan mekanisme pegas (rangka Paragon karya Samuel Fox) bisa terbuka cepat dan berbahaya; payung berjari-jari kaku yang mendadak terbuka di ruang sempit bisa melukai orang atau memecahkan barang. Asal-usul pamali ini belum terbukti dan ada teori lain (mitologi Mesir kuno), jadi hanya disebut \"konon\".",
-      "beats": ["reveal"],
-      "sources": ["https://www.mentalfloss.com/article/616903/why-opening-umbrellas-indoors-is-bad-luck"]
+      "beats": [
+        "reveal"
+      ],
+      "sources": [
+        "https://www.mentalfloss.com/article/616903/why-opening-umbrellas-indoors-is-bad-luck"
+      ]
     },
     {
       "text": "Menurut NIOSH, hujan menciptakan bahaya terpeleset di luar ruangan dan bisa terbawa masuk ke dalam gedung; NIOSH menyarankan kantong payung agar air hujan tidak menetes ke lantai.",
-      "beats": ["escalate", "turn", "reveal"],
-      "sources": ["https://www.cdc.gov/niosh/docs/2013-100/pdfs/2013-100.pdf"]
+      "beats": [
+        "escalate",
+        "turn",
+        "reveal"
+      ],
+      "sources": [
+        "https://www.cdc.gov/niosh/docs/2013-100/pdfs/2013-100.pdf"
+      ]
     }
   ],
   "post": {
     "description": "Pamali \"jangan buka payung di dalam rumah\" ternyata punya alasan yang masuk akal: payung berangka logam berpegas zaman dulu bisa memukul orang atau memecahkan barang di ruang sempit, dan air yang menetes membuat lantai licin. Asal-usul pamalinya sendiri belum terbukti, jadi hanya disebut konon. Ceritanya karangan, ilmunya nyata; nama, dialog, dan taruhan hanyalah ilustrasi. Sumber: Mental Floss, \"Why Opening Umbrellas Indoors Is Bad Luck\" (2023); NIOSH, publikasi 2013-100 tentang bahaya terpeleset dan tersandung.",
-    "hashtags": ["#pamali", "#payung", "#sains", "#fakta", "#sebatangcerita", "#shorts"]
+    "hashtags": [
+      "#pamali",
+      "#payung",
+      "#sains",
+      "#fakta",
+      "#sebatangcerita",
+      "#shorts"
+    ]
   },
   "thumb": "Pamali payung, ternyata *ada alasannya*",
   "needs": []
