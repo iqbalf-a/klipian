@@ -1,0 +1,225 @@
+{
+ "look": "2d",
+ "theme": "mint",
+ "stage": "island",
+ "captions": true,
+ "music": {
+  "track": "bed-sleepy"
+ },
+ "question": "Kenapa tubuh terasa lumpuh saat ketindihan?",
+ "titles": [
+  "Bang Tigor bangun, mata terbuka, badan terkunci",
+  "Ketindihan bukan genderuwo: saklar otot yang telat mati",
+  "Kenapa badan lumpuh saat ketindihan? Ini kata sains"
+ ],
+ "duration": 60,
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 4,
+   "narration": "Bang Tigor bangun, mata terbuka, tapi badannya terkunci.",
+   "text": "Badan terkunci!",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Badan terkunci!",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "warnet",
+   "kind": "normal",
+   "dur": 7,
+   "narration": "Tigor jaga warnet malam. Tiap begadang, dia ketiduran telentang, lalu bangun tanpa bisa gerak.",
+   "text": "Bangun, tak bisa gerak",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Bangun, tak bisa gerak",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "garam",
+   "kind": "normal",
+   "dur": 7,
+   "narration": "Kang Asep, teman shiftnya, yakin itu genderuwo. Katanya, \"Taruh garam di bawah bantal, Gor!\"",
+   "text": "Kata Asep: genderuwo",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kata Asep: genderuwo",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "klue",
+   "kind": "normal",
+   "dur": 8,
+   "narration": "Tigor ngotot ini bukan hantu. Matanya bisa gerak, napasnya jalan, tapi jarinya macet total.",
+   "text": "Mata jalan, jari macet",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Mata jalan, jari macet",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "giliran",
+   "kind": "result",
+   "dur": 9,
+   "narration": "Kang Asep tidur di sebelahnya, lalu ketindihan juga. Matanya melotot, mulutnya kaku. Tigor bisik, \"Saklarnya telat mati, Kang.\"",
+   "text": "Giliran Asep",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Giliran Asep",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "sains",
+   "kind": "normal",
+   "dur": 14,
+   "narration": "Waktu mimpi, otak melepas GABA dan glisin yang mematikan saraf otot, diduga agar badan tak memainkan mimpi. Ketindihan itu otak yang sudah bangun, tapi saklarnya belum lepas.",
+   "text": "Otak bangun, otot belum",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Otak bangun, otot belum",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "akhir",
+   "kind": "result",
+   "dur": 7,
+   "narration": "Garam Kang Asep akhirnya dipakai goreng ikan. Dan malam ini, Tigor bangun lagi, mata terbuka.",
+   "text": "Garam jadi goreng ikan",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Garam jadi goreng ikan",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 4,
+   "narration": "",
+   "text": "Badan terkunci!",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Badan terkunci!",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Saat tidur REM, sebagian besar otot rangka lumpuh (atonia), sementara otot mata dan otot pernapasan tetap bergerak.",
+   "beats": [
+    "klue",
+    "sains"
+   ],
+   "sources": [
+    "https://www.sfn.org/publications/latest-news/2012/07/18/study-identifies-how-muscles-are-paralyzed-during-sleep",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6621291"
+   ]
+  },
+  {
+   "text": "Zat otak GABA dan glisin bekerja bersama mematikan saraf gerak (motoneuron) otot rangka saat tidur REM.",
+   "beats": [
+    "sains"
+   ],
+   "sources": [
+    "https://www.sfn.org/publications/latest-news/2012/07/18/study-identifies-how-muscles-are-paralyzed-during-sleep",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6621291"
+   ]
+  },
+  {
+   "text": "Kelumpuhan otot saat REM diduga berfungsi mencegah otak yang bermimpi memicu gerakan tidur yang tidak diinginkan.",
+   "beats": [
+    "sains"
+   ],
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6621291"
+   ]
+  },
+  {
+   "text": "Ketindihan (sleep paralysis) dianggap keadaan campuran antara terjaga dan tidur REM: atonia REM tetap berlanjut saat seseorang sudah sadar.",
+   "beats": [
+    "giliran",
+    "sains"
+   ],
+   "sources": [
+    "https://www.sleepfoundation.org/parasomnias/sleep-paralysis"
+   ]
+  },
+  {
+   "text": "Saat ketindihan orang merasa sadar tetapi tidak bisa bergerak, berbicara atau membuka mata, kadang merasa ada sesuatu di kamar atau menindih.",
+   "beats": [
+    "warnet",
+    "giliran"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/sleep-paralysis/"
+   ]
+  }
+ ],
+ "post": {
+  "description": "Bang Tigor bangun dengan mata terbuka tapi badan terkunci, dan Kang Asep yakin itu genderuwo. Padahal saat mimpi otak mematikan saraf otot, dan ketindihan terjadi ketika otak sudah bangun tapi saklar itu belum lepas. Ceritanya karangan, ilmunya nyata.",
+  "hashtags": [
+   "#ketindihan",
+   "#sleepparalysis",
+   "#faktaseru",
+   "#shorts"
+  ]
+ },
+ "thumb": "Ketindihan itu *bukan* hantu?",
+ "needs": []
+}
