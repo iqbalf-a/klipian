@@ -1,0 +1,234 @@
+{
+  "bible": 1,
+  "look": "2d",
+  "question": "Kenapa bau tanah setelah hujan terasa sangat segar dan menenangkan?",
+  "titles": [
+    "Bau Tanah Habis Hujan Itu Ternyata Bau Bakteri",
+    "Kenapa Bau Hujan Segar dan Bikin Tenang?",
+    "Rahasia Wangi Hujan: Bakteri, Gelembung, Hidungmu"
+  ],
+  "duration": 60,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Bau tanah habis hujan itu ternyata bau bakteri.",
+      "text": "Bau hujan itu bakteri",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bau hujan itu bakteri",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kering",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Saat kemarau, bakteri tanah bernama Streptomyces membuat zat geosmin, yang menumpuk di pori-pori tanah kering.",
+      "text": "Geosmin menumpuk di tanah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Geosmin menumpuk di tanah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tetes",
+      "kind": "lens",
+      "dur": 8,
+      "narration": "Lalu satu tetes hujan jatuh. Di tanah berpori, tetes itu menjebak gelembung udara yang sangat kecil.",
+      "text": "Tetes menjebak gelembung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tetes menjebak gelembung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pecah",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Gelembung pecah, melontarkan butiran halus ke udara. Menurut peneliti MIT, begitulah aroma tanah sampai ke hidungmu.",
+      "text": "Gelembung pecah, aroma terbang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gelembung pecah, aroma terbang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ringan",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Anehnya, hujan ringan paling harum. Hujan deras kurang, karena tetesnya terlalu cepat untuk membentuk gelembung.",
+      "text": "Hujan ringan paling harum",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hujan ringan paling harum",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hidung",
+      "kind": "result",
+      "dur": 8,
+      "narration": "Hidung kita super peka. Geosmin tercium di kadar seratus bagian per triliun, satu dari sepuluh miliar.",
+      "text": "100 per triliun",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "100 per triliun",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "otak",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Bau punya jalur langsung ke otak pengurus emosi dan ingatan, jadi wangi hujan memicu kenangan.",
+      "text": "Bau, emosi, ingatan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bau, emosi, ingatan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tutup",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Jadi, bau hujan itu bau bakteri, yang diantar tetes air ke hidungmu.",
+      "text": "Bakteri, tetes, hidung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bakteri, tetes, hidung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 4,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Geosmin, senyawa beraroma tanah, dibuat di tanah oleh bakteri genus Streptomyces.",
+      "beats": [
+        "kering"
+      ],
+      "sources": [
+        "https://www.jic.ac.uk/blog/meet-the-molecules-geosmin/"
+      ]
+    },
+    {
+      "text": "Peneliti MIT merekam dengan kamera kecepatan tinggi bahwa tetes hujan pada permukaan berpori menjebak gelembung udara yang pecah dan melepas aerosol; mekanisme ini diduga melepas aroma tanah.",
+      "beats": [
+        "tetes",
+        "pecah"
+      ],
+      "sources": [
+        "https://news.mit.edu/2015/rainfall-can-release-aerosols-0114"
+      ]
+    },
+    {
+      "text": "Hujan ringan dan sedang melepas lebih banyak aerosol daripada hujan deras, karena tetes yang sangat cepat tidak sempat membentuk gelembung.",
+      "beats": [
+        "ringan"
+      ],
+      "sources": [
+        "https://news.mit.edu/2015/rainfall-can-release-aerosols-0114"
+      ]
+    },
+    {
+      "text": "Manusia dilaporkan dapat mendeteksi geosmin pada sekitar 100 bagian per triliun.",
+      "beats": [
+        "hidung"
+      ],
+      "sources": [
+        "https://www.jic.ac.uk/blog/meet-the-molecules-geosmin/"
+      ]
+    },
+    {
+      "text": "Informasi bau mencapai amigdala (emosi) dan hipokampus (ingatan); bau termasuk pemicu ingatan yang kuat.",
+      "beats": [
+        "otak"
+      ],
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4083449"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Bau tanah setelah hujan ternyata datang dari bakteri tanah dan gelembung kecil di tetes hujan. Hidung kita sangat peka padanya, dan baunya mudah memicu kenangan.",
+    "hashtags": [
+      "#bauhujan",
+      "#petrichor",
+      "#faktaunik",
+      "#sains"
+    ]
+  },
+  "thumb": "Bau hujan itu *bakteri*?",
+  "needs": [],
+  "theme": "mint",
+  "stage": "round",
+  "captions": true,
+  "music": {
+    "track": "bed-rainy"
+  }
+}
