@@ -1,0 +1,820 @@
+{
+  "bible": 1,
+  "look": "2d",
+  "question": "Kenapa bau tanah setelah hujan terasa sangat segar dan menenangkan?",
+  "titles": [
+    "Bau Tanah Habis Hujan Itu Ternyata Bau Bakteri",
+    "Kenapa Bau Hujan Segar dan Bikin Tenang?",
+    "Rahasia Wangi Hujan: Bakteri, Gelembung, Hidungmu"
+  ],
+  "duration": 57.0,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.8,
+      "narration": "Bau tanah habis hujan itu ternyata bau bakteri.",
+      "text": "Bau hujan itu bakteri",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bau hujan itu bakteri",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Bau",
+          "a": 0,
+          "b": 0.2
+        },
+        {
+          "w": "tanah",
+          "a": 0.2,
+          "b": 0.68
+        },
+        {
+          "w": "habis",
+          "a": 0.68,
+          "b": 0.94
+        },
+        {
+          "w": "hujan",
+          "a": 0.94,
+          "b": 1.2
+        },
+        {
+          "w": "itu",
+          "a": 1.2,
+          "b": 1.6
+        },
+        {
+          "w": "ternyata",
+          "a": 1.6,
+          "b": 2.4
+        },
+        {
+          "w": "bau",
+          "a": 2.4,
+          "b": 2.6
+        },
+        {
+          "w": "bakteri.",
+          "a": 2.6,
+          "b": 3.14
+        }
+      ]
+    },
+    {
+      "id": "kering",
+      "kind": "normal",
+      "dur": 7.76,
+      "narration": "Saat kemarau, bakteri tanah bernama Streptomyces membuat zat geosmin, yang menumpuk di pori-pori tanah kering.",
+      "text": "Geosmin menumpuk di tanah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Geosmin menumpuk di tanah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Saat",
+          "a": 0,
+          "b": 0.64
+        },
+        {
+          "w": "kemarau,",
+          "a": 0.64,
+          "b": 1.24
+        },
+        {
+          "w": "bakteri",
+          "a": 1.52,
+          "b": 1.84
+        },
+        {
+          "w": "tanah",
+          "a": 1.84,
+          "b": 2.24
+        },
+        {
+          "w": "bernama",
+          "a": 2.24,
+          "b": 2.72
+        },
+        {
+          "w": "Streptomyces",
+          "a": 2.72,
+          "b": 3.78
+        },
+        {
+          "w": "membuat",
+          "a": 3.78,
+          "b": 4.36
+        },
+        {
+          "w": "zat",
+          "a": 4.36,
+          "b": 4.6
+        },
+        {
+          "w": "geosmin,",
+          "a": 4.6,
+          "b": 5.1
+        },
+        {
+          "w": "yang",
+          "a": 5.3,
+          "b": 5.66
+        },
+        {
+          "w": "menumpuk",
+          "a": 5.66,
+          "b": 6.24
+        },
+        {
+          "w": "di",
+          "a": 6.24,
+          "b": 6.38
+        },
+        {
+          "w": "pori",
+          "a": 6.38,
+          "b": 6.72
+        },
+        {
+          "w": "-pori",
+          "a": 6.72,
+          "b": 6.94
+        },
+        {
+          "w": "tanah",
+          "a": 6.94,
+          "b": 7.18
+        },
+        {
+          "w": "kering.",
+          "a": 7.18,
+          "b": 7.44
+        }
+      ]
+    },
+    {
+      "id": "tetes",
+      "kind": "normal",
+      "dur": 8.56,
+      "narration": "Lalu satu tetes hujan jatuh. Di tanah berpori, tetes itu menjebak gelembung udara yang sangat kecil.",
+      "text": "Tetes menjebak gelembung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tetes menjebak gelembung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lalu",
+          "a": 0,
+          "b": 0.66
+        },
+        {
+          "w": "satu",
+          "a": 0.66,
+          "b": 1.54
+        },
+        {
+          "w": "tetes",
+          "a": 1.54,
+          "b": 1.88
+        },
+        {
+          "w": "hujan",
+          "a": 1.88,
+          "b": 2.18
+        },
+        {
+          "w": "jatuh.",
+          "a": 2.18,
+          "b": 2.6
+        },
+        {
+          "w": "Di",
+          "a": 2.8,
+          "b": 3.34
+        },
+        {
+          "w": "tanah",
+          "a": 3.34,
+          "b": 3.56
+        },
+        {
+          "w": "berpori,",
+          "a": 3.56,
+          "b": 4.08
+        },
+        {
+          "w": "tetes",
+          "a": 4.4,
+          "b": 4.74
+        },
+        {
+          "w": "itu",
+          "a": 4.74,
+          "b": 5.04
+        },
+        {
+          "w": "menjebak",
+          "a": 5.04,
+          "b": 5.56
+        },
+        {
+          "w": "gelembung",
+          "a": 5.56,
+          "b": 5.98
+        },
+        {
+          "w": "udara",
+          "a": 5.98,
+          "b": 6.42
+        },
+        {
+          "w": "yang",
+          "a": 6.42,
+          "b": 6.6
+        },
+        {
+          "w": "sangat",
+          "a": 6.6,
+          "b": 7.14
+        },
+        {
+          "w": "kecil.",
+          "a": 7.14,
+          "b": 7.54
+        }
+      ]
+    },
+    {
+      "id": "pecah",
+      "kind": "normal",
+      "dur": 7.96,
+      "narration": "Gelembung pecah, melontarkan butiran halus ke udara. Menurut peneliti MIT, begitulah aroma tanah sampai ke hidungmu.",
+      "text": "Gelembung pecah, aroma terbang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gelembung pecah, aroma terbang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Gelembung",
+          "a": 0,
+          "b": 0.62
+        },
+        {
+          "w": "pecah,",
+          "a": 0.62,
+          "b": 1.1
+        },
+        {
+          "w": "melontarkan",
+          "a": 1.18,
+          "b": 1.92
+        },
+        {
+          "w": "butiran",
+          "a": 1.92,
+          "b": 2.28
+        },
+        {
+          "w": "halus",
+          "a": 2.28,
+          "b": 2.68
+        },
+        {
+          "w": "ke",
+          "a": 2.68,
+          "b": 2.82
+        },
+        {
+          "w": "udara.",
+          "a": 2.82,
+          "b": 3.14
+        },
+        {
+          "w": "Menurut",
+          "a": 3.54,
+          "b": 4.12
+        },
+        {
+          "w": "peneliti",
+          "a": 4.12,
+          "b": 4.5
+        },
+        {
+          "w": "MIT,",
+          "a": 4.5,
+          "b": 4.92
+        },
+        {
+          "w": "begitulah",
+          "a": 5.5,
+          "b": 6.1
+        },
+        {
+          "w": "aroma",
+          "a": 6.1,
+          "b": 6.46
+        },
+        {
+          "w": "tanah",
+          "a": 6.46,
+          "b": 6.9
+        },
+        {
+          "w": "sampai",
+          "a": 6.9,
+          "b": 7.4
+        },
+        {
+          "w": "ke",
+          "a": 7.4,
+          "b": 7.58
+        },
+        {
+          "w": "hidungmu.",
+          "a": 7.58,
+          "b": 7.96
+        }
+      ]
+    },
+    {
+      "id": "ringan",
+      "kind": "normal",
+      "dur": 8.08,
+      "narration": "Anehnya, hujan ringan paling harum. Hujan deras kurang, karena tetesnya terlalu cepat untuk membentuk gelembung.",
+      "text": "Hujan ringan paling harum",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hujan ringan paling harum",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Anehnya,",
+          "a": 0,
+          "b": 1.48
+        },
+        {
+          "w": "hujan",
+          "a": 1.94,
+          "b": 2.16
+        },
+        {
+          "w": "ringan",
+          "a": 2.16,
+          "b": 2.56
+        },
+        {
+          "w": "paling",
+          "a": 2.56,
+          "b": 2.82
+        },
+        {
+          "w": "harum.",
+          "a": 2.82,
+          "b": 3.16
+        },
+        {
+          "w": "Hujan",
+          "a": 3.46,
+          "b": 3.88
+        },
+        {
+          "w": "deras",
+          "a": 3.88,
+          "b": 4.2
+        },
+        {
+          "w": "kurang,",
+          "a": 4.2,
+          "b": 4.7
+        },
+        {
+          "w": "karena",
+          "a": 4.82,
+          "b": 5.16
+        },
+        {
+          "w": "tetesnya",
+          "a": 5.16,
+          "b": 5.66
+        },
+        {
+          "w": "terlalu",
+          "a": 5.66,
+          "b": 6.02
+        },
+        {
+          "w": "cepat",
+          "a": 6.02,
+          "b": 6.42
+        },
+        {
+          "w": "untuk",
+          "a": 6.42,
+          "b": 6.6
+        },
+        {
+          "w": "membentuk",
+          "a": 6.6,
+          "b": 7.0
+        },
+        {
+          "w": "gelembung.",
+          "a": 7.0,
+          "b": 7.38
+        }
+      ]
+    },
+    {
+      "id": "hidung",
+      "kind": "result",
+      "dur": 8.18,
+      "narration": "Hidung kita super peka. Geosmin tercium di kadar seratus bagian per triliun, satu dari sepuluh miliar.",
+      "text": "100 per triliun",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "100 per triliun",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Hidung",
+          "a": 0,
+          "b": 0.74
+        },
+        {
+          "w": "kita",
+          "a": 0.74,
+          "b": 0.94
+        },
+        {
+          "w": "super",
+          "a": 0.94,
+          "b": 1.36
+        },
+        {
+          "w": "peka.",
+          "a": 1.36,
+          "b": 1.72
+        },
+        {
+          "w": "Geosmin",
+          "a": 2.38,
+          "b": 2.84
+        },
+        {
+          "w": "tercium",
+          "a": 2.84,
+          "b": 3.38
+        },
+        {
+          "w": "di",
+          "a": 3.38,
+          "b": 3.56
+        },
+        {
+          "w": "kadar",
+          "a": 3.56,
+          "b": 3.96
+        },
+        {
+          "w": "seratus",
+          "a": 3.96,
+          "b": 4.48
+        },
+        {
+          "w": "bagian",
+          "a": 4.48,
+          "b": 4.92
+        },
+        {
+          "w": "per",
+          "a": 4.92,
+          "b": 5.14
+        },
+        {
+          "w": "triliun,",
+          "a": 5.14,
+          "b": 5.6
+        },
+        {
+          "w": "satu",
+          "a": 6.06,
+          "b": 6.46
+        },
+        {
+          "w": "dari",
+          "a": 6.46,
+          "b": 6.7
+        },
+        {
+          "w": "sepuluh",
+          "a": 6.7,
+          "b": 7.04
+        },
+        {
+          "w": "miliar.",
+          "a": 7.04,
+          "b": 7.38
+        }
+      ]
+    },
+    {
+      "id": "otak",
+      "kind": "tips",
+      "dur": 7.06,
+      "narration": "Bau punya jalur langsung ke otak pengurus emosi dan ingatan, jadi wangi hujan memicu kenangan.",
+      "text": "Bau, emosi, ingatan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bau, emosi, ingatan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Bau",
+          "a": 0,
+          "b": 0.56
+        },
+        {
+          "w": "punya",
+          "a": 0.56,
+          "b": 1.04
+        },
+        {
+          "w": "jalur",
+          "a": 1.04,
+          "b": 1.38
+        },
+        {
+          "w": "langsung",
+          "a": 1.38,
+          "b": 1.82
+        },
+        {
+          "w": "ke",
+          "a": 1.82,
+          "b": 1.96
+        },
+        {
+          "w": "otak",
+          "a": 1.96,
+          "b": 2.18
+        },
+        {
+          "w": "pengurus",
+          "a": 2.18,
+          "b": 2.56
+        },
+        {
+          "w": "emosi",
+          "a": 2.56,
+          "b": 2.98
+        },
+        {
+          "w": "dan",
+          "a": 2.98,
+          "b": 3.14
+        },
+        {
+          "w": "ingatan.",
+          "a": 3.14,
+          "b": 3.58
+        },
+        {
+          "w": "Jadi,",
+          "a": 3.96,
+          "b": 4.48
+        },
+        {
+          "w": "wangi",
+          "a": 4.92,
+          "b": 5.14
+        },
+        {
+          "w": "hujan",
+          "a": 5.14,
+          "b": 5.54
+        },
+        {
+          "w": "memicu",
+          "a": 5.54,
+          "b": 6.06
+        },
+        {
+          "w": "kenangan.",
+          "a": 6.06,
+          "b": 6.42
+        }
+      ]
+    },
+    {
+      "id": "tutup",
+      "kind": "tips",
+      "dur": 4.86,
+      "narration": "Jadi, bau hujan itu bau bakteri, yang diantar tetes air ke hidungmu.",
+      "text": "Bakteri, tetes, hidung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bakteri, tetes, hidung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Jadi,",
+          "a": 0,
+          "b": 0.56
+        },
+        {
+          "w": "bau",
+          "a": 1.0,
+          "b": 1.12
+        },
+        {
+          "w": "hujan",
+          "a": 1.12,
+          "b": 1.42
+        },
+        {
+          "w": "itu",
+          "a": 1.42,
+          "b": 1.66
+        },
+        {
+          "w": "bau",
+          "a": 1.66,
+          "b": 2.04
+        },
+        {
+          "w": "bakteri",
+          "a": 2.04,
+          "b": 2.52
+        },
+        {
+          "w": "yang",
+          "a": 2.52,
+          "b": 3.04
+        },
+        {
+          "w": "diantar",
+          "a": 3.04,
+          "b": 3.64
+        },
+        {
+          "w": "tetes",
+          "a": 3.64,
+          "b": 4.04
+        },
+        {
+          "w": "air",
+          "a": 4.04,
+          "b": 4.34
+        },
+        {
+          "w": "ke",
+          "a": 4.34,
+          "b": 4.5
+        },
+        {
+          "w": "hidungmu.",
+          "a": 4.5,
+          "b": 4.86
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.74,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Geosmin, senyawa beraroma tanah, dibuat di tanah oleh bakteri genus Streptomyces.",
+      "beats": [
+        "kering"
+      ],
+      "sources": [
+        "https://www.jic.ac.uk/blog/meet-the-molecules-geosmin/"
+      ]
+    },
+    {
+      "text": "Peneliti MIT merekam dengan kamera kecepatan tinggi bahwa tetes hujan pada permukaan berpori menjebak gelembung udara yang pecah dan melepas aerosol; mekanisme ini diduga melepas aroma tanah.",
+      "beats": [
+        "tetes",
+        "pecah"
+      ],
+      "sources": [
+        "https://news.mit.edu/2015/rainfall-can-release-aerosols-0114"
+      ]
+    },
+    {
+      "text": "Hujan ringan dan sedang melepas lebih banyak aerosol daripada hujan deras, karena tetes yang sangat cepat tidak sempat membentuk gelembung.",
+      "beats": [
+        "ringan"
+      ],
+      "sources": [
+        "https://news.mit.edu/2015/rainfall-can-release-aerosols-0114"
+      ]
+    },
+    {
+      "text": "Manusia dilaporkan dapat mendeteksi geosmin pada sekitar 100 bagian per triliun.",
+      "beats": [
+        "hidung"
+      ],
+      "sources": [
+        "https://www.jic.ac.uk/blog/meet-the-molecules-geosmin/"
+      ]
+    },
+    {
+      "text": "Informasi bau mencapai amigdala (emosi) dan hipokampus (ingatan); bau termasuk pemicu ingatan yang kuat.",
+      "beats": [
+        "otak"
+      ],
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4083449"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Bau tanah setelah hujan ternyata datang dari bakteri tanah dan gelembung kecil di tetes hujan. Hidung kita sangat peka padanya, dan baunya mudah memicu kenangan.",
+    "hashtags": [
+      "#bauhujan",
+      "#petrichor",
+      "#faktaunik",
+      "#sains"
+    ]
+  },
+  "thumb": "Bau hujan itu *bakteri*?",
+  "needs": [],
+  "theme": "mint",
+  "stage": "round",
+  "captions": true,
+  "music": {
+    "track": "bed-rainy"
+  }
+}

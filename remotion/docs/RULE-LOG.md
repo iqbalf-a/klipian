@@ -64,3 +64,4 @@ Every report adds its rows (B14). The date is the day ian asked; a row without a
 Pilots 1 and 2 are the first checked against these rows: pilot 1 passes every must except the outro's voice (its story still has narration in the outro, ian's edit); pilot 2's nature kit is not in a video yet, and its checks run on its own tests.
 
 | B88 voice first | every look and every route (repo, -create, zip for Claude, ChatGPT, Gemini) asks for the wav before any picture; `/create-motion` has no Order choice; old projects keep picture first | ian | 2026-12-01 | this commit |
+| B91 the "Intip yuk!" sting is optional | every look: no sting beat is valid (schema, styleCheck must 1, pack_check, brief); a sting beat says "Intip yuk!"; no warning when the option is off | ian | 2026-12-03 | this commit |

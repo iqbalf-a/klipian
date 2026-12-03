@@ -346,12 +346,12 @@ This one draws no object, so it only proves the wiring. A real video draws the h
 
 def _for_options(items: list[str], opts: dict) -> list[str]:
     """HARD_RULES or MISTAKES with the lines on the sting and the loop rewritten for a video whose options turn one off, so the brief never asks for
-    what its own options forbid. The sting is optional: the checks pass without a sting beat."""
+    what its own options forbid. The sting is optional (B91), so the style check passes with or without it."""
     sting, loop = opts["sting"], opts["loop"]
     if sting and loop:
         return items
     order = ('The first beat is `hook`; the second is `sting` with the narration exactly "Intip yuk!"; the last is `outro`.' if sting else
-             "The first beat is `hook` and the last is `outro`; there is no `sting` beat (the option turns it off) and the words `Intip yuk` appear nowhere: not in a narration, a text, a title or a label. The sting is optional, so the style check passes without it.")
+             "The first beat is `hook` and the last is `outro`; there is no `sting` beat (the option turns it off) and the words `Intip yuk` appear nowhere: not in a narration, a text, a title or a label. The style check passes without a sting (it is optional, B91).")
     outro = "The outro has an empty narration and no mascot, label or pill" + ("; its scene repeats the first beat's scene so the video loops." if loop else
                                                                                 "; it does not return to the first beat's scene (the option turns the loop off).")
     mistake = ("The sting's narration is not exactly \"Intip yuk!\", or the" if sting else "A `sting` beat although the option turns it off, or the") + " outro has narration, a mascot, a label or a pill."

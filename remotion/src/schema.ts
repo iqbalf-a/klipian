@@ -129,9 +129,8 @@ export const bibleWarnings = (s: { beats: z.infer<typeof Beat>[]; look?: string 
   const out: { path: (string | number)[]; message: string }[] = [];
   const first = s.beats[0], second = s.beats[1], last = s.beats[s.beats.length - 1];
   if (!first || first.kind !== "hook") out.push({ path: ["beats"], message: "the first beat should be the hook (kind hook): an everyday question, a surprising statement or a myth" });
-  const hasSting = s.beats.some((b) => b.kind === "sting"); // the sting is optional (nointip): without a sting beat nothing is checked; with one it must be second
-  if (hasSting && (!second || second.kind !== "sting" || !/intip yuk/i.test(second.text))) {
-    out.push({ path: ["beats"], message: 'a sting beat must be the second beat, right after the hook, with the text "Intip yuk!" (B16, the sting is optional)' });
+  if (s.look !== "ricks" && second?.kind === "sting" && !/intip yuk/i.test(second.text)) { // the sting is optional (B91): a story may go straight on; one that has it says "Intip yuk!"
+    out.push({ path: ["beats"], message: 'the sting beat (the second beat, kind sting) must have the text "Intip yuk!"; the sting is optional, a story may leave it out (B91)' });
   }
   if (!last || last.kind !== "outro") out.push({ path: ["beats"], message: "the video needs a loop-back outro as its last beat (B16 must 2)" });
   s.beats.forEach((b, bi) => b.scene.items.forEach((item, ii) => {

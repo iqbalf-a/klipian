@@ -1411,6 +1411,7 @@ def option_warnings(opts: dict, look: str | None = None) -> list[str]:
     out = []
     if not opts["loop"]:
         out.append("this channel requires the loop: the end of the video returns to the first scene. A video without the loop only with ian's approval.")
+    # the "Intip yuk!" sting is optional (B91, ian 2026-12-03): leaving it out needs no approval and no warning
     return out
 
 
