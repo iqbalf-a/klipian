@@ -6,12 +6,12 @@
   "Kulkas terbuka bukan jadi AC: ini yang sebenarnya terjadi",
   "Apa jadinya kulkas yang pintunya terbuka lama?"
  ],
- "duration": 60,
+ "duration": 53.2,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 4,
+   "dur": 4.64,
    "narration": "Pintu kulkas terbuka, dapurmu malah makin panas.",
    "text": "Kulkas terbuka, dapur panas",
    "scene": {
@@ -24,12 +24,49 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Pintu",
+     "a": 0.0,
+     "b": 0.24
+    },
+    {
+     "w": "kulkas",
+     "a": 0.24,
+     "b": 0.58
+    },
+    {
+     "w": "terbuka,",
+     "a": 0.58,
+     "b": 1.18
+    },
+    {
+     "w": "dapurmu",
+     "a": 1.64,
+     "b": 2.04
+    },
+    {
+     "w": "malah",
+     "a": 2.04,
+     "b": 2.26
+    },
+    {
+     "w": "makin",
+     "a": 2.26,
+     "b": 2.5
+    },
+    {
+     "w": "panas.",
+     "a": 2.5,
+     "b": 3.04
+    }
+   ]
   },
   {
    "id": "udara",
    "kind": "normal",
-   "dur": 9,
+   "dur": 7.96,
    "narration": "Pintu terbuka, udara hangat dapur masuk, dan suhu di dalam kulkas naik turun, yang menurunkan kualitas makanan.",
    "text": "Suhu dalam naik turun",
    "scene": {
@@ -42,12 +79,99 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Pintu",
+     "a": 0.0,
+     "b": 0.68
+    },
+    {
+     "w": "terbuka,",
+     "a": 0.68,
+     "b": 1.16
+    },
+    {
+     "w": "udara",
+     "a": 1.56,
+     "b": 1.8
+    },
+    {
+     "w": "hangat",
+     "a": 1.8,
+     "b": 2.1
+    },
+    {
+     "w": "dapur",
+     "a": 2.1,
+     "b": 2.42
+    },
+    {
+     "w": "masuk,",
+     "a": 2.42,
+     "b": 2.74
+    },
+    {
+     "w": "dan",
+     "a": 2.96,
+     "b": 3.28
+    },
+    {
+     "w": "suhu",
+     "a": 3.28,
+     "b": 3.66
+    },
+    {
+     "w": "di",
+     "a": 3.66,
+     "b": 3.76
+    },
+    {
+     "w": "dalam",
+     "a": 3.76,
+     "b": 3.98
+    },
+    {
+     "w": "kulkas",
+     "a": 3.98,
+     "b": 4.36
+    },
+    {
+     "w": "naik",
+     "a": 4.36,
+     "b": 4.56
+    },
+    {
+     "w": "turun,",
+     "a": 4.56,
+     "b": 4.86
+    },
+    {
+     "w": "yang",
+     "a": 5.04,
+     "b": 5.56
+    },
+    {
+     "w": "menurunkan",
+     "a": 5.56,
+     "b": 6.22
+    },
+    {
+     "w": "kualitas",
+     "a": 6.22,
+     "b": 6.6
+    },
+    {
+     "w": "makanan.",
+     "a": 6.6,
+     "b": 7.08
+    }
+   ]
   },
   {
    "id": "kompresor",
    "kind": "normal",
-   "dur": 9,
+   "dur": 10.12,
    "narration": "Termostat merasakan suhu naik, lalu menyalakan kompresor. Uji pintu sering dibuka: kompresor menyala-mati dua sampai lima kali lebih sering.",
    "text": "Kompresor kerja lembur",
    "scene": {
@@ -60,12 +184,114 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Termostat",
+     "a": 0.0,
+     "b": 0.68
+    },
+    {
+     "w": "merasakan",
+     "a": 0.68,
+     "b": 1.26
+    },
+    {
+     "w": "suhu",
+     "a": 1.26,
+     "b": 1.52
+    },
+    {
+     "w": "naik,",
+     "a": 1.52,
+     "b": 1.88
+    },
+    {
+     "w": "lalu",
+     "a": 2.14,
+     "b": 2.5
+    },
+    {
+     "w": "menyalakan",
+     "a": 2.5,
+     "b": 2.88
+    },
+    {
+     "w": "kompresor.",
+     "a": 2.88,
+     "b": 3.36
+    },
+    {
+     "w": "Uji",
+     "a": 4.0,
+     "b": 4.58
+    },
+    {
+     "w": "pintu",
+     "a": 4.58,
+     "b": 4.96
+    },
+    {
+     "w": "sering",
+     "a": 4.96,
+     "b": 5.18
+    },
+    {
+     "w": "dibuka,",
+     "a": 5.18,
+     "b": 5.52
+    },
+    {
+     "w": "kompresor",
+     "a": 5.94,
+     "b": 6.68
+    },
+    {
+     "w": "menyala",
+     "a": 6.68,
+     "b": 7.18
+    },
+    {
+     "w": "-mati",
+     "a": 7.18,
+     "b": 7.54
+    },
+    {
+     "w": "dua",
+     "a": 7.54,
+     "b": 8.04
+    },
+    {
+     "w": "sampai",
+     "a": 8.04,
+     "b": 8.42
+    },
+    {
+     "w": "lima",
+     "a": 8.42,
+     "b": 8.84
+    },
+    {
+     "w": "kali",
+     "a": 8.84,
+     "b": 9.14
+    },
+    {
+     "w": "lebih",
+     "a": 9.14,
+     "b": 9.32
+    },
+    {
+     "w": "sering.",
+     "a": 9.32,
+     "b": 9.58
+    }
+   ]
   },
   {
    "id": "listrik",
    "kind": "normal",
-   "dur": 8,
+   "dur": 6.72,
    "narration": "Kerja ekstra itu makan listrik: dalam uji yang sama, tujuh sampai tiga puluh persen lebih boros.",
    "text": "7–30% lebih boros",
    "scene": {
@@ -78,12 +304,94 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Kerja",
+     "a": 0.0,
+     "b": 0.28
+    },
+    {
+     "w": "ekstra",
+     "a": 0.28,
+     "b": 0.56
+    },
+    {
+     "w": "itu",
+     "a": 0.56,
+     "b": 0.7
+    },
+    {
+     "w": "makan",
+     "a": 0.7,
+     "b": 0.9
+    },
+    {
+     "w": "listrik.",
+     "a": 0.9,
+     "b": 1.36
+    },
+    {
+     "w": "Dalam",
+     "a": 1.96,
+     "b": 2.22
+    },
+    {
+     "w": "uji",
+     "a": 2.22,
+     "b": 2.36
+    },
+    {
+     "w": "yang",
+     "a": 2.36,
+     "b": 2.48
+    },
+    {
+     "w": "sama,",
+     "a": 2.48,
+     "b": 2.72
+    },
+    {
+     "w": "tujuh",
+     "a": 3.22,
+     "b": 3.5
+    },
+    {
+     "w": "sampai",
+     "a": 3.5,
+     "b": 3.72
+    },
+    {
+     "w": "tiga",
+     "a": 3.72,
+     "b": 3.94
+    },
+    {
+     "w": "puluh",
+     "a": 3.94,
+     "b": 4.16
+    },
+    {
+     "w": "persen",
+     "a": 4.16,
+     "b": 4.46
+    },
+    {
+     "w": "lebih",
+     "a": 4.46,
+     "b": 4.62
+    },
+    {
+     "w": "boros.",
+     "a": 4.62,
+     "b": 4.96
+    }
+   ]
   },
   {
    "id": "ac",
    "kind": "normal",
-   "dur": 8,
+   "dur": 6.3,
    "narration": "Bagaimana kalau pintunya sengaja dibuka biar kulkas jadi AC? Jawabannya ada di belakangnya.",
    "text": "Kulkas jadi AC?",
    "scene": {
@@ -96,12 +404,79 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Bagaimana",
+     "a": 0.0,
+     "b": 0.64
+    },
+    {
+     "w": "kalau",
+     "a": 0.64,
+     "b": 0.8
+    },
+    {
+     "w": "pintunya",
+     "a": 0.8,
+     "b": 1.12
+    },
+    {
+     "w": "sengaja",
+     "a": 1.12,
+     "b": 1.42
+    },
+    {
+     "w": "dibuka",
+     "a": 1.42,
+     "b": 1.82
+    },
+    {
+     "w": "biar",
+     "a": 1.82,
+     "b": 2.16
+    },
+    {
+     "w": "kulkas",
+     "a": 2.16,
+     "b": 2.46
+    },
+    {
+     "w": "jadi",
+     "a": 2.46,
+     "b": 2.66
+    },
+    {
+     "w": "AC?",
+     "a": 2.66,
+     "b": 2.94
+    },
+    {
+     "w": "Jawabannya",
+     "a": 3.8,
+     "b": 4.44
+    },
+    {
+     "w": "ada",
+     "a": 4.44,
+     "b": 4.86
+    },
+    {
+     "w": "di",
+     "a": 4.86,
+     "b": 5.02
+    },
+    {
+     "w": "belakangnya.",
+     "a": 5.02,
+     "b": 5.5
+    }
+   ]
   },
   {
    "id": "belakang",
    "kind": "result",
-   "dur": 10,
+   "dur": 11.04,
    "narration": "Kulkas bukan penghilang panas, tapi pemindah panas. Panas dari dalam dibuang ke belakang, ditambah panas dari listriknya, jadi ruangan malah lebih hangat.",
    "text": "MITOS: kulkas jadi AC",
    "scene": {
@@ -114,12 +489,124 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Kulkas",
+     "a": 0.0,
+     "b": 0.64
+    },
+    {
+     "w": "bukan",
+     "a": 0.64,
+     "b": 1.02
+    },
+    {
+     "w": "penghilang",
+     "a": 1.02,
+     "b": 1.44
+    },
+    {
+     "w": "panas,",
+     "a": 1.44,
+     "b": 1.88
+    },
+    {
+     "w": "tapi",
+     "a": 2.04,
+     "b": 2.34
+    },
+    {
+     "w": "pemindah",
+     "a": 2.34,
+     "b": 3.06
+    },
+    {
+     "w": "panas.",
+     "a": 3.06,
+     "b": 3.44
+    },
+    {
+     "w": "Panas",
+     "a": 3.98,
+     "b": 4.42
+    },
+    {
+     "w": "dari",
+     "a": 4.42,
+     "b": 4.6
+    },
+    {
+     "w": "dalam",
+     "a": 4.6,
+     "b": 4.9
+    },
+    {
+     "w": "dibuang",
+     "a": 4.9,
+     "b": 5.42
+    },
+    {
+     "w": "ke",
+     "a": 5.42,
+     "b": 5.52
+    },
+    {
+     "w": "belakang,",
+     "a": 5.52,
+     "b": 5.9
+    },
+    {
+     "w": "ditambah",
+     "a": 6.12,
+     "b": 6.92
+    },
+    {
+     "w": "panas",
+     "a": 6.92,
+     "b": 7.34
+    },
+    {
+     "w": "dari",
+     "a": 7.34,
+     "b": 7.52
+    },
+    {
+     "w": "listriknya,",
+     "a": 7.52,
+     "b": 8.02
+    },
+    {
+     "w": "jadi",
+     "a": 8.22,
+     "b": 8.8
+    },
+    {
+     "w": "ruangan",
+     "a": 8.8,
+     "b": 9.3
+    },
+    {
+     "w": "malah",
+     "a": 9.3,
+     "b": 9.72
+    },
+    {
+     "w": "lebih",
+     "a": 9.72,
+     "b": 9.9
+    },
+    {
+     "w": "hangat.",
+     "a": 9.9,
+     "b": 10.22
+    }
+   ]
   },
   {
    "id": "tutup",
    "kind": "tips",
-   "dur": 8,
+   "dur": 5.72,
    "narration": "Jadi pintu terbuka cuma bikin dapur gerah, listrik boros, dan suhu makanan naik turun. Tutup rapat.",
    "text": "Tutup pintu rapat",
    "scene": {
@@ -132,12 +619,94 @@
      }
     ]
    },
-   "sfx": "none"
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Jadi",
+     "a": 0.0,
+     "b": 0.28
+    },
+    {
+     "w": "pintu",
+     "a": 0.28,
+     "b": 0.54
+    },
+    {
+     "w": "terbuka",
+     "a": 0.54,
+     "b": 0.94
+    },
+    {
+     "w": "cuma",
+     "a": 0.94,
+     "b": 1.16
+    },
+    {
+     "w": "bikin",
+     "a": 1.16,
+     "b": 1.4
+    },
+    {
+     "w": "dapur",
+     "a": 1.4,
+     "b": 1.64
+    },
+    {
+     "w": "gerah,",
+     "a": 1.64,
+     "b": 1.98
+    },
+    {
+     "w": "listrik",
+     "a": 2.4,
+     "b": 2.7
+    },
+    {
+     "w": "boros,",
+     "a": 2.7,
+     "b": 3.12
+    },
+    {
+     "w": "dan",
+     "a": 3.26,
+     "b": 3.54
+    },
+    {
+     "w": "suhu",
+     "a": 3.54,
+     "b": 3.86
+    },
+    {
+     "w": "makanan",
+     "a": 3.86,
+     "b": 4.16
+    },
+    {
+     "w": "naik",
+     "a": 4.16,
+     "b": 4.36
+    },
+    {
+     "w": "turun.",
+     "a": 4.36,
+     "b": 4.64
+    },
+    {
+     "w": "Tutup",
+     "a": 5.2,
+     "b": 5.46
+    },
+    {
+     "w": "rapat.",
+     "a": 5.46,
+     "b": 5.72
+    }
+   ]
   },
   {
    "id": "outro",
    "kind": "outro",
-   "dur": 4,
+   "dur": 0.7,
    "narration": "",
    "text": "",
    "scene": {
