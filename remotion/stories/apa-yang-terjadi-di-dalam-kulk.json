@@ -1,0 +1,220 @@
+{
+ "bible": 1,
+ "question": "Apa yang terjadi di dalam kulkas saat pintunya dibiarkan terbuka terlalu lama?",
+ "titles": [
+  "Pintu kulkas dibiarkan terbuka? Dapurmu malah makin panas",
+  "Kulkas terbuka bukan jadi AC: ini yang sebenarnya terjadi",
+  "Apa jadinya kulkas yang pintunya terbuka lama?"
+ ],
+ "duration": 60,
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 4,
+   "narration": "Pintu kulkas terbuka, dapurmu malah makin panas.",
+   "text": "Kulkas terbuka, dapur panas",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kulkas terbuka, dapur panas",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "udara",
+   "kind": "normal",
+   "dur": 9,
+   "narration": "Pintu terbuka, udara hangat dapur masuk, dan suhu di dalam kulkas naik turun, yang menurunkan kualitas makanan.",
+   "text": "Suhu dalam naik turun",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Suhu dalam naik turun",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "kompresor",
+   "kind": "normal",
+   "dur": 9,
+   "narration": "Termostat merasakan suhu naik, lalu menyalakan kompresor. Uji pintu sering dibuka: kompresor menyala-mati dua sampai lima kali lebih sering.",
+   "text": "Kompresor kerja lembur",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kompresor kerja lembur",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "listrik",
+   "kind": "normal",
+   "dur": 8,
+   "narration": "Kerja ekstra itu makan listrik: dalam uji yang sama, tujuh sampai tiga puluh persen lebih boros.",
+   "text": "7–30% lebih boros",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "7–30% lebih boros",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "ac",
+   "kind": "normal",
+   "dur": 8,
+   "narration": "Bagaimana kalau pintunya sengaja dibuka biar kulkas jadi AC? Jawabannya ada di belakangnya.",
+   "text": "Kulkas jadi AC?",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kulkas jadi AC?",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "belakang",
+   "kind": "result",
+   "dur": 10,
+   "narration": "Kulkas bukan penghilang panas, tapi pemindah panas. Panas dari dalam dibuang ke belakang, ditambah panas dari listriknya, jadi ruangan malah lebih hangat.",
+   "text": "MITOS: kulkas jadi AC",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "MITOS: kulkas jadi AC",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tutup",
+   "kind": "tips",
+   "dur": 8,
+   "narration": "Jadi pintu terbuka cuma bikin dapur gerah, listrik boros, dan suhu makanan naik turun. Tutup rapat.",
+   "text": "Tutup pintu rapat",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Tutup pintu rapat",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 4,
+   "narration": "",
+   "text": "",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Kulkas bekerja sebagai pompa panas: panas dari dalamnya dibuang keluar lewat bagian belakang, sehingga kulkas yang menyala justru sedikit menghangatkan ruangan.",
+   "beats": [
+    "belakang"
+   ],
+   "sources": [
+    "https://van.physics.illinois.edu/ask/listing/1790"
+   ]
+  },
+  {
+   "text": "Sebagian listrik kulkas berubah menjadi panas, sehingga bahkan dengan pintu terbuka kulkas lebih banyak memanaskan ruangan daripada mendinginkannya.",
+   "beats": [
+    "belakang",
+    "tutup"
+   ],
+   "sources": [
+    "https://van.physics.illinois.edu/ask/listing/1790"
+   ]
+  },
+  {
+   "text": "Dengan pintu terbuka suhu dalam kulkas naik, termostat menyalakan motor untuk mendinginkannya lagi, dan motor yang menyala menambah panas ke ruangan sehingga suhu rata-rata ruangan naik.",
+   "beats": [
+    "kompresor",
+    "belakang"
+   ],
+   "sources": [
+    "https://van.physics.illinois.edu/ask/listing/1790"
+   ]
+  },
+  {
+   "text": "Dalam uji pada kulkas rumah tangga, pintu yang sering dibuka menambah konsumsi energi sekitar 7 sampai 30 persen dan membuat siklus hidup-mati kompresor sekitar 2 sampai 5 kali lebih sering.",
+   "beats": [
+    "kompresor",
+    "listrik"
+   ],
+   "sources": [
+    "https://scialert.net/fulltext/?doi=ajaps.2014.79.87"
+   ]
+  },
+  {
+   "text": "Dalam uji yang sama, naik turunnya suhu di dalam kabin bertambah seiring pintu lebih sering dibuka dan menurunkan kualitas makanan.",
+   "beats": [
+    "udara",
+    "tutup"
+   ],
+   "sources": [
+    "https://scialert.net/fulltext/?doi=ajaps.2014.79.87"
+   ]
+  }
+ ],
+ "post": {
+  "description": "Pintu kulkas dibiarkan terbuka tidak membuat dapur sejuk. Kulkas hanya memindahkan panas, ditambah panas dari listriknya, jadi ruangan malah lebih hangat dan listrik lebih boros. Sumber: Physics Van, University of Illinois, dan studi Khan dan Afroz (Asian Journal of Applied Sciences, 2014).",
+  "hashtags": [
+   "#kulkas",
+   "#fisika",
+   "#hematlistrik",
+   "#faktaseru",
+   "#shorts"
+  ]
+ },
+ "thumb": "Kulkas terbuka, dapur *makin panas*?",
+ "needs": [],
+ "stage": "island",
+ "theme": "cream",
+ "look": "iso",
+ "captions": true,
+ "music": {
+  "track": "bed-clockwork"
+ }
+}
