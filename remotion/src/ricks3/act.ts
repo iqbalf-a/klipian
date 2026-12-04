@@ -17,6 +17,7 @@
      { t, hop: n, dur, laugh? }                     n hops in dur s (a squash before and after each, arms up with an overshoot, a laugh face)
      { t, lean: deg }                               an extra base lean from t on (eased 0.3 s) */
 import type { Face, Person, Pose } from "./draw.ts";
+import { cardStretch, type Cam } from "./core.ts";
 import { FACE, armTo, blendArm, breath, bump, clamp, idle, kf1, legFront, lerp, mouthAt, reachWorld, rnd, walkPose, withBlink, STEP } from "./rig.ts";
 
 export type Pt = [number, number, number];
@@ -35,7 +36,7 @@ export type Beat =
   | { t: number; hop: number; dur: number; laugh?: boolean }
   | { t: number; lean: number };
 export type Member = { name: string; person: Person; at: [number, number]; W?: number; seed?: number; tempo?: number; prop?: { hand: Hand; kind: NonNullable<Pose["prop"]> } };
-export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number };
+export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number; near?: Pt };
 
 /** the walk cycle cannot keep up above this (B64): a longer walk needs more seconds, never a faster walk */
 export const WALK_MAX = 1.1;
@@ -124,8 +125,18 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>) {
     return { m, W, tp, id, P, w, walking, head, headTurn, bodyTurn, pt, ptBeat, tk, acc, beatH, liftH, fb, hy, hd, hair, hArms, hop, op, opW, lean, hh, toward, quiet };
   }
 
-  function actor(m: Member, t: number): Actor {
+  function actor(m: Member, t: number, cam?: Cam): Actor {
     const S = state(m, t), { W, id, P, w, walking } = S, bs = prepared[m.name];
+    // B102: a world target seen through the camera lands on the person's card (a vertical plane at P facing the camera): x along the card (as a world x) and the height,
+    // so the drawn hand covers the prop on screen from any camera, not only from straight ahead
+    const onCard = (tg: Pt): [number, number] => {
+      if (!cam) return [tg[0], tg[1]];
+      const nx = cam.pos.x - P.x, nz = cam.pos.z - P.z, nl = Math.hypot(nx, nz) || 1, dx = tg[0] - cam.pos.x, dy = tg[1] - cam.pos.y, dz = tg[2] - cam.pos.z, den = (nx * dx + nz * dz) / nl;
+      if (Math.abs(den) < 1e-6) return [tg[0], tg[1]];
+      const s = ((nx * (P.x - cam.pos.x) + nz * (P.z - cam.pos.z)) / nl) / den, qx = cam.pos.x + s * dx, qy = cam.pos.y + s * dy, qz = cam.pos.z + s * dz;
+      const sole = S.hy - (1.2 - S.hh) * W, k = cardStretch(cam, P.x, sole, P.z, W);   // the card is stretched in height (B104): a height on it is (qy - sole) / k in the drawing
+      return [P.x + ((qx - P.x) * nz - (qz - P.z) * nx) / nl, sole + (qy - sole) / k];
+    };
     // lag: the head follows the body's lean 0.1 s late, the hat 0.2 s
     const l1 = state(m, t - 0.1).lean, l2 = state(m, t - 0.2).lean, tilt = l1 - S.lean + id.tilt * 0.5, hatTilt = (l2 - l1) * 0.9;
     const hipM = S.hh * W;   // the hip height in metres
@@ -140,8 +151,8 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>) {
       const bt = S.beatH * (prop ? 0 : 1) * (S.ptBeat && S.pt && S.ptBeat.hand === hand ? 0 : 1); if (bt > 0) a = blendArm(a, armTo(0.66, 0.2, true), bt);
       if (prop && S.liftH > 0) a = blendArm(a, armTo(0.4, 0.4, true), S.liftH);
       if (S.hArms) { const up = armTo(0.62, -0.55, true), down = armTo(0.3, 1.02), tgt = S.hArms < 0 ? down : up; a = blendArm(a, tgt, Math.min(1, Math.abs(S.hArms))); }
-      if (S.ptBeat && S.pt !== 0) { const side2 = S.ptBeat.hand ?? (S.toward < 0 ? "l" : "r"); if (side2 === hand) { const tg = where(S.ptBeat.point, t), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, tg[0], tg[1], false, W); a = S.pt < 0 ? a.map((v, i) => lerp(v, r[i], S.pt)) : blendArm(a, r, S.pt); } }
-      if (S.op && S.opW > 0) { const g = S.op.grip(t), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, g[0] + (side > 0 ? 0.04 : -0.06), g[1] + 0.03, false, W); a = blendArm(a, r, S.opW); }
+      if (S.ptBeat && S.pt !== 0) { const side2 = S.ptBeat.hand ?? (S.toward < 0 ? "l" : "r"); if (side2 === hand) { const tg = onCard(where(S.ptBeat.point, t)), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, tg[0], tg[1], false, W); a = S.pt < 0 ? a.map((v, i) => lerp(v, r[i], S.pt)) : blendArm(a, r, S.pt); } }
+      if (S.op && S.opW > 0) { const g = onCard(S.op.grip(t)), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, g[0] + (side > 0 ? 0.04 : -0.06), g[1] + 0.03, false, W); a = blendArm(a, r, S.opW); }
       return a;
     };
     // the face
@@ -156,8 +167,8 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>) {
     // a slow breath (ian 2026-12-04, replaces B80 c's "no breathing"): full when standing, half while talking or pointing, none while walking or hopping
     const br = breath(t, m.seed ?? 1) * (walking || S.hy > 0 ? 0 : S.quiet ? 1 : 0.5);
     const pose: Pose = { breath: br, legs: S.opW > 0.5 ? "wide" : walking ? "step" : "stand", lean: S.lean, turn: S.bodyTurn, lArm: arm("l") as Pose["lArm"], rArm: arm("r") as Pose["rArm"], leg: legs, prop: m.prop?.hand === "r" ? m.prop.kind : undefined, propL: m.prop?.hand === "l" ? m.prop.kind : undefined };
-    return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose };
+    return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose, near: S.op && S.opW > 0.3 ? S.op.grip(t) : undefined };
   }
-  return { members, place: (name: string, t: number) => { const p = place(name, t); return [p.x, p.z] as [number, number]; }, actors: (t: number) => members.map((m) => actor(m, t)) };
+  return { members, place: (name: string, t: number) => { const p = place(name, t); return [p.x, p.z] as [number, number]; }, actors: (t: number, cam?: Cam) => members.map((m) => actor(m, t, cam)) };
 }
 export type Cast = ReturnType<typeof makeCast>;

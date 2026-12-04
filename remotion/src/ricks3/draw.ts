@@ -121,23 +121,24 @@ function drawHat(c: CanvasRenderingContext2D, x: number, y: number, W: number, a
 /** Body numbers measured on the reference (measured-section.md "Body"): torso outer width 60-75 % W, height 95 % W, wider at the bottom with a rounded bottom, legs 1.2 W, head 29 % of the full height. */
 const bodyGeom = (y: number, W: number, p: Person) => { const top = y + 0.42 * W, bw = (p.build === "slim" ? 0.5 : p.build === "round" ? 0.66 : 0.56) * W, th = 0.95 * W; return { top, bw, bb: bw * 1.16, th, bot: top + th }; };
 /** the body below a head whose centre is (x, y): a bean torso, thin black limbs, small mitts and feet. The upper body (torso and arms) leans about the hips. Draw it BEFORE the head. */
-export function drawBody(c: CanvasRenderingContext2D, x: number, y: number, W: number, p: Person, pose: Pose, light: Light) {
+export function drawBody(c: CanvasRenderingContext2D, x: number, y: number, W: number, p: Person, pose: Pose, light: Light, armsOnly = false) {
   const lw = OUT * W, { top, bw, bb, th, bot } = bodyGeom(y, W, p), hipY = bot - 0.1 * W;
   c.save(); c.lineCap = c.lineJoin = "round"; c.strokeStyle = INK; c.lineWidth = LIMB * W;
   const limb = (pts: [number, number][]) => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; c.quadraticCurveTo(pts[i][0], pts[i][1], i === pts.length - 2 ? pts[i + 1][0] : mx, i === pts.length - 2 ? pts[i + 1][1] : my); } c.stroke(); };
   // legs and small feet (not leaning: the hips are the pivot)
   const legX = pose.legs === "wide" ? 0.3 : pose.legs === "step" ? 0.18 : 0.16, foot = hipY + 1.2 * W;
-  for (const [i, s] of [[0, -1], [1, 1]] as const) { let kx: number, ky: number, fx: number, fy: number;
+  if (!armsOnly) for (const [i, s] of [[0, -1], [1, 1]] as const) { let kx: number, ky: number, fx: number, fy: number;
     if (pose.leg) { const l = pose.leg[i]; kx = x + l[0] * W; ky = hipY + l[1] * W; fx = x + l[2] * W; fy = hipY + l[3] * W; } else { fx = x + s * (legX + (pose.legs === "step" && s > 0 ? 0.2 : 0)) * W; kx = x + s * (legX + 0.05) * W; ky = hipY + 0.6 * W; fy = foot; }
     limb([[x + s * 0.16 * W, hipY], [(kx + x + s * 0.16 * W) / 2 * 0.4 + kx * 0.6, ky], [fx, fy]]); drawShoe(c, fx, fy, W, (pose.turn ?? 0) > 0.2 ? 1 : (pose.turn ?? 0) < -0.2 ? -1 : Math.sign(fx - kx) || s, p.shoe, lw); c.lineWidth = LIMB * W; }
   c.translate(x, hipY); c.rotate(((pose.lean ?? 0) * Math.PI) / 180); c.scale(1 + 0.012 * (pose.breath ?? 0), 1 + 0.03 * (pose.breath ?? 0)); c.translate(-x, -hipY);   // a breath: the torso rises and widens a little
-  if (p.backpack) { c.fillStyle = p.backpack; c.strokeStyle = INK; c.lineWidth = lw; rr(c, x - bw * 0.82, top + 0.12 * W, bw * 1.64, th * 0.78, 0.16 * W); c.fill(); c.stroke(); c.fillStyle = shade(p.backpack, -0.25); rr(c, x - bw * 0.58, top + 0.62 * W, bw * 1.16, 0.3 * W, 0.08 * W); c.fill(); c.stroke(); }
+  if (p.backpack && !armsOnly) { c.fillStyle = p.backpack; c.strokeStyle = INK; c.lineWidth = lw; rr(c, x - bw * 0.82, top + 0.12 * W, bw * 1.64, th * 0.78, 0.16 * W); c.fill(); c.stroke(); c.fillStyle = shade(p.backpack, -0.25); rr(c, x - bw * 0.58, top + 0.62 * W, bw * 1.16, 0.3 * W, 0.08 * W); c.fill(); c.stroke(); }
   // arms from the shoulders; the elbow bends away from the body
   const sh = (s: number) => [x + s * bw * 0.4, top + 0.14 * W] as [number, number];
   const arm = (s: number, a: [number, number, number, number]) => { const [sx, sy] = sh(s), hx = sx + s * a[2] * W, hy = sy + a[3] * W; c.strokeStyle = INK; c.lineWidth = LIMB * W; limb([[sx, sy], [sx + s * a[0] * W, sy + a[1] * W], [hx, hy]]);
     const pr = s === 1 ? pose.prop : pose.propL; if (pr) { c.fillStyle = "#fff"; c.strokeStyle = INK; c.lineWidth = lw * 0.7; if (pr === "wrench") { c.fillStyle = "#c9ced8"; c.beginPath(); c.moveTo(hx - 0.03 * W, hy + 0.05 * W); c.lineTo(hx + s * 0.11 * W, hy - 0.36 * W); c.lineTo(hx + s * 0.17 * W, hy - 0.34 * W); c.lineTo(hx + 0.03 * W, hy + 0.06 * W); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.arc(hx + s * 0.15 * W, hy - 0.4 * W, 0.075 * W, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#e0553a"; c.beginPath(); c.arc(hx + s * 0.15 * W, hy - 0.4 * W, 0.03 * W, 0, 7); c.fill(); } else if (pr === "helmet") { c.fillStyle = "#2fae5a"; c.beginPath(); c.ellipse(hx, hy + 0.13 * W, 0.2 * W, 0.17 * W, 0, Math.PI, 0); c.lineTo(hx + 0.2 * W, hy + 0.2 * W); c.lineTo(hx - 0.2 * W, hy + 0.2 * W); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#1b2a3a"; c.beginPath(); c.moveTo(hx - 0.2 * W, hy + 0.2 * W); c.quadraticCurveTo(hx, hy + 0.1 * W, hx + 0.2 * W, hy + 0.2 * W); c.closePath(); c.fill(); c.stroke(); } else if (pr === "cup") { c.beginPath(); c.moveTo(hx - 0.1 * W, hy - 0.26 * W); c.lineTo(hx + 0.1 * W, hy - 0.26 * W); c.lineTo(hx + 0.075 * W, hy - 0.02 * W); c.lineTo(hx - 0.075 * W, hy - 0.02 * W); c.closePath(); c.fill(); c.stroke(); } else if (pr === "paper") { rr(c, hx - 0.17 * W, hy - 0.42 * W, 0.34 * W, 0.44 * W, 0.02 * W); c.fill(); c.stroke(); c.beginPath(); for (let k = 0; k < 4; k++) { c.moveTo(hx - 0.1 * W, hy - 0.34 * W + k * 0.08 * W); c.lineTo(hx + 0.1 * W, hy - 0.34 * W + k * 0.08 * W); } c.stroke(); } }
     c.fillStyle = INK; c.beginPath(); c.ellipse(hx, hy, 0.058 * W, 0.052 * W, 0, 0, 7); c.fill(); };
   const front = (s: number, a: [number, number, number, number]) => Math.abs(sh(s)[0] + s * a[2] * W - x) < bw * 0.5;   // a hand over the torso is drawn in front of it
+  if (armsOnly) { arm(-1, pose.lArm); arm(1, pose.rArm); c.restore(); return; }   // the arms layer of a person whose hands are on a prop (Billboard `near`)
   if (!front(-1, pose.lArm)) arm(-1, pose.lArm); if (!front(1, pose.rArm)) arm(1, pose.rArm);
   // torso: a sack, narrower at the shoulders, wider and rounded at the bottom (the path is rebuilt each time: later drawing calls reset it)
   const tp = () => { c.beginPath(); c.moveTo(x - bw * 0.5, top + 0.12 * W); c.bezierCurveTo(x - bw * 0.5, top - 0.07 * W, x + bw * 0.5, top - 0.07 * W, x + bw * 0.5, top + 0.12 * W);
@@ -166,9 +167,10 @@ export function drawBody(c: CanvasRenderingContext2D, x: number, y: number, W: n
   c.restore();
 }
 /** one whole person: the body leans about the hips, the head sits on the neck of the leaned body and tilts (face.tilt) about the neck. (x, y) = the head centre when the body does not lean. */
-export function drawPerson(c: CanvasRenderingContext2D, x: number, y: number, W: number, p: Person, f: Face, pose: Pose, light: Light) {
+export function drawPerson(c: CanvasRenderingContext2D, x: number, y: number, W: number, p: Person, f: Face, pose: Pose, light: Light, armsOnly = false) {
   const { bot } = bodyGeom(y, W, p), hy = bot - 0.1 * W, a = ((pose.lean ?? 0) * Math.PI) / 180, dx = x - x, dy = y - hy;   // head centre relative to the hips
   const hx = x + dx * Math.cos(a) - dy * Math.sin(a), hyy = hy + dx * Math.sin(a) + dy * Math.cos(a) + 0 * W;
+  if (armsOnly) { drawBody(c, x, y, W, p, pose, light, true); return; }
   drawBody(c, x, y, W, p, pose, light); drawHead(c, hx, hyy, W, p, { ...f, tilt: (f.tilt ?? 0) + (pose.lean ?? 0) }, light);
 }
 

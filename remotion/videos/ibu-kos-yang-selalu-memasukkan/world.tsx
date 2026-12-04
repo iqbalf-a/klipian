@@ -133,12 +133,12 @@ const SaltJar: React.FC<{ t: number; tx: Tx }> = ({ t, tx }) => {
   const u = saltU(t), p = u > 0.001 ? SHAKE(t) : SALT_HOME, tilt = 2.2 * u;
   return (
     <group>
-      <group position={[p[0], p[1] - 0.16, p[2]]} rotation={[0, 0, tilt]}>
-        <Cyl r={0.06} h={0.16} pos={[0, 0.08, 0]} color="#fdfbf3" seg={16} />
-        <Cyl r={0.062} h={0.035} pos={[0, 0.175, 0]} color="#2f7fd8" seg={16} />
-        <mesh position={[0, 0.08, 0.061]}><planeGeometry args={[0.1, 0.04]} /><Mat c="#ffffff" map={tx.garam} /></mesh>
+      <group position={p} rotation={[0, 0, tilt]}>
+        <Cyl r={0.06} h={0.16} pos={[0, 0, 0]} color="#fdfbf3" seg={16} />
+        <Cyl r={0.062} h={0.035} pos={[0, 0.095, 0]} color="#2f7fd8" seg={16} />
+        <mesh position={[0, 0, 0.061]}><planeGeometry args={[0.1, 0.04]} /><Mat c="#ffffff" map={tx.garam} /></mesh>
       </group>
-      {u > 0.6 && Array.from({ length: 14 }, (_, i) => { const k = (t * 2.4 + i / 14) % 1; return <mesh key={i} position={[p[0] - 0.12 + 0.02 * Math.sin(i * 3), p[1] - 0.12 - k * (p[1] - 0.12 - SOUP_Y), p[2] + 0.02 * Math.cos(i * 5)]} scale={0.007}><boxGeometry args={[1, 1, 1]} /><meshBasicMaterial color="#ffffff" /></mesh>; })}
+      {u > 0.6 && Array.from({ length: 14 }, (_, i) => { const k = (t * 2.4 + i / 14) % 1; return <mesh key={i} position={[p[0] - 0.09 + 0.02 * Math.sin(i * 3), p[1] - 0.06 - k * (p[1] - 0.06 - SOUP_Y), p[2] + 0.02 * Math.cos(i * 5)]} scale={0.007}><boxGeometry args={[1, 1, 1]} /><meshBasicMaterial color="#ffffff" /></mesh>; })}
     </group>
   );
 };

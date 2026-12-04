@@ -66,7 +66,7 @@ export const POUR_AT: Pt = [POT[0] + 0.42, 1.38, POT[2]];
 export const pourU = (t: number, t0: number) => sm((t - t0) / 0.5) * (1 - sm((t - (t0 + 1.4)) / 0.5));
 export const KPOUR = (t0: number) => (t: number): Pt => mix(KETTLE_HOME, POUR_AT, pourU(t, t0));
 /** the salt jar shaken over the pot */
-export const SALT_HOME: Pt = [SALT[0], SALT[1] + 0.16, SALT[2]];
+export const SALT_HOME: Pt = [SALT[0], SALT[1] + 0.08, SALT[2]];   // the jar's middle: the hand holds it there and the jar tilts about it (B103)
 export const saltU = (t: number) => sm((t - (T.garam - 0.2)) / 0.45) * (1 - sm((t - (T.dia - 0.3)) / 0.4));
 export const SHAKE = (t: number): Pt => { const p = mix(SALT_HOME, [POT[0] + 0.12, 1.42, POT[2]], saltU(t)); return [p[0], p[1] + 0.04 * Math.sin(t * 18) * saltU(t), p[2]]; };
 /** the fistful of five spoons: out of the holder, over the pot, dropped on "lima" */

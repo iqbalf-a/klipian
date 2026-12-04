@@ -8,6 +8,11 @@ export const CAST = 1;
 export type Size = "aerial" | "wide" | "medium" | "close" | "insert";
 export type Angle = "eye" | "low" | "high" | "top" | "threeq";
 export type Cam = { pos: THREE.Vector3; look: THREE.Vector3; size?: Size; angle?: Angle };
+/** B104: how much a person's upright card is stretched in height so it is not squashed when the camera looks down (or up) at it: 1 / cos of the angle
+ *  from the chest to the camera, at most 2 (60 degrees; steeper shots keep people small, B86). An upright card stretched like this looks on screen
+ *  like a card leaning back to face the camera, but it keeps standing on its spot, so a counter in front still hides it and a wall behind never cuts it. */
+export const cardStretch = (cam: Cam, x: number, soleY: number, z: number, W: number) =>
+  Math.min(2, 1 / Math.cos(Math.atan2(Math.abs(cam.pos.y - (soleY + 1.5 * W)), Math.hypot(cam.pos.x - x, cam.pos.z - z))));
 /** a canvas painted by `draw`, as a repeating sRGB texture */
 export function painted(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, rx = 1, ry = 1): THREE.CanvasTexture {
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!);

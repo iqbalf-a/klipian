@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { makeCast } from "../src/ricks3/act.ts";
 import { captionGroups, captionAt } from "../src/ricks3/captionLogic.ts";
-import { camAt, dolly, frame, orbit, tiltTo, V } from "../src/ricks3/core.ts";
+import { camAt, cardStretch, dolly, frame, orbit, tiltTo, V } from "../src/ricks3/core.ts";
 import { KID } from "../src/ricks3/bengkelScene.ts";
 import { ARM, armTo, blendArm, idle, legFront } from "../src/ricks3/rig.ts";
 const m = { name: "a", person: KID, at: [3, 1] as [number, number] };
@@ -35,3 +35,9 @@ let blinks = 0; for (let f = 40 * 30; f < 60 * 30; f++) if (idle(f / 30, 3).blin
 console.log("ricks3 kit check: ok");
 // B101: a front leg never bows out: crouched (hips at 0.8 of the leg) or straight, the knee stays within 0.04 W of the hip-foot line
 for (const fy of [1.2, 0.95, 0.8]) for (const s of [-1, 1]) { const [kx, , fx] = legFront(s, s * 0.2, fy); assert.ok(Math.abs(kx - (s * 0.16 + fx) / 2) <= 0.04, `bow legs: knee ${kx} at hip height ${fy}`); }
+// B102: a hand on a prop lands where the camera sees the prop: a grip anywhere on one camera ray gives the same arm
+{ const cam = { pos: V(2, 2, 4), look: V(0, 1, 0) }, l = Math.hypot(2, 4), K: [number, number, number] = [0.2 * 4 / l, 1.0, -0.2 * 2 / l], T: [number, number, number] = [2 + 0.6 * (K[0] - 2), 2 + 0.6 * (K[1] - 2), 4 + 0.6 * (K[2] - 4)];
+  const arm = (g: [number, number, number]) => makeCast([{ name: "k", person: KID, at: [0, 0], W: 0.44 }], { k: [{ t: 0, dur: 5, operate: { grip: () => g, lean: () => 0, height: () => 1.03 } }] }).actors(2, cam)[0];
+  const a = arm(K), b = arm(T); assert.ok(a.pose.rArm.every((v, i) => Math.abs(v - b.pose.rArm[i]) < 1e-6), `B102: the arm differs along one camera ray`); assert.ok(b.near, "B102: an operating actor reports the prop it holds"); }
+// B104: a card seen from above is stretched by 1 / cos of the view angle (not squashed), at most 2; at eye level it is not stretched
+{ const at = (y: number, d: number) => cardStretch({ pos: V(d, y, 0), look: V(0, 1, 0) }, 0, 0, 0, 0.5); assert.ok(Math.abs(at(0.75, 3) - 1) < 1e-9); assert.ok(Math.abs(at(3.75, 3) - Math.SQRT2) < 1e-9); assert.equal(at(20, 1), 2); }
