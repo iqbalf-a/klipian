@@ -86,9 +86,18 @@ export const FACE = {
 /** a blink = 2 frames at 15 fps (0.13 s): ring, dot and arc eyes become a line */
 export function withBlink(f: Face, on: boolean): Face { return on && f.eyeL !== "arc" ? { ...f, eyeL: "line", eyeR: "line" } : f; }
 
-/** words: [start, end] seconds; accents: the stressed syllable times. Between words the mouth is shut; inside a word it changes shape about every 0.15 s (4-6 changes per second). */
-export function mouthAt(t: number, words: [number, number][], seed = 0): Face["mouth"] {
-  for (let i = 0; i < words.length; i++) { const [a, b] = words[i]; if (t >= a && t < b) { const k = Math.floor((t - a) / 0.15), shapes: Face["mouth"]["shape"][] = ["talk", "o", "talk", "grin", "talk", "shout"], sh = shapes[Math.floor(rnd(seed + i * 7 + k) * shapes.length)]; return { shape: k % 3 === 2 ? "line" : sh, x: 0.01 }; } }
+/** B97: the mouth shape of one word at u (0..1 through the word): the word is split into its vowel groups, each gets an equal slice and the shape of its vowel
+    (a: open, i/e: wide with both teeth, o: round, u: small round); a closing consonant (m, b, p) before the vowel shuts the lips for the first 30 % of its slice */
+export function visemeOf(word: string, u: number): Face["mouth"]["shape"] {
+  const w = word.toLowerCase(), groups = [...w.matchAll(/[aiueo]+/g)]; if (!groups.length) return "line";
+  const k = Math.min(groups.length - 1, Math.floor(u * groups.length)), g = groups[k], local = u * groups.length - k, before = w[(g.index ?? 0) - 1] ?? "";
+  if ("mbp".includes(before) && before && local < 0.3) return "line";
+  const v = g[0][0]; return v === "a" ? "talk" : v === "o" ? "o" : v === "u" ? "U" : "E";
+}
+/** words: [start, end] seconds, or [start, end, text] (B97: then the shape follows the vowels); accents: the stressed syllable times. Between words the mouth is shut;
+    without the text the shape changes about every 0.15 s (4-6 changes per second). */
+export function mouthAt(t: number, words: ([number, number] | [number, number, string])[], seed = 0): Face["mouth"] {
+  for (let i = 0; i < words.length; i++) { const [a, b] = words[i], text = words[i][2]; if (t >= a && t < b) { if (text) return { shape: visemeOf(text, (t - a) / Math.max(0.01, b - a)), x: 0.01 }; const k = Math.floor((t - a) / 0.15), shapes: Face["mouth"]["shape"][] = ["talk", "o", "E", "talk", "U", "shout"], sh = shapes[Math.floor(rnd(seed + i * 7 + k) * shapes.length)]; return { shape: k % 3 === 2 ? "line" : sh, x: 0.01 }; } }
   return { shape: "line", x: 0.02 };
 }
 /** a smooth bump: 0 -> 1 -> 0 around time c with a rise of `a` s and a fall of `b` s (used for a nod or a hand accent at a stressed word) */

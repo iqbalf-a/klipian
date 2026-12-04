@@ -30,7 +30,7 @@ export type Beat =
   | { t: number; stance: Stance; hand?: Hand }
   | { t: number; point: Target; dur: number; hand?: Hand; lean?: number; dip?: number }
   | { t: number; dur: number; operate: { grip: (t: number) => Pt; lean: (t: number) => number; height: (t: number) => number; bob?: (t: number) => number; stance?: number } }
-  | { t: number; talk: [number, number][]; accents?: number[]; beats?: number[]; lift?: number[]; seed?: number }
+  | { t: number; talk: ([number, number] | [number, number, string])[]; accents?: number[]; beats?: number[]; lift?: number[]; seed?: number }
   | { t: number; face: "laugh" | "surprise" | "focus" | "talk" | "neutral"; dur: number }
   | { t: number; hop: number; dur: number; laugh?: boolean }
   | { t: number; lean: number };
@@ -99,7 +99,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>) {
     let pt = 0, ptBeat: Extract<Beat, { point: Target }> | undefined;
     for (const b of bs) if ("point" in b) { const e = kf1([[b.t, 0], [b.t + 0.2 * tp, -0.4, "io"], [b.t + 0.38 * tp, 1, "back"], [b.t + Math.max(b.dur, 0.45 * tp), 1, "io"], [b.t + Math.max(b.dur, 0.45 * tp) + 0.35 * tp, 0, "io"]], t); if (Math.abs(e) > Math.abs(pt) || (e !== 0 && !ptBeat)) { pt = e; ptBeat = b; } }
     // ---- talk, face states, hop, operate
-    const tk = bs.find((b): b is Extract<Beat, { talk: [number, number][] }> => "talk" in b && t >= b.talk[0][0] - 0.05 && t <= b.talk[b.talk.length - 1][1] + 0.1);
+    const tk = bs.find((b): b is Extract<Beat, { talk: unknown[] }> => "talk" in b && t >= b.talk[0][0] - 0.05 && t <= b.talk[b.talk.length - 1][1] + 0.1);
     const acc = tk ? (tk.accents ?? []).reduce((mx, a) => Math.max(mx, bump(t, a, 0.07, 0.25)), 0) : 0;
     const beatH = tk ? (tk.beats ?? tk.accents ?? []).reduce((mx, c) => Math.max(mx, bump(t, c - 0.06, 0.12, 0.5)), 0) : 0, liftH = tk ? (tk.lift ?? []).reduce((mx, c) => Math.max(mx, bump(t, c, 0.12, 0.5)), 0) : 0;
     const fb = bs.find((b): b is Extract<Beat, { face: string }> => "face" in b && t >= b.t && t < b.t + b.dur + (b.face === "laugh" ? 0.45 : 0));

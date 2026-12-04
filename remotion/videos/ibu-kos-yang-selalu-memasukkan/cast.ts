@@ -15,12 +15,12 @@ export const TOTAL = 62.4, LOOP_AT = 61.7;   // the voice ends at 61.70 s; from 
 
 // ---------- the people (all new for this video) --------------------------------------------------------------------------------------
 export const HAIKAL: Person = { skin: "#ffffff", hair: "long", hairColor: "#3b2414", hat: "chef", hatColor: "#fff3d6", shirt: "#b8325a", shirt2: "#86203f", garment: "apron", pants: "#2c3e66", shoe: "#f2a23a", build: "round", mustache: true, rag: "#fff3d6", headAspect: 0.9, face: "ricks" };
-export const ARYA: Person = { skin: "#ffffff", hair: "short", hairColor: "#1b1a2c", shirt: "#2f5fd8", shirt2: "#2147a8", garment: "jacket", pants: "#e8dcc0", shoe: "#1f1f2c", build: "slim", backpack: "#f2d24a", headAspect: 0.86, face: "ricks" };
-export const OZAN: Person = { skin: "#ffffff", hair: "curly", hairColor: "#5a3418", hat: "cap", hatColor: "#2f9b4a", shirt: "#3fc26a", shirt2: "#2a944e", garment: "uniform", pants: "#2b2d3c", shoe: "#e0392b", build: "round", headAspect: 0.92, face: "ricks" };
-export const RENDI: Person = { skin: "#ffffff", hair: "bun", hairColor: "#2a1c30", shirt: "#ff7ab0", shirt2: "#d9558c", garment: "buttons", pants: "#3a5fb0", shoe: "#fff3d6", build: "slim", headAspect: 0.88, face: "ricks" };
+export const ARYA: Person = { skin: "#ffffff", hair: "sapuan", hairColor: "#1b1a2c", shirt: "#2f5fd8", shirt2: "#2147a8", garment: "jacket", pants: "#e8dcc0", shoe: "#1f1f2c", build: "slim", backpack: "#f2d24a", headAspect: 0.86, face: "ricks" };
+export const OZAN: Person = { skin: "#ffffff", hair: "keriting", hairColor: "#5a3418", hat: "cap", hatColor: "#2f9b4a", shirt: "#3fc26a", shirt2: "#2a944e", garment: "uniform", pants: "#2b2d3c", shoe: "#e0392b", build: "round", headAspect: 0.92, face: "ricks" };
+export const RENDI: Person = { skin: "#ffffff", hair: "jambul", hairColor: "#2a1c30", shirt: "#ff7ab0", shirt2: "#d9558c", garment: "buttons", pants: "#3a5fb0", shoe: "#fff3d6", build: "slim", headAspect: 0.88, face: "ricks" };
 export const FIKRI: Person = { skin: "#ffffff", hair: "bald", hairColor: "#2b1f1a", hat: "beanie", hatColor: "#e0392b", shirt: "#f4efe6", shirt2: "#cfc6b4", garment: "vest", pants: "#6a4bb0", shoe: "#3cc4b0", build: "normal", scarf: "#2f7fd8", headAspect: 0.9, face: "ricks" };
-export const BAYU: Person = { skin: "#ffffff", hair: "fringe", hairColor: "#8a5a2b", hat: "headset", hatColor: "#2b2d3c", shirt: "#ff9a2e", shirt2: "#d9761a", garment: "jacket", pants: "#2f6b57", shoe: "#f4efe2", build: "round", headAspect: 0.84, face: "ricks" };
-export const GALIH: Person = { skin: "#ffffff", hair: "short", hairColor: "#c46a2a", hat: "ranger", hatColor: "#7a5a3a", shirt: "#5ed1e0", shirt2: "#38a9b8", garment: "buttons", pants: "#8a3b2a", shoe: "#2b2d3c", build: "slim", patch: "#ffd447", headAspect: 0.9, face: "ricks" };
+export const BAYU: Person = { skin: "#ffffff", hair: "acak", hairColor: "#8a5a2b", hat: "headset", hatColor: "#2b2d3c", shirt: "#ff9a2e", shirt2: "#d9761a", garment: "jacket", pants: "#2f6b57", shoe: "#f4efe2", build: "round", headAspect: 0.84, face: "ricks" };
+export const GALIH: Person = { skin: "#ffffff", hair: "undercut", hairColor: "#c46a2a", hat: "ranger", hatColor: "#7a5a3a", shirt: "#5ed1e0", shirt2: "#38a9b8", garment: "buttons", pants: "#8a3b2a", shoe: "#2b2d3c", build: "slim", patch: "#ffd447", headAspect: 0.9, face: "ricks" };
 
 // ---------- the places ---------------------------------------------------------------------------------------------------------------
 export const TOP = 0.85, TABLE_TOP = 0.74;
@@ -37,7 +37,7 @@ type WW = { w: string; a: number; b: number };
 const X = WORDS as WW[];
 const wa = (tok: string, n = 0) => { const m = X.filter((w) => w.w === tok); if (!m[n]) throw new Error(`word ${tok} #${n} not in words.json`); return m[n].a; };
 const wb = (tok: string, n = 0) => { const m = X.filter((w) => w.w === tok); if (!m[n]) throw new Error(`word ${tok} #${n} not in words.json`); return m[n].b; };
-const win = (a: number, b: number): [number, number][] => X.filter((w) => w.a >= a - 0.01 && w.a < b).map((w) => [w.a, Math.min(w.b, b)]);
+const win = (a: number, b: number): [number, number, string][] => X.filter((w) => w.a >= a - 0.01 && w.a < b).map((w) => [w.a, Math.min(w.b, b), w.w]);   // B97: the text drives the mouth shapes
 const accents = (a: number, b: number) => win(a, b).filter((_, i) => i % 2 === 1).map((w) => w[0]);
 
 /** the moments of the story, read from the voice */

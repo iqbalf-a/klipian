@@ -30,7 +30,7 @@ const X = WORDS as WW[];
 /** the nth word `tok` of the voice (script tokens, punctuation included): its start and its end */
 const wa = (tok: string, n = 0) => X.filter((w) => w.w === tok)[n].a, wb = (tok: string, n = 0) => X.filter((w) => w.w === tok)[n].b;
 /** the word times (seconds) of a stretch of the voice, as the [a, b] windows a mouth moves in */
-const win = (a: number, b: number): [number, number][] => X.filter((w) => w.a >= a - 0.01 && w.a < b).map((w) => [w.a, Math.min(w.b, b)]);
+const win = (a: number, b: number): [number, number, string][] => X.filter((w) => w.a >= a - 0.01 && w.a < b).map((w) => [w.a, Math.min(w.b, b), w.w]);   // B97: the text drives the mouth shapes
 const accents = (a: number, b: number) => win(a, b).filter((_, i) => i % 2 === 1).map((w) => w[0]);
 
 /** the moments of the story, read from the voice */
