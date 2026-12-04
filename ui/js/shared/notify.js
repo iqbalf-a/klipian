@@ -5,7 +5,7 @@
    watched it knows it finished. It does four small things:
      - a chime made with the Web Audio API (no audio files): two rising notes for success, one lower note for a failure;
      - the toast (armed.js showToast), with an action where one helps;
-     - while the tab is hidden, the document title reads "✓ Done · klipian" / "⚠ Failed · klipian" until the tab is
+     - while the tab is hidden, the document title reads "✓ Done · Klipian" / "⚠ Failed · Klipian" until the tab is
        shown again;
      - only if the person switched it on: the browser's own desktop Notification (asked for at that moment, never on load).
    The settings live in "?" (the help panel, added below): sound Off / Soft / Medium / Loud (default Medium, about -12 dB)
@@ -29,7 +29,7 @@ class TitleSwap {
   constructor() { this.original = null; }
   mark(current, kind) {
     if (this.original === null) this.original = current;
-    return kind === "failure" ? "⚠ Failed · klipian" : "✓ Done · klipian";
+    return kind === "failure" ? "⚠ Failed · Klipian" : "✓ Done · Klipian";
   }
   restore() {
     const back = this.original;

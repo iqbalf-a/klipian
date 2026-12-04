@@ -92,7 +92,7 @@ document.addEventListener("click", async (e) => {
     if (!(await confirmDialog({
       title: label ? `Delete the profile ${label}?` : "Delete this profile?", tone: "strong", confirmText: "Delete profile",
       message: "Its sources, projects, renders, schedule and settings go to the Recycle Bin.",
-      warning: "A connected YouTube channel is disconnected from klipian (the channel itself is not touched).",
+      warning: "A connected YouTube channel is disconnected from Klipian (the channel itself is not touched).",
     }))) return;
     try { await api("/api/profiles/delete", { id: del.dataset.delete }); showError(""); } catch (err) { showError(err.message); }
     draw();

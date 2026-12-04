@@ -22,8 +22,8 @@ dialog.ytdl-dlg::backdrop { background: rgba(0, 0, 0, .6); }
 .ytdl-dlg button.ytdl-btn:hover:not(:disabled) { background: var(--glass); }
 .ytdl-dlg button.ytdl-btn:disabled { opacity: .4; cursor: not-allowed; }
 .ytdl-dlg button.ytdl-btn.primary:disabled:hover { filter: none; }
-.ytdl-dlg button.ytdl-btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; font-weight: 700; padding: 5px 12px; }
-.ytdl-dlg button.ytdl-btn.primary:hover:not(:disabled) { filter: brightness(1.1); background: var(--accent); }
+.ytdl-dlg button.ytdl-btn.primary { background: var(--accent-fill); color: var(--accent-text); border-color: var(--accent-fill-edge); font-weight: 700; padding: 5px 12px; }
+.ytdl-dlg button.ytdl-btn.primary:hover:not(:disabled) { filter: brightness(1.1); background: var(--accent-fill); }
 .ytdl-dlg button.ytdl-btn.hot { border-color: var(--accent); }
 .ytdl-dlg .ytdl-card { display: flex; gap: 12px; padding: 10px; border: 1px solid var(--glass-border); border-radius: var(--r-s); }
 .ytdl-dlg .ytdl-card img { width: 128px; height: 72px; object-fit: cover; border-radius: var(--r-xs); flex: none; background: var(--glass); }

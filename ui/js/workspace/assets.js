@@ -38,7 +38,7 @@ function drawAssets() {
   if (!asset.length) {
     assetPager.slice([]);
     list.innerHTML = `<p class="empty">Put custom watermark/font/template files
-      in this profile's assets folder (<b>Open folder</b>) if you need them outside klipian's built-ins.</p>`;
+      in this profile's assets folder (<b>Open folder</b>) if you need them outside Klipian's built-ins.</p>`;
     return;
   }
   list.innerHTML = assetPager.slice(asset).map((a) => `

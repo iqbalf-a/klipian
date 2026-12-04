@@ -127,7 +127,7 @@ function draftRowHTML(d) {
       <td class="${td}"><select class="ws-input ws-status" data-draft-field="status" data-v="${d.status}">${opt(STATUS, d.status)}</select></td>
       <td class="${td}"><input class="ws-input" type="text" data-draft-field="title" value="${escapeHTML(d.title)}" placeholder="New clip title / hook">
         <div class="ws-fileline"><button class="btn sm" type="button" data-draft-choose>Choose video…</button>
-          <span class="data" data-draft-file>${d.file ? escapeHTML(d.file) : "no video file (for a clip klipian did not render)"}</span></div></td>
+          <span class="data" data-draft-file>${d.file ? escapeHTML(d.file) : "no video file (for a clip Klipian did not render)"}</span></div></td>
       <td class="${td}"><select class="ws-input" data-draft-field="platform">${opt(PLATFORM, d.platform)}</select></td>
       <td class="${td}"><div class="ws-when"><input class="ws-input" type="date" data-draft-field="date" value="${escapeHTML(d.date)}" aria-label="Upload date">
         <input class="ws-input" type="time" data-draft-field="time" value="${escapeHTML(d.time)}" aria-label="Upload time"></div></td>

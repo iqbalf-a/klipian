@@ -100,7 +100,7 @@ function bodyScript(d) {
   const ex = narrationShown(NARR, d.id, NARR_APP);
   return `
     ${narrationPreview(d)}
-    <p>Copy the script into your voice app and make the voice there (klipian calls no voice service). The apps are changed in step 2, Brief.</p>
+    <p>Copy the script into your voice app and make the voice there (Klipian calls no voice service). The apps are changed in step 2, Brief.</p>
     <div class="rm-tabs" role="tablist" aria-label="Voice apps">${apps.map((k) => `<button class="btn" type="button" role="tab" data-act="narrationApp" data-app="${k}" aria-selected="${k === NARR_APP}" aria-pressed="${k === NARR_APP}">${esc(VOICE_APP_LABELS[k])}</button>`).join("")}</div>
     ${ex ? scriptPanel(NARR_APP, ex) : `<p class="rm-hint">Loading the script…</p>`}`;
 }
@@ -182,7 +182,7 @@ function bodyVoice(d) {
   const busy = job.kind === "voice" && ["queued", "running"].includes(job.state);
   const have = v && v.name;
   return `
-    <p>Record it yourself or use a file from outside (wav, mp3, m4a, ...). One file, or several files with a number at the end of the name (e.g. colokan_1.wav, colokan_2.wav): the order comes from the number, not the name. klipian matches the words to the voice on this computer. No voice service: no key.</p>
+    <p>Record it yourself or use a file from outside (wav, mp3, m4a, ...). One file, or several files with a number at the end of the name (e.g. colokan_1.wav, colokan_2.wav): the order comes from the number, not the name. Klipian matches the words to the voice on this computer. No voice service: no key.</p>
     ${narrationPreview(d)}
     ${have ? `<audio class="rm-audio" controls preload="metadata" src="${esc(profileUrl(`${API}/voice-file?id=${encodeURIComponent(d.id)}&v=${v.at || 0}`))}"></audio>` : ""}
     ${have ? `<div class="rm-note"><b>${esc(v.name)}</b> · ${fmtSeconds(v.duration)} s · ${v.aligned ? `matched (${esc(v.method === "whisper" ? "from the voice" : "an even estimate")}), video ${fmtSeconds(v.total)} s` : v.stale ? "the story changed since it was matched: match it again" : "not matched yet"}${v.note ? `<br><span class="rm-hint">${esc(v.note)}</span>` : ""}</div>` : ""}

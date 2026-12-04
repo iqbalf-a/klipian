@@ -54,9 +54,15 @@
      Measured: L 0.64 just passes 4.5:1. Using 0.65 for margin. */
   --text-faint: oklch(0.650 0.020 258);
 
-  /* ---- accent ----
-     Single color. There used to be two that swapped by mode -- yellow for
-     podcast, pink for gameplay -- and that disappeared with the modes. */
+  /* ---- accent: two roles (audit 004 #7) ----
+     --accent-fill is the yellow FILL that carries text (the rail tile, main buttons, the play button,
+     badges): yellow in BOTH themes, with --accent-text (near-black) on it. --accent is the INK: accent
+     as text, a line, a bar or a focus ring; yellow on dark, a deep amber on light, where yellow lines
+     and text would vanish on white. --accent-fill-edge outlines a fill on the light theme only.
+     Yellow is for three things: where you are, the one main action of a screen, the crop/playhead. */
+  --accent-fill:      oklch(0.865 0.170 96);
+  --accent-fill-edge: transparent;
+  --brand-word:       var(--accent);   /* the word "Klipian" next to the icon */
   --accent:        oklch(0.865 0.170 96);
   --accent-soft: oklch(0.865 0.170 96 / .16);
   --accent-glow:   oklch(0.865 0.170 96 / .45);
@@ -68,10 +74,9 @@
   /* status text: per theme, so Posted/Scheduled keep 4.5:1 on a white panel */
   --status-scheduled: oklch(0.75 0.14 230);
   --status-posted:    oklch(0.75 0.16 145);
-  /* done and warning text (autopilot, admin, the Result list): aliases, so they follow the theme like the two above.
-     --ok is the Posted green; --warn is the accent (yellow on dark; on light the amber that is 4.95:1 on a panel). */
+  /* done text (autopilot, admin, the Result list): an alias, so it follows the theme like the two above.
+     A warning has no colour of its own: plain text with a dashed edge (audit 004 #8). */
   --ok: var(--status-posted);
-  --warn: var(--accent);
 
   /* ---- ink & scrim ----
      --ink is the high-contrast fill: progress bars, the scrub handle, the
@@ -102,16 +107,12 @@
     --text:       oklch(0.240 0.012 258);
     --text-muted: oklch(0.450 0.016 258);
     --text-faint: oklch(0.480 0.016 258);
-    /* L 0.550, computed rather than eyeballed. At the 0.620 this started
-     at, the accent reaches only 3.72:1 as text on a white panel -- passes
-     for large text, fails for everything else, and it is used as a text
-     colour 22 times. 0.550 gives 4.95 on a panel, 4.56 on a card, and
-     4.88 for --accent-text on top of it: all three clear WCAG AA at once,
-     because darkening the fill helps both directions together. */
-  --accent:      oklch(0.480 0.145 75);
+    /* the ink: amber, 5.9:1 on the page; the fill stays yellow (see :root) */
+    --accent:      oklch(0.480 0.145 75);
     --accent-soft: oklch(0.480 0.145 75 / .14);
     --accent-glow: oklch(0.480 0.145 75 / .30);
-    --accent-text: oklch(0.995 0 0);
+    --accent-fill-edge: oklch(0.480 0.145 75);
+    --brand-word: var(--text);
     --danger: oklch(0.545 0.205 25);
     --status-scheduled: oklch(0.50 0.13 230);
     --status-posted:    oklch(0.50 0.13 145);
@@ -125,11 +126,10 @@
    shared -- if a rule needs different numbers per theme, that is a sign
    the rule is doing something the token system should be doing.
 
-   THE ACCENT HAD TO MOVE. In dark it is a bright yellow (L 0.865) with
-   near-black text on top. It is used as a TEXT colour 22 times, and at
-   that lightness on a white page it lands around 1.4:1 -- invisible. The
-   light accent is a deep amber instead, and --accent-text flips to near
-   white so filled buttons still read. Same hue family, opposite job.
+   THE INK HAD TO MOVE. As text or a thin line, the dark theme's yellow
+   lands around 1.4:1 on a white page, so --accent is a deep amber here.
+   The FILL (--accent-fill) stays yellow with near-black text in both
+   themes, and gets an amber edge (--accent-fill-edge) so it shows on white.
 
    Surfaces invert their logic rather than their numbers: in dark, raised
    means lighter (bg-0 deepest, bg-3 highest). In light, the page is
@@ -152,10 +152,11 @@
   --text-muted: oklch(0.450 0.016 258);
   --text-faint: oklch(0.480 0.016 258);
 
-  --accent:      oklch(0.480 0.145 75);
+  --accent:      oklch(0.480 0.145 75);    /* the ink; the fill stays yellow (see :root) */
   --accent-soft: oklch(0.480 0.145 75 / .14);
   --accent-glow: oklch(0.480 0.145 75 / .30);
-  --accent-text: oklch(0.995 0 0);          /* was near-black on yellow */
+  --accent-fill-edge: oklch(0.480 0.145 75); /* a yellow fill on white needs an edge to be seen */
+  --brand-word: var(--text);                /* yellow letters on white are 1.5:1; the icon carries the yellow */
 
   --danger: oklch(0.545 0.205 25);
   --status-scheduled: oklch(0.50 0.13 230);

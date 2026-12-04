@@ -22,12 +22,12 @@
   };
   const area = h.dataset.topbar;
   const slot = (n) => h.querySelector(`template[data-slot="${n}"]`)?.innerHTML;
-  const brand = slot("brand") ?? '<a class="brand" href="/" title="Back to editor">klipian</a>';
+  const brand = slot("brand") ?? '<a class="brand" href="/" title="Back to editor"><img class="brand-icon" src="/ui/favicon.svg" alt="" width="24" height="24"><span>Klipian</span></a>';
   const lead = slot("lead") ?? "";
   const guideLink = area === "guide" ? "" : `<p class="shortcut-guide"><a href="/guide${h.dataset.guide || ""}" target="_blank" rel="noopener">Guide →</a></p>`;
   const help = slot("help") ?? ({
     guide: "<p>Use the contents on the left to jump to a topic.</p>",
-    autopilot: "<p>Paste YouTube links: klipian downloads them, picks the clips, renders and schedules the upload.</p>",
+    autopilot: "<p>Paste YouTube links: Klipian downloads them, picks the clips, renders and schedules the upload.</p>",
   }[area] || "<p>The tools are on the left, the channel in the bar above.</p>") + guideLink;
   // The rail: the tools down the left edge, under the bar, on every page (fixed, so it is a child of body and not of the page's grid).
   // topbar.js fills #areaSwitch; the foot holds Guide, the theme and the channel (profile-ui.js fills #profileChip).

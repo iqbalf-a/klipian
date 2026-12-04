@@ -26,7 +26,7 @@
 .ap-chip { border: 1px solid var(--glass-border); border-radius: var(--r-pill); padding: 1px 8px; font-size: var(--t-12); font-weight: 700; color: var(--text-muted); }
 .ap-chip[data-state="done"] { color: var(--ok); border-color: currentColor; }
 .ap-chip[data-state="failed"] { color: var(--danger); border-color: currentColor; }
-.ap-chip[data-state="waiting"] { color: var(--accent); border-color: currentColor; }
+.ap-chip[data-state="waiting"] { color: var(--text); border-color: var(--text-muted); font-weight: 700; }
 .ap-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: var(--t-12); }
 .ap-step { display: flex; align-items: center; gap: 10px; min-height: 20px; }
 .ap-step-name { flex: none; width: 118px; color: var(--text-faint); }
@@ -35,7 +35,7 @@
 .ap-step.done .ap-step-state { color: var(--ok); }
 .ap-step.done .ap-step-state::before { content: "✓"; margin-right: 4px; }
 .ap-step.running .ap-step-name, .ap-step.waiting .ap-step-name, .ap-step.failed .ap-step-name { color: var(--text); font-weight: 700; }
-.ap-step.waiting .ap-step-state { color: var(--accent); }
+.ap-step.waiting .ap-step-state { color: var(--text); font-weight: 700; }
 .ap-step.failed .ap-step-state { color: var(--danger); font-weight: 700; }
 .ap-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ap-detail.faint { flex: 0 1 auto; min-width: 0; color: var(--text-faint); }
@@ -46,21 +46,21 @@
 .ap-clips { margin: 0; padding-left: 18px; font-size: var(--t-13); color: var(--text-muted); }
 .ap-reply textarea { min-height: 90px; }
 .ap-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.ap-chip[data-state="cancelled"], .ap-chip[data-state="stalled"] { color: var(--warn); border-color: currentColor; }
+.ap-chip[data-state="cancelled"], .ap-chip[data-state="stalled"] { color: var(--text); border-color: var(--text-muted); border-style: dashed; }   /* a warning: plain text, dashed edge (audit 004 #8) */
 .ap-step.cancelled .ap-step-name { color: var(--text); font-weight: 700; }
-.ap-step.cancelled .ap-step-state { color: var(--warn); font-weight: 700; }
+.ap-step.cancelled .ap-step-state { color: var(--text); font-weight: 700; }
 .ap-step.skipped .ap-step-state, .ap-step.skipped .ap-step-name { color: var(--text-faint); }
-.ap-stale { flex: none; color: var(--warn); font-weight: 700; }
+.ap-stale { flex: none; color: var(--text); font-weight: 700; }
 .ap-summary { margin: 0; font-size: var(--t-13); color: var(--text-muted); overflow-wrap: anywhere; }
 .ap-summary[data-kind="failed"] { color: var(--danger); }
-.ap-summary[data-kind="cancelled"] { color: var(--warn); }
+.ap-summary[data-kind="cancelled"] { color: var(--text); font-weight: 700; }
 .ap-collapsed { gap: 6px; }
 .ap-detail-box { display: flex; flex-direction: column; gap: 8px; }
 .ap-detail-box[hidden] { display: none; }
 .ap-bar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .ap-bar-row:empty { display: none; }
 .ap-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.ap-filter[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.ap-filter[aria-pressed="true"] { color: var(--text); background: var(--glass-strong); border-color: var(--text-muted); font-weight: 700; }
 .ap-count { color: var(--text-faint); font-variant-numeric: tabular-nums; margin-left: 2px; }
 .ap-rerun { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
 .ap-rerun .ap-row > label { width: 50px; flex: none; color: var(--text-muted); font-size: var(--t-13); }

@@ -69,7 +69,7 @@ function _ytBuild() {
         <p class="ytdl-small">yt-dlp, the part that downloads, is not installed yet. Run this once, or press Install yt-dlp:</p>
         <code data-cmd></code>
       </div>
-      <p class="ytdl-small">Download only content you may use; a credit is not permission. Private, age-restricted and members-only videos cannot be downloaded (klipian does not sign in).</p>
+      <p class="ytdl-small">Download only content you may use; a credit is not permission. Private, age-restricted and members-only videos cannot be downloaded (Klipian does not sign in).</p>
       <div class="ytdl-foot">
         <span data-ver></span>
         <button class="ytdl-btn" type="button" data-update>Update yt-dlp</button>
@@ -152,7 +152,7 @@ async function _ytStatus() {
   _ytq("[data-cmd]").textContent = s.command || "";
   _ytq("[data-update]").textContent = s.installed ? "Update yt-dlp" : "Install yt-dlp";
   _ytq("[data-update]").classList.toggle("hot", !s.installed);
-  if (s.installed && s.ffmpeg === false) _ytSay("ffmpeg was not found: klipian needs it to join the video and sound.", true);
+  if (s.installed && s.ffmpeg === false) _ytSay("ffmpeg was not found: Klipian needs it to join the video and sound.", true);
   else if (s.installed && (!s.jsRuntime || !s.ejs) && !_ytJob) {
     _ytSay(!s.jsRuntime ? "No JavaScript runtime found: install Node.js (or deno) so YouTube downloads work reliably."
                         : "yt-dlp's YouTube solver is missing: press Update yt-dlp.", true);

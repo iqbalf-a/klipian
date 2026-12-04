@@ -107,7 +107,7 @@ function runHTML(r, typed) {
     ${(r.history || []).map((h) => `<p class="ap-note">Run again from ${esc(STATE.labels[h.fromStep] || h.fromStep)}${h.ai[0] !== h.ai[1] ? ` (${esc(AI_NAMES[h.ai[0]] || h.ai[0])} → ${esc(AI_NAMES[h.ai[1]] || h.ai[1])})` : ""} · ${esc(new Date(h.at).toLocaleString())}</p>`).join("")}
     ${(r.framingNotes || []).length ? `<p class="ap-note">AI Framing skipped: ${esc(r.framingNotes.join("; "))}</p>` : ""}
     ${usage}${clips}${reply}`;
-  const sum = r.stalled ? `<p class="ap-summary" data-kind="cancelled">Stopped: klipian is not working on this run</p>`
+  const sum = r.stalled ? `<p class="ap-summary" data-kind="cancelled">Stopped: Klipian is not working on this run</p>`
     : going ? "" : `<p class="ap-summary" data-kind="${esc(r.state)}">${esc(summaryText(r))}</p>`;
   return `<article class="ws-panel ap-run${open ? "" : " ap-collapsed"}" data-run="${esc(r.id)}">
     <div class="ap-run-top"><span class="ap-run-title">${esc(r.title || r.url)}</span><span class="ap-chip" data-state="${esc(r.stalled ? "stalled" : r.state)}">${esc(stateText)}</span></div>

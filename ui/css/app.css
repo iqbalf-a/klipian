@@ -229,7 +229,7 @@ h1, h2, h3 {
 .panel.fit { flex: none; }
 .panel.body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .card.picked {
-  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  border-color: var(--text-muted);
 }
 .card.rejected { opacity: .38; }
 
@@ -266,9 +266,10 @@ h1, h2, h3 {
 }
 .chip:hover { color: var(--text); }
 .chip[aria-pressed="true"] {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: var(--accent-soft);
+  color: var(--text);
+  background: var(--glass-strong);
+  border-color: var(--text-muted);
+  font-weight: 700;
 }
 
 .link {
@@ -279,7 +280,7 @@ h1, h2, h3 {
   text-decoration: underline; text-underline-offset: 3px;
   text-decoration-color: var(--border-bright);
 }
-.link:hover { color: var(--accent); }
+.link:hover { color: var(--text); }
 
 /* ═══════════════════════════════════════════════ preview 9:16 */
 
@@ -545,10 +546,10 @@ h1, h2, h3 {
   display: grid; place-items: center;
   border-radius: 50%;
   border: 0;
-  background: var(--accent); color: var(--accent-text);
+  background: var(--accent-fill); color: var(--accent-text);
   font-size: var(--t-14); line-height: 1;
   cursor: pointer;
-  box-shadow: 0 0 22px -8px var(--accent-glow);
+  box-shadow: 0 0 0 1px var(--accent-fill-edge), 0 0 22px -8px var(--accent-glow);
   transition: filter var(--fast);
 }
 .play-btn:hover { filter: brightness(1.08); }
@@ -587,9 +588,10 @@ h1, h2, h3 {
 }
 .toggle:hover { color: var(--text); border-color: var(--border-bright); }
 .toggle[aria-pressed="true"] {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: var(--accent-soft);
+  color: var(--text);
+  background: var(--glass-strong);
+  border-color: var(--text-muted);
+  font-weight: 700;
 }
 
 /* The "?" button and its panel are in brand.css -- /workspace carries the
@@ -598,7 +600,7 @@ h1, h2, h3 {
    label updateStepLabel() writes in player.js. */
 .shortcut-panel #shortcutUnitText {
   margin-left: auto;
-  color: var(--accent);
+  color: var(--text);
 }
 
 .icon {
@@ -652,7 +654,7 @@ h1, h2, h3 {
 }
 
 .crop { position: absolute; z-index: 1; cursor: move; border-radius: var(--r-s);
-        box-shadow: 0 0 0 2px var(--accent), 0 0 30px -6px var(--accent-glow); }
+        box-shadow: 0 0 0 2px var(--accent-fill), 0 0 30px -6px var(--accent-glow); }   /* on the video, dark in both themes: the yellow fill, not the light theme's amber ink */
 .crop.second { box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 0 26px -8px rgba(255,255,255,.35); }
 /* The tag sits ABOVE the box, which puts it outside .canvas -- and .canvas
    is overflow:hidden, so near the top of the frame it was simply cut off.
@@ -664,7 +666,7 @@ h1, h2, h3 {
 .crop .tag {
   position: absolute; top: -26px; left: -1px;
   font-family: var(--font-data); font-size: var(--t-10);
-  background: var(--accent); color: var(--accent-text);
+  background: var(--accent-fill); color: var(--accent-text);
   padding: 3px 9px; border-radius: var(--r-pill);
   white-space: nowrap;
 }
@@ -672,7 +674,7 @@ h1, h2, h3 {
 .crop.second .tag { background: #fff; color: #0A0B0E; }
 .crop b {
   position: absolute; width: 9px; height: 9px; border-radius: 2px;
-  background: var(--accent);
+  background: var(--accent-fill);
 }
 .crop.second b { background: #fff; }
 .crop b:nth-child(2) { left: -5px; top: -5px; }
@@ -693,9 +695,9 @@ h1, h2, h3 {
   flex: none;
   margin: 0 var(--s5) var(--s3);
   padding: var(--s2) var(--s3);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border: 1px dashed var(--text-muted);
   border-radius: var(--r-s);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: transparent;
   color: var(--text);
   font-size: var(--t-12); line-height: 1.5;
 }
@@ -753,9 +755,10 @@ h1, h2, h3 {
 }
 .format-choice:hover { color: var(--text); }
 .format-choice[aria-pressed="true"] {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: var(--accent-soft);
+  color: var(--text);
+  background: var(--glass-strong);
+  border-color: var(--text-muted);
+  font-weight: 700;
 }
 .format-icon {
   width: 11px; height: 18px; flex: none;
@@ -804,7 +807,7 @@ h1, h2, h3 {
 }
 .fr-thumb-empty { display: block; background: var(--glass); }
 .fr-point:hover .fr-thumb { border-color: var(--text-muted); }
-.fr-active .fr-thumb { border-color: var(--accent); }
+.fr-active .fr-thumb { border-color: var(--text); }
 /* The PRIMARY number = position in the Result being edited -- that's what
    matters immediately to someone looking at the preview panel. .fr-time-src
    (position in the source video) is intentionally smaller/faded below it:
@@ -816,7 +819,7 @@ h1, h2, h3 {
   color: var(--text-muted);
   margin-top: 4px; white-space: nowrap;
 }
-.fr-active .fr-time { color: var(--accent); }
+.fr-active .fr-time { color: var(--text); }
 .fr-time-src {
   font-family: var(--font-data); font-size: 11px;
   color: var(--text-faint);
@@ -854,7 +857,7 @@ h1, h2, h3 {
 .preset-bar .btn { margin-left: auto; }
 .preset-bar .btn + .btn { margin-left: var(--s2); }
 #trackHeadBtn[aria-pressed="true"] {
-  background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+  color: var(--text); background: var(--glass-strong); border-color: var(--text-muted); font-weight: 700;
 }
 
 .fr-track-badge {
@@ -1057,7 +1060,7 @@ h1, h2, h3 {
 .project-card .rename-icon { right: 34px; }
 .project-card:hover :is(.delete-icon, .rename-icon),
 .project-card :is(.delete-icon, .rename-icon):focus-visible { opacity: 1; }
-.project-card .rename-icon:hover { background: var(--accent); color: oklch(0.145 0.010 258); }
+.project-card .rename-icon:hover { background: var(--accent-fill); color: var(--accent-text); }
 /* Rename box: takes the name's place in the card, same size and weight,
    so the card doesn't jump while typing. */
 .project-rename {
@@ -1075,7 +1078,7 @@ h1, h2, h3 {
   position: absolute; top: 6px; left: 6px;
   font-size: 11px;
   padding: 3px 7px; border-radius: var(--r-pill);
-  background: var(--accent); color: var(--accent-text);
+  background: var(--accent-fill); color: var(--accent-text);
 }
 
 /* The video is unreachable by the server, so this project can't actually
@@ -1252,7 +1255,7 @@ h1, h2, h3 {
   background: var(--glass); border: 1px solid var(--glass-border);
 }
 .step[data-ready="true"] .num {
-  color: var(--bg-0); background: var(--accent); border-color: transparent;
+  color: var(--accent-text); background: var(--accent-fill); border-color: var(--accent-fill-edge);
 }
 
 .paste {
@@ -1397,15 +1400,12 @@ h1, h2, h3 {
 .rel-side .tab .tab-n { flex: none; width: 1.4em; text-align: center; font-size: var(--t-11); font-variant-numeric: tabular-nums; color: var(--text-muted); }
 .rel-side .tab[aria-selected="true"] .tab-n { color: inherit; }
 .rel-side .tab:hover { background: var(--glass); }
-/* Soft fill + a matching outline is the whole active indicator now. There
-   used to also be a glowing accent bar on the left edge (::before,
-   box-shadow) -- with an icon now doing that job too, ian felt it was
-   fighting for attention rather than adding to it, so it's gone; the fill
-   alone reads as clearly "selected" in a short vertical list. */
+/* The open step is the filled accent tile, like the open screen in the rail: one look for "you are here".
+   (There used to be a glowing bar on the left edge too; ian found it fought for attention.) */
 .rel-side .tab[aria-selected="true"] {
-  color: var(--text);
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  color: var(--accent-text); font-weight: 700;   /* "you are here": the same filled tile as the rail (audit 004 #10) */
+  background: var(--accent-fill);
+  border: 1px solid var(--accent-fill-edge);
   padding: 8px 12px;                  /* compensate for the border thickness */
 }
 
@@ -1691,11 +1691,11 @@ h1, h2, h3 {
 .asset-credit a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
 .asset-credit a:hover { color: var(--text); }
 .asset-row.missing .asset-meta { color: var(--danger); }
-.asset-row.active .asset-kind { color: var(--accent); }
+.asset-row.active .asset-kind { color: var(--text); font-weight: 700; }
 .asset-active {
   font-size: var(--t-10);
   padding: 3px 8px; border-radius: var(--r-pill);
-  background: var(--accent); color: var(--accent-text);
+  background: var(--glass-strong); color: var(--text);
 }
 .asset-row .btn:disabled { opacity: .4; cursor: not-allowed; }
 /* Which video each span of a mixed Result came from. */
@@ -1795,8 +1795,8 @@ h1, h2, h3 {
   margin: 0 var(--s5) var(--s3);
   padding: var(--s3) var(--s4);
   border-radius: var(--r-m);
-  background: color-mix(in srgb, var(--accent) 12%, var(--glass));
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--glass-border));
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
 }
 .ai-framing-status .data { margin-right: auto; }
 
@@ -1843,8 +1843,7 @@ h1, h2, h3 {
 }
 .rec-play:hover { color: var(--text); border-color: var(--border-bright); }
 .rec-play[aria-pressed="true"] {
-  color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: var(--accent-soft);
+  color: var(--text); background: var(--glass-strong); border-color: var(--text-muted); font-weight: 700;
 }
 /* Selector RESTRICTED to checkbox: the bare ".rec-row input" also overrode
    the time column width (15x15px works for a checkbox but destroys the
@@ -1930,9 +1929,9 @@ h1, h2, h3 {
 }
 .rec-edit:hover { color: var(--text); background: var(--glass); }
 .rec-edit[data-editing="true"] {
-  color: var(--accent); background: var(--accent-soft);
+  color: var(--text); background: var(--glass-strong); font-weight: 700;
 }
-.rec-edit[data-editing="true"]:hover { color: var(--accent); }
+.rec-edit[data-editing="true"]:hover { color: var(--text); }
 .rec-dur, .result-dur { color: var(--text-muted); min-width: 34px; text-align: right; }
 
 /* The editable start/end fields (.rec-time) have a hard min-content width of
@@ -1960,8 +1959,7 @@ h1, h2, h3 {
      row; the field still shows "00:00" without clipping. */
 }
 .rec-row:has(input:checked) {
-  background: var(--accent-soft);
-  box-shadow: inset 2px 0 0 var(--accent);
+  background: var(--glass-strong);
 }
 
 /* ---- result row ---- */
@@ -1981,9 +1979,9 @@ h1, h2, h3 {
   color: var(--text-faint);
 }
 .source-badge[data-source="ai"] {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  background: var(--accent-soft);
+  color: var(--text);
+  border-color: var(--text-muted);
+  background: var(--glass-strong);
 }
 .delete-result {
   width: 24px; height: 24px;          /* WCAG 2.2 touch target */
@@ -2200,7 +2198,7 @@ h1, h2, h3 {
 .angle-intro-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); align-items: center; }
 /* Per part: "Add", or "on the video" and "Remove". Same width either way. */
 .angle-act { display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); min-width: 130px; }
-.angle-on { font-size: var(--t-12); color: var(--accent); }
+.angle-on { font-size: var(--t-12); color: var(--text); font-weight: 700; }
 .angle-foot { margin: 0; }
 .angle-foot .data { margin-left: var(--s2); color: var(--text-muted); }
 .post-field .angle-note-row input { width: 100%; }
@@ -2330,9 +2328,9 @@ h1, h2, h3 {
 }
 .word-text:hover { color: var(--text); border-color: var(--glass-border); }
 .word-text.edited {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: var(--accent-soft);
+  color: var(--text);
+  border-color: var(--text-muted);
+  background: var(--glass-strong);
 }
 .word-text.filler {
   color: var(--text-faint);
@@ -2440,7 +2438,7 @@ h1, h2, h3 {
   width: 22px; height: 22px; border-radius: 50%; cursor: pointer;
   border: 2px solid var(--glass-border);
 }
-.tlx-color.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--bg-0) inset; }
+.tlx-color.on { border-color: var(--text); box-shadow: 0 0 0 2px var(--bg-0) inset; }
 .tlx-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .tlx-actions .btn:disabled { opacity: .4; cursor: not-allowed; }
 
@@ -2461,7 +2459,7 @@ h1, h2, h3 {
   width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer;
   background: none; border: 1px solid transparent;
 }
-.asset-pick.active { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-soft); }
+.asset-pick.active { border-color: var(--text-muted); background: var(--glass-strong); }
 .asset-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* Panel bodies: the same side inset .panel-head has (var(--s5)), so rows
    line up under their heading instead of running into the panel's edge. */
@@ -2576,7 +2574,7 @@ h1, h2, h3 {
 .fr-default {
   display: block;
   font-size: var(--t-11, 11px);
-  color: var(--accent);
+  color: var(--text);
   text-align: center;
   line-height: 1.2;
 }
@@ -2600,7 +2598,7 @@ h1, h2, h3 {
   display: grid; grid-template-columns: 22px 26px minmax(0, 1fr) auto; gap: var(--s3);
   align-items: center; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--glass-border);
 }
-.allres-row.active { box-shadow: inset 3px 0 0 var(--accent); }
+.allres-row.active { background: var(--glass-strong); }
 .allres-main { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s2); row-gap: 2px; }
 .allres-main .allres-name { max-width: 100%; }
 .allres-meta { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 2px var(--s3); font-size: var(--t-12, 12px); color: var(--text-muted); }
@@ -2619,7 +2617,7 @@ h1, h2, h3 {
 .allres-render { padding-left: var(--s3); border-left: 1px solid var(--glass-border); }
 @media (max-width: 640px) { .allres-render { padding-left: 0; border-left: 0; width: 100%; } }
 .step-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: var(--t-11); font-weight: 700;
-  background: var(--accent); color: var(--accent-text, #111); flex: none; }
+  background: var(--glass-strong); color: var(--text); flex: none; }
 .bulk-out { margin-top: 8px; display: flex; flex-direction: column; }
 .bulk-out .option-row { padding: var(--s2) 0; }
 .bulk-out .option-row.kept .choices, .bulk-out .option-row.kept .range-line { opacity: .45; }
@@ -2631,16 +2629,16 @@ h1, h2, h3 {
 dialog.confirm-dlg:has(.bulk-out) { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
 .allres-row:last-child { border-bottom: 0; }
 /* Two different states: the OPEN Result (a thin bar and a faint glass fill, "Editing" in the action cell) and a
-   TICKED row (a faint accent tint): ticking is what changes how a row looks. */
+   TICKED row (a faint tint): ticking is what changes how a row looks. */
 .allres-row.active { background: var(--glass); }
-.allres-row.ticked { background: color-mix(in oklab, var(--accent) 9%, transparent); }
-.allres-row.active.ticked { background: color-mix(in oklab, var(--accent) 9%, var(--glass)); }
-.allres-actions .allres-editing { pointer-events: none; cursor: default; color: var(--accent); border-color: color-mix(in oklab, var(--accent) 55%, transparent); background: transparent; }
+.allres-row.ticked { background: var(--glass); }
+.allres-row.active.ticked { background: var(--glass-strong); }
+.allres-actions .allres-editing { pointer-events: none; cursor: default; color: var(--text); border-color: var(--text-muted); background: transparent; font-weight: 700; }
 .allres-legend { margin: 0; padding: 0 var(--s3) var(--s2); color: var(--text-faint); font-size: var(--t-12); }
 .allres-row input[type="checkbox"] { accent-color: var(--accent); cursor: pointer; }
 .allres-name { text-align: left; background: transparent; border: 0; color: var(--text); font: inherit; font-weight: 600;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; padding: 0; }
-.allres-name:hover { color: var(--accent); }
+.allres-name:hover { color: var(--text); text-decoration: underline; }
 .allres-tag { font-size: 11px; padding: 2px 6px; border-radius: var(--r-pill); border: 1px solid var(--border-bright); color: var(--text-muted); }
 .bulk-plan { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: var(--t-13); }
 .bulk-plan-sum { margin: 0; font-weight: 600; }
@@ -2674,7 +2672,7 @@ dialog.confirm-dlg:has(.bulk-out) { width: min(560px, calc(100vw - 32px)); max-h
 .rec-viz.many { flex-direction: column; gap: 3px; height: 10px; justify-content: space-between; }
 .rec-viz.many i { height: 2px; width: 100%; border-radius: 1px; }
 @media (max-width: 760px) { .rec-ways { grid-template-columns: 1fr; } .rec-or { justify-content: center; } }
-.allres-row.fresh { background: var(--accent-soft, var(--glass)); box-shadow: inset 3px 0 0 var(--accent); }
+.allres-row.fresh { background: var(--glass-strong); }
 
 @media (max-width: 900px) {
   .allres-row { grid-template-columns: 22px 26px minmax(0, 1fr); }
@@ -2736,7 +2734,7 @@ dialog.confirm-dlg:has(.bulk-out-wrap) { width: min(780px, calc(100vw - 32px)); 
 }
 .result-pop li[data-active="true"] { background: var(--glass); }
 .result-pop li[aria-selected="true"] .result-name { font-weight: 650; }
-.result-check { color: var(--accent); text-align: center; }
+.result-check { color: var(--text); text-align: center; }
 .result-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .result-meta { color: var(--text-faint); font-size: var(--t-12, 12px); font-variant-numeric: tabular-nums; display: flex; gap: 8px; white-space: nowrap; }
 .result-done { color: var(--ok); }
@@ -2752,9 +2750,9 @@ dialog.confirm-dlg:has(.bulk-out-wrap) { width: min(780px, calc(100vw - 32px)); 
   color: var(--text); background: var(--bg-1); border: 1px solid var(--glass-border); border-radius: var(--r-s); resize: vertical; }
 dialog.confirm-dlg:has(.post-reply-text) { width: min(640px, calc(100vw - 32px)); }
 
-/* the "Write it all with Claude" block: first in the Post text panel, in the accent colour */
-#postAi.post-ai { margin: 0 0 var(--s3); padding: var(--s3); border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
-  border-radius: var(--r-s); background: color-mix(in oklab, var(--accent) 8%, transparent); }
+/* the "Write it all with Claude" block: first in the Post text panel, set apart by its edge */
+#postAi.post-ai { margin: 0 0 var(--s3); padding: var(--s3); border: 1px solid var(--border-bright);
+  border-radius: var(--r-s); background: var(--glass); }
 .allres-meta .post-ok { color: var(--text-muted); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .post-ai-dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
 .post-ai-dlg-note { margin: 0; min-height: 1.4em; color: var(--text-muted); }
@@ -2814,7 +2812,7 @@ dialog.confirm-dlg:has(.post-reply-text) { width: min(640px, calc(100vw - 32px))
 #angleBoxRow { margin-top: 8px; }
 
 .home-steps { text-align: left; margin: 10px auto 16px; padding-left: 20px; max-width: 480px; display: grid; gap: 6px; font-size: var(--t-13); color: var(--text-muted); line-height: 1.5; }
-.home-steps a { color: var(--accent); }
+.home-steps a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 
 .preview-empty { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 24px; margin: 0; text-align: center; font-size: var(--t-13); line-height: 1.5; color: var(--text-muted); pointer-events: none; }
 .preview-empty[hidden] { display: none; }

@@ -46,7 +46,7 @@
      at must still be readable without reading each one. */
   .ws-status { @apply font-semibold; }
   .ws-status[data-v="Draft"]     { @apply text-text-faint; }
-  .ws-status[data-v="Ready"]     { @apply text-accent; }
+  .ws-status[data-v="Ready"]     { @apply text-text; }
   .ws-status[data-v="Scheduled"] { @apply text-status-scheduled; }
   .ws-status[data-v="Posted"]    { @apply text-status-posted; }
   .ws-status[data-v="Discarded"] { @apply text-danger line-through; }
@@ -130,7 +130,7 @@
   .ws-row.head {
     @apply text-[12px] font-semibold text-text-faint py-1.5;
   }
-  .ws-row .done { @apply text-accent; }
+  .ws-row .done { color: var(--ok); }
   /* The credit of a source video: one cell that opens its form. */
   .ws-row .credit-btn {
     @apply bg-transparent border-0 cursor-pointer text-left truncate text-[12px] px-0 py-0.5

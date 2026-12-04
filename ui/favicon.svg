@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Klipian's tab icon: a yellow K (the dark theme's accent, oklch(0.865 0.170 96)) on a black rounded square -->
+  <rect width="32" height="32" rx="7" fill="#0b0b0c"/>
+  <path d="M8.5 7h4.6v7.4L19.6 7h5.6l-7.6 8.1L25.6 25h-5.7l-5.4-6.8-1.4 1.5V25H8.5z" fill="#f4d128"/>
+</svg>

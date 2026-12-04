@@ -9,9 +9,9 @@
   gate.setAttribute("aria-labelledby", "dgTitle");
   gate.hidden = true;
   gate.innerHTML = `<div class="desktop-gate-box">
-    <p class="desktop-gate-brand">klipian</p>
-    <h1 id="dgTitle">Open klipian on a computer</h1>
-    <p>klipian is made for a desktop screen: editing, framing and the Library table do not fit a phone.
+    <p class="desktop-gate-brand"><img class="brand-icon" src="/ui/favicon.svg" alt="" width="28" height="28">Klipian</p>
+    <h1 id="dgTitle">Open Klipian on a computer</h1>
+    <p>Klipian is made for a desktop screen: editing, framing and the Library table do not fit a phone.
     This window is <b id="dgWidth"></b> px wide; it needs at least ${MIN_WIDTH} px.</p>
     <p class="desktop-gate-hint">On a computer? Make the window wider or zoom out (Ctrl and minus).</p>
   </div>`;

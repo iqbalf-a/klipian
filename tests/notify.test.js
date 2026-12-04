@@ -8,9 +8,9 @@ const eq = (got, want, what) => { n++; assert.deepStrictEqual(got, want, `${what
 // the title while the tab is hidden
 const t = new TitleSwap();
 eq(t.restore(), null, "nothing marked, nothing to restore");
-eq(t.mark("Render history · klipian", "success"), "✓ Done · klipian", "success marker");
-eq(t.mark("✓ Done · klipian", "failure"), "⚠ Failed · klipian", "a second event changes the marker but keeps the real title");
-eq(t.restore(), "Render history · klipian", "the first real title comes back");
+eq(t.mark("Klipian – Render history", "success"), "✓ Done · Klipian", "success marker");
+eq(t.mark("✓ Done · Klipian", "failure"), "⚠ Failed · Klipian", "a second event changes the marker but keeps the real title");
+eq(t.restore(), "Klipian – Render history", "the first real title comes back");
 eq(t.restore(), null, "restored once");
 
 // once per job

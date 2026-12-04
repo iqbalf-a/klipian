@@ -21,16 +21,16 @@ function bodyNew(d) {
       <label class="ws-field">Video kind
         <select class="ws-input rm-boxed rm-select" id="rmKind" aria-label="Video kind">
           <option value="khusus" ${custom ? "selected" : ""}>Custom: a video built by Claude Code, the best look</option>
-          <option value="otomatis" ${custom ? "" : "selected"}>Template: klipian's template, a quick draft</option>
+          <option value="otomatis" ${custom ? "" : "selected"}>Template: Klipian's template, a quick draft</option>
         </select>
       </label>
-      <p class="rm-hint">${custom ? "Custom: the story and the video folder come from Claude Code (step 3)." : "Template: the AI's answer is pasted (step 3), then rendered with klipian's template."}</p>
+      <p class="rm-hint">${custom ? "Custom: the story and the video folder come from Claude Code (step 3)." : "Template: the AI's answer is pasted (step 3), then rendered with Klipian's template."}</p>
     </details>`;
 }
 
 document.addEventListener("change", async (e) => {
   if (e.target.id !== "rmKind" || !CUR) return;
-  const next = e.target.value === "khusus" ? "Custom (a video built by Claude Code)" : "Template (klipian's template)";
+  const next = e.target.value === "khusus" ? "Custom (a video built by Claude Code)" : "Template (Klipian's template)";
   const ok = await confirmDialog({ title: "Change the video kind?", message: `The next render uses ${next}. The old render stays in Clips.`, confirmText: "Change", cancelText: "Cancel" });
   if (!ok) return refresh();
   await call(`${API}/options`, { id: CUR.id, options: { kind: e.target.value } });
@@ -284,7 +284,7 @@ function fallbackHTML(d) {
 
 function bodyAnswer(d) {
   return `
-    <p>Paste the AI's whole answer (one JSON block). Common slips are fixed automatically; when something is wrong, klipian writes a fix message to paste back to the AI.</p>
+    <p>Paste the AI's whole answer (one JSON block). Common slips are fixed automatically; when something is wrong, Klipian writes a fix message to paste back to the AI.</p>
     <textarea class="ws-input rm-boxed rm-paste" id="rmPaste" placeholder='{ "question": "Kenapa ...?", "titles": [...], "beats": [...] }' spellcheck="false"></textarea>
     <div class="rm-actions"><button class="btn main" id="rmPasteBtn" type="button">Check and save</button></div>
     <div class="rm-result" id="rmPasteResult"></div>
@@ -476,11 +476,11 @@ function zipPackHTML(d) {
 function zipImportHTML(d) {
   const f = d.folder || { slug: "", state: "not-chosen" };
   return `<div class="rm-zip">
-    <p>Import the zip the AI handed back. klipian checks it (the story, the imports, the style rules) before it keeps anything, then loads the story with its narration and claims.</p>
+    <p>Import the zip the AI handed back. Klipian checks it (the story, the imports, the style rules) before it keeps anything, then loads the story with its narration and claims.</p>
     <div class="rm-actions"><span class="rm-chip" data-state="${esc(folderChip(f.state))}">${esc(folderLabel(f.state))}</span>
       <label class="btn main" for="rmZipFile">${f.state === "loaded" ? "Import the zip again…" : "Import the zip…"}</label><input id="rmZipFile" type="file" accept=".zip,application/zip" hidden></div>
     <details><summary>The AI cannot make a zip (Gemini)? Paste its reply here</summary>
-      <p class="rm-hint">Paste the whole reply (the <code>=== FILE: … ===</code> blocks). klipian builds the zip itself.</p>
+      <p class="rm-hint">Paste the whole reply (the <code>=== FILE: … ===</code> blocks). Klipian builds the zip itself.</p>
       <textarea id="rmReplyText" rows="6" style="width:100%" placeholder="=== FILE: slug/story.json ==="></textarea>
       <div class="rm-actions"><button class="btn main" type="button" data-act="replyImport">Import the reply</button></div></details>
     <div class="rm-result" id="rmTakeResult"></div>

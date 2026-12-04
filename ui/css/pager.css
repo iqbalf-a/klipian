@@ -37,7 +37,7 @@
 .pager-btn:disabled { opacity: .4; cursor: default; }
 .pager-num[aria-current="page"] {
   color: var(--text);
-  border-color: var(--accent);
+  border-color: var(--text-muted);
   background: var(--glass);
   font-weight: 700;
 }
@@ -59,7 +59,7 @@
   cursor: pointer;
 }
 .sort-head:hover { color: var(--text); }
-.sort-head .sort-arrow { color: var(--accent); font-size: 11px; }
+.sort-head .sort-arrow { color: var(--text); font-size: 11px; }
 
 /* Dashboard Clips: the tick column and the bulk-action bar (clips.js). The bar floats over the bottom of the
    window instead of sitting above the table: ticking the first row used to push the whole table down under
@@ -77,7 +77,7 @@
   align-items: center;
   gap: 10px 18px;
   padding: 10px 12px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--border-bright);
   border-radius: var(--r-s);
   background: var(--bg-1);
   box-shadow: var(--shadow-panel), 0 0 0 1px var(--glass-border);
@@ -97,7 +97,7 @@ main.bulk-open { padding-bottom: 96px; }
 .ws-bulk-group { display: inline-flex; align-items: center; gap: 8px; }
 .ws-bulk .ws-input { width: auto; border-color: var(--glass-border); background-color: var(--bg-1); }
 .ws-bulk-note { flex-basis: 100%; color: var(--text-muted); }
-#clipBody tr[data-selected] { background: var(--accent-soft, var(--glass)); }
+#clipBody tr[data-selected] { background: var(--glass-strong); }
 #clipTable input[type="checkbox"] { accent-color: var(--accent); cursor: pointer; }
 
 /* P19 B -- Clips table: every cell centred on the same line, controls of one height,
@@ -162,9 +162,9 @@ select.ws-input, .pager-size select, .ws-bulk select {
 }
 .toast-action {
   font: inherit; font-size: var(--t-12); font-weight: 700; line-height: 16px;
-  color: var(--accent);
+  color: var(--text);
   background: transparent;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--text-muted);
   border-radius: var(--r-s); border-start-start-radius: .25rem; border-end-start-radius: .25rem;
   padding: 2px 10px;
   cursor: pointer;
@@ -185,13 +185,13 @@ select.ws-input, .pager-size select, .ws-bulk select {
   text-align: center;
   font-size: var(--t-13);
   font-weight: 700;
-  color: var(--accent-text);
-  background: var(--accent);
+  color: var(--bg-0);
+  background: var(--text);   /* inverted, not yellow: yellow is not a warning (audit 004 #8) */
 }
 
 /* "+ New clip" draft row: marked as not saved yet, with its Save / Cancel. */
-#clipBody tr.ws-draft { background: var(--accent-soft, var(--glass)); }
-#clipBody tr.ws-draft .ws-input { border-color: var(--accent); background-color: var(--bg-1); }
+#clipBody tr.ws-draft { background: var(--glass-strong); }
+#clipBody tr.ws-draft .ws-input { border-color: var(--text-muted); background-color: var(--bg-1); }
 .ws-draft-actions { display: inline-flex; align-items: center; gap: 8px; }
 
 /* Upload to YouTube: the queue's list (Clips, bulk). */
@@ -200,9 +200,9 @@ select.ws-input, .pager-size select, .ws-bulk select {
 .yt-bulk-row:last-child { border-bottom: 0; }
 .yt-bulk-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .yt-bulk-msg { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; }
-.yt-bulk-row[data-state="done"] .yt-bulk-icon { color: oklch(.75 .16 145); }
+.yt-bulk-row[data-state="done"] .yt-bulk-icon { color: var(--ok); }
 .yt-bulk-row[data-state="failed"] .yt-bulk-icon, .yt-bulk-row[data-state="failed"] .yt-bulk-msg { color: var(--danger); }
-.yt-bulk-row[data-state="uploading"] .yt-bulk-icon { color: var(--accent); }
+.yt-bulk-row[data-state="uploading"] .yt-bulk-icon { color: var(--text); }
 
 /* A button that cannot be pressed must look it: the accent buttons (Tailwind's bg-accent, the
    prebuilt workspace.css has no disabled style) and the small outlined ones. The reason is shown
@@ -255,8 +255,7 @@ button.bg-accent:disabled, button.bg-accent:disabled:hover {
 .yt-mode-opt { font: inherit; font-size: var(--t-12); font-weight: 650; padding: 5px 14px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-muted); cursor: pointer; }
 .yt-mode-opt:hover { color: var(--text); }
 .yt-mode-opt[aria-checked="true"] { background: var(--text); color: var(--bg-0); }
-.yt-mode-opt[data-ytmode="now"][aria-checked="true"] { background: var(--accent); color: var(--accent-text); }
-.yt-now-warn { padding: 10px 14px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: var(--r-s); background: color-mix(in oklab, var(--accent) 12%, transparent);
+.yt-now-warn { padding: 10px 14px; border: 1px dashed var(--text-muted); border-radius: var(--r-s); background: transparent;
   color: var(--text); font-size: var(--t-13); }
 .yt-now-warn p { margin: 0; }
 .yt-now-warn .yt-now-sub { margin-top: 4px; color: var(--text-muted); font-size: var(--t-12); }
@@ -289,15 +288,14 @@ dialog.confirm-dlg::backdrop { background: rgba(0, 0, 0, .6); }
 .confirm-dlg[data-tone="strong"] .confirm-ok { font-weight: 800; box-shadow: 0 0 0 2px color-mix(in oklab, var(--danger) 45%, transparent); }
 .confirm-dlg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.confirm-dlg[data-tone="primary"] .confirm-ok.btn { background: var(--accent); color: var(--accent-text); }
+.confirm-dlg[data-tone="primary"] .confirm-ok.btn { background: var(--accent-fill); color: var(--accent-text); border-color: var(--accent-fill-edge); }
 .confirm-dlg[data-tone="primary"] .confirm-ok.btn:hover,
-.confirm-dlg[data-tone="caution"] .confirm-ok.btn:hover { background: var(--accent); filter: brightness(1.08); }
+.confirm-dlg[data-tone="caution"] .confirm-ok.btn:hover { background: var(--accent-fill); filter: brightness(1.08); }
 /* "caution": not a deletion, but it goes out into the world at once (Publish now). Accent, never red. */
-.confirm-dlg[data-tone="caution"] { border-color: var(--accent); }
-.confirm-dlg[data-tone="caution"] .confirm-ok.btn { background: var(--accent); color: var(--accent-text); font-weight: 800;
-  box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 40%, transparent); }
-.confirm-dlg[data-tone="caution"] .confirm-warn { color: var(--text); border-left-color: var(--accent);
-  background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.confirm-dlg[data-tone="caution"] { border-color: var(--text-muted); }
+.confirm-dlg[data-tone="caution"] .confirm-ok.btn { background: var(--accent-fill); color: var(--accent-text); border-color: var(--accent-fill-edge); font-weight: 800; }
+.confirm-dlg[data-tone="caution"] .confirm-warn { color: var(--text); border: 1px dashed var(--text-muted); border-left-width: 1px;
+  background: transparent; }
 .confirm-msg { white-space: pre-line; }
 dialog.confirm-dlg:has(.bulk-plan) { width: min(560px, calc(100vw - 32px)); }
 
@@ -325,7 +323,7 @@ dialog.confirm-dlg:has(.bulk-plan) { width: min(560px, calc(100vw - 32px)); }
 .ws-thumbnone[hidden] { display: none; }
 .ws-thumbnone { flex: none; width: 135px; height: 240px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; border: 1px dashed var(--glass-border, rgba(255,255,255,.15)); border-radius: var(--r-xs); }
 .ws-upchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.ws-upchip[data-state="done"] { color: var(--text); border-color: var(--accent); }
+.ws-upchip[data-state="done"] { color: var(--text); border-color: var(--ok); }   /* uploaded is a success: green like Posted */
 .ws-upchip[data-state="scheduled"] { color: var(--text); border-style: dashed; }
 .ws-upchip[data-state="none"] { color: var(--text-faint); border-color: transparent; background: transparent; }
 .ws-upchip[data-state="none"]:hover, .ws-upchip[data-state="none"]:focus-visible { border-color: var(--glass-border); color: var(--text-muted); }
@@ -333,7 +331,7 @@ dialog.confirm-dlg:has(.bulk-plan) { width: min(560px, calc(100vw - 32px)); }
 
 /* /library tabs (moved here from the generated workspace.css, where a Tailwind rebuild would drop them): compact bordered buttons, the open one marked like the Motion sidebar */
 .ws-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.ws-tabs .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.ws-tabs .btn[aria-pressed="true"] { color: var(--text); background: var(--glass-strong); border-color: var(--text-muted); font-weight: 700; }
 .ws-panel[hidden] { display: none; }
 
 /* Sources: the video name gets the room (all names start with the channel, the part that tells them apart comes later);

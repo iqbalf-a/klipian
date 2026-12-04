@@ -11,7 +11,7 @@ const VIEW = /\/new\/?$/.test(location.pathname) ? "new" : /\/skill\/?$/.test(lo
 (function showView() {
   const H1 = { videos: "Videos", new: "New motion", skill: "Motion skill" }[VIEW];
   byId("rmH1").textContent = H1;
-  document.title = `klipian: ${VIEW === "videos" ? "motion videos" : H1.toLowerCase()}`;
+  document.title = `Klipian – ${VIEW === "videos" ? "Motion videos" : H1}`;
   byId("rmNewBtn").hidden = VIEW !== "videos";
   byId("rmSkillPane").hidden = VIEW !== "skill";
   byId("rmVideosPane").hidden = VIEW === "skill";

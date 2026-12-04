@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>klipian: cut clips</title>
+<title>Klipian – Cut clips</title>
+<link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
 <!-- Fonts ship with the repo (assets/fonts/, SIL OFL) instead of coming
      from the Google Fonts CDN -- see ui/css/fonts.css for why. Loaded
      BEFORE the other stylesheets so the faces are declared by the time
@@ -34,7 +35,7 @@
            brand.css for why these are plain links with
            aria-current="page", not role="tab". -->
   <header class="topbar" data-topbar="edit" data-guide="#claude">
-    <template data-slot="brand"><button class="brand" id="toHome" title="Back to your projects">klipian</button></template>
+    <template data-slot="brand"><button class="brand" id="toHome" title="Back to your projects"><img class="brand-icon" src="/ui/favicon.svg" alt="" width="24" height="24"><span>Klipian</span></button></template>
     <!-- project > video: where the work is. The old Home button did what the brand does, so it is gone. -->
     <template data-slot="lead"><span class="file work-only">
       <span class="crumb-project" id="crumbProject"></span>
@@ -369,7 +370,7 @@
           <!-- What klipian listens for besides the words (cues.js): always
                there, with each signal's own status. -->
           <section class="hooks" aria-labelledby="hooksTitle">
-            <h3 class="eyebrow" id="hooksTitle">Hooks klipian listens for</h3>
+            <h3 class="eyebrow" id="hooksTitle">Hooks Klipian listens for</h3>
             <ul class="hooks-list" id="hooksList"></ul>
             <p class="step-note hooks-rule">A hook's time is not where a clip starts. Each one is a reaction or a point inside a
               moment; a clip starts where its topic begins, and the brief tells the AI so.</p>

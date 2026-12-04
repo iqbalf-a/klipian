@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>klipian: guide</title>
+<title>Klipian – Guide</title>
+<link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ui/css/fonts.css">
 <link rel="stylesheet" href="/ui/css/tokens.css">
 <link rel="stylesheet" href="/ui/css/brand.css">
@@ -46,7 +47,7 @@
           <li><a href="#youtube-test-user">4. Test user</a></li>
           <li><a href="#youtube-scopes">5. Data Access</a></li>
           <li><a href="#youtube-client">6. Client and JSON file</a></li>
-          <li><a href="#youtube-connect">7. Connect in klipian</a></li>
+          <li><a href="#youtube-connect">7. Connect in Klipian</a></li>
           <li><a href="#youtube-testing">Testing status and the audit</a></li>
         </ol>
       </li>
@@ -63,9 +64,9 @@
 
   <main class="guide-main">
 
-    <h1>klipian guide</h1>
+    <h1>Klipian guide</h1>
     <p class="lead">This page is static: it holds no profile data. Menu names are written exactly as they are in the
-      Google Cloud console (2026) and in klipian, so you can follow them step by step.</p>
+      Google Cloud console (2026) and in Klipian, so you can follow them step by step.</p>
 
     <div class="guide-start">
       <p><b>Where do I start?</b></p>
@@ -90,7 +91,7 @@
       <h3 id="youtube-project">1. Create a project</h3>
       <ol>
         <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a>
-          with the Google account you manage all klipian projects from. It does not have to be
+          with the Google account you manage all Klipian projects from. It does not have to be
           the channel's owner: the owner only needs to be added as a Test user (step 4).</li>
         <li>Click the project picker in the top bar (<b>Select a project</b>) › <b>New project</b>.</li>
         <li>Name it, for example <code>klipian-lucu</code>, then <b>Create</b>. Make sure the new project is the one
@@ -120,7 +121,7 @@
         <li>Enter the Google account that <b>owns this channel</b>, then <b>Save</b>.</li>
       </ol>
       <p class="warn">If that account is not on the list, Google refuses the sign-in with a “not verified /
-        access blocked” message. klipian shows it as <b>Not a test user</b> (red).</p>
+        access blocked” message. Klipian shows it as <b>Not a test user</b> (red).</p>
 
       <h3 id="youtube-scopes">5. Data Access: the permissions needed</h3>
       <ol>
@@ -139,9 +140,9 @@
         <li>Keep the file somewhere safe, for example your private folder. Its name is usually <code>client_secret_….json</code>.</li>
       </ol>
       <p class="warn"><b>Do not share that JSON file</b> and do not paste it into a chat, an email or a repo. Anyone who
-        holds it can use your project's quota. klipian keeps it only in this profile's folder.</p>
+        holds it can use your project's quota. Klipian keeps it only in this profile's folder.</p>
 
-      <h3 id="youtube-connect">7. Connect in klipian</h3>
+      <h3 id="youtube-connect">7. Connect in Klipian</h3>
       <ol>
         <li>Open the right channel's profile (the profile's name and colour show in the top corner).</li>
         <li><b>Profile settings</b> › the <b>YouTube account</b> section › <b>Choose client_secret.json…</b> › choose that
@@ -154,11 +155,11 @@
       <h3 id="youtube-testing">Testing status and the audit</h3>
       <ul>
         <li><b>Testing = reconnect about every 7 days.</b> While the project's status is <b>Testing</b>, the Google token
-          expires after about seven days. klipian marks it <b>Expired</b> (yellow): press <b>Connect again</b>.</li>
+          expires after about seven days. Klipian marks it <b>Expired</b> (yellow): press <b>Connect again</b>.</li>
         <li><b>Uploads from a project that is not audited are locked private.</b> YouTube holds a video uploaded through the API
           from a project that has not passed the audit as <b>private</b> (“locked private”). So the video
           arrives, but you have to change its visibility yourself in YouTube Studio, or apply for the
-          <b>YouTube API Services audit</b> so that public uploads are allowed. A publish schedule from klipian
+          <b>YouTube API Services audit</b> so that public uploads are allowed. A publish schedule from Klipian
           does not change this.</li>
       </ul>
     </section>
@@ -204,7 +205,7 @@
       </dl>
 
       <h3 id="youtube-limits">Upload limits</h3>
-      <p>There are two different limits, and klipian says which one was hit (Google's own reason is shown
+      <p>There are two different limits, and Klipian says which one was hit (Google's own reason is shown
         small under the message, with <b>Copy details</b>; everything is also logged in <code>profiles/&lt;id&gt;/youtube.log</code>):</p>
       <dl class="states">
         <dt>Channel limit (<code>uploadLimitExceeded</code>)</dt>
@@ -213,10 +214,10 @@
           of that run. The bulk queue stops cleanly; the rest is not touched (“not sent”).</dd>
         <dt>Project quota (<code>quotaExceeded</code>)</dt>
         <dd>The Google Cloud project's daily quota is used up; the one that counts is <b>Video Uploads per day</b> (100 per project;
-          refused attempts count too). It resets every <b>midnight Pacific time</b>; klipian gives that hour
+          refused attempts count too). It resets every <b>midnight Pacific time</b>; Klipian gives that hour
           in your computer's time (e.g. 14:00 WIB during the US summer, 15:00 WIB during the winter).</dd>
         <dt>“Slow down” (<code>rateLimitExceeded</code>)</dt>
-        <dd>YouTube asks to slow down. In a bulk upload klipian waits 30–90 seconds and sends that file again a few
+        <dd>YouTube asks to slow down. In a bulk upload Klipian waits 30–90 seconds and sends that file again a few
           times; it stops only if the file is still refused.</dd>
       </dl>
       <p>To tell them apart, open <b>Google Cloud Console</b> › <b>APIs &amp; Services</b> › <b>YouTube Data API v3</b> ›
@@ -267,7 +268,7 @@
         <li><b>Node.js</b> (or deno) on the PATH, from <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a>.
           Without a JavaScript runtime, YouTube refuses long downloads (HTTP 403). The dialog shows the runtime in use
           beside the yt-dlp version; if it says “no JS runtime”, install Node.js and then <b>Update yt-dlp</b>.</li>
-        <li><b>ffmpeg</b> (klipian needs it already) to join the video and the sound.</li>
+        <li><b>ffmpeg</b> (Klipian needs it already) to join the video and the sound.</li>
       </ol>
       <h3>Tips</h3>
       <ul>
@@ -275,7 +276,7 @@
           space or time is short; the size is updated.</li>
         <li>When it fails, a friendly message is shown with a small line holding the original error and a
           <b>Copy details</b> button. Copy and send that if you need help. The log is also in <code>ytdl.log</code> in the profile's folder.</li>
-        <li>Private, age-restricted or members-only videos cannot be downloaded: klipian does not sign in.</li>
+        <li>Private, age-restricted or members-only videos cannot be downloaded: Klipian does not sign in.</li>
       </ul>
       <p class="warn"><b>A credit is not a permission.</b> Filling in the source credit only gives attribution; it does not give you the right
         to reuse someone else's video. Download only content you are allowed to use.</p>
@@ -289,7 +290,7 @@
           YouTube account and settings (watermark, rubric, hashtags). Your own rubrics and the transcript cache
           are shared by all profiles.</li>
         <li>The profile is chosen <b>per browser tab</b>: two tabs can use two channels at once. The profile's name and colour
-          always show in the top corner, so you do not work on the wrong channel. There is no password: klipian runs on your computer and
+          always show in the top corner, so you do not work on the wrong channel. There is no password: Klipian runs on your computer and
           a profile only keeps the data apart.</li>
         <li>To make a new profile: the profile picker › <b>New profile</b> (name, colour). Then choose the rubric in
           <b>Profile settings</b> and connect YouTube (section <a href="#youtube">A</a>).</li>
@@ -323,7 +324,7 @@
       <p><b>Bulk upload to YouTube</b> (in <b>Workspace</b>, tick the clips, <b>Upload to YouTube</b>) has two modes:
         <b>Schedule</b> (default: each clip goes public on its date and time) and <b>Publish now</b>: every selected
         video goes <b>public right away</b>, one after another as each finishes uploading, with no date. This mode always starts
-        from Schedule, warns you and asks for confirmation; it cannot be undone from klipian once a video is public.
+        from Schedule, warns you and asks for confirmation; it cannot be undone from Klipian once a video is public.
         Shorts that go public together tend to compete, so scheduling them with a gap is usually better.</p>
       <p>In Schedule mode, the <b>Schedule</b> section fills the date and time of the clips that have none: the start date and time,
         then <b>Gap between clips</b> in <b>minutes</b>, <b>hours</b> or <b>days</b> (default days; a whole number, 0 or more,
@@ -350,10 +351,10 @@
           <i>Judul dan hook</i>, <i>Teks posting</i> and <i>Sudut pandang</i>, the profile's hashtag rules, and the answer format.
           The rubric used: the profile's choice, or the choice on the Analyze screen.</li>
         <li>Paste it into Claude on the web (a new chat) and send.</li>
-        <li>Copy the answer, then in klipian press <b>Paste reply…</b> and paste. Claude's whole message is fine: its JSON block
+        <li>Copy the answer, then in Klipian press <b>Paste reply…</b> and paste. Claude's whole message is fine: its JSON block
           is found automatically, and common slips (a trailing comma, <code>.replace</code>) are fixed and reported.</li>
         <li>The fields filled: the <b>Result title</b> (the name in the list and the file name), <b>Post text</b> (title, caption,
-          hashtags) and <b>Intro &amp; notes</b> (take, intro, notes). If some already have content, klipian asks
+          hashtags) and <b>Intro &amp; notes</b> (take, intro, notes). If some already have content, Klipian asks
           <b>Replace what is written?</b> with the list of fields. <b>Undo</b> restores everything.</li>
       </ol>
       <p><b>Where the buttons are:</b> in the <b>Post text</b> panel (at the top of the Render screen); on the <b>Clips</b> screen each
@@ -369,10 +370,10 @@
         a <code>thumb</code> per clip: 3 to 6 words, one whole phrase, optionally one key word between <code>*stars*</code>.
         The order of the text on the card: the <b>Thumbnail text</b> you type in Detail, then the AI's <code>thumb</code>, then the hook quote,
         then the title. If the text is a cut title or hook, the row is marked <i>text cut: check</i>.</p>
-      <p class="note"><b>Thumbnail to YouTube:</b> after an upload, klipian waits for YouTube to finish processing the video (up to about
+      <p class="note"><b>Thumbnail to YouTube:</b> after an upload, Klipian waits for YouTube to finish processing the video (up to about
         7 minutes; the upload queue keeps going), then sends the thumbnail. The result is written in the clip's Detail. If
         it fails, or the thumbnail in Studio is still the automatic frame, press <b>Re-send thumbnail</b> in Detail (50 quota units, only when
-        you press it). klipian cannot check from YouTube whether the thumbnail changed: "sent" means YouTube answered
+        you press it). Klipian cannot check from YouTube whether the thumbnail changed: "sent" means YouTube answered
         OK. If the thumbnail picture could not be made during the render (the video is still made), the row is marked <i>no thumbnail: reason</i>,
         the reason is also in <code>thumbnail.log</code> in the profile's folder; press <b>Make thumbnail</b> in Detail.</p>
     </section>
@@ -381,7 +382,7 @@
     <section id="motion">
       <h2>H. Motion video: from a topic to Clips (no API key)</h2>
       <p>The <b>Motion</b> page (<code>/create-motion</code>) makes an animated fun-fact video (9:16, 30 fps, with sound effects) from
-        one topic. klipian works on this computer; its AI is <b>Claude Code</b> on this computer, so there is no API key.
+        one topic. Klipian works on this computer; its AI is <b>Claude Code</b> on this computer, so there is no API key.
         It needs Node.js and <code>npm install</code> in the <code>remotion/</code> folder (once).</p>
       <p>The page has eight steps. Steps are folded: only the step being worked on is open, a finished step
         shows a one-line summary. <b>Next step</b> at the top always names the one thing to do, and
@@ -392,11 +393,11 @@
         <li><b>Brief</b>: <b>Copy the full brief</b> (or download it) and paste it into Claude Code opened in the klipian folder. It searches the web, writes
           the story and makes the video folder in <code>remotion/videos/</code>. <b>Change the video options</b> changes those options and the brief follows.</li>
         <li><b>Load the story from the Claude Code folder</b>: choose the folder it made, then <b>Load the story from the folder</b>. The story is checked like an AI answer;
-          when something is wrong, klipian writes a <b>fix message</b> to paste into Claude Code. The storyboard (narration, screen text, the time of each beat)
+          when something is wrong, Klipian writes a <b>fix message</b> to paste into Claude Code. The storyboard (narration, screen text, the time of each beat)
           is in this step: edit the texts, <b>Save texts</b>, then <b>Make the storyboard pictures</b> if you want to see them. If
           <code>story.json</code> in the folder changes, the page asks for the story to be loaded again and no render is offered before that.</li>
         <li><b>Check the facts and the title</b> (required): open every source, then <b>Correct</b> or <b>Reject</b> (the date is kept), or
-          <b>All correct</b> after you opened all the sources (klipian asks once: "Did you open the sources?"). A rejected claim
+          <b>All correct</b> after you opened all the sources (Klipian asks once: "Did you open the sources?"). A rejected claim
           makes a <b>revision brief</b> only for the beats that use it. Then choose one of the three titles.</li>
         <li><b>Voice script</b>: the text for the voice apps you chose, used <i>before</i> the voice is made. <b>VoiceStudio</b> reads every character
           you paste, so its text is plain: only the narration sentences, with no part titles, pauses or tags. A long text is split into plain parts
@@ -423,7 +424,7 @@
         There is no kit to export from klipian. The <code>-create</code> command also stops after stage 1 and builds with
         <code>wav=</code>. Videos made before B88 keep the old picture-first order.</p>
       <p><b>Video kind.</b> The main flow is <i>Custom</i>: the video is built in a Claude Code session (read <code>remotion/DESIGN.md</code>). The
-        <i>Template</i> kind (klipian's template from a pasted AI answer) is hidden under <b>Advanced settings</b> and still works for
+        <i>Template</i> kind (Klipian's template from a pasted AI answer) is hidden under <b>Advanced settings</b> and still works for
         old videos.</p>
       <p class="note">Things that are not in the library yet are not invented by the AI: it lists them in <code>needs</code>.</p>
     </section>

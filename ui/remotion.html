@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>klipian: create motion</title>
+<title>Klipian – Create motion</title>
+<link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ui/css/fonts.css">
 <link rel="stylesheet" href="/ui/css/tokens.css">
 <link rel="stylesheet" href="/ui/css/brand.css">
@@ -46,75 +47,99 @@
           <div class="rm-actions"><a class="btn main" id="rmSkillLink" href="/api/motion/skill" download="klipian-create-claude.zip">Download skill for Claude (zip)</a>
             <a class="btn main" id="rmSkillLinkGpt" href="/api/motion/skill?for=chatgpt" download="klipian-create-chatgpt.zip">Download plugin for ChatGPT (zip)</a>
             <a class="btn main" id="rmSkillLinkGem" href="/api/motion/skill?for=gemini" download="klipian-create-gemini.zip">Download skill for Gemini (zip)</a></div>
-          <p class="rm-hint">Gemini: upload the zip as a skill (<code>SKILL.md</code> sits at its first level; Gemini takes only PDF, CSV, PY, TXT, MD). As a Gem instead: unzip, paste <code>SKILL.md</code> as the instructions and upload the <code>knowledge-*.md</code> files. Gemini cannot hand back a zip: in step 3 (Story) paste its whole reply into "Paste its reply here" and klipian builds the zip itself.</p>
+          <p class="rm-hint">Gemini: upload the zip as a skill (<code>SKILL.md</code> sits at its first level; Gemini takes only PDF, CSV, PY, TXT, MD). As a Gem instead: unzip, paste <code>SKILL.md</code> as the instructions and upload the <code>knowledge-*.md</code> files. Gemini cannot hand back a zip: in step 3 (Story) paste its whole reply into "Paste its reply here" and Klipian builds the zip itself.</p>
           <p class="rm-hint">Claude: claude.ai, Plugins, Add, Upload plugin. ChatGPT: the plugins page, upload plugin (the zip holds <code>skills/klipian-create/SKILL.md</code>, the layout ChatGPT asks for). Both zips hold the same rules.</p>
         </div>
         <div id="rmVideosPane">
+        <!-- the new-video form: every choice in view, one section per question, heading on the left (audit 004 follow-up, ian 2026-12-05: no folded "Optional") -->
         <form class="ws-panel rm-new" id="rmNew" autocomplete="off" hidden>
-          <div class="rm-row">
-            <label class="ws-field rm-grow">Topic
-              <input class="ws-input rm-boxed" id="rmTopic" type="text" maxlength="200" required placeholder="e.g. fakta seru tentang colokan listrik panas">
-            </label>
-            <div class="ws-field" role="group" aria-label="Duration">
-              Duration
-              <div class="rm-seg" id="rmDur">
-                <button class="btn" type="button" data-d="30" aria-pressed="false">30 s</button>
-                <button class="btn" type="button" data-d="40" aria-pressed="true">40 s</button>
-                <button class="btn" type="button" data-d="45" aria-pressed="false">45 s</button>
-                <button class="btn" type="button" data-d="60" aria-pressed="false" title="Use 60 s for a topic that needs 3 steps of explanation">60 s</button>
-                <button class="btn" type="button" data-d="100" aria-pressed="false">100 s</button>
-                <input class="ws-input rm-boxed rm-dur-custom" id="rmDurCustom" type="number" min="15" max="180" step="1" inputmode="numeric" placeholder="other" aria-label="Custom duration in seconds" title="Any length from 15 to 180 s">
+          <section class="rm-nf-sec">
+            <div class="rm-nf-head"><h2 id="rmTopicH">Topic</h2><p class="rm-hint">What the video explains, in one line.</p></div>
+            <div class="rm-nf-body">
+              <input class="ws-input rm-boxed rm-nf-topic" id="rmTopic" type="text" maxlength="200" required aria-labelledby="rmTopicH" placeholder="e.g. fakta seru tentang colokan listrik panas">
+              <div class="ws-field" role="group" aria-labelledby="rmDurLabel">
+                <span class="rm-nf-label" id="rmDurLabel">Duration</span>
+                <div class="rm-seg" id="rmDur">
+                  <button class="btn" type="button" data-d="30" aria-pressed="false">30 s</button>
+                  <button class="btn" type="button" data-d="40" aria-pressed="true">40 s</button>
+                  <button class="btn" type="button" data-d="45" aria-pressed="false">45 s</button>
+                  <button class="btn" type="button" data-d="60" aria-pressed="false" title="Use 60 s for a topic that needs 3 steps of explanation">60 s</button>
+                  <button class="btn" type="button" data-d="100" aria-pressed="false">100 s</button>
+                  <input class="ws-input rm-boxed rm-dur-custom" id="rmDurCustom" type="number" min="15" max="180" step="1" inputmode="numeric" placeholder="other" aria-label="Custom duration in seconds" title="Any length from 15 to 180 s">
+                </div>
+                <span class="rm-hint">About this long: the voice and the render decide the real length (100 s can end at 98 or 101 s).</span>
               </div>
-              <span class="rm-hint">About this long: the voice and the render decide the real length (100 s can end at 98 or 101 s).</span>
             </div>
-          </div>
-          <details class="rm-adv">
-            <summary>Optional: look, music, voice apps</summary>
-            <div class="rm-group" id="rmOptsNew">
-              <div class="rm-row rm-row-opts">
-                <label class="ws-field" title="Automatic: Claude Code chooses the look that fits the topic best">Look
-                  <select class="ws-input rm-boxed" data-opt="look"><option value="auto" selected>Automatic (chosen from the topic)</option><option value="iso">2.5D isometric</option><option value="2d">2D</option><option value="text">Text</option><option value="ricks">Ricks (3D diorama + stick cast)</option></select>
-                </label>
-                <label class="ws-field" title="Story + fact: made-up people in an everyday place, one true fact explained near the end.">Story
-                  <select class="ws-input rm-boxed" data-opt="story"><option value="fakta" selected>Fact (explain it)</option><option value="dongeng">Story + fact (a made-up story carried by one true fact)</option><option value="kisah">True story (a sourced real event with a twist)</option></select>
-                </label>
-                <label class="ws-field">Music
-                  <select class="ws-input rm-boxed" data-opt="music"><option value="auto" selected>Automatic (from the topic)</option><option value="sunny">Cheerful</option><option value="bounce">Bouncy</option><option value="glow">Warm</option><option value="curious">Curious</option><option value="circuit">Technology (circuit)</option><option value="neon">Technology (neon)</option><option value="pixel">Technology (pixel)</option><option value="study">Study</option><option value="breeze">Relaxed</option><option value="lullaby">Lullaby</option><option value="dream">Dreamy</option><option value="sleepy">Sleepy</option><option value="rainy">Rainy day</option><option value="minimal">Minimal</option><option value="lofi">Lo-fi</option><option value="groove">Jazzy groove</option><option value="funk">Funk</option><option value="disco">Disco</option><option value="picnic">Picnic</option><option value="island">Island</option><option value="march">March</option><option value="sparkle">Sparkle</option><option value="campfire">Campfire</option><option value="train">Shuffle</option><option value="waltz">Waltz</option><option value="pulse">Pulse (tech)</option><option value="orbit">Orbit (tech)</option><option value="clockwork">Clockwork (tech)</option><option value="boot">Boot (tech)</option><option value="wonder">Wonder</option><option value="calm">Calm (old)</option><option value="tech">Technology (old)</option><option value="none">No music</option></select>
-                </label>
-                <label class="rm-check"><input type="checkbox" data-opt="loop" checked> Loop (the end returns to the first scene)</label>
+          </section>
+          <div class="rm-group rm-nf-opts" id="rmOptsNew">
+            <section class="rm-nf-sec">
+              <div class="rm-nf-head"><h2>Look and sound</h2><p class="rm-hint">Automatic lets Claude Code choose from the topic.</p></div>
+              <div class="rm-nf-body rm-nf-look">
+                <div class="rm-nf-fields">
+                  <label class="ws-field"><span class="rm-nf-label">Look</span>
+                    <select class="ws-input rm-boxed" data-opt="look"><option value="auto" selected>Automatic (chosen from the topic)</option><option value="iso">2.5D isometric</option><option value="2d">2D</option><option value="text">Text</option><option value="ricks">Ricks (3D diorama + stick cast)</option></select>
+                  </label>
+                  <label class="ws-field"><span class="rm-nf-label">Story</span>
+                    <select class="ws-input rm-boxed" data-opt="story"><option value="fakta" selected>Fact (explain it)</option><option value="dongeng">Story + fact (a made-up story carried by one true fact)</option><option value="kisah">True story (a sourced real event with a twist)</option></select>
+                    <span class="rm-hint">Story + fact: made-up people in an everyday place, one true fact explained near the end.</span>
+                  </label>
+                  <label class="ws-field"><span class="rm-nf-label">Music</span>
+                    <select class="ws-input rm-boxed" data-opt="music"><option value="auto" selected>Automatic (from the topic)</option><option value="sunny">Cheerful</option><option value="bounce">Bouncy</option><option value="glow">Warm</option><option value="curious">Curious</option><option value="circuit">Technology (circuit)</option><option value="neon">Technology (neon)</option><option value="pixel">Technology (pixel)</option><option value="study">Study</option><option value="breeze">Relaxed</option><option value="lullaby">Lullaby</option><option value="dream">Dreamy</option><option value="sleepy">Sleepy</option><option value="rainy">Rainy day</option><option value="minimal">Minimal</option><option value="lofi">Lo-fi</option><option value="groove">Jazzy groove</option><option value="funk">Funk</option><option value="disco">Disco</option><option value="picnic">Picnic</option><option value="island">Island</option><option value="march">March</option><option value="sparkle">Sparkle</option><option value="campfire">Campfire</option><option value="train">Shuffle</option><option value="waltz">Waltz</option><option value="pulse">Pulse (tech)</option><option value="orbit">Orbit (tech)</option><option value="clockwork">Clockwork (tech)</option><option value="boot">Boot (tech)</option><option value="wonder">Wonder</option><option value="calm">Calm (old)</option><option value="tech">Technology (old)</option><option value="none">No music</option></select>
+                  </label>
+                </div>
+                <video class="rm-look-img" muted loop autoplay playsinline hidden></video>
+              </div>
+            </section>
+            <section class="rm-nf-sec">
+              <div class="rm-nf-head"><h2>Opening and ending</h2><p class="rm-hint">How the video starts and how it ends.</p></div>
+              <div class="rm-nf-body rm-nf-checks">
+                <label class="rm-check"><input type="checkbox" data-opt="loop" checked> Loop: the end returns to the first scene</label>
                 <label class="rm-check"><input type="checkbox" data-opt="sting" checked> "Intip yuk!" after the hook</label>
-                <label class="rm-check" title="A statement as the opener, not a &quot;Kenapa ...&quot; question. Always on for Ricks."><input type="checkbox" data-opt="direct"> Hook straight into the topic</label>
+                <label class="rm-check"><input type="checkbox" data-opt="direct"> Hook straight into the topic: a statement, not a "Kenapa ..." question (always on for Ricks)</label>
               </div>
-              <video class="rm-look-img" muted loop autoplay playsinline hidden></video>
-              <div class="rm-subgroup" role="group" aria-label="Voice apps">
-                <span class="rm-sublabel">Voice apps (tick the ones you use; the script is made for each app)</span>
-                <label class="rm-check"><input type="checkbox" data-opt-app="voicestudio" checked> VoiceStudio</label>
-                <label class="rm-check"><input type="checkbox" data-opt-app="elevenlabs" checked> ElevenLabs</label>
-                <label class="rm-check"><input type="checkbox" data-opt-app="googleai" checked> Google AI Studio</label>
+            </section>
+            <section class="rm-nf-sec">
+              <div class="rm-nf-head"><h2>Voice</h2><p class="rm-hint">The script is written for each app you tick.</p></div>
+              <div class="rm-nf-body">
+                <div class="rm-subgroup rm-nf-apps" role="group" aria-label="Voice apps">
+                  <label class="rm-check"><input type="checkbox" data-opt-app="voicestudio" checked> VoiceStudio</label>
+                  <label class="rm-check"><input type="checkbox" data-opt-app="elevenlabs" checked> ElevenLabs</label>
+                  <label class="rm-check"><input type="checkbox" data-opt-app="googleai" checked> Google AI Studio</label>
+                </div>
               </div>
-              <label class="ws-field">Notes for the AI (optional)
-                <textarea class="ws-input rm-boxed" id="rmNotes" rows="3" maxlength="2000" placeholder="e.g. fokus ke stop kontak rumah biasa"></textarea>
-              </label>
-              <label class="ws-field">Video kind
-                <select class="ws-input rm-boxed" data-opt="kind"><option value="khusus" selected>Custom: a video built by Claude Code, the best look</option><option value="otomatis">Template: klipian's template, a quick draft</option></select>
-              </label>
-            </div>
-          </details>
-          <div class="rm-maker" role="group" aria-labelledby="rmMakerTitle">
-            <span class="rm-maker-title" id="rmMakerTitle">How will this video be made?</span>
-            <label class="rm-maker-opt"><input type="radio" name="rmMaker" value="claude-code" checked>
-              <span><b>Normal: Claude Code in the klipian folder</b><span class="rm-hint">The usual route. Everything is built inside this repo.</span></span></label>
-            <label class="rm-maker-opt"><input type="radio" name="rmMaker" value="zip">
-              <span><b>Special: import from another AI (zip)</b><span class="rm-hint">For an AI outside this repo (Claude web or any AI that reads a zip). A different route with its own steps. Always voice first: the wav goes to the AI.</span></span></label>
-            <ol class="rm-hint rm-maker-steps" id="rmMakerSteps" hidden>
-              <li>Choose a look (iso, 2d, text or ricks) in Optional first, then create the topic.</li>
-              <li>Copy the SHORT command (the skill <code>klipian-create</code> is installed in your AI) and paste it there. No pack to attach, no long brief.</li>
-              <li>The AI replies with the narration text and the voice settings. You make the voice (a wav) from it (Google AI Studio ...).</li>
-              <li>You attach the wav to the same chat (no kit to export). The AI times the story to it, builds the picture and hands back one zip (Gemini: its reply as text).</li>
-              <li>You import it here (Story step), import the same wav in the Voice step and match it, then preview and render.</li>
-            </ol>
+            </section>
+            <section class="rm-nf-sec">
+              <div class="rm-nf-head"><h2>Notes for the AI</h2><p class="rm-hint">Anything the brief should say. Can stay empty.</p></div>
+              <div class="rm-nf-body">
+                <textarea class="ws-input rm-boxed" id="rmNotes" rows="3" maxlength="2000" aria-label="Notes for the AI" placeholder="e.g. fokus ke stop kontak rumah biasa"></textarea>
+              </div>
+            </section>
+            <section class="rm-nf-sec">
+              <div class="rm-nf-head"><h2>How it is made</h2><p class="rm-hint">Who builds the video, and from what.</p></div>
+              <div class="rm-nf-body">
+                <label class="ws-field"><span class="rm-nf-label">Video kind</span>
+                  <select class="ws-input rm-boxed" data-opt="kind"><option value="khusus" selected>Custom: a video built by Claude Code, the best look</option><option value="otomatis">Template: Klipian's template, a quick draft</option></select>
+                </label>
+                <div class="rm-maker" role="radiogroup" aria-labelledby="rmMakerTitle">
+                  <span class="rm-nf-label" id="rmMakerTitle">Built by</span>
+                  <div class="rm-maker-opts">
+                    <label class="rm-maker-opt"><input type="radio" name="rmMaker" value="claude-code" checked>
+                      <span><b>Claude Code in the klipian folder</b><span class="rm-hint">The usual route. Everything is built inside this repo.</span></span></label>
+                    <label class="rm-maker-opt"><input type="radio" name="rmMaker" value="zip">
+                      <span><b>Another AI, imported as a zip</b><span class="rm-hint">Claude web or any AI that reads a zip. Its own steps, voice first: the wav goes to the AI.</span></span></label>
+                  </div>
+                  <ol class="rm-hint rm-maker-steps" id="rmMakerSteps" hidden>
+                    <li>Choose a look (iso, 2d, text or ricks) above first, then create the topic.</li>
+                    <li>Copy the SHORT command (the skill <code>klipian-create</code> is installed in your AI) and paste it there. No pack to attach, no long brief.</li>
+                    <li>The AI replies with the narration text and the voice settings. You make the voice (a wav) from it (Google AI Studio ...).</li>
+                    <li>You attach the wav to the same chat (no kit to export). The AI times the story to it, builds the picture and hands back one zip (Gemini: its reply as text).</li>
+                    <li>You import it here (Story step), import the same wav in the Voice step and match it, then preview and render.</li>
+                  </ol>
+                </div>
+              </div>
+            </section>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="rm-nf-foot">
             <button class="btn main" type="submit">Create</button>
             <button class="btn" type="button" id="rmNewCancel">Cancel</button>
             <span class="rm-err" id="rmNewErr" role="alert"></span>
@@ -123,7 +148,7 @@
         <div class="rm-lbar" id="rmListBar" hidden></div>
         <div id="rmList" class="rm-list" role="list"></div>
         <div class="pager" id="rmPager" hidden></div>
-        <p class="rm-hint" id="rmListTip">Tip: the steps are explained in the <a class="rm-link" href="/guide#motion" target="_blank" rel="noopener">Guide</a>. klipian needs no API key; its AI is Claude Code on this computer.</p>
+        <p class="rm-hint" id="rmListTip">Tip: the steps are explained in the <a class="rm-link" href="/guide#motion" target="_blank" rel="noopener">Guide</a>. Klipian needs no API key; its AI is Claude Code on this computer.</p>
         </div>
       </section>
 
