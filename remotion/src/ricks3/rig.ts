@@ -62,6 +62,18 @@ export function walkPose(phase: number, dir: number, ramp = 1, S = STEP): Walk {
   return { legs: [legTo(-1, lf, hh - A.lift, dir), legTo(1, rf, hh - B.lift, dir)], drop: 1.2 - hh, armSwing: Math.cos(2 * Math.PI * phase), bobLean: dir * 3 };
 }
 
+/** a slow breath, -1..1: one cycle every 3.6 to 4.6 s with its own phase per person, so a cast never breathes together */
+export const breath = (t: number, seed: number) => Math.sin((2 * Math.PI * t) / (3.6 + rnd(seed * 37)) + 6.28 * rnd(seed * 41));
+
+/** blends two arms (shoulder-local [elbowX, elbowY, handX, handY]) by w: the hand travels on an arc (out from the body) and the arm is solved again, so the bones keep
+    their length and the elbow stays on the side it was on. A plain lerp of the four numbers moved the hand on a straight line and shrank the arm mid-move. */
+export function blendArm(a: readonly number[], b: readonly number[], w: number): number[] {
+  if (w <= 0) return [...a]; if (w >= 1) return [...b];
+  const d = Math.hypot(b[2] - a[2], b[3] - a[3]), arc = 0.22 * d * Math.sin(Math.PI * w), hx = lerp(a[2], b[2], w) + arc, hy = lerp(a[3], b[3], w) - 0.5 * arc;
+  const ex = lerp(a[0], b[0], w), ey = lerp(a[1], b[1], w);
+  return ik2(hx, hy, ARM, (x, y) => -Math.hypot(x - ex, y - ey));
+}
+
 // ---------- faces ---------------------------------------------------------------------------------------------------------------------
 const base = (): Face => ({ eyeL: "dot", eyeR: "dot", lidL: 0, lidR: 0, tiltL: 0, tiltR: 0, browL: { angle: 0, lift: 0 }, browR: { angle: 0, lift: 0 }, mouth: { shape: "line", x: 0.02 }, look: { x: 0, y: 0 }, turn: 0, tilt: 0 });
 export const FACE = {
@@ -84,9 +96,11 @@ export const bump = (t: number, c: number, a = 0.08, b = 0.22) => (t < c - a ? 0
 
 // ---------- people who do not act: blink, glance, weight shift, nothing loops --------------------------------------------------------------
 export type Idle = { blink: boolean; look: { x: number; y: number }; tilt: number; lean: number; headTurn: number };
+// every k near t (the first ~19 s are unchanged); fixed counts (k < 6) left everyone frozen after about 19 s (ian 2026-12-04: "sangat kaku")
+const near = (t: number, period: number) => { const k0 = Math.max(0, Math.floor(t / period) - 2); return [k0, k0 + 1, k0 + 2, k0 + 3]; };
 export function idle(t: number, seed: number): Idle {
-  let blink = false; for (let k = 0; k < 6; k++) { const tb = k * 3.3 + 0.8 + 1.7 * rnd(seed * 13 + k); if (t >= tb && t < tb + 0.13) blink = true; }
-  let look = { x: 0, y: 0 }, tilt = 0, headTurn = 0; for (let k = 0; k < 4; k++) { const tg = k * 5.1 + 1.4 + 2 * rnd(seed * 17 + k), d = rnd(seed * 19 + k) > 0.5 ? 1 : -1; if (t >= tg && t < tg + 0.8) { const u = bump(t, tg + 0.25, 0.18, 0.55); look = { x: 0.8 * d * u, y: 0.1 * u }; headTurn = 0.28 * d * u; tilt = 3 * d * u; } }
-  let lean = 0; for (let k = 0; k < 3; k++) { const tw = k * 6.2 + 2.2 + 2 * rnd(seed * 23 + k), d = rnd(seed * 29 + k) > 0.5 ? 1 : -1; lean += d * 2 * bump(t, tw + 0.4, 0.5, 0.9); }
+  let blink = false; for (const k of near(t, 3.3)) { const tb = k * 3.3 + 0.8 + 1.7 * rnd(seed * 13 + k); if (t >= tb && t < tb + 0.13) blink = true; }
+  let look = { x: 0, y: 0 }, tilt = 0, headTurn = 0; for (const k of near(t, 5.1)) { const tg = k * 5.1 + 1.4 + 2 * rnd(seed * 17 + k), d = rnd(seed * 19 + k) > 0.5 ? 1 : -1; if (t >= tg && t < tg + 0.8) { const u = bump(t, tg + 0.25, 0.18, 0.55); look = { x: 0.8 * d * u, y: 0.1 * u }; headTurn = 0.28 * d * u; tilt = 3 * d * u; } }
+  let lean = 0; for (const k of near(t, 6.2)) { const tw = k * 6.2 + 2.2 + 2 * rnd(seed * 23 + k), d = rnd(seed * 29 + k) > 0.5 ? 1 : -1; lean += d * 2 * bump(t, tw + 0.4, 0.5, 0.9); }
   return { blink, look, tilt, lean, headTurn };
 }

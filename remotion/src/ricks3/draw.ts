@@ -13,7 +13,7 @@ export type Person = {
   build: "slim" | "normal" | "round"; mustache?: boolean; beard?: boolean; glasses?: boolean; scarf?: string; badge?: boolean; patch?: string; headAspect?: number; /** B90: "ricks" = the reference face: a wider, flatter-topped head (not a circle), big oval eyes with a thick brow touching them */ face?: "ricks"; backpack?: string; hem?: string; rag?: string; grime?: boolean;
 };
 export type Leg = [number, number, number, number];   // knee x, knee y, foot x, foot y in W from the hip centre (x absolute, y down)
-export type Pose = { lArm: [number, number, number, number]; rArm: [number, number, number, number]; legs: "stand" | "wide" | "step"; lean?: number; turn?: number; leg?: [Leg, Leg]; prop?: "cup" | "paper" | "wrench" | "helmet"; propL?: "cup" | "paper" | "wrench" | "helmet" };   // turn = body turn -1..1 (moves the costume centre line)   // lean = body lean in degrees about the hips (+ = clockwise, top to the right)   // arm = [elbow x, elbow y, hand x, hand y] in W from the shoulder, x positive = away from the body
+export type Pose = { breath?: number; lArm: [number, number, number, number]; rArm: [number, number, number, number]; legs: "stand" | "wide" | "step"; lean?: number; turn?: number; leg?: [Leg, Leg]; prop?: "cup" | "paper" | "wrench" | "helmet"; propL?: "cup" | "paper" | "wrench" | "helmet" };   // turn = body turn -1..1 (moves the costume centre line)   // lean = body lean in degrees about the hips (+ = clockwise, top to the right)   // arm = [elbow x, elbow y, hand x, hand y] in W from the shoulder, x positive = away from the body
 export type Light = { x: number; y: number };   // the direction TO the light (unit)
 
 const INK = "#0d0b10", OUT = 0.03, LIMB = 0.068;
@@ -122,7 +122,7 @@ export function drawBody(c: CanvasRenderingContext2D, x: number, y: number, W: n
   for (const [i, s] of [[0, -1], [1, 1]] as const) { let kx: number, ky: number, fx: number, fy: number;
     if (pose.leg) { const l = pose.leg[i]; kx = x + l[0] * W; ky = hipY + l[1] * W; fx = x + l[2] * W; fy = hipY + l[3] * W; } else { fx = x + s * (legX + (pose.legs === "step" && s > 0 ? 0.2 : 0)) * W; kx = x + s * (legX + 0.05) * W; ky = hipY + 0.6 * W; fy = foot; }
     limb([[x + s * 0.16 * W, hipY], [(kx + x + s * 0.16 * W) / 2 * 0.4 + kx * 0.6, ky], [fx, fy]]); c.fillStyle = p.shoe; c.strokeStyle = INK; c.lineWidth = lw * 0.8; c.beginPath(); c.ellipse(fx + (Math.sign(fx - kx) || s) * 0.05 * W, fy + 0.02 * W, 0.11 * W, 0.045 * W, 0, 0, 7); c.fill(); c.stroke(); c.lineWidth = LIMB * W; }
-  c.translate(x, hipY); c.rotate(((pose.lean ?? 0) * Math.PI) / 180); c.translate(-x, -hipY);
+  c.translate(x, hipY); c.rotate(((pose.lean ?? 0) * Math.PI) / 180); c.scale(1 + 0.012 * (pose.breath ?? 0), 1 + 0.03 * (pose.breath ?? 0)); c.translate(-x, -hipY);   // a breath: the torso rises and widens a little
   if (p.backpack) { c.fillStyle = p.backpack; c.strokeStyle = INK; c.lineWidth = lw; rr(c, x - bw * 0.82, top + 0.12 * W, bw * 1.64, th * 0.78, 0.16 * W); c.fill(); c.stroke(); c.fillStyle = shade(p.backpack, -0.25); rr(c, x - bw * 0.58, top + 0.62 * W, bw * 1.16, 0.3 * W, 0.08 * W); c.fill(); c.stroke(); }
   // arms from the shoulders; the elbow bends away from the body
   const sh = (s: number) => [x + s * bw * 0.4, top + 0.14 * W] as [number, number];

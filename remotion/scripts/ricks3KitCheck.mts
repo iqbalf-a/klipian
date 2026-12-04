@@ -4,6 +4,7 @@ import { makeCast } from "../src/ricks3/act.ts";
 import { captionGroups, captionAt } from "../src/ricks3/captionLogic.ts";
 import { camAt, dolly, frame, orbit, tiltTo, V } from "../src/ricks3/core.ts";
 import { KID } from "../src/ricks3/bengkelScene.ts";
+import { ARM, armTo, blendArm, idle } from "../src/ricks3/rig.ts";
 const m = { name: "a", person: KID, at: [3, 1] as [number, number] };
 const c = makeCast([m], { a: [{ t: 1, walk: [0.5, 1], dur: 3 }] });
 assert.deepEqual(c.place("a", 0), [3, 1]); assert.deepEqual(c.place("a", 5).map((v) => +v.toFixed(6)), [0.5, 1]);
@@ -27,4 +28,8 @@ assert.ok(hw(cl) >= 0.30 && hw(cl) <= 0.47, `close head ${hw(cl)}`); assert.ok(h
 assert.ok(pitch(frame({ pos: V(0, 0.8, 0), h: 0.3 }, "insert", "top")) >= 80); assert.ok(pitch(frame(P, "medium", "low")) < -5);
 assert.ok(frame(P, "aerial", "high").pos.y >= 4); assert.ok(1.7 / (0.728 * dist(frame(P, "wide", "eye"))) >= 0.15 && 1.7 / (0.728 * dist(frame(P, "wide", "eye"))) <= 0.35);
 assert.ok(Math.abs(dist(orbit(md, 30)) - dist(md)) < 1e-9); assert.ok(dolly(md, 0.5).pos.distanceTo(md.look) < dist(md)); assert.equal(tiltTo(md, V(1, 1, 1)).look.x, 1); assert.ok(frame(P, "medium", "low").pos.y >= 0.12);
+// a blended arm keeps its bone lengths (a lerp of the four numbers shrank it mid-move) and the idle people still blink after 19 s (they froze before)
+const ra = armTo(0.14, 0.98), rb = armTo(0.66, 0.2, true);
+for (let k = 0; k <= 10; k++) { const a = blendArm(ra, rb, k / 10), up = Math.hypot(a[0], a[1]), lo = Math.hypot(a[2] - a[0], a[3] - a[1]); assert.ok(Math.abs(up - ARM[0]) < 1e-6 && Math.abs(lo - ARM[1]) < 1e-6, `bone lengths at ${k / 10}: ${up.toFixed(3)} ${lo.toFixed(3)}`); }
+let blinks = 0; for (let f = 40 * 30; f < 60 * 30; f++) if (idle(f / 30, 3).blink) blinks++; assert.ok(blinks >= 8, `idle blinks after 40 s: ${blinks} frames`);
 console.log("ricks3 kit check: ok");
