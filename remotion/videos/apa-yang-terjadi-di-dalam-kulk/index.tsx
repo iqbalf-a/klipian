@@ -38,10 +38,13 @@ const Inside: React.FC<{ gauge: number }> = ({ gauge }) => {
         <rect x={0.42} y={0.5} width={0.035} height={0.22} rx={0.017} fill={G4} stroke={G3} strokeWidth={0.006} />
         <rect x={0.4245} y={0.505} width={0.026} height={0.2 * gauge + 0.005} rx={0.013} fill={gauge > 0.55 ? RED : ISO.water[1]} />
       </g>
-      {/* the crisper: vegetables behind its clear front */}
-      <Can x={0.2} y={0.3} z0={0.11} z1={0.24} r={0.075} tones={ISO.leaf} />
-      <Can x={0.42} y={0.36} z0={0.11} z1={0.2} r={0.06} tones={ISO.grass} />
-      <Box a={[0.05, 0.08, 0.1]} b={[x1 - 0.015, y1 - 0.03, 0.27]} tones={ISO.water} op={0.4} />
+      {/* the crisper: its floor, then the vegetables standing on it */}
+      <Box a={[0.05, 0.08, 0.1]} b={[x1 - 0.015, y1 - 0.03, 0.112]} tones={ISO.water} op={0.5} />
+      <Can x={0.2} y={0.3} z0={0.112} z1={0.24} r={0.075} tones={ISO.leaf} />
+      <Can x={0.42} y={0.36} z0={0.112} z1={0.2} r={0.06} tones={ISO.grass} />
+      {/* the crisper drawer, open on top under the glass shelf: its clear front and right side come after the vegetables (B106 h) */}
+      <Box a={[x1 - 0.035, 0.08, 0.1]} b={[x1 - 0.015, y1 - 0.03, 0.27]} tones={ISO.water} op={0.35} />
+      <Box a={[0.05, y1 - 0.05, 0.1]} b={[x1 - 0.015, y1 - 0.03, 0.27]} tones={ISO.water} op={0.35} />
       {shelf(0.3)}
       <Box a={[0.08, 0.1, 0.314]} b={[0.2, 0.22, 0.56]} tones={ISO.plastic} />
       <Can x={0.32} y={0.22} z0={0.314} z1={0.44} r={0.05} tones={ISO.sun} />
@@ -60,21 +63,28 @@ const Inside: React.FC<{ gauge: number }> = ({ gauge }) => {
 /** The main door: a slab FT thick on its hinge at the front left corner (B106). Open (inner face seen): a raised liner, the gasket and three bins with bottles;
     shut (outer face seen): the handle. */
 const Door: React.FC<{ deg: number }> = ({ deg }) => {
-  const th = (deg * Math.PI) / 180, c: P3 = [0, FD, 0], z0 = 0.075, z1 = FS - 0.015;
+  // B106 i: the hinge pin is on the door's OUTER corner (the body's front left edge pushed out by the door's thickness), so the hinge side stays flush with the
+  // body at every angle; the parts below are written from the inner face (local y = 0) and shifted back by FT onto that pivot
+  const th = (deg * Math.PI) / 180, c: P3 = [0, FD + FT, 0], z0 = 0.075, z1 = FS - 0.015;
   const inner = Math.sin(th) - Math.cos(th) > 0;
-  const T = (a: P3, b: P3, tones: Tones, op?: number) => <IsoTurned c={c} th={th} a={a} b={b} u={U} o={O} tones={tones} opacity={op} />;
-  const gasket = [[0.015, z0 + 0.015], [FW - 0.015, z0 + 0.015], [FW - 0.015, z1 - 0.015], [0.015, z1 - 0.015]].map(([x, z]) => isoAt(turnedAt(c, th, [x, 0, z]), U, O));
+  const T = (a: P3, b: P3, tones: Tones, op?: number) => <IsoTurned c={c} th={th} a={[a[0], a[1] - FT, a[2]]} b={[b[0], b[1] - FT, b[2]]} u={U} o={O} tones={tones} opacity={op} />;
+  const gasket = [[0.015, z0 + 0.015], [FW - 0.015, z0 + 0.015], [FW - 0.015, z1 - 0.015], [0.015, z1 - 0.015]].map(([x, z]) => isoAt(turnedAt(c, th, [x, -FT, z]), U, O));
   return (
     <g>
       {T([0, 0, z0], [FW, FT, z1], ISO.plastic)}
       {inner && <polygon points={ptsAttr(gasket)} fill="none" stroke={G3} strokeWidth={7} strokeLinejoin="round" />}
       {inner && T([0.05, -0.02, z0 + 0.05], [FW - 0.05, 0, z1 - 0.05], ISO.plastic)}
+      {/* B106 h: a bin is an OPEN tray (floor, two side walls, a low clear front lip), never one solid box: its floor first, then the far side wall, the
+          bottles standing ON the floor (far to near: local x grows toward the viewer while the door is open), the near side wall, the clear lip last */}
       {inner && [0.16, 0.46, 0.74].map((z, i) => (
         <g key={z}>
-          {T([0.08, -0.085, z], [0.16, -0.03, z + 0.24], [ISO.water, ISO.leaf, ISO.sun][i])}
-          {T([0.2, -0.085, z], [0.27, -0.03, z + 0.18], [ISO.sun, ISO.water, ISO.brass][i])}
-          {T([0.31, -0.08, z], [0.38, -0.03, z + 0.2], ISO.plastic)}
-          {T([0.06, -0.1, z], [FW - 0.06, -0.02, z + 0.09], ISO.plastic, 0.92)}
+          {T([0.06, -0.1, z], [FW - 0.06, -0.02, z + 0.012], ISO.plastic)}
+          {T([0.06, -0.1, z], [0.072, -0.02, z + 0.07], ISO.plastic)}
+          {T([0.08, -0.085, z + 0.012], [0.16, -0.03, z + 0.25], [ISO.water, ISO.leaf, ISO.sun][i])}
+          {T([0.2, -0.085, z + 0.012], [0.27, -0.03, z + 0.19], [ISO.sun, ISO.water, ISO.brass][i])}
+          {T([0.31, -0.08, z + 0.012], [0.38, -0.03, z + 0.21], ISO.plastic)}
+          {T([FW - 0.072, -0.1, z], [FW - 0.06, -0.02, z + 0.07], ISO.plastic)}
+          {T([0.06, -0.1, z], [FW - 0.06, -0.088, z + 0.05], ISO.water, 0.35)}
         </g>
       ))}
       {!inner && T([FW - 0.085, FT, 0.55], [FW - 0.06, FT + 0.03, 0.95], ISO.metal)}
@@ -84,14 +94,17 @@ const Door: React.FC<{ deg: number }> = ({ deg }) => {
 
 /** The fridge in the kitchen: plinth, body, the cabin as a real cavity (B106), the shut freezer door, the main door. */
 const Fridge: React.FC<{ deg: number; gauge: number }> = ({ deg, gauge }) => (
-  <g>
-    <Box a={[0.03, 0.03, 0]} b={[FW - 0.03, FD + FT - 0.03, 0.075]} tones={ISO.dark} />
-    <Box a={[0, 0, 0.075]} b={[FW, FD, FH]} tones={ISO.plastic} />
-    <IsoCavity id="kabin" a={[0.035, 0.04, 0.1]} b={[FW - 0.035, FD, FS - 0.04]} u={U} o={O} tones={ISO.plastic}><Inside gauge={gauge} /></IsoCavity>
-    <Box a={[0, FD, FS]} b={[FW, FD + FT, FH - 0.01]} tones={ISO.plastic} />
-    <Box a={[FW - 0.085, FD + FT, FS + 0.05]} b={[FW - 0.06, FD + FT + 0.03, FS + 0.22]} tones={ISO.metal} />
-    <Door deg={deg} />
-  </g>
+  // B106 g also inside one object: its parts go through isoOrder (the main door, BELOW the freezer door, comes first, or its top face lies over the freezer door)
+  <Ordered things={[
+    { id: "alas", a: [0.03, 0.03, 0], b: [FW - 0.03, FD + FT - 0.03, 0.075], node: <Box a={[0.03, 0.03, 0]} b={[FW - 0.03, FD + FT - 0.03, 0.075]} tones={ISO.dark} /> },
+    { id: "badan", a: [0, 0, 0.075], b: [FW, FD, FH], node: <>
+      <Box a={[0, 0, 0.075]} b={[FW, FD, FH]} tones={ISO.plastic} />
+      <IsoCavity id="kabin" a={[0.035, 0.04, 0.1]} b={[FW - 0.035, FD, FS - 0.04]} u={U} o={O} tones={ISO.plastic}><Inside gauge={gauge} /></IsoCavity>
+    </> },
+    { id: "pintu-freezer", a: [0, FD, FS], b: [FW, FD + FT, FH - 0.01], node: <Box a={[0, FD, FS]} b={[FW, FD + FT, FH - 0.01]} tones={ISO.plastic} /> },
+    { id: "gagang-freezer", a: [FW - 0.085, FD + FT, FS + 0.05], b: [FW - 0.06, FD + FT + 0.03, FS + 0.22], node: <Box a={[FW - 0.085, FD + FT, FS + 0.05]} b={[FW - 0.06, FD + FT + 0.03, FS + 0.22]} tones={ISO.metal} /> },
+    { id: "pintu", a: [-FT, FD, 0.075], b: [FW, FD + FT + FW, FS - 0.015], node: <Door deg={deg} /> },
+  ]} />
 );
 
 /** Cold air spills out of the open door and rolls over the floor (loops on `tt`). */

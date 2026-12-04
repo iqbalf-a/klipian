@@ -43,7 +43,7 @@ export function makePlan(story: StoryT) {
   // the camera: world px of the strip (a place's own frame + its PLACE offset). Inside a place every key is a re-framing of 0.8 to 1.6 s; between places a 0.5 s whip
   const f = (pl: keyof typeof PLACE, x: number, y: number, zoom: number) => [PLACE[pl] + x, y, zoom] as const;
   const FOCUS = {
-    hook: f("dapur", 500, 980, 0.85), wide: f("dapur", 860, 900, 0.5), open: f("dapur", 420, 930, 0.95),
+    hook: f("dapur", 550, 980, 0.85), wide: f("dapur", 860, 900, 0.5), open: f("dapur", 420, 930, 0.95),
     cut: f("penampang", 560, 980, 0.8), cutTop: f("penampang", 470, 640, 1.1), cutLow: f("penampang", 640, 950, 0.95),
     meterWide: f("meteran", 700, 900, 0.6), meter: f("meteran", 760, 760, 1.15),
     back: f("belakang", 560, 1450, 0.72), room: f("belakang", 1250, 1250, 0.55),
@@ -66,13 +66,10 @@ export function makePlan(story: StoryT) {
     ...["udara", "kompresor", "listrik", "ac", "belakang", "tutup"].map((id) => ({ id, kicker: { udara: "udara masuk", kompresor: "mesin kulkas", listrik: "tagihan listrik", ac: "ide nekat", belakang: "ke mana panasnya", tutup: "jadi" }[id] as string, headline: story.beats[idx(id)].text })),
   ].map((x) => ({ ...x, ...beat(x.id) }));
 
-  /** the door angle in degrees: ajar at frame 0, swung open, shut on the word "tutup", and ajar again as the loop comes home */
-  const door = (t: number): number => {
-    const open = 62 + (DOOR_MAX - 62) * ramp(t, 0.3, 1.6);
-    const shut = 1 - ramp(t, m.closeAt, m.closeAt + 0.55);
-    const again = ramp(t, outro, total);
-    return t < m.closeAt ? open : t < outro ? open * shut : 62 * again;
-  };
+  /** the door angle in degrees */
+  // B106 j: shut at frame 0, it swings open on "terbuka" (the word starts at 0.58 s), shuts on "tutup" and STAYS shut to the last frame, so the loop's
+  // seam is a shut door (never shut for one frame and open again)
+  const door = (t: number): number => DOOR_MAX * ramp(t, 0.5, 1.3) * (1 - ramp(t, m.closeAt, m.closeAt + 0.45));
   const state = (t: number) => {
     const opened = Math.min(1, door(t) / 40);
     return {
@@ -97,4 +94,4 @@ export function makePlan(story: StoryT) {
 }
 
 /** The hero's box at time t, in the 1080 px frame (x, y, w, h). klipian's report measures its share of the width (B44: 70 to 80 % at frame 0). */
-export const HERO_BOX_AT = (_t: number) => ({ x: 540, y: 955, w: 652, h: 1092 });   // the fridge with its door ajar at the hook camera (500, 980, 0.85)
+export const HERO_BOX_AT = (_t: number) => ({ x: 540, y: 953, w: 565, h: 1092 });   // the shut fridge at the hook camera (550, 980, 0.85)

@@ -18,7 +18,7 @@ export function sfx(story: StoryT): SfxEvent[] {
     ev.push({ t: tt, name, vol: 1, why, ...extra });
   };
   // the hook: the gasket lets go, the cold spills out, the set comes in
-  add(0.3, "velcro-rip", "the door gasket lets go", { vol: 0.7 });
+  add(0.5, "velcro-rip", "the door gasket lets go on \"terbuka\"", { vol: 0.7 });
   add(0.15, "woodblock-hi", "the hook headline lands", { vol: 0.7 });
   add(0.9, "steam-hiss", "cold air spills out of the door", { vol: 0.5 });
   add(m.reveal + 0.1, "zip", "the camera pulls back into the kitchen", { vol: 0.7 });
@@ -66,6 +66,5 @@ export function sfx(story: StoryT): SfxEvent[] {
   add(P.wordAt("tutup", "gerah"), "steam-hiss", "gerah", { vol: 0.4 });
   add(P.wordAt("tutup", "boros"), "can-tap", "boros", { vol: 0.4 });
   add(m.closeAt + 0.3, "stomp", "the door shuts", { vol: 0.9 });
-  add(m.outro + 0.05, "velcro-rip", "the loop: the door lets go again", { vol: 0.5 });
   return ev;
 }
