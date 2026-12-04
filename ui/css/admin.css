@@ -8,7 +8,7 @@
 .admin-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .admin-row > label { width: 150px; flex: none; color: var(--text-muted); }
 .adm input[type="password"], .adm input[type="time"], .adm input[type="text"], .adm input[type="number"], .adm select {
-  font: inherit; color: var(--text); background: var(--bg-0); border: 1px solid var(--glass-border); border-radius: var(--r-ctl); padding: 5px 8px; min-width: 0;
+  font: inherit; color: var(--text); background-color: var(--bg-0); border: 1px solid var(--glass-border); border-radius: var(--r-ctl); padding: 5px 8px; min-width: 0;
 }
 .adm input[type="password"] { flex: 1; min-width: 180px; }
 .admin-note { margin: 0; font-size: var(--t-12); color: var(--text-muted); }
@@ -18,7 +18,7 @@
 @media (max-width: 560px) { .admin-row > label { width: 100%; } }
 .adm input[type="number"] { width: 70px; }
 .adm .admin-inline { width: auto; }
-.adm select { min-width: 120px; }
+.adm select { min-width: 120px; padding-right: 28px; }   /* room for the chevron (brand.css) */
 
 /* The page is a fixed frame (header, menu + panel, footer): only the panel scrolls, so Save and Discard are always in view. */
 .adm { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }

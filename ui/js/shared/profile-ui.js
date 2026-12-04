@@ -46,7 +46,7 @@
 
   async function load() {
     try {
-      const d = await (await fetch("/api/profiles")).json();
+      const d = await (window.klipianProfiles || fetch("/api/profiles").then((r) => r.json()));   // topbar.js's request, when it made one
       meta = isGuest ? d.guest : d.profile.find((p) => p.id === PROFILE) || null;
     } catch { /* no server: the chip shows the id */ }
     draw();

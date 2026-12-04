@@ -142,12 +142,13 @@ def main(argv: list[str] | None = None) -> None:
     if a[:1] == ["--unbundle"]:
         print(unbundle(Path(a[1]).read_text(encoding="utf-8"), Path(a[2])))
         return
-    if "--gemini" in a:
-        a = [x for x in a if x != "--gemini"]
+    gemini, chatgpt = "--gemini" in a, "--chatgpt" in a
+    a = [x for x in a if x not in ("--gemini", "--chatgpt")]
+    if bad := [x for x in a if x.startswith("-")]:   # a mistyped flag once became the zip's name (a 1 MB file called "--chatgpt")
+        sys.exit(f"unknown option {bad[0]}: use [out.zip] [--chatgpt | --gemini] or --unbundle <file> <dir>")
+    if gemini:
         print(build_gemini(Path(a[0] if a else "klipian-create-gemini.zip")))
         return
-    chatgpt = "--chatgpt" in a
-    a = [x for x in a if x != "--chatgpt"]
     out = Path(a[0] if a else "klipian-create-chatgpt.zip" if chatgpt else "klipian-create-claude.zip")
     print(f"{build(out, chatgpt)}  ({out.stat().st_size // 1024} KB)")
 

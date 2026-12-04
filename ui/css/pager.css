@@ -85,7 +85,12 @@
 }
 main.bulk-open { padding-bottom: 96px; }
 /* View + Detail side by side in a row; the View player sized to the video (Shorts are tall). */
-.ws-row-btns { display: inline-flex; gap: 6px; }
+.ws-row-btns { display: inline-flex; align-items: center; gap: 6px; }
+.ws-when { display: flex; flex-direction: column; gap: 4px; }   /* date over time: one column, the row is as tall as its thumbnail anyway */
+/* View over Detail, the delete cross beside them: the narrow actions column leaves its width to Title / hook */
+#clipTable .ws-row-btns { display: grid; grid-template-columns: auto auto; gap: 4px 6px; justify-items: stretch; }
+#clipTable .ws-row-btns .btn { grid-column: 1; }
+#clipTable .ws-row-btns .delete-btn { grid-column: 2; grid-row: 1 / span 2; }
 .ws-video-dialog { width: auto; max-width: min(92vw, 720px); }
 .ws-video-dialog video { display: block; max-height: 78vh; max-width: 100%; margin: 0 auto; border-radius: var(--r-s); background: #000; }
 .ws-bulk[hidden] { display: none; }
@@ -113,7 +118,7 @@ main.bulk-open { padding-bottom: 96px; }
 select.ws-input, .pager-size select, .ws-bulk select {
   -webkit-appearance: none; appearance: none;
   padding-left: 10px; padding-right: 28px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a0a0aa' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: var(--chevron);   /* brand.css */
   background-repeat: no-repeat;
   background-position: right 10px center;
 }
@@ -325,3 +330,15 @@ dialog.confirm-dlg:has(.bulk-plan) { width: min(560px, calc(100vw - 32px)); }
 .ws-upchip[data-state="none"] { color: var(--text-faint); border-color: transparent; background: transparent; }
 .ws-upchip[data-state="none"]:hover, .ws-upchip[data-state="none"]:focus-visible { border-color: var(--glass-border); color: var(--text-muted); }
 .ws-upfilter { width: auto; }
+
+/* /library tabs (moved here from the generated workspace.css, where a Tailwind rebuild would drop them): compact bordered buttons, the open one marked like the Motion sidebar */
+.ws-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.ws-tabs .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.ws-panel[hidden] { display: none; }
+
+/* Sources: the video name gets the room (all names start with the channel, the part that tells them apart comes later);
+   Delete keeps its own size instead of stretching across the 112px column that "Download again" needs. */
+@media (min-width: 901px) {
+  .ws-row.sources { grid-template-columns: 24px minmax(200px, 3fr) 76px 64px 64px 96px minmax(0, 1fr) minmax(0, 1fr) 112px; }
+}
+.ws-row.sources > .btn { justify-self: end; }

@@ -122,6 +122,12 @@
    disabled: opacity .4, not-allowed. */
 /* A bare control takes the page's font, not the browser's 13.33px; every class rule still wins. */
 button, input, select, textarea { font: inherit; }
+:root { --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a0a0aa' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+/* the compact select on pages without pager.css (Autopilot, Admin); pager.css has the same for the Library selects */
+.ap select, .ap-rerun select, .adm select {
+  -webkit-appearance: none; appearance: none;
+  background-image: var(--chevron); background-repeat: no-repeat; background-position: right 10px center;
+}
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;

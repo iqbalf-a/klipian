@@ -129,10 +129,10 @@ function draftRowHTML(d) {
         <div class="ws-fileline"><button class="btn sm" type="button" data-draft-choose>Choose video…</button>
           <span class="data" data-draft-file>${d.file ? escapeHTML(d.file) : "no video file (for a clip klipian did not render)"}</span></div></td>
       <td class="${td}"><select class="ws-input" data-draft-field="platform">${opt(PLATFORM, d.platform)}</select></td>
-      <td class="${td}"><input class="ws-input" type="date" data-draft-field="date" value="${escapeHTML(d.date)}"></td>
-      <td class="${td}"><input class="ws-input" type="time" data-draft-field="time" value="${escapeHTML(d.time)}"></td>
+      <td class="${td}"><div class="ws-when"><input class="ws-input" type="date" data-draft-field="date" value="${escapeHTML(d.date)}" aria-label="Upload date">
+        <input class="ws-input" type="time" data-draft-field="time" value="${escapeHTML(d.time)}" aria-label="Upload time"></div></td>
       <td class="${td}"><span class="data ws-created">not saved yet</span></td>
-      <td class="${td}" colspan="2">
+      <td class="${td}">
         <span class="ws-draft-actions">
           <button class="btn main" type="button" data-draft-save>Save</button>
           <button class="btn" type="button" data-draft-cancel>Cancel</button>
@@ -187,11 +187,9 @@ function row(c) {
       <td class="${td}"><div class="ws-titlecell">${c.thumbUrl ? `<img class="ws-rowthumb" src="${escapeHTML(c.thumbUrl + "&w=72")}" width="36" height="64" alt="Thumbnail: ${who}" loading="lazy">` : ""}<div class="ws-titletext">${f("title")}${goneTagHTML(c)}${fileLineHTML(c)}${c.thumbError ? `<span class="ws-cutnote" title="${escapeHTML(c.thumbError)}">no thumbnail: ${escapeHTML(c.thumbError.slice(0, 50))}</span>` : ""}${c.thumbCut ? `<span class="ws-cutnote" title="The thumbnail text is a shortened title or hook: open Detail and check it">text cut: check</span>` : ""}</div></div></td>
       <td class="${td}"><select class="ws-input" data-field="platform" aria-label="Platform: ${who}">${opt(PLATFORM, c.platform || "YouTube + TikTok")}</select>
         <div class="ws-upchips" role="group" aria-label="Status upload: ${who}">${upChipsHTML(c)}</div></td>
-      <td class="${td}">${f("date", "date")}</td>
-      <td class="${td}">${f("time", "time")}</td>
+      <td class="${td}"><div class="ws-when">${f("date", "date")}${f("time", "time")}</div></td>
       <td class="${td}"><span class="data ws-created" title="${escapeHTML(timeAgo(c.createdAt || c.at))}">${fmtCreated(c.createdAt || c.at)}</span></td>
-      <td class="${td}"><span class="ws-row-btns">${c.fileUrl ? `<button class="btn sm" data-action="view" type="button" title="Play this clip's video">View</button>` : ""}<button class="btn sm" data-action="detail" type="button">Detail</button></span></td>
-      <td class="${td}"><button class="delete-btn" data-action="delete" type="button" title="Delete this clip">✕</button></td>
+      <td class="${td}"><span class="ws-row-btns">${c.fileUrl ? `<button class="btn sm" data-action="view" type="button" title="Play this clip's video">View</button>` : ""}<button class="btn sm" data-action="detail" type="button">Detail</button><button class="delete-btn" data-action="delete" type="button" title="Delete this clip">✕</button></span></td>
     </tr>`;
 }
 
@@ -211,7 +209,7 @@ function drawClips() {
   queueMicrotask(updateBulkBar);
   if (!CLIPS.length) {
     clipPager.slice([]);
-    body.innerHTML = draftHTML + (DRAFT ? "" : `<tr><td colspan="9" class="empty">
+    body.innerHTML = draftHTML + (DRAFT ? "" : `<tr><td colspan="7" class="empty">
       No clips yet. Click "+ New clip" to start tracking your upload schedule.
     </td></tr>`);
     return;
@@ -222,7 +220,7 @@ function drawClips() {
   if (match) { match.hidden = !q; match.textContent = `${shown.length} of ${CLIPS.length} match`; }
   if (q && !shown.length) {
     clipPager.slice([]);
-    body.innerHTML = draftHTML + `<tr><td colspan="9" class="empty">No clip matches “${escapeHTML(q)}”.
+    body.innerHTML = draftHTML + `<tr><td colspan="7" class="empty">No clip matches “${escapeHTML(q)}”.
       <button class="btn sm" type="button" data-clear-search>Clear search</button></td></tr>`;
     return;
   }

@@ -8,13 +8,13 @@
      from the Google Fonts CDN -- see ui/css/fonts.css for why. Loaded
      BEFORE the other stylesheets so the faces are declared by the time
      anything asks for them. -->
-<link rel="stylesheet" href="/ui/css/fonts.css?v=1790703163808">
-<link rel="stylesheet" href="/ui/css/tokens.css?v=1790703163808">
-<link rel="stylesheet" href="/ui/css/brand.css?v=1790703163808">
-<link rel="stylesheet" href="/ui/css/app.css?v=1790703163808">
-<link rel="stylesheet" href="/ui/css/pager.css?v=1790703163808">
-<link rel="stylesheet" href="/ui/css/profiles.css?v=1790703163808">
-<link rel="stylesheet" href="/ui/css/ytdl.css?v=1790703163808">
+<link rel="stylesheet" href="/ui/css/fonts.css">
+<link rel="stylesheet" href="/ui/css/tokens.css">
+<link rel="stylesheet" href="/ui/css/brand.css">
+<link rel="stylesheet" href="/ui/css/app.css">
+<link rel="stylesheet" href="/ui/css/pager.css">
+<link rel="stylesheet" href="/ui/css/profiles.css">
+<link rel="stylesheet" href="/ui/css/ytdl.css">
 <script src="/ui/js/shared/desktop-gate.js"></script>
 </head>
 <body>
@@ -81,7 +81,6 @@
        render only changes the next one. -->
   <section class="home" id="home">
     <div class="prepare-body">
-      <p class="eyebrow">Home</p>
       <h1 class="home-title" id="homeTitle">Start a new clip</h1>
       <p class="home-sub" id="homeSub">Clips are built from the transcript: pick a range on the timeline,
         set the framing, fix the captions, then render.</p>
@@ -91,8 +90,8 @@
            dead end above the real starting point. -->
       <section class="recent" hidden>
         <div class="recent-head">
-          <p class="eyebrow">Continue working</p>
-          <button class="btn main new-project-btn" type="button">+ New Project</button>
+          <p class="eyebrow">Most recent first</p>
+          <button class="btn main new-project-btn" type="button">+ New project</button>
         </div>
         <div class="project-grid" id="projectList"></div>
       </section>
@@ -102,8 +101,8 @@
            project history). -->
       <div class="home-empty" id="homeEmpty" hidden>
         <p>No projects yet.</p>
-        <ol class="home-steps"><li>Press <b>+ New Project</b>.</li><li>Add a video on the Assets screen (from this profile's Sources or YouTube).</li><li>Analyze it, pick the clips, then Render. Finished clips appear in <a href="/library">Library</a>.</li></ol>
-        <button class="btn main large new-project-btn" type="button">+ New Project</button>
+        <ol class="home-steps"><li>Press <b>+ New project</b>.</li><li>Add a video on the Assets screen (from this profile's Sources or YouTube).</li><li>Analyze it, pick the clips, then Render. Finished clips appear in <a href="/library">Library</a>.</li></ol>
+        <button class="btn main large new-project-btn" type="button">+ New project</button>
       </div>
     </div>
   </section>
@@ -1303,42 +1302,42 @@
 
 <!-- Shared with /workspace (theme, clock, "?" popover) -- loaded first so
      the theme is applied before the editor's own scripts start drawing. -->
-<script src="/ui/js/shared/profile.js?v=1790703163808"></script>
-<script src="/ui/js/shared/format.js?v=1790703163808"></script>
-<script src="/ui/js/shared/topbar.js?v=1790703163808"></script>
-<script src="/ui/js/shared/clipboard.js?v=1790703163808"></script>
-<script src="/ui/js/shared/pager.js?v=1790703163808"></script>
-<script src="/ui/js/shared/armed.js?v=1790703163808"></script>
-<script src="/ui/js/shared/notify.js?v=1790703163808"></script>
-<script src="/ui/js/shared/hashtags.js?v=1790703163808"></script>
-<script src="/ui/js/shared/captionplan.js?v=1790703163808"></script>
-<script src="/ui/js/shared/ytdl.js?v=1790703163808"></script>
-<script src="/ui/js/shared/version.js?v=1790703163808"></script>
-<script src="/ui/js/shared/profile-ui.js?v=1790703163808"></script>
-<script src="/ui/js/editor/renderlabels.js?v=1790703163808"></script>
-<script src="/ui/js/editor/app.js?v=1790703163808"></script>
-<script src="/ui/js/editor/timefield.js?v=1790703163808"></script>
-<script src="/ui/js/editor/importstore.js?v=1790703163808"></script>
-<script src="/ui/js/editor/assets.js?v=1790703163808"></script>
-<script src="/ui/js/editor/interactions.js?v=1790703163808"></script>
-<script src="/ui/js/editor/framing.js?v=1790703163808"></script>
-<script src="/ui/js/editor/analysis.js?v=1790703163808"></script>
-<script src="/ui/js/editor/player.js?v=1790703163808"></script>
-<script src="/ui/js/editor/gemini.js?v=1790703163808"></script>
-<script src="/ui/js/editor/roundtrip.js?v=1790703163808"></script>
-<script src="/ui/js/editor/ytparts.js?v=1790703163808"></script>
-<script src="/ui/js/editor/cues.js?v=1790703163808"></script>
-<script src="/ui/js/editor/history.js?v=1790703163808"></script>
-<script src="/ui/js/editor/timeline.js?v=1790703163808"></script>
-<script src="/ui/js/editor/captions.js?v=1790703163808"></script>
-<script src="/ui/js/editor/result.js?v=1790703163808"></script>
-<script src="/ui/js/editor/postreply.js?v=1790703163808"></script>
-<script src="/ui/js/editor/post.js?v=1790703163808"></script>
-<script src="/ui/js/editor/angleintro.js?v=1790703163808"></script>
-<script src="/ui/js/editor/angle.js?v=1790703163808"></script>
-<script src="/ui/js/editor/compose.js?v=1790703163808"></script>
-<script src="/ui/js/editor/projects.js?v=1790703163808"></script>
-<script src="/ui/js/editor/bulk.js?v=1790703163808"></script>
+<script src="/ui/js/shared/profile.js"></script>
+<script src="/ui/js/shared/format.js"></script>
+<script src="/ui/js/shared/topbar.js"></script>
+<script src="/ui/js/shared/clipboard.js"></script>
+<script src="/ui/js/shared/pager.js"></script>
+<script src="/ui/js/shared/armed.js"></script>
+<script src="/ui/js/shared/notify.js"></script>
+<script src="/ui/js/shared/hashtags.js"></script>
+<script src="/ui/js/shared/captionplan.js"></script>
+<script src="/ui/js/shared/ytdl.js"></script>
+<script src="/ui/js/shared/version.js"></script>
+<script src="/ui/js/shared/profile-ui.js"></script>
+<script src="/ui/js/editor/renderlabels.js"></script>
+<script src="/ui/js/editor/app.js"></script>
+<script src="/ui/js/editor/timefield.js"></script>
+<script src="/ui/js/editor/importstore.js"></script>
+<script src="/ui/js/editor/assets.js"></script>
+<script src="/ui/js/editor/interactions.js"></script>
+<script src="/ui/js/editor/framing.js"></script>
+<script src="/ui/js/editor/analysis.js"></script>
+<script src="/ui/js/editor/player.js"></script>
+<script src="/ui/js/editor/gemini.js"></script>
+<script src="/ui/js/editor/roundtrip.js"></script>
+<script src="/ui/js/editor/ytparts.js"></script>
+<script src="/ui/js/editor/cues.js"></script>
+<script src="/ui/js/editor/history.js"></script>
+<script src="/ui/js/editor/timeline.js"></script>
+<script src="/ui/js/editor/captions.js"></script>
+<script src="/ui/js/editor/result.js"></script>
+<script src="/ui/js/editor/postreply.js"></script>
+<script src="/ui/js/editor/post.js"></script>
+<script src="/ui/js/editor/angleintro.js"></script>
+<script src="/ui/js/editor/angle.js"></script>
+<script src="/ui/js/editor/compose.js"></script>
+<script src="/ui/js/editor/projects.js"></script>
+<script src="/ui/js/editor/bulk.js"></script>
 <!-- The explanation behind a cue chip's (i): one floating box (cues.js). -->
 <div class="cue-tip" id="cueTip" role="tooltip" hidden></div>
 </body>

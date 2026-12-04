@@ -153,7 +153,8 @@ setInterval(updateTopClock, 30000);
   let id = null;
   try { id = sessionStorage.getItem("klipian:profile"); } catch { /* no storage */ }
   if (!id) return;
-  fetch("/api/profiles").then((r) => r.json()).then((j) => {
+  // kept on window: profile-ui.js needs the same list on load, one request serves both
+  (window.klipianProfiles = fetch("/api/profiles").then((r) => r.json())).then((j) => {
     const mine = (j.profile || []).find((p) => p.id === id);
     draw(mine && mine.focus === "motion" ? "motion" : "edit");
   }).catch(() => { /* the default order stays */ });

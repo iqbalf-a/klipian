@@ -873,11 +873,11 @@ function updateHomeView() {
   $("#homeEmpty")?.toggleAttribute("hidden", homeHasProjects);
   const title = $("#homeTitle");
   const sub = $("#homeSub");
-  if (title) title.textContent = homeHasProjects ? "Continue where you left off" : "Start a new clip";
+  if (title) title.textContent = homeHasProjects ? "Projects" : "Start a new clip";
   if (sub) {
-    sub.textContent = homeHasProjects
-      ? "Pick up an existing project, or start something new."
-      : "Start a project, add a video, then pick clips from the transcript.";
+    // with projects the cards and "+ New project" already say it: no second sentence
+    sub.hidden = homeHasProjects;
+    sub.textContent = "Start a project, add a video, then pick clips from the transcript.";
   }
 }
 
@@ -980,6 +980,8 @@ async function renderProjects() {
   container.innerHTML = items.map((p, i) => {
     const missing = lacks(p);
     const empty = !p.video;
+    // the cover can come from another of the project's videos (thumbVideo): one that left sources/ would only 404
+    const noCover = !!(p.thumbVideo && available && !available.has(p.thumbVideo));
     const name = p.name || p.video;
     // div, NOT a button: the card contains the rename and delete icons, and a
     // button inside a button is invalid HTML -- the browser pulls it out of
@@ -988,7 +990,7 @@ async function renderProjects() {
     <div class="project-card${missing ? " missing" : ""}" data-project="${escapeHTML(p.id)}"
          data-video="${escapeHTML(p.video)}"
          role="button" tabindex="0"${missing ? ' aria-disabled="true"' : ""}>
-      ${missing || empty
+      ${missing || empty || noCover
         ? '<span class="project-thumb empty"></span>'
         : `<img class="project-thumb loading" alt="" width="90" height="160" loading="lazy" src="${coverUrl(p)}">`}
       ${i === lastIdx ? '<span class="last-opened">last opened</span>' : ""}

@@ -8,10 +8,11 @@
 .ap-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .ap-row > label { width: 150px; flex: none; color: var(--text-muted); font-size: var(--t-13); }
 .ap select, .ap textarea, .ap input[type="text"] {
-  font: inherit; font-size: var(--t-13); color: var(--text); background: var(--bg-0, var(--bg-1)); border: 1px solid var(--glass-border);
+  font: inherit; font-size: var(--t-13); color: var(--text); background-color: var(--bg-0, var(--bg-1)); border: 1px solid var(--glass-border);
   border-radius: var(--r-ctl); padding: 6px 8px; min-width: 0; box-sizing: border-box;
 }
 .ap textarea { width: 100%; resize: vertical; }
+.ap select { padding-right: 28px; }   /* room for the chevron (brand.css) */
 .ap-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ap-checks:empty { display: none; }
 .ap-check { display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px; font-size: var(--t-13); }
@@ -63,6 +64,6 @@
 .ap-count { color: var(--text-faint); font-variant-numeric: tabular-nums; margin-left: 2px; }
 .ap-rerun { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
 .ap-rerun .ap-row > label { width: 50px; flex: none; color: var(--text-muted); font-size: var(--t-13); }
-.ap-rerun select { font: inherit; font-size: var(--t-13); color: var(--text); background: var(--bg-0, var(--bg-1)); border: 1px solid var(--glass-border); border-radius: var(--r-ctl); padding: 6px 8px; min-width: 0; max-width: 100%; }
+.ap-rerun select { font: inherit; font-size: var(--t-13); color: var(--text); background-color: var(--bg-0, var(--bg-1)); border: 1px solid var(--glass-border); border-radius: var(--r-ctl); padding: 6px 28px 6px 8px; min-width: 0; max-width: 100%; }
 @media (max-width: 560px) { .ap-row > label { width: 100%; } .ap { padding: 16px 12px 40px; } }
 @media (max-width: 480px) { .ap-detail.faint { display: none; } .ap-bar { min-width: 80px; } }

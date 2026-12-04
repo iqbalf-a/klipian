@@ -1073,8 +1073,10 @@ h1, h2, h3 {
 
 /* The video is unreachable by the server, so this project can't actually
    be continued. Dimmed and the cover is desaturated -- the card remains
-   so it can still be deleted. */
-.project-card.missing { opacity: .5; cursor: not-allowed; }
+   so it can still be deleted. Only the picture and the name are dimmed: the reason
+   ("video not in sources/") is what the card is there to say, so it keeps full contrast. */
+.project-card.missing { cursor: not-allowed; }
+.project-card.missing :is(.project-thumb, .project-name, .project-created) { opacity: .5; }
 .project-card.missing .project-thumb { filter: grayscale(1); }
 /* Cover for a video that doesn't exist. An empty field, not an <img> that
    will certainly 404 -- a request that's guaranteed to fail doesn't need
@@ -1114,7 +1116,7 @@ h1, h2, h3 {
 }
 @keyframes thumb-shimmer { to { background-position: -220% 0; } }
 .project-card.missing:hover { transform: none; background: var(--glass); }
-.project-card.missing .project-meta { color: var(--danger); }
+.project-card.missing .project-meta { color: color-mix(in oklab, var(--danger) 85%, var(--text)); }   /* plain --danger sat at 4.5:1 on the light card */
 
 .project-card .delete-icon:hover { background: var(--danger); }
 

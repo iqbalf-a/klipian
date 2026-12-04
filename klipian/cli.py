@@ -510,26 +510,6 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 
 # --------------------------------------------------------------------------
-# command: run (coming later)
-# --------------------------------------------------------------------------
-
-def cmd_run(args: argparse.Namespace) -> int:
-    print(
-        "\nThe full pipeline isn't available yet.\n\n"
-        "What already works (stage 1):\n"
-        "  klipian info <video>        -- read metadata\n"
-        "  klipian transcribe <video>  -- word-level transcript + cache\n\n"
-        "Coming next:\n"
-        "  stage 2  AI clip selection (--dry-run)\n"
-        "  stage 3  captions + blur layout, first clip working\n"
-        "  stage 4  split layout\n"
-        "  stage 5  track layout\n",
-        file=sys.stderr,
-    )
-    return 2
-
-
-# --------------------------------------------------------------------------
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
@@ -640,10 +620,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     from . import selftest
     selftest.add_parser(sub)
-
-    s_run = sub.add_parser("run", parents=[common],
-                           help="full pipeline (not available yet)")
-    s_run.set_defaults(func=cmd_run)
 
     return p
 
