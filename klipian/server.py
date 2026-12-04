@@ -198,6 +198,25 @@ def _thumbnail(video: Path, seconds: float, crop: dict, width: int,
     return dest
 
 
+def _small_jpg(src: Path, width: int) -> Path:
+    """A `width`-wide copy of a JPG in cache/ (the Library rows show a 1080x1920 render thumbnail at 36 px).
+    The original when the copy can't be made."""
+    from .ffmpeg_tools import _require
+    dest = CACHE_DIR / "small" / safe_dirname(src.parent.name) / f"{safe_dirname(src.stem)}-{_fingerprint(src)[:10]}-{width}.jpg"
+    if dest.exists():
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(f"{dest.stem}.{uuid.uuid4().hex[:8]}.tmp.jpg")   # same atomic write as _thumbnail
+    try:
+        ffmpeg_tools.run([_require("ffmpeg"), "-y", "-loglevel", "error", "-i", str(src),
+                          "-vf", f"scale={width}:-2", "-q:v", "4", str(tmp)], desc="shrinking a thumbnail", timeout=30)
+        tmp.replace(dest)
+    except (RuntimeError, OSError):
+        tmp.unlink(missing_ok=True)
+        return src
+    return dest
+
+
 def _transcript_for(name: str) -> Transcript | None:
     """The transcript for a video by file name (Cache.find_transcript), for
     the endpoints that work from what the page knows: a name, not a path."""
@@ -804,6 +823,11 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
             return self._send_json({"error": f"not found: {path}"}, 404)
 
         mime = mimetypes.guess_type(str(file))[0] or "application/octet-stream"
+        # ?w=<px> on a JPG in out/: a small copy (Library rows); ?v=<mtime> names the version, so it may be cached
+        q = parse_qs(urlparse(self.path).query)
+        w = (q.get("w") or [""])[0]
+        if w.isdigit() and 16 <= int(w) <= 480 and file.suffix.lower() == ".jpg" and parts[:2] == ["workspace", "out"]:
+            return self._send_file(_small_jpg(file, int(w)), mime, "max-age=31536000, immutable" if q.get("v") else "no-store")
         return self._send_file(file, mime)
 
     GET_ROUTES = {
@@ -860,7 +884,7 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         "/api/video-check": _get_video_check,
     }
 
-    def _send_file(self, file: Path, mime: str) -> None:
+    def _send_file(self, file: Path, mime: str, cache: str = "no-store") -> None:
         """Send files in chunks, respecting Range headers.
 
         Previously the entire file was loaded into memory first -- a 2 GB
@@ -897,7 +921,7 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(end - start + 1))
         self.send_header("Accept-Ranges", "bytes")
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", cache)
         if status == 206:
             self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
         self.end_headers()

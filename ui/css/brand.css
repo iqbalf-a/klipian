@@ -150,6 +150,7 @@ button, input, select, textarea { font: inherit; }
 
 .btn.sm { padding: 2px 8px; font-size: var(--t-11); line-height: 16px; color: var(--text-muted); }
 .btn.sm:hover { color: var(--text); }
+.btn.sm.main, .btn.sm.main:hover { color: var(--accent-text); }   /* .sm comes after .main: without this a small main button gets muted text on the accent */
 
 .btn.quiet { background: none; border-color: transparent; color: var(--text-faint); }
 .btn.quiet:hover { color: var(--text); background: var(--glass); }
