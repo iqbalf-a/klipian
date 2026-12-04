@@ -26,7 +26,7 @@ const fmtDuration = (d) => (isFinite(d) ? timeRange(d) : "duration unreadable");
    (projects.js) and switching videos (setActiveAsset, assets.js). */
 function updateTopbarFile(name, durationSeconds) {
   if (typeof fitTimeFields === "function") fitTimeFields(durationSeconds);
-  if ($("#fileName")) $("#fileName").textContent = name || "";
+  if ($("#fileName")) $("#fileName").textContent = $("#fileName").title = name || "";
   if ($("#fileDuration")) {
     $("#fileDuration").textContent = Number.isFinite(durationSeconds) ? fmtDuration(durationSeconds) : "";
   }

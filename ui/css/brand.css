@@ -81,6 +81,7 @@
   border: 1px solid transparent;
   border-radius: var(--r-s);
   padding: 6px 12px;
+  white-space: nowrap;                /* "Cut Clips" and "Create Motion" broke over 2 lines beside the editor's file name */
   cursor: pointer;
   transition: color var(--fast), background var(--fast), border-color var(--fast);
 }
@@ -241,7 +242,6 @@ button, input, select, textarea { font: inherit; }
   header:has(> .area-switch) > .area-switch, .topbar > .area-switch {
     order: 10; flex: 1 1 100%; margin-left: 0; overflow-x: auto; justify-content: flex-start;
   }
-  .area-switch a { white-space: nowrap; }
 }
 
 /* Every page: one visible focus ring, and a pointer on everything that can be clicked. */

@@ -32,7 +32,7 @@ async function startAnalysis({ force = false, ranges = null } = {}) {
   const name = chosenSource ? chosenSource.name : d.file;
 
   $("#analysisNote").textContent = name;
-  $("#fileName").textContent = name;
+  $("#fileName").textContent = $("#fileName").title = name;
   $("#error").hidden = true;
   $("#exportPanel").dataset.ready = "false";
   if (typeof invalidateBrief === "function") invalidateBrief();   // a new transcript is coming

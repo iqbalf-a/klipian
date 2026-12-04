@@ -109,6 +109,7 @@ h1, h2, h3 {
      ABOVE the sticky .work-head of each screen (z-index 30), or the "?" panel
      and the profile menu get covered where they overlap that header. */
   position: relative; z-index: 40;
+  min-width: 0;                     /* a grid row: without it the one-line file name widened the whole page instead of getting its ellipsis */
 }
 /* Save + its status moved INTO the project (.side-foot, sidebar) -- see
    that rule further down. Save acts on ONE project; the topbar is
@@ -116,9 +117,10 @@ h1, h2, h3 {
    project-scoped control never belonged there. .tabs/.tab (the area
    switch's pill styling) moved to brand.css, which /workspace also
    loads and app.css doesn't reach. */
-.file { display: flex; align-items: center; gap: var(--s3); color: var(--text-muted); }
-.file .name { font-size: var(--t-13); font-weight: 550; color: var(--text); }
-.file .data { color: var(--text-faint); }
+.file { display: flex; align-items: center; gap: var(--s3); color: var(--text-muted); min-width: 0; }
+/* one line: a long video name wrapped to 4 lines at 1024 and was cut off above the topbar; the full name is in its title */
+.file .name { font-size: var(--t-13); font-weight: 550; color: var(--text); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file .data { color: var(--text-faint); flex: none; }
 
 /* ═══════════════════════════════════════════════ stage */
 
@@ -538,7 +540,7 @@ h1, h2, h3 {
   display: grid; place-items: center;
   border-radius: 50%;
   border: 0;
-  background: var(--accent); color: #0A0B0E;
+  background: var(--accent); color: var(--accent-text);
   font-size: var(--t-14); line-height: 1;
   cursor: pointer;
   box-shadow: 0 0 22px -8px var(--accent-glow);
@@ -657,7 +659,7 @@ h1, h2, h3 {
 .crop .tag {
   position: absolute; top: -26px; left: -1px;
   font-family: var(--font-data); font-size: var(--t-10);
-  background: var(--accent); color: #0A0B0E;
+  background: var(--accent); color: var(--accent-text);
   padding: 3px 9px; border-radius: var(--r-pill);
   white-space: nowrap;
 }
@@ -1228,7 +1230,8 @@ h1, h2, h3 {
    middle, so the numbering here carries information -- it's not
    decorative. */
 .step { padding: var(--s5); display: grid; gap: var(--s4); }
-.step[data-ready="false"] { opacity: .45; }
+/* only the controls dim: the note saying WHY a step waits and its heading must stay readable (were 2.0-2.8:1) */
+.step[data-ready="false"] :is(button, input, select, textarea) { opacity: .45; }
 .step-head { display: flex; align-items: center; gap: var(--s4); }
 .step-head h2 { font-size: var(--t-17); }
 .step-head .btn { margin-left: auto; }
@@ -1386,7 +1389,7 @@ h1, h2, h3 {
   letter-spacing: -.012em;
 }
 .rel-side .tab svg { flex: none; }
-.rel-side .tab .tab-n { flex: none; width: 1.4em; text-align: center; font-size: var(--t-11); font-variant-numeric: tabular-nums; color: var(--text-faint); }
+.rel-side .tab .tab-n { flex: none; width: 1.4em; text-align: center; font-size: var(--t-11); font-variant-numeric: tabular-nums; color: var(--text-muted); }
 .rel-side .tab[aria-selected="true"] .tab-n { color: inherit; }
 .rel-side .tab:hover { background: var(--glass); }
 /* Soft fill + a matching outline is the whole active indicator now. There
@@ -1675,7 +1678,7 @@ h1, h2, h3 {
   font-size: var(--t-13); font-weight: 600;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.asset-meta { color: var(--text-faint); font-size: var(--t-12); }
+.asset-meta { color: var(--text-muted); font-size: var(--t-12); }
 /* Where the video came from: a line under the row, with a link to edit it
    (the credits live on the /workspace dashboard, Sources panel). */
 .asset-credit { grid-column: 2 / -1; color: var(--text-faint); font-size: var(--t-12);
@@ -1979,7 +1982,7 @@ h1, h2, h3 {
 }
 .delete-result {
   width: 24px; height: 24px;          /* WCAG 2.2 touch target */
-  opacity: .5;
+  color: var(--text-muted);           /* was opacity .5: 3.16:1 */
 }
 .delete-result:hover { opacity: 1; color: var(--danger); }
 
@@ -2010,7 +2013,8 @@ h1, h2, h3 {
   margin: 0 var(--s5) var(--s3);
   border-radius: var(--r-m);
   overflow: hidden;
-  background: #000;
+  /* the theme's bar colour, black only behind the video: a black panel put the light theme's muted controls on black (2.83:1) */
+  background: var(--bg-1);
   border: 1px solid var(--glass-border);
 }
 /* aspect-ratio is locked to the ORIGINAL source ratio (set via JS on
@@ -2019,7 +2023,7 @@ h1, h2, h3 {
    is just the initial value before that happens. max-height is raised so
    the video is actually visible, not just a thin strip above the
    timeline bar. */
-.tl-preview-video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: min(400px, 34vh); }
+.tl-preview-video { display: block; background: #000; width: 100%; aspect-ratio: 16 / 9; max-height: min(400px, 34vh); }
 
 /* Scrub bar: drag/click anywhere to move the playhead of
    #tlPreviewVideo. Separate from #tlTotal so "move position" and
@@ -2399,7 +2403,7 @@ h1, h2, h3 {
 .tlx-seg + .tlx-seg { box-shadow: inset 1px 0 0 var(--bg-0); }
 .tlx-seg b { font-family: var(--font-data); color: var(--accent); }
 .tlx-seg span { overflow: hidden; text-overflow: ellipsis; }
-.tlx-seg i, .tlx-seg em { font-style: normal; color: var(--text-faint); }
+.tlx-seg i, .tlx-seg em { font-style: normal; color: var(--text); }   /* on the yellow-tinted clip, muted text was 3.33-4.02:1 */
 .tlx-bar { cursor: move; padding: 0 12px; }
 .tlx-bar span { overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .tlx-bar.text { background: color-mix(in srgb, #4dd2ff 22%, var(--bg-2)); border-color: color-mix(in srgb, #4dd2ff 45%, transparent); }
