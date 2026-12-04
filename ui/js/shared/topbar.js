@@ -106,44 +106,49 @@ setInterval(updateTopClock, 30000);
 })();
 
 
-/* The tool switch, ONE copy for every page: Clips | Motion, klipian's two tools. A page only has `<nav class="tabs area-switch" data-area="edit|workspace|
-   sources|motion|autopilot|guide">` (made by topbar-build.js); the links are made here. Library is its own link at the right of the bar and Guide lives in
-   the "?" panel, so neither is in the switch. A profile that only makes Motion videos (/api/profiles "focus": "motion", from klipian/profiles.py) gets
-   Motion first and its brand link goes to /create-motion, so it does not land on an empty Edit screen. */
+/* The rail, ONE copy for every page: Clips, Motion (klipian's two tools) and Library, an icon over its name, down the left edge. A page only has
+   `<header data-topbar="edit|workspace|sources|motion|autopilot|guide">`; topbar-build.js makes the empty rail (#areaSwitch) and the links are made
+   here. Guide lives in the "?" panel, so it is not in the rail. A profile that only makes Motion videos (/api/profiles "focus": "motion", from
+   klipian/profiles.py) gets Motion first and its brand link goes to /create-motion, so it does not land on an empty Edit screen. */
 (function areaSwitch() {
-  const navs = [...document.querySelectorAll("nav.area-switch[data-area]")];
-  if (!navs.length) return;
-  // Two tools; Edit, Sources and Autopilot are one tool ("Clips": clips from a long video) with a second row under the bar.
+  const nav = document.querySelector("#areaSwitch[data-area]");
+  const head = document.querySelector("header[data-topbar]");
+  if (!nav || !head) return;
+  // Clips is one tool with three screens (Edit, Sources, Autopilot: clips from a long video), so it gets a second row under the bar.
   const PAGES = { edit: "/", sources: "/sources", autopilot: "/autopilot", motion: "/create-motion" };
   const GROUPS = { create: ["motion"], cut: ["edit", "sources", "autopilot"] };
   const LABEL = { create: "Motion", cut: "Clips", edit: "Edit", sources: "Sources", autopilot: "Autopilot" };
   const ORDER = { edit: ["cut", "create"], motion: ["create", "cut"] };
-  const groupOf = (area) => Object.keys(GROUPS).find((g) => GROUPS[g].includes(area));
+  // the stroke style of the editor's sidebar icons; Clips is the sidebar's own scissors, Motion a frame with a play mark, Library a stack of clips
+  const svg = (d) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    cut: svg('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="8.5" y1="8.5" x2="20" y2="20"/><line x1="20" y1="4" x2="8.5" y2="15.5"/>'),
+    create: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>'),
+    library: svg('<rect x="3" y="10" width="18" height="11" rx="2"/><path d="M5.5 6.5h13M8 3h8"/>'),
+  };
+  const here = Object.keys(GROUPS).find((g) => GROUPS[g].includes(nav.dataset.area)) || (nav.dataset.area === "workspace" ? "library" : null);
+  const link = (key, href, label) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.innerHTML = `${ICON[key]}<span>${label}</span>`;
+    if (key === here) a.setAttribute("aria-current", "page");
+    return a;
+  };
   const draw = (focus) => {
-    for (const nav of navs) {
-      const here = groupOf(nav.dataset.area);
-      nav.replaceChildren(...ORDER[focus].map((g) => {
+    nav.replaceChildren(...ORDER[focus].map((g) => link(g, PAGES[GROUPS[g][0]], LABEL[g])), link("library", "/library", "Library"));
+    if (head.nextElementSibling?.classList.contains("subnav")) head.nextElementSibling.remove();   // draw() runs again once the profile focus is known
+    if (here === "cut") {
+      const sub = document.createElement("nav");
+      sub.className = "subnav";
+      sub.setAttribute("aria-label", "Clips");
+      sub.replaceChildren(...GROUPS.cut.map((k) => {
         const a = document.createElement("a");
-        a.href = PAGES[GROUPS[g][0]];
-        a.textContent = LABEL[g];
-        if (g === here) a.setAttribute("aria-current", "page");
+        a.href = PAGES[k];
+        a.textContent = LABEL[k];
+        if (k === nav.dataset.area) a.setAttribute("aria-current", "page");
         return a;
       }));
-      const head = nav.closest("header");
-      if (head.nextElementSibling?.classList.contains("subnav")) head.nextElementSibling.remove();   // draw() runs again once the profile focus is known
-      if (here === "cut") {
-        const sub = document.createElement("nav");
-        sub.className = "subnav";
-        sub.setAttribute("aria-label", "Cut");
-        sub.replaceChildren(...GROUPS.cut.map((k) => {
-          const a = document.createElement("a");
-          a.href = PAGES[k];
-          a.textContent = LABEL[k];
-          if (k === nav.dataset.area) a.setAttribute("aria-current", "page");
-          return a;
-        }));
-        head.after(sub);
-      }
+      head.after(sub);
     }
     const brand = document.querySelector("a.brand");
     if (brand) brand.setAttribute("href", focus === "motion" ? "/create-motion" : "/");
@@ -159,6 +164,51 @@ setInterval(updateTopClock, 30000);
     const mine = (j.profile || []).find((p) => p.id === id);
     draw(mine && mine.focus === "motion" ? "motion" : "edit");
   }).catch(() => { /* the default order stays */ });
+})();
+
+
+/* "N running": this profile's background jobs (render, transcribe, Motion, downloads, Claude) from /api/jobs/active,
+   asked every 4 s while the tab is visible. Hidden when nothing runs. The button opens the list; each row goes to the page
+   where that job lives. Starts on DOMContentLoaded: on /guide profile.js (which sends the profile header) loads after this file. */
+(function jobsIndicator() {
+  const box = document.getElementById("topJobs");
+  const btn = document.getElementById("topJobsBtn");
+  const panel = document.getElementById("topJobsPanel");
+  if (!box || !btn || !panel) return;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const close = () => { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  function draw(list) {
+    box.hidden = !list.length;
+    if (!list.length) return close();
+    const run = list.filter((j) => j.state === "running").length;
+    document.getElementById("topJobsCount").textContent = run ? `${run} running` : `${list.length} waiting`;
+    btn.title = list.map((j) => `${j.kind}: ${j.label}`).join("\n");
+    panel.innerHTML = list.map((j) => `<a class="top-job" href="${esc(j.href)}"><b>${esc(j.kind)}</b>`
+      + `<span class="top-job-label">${esc(j.label)}</span>`
+      + `<span class="top-job-pct">${j.state === "running" ? (j.percent == null ? "running" : `${j.percent}%`) : "waiting"}</span></a>`).join("");
+  }
+  let timer = null;
+  async function poll() {
+    clearTimeout(timer);
+    if (typeof PROFILE === "undefined") return;           // /guide without a profile: nothing to ask for
+    if (document.visibilityState === "visible") {
+      try {
+        const r = await fetch("/api/jobs/active");
+        if (r.ok) draw((await r.json()).jobs || []);
+      } catch { /* server gone for a moment: try again next time */ }
+    }
+    timer = setTimeout(poll, 4000);
+  }
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    panel.hidden = !panel.hidden;
+    btn.setAttribute("aria-expanded", String(!panel.hidden));
+  });
+  document.addEventListener("click", (e) => { if (!panel.hidden && !box.contains(e.target)) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") poll(); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poll);
+  else poll();
 })();
 
 

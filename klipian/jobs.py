@@ -131,6 +131,7 @@ def _register_job(job_id: str, entry: dict):
                     if v.get("state") in ("done", "failed")]
             for k in done[:len(done) // 2]:
                 JOBS.pop(k, None)
+        entry.setdefault("profile", current_profile())     # the topbar's "N running" lists one profile's jobs (activity.py)
         JOBS[job_id] = entry
 
 

@@ -67,10 +67,10 @@
    or grows) so the end of the page can still scroll clear of it. */
 .ws-bulk {
   position: fixed;
-  left: 50%;
+  left: calc(50% + var(--rail-w, 0px) / 2);   /* the middle of the page beside the rail */
   bottom: 16px;
   transform: translateX(-50%);
-  width: min(1100px, calc(100vw - 32px));
+  width: min(1100px, calc(100vw - var(--rail-w, 0px) - 32px));
   z-index: 35;                                   /* under the topbar (40) and dialogs */
   display: flex;
   flex-wrap: wrap;
@@ -144,7 +144,7 @@ select.ws-input, .pager-size select, .ws-bulk select {
 /* The Undo notice (js/shared/armed.js). */
 .toast {
   position: fixed;
-  left: 50%;
+  left: calc(50% + var(--rail-w, 0px) / 2);   /* the middle of the page beside the rail */
   bottom: 24px;
   transform: translateX(-50%);
   z-index: 100000;

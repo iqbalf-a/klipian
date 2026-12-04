@@ -35,7 +35,7 @@
 /* Already home -- nothing to click through to. */
 [data-stage="home"] .brand { cursor: default; }
 
-/* ══════════════════════════════ area switch ══════════════════════════════
+/* ══════════════════════════════ the tools (rail) ══════════════════════════════
    klipian and /workspace are TWO SEPARATE PAGES (this one has app.js's SPA
    routing, /workspace is its own Tailwind-built document) -- so switching
    between them is a real navigation, not a panel toggle. That's why these
@@ -52,57 +52,41 @@
    "which area am I in", the same question .rel-side .tab already answers
    for screens inside one project -- just one level up.
 
-   The pill container reuses .tabs, which used to be app.css-only (the
-   sidebar's own screen-switcher, before that moved to the vertical
-   .rel-side list and left this styling unused) -- moved here because
-   /workspace does not load app.css and needs the identical look.
-
-   The LINKS themselves are scoped ".area-switch a", deliberately NOT the
-   sidebar's ".tab" class: app.js's toScreen() and its arrow-key handler
-   both do document.querySelectorAll(".tab") with no scoping, on the
-   assumption that class only ever meant "one of the sidebar's five
-   screen tabs". Give these two links that same class and toScreen()
-   would stamp aria-selected="false" and tabIndex=-1 onto them on every
-   screen switch -- the second part removes them from the keyboard tab
-   order entirely. Same visual language, deliberately different class,
-   so the two widgets can't collide. */
+   The links in the rail are scoped ".rail-tools a", deliberately NOT the
+   sidebar's ".tab" class: app.js's toScreen() does
+   document.querySelectorAll(".tab") with no scoping and would take them
+   out of the keyboard order. */
 .tabs {
   display: flex; gap: 2px; padding: 3px;
   background: var(--glass);
   border: 1px solid var(--glass-border);
   border-radius: var(--r-pill);
 }
-/* The tool switch Clips | Motion: one bordered box with two compact segments (the button shape, no pill); the open tool in the accent colour
-   (like .rm-seg on /remotion). It sits left, right after the channel; .top-context then pushes Library and the rest to the right. */
-.area-switch { background: none; border: 1px solid var(--glass-border); padding: 2px; border-radius: var(--r-ctl); gap: 2px; flex: none; }
-.area-switch a {
-  font: inherit; font-size: var(--t-13); font-weight: 600;
-  color: var(--text-muted);
-  text-decoration: none;
-  border: 1px solid transparent;
-  border-radius: var(--r-ctl);
-  padding: 4px 12px;
-  white-space: nowrap;                /* "Cut Clips" and "Create Motion" broke over 2 lines beside the editor's file name */
-  cursor: pointer;
-  transition: color var(--fast), background var(--fast), border-color var(--fast);
+/* The rail (topbar-build.js, links from topbar.js): the tools down the left edge, an icon over its name, like a video editor's tool column.
+   The bar runs the full width above it; the page moves right by --rail-w. The open tool is a FILLED accent tile, not a border and coloured
+   text: ian found the outlined state too faint to tell where you are. Theme sits at the foot. */
+:root { --rail-w: 68px; }
+html.has-rail body { padding-left: var(--rail-w); }
+html.has-rail header[data-topbar] { margin-left: calc(-1 * var(--rail-w)); }
+.rail {
+  position: fixed; left: 0; bottom: 0; top: calc(var(--h-topbar) + var(--banner-h, 0px)); z-index: 39; width: var(--rail-w);
+  display: flex; flex-direction: column; padding: 10px 8px;
+  background: var(--bg-1); border-right: 1px solid var(--glass-border);
 }
-.area-switch a:hover { color: var(--text); background: var(--glass); }
-.area-switch a[aria-current="page"] {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-soft);
+.rail-tools { display: flex; flex-direction: column; gap: 4px; }
+.rail-tools a {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px 7px;
+  border-radius: var(--r-s); border-start-start-radius: .25rem; border-end-start-radius: .25rem;
+  font-size: var(--t-11); font-weight: 600; line-height: 1.2; text-align: center; color: var(--text-muted); text-decoration: none;
+  transition: color var(--fast), background var(--fast);
 }
-/* The page's context between the switch and the right-hand controls (Edit: project > video). Always there, empty on most pages: it is the
-   flexible gap that keeps Library, theme, "?" and the clock on the right. */
+.rail-tools a:hover { color: var(--text); background: var(--glass-strong); }
+.rail-tools a[aria-current="page"] { color: var(--accent-text); background: var(--accent); }
+.rail-foot { margin-top: auto; display: flex; justify-content: center; }
+.rail-theme { width: 100%; font-size: var(--t-14); padding: 6px 0; }
+/* The page's context after the channel (Edit: project > video). Always there, empty on most pages: it is the flexible gap that keeps
+   "N running", "?" and the clock on the right. */
 .top-context { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
-/* Library: a place, not a tool, so a quiet link beside the theme and "?" rather than a third segment of the switch. */
-.top-link {
-  font-size: var(--t-13); font-weight: 600; color: var(--text-muted); text-decoration: none; white-space: nowrap;
-  padding: 5px 10px; border: 1px solid transparent; border-radius: var(--r-ctl);
-  transition: color var(--fast), background var(--fast), border-color var(--fast);
-}
-.top-link:hover { color: var(--text); background: var(--glass); }
-.top-link[aria-current="page"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 
 /* ══════════════════════════ topbar right-hand side ══════════════════════════
    Theme, "?" and the clock, in that order, on BOTH pages -- ian's fix for
@@ -173,6 +157,29 @@ button, input, select, textarea { font: inherit; }
 
 .btn.large { padding: 8px 18px; font-size: var(--t-13); font-weight: 700; }
 
+/* "N running" (topbar.js, jobsIndicator): only there while a job runs; the accent says work is happening, the list opens below. */
+.top-jobs { position: relative; flex: none; }
+.top-jobs[hidden] { display: none; }
+.top-jobs-btn { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); white-space: nowrap; }
+.top-jobs-btn:hover { color: var(--accent); }
+.top-jobs-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .top-jobs-dot { animation: top-jobs-beat 1.6s ease-in-out infinite; } }
+@keyframes top-jobs-beat { 50% { opacity: .35; } }
+.top-jobs-panel {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 5; width: 320px; display: grid; gap: 2px; padding: 6px;
+  border-radius: var(--r-m); background: var(--bg-1); border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--scrim) 60%, transparent);
+}
+.top-jobs-panel[hidden] { display: none; }
+.top-job {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 8px;
+  border-radius: var(--r-xs); color: var(--text); text-decoration: none; font-size: var(--t-12);
+}
+.top-job:hover { background: var(--glass); }
+.top-job b { font-weight: 700; color: var(--text); }
+.top-job-label { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-job-pct { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
 /* position is relative so the panel can be absolute against the BUTTON,
    not the whole topbar. */
 .shortcut-help { position: relative; }
@@ -239,17 +246,6 @@ button, input, select, textarea { font: inherit; }
 .notify-row input[type="checkbox"] { flex: none; margin: 0; accent-color: var(--accent); }
 .notify-note { margin: 0; font-size: var(--t-11); color: var(--text-faint); }
 
-/* Narrow screens: the topbar wraps instead of pushing the page wider than the window.
-   The area switch drops to its own row under the brand; the page itself never scrolls sideways. */
-@media (max-width: 720px) {
-  header:has(> .area-switch), .topbar {
-    flex-wrap: wrap; height: auto; min-height: 58px; padding-top: 8px; padding-bottom: 8px; gap: 8px;
-  }
-  header:has(> .area-switch) > .area-switch, .topbar > .area-switch {
-    order: 10; flex: 1 1 100%; margin-left: 0; overflow-x: auto; justify-content: flex-start;
-  }
-}
-
 /* Every page: one visible focus ring, and a pointer on everything that can be clicked. */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button:not(:disabled), select:not(:disabled), summary, label[for], input[type="checkbox"]:not(:disabled),
@@ -266,7 +262,7 @@ input[type="radio"]:not(:disabled), [role="button"]:not([aria-disabled="true"]) 
 .subnav a { display: flex; align-items: center; font-size: var(--t-13); font-weight: 600; color: var(--text-muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .subnav a:hover { color: var(--text); }
 .subnav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
-header:has(> nav.area-switch:is([data-area="edit"], [data-area="sources"], [data-area="autopilot"])):not(:has(+ .subnav)) { margin-bottom: 40px; }
+header:is([data-topbar="edit"], [data-topbar="sources"], [data-topbar="autopilot"]):not(:has(+ .subnav)) { margin-bottom: 40px; }
 
 /* The bar on every page except Edit (which has the same look as .topbar in app.css inside its grid): made by shared/topbar-build.js. */
 .topbar-shared {

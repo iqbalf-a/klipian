@@ -238,7 +238,7 @@
   --spring:  420ms cubic-bezier(.34, 1.3, .48, 1);
 
   /* ---- fixed sizes ---- */
-  --h-topbar: 58px;
+  --h-topbar: 48px;   /* slim: the tools moved to the rail (brand.css) */
   --h-ribbon: 96px;
   --w-preview: 356px;
   --w-side:    196px;

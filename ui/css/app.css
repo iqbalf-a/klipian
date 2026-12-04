@@ -1614,8 +1614,8 @@ h1, h2, h3 {
    too high, and hardcoding 12px for the gutter only held at the clamp's
    floor -- on a wide window the two buttons drifted apart again. */
 .sidebar-restore {
-  position: fixed; left: var(--gutter); z-index: 60;
-  top: calc(var(--h-topbar) + var(--gutter) + 1px + var(--s3));
+  position: fixed; left: calc(var(--rail-w, 0px) + var(--gutter)); z-index: 60;
+  top: calc(var(--h-topbar) + 40px + var(--gutter) + 1px + var(--s3));   /* 40px: the Edit | Sources | Autopilot row under the bar */
 }
 
 /* ══════════════════ reframe objects, clip tabs, timeline ══════════════════
@@ -2816,7 +2816,7 @@ dialog.confirm-dlg:has(.post-reply-text) { width: min(640px, calc(100vw - 32px))
 /* with the Cut sub-menu row in the grid, the home section and the stage sit in the third row */
 .app > .subnav { grid-row: 2; }
 .app > header { margin-bottom: 0 !important; }
-.app:has(nav.area-switch[data-area="edit"]) { grid-template-rows: var(--h-topbar) 40px 1fr; }   /* the row is kept before the sub-menu is made */
+.app:has(> header[data-topbar="edit"]) { grid-template-rows: var(--h-topbar) 40px 1fr; }   /* the row is kept before the sub-menu is made */
 .app > :not(header):not(.subnav) { grid-row: 3; }
 
 .home-steps { text-align: left; margin: 10px auto 16px; padding-left: 20px; max-width: 480px; display: grid; gap: 6px; font-size: var(--t-13); color: var(--text-muted); line-height: 1.5; }

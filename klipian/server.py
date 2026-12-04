@@ -39,6 +39,7 @@ from . import credits as credits_mod
 from .schedule import manual_dir as _schedule_manual_dir, title_from_file as _title_from_file
 from . import cues as cues_mod
 from . import roundtrip
+from . import activity as _activity
 from . import autopilot as _autopilot
 from . import autopilot_deps as _autopilot_deps
 from . import rubrics as _rubrics
@@ -583,6 +584,10 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         file = sorted(p.name for p in CACHE_DIR.glob("*.transcript.json"))
         return self._send_json({"transcript": file})
 
+    def _get_jobs_active(self):
+        """This profile's background jobs, for the topbar's "N running" (activity.py)."""
+        return self._send_json({"jobs": _activity.running()})
+
     def _get_transcript(self):
         """The transcript the page works from, as the file holds it."""
         q = parse_qs(urlparse(self.path).query)
@@ -876,6 +881,7 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         "/api/workspace/asset-file": WorkspaceRoutes._get_workspace_asset_file,
         "/api/cache": _get_cache,
         "/api/transcript": _get_transcript,
+        "/api/jobs/active": _get_jobs_active,
         "/api/cues": _get_cues,
         "/api/brief": _get_brief,
         "/api/result-brief": _get_result_brief,

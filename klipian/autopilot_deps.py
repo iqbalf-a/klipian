@@ -81,6 +81,7 @@ class RealDeps:
             else:
                 jobs.ACTIVE_TRANSCRIBES[key] = job_id
                 jobs.JOBS[job_id] = {"state": "running", "key": key, "stage": "start", "percent": 0, "position": 0,
+                                     "profile": paths.current_profile(), "video": name,
                                      "duration": 0, "file": None, "cached": False, "exact": False, "error": None}
                 threading.Thread(target=contextvars.copy_context().run, args=(jobs._run_transcribe, job_id, {"video": name}),
                                  daemon=True).start()

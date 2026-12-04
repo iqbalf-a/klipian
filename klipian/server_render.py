@@ -24,6 +24,7 @@ from .jobs import estimate_seconds as _estimate_seconds, plan_project_render as 
 from .jobs import (ACTIVE_TRANSCRIBES, CANCELLED, JOBS, LOCK, MAX_JOBS, _clip_words,
                    _register_job, _run_diarize, _run_render, _run_transcribe,
                    _spans_from_clip)
+from . import paths as _paths
 from .paths import CACHE_DIR, ROOT, find_video
 from .projects import _project_assets_dir, _project_file, _read_project
 
@@ -293,6 +294,7 @@ class RenderRoutes:
             job_id = uuid.uuid4().hex[:8]
             ACTIVE_TRANSCRIBES[key] = job_id
             JOBS[job_id] = {"state": "running", "key": key, "stage": "start", "percent": 0,
+                            "profile": _paths.current_profile(), "video": str(req.get("video") or ""),
                             "position": 0, "duration": 0, "file": None,
                             "cached": False, "exact": False, "error": None}
         threading.Thread(target=contextvars.copy_context().run, args=(_run_transcribe, job_id, req),
@@ -305,7 +307,7 @@ class RenderRoutes:
             return self._send_json({"error": "video required"}, 400)
 
         job_id = uuid.uuid4().hex[:8]
-        _register_job(job_id, {"state": "running", "turns": [], "error": None,
+        _register_job(job_id, {"state": "running", "turns": [], "error": None, "video": str(req["video"]),
                                "percent": 0, "stage": "start", "cached": False})
         threading.Thread(target=contextvars.copy_context().run, args=(_run_diarize, job_id, req),
                          daemon=True).start()
