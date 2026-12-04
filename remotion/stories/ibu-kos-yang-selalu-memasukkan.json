@@ -7,12 +7,12 @@
   "Lima Sendok Logam Masuk Panci, Supnya Tetap Asin",
   "Rahasia Sendok di Panci Sup Juragan Kos"
  ],
- "duration": 70.0,
+ "duration": 62.4,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 7,
+   "dur": 6.58,
    "narration": "Bang Haikal, juragan kos ini, tiap supnya keasinan cuma nyemplungin satu sendok logam. Dan supnya beres.",
    "text": "Satu sendok, sup beres",
    "scene": {
@@ -30,7 +30,7 @@
   {
    "id": "setup",
    "kind": "normal",
-   "dur": 8,
+   "dur": 6.26,
    "narration": "Tiap Minggu, enam anak kos makan dari panci yang sama. Sup gratis, asal nggak ada yang protes rasanya.",
    "text": "Enam anak kos, satu panci",
    "scene": {
@@ -48,7 +48,7 @@
   {
    "id": "ragu",
    "kind": "normal",
-   "dur": 7.5,
+   "dur": 7.36,
    "narration": "Arya, mahasiswa kimia, ngakak. \"Logam nggak bisa nyedot garam, Bang!\" Bang Haikal cuma senyum, terus ngaduk tiga menit.",
    "text": "Logam nyedot garam?",
    "scene": {
@@ -66,7 +66,7 @@
   {
    "id": "uji",
    "kind": "normal",
-   "dur": 11,
+   "dur": 11.42,
    "narration": "Arya nyembunyiin sendoknya. Besoknya ada sendok baru di panci. Ozan nyicip, \"Enak lagi, Bang!\" Cuma satu yang aneh: teko air di kompor selalu kosong.",
    "text": "Teko selalu kosong",
    "scene": {
@@ -84,7 +84,7 @@
   {
    "id": "gagal",
    "kind": "normal",
-   "dur": 9,
+   "dur": 9.12,
    "narration": "Minggu itu Arya masak sendiri. Garamnya kelebihan dua sendok. Dia nyemplungin lima sendok logam sekaligus. \"Lima sendok, kok masih asin?\"",
    "text": "Lima sendok, tetap asin",
    "scene": {
@@ -102,7 +102,7 @@
   {
    "id": "balik",
    "kind": "result",
-   "dur": 6.5,
+   "dur": 5.36,
    "narration": "Sendoknya cuma pengalih. Selagi semua ngelihat sendok, Bang Haikal nuang air teko ke panci.",
    "text": "Sendok cuma pengalih",
    "scene": {
@@ -120,7 +120,7 @@
   {
    "id": "fakta",
    "kind": "normal",
-   "dur": 13,
+   "dur": 9.8,
    "narration": "Garam di sup larut rata ke seluruh kuah, dan sendok atau kentang nggak bisa narik dia keluar. Satu-satunya cara, tambah air tawar, biar garam di tiap suapan berkurang.",
    "text": "Tambah air tawar",
    "scene": {
@@ -138,7 +138,7 @@
   {
    "id": "tutup",
    "kind": "normal",
-   "dur": 7,
+   "dur": 5.8,
    "narration": "Minggu depannya, Arya nyemplungin satu sendok keras-keras, sambil diam-diam nuang air teko. Bang Haikal ngedipin mata.",
    "text": "Arya ikut nuang air",
    "scene": {
@@ -156,7 +156,7 @@
   {
    "id": "outro",
    "kind": "outro",
-   "dur": 1,
+   "dur": 0.7,
    "narration": "",
    "text": "",
    "scene": {
