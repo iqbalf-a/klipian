@@ -1,6 +1,6 @@
 /* Pintu kulkas dibiarkan terbuka? Dapurmu malah makin panas: look iso, voice first (B88). The camera stays in ONE kitchen corner (a floor, two walls, a small
    fridge) and moves between the things the voice names: the open door and its warm air, the fridge's side cut open (compressor and back coil), the wall energy
-   meter, the wide room, the thermometer. The hook is plain (B44): the fridge on a pale blue colour; the set comes in as the camera pulls back, and goes out
+   meter, the wide room, the thermometer. The hook backdrop is frost (B95): the fridge on a cold blue ground with ice crystals and frost patches; the set comes in as the camera pulls back, and goes out
    again in the loop-back so the last frame is the first. Everything is a pure function of the frame (plan.ts). */
 import React from "react";
 import { useCurrentFrame } from "remotion";
@@ -154,6 +154,24 @@ const Room: React.FC<{ t: number; meter: number; room: number }> = ({ t, meter, 
   );
 };
 
+// the hook backdrop (B95): the cold inside of the fridge as a flat texture: frost patches, ice crumbs and six-ray crystals on the cold blue ground,
+// low contrast so the white fridge and the black text boxes still read at 200 px
+const hash = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const FROST = Array.from({ length: 22 }, (_, i) => ({ x: hash(i) * W, y: hash(i + 300) * H, r: 60 + hash(i + 600) * 110 }));
+const CRUMBS = Array.from({ length: 180 }, (_, i) => ({ x: hash(i + 900) * W, y: hash(i + 1300) * H, r: 3 + hash(i + 1700) * 9 }));
+const CRYSTALS = Array.from({ length: 26 }, (_, i) => ({ x: hash(i + 2100) * W, y: hash(i + 2500) * H, r: 14 + hash(i + 2900) * 22, a: hash(i + 3300) * 60 }));
+const FrostBackdrop: React.FC = () => (
+  <g>
+    {FROST.map((f, i) => <circle key={`f${i}`} cx={f.x} cy={f.y} r={f.r} fill={WHITE} opacity={0.18} />)}
+    {CRUMBS.map((c, i) => <circle key={`c${i}`} cx={c.x} cy={c.y} r={c.r} fill={i % 3 ? WHITE : ISO.water[0]} opacity={i % 3 ? 0.45 : 0.35} />)}
+    {CRYSTALS.map((c, i) => (
+      <g key={`k${i}`} transform={`translate(${c.x} ${c.y}) rotate(${c.a})`} stroke={WHITE} strokeWidth={4} strokeLinecap="round" opacity={0.55}>
+        {[0, 60, 120].map((d) => <line key={d} x1={-c.r} y1={0} x2={c.r} y2={0} transform={`rotate(${d})`} />)}
+      </g>
+    ))}
+  </g>
+);
+
 export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = ({ story: s }) => {
   useFonts();
   const t = useCurrentFrame() / FPS;
@@ -173,6 +191,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = ({ stor
     <div style={{ position: "absolute", inset: 0, width: W, height: H }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
         <rect width={W} height={H} fill={STEAM} />
+        {sw < 1 && <g opacity={1 - sw}><FrostBackdrop /></g>}
         <g transform={layerTransform(cam, 1)}>
           <g opacity={sw}><Room t={t} meter={st.meter} room={st.room} /></g>
           {/* the fridge: body, the open cabin on the front face, the cut on its right side, the door */}
