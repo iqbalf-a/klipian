@@ -1,0 +1,199 @@
+{
+ "bible": 1,
+ "look": "ricks",
+ "question": "Juragan kos yang selalu memasukkan sendok logam ke panci sup yang keasinan",
+ "titles": [
+  "Juragan Kos Ini Benerin Sup Keasinan Pakai Satu Sendok",
+  "Lima Sendok Logam Masuk Panci, Supnya Tetap Asin",
+  "Rahasia Sendok di Panci Sup Juragan Kos"
+ ],
+ "duration": 70.0,
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 7,
+   "narration": "Bang Haikal, juragan kos ini, tiap supnya keasinan cuma nyemplungin satu sendok logam. Dan supnya beres.",
+   "text": "Satu sendok, sup beres",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Satu sendok, sup beres",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "setup",
+   "kind": "normal",
+   "dur": 8,
+   "narration": "Tiap Minggu, enam anak kos makan dari panci yang sama. Sup gratis, asal nggak ada yang protes rasanya.",
+   "text": "Enam anak kos, satu panci",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Enam anak kos, satu panci",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "ragu",
+   "kind": "normal",
+   "dur": 7.5,
+   "narration": "Arya, mahasiswa kimia, ngakak. \"Logam nggak bisa nyedot garam, Bang!\" Bang Haikal cuma senyum, terus ngaduk tiga menit.",
+   "text": "Logam nyedot garam?",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Logam nyedot garam?",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "uji",
+   "kind": "normal",
+   "dur": 11,
+   "narration": "Arya nyembunyiin sendoknya. Besoknya ada sendok baru di panci. Ozan nyicip, \"Enak lagi, Bang!\" Cuma satu yang aneh: teko air di kompor selalu kosong.",
+   "text": "Teko selalu kosong",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Teko selalu kosong",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "gagal",
+   "kind": "normal",
+   "dur": 9,
+   "narration": "Minggu itu Arya masak sendiri. Garamnya kelebihan dua sendok. Dia nyemplungin lima sendok logam sekaligus. \"Lima sendok, kok masih asin?\"",
+   "text": "Lima sendok, tetap asin",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Lima sendok, tetap asin",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "balik",
+   "kind": "result",
+   "dur": 6.5,
+   "narration": "Sendoknya cuma pengalih. Selagi semua ngelihat sendok, Bang Haikal nuang air teko ke panci.",
+   "text": "Sendok cuma pengalih",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Sendok cuma pengalih",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "fakta",
+   "kind": "normal",
+   "dur": 13,
+   "narration": "Garam di sup larut rata ke seluruh kuah, dan sendok atau kentang nggak bisa narik dia keluar. Satu-satunya cara, tambah air tawar, biar garam di tiap suapan berkurang.",
+   "text": "Tambah air tawar",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Tambah air tawar",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tutup",
+   "kind": "normal",
+   "dur": 7,
+   "narration": "Minggu depannya, Arya nyemplungin satu sendok keras-keras, sambil diam-diam nuang air teko. Bang Haikal ngedipin mata.",
+   "text": "Arya ikut nuang air",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Arya ikut nuang air",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 1,
+   "narration": "",
+   "text": "",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Garam larut merata ke seluruh kuah; benda yang dicelup seperti kentang tidak mengubah kadar garamnya, dan cara yang benar-benar menurunkan rasa asin adalah menambah air atau kaldu tawar (pengenceran).",
+   "beats": [
+    "fakta",
+    "balik"
+   ],
+   "sources": [
+    "https://www.tastingtable.com/1982326/how-to-fix-oversalted-soup-stew",
+    "https://www.foodrepublic.com/1730547/how-to-fix-salty-soup/"
+   ]
+  }
+ ],
+ "post": {
+  "description": "Juragan kos yang selalu nyemplungin sendok logam ke sup keasinan, dan anak kos kimia yang penasaran. Ceritanya karangan, ilmunya nyata: garam larut rata di kuah, cuma air tawar yang bisa menurunkan rasa asinnya.",
+  "hashtags": [
+   "#supkeasinan",
+   "#tipsdapur",
+   "#anakkos",
+   "#faktaunik",
+   "#dongeng",
+   "#shorts"
+  ]
+ },
+ "thumb": "Sup keasinan, obatnya *satu sendok*?",
+ "needs": [],
+ "music": {
+  "track": "bed-funk"
+ },
+ "captions": true
+}
