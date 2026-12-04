@@ -476,7 +476,7 @@ def ricks3_look_warnings(folder: Path) -> list[str]:
             body = _paren(txt, m.end() - 1)
             big = [int(k) for k in re.findall(r"\w\s*<\s*(\d+)", body) if int(k) > 60]
             if big:
-                out.append(f"WARN set texture (B87): {f.name}:{txt.count(chr(10), 0, m.start()) + 1} a painted() texture loops {max(big)} times (noise): graphic textures are one flat colour and a few marks, use the `flat.ts` helpers")
+                out.append(f"WARN set texture (B87): {f.name}:{txt.count(chr(10), 0, m.start()) + 1} a painted() texture loops {max(big)} times (noise): use a material kind made in code (`ph=`, B105) in place of painted noise")
     return out
 
 
