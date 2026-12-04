@@ -7,7 +7,12 @@ import { cam2At, type Key2 } from "../../src/iso.ts";
 
 export const U = 600;                              // px per world unit (1 unit about 1 m)
 export const O: readonly [number, number] = [560, 1230];
-export const FRIDGE = { x1: 0.7, y1: 0.6, h: 1.35 } as const;   // the body is [0,0,0] to [x1, y1, h]; the door hinge is on the left of the front face
+// B106: a real two-door fridge (about 62 cm wide, 66 cm deep with its doors, 150 cm tall, the freezer on top): the body is [0,0,0] to [w, d, h], the doors are
+// slabs t thick in front of it (y = d to d + t), the main door's hinge is the front left corner, the freezer starts at z = split
+export const FRIDGE = { w: 0.62, d: 0.6, t: 0.06, h: 1.5, split: 1.05 } as const;
+// B106: four places on one strip, SPAN world px apart (each drawn in its own iso frame and clipped to its span); the camera whips between them
+export const SPAN = 2600;
+export const PLACE = { dapur: 0, penampang: SPAN, meteran: 2 * SPAN, belakang: -SPAN }   // belakang sits left of the kitchen: every whip goes to a neighbour or passes one place as const;
 export const DOOR_MAX = 76;                        // degrees: the door swings out to the left of the frame, so it never leaves the picture
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -33,20 +38,29 @@ export function makePlan(story: StoryT) {
     closeAt: wordAt("tutup", "tutup"),
     pillCycles: wordAt("kompresor", "dua"), pillWatt: wordAt("listrik", "tujuh"), pillMyth: wordAt("belakang", "kulkas"),
     heatOut: wordAt("belakang", "dibuang"), heatAdd: wordAt("belakang", "ditambah"), roomWarm: wordAt("belakang", "ruangan"),
-    comp: wordAt("kompresor", "kompresor"), fast: wordAt("kompresor", "menyala"),
+    comp: wordAt("kompresor", "kompresor"), fast: wordAt("kompresor", "menyala"), termo: wordAt("kompresor", "termostat"),
   };
-  // the camera: world px at the drawing's own scale (REST = the hook: the fridge fills the frame); every key is a re-framing of 0.8 to 1.6 s
-  const FOCUS = { hook: [540, 960, 1], open: [430, 800, 1.05], side: [770, 815, 1.05], meter: [1200, 1090, 1.3], wide: [900, 900, 0.52], room: [1240, 1010, 0.58] } as const;
-  const k = (t: number, f: readonly [number, number, number]): Key2 => ({ t, x: f[0], y: f[1], zoom: f[2] });
+  // the camera: world px of the strip (a place's own frame + its PLACE offset). Inside a place every key is a re-framing of 0.8 to 1.6 s; between places a 0.5 s whip
+  const f = (pl: keyof typeof PLACE, x: number, y: number, zoom: number) => [PLACE[pl] + x, y, zoom] as const;
+  const FOCUS = {
+    hook: f("dapur", 500, 980, 0.85), wide: f("dapur", 860, 900, 0.5), open: f("dapur", 420, 930, 0.95),
+    cut: f("penampang", 560, 980, 0.8), cutTop: f("penampang", 470, 640, 1.1), cutLow: f("penampang", 640, 950, 0.95),
+    meterWide: f("meteran", 700, 900, 0.6), meter: f("meteran", 760, 760, 1.15),
+    back: f("belakang", 560, 1450, 0.72), room: f("belakang", 1250, 1250, 0.55),
+  } as const;
+  const k = (t: number, fc: readonly [number, number, number]): Key2 => ({ t, x: fc[0], y: fc[1], zoom: fc[2] });
+  const WHIP = 0.5;
   const keys: Key2[] = [
     k(0, FOCUS.hook), k(m.reveal, FOCUS.hook), k(m.revealEnd, FOCUS.wide),
-    k(m.udara + 0.2, FOCUS.wide), k(m.udara + 1.6, FOCUS.open), k(m.kompresor - 0.1, FOCUS.open),
-    k(m.kompresor + 1.0, FOCUS.side), k(m.listrik - 0.1, FOCUS.side),
-    k(m.listrik + 1.1, FOCUS.meter), k(m.ac - 0.1, FOCUS.meter),
-    k(m.ac + 1.3, FOCUS.wide), k(m.belakang - 0.1, FOCUS.wide),
-    k(m.belakang + 1.0, FOCUS.side), k(m.roomWarm - 0.5, FOCUS.side), k(m.roomWarm + 0.9, FOCUS.room), k(m.tutup - 0.1, FOCUS.room),
-    k(m.tutup + 1.3, FOCUS.open), k(m.closeAt + 0.6, FOCUS.open), k(total, FOCUS.hook),
+    k(m.udara + 0.2, FOCUS.wide), k(m.udara + 1.6, FOCUS.open), k(m.kompresor, FOCUS.open),
+    k(m.kompresor + WHIP, FOCUS.cut), k(m.termo - 0.1, FOCUS.cut), k(m.termo + 1.0, FOCUS.cutTop), k(m.comp - 0.1, FOCUS.cutTop), k(m.comp + 1.1, FOCUS.cutLow), k(m.listrik, FOCUS.cutLow),
+    k(m.listrik + WHIP, FOCUS.meterWide), k(m.listrik + 2.0, FOCUS.meter), k(m.ac, FOCUS.meter),
+    k(m.ac + WHIP, FOCUS.wide), k(m.belakang, FOCUS.wide),
+    k(m.belakang + WHIP, FOCUS.back), k(m.roomWarm - 0.5, FOCUS.back), k(m.roomWarm + 0.9, FOCUS.room), k(m.tutup, FOCUS.room),
+    k(m.tutup + WHIP, FOCUS.open), k(m.closeAt + 0.6, FOCUS.open), k(total, FOCUS.hook),
   ];
+  /** which place each beat is in (B106, set.json "places") */
+  const placeOf = (t: number): keyof typeof PLACE => t < m.kompresor ? "dapur" : t < m.listrik ? "penampang" : t < m.ac ? "meteran" : t < m.belakang ? "dapur" : t < m.tutup ? "belakang" : "dapur";
   const tops = [
     { id: "hook", kicker: "", headline: story.beats[idx("hook")].text },
     ...["udara", "kompresor", "listrik", "ac", "belakang", "tutup"].map((id) => ({ id, kicker: { udara: "udara masuk", kompresor: "mesin kulkas", listrik: "tagihan listrik", ac: "ide nekat", belakang: "ke mana panasnya", tutup: "jadi" }[id] as string, headline: story.beats[idx(id)].text })),
@@ -75,7 +89,7 @@ export function makePlan(story: StoryT) {
   };
   return {
     m, total, beat, wordAt, tops, state,
-    cam: (t: number) => cam2At(keys, t),
+    cam: (t: number) => cam2At(keys, t), placeOf,
     /** 0 in the plain hook, 1 once the set has come in; back to 0 in the loop-back */
     setW: (t: number) => ramp(t, m.reveal, m.revealEnd) * (1 - ramp(t, outro, total)),
     loopWeight: (t: number) => ramp(t, outro, total),
@@ -83,4 +97,4 @@ export function makePlan(story: StoryT) {
 }
 
 /** The hero's box at time t, in the 1080 px frame (x, y, w, h). klipian's report measures its share of the width (B44: 70 to 80 % at frame 0). */
-export const HERO_BOX_AT = (_t: number) => ({ x: 586, y: 1060, w: 676, h: 1140 });
+export const HERO_BOX_AT = (_t: number) => ({ x: 540, y: 955, w: 652, h: 1092 });   // the fridge with its door ajar at the hook camera (500, 980, 0.85)

@@ -19,6 +19,13 @@ Look at `out/assets-sheet-iso.png` (`npm run assets-sheet`) and the `IsoDemo` co
 - **Particles and motion lines**: `HeatRise`, `SmokePuffs` (three greys), `Sparks`, `Motes`, the current's dashes. Labels: `NumberLabel` (number disc, white pill, leader line, `red` for heat, `ring` to circle the point).
 - 3D (section 4) is **optional**, for one hero shot where an object must turn or come apart; not the default.
 
+### Places, real objects, doors and cavities (B106)
+
+- **3 to 4 places** per video (`set.json` `"places"`), each its own iso frame on one strip (`PLACE` offsets in `plan.ts`, clipped to its span), travelled with a 0.4 to 0.6 s whip. Pattern: `videos/apa-yang-terjadi-di-dalam-kulk/` (`Place`, `PLACE`, `placeOf`).
+- **Real measures and parts** in metres as named constants; nothing thinner than the real thing.
+- **A door, lid or drawer front**: `<IsoTurned c={hinge} th={angle} a={[0, 0, z0]} b={[width, thickness, z1]} u o tones />`; its inner face carries what is really there (liner, gasket, bins), drawn with more `IsoTurned` boxes on the same hinge (`turnedAt` maps a local point).
+- **An opened object**: `<IsoCavity id a={inner min} b={[x1, frontY, z1]} u o tones>contents</IsoCavity>`: back wall, left inner wall and floor through the opening, a soft shade, the contents inside the same clip, drawn bottom up and back to front.
+
 ### Depth order, holes and joints (round 6, section E of the plan)
 
 **Standing rule (ian, 2026-10-28): every revision of a motion video adds its rule here.** Each round's report lists the rules it added, or says why none applies.

@@ -125,6 +125,8 @@ def _lite_design(look: str | None = None) -> str:
         extra += [""] + t[r3:]                                                                   # section 13: the ricks look
     if look == "2d":
         extra += [""] + [ln for ln in t if ln.startswith("**B75.")]                  # several places, not one still set (ian, 2026-11-29)
+    if look == "iso":
+        extra += [""] + [ln for ln in t if ln.startswith("**B106 ")]                 # iso: places, real proportions, thick doors, cavities (ian, 2026-12-04)
     note = ["", "(The full DESIGN.md is not in the small pack. The rules are summarised in the table above and in the brief.)", ""]
     return "\n".join(t[:a] + note + checklist + [""] + extra)
 

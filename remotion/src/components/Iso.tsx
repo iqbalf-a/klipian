@@ -5,7 +5,7 @@
    Their named points (ISO_SOCKET_POINTS, ISO_CUT_POINTS) give the world point of a part, for labels: isoAt(point, u, o) then the camera's toScreen. */
 import React from "react";
 import { BLACK, CAVITY_SHADE, HOLE_SHADE, HOT1, HOT2, ISO, RED, YELLOW } from "../tokens.ts";
-import { block, circlePts, cylinder, extrudeAnyXZ, extrudeXZ, isoAt, planeXZ, ptsAttr, roundRectPts, smoothPath, toneOf, visible, type P2, type P3, type Poly, type Tones } from "../iso.ts";
+import { block, cavity, turnedBox, circlePts, cylinder, extrudeAnyXZ, extrudeXZ, isoAt, planeXZ, ptsAttr, roundRectPts, smoothPath, toneOf, visible, type P2, type P3, type Poly, type Tones } from "../iso.ts";
 import { cablePath } from "../cable.ts";
 import { BOOT_END, BOOT_START_R, CABLE_R, HOLE_R, PIN_X, PLATE_FRONT, RECESS_FLOOR, RECESS_R, SOCKET_Z, holeOutline, pinPieces } from "../socket.ts";
 
@@ -322,3 +322,25 @@ export const Motes: React.FC<{ t: number; color?: string; n?: number; opacity?: 
     })}
   </g>
 );
+/** A box turned about a vertical hinge (a door, a lid, a drawer front: B106, a slab with a thickness). See turnedBox in iso.ts. */
+export const IsoTurned: React.FC<{ c: P3; th: number; a: P3; b: P3; u: number; o: P2; tones: Tones; opacity?: number }> = ({ c, th, a, b, u, o, tones, opacity }) => (
+  <Polys polys={turnedBox(c, th, a, b, u, o)} tones={tones} opacity={opacity} />
+);
+/** The inside of a box open on its front face (B106): back wall, left inner wall and floor clipped to the opening, a soft shade under the ceiling and along the
+    left wall (a cavity is the one place for shade, DESIGN.md section 1), then `children` (shelves, things inside, drawn bottom up) inside the same clip. */
+export const IsoCavity: React.FC<{ id: string; a: P3; b: P3; u: number; o: P2; tones: Tones; children?: React.ReactNode }> = ({ id, a, b, u, o, tones, children }) => {
+  const { walls, opening } = cavity(a, b, u, o);
+  const top = (k: number) => [isoAt([a[0], a[1], b[2] - k], u, o), isoAt([b[0], a[1], b[2] - k], u, o)];
+  const [l0, l1] = top(0), [l2, l3] = top((b[2] - a[2]) * 0.12);
+  return (
+    <g>
+      <defs><clipPath id={`cav-${id}`}><polygon points={ptsAttr(opening)} /></clipPath></defs>
+      <g clipPath={`url(#cav-${id})`}>
+        <Polys polys={walls} tones={tones} />
+        <polygon points={ptsAttr([l0, l1, l3, l2])} fill={CAVITY_SHADE} opacity={0.12} />
+        <polygon points={ptsAttr([isoAt([a[0], a[1], a[2]], u, o), isoAt([a[0], b[1], a[2]], u, o), isoAt([a[0], b[1], b[2]], u, o), isoAt([a[0], a[1], b[2]], u, o)])} fill={CAVITY_SHADE} opacity={0.08} />
+        {children}
+      </g>
+    </g>
+  );
+};

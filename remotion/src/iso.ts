@@ -41,6 +41,39 @@ export function block(a: P3, b: P3, u: number, o: P2 = [0, 0]): Poly[] {
   ];
 }
 
+/** A local point of a box turned by `th` radians about the vertical line through `c` (local x along the turned x axis, y along the turned y axis, z up). */
+export const turnedAt = (c: P3, th: number, p: P3): P3 => [c[0] + p[0] * Math.cos(th) - p[1] * Math.sin(th), c[1] + p[0] * Math.sin(th) + p[1] * Math.cos(th), c[2] + p[2]];
+
+/** The visible faces of a box turned about a vertical hinge (B106: a door, a lid, a drawer front is a slab with a thickness, never a flat plane). `a`, `b` are
+    its local corners (see turnedAt). A convex box: its visible faces never overlap, so their order does not matter. Tones by the faces' own normals. */
+export function turnedBox(c: P3, th: number, a: P3, b: P3, u: number, o: P2 = [0, 0]): Poly[] {
+  const cs = Math.cos(th), sn = Math.sin(th), d: P3 = [cs, sn, 0], n: P3 = [-sn, cs, 0];
+  const P = (x: number, y: number, z: number) => isoAt(turnedAt(c, th, [x, y, z]), u, o);
+  const [x0, y0, z0] = a, [x1, y1, z1] = b;
+  const faces: [P3, P2[]][] = [
+    [d, [P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)]],
+    [[-d[0], -d[1], 0], [P(x0, y0, z0), P(x0, y1, z0), P(x0, y1, z1), P(x0, y0, z1)]],
+    [n, [P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)]],
+    [[-n[0], -n[1], 0], [P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)]],
+    [[0, 0, 1], [P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)]],
+  ];
+  return faces.filter(([nn]) => visible(nn)).map(([nn, pts]) => ({ tone: toneOf(nn), pts }));
+}
+
+/** The inside of a box that is open on its front face (y = b[1]): the faces seen through the opening, back to front: the back wall (looks +y), the left inner
+    wall (looks +x) and the floor (looks up). B106: an opened thing shows a room with depth, never contents painted on its front face. Clip them to `opening`. */
+export function cavity(a: P3, b: P3, u: number, o: P2 = [0, 0]): { walls: Poly[]; opening: P2[] } {
+  const [x0, y0, z0] = a, [x1, y1, z1] = b, P = (x: number, y: number, z: number) => isoAt([x, y, z], u, o);
+  return {
+    walls: [
+      { tone: 1, pts: [P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)] },
+      { tone: 2, pts: [P(x0, y0, z0), P(x0, y1, z0), P(x0, y1, z1), P(x0, y0, z1)] },
+      { tone: 0, pts: [P(x0, y0, z0), P(x1, y0, z0), P(x1, y1, z0), P(x0, y1, z0)] },
+    ],
+    opening: [P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)],
+  };
+}
+
 /** Outline points of shapes in a plane's own 2D coordinates. */
 export function roundRectPts(cx: number, cz: number, w: number, h: number, r: number, n = 8): P2[] {
   const out: P2[] = [];
