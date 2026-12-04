@@ -5,6 +5,26 @@
 // the list and the new-video form
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
+// Three pages, one document (klipian/server.py serves all three paths): the videos (/create-motion; a video's steps open at #id), the new-video
+// form (/create-motion/new) and the Motion skill (/create-motion/skill). The rail (shared/topbar.js) links them.
+const VIEW = /\/new\/?$/.test(location.pathname) ? "new" : /\/skill\/?$/.test(location.pathname) ? "skill" : "videos";
+(function showView() {
+  const H1 = { videos: "Videos", new: "New motion", skill: "Motion skill" }[VIEW];
+  byId("rmH1").textContent = H1;
+  document.title = `klipian: ${VIEW === "videos" ? "motion videos" : H1.toLowerCase()}`;
+  byId("rmNewBtn").hidden = VIEW !== "videos";
+  byId("rmSkillPane").hidden = VIEW !== "skill";
+  byId("rmVideosPane").hidden = VIEW === "skill";
+  byId("rmNew").hidden = VIEW !== "new";
+  byId("rmList").hidden = byId("rmListTip").hidden = VIEW !== "videos";
+  if (VIEW === "skill") {                                         // a plain link carries no profile header
+    byId("rmSkillLink").href = profileUrl("/api/motion/skill");
+    byId("rmSkillLinkGem").href = profileUrl("/api/motion/skill?for=gemini");
+    byId("rmSkillLinkGpt").href = profileUrl("/api/motion/skill?for=chatgpt");
+  }
+  if (VIEW === "new") byId("rmTopic").focus();
+})();
+
 async function loadList(selectId) {
   try {
     const j = await call(`${API}/projects`);
@@ -17,6 +37,7 @@ async function loadList(selectId) {
   const miss = byId("rmMissing");
   miss.hidden = STATUS.installed;
   miss.innerHTML = STATUS.installed ? "" : `<p><b>The video engine is not ready.</b> ${esc(STATUS.message)}</p>`;
+  if (VIEW !== "videos") return;                         // the form and the skill pages show no list
   drawList();
   const want = selectId || (location.hash || "").slice(1) || CUR?.id;
   if (want && LIST.some((p) => p.id === want)) await choose(want);
@@ -35,6 +56,7 @@ function showHome() {
   drawList();
 }
 window.addEventListener("hashchange", () => {
+  if (VIEW !== "videos") return;
   const id = location.hash.slice(1);
   if (!id) { if (CUR) showHome(); }
   else if (id !== WANT && LIST.some((p) => p.id === id)) choose(id);
@@ -119,8 +141,7 @@ function drawList() {
   const sig = JSON.stringify([TOPIC_UI.q, TOPIC_UI.status, TOPIC_UI.need, TOPIC_UI.dur, TOPIC_UI.music, TOPIC_UI.sort]);
   if (sig !== topicSig) { topicSig = sig; topicPager.first(); }
   const visible = topicPager.slice(rows);
-  if (!LIST.length && byId("rmNew").hidden) showNewForm(true);
-  if (!LIST.length) { list.innerHTML = `<p class="rm-empty">No video yet. Press "+ New video" to start.</p>`; return; }
+  if (!LIST.length) { list.innerHTML = `<p class="rm-empty">No video yet. <a class="rm-link" href="/create-motion/new">Start a new motion</a>.</p>`; return; }
   if (!rows.length) { list.innerHTML = `<p class="rm-empty">No topic matches. <button class="btn sm" type="button" data-act="topicReset">Clear filters</button></p>`; return; }
   const titleCount = {};
   for (const p of LIST) { const k = (p.title || p.topic || "").trim().toLowerCase(); titleCount[k] = (titleCount[k] || 0) + 1; }
@@ -153,26 +174,7 @@ byId("rmList").addEventListener("keydown", (e) => {
   if (b) choose(b.dataset.id);
 });
 
-// "+ New video" opens the form above the list; it opens by itself when there is no video yet
-function showNewForm(on) {
-  byId("rmNew").hidden = !on;
-  byId("rmNewBtn").setAttribute("aria-expanded", String(on));
-  if (on) byId("rmTopic").focus();
-}
-byId("rmNewBtn").addEventListener("click", () => showNewForm(byId("rmNew").hidden));
-byId("rmHomeTabs").addEventListener("click", (e) => {            // Videos / klipian skill
-  const b = e.target.closest("[data-home]");
-  if (!b) return;
-  const skill = b.dataset.home === "skill";
-  byId("rmSkillLink").href = profileUrl("/api/motion/skill");
-  byId("rmSkillLinkGem").href = profileUrl("/api/motion/skill?for=gemini");
-  byId("rmSkillLinkGpt").href = profileUrl("/api/motion/skill?for=chatgpt");        // a plain link carries no profile header
-  for (const t of byId("rmHomeTabs").children) { const on = t === b; t.setAttribute("aria-selected", String(on)); t.setAttribute("aria-pressed", String(on)); }
-  byId("rmSkillPane").hidden = !skill;
-  byId("rmVideosPane").hidden = skill;
-  byId("rmNewBtn").hidden = skill;
-});
-byId("rmNewCancel").addEventListener("click", () => showNewForm(false));
+byId("rmNewCancel").addEventListener("click", () => { location.href = "/create-motion"; });
 
 byId("rmDur").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-d]");
@@ -194,9 +196,6 @@ byId("rmNew").addEventListener("submit", async (e) => {
   err.textContent = "";
   try {
     const j = await call(`${API}/create`, { topic: byId("rmTopic").value, duration: newDuration, notes: byId("rmNotes").value, options: { ...readOptions(byId("rmOptsNew")), maker: byId("rmNew").querySelector('input[name="rmMaker"]:checked').value } });
-    byId("rmTopic").value = ""; byId("rmNotes").value = "";
-    const normal = byId("rmNew").querySelector('input[name="rmMaker"][value="claude-code"]');      // the next video starts on the normal route
-    normal.checked = true; normal.dispatchEvent(new Event("change", { bubbles: true }));
-    await loadList(j.project.id);
+    location.href = `/create-motion#${encodeURIComponent(j.project.id)}`;   // the new video's steps, on the videos page
   } catch (ex) { err.textContent = ex.message; }
 });

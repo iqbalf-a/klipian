@@ -32,13 +32,10 @@
 
       <!-- ═════════ home: the form for a new topic and the table of the topics already made ═════════ -->
       <section class="rm-home" id="rmHome" aria-label="Motion video">
-        <div class="rm-listhead"><h1 class="rm-h1">Create Motion</h1><button class="btn main" id="rmNewBtn" type="button" aria-expanded="false" aria-controls="rmNew">+ New video</button></div>
-        <div class="rm-tabs" role="tablist" aria-label="Create Motion" id="rmHomeTabs">
-          <button class="btn" type="button" role="tab" data-home="videos" aria-selected="true" aria-pressed="true">Videos</button>
-          <button class="btn" type="button" role="tab" data-home="skill" aria-selected="false" aria-pressed="false">klipian skill</button>
-        </div>
-        <div class="ws-panel rm-skill" id="rmSkillPane" role="tabpanel" hidden>
-          <h2 class="rm-h2">klipian skill: make videos without pasting a brief</h2>
+        <!-- three pages, one document (page-list.js, VIEW): /create-motion the videos, /create-motion/new the form, /create-motion/skill the skill -->
+        <div class="rm-listhead"><h1 class="rm-h1" id="rmH1">Videos</h1><a class="btn main" id="rmNewBtn" href="/create-motion/new">+ New motion</a></div>
+        <div class="ws-panel rm-skill" id="rmSkillPane" hidden>
+          <h2 class="rm-h2">Motion skill: make videos without pasting a brief</h2>
           <p>One skill, uploaded once to claude.ai, for <b>every</b> topic. In a chat you write <code>-create 2d "your topic"</code> (looks: iso, 2d, text, ricks; a number such as 45 sets the seconds) and Claude makes the whole video and hands back one zip. You import that zip in a video's Story step (route: Special, another AI).</p>
           <ol class="rm-hint rm-maker-steps">
             <li>Download the one for your AI below (a snapshot of today's rules, the approved example of each look and the recently used sounds, sets and faces).</li>
@@ -54,7 +51,6 @@
         </div>
         <div id="rmVideosPane">
         <form class="ws-panel rm-new" id="rmNew" autocomplete="off" hidden>
-          <h2 class="rm-h2">New video</h2>
           <div class="rm-row">
             <label class="ws-field rm-grow">Topic
               <input class="ws-input rm-boxed" id="rmTopic" type="text" maxlength="200" required placeholder="e.g. fakta seru tentang colokan listrik panas">
@@ -127,7 +123,7 @@
         <div class="rm-lbar" id="rmListBar" hidden></div>
         <div id="rmList" class="rm-list" role="list"></div>
         <div class="pager" id="rmPager" hidden></div>
-        <p class="rm-hint">Tip: the steps are explained in the <a class="rm-link" href="/guide#motion" target="_blank" rel="noopener">Guide</a>. klipian needs no API key; its AI is Claude Code on this computer.</p>
+        <p class="rm-hint" id="rmListTip">Tip: the steps are explained in the <a class="rm-link" href="/guide#motion" target="_blank" rel="noopener">Guide</a>. klipian needs no API key; its AI is Claude Code on this computer.</p>
         </div>
       </section>
 

@@ -441,7 +441,7 @@
   if (window.GUIDE_HAS_PROFILE) return;
   const nav = document.getElementById("areaSwitch");
   nav.removeAttribute("data-area");                       // topbar.js leaves it alone
-  nav.innerHTML = '<a href="/profiles?next=%2Fguide">Choose profile</a><a href="/guide" aria-current="page">Guide</a>';
+  nav.innerHTML = '<a class="rail-item" href="/profiles?next=%2Fguide"><span>Choose profile</span></a>';
   document.getElementById("profileChip").remove();
 })();
 </script>

@@ -779,8 +779,8 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
             path = "/ui/admin.html"
         if path.rstrip("/") == "/autopilot":
             path = "/ui/autopilot.html"
-        if path.rstrip("/") == "/create-motion":
-            path = "/ui/remotion.html"          # the Motion page (topic -> brief -> story -> voice -> render)
+        if path.rstrip("/") in ("/create-motion", "/create-motion/new", "/create-motion/skill"):
+            path = "/ui/remotion.html"          # the Motion pages: the videos (a video's steps at #id), a new video, the skill
         if path.rstrip("/") == "/remotion":
             return self._open_studio()          # Remotion's own Studio, in a new page
         if path.rstrip("/") == "/guide":

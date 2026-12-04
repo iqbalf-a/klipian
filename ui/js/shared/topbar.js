@@ -36,7 +36,10 @@ function applyTheme(mode) {
   // The icon shows what you are LOOKING AT; the label says where it came
   // from. Showing "the other one" is the common alternative and it reads
   // as a lie when the answer is "whatever the system says".
-  btn.textContent = effective === "light" ? "☀" : "☾";
+  const glyph = effective === "light" ? "☀" : "☾";
+  if (btn.classList.contains("rail-item")) {   // the rail's: the look you see, then which setting gives it
+    btn.innerHTML = `<span class="rail-glyph" aria-hidden="true">${glyph}</span><span>${mode === "auto" ? "System theme" : mode === "light" ? "Light theme" : "Dark theme"}</span>`;
+  } else btn.textContent = glyph;
   btn.title = mode === "auto"
     ? `Theme: follows your system (currently ${effective}): click to lock it`
     : `Theme: ${mode}: click for ${THEMES[(THEMES.indexOf(mode) + 1) % THEMES.length]}`;
@@ -106,18 +109,16 @@ setInterval(updateTopClock, 30000);
 })();
 
 
-/* The rail, ONE copy for every page: Clips, Motion (klipian's two tools) and Library, an icon over its name, down the left edge. A page only has
-   `<header data-topbar="edit|workspace|sources|motion|autopilot|guide">`; topbar-build.js makes the empty rail (#areaSwitch) and the links are made
-   here. Guide lives in the "?" panel, so it is not in the rail. A profile that only makes Motion videos (/api/profiles "focus": "motion", from
-   klipian/profiles.py) gets Motion first and its brand link goes to /create-motion, so it does not land on an empty Edit screen. */
+/* The rail, ONE copy for every page: klipian's two tools, each with its pages under it (Clips: Edit, Sources, Autopilot, clips from a long
+   video; Motion: New motion, Videos, Motion skill), then Library, an icon beside its name. A page only has `<header data-topbar="edit|workspace|sources|motion|autopilot|guide">`;
+   topbar-build.js makes the empty rail (#areaSwitch) and the links are made here. A profile that only makes Motion videos (/api/profiles "focus":
+   "motion", from klipian/profiles.py) gets Motion first and its brand link goes to /create-motion, so it does not land on an empty Edit screen. */
 (function areaSwitch() {
   const nav = document.querySelector("#areaSwitch[data-area]");
-  const head = document.querySelector("header[data-topbar]");
-  if (!nav || !head) return;
-  // Clips is one tool with three screens (Edit, Sources, Autopilot: clips from a long video), so it gets a second row under the bar.
-  const PAGES = { edit: "/", sources: "/sources", autopilot: "/autopilot", motion: "/create-motion" };
-  const GROUPS = { create: ["motion"], cut: ["edit", "sources", "autopilot"] };
-  const LABEL = { create: "Motion", cut: "Clips", edit: "Edit", sources: "Sources", autopilot: "Autopilot" };
+  if (!nav) return;
+  const PAGES = { edit: "/", sources: "/sources", autopilot: "/autopilot", motion: "/create-motion", "motion-new": "/create-motion/new", "motion-skill": "/create-motion/skill" };
+  const GROUPS = { create: ["motion-new", "motion", "motion-skill"], cut: ["edit", "sources", "autopilot"] };
+  const LABEL = { create: "Motion", cut: "Clips", edit: "Edit", sources: "Sources", autopilot: "Autopilot", motion: "Videos", "motion-new": "New motion", "motion-skill": "Motion skill" };
   const ORDER = { edit: ["cut", "create"], motion: ["create", "cut"] };
   // the stroke style of the editor's sidebar icons; Clips is the sidebar's own scissors, Motion a frame with a play mark, Library a stack of clips
   const svg = (d) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -126,30 +127,25 @@ setInterval(updateTopClock, 30000);
     create: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>'),
     library: svg('<rect x="3" y="10" width="18" height="11" rx="2"/><path d="M5.5 6.5h13M8 3h8"/>'),
   };
-  const here = Object.keys(GROUPS).find((g) => GROUPS[g].includes(nav.dataset.area)) || (nav.dataset.area === "workspace" ? "library" : null);
-  const link = (key, href, label) => {
+  const area = nav.dataset.area;
+  const here = Object.keys(GROUPS).find((g) => GROUPS[g].includes(area)) || (area === "workspace" ? "library" : null);
+  const link = (cls, href, html, current) => {
     const a = document.createElement("a");
+    a.className = cls;
     a.href = href;
-    a.innerHTML = `${ICON[key]}<span>${label}</span>`;
-    if (key === here) a.setAttribute("aria-current", "page");
+    a.innerHTML = html;
+    if (current) a.setAttribute("aria-current", "page");
+    return a;
+  };
+  const tool = (key, href, label) => {
+    // a tool is never the filled tile: the page under it is, and the tool is only marked open
+    const a = link("rail-item", href, `${ICON[key]}<span>${label}</span>`, key === here && !GROUPS[key]);
+    if (GROUPS[key] && key === here) a.classList.add("is-open");
     return a;
   };
   const draw = (focus) => {
-    nav.replaceChildren(...ORDER[focus].map((g) => link(g, PAGES[GROUPS[g][0]], LABEL[g])), link("library", "/library", "Library"));
-    if (head.nextElementSibling?.classList.contains("subnav")) head.nextElementSibling.remove();   // draw() runs again once the profile focus is known
-    if (here === "cut") {
-      const sub = document.createElement("nav");
-      sub.className = "subnav";
-      sub.setAttribute("aria-label", "Clips");
-      sub.replaceChildren(...GROUPS.cut.map((k) => {
-        const a = document.createElement("a");
-        a.href = PAGES[k];
-        a.textContent = LABEL[k];
-        if (k === nav.dataset.area) a.setAttribute("aria-current", "page");
-        return a;
-      }));
-      head.after(sub);
-    }
+    nav.replaceChildren(...ORDER[focus].flatMap((g) => [tool(g, g === "create" ? PAGES.motion : PAGES[GROUPS[g][0]], LABEL[g]),   // Motion itself opens the list
+      ...GROUPS[g].map((k) => link("rail-sub", PAGES[k], `<span>${LABEL[k]}</span>`, k === area))]), tool("library", "/library", "Library"));
     const brand = document.querySelector("a.brand");
     if (brand) brand.setAttribute("href", focus === "motion" ? "/create-motion" : "/");
   };

@@ -223,4 +223,4 @@ label.btn { display: inline-flex; align-items: center; cursor: pointer; }
 .rm-dur-custom { width: 84px; }
 .rm-dup { font-weight: 500; font-size: var(--t-11); color: var(--text-faint); margin-left: 6px; }
 .rm-skill { margin-top: 12px; display: grid; gap: 12px; }
-#rmHomeTabs { margin: 12px 0; }
+.rm-listhead + .ws-panel, .rm-listhead + div > .ws-panel:first-child { margin-top: 16px; }

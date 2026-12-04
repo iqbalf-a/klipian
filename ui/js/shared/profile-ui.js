@@ -32,7 +32,7 @@
       <button class="profile-chip-btn" type="button" id="profileChipBtn" aria-haspopup="menu" aria-expanded="false"
               title="Profile: ${esc(name)}">
         <span class="profile-dot" aria-hidden="true"></span>
-        <span>${esc(name)}</span>
+        <span class="profile-name">${esc(name)}</span>
         ${isGuest ? "" : `<span class="profile-yt" id="profileYt" data-light="grey" hidden title="YouTube"></span>`}
       </button>
       <div class="profile-menu" id="profileMenu" role="menu" hidden>

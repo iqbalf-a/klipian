@@ -62,10 +62,12 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--r-pill);
 }
-/* The rail (topbar-build.js, links from topbar.js): the tools down the left edge, an icon over its name, like a video editor's tool column.
-   The bar runs the full width above it; the page moves right by --rail-w. The open tool is a FILLED accent tile, not a border and coloured
-   text: ian found the outlined state too faint to tell where you are. Theme sits at the foot. */
+/* The rail (topbar-build.js, links from topbar.js): the tools down the left edge, like a video editor's tool column. From 1280 px it is wide,
+   an icon beside each name, with Edit, Sources and Autopilot under Clips and the channel's name at the foot. Under 1280 it folds to icons over
+   short names, so the editor's work column keeps its room at 1024. The bar runs the full width above it; the page moves right by --rail-w.
+   The open screen is a FILLED accent tile, not a border and coloured text: ian found the outlined state too faint to tell where you are. */
 :root { --rail-w: 68px; }
+@media (min-width: 1280px) { :root { --rail-w: 212px; } }
 html.has-rail body { padding-left: var(--rail-w); }
 html.has-rail header[data-topbar] { margin-left: calc(-1 * var(--rail-w)); }
 .rail {
@@ -73,18 +75,42 @@ html.has-rail header[data-topbar] { margin-left: calc(-1 * var(--rail-w)); }
   display: flex; flex-direction: column; padding: 10px 8px;
   background: var(--bg-1); border-right: 1px solid var(--glass-border);
 }
-.rail-tools { display: flex; flex-direction: column; gap: 4px; }
-.rail-tools a {
-  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px 7px;
+.rail-tools, .rail-foot { display: flex; flex-direction: column; gap: 3px; }
+.rail-tools > .rail-item:not(:first-child) { margin-top: 10px; }   /* each tool starts its own group */
+.rail-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--glass-border); }
+.rail-item, .rail-sub {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px 7px; width: 100%;
+  font: inherit; font-size: var(--t-11); font-weight: 600; line-height: 1.2; text-align: center; color: var(--text-muted); text-decoration: none;
+  background: none; border: 0; cursor: pointer;
   border-radius: var(--r-s); border-start-start-radius: .25rem; border-end-start-radius: .25rem;
-  font-size: var(--t-11); font-weight: 600; line-height: 1.2; text-align: center; color: var(--text-muted); text-decoration: none;
   transition: color var(--fast), background var(--fast);
 }
-.rail-tools a:hover { color: var(--text); background: var(--glass-strong); }
-.rail-tools a[aria-current="page"] { color: var(--accent-text); background: var(--accent); }
-.rail-foot { margin-top: auto; display: flex; justify-content: center; }
-.rail-theme { width: 100%; font-size: var(--t-14); padding: 6px 0; }
-/* The page's context after the channel (Edit: project > video). Always there, empty on most pages: it is the flexible gap that keeps
+.rail-item svg { flex: none; }
+.rail-sub { padding: 6px 2px; font-weight: 500; }
+.rail-item:hover, .rail-sub:hover { color: var(--text); background: var(--glass-strong); }
+.rail-item.is-open { color: var(--text); }
+.rail-item[aria-current="page"], .rail-sub[aria-current="page"] { color: var(--accent-text); background: var(--accent); font-weight: 700; }
+.rail-glyph { width: 20px; flex: none; font-size: 15px; line-height: 20px; text-align: center; }
+.rail-theme > span + span { display: none; }      /* folded: the sun or moon alone */
+/* the channel: its colour dot (and the YouTube light) folded, the dot and its name wide; the menu opens upward */
+#profileChip { margin-top: 6px; }
+.rail .profile-chip { display: flex; }
+.rail .profile-chip-btn { width: 100%; justify-content: center; padding: 8px 4px; gap: 6px; }
+.rail .profile-dot { width: 16px; height: 16px; }
+.rail .profile-name { display: none; }
+.rail .profile-menu { top: auto; bottom: calc(100% + 6px); }
+@media (min-width: 1280px) {
+  .rail-item, .rail-sub { flex-direction: row; gap: 10px; padding: 10px 12px; font-size: var(--t-13); text-align: left; }
+  .rail-sub { padding: 8px 12px 8px 42px; }           /* lines up with the names above it */
+  .rail-tools > .rail-item:not(:first-child) { margin-top: 14px; }
+  .rail-tools, .rail-foot { gap: 4px; }
+  .rail-theme > span + span { display: inline; }
+  .rail .profile-chip-btn { justify-content: flex-start; padding: 8px 10px; gap: 10px; }
+  .rail .profile-dot { width: 20px; height: 20px; }
+  .rail .profile-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .rail .profile-yt { margin-left: auto; }
+}
+/* The page's context after the brand (Edit: project > video). Always there, empty on most pages: it is the flexible gap that keeps
    "N running", "?" and the clock on the right. */
 .top-context { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
 
@@ -255,14 +281,6 @@ input[type="radio"]:not(:disabled), [role="button"]:not([aria-disabled="true"]) 
    (.bulk-end, red Delete then Clear). Rules in docs/ui-design.md. */
 .bulk-count { font-weight: 700; color: var(--text); }
 .bulk-end { margin-left: auto; display: inline-flex; align-items: center; gap: var(--s2, 8px); }
-
-/* The second row under the bar for a goal with several screens (Cut: Edit, Sources, Autopilot): plain underlined tabs. A fixed height, and the space is
-   kept while the script has not made it yet, so the page does not drop down when the row appears. */
-.subnav { display: flex; align-items: stretch; gap: 20px; height: 40px; box-sizing: border-box; padding: 0 20px; border-bottom: 1px solid var(--glass-border); background: var(--bg-0); }
-.subnav a { display: flex; align-items: center; font-size: var(--t-13); font-weight: 600; color: var(--text-muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.subnav a:hover { color: var(--text); }
-.subnav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
-header:is([data-topbar="edit"], [data-topbar="sources"], [data-topbar="autopilot"]):not(:has(+ .subnav)) { margin-bottom: 40px; }
 
 /* The bar on every page except Edit (which has the same look as .topbar in app.css inside its grid): made by shared/topbar-build.js. */
 .topbar-shared {
