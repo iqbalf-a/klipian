@@ -4,7 +4,7 @@ import { makeCast } from "../src/ricks3/act.ts";
 import { captionGroups, captionAt } from "../src/ricks3/captionLogic.ts";
 import { camAt, dolly, frame, orbit, tiltTo, V } from "../src/ricks3/core.ts";
 import { KID } from "../src/ricks3/bengkelScene.ts";
-import { ARM, armTo, blendArm, idle } from "../src/ricks3/rig.ts";
+import { ARM, armTo, blendArm, idle, legFront } from "../src/ricks3/rig.ts";
 const m = { name: "a", person: KID, at: [3, 1] as [number, number] };
 const c = makeCast([m], { a: [{ t: 1, walk: [0.5, 1], dur: 3 }] });
 assert.deepEqual(c.place("a", 0), [3, 1]); assert.deepEqual(c.place("a", 5).map((v) => +v.toFixed(6)), [0.5, 1]);
@@ -33,3 +33,5 @@ const ra = armTo(0.14, 0.98), rb = armTo(0.66, 0.2, true);
 for (let k = 0; k <= 10; k++) { const a = blendArm(ra, rb, k / 10), up = Math.hypot(a[0], a[1]), lo = Math.hypot(a[2] - a[0], a[3] - a[1]); assert.ok(Math.abs(up - ARM[0]) < 1e-6 && Math.abs(lo - ARM[1]) < 1e-6, `bone lengths at ${k / 10}: ${up.toFixed(3)} ${lo.toFixed(3)}`); }
 let blinks = 0; for (let f = 40 * 30; f < 60 * 30; f++) if (idle(f / 30, 3).blink) blinks++; assert.ok(blinks >= 8, `idle blinks after 40 s: ${blinks} frames`);
 console.log("ricks3 kit check: ok");
+// B101: a front leg never bows out: crouched (hips at 0.8 of the leg) or straight, the knee stays within 0.04 W of the hip-foot line
+for (const fy of [1.2, 0.95, 0.8]) for (const s of [-1, 1]) { const [kx, , fx] = legFront(s, s * 0.2, fy); assert.ok(Math.abs(kx - (s * 0.16 + fx) / 2) <= 0.04, `bow legs: knee ${kx} at hip height ${fy}`); }

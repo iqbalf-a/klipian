@@ -14,6 +14,7 @@ import { Billboard } from "./Billboard.tsx";
 import { Captions, type CapWord } from "./Captions.tsx";
 import { Post } from "./Post.tsx";
 import { DEFAULT_LOOK, Toonify, type Look } from "./toon.tsx";
+import { LookCtx, RichEnv, Richify } from "./pbr.tsx";
 import { Barrel, Bike, Clutter, Crate, FarLayer, Ground, Plant, SUN, Shed, Sky, Stall, Tyre, useTextures, type Tx } from "./Set.tsx";
 import { V, camAt, type Cam, type Shot } from "./core.ts";
 import type { Cast } from "./act.ts";
@@ -38,7 +39,7 @@ export type SceneDef = {
   extras?: (t: number, cam: Cam) => React.ReactNode;
   /** ambient occlusion strength of Post (default 0.15) and the billboard resolution (px per head width, default 190) */
   ao?: number; px?: number;
-  /** B87: the set look (toon.tsx), default "toon-line"; "v1" = the pre-B87 realistic set (es balok, telur); also read from the render's input props `look` (look tests) */
+  /** the set look (toon.tsx): default "rich" (B99, Poly Haven materials); "toon-line" = the B87 cartoon set (alasan-ilmiah); "v1" = the pre-B87 realistic set (es balok, telur); also read from the render's input props `look` (look tests) */
   look?: Look;
 };
 export const sceneFrames = (d: SceneDef, fps = 30) => Math.round(d.seconds * fps);
@@ -60,19 +61,21 @@ const PartView: React.FC<{ p: SetPart; tx: Tx; cam: Cam; t: number }> = ({ p, tx
 };
 
 export const RicksScene: React.FC<{ def: SceneDef }> = ({ def }) => {
-  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps, look = def.look ?? (getInputProps().look as Look | undefined) ?? DEFAULT_LOOK, toon = look !== "v1", tx = useTextures(toon), cam = camAt(def.shots, t, def.seconds), list = def.cast.actors(t);
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps, look = def.look ?? (getInputProps().look as Look | undefined) ?? DEFAULT_LOOK, toon = look !== "v1" && look !== "rich", rich = look === "rich", tx = useTextures(toon), cam = camAt(def.shots, t, def.seconds), list = def.cast.actors(t);
   return (
     <AbsoluteFill style={{ background: "#d4ebfb" }}>
       <ThreeCanvas shadows width={1080} height={1920} camera={{ fov: 40, near: 0.05, far: 220, position: cam.pos.toArray() as [number, number, number] }}>
         <fog attach="fog" args={["#d4ebfb", 35, 150]} />
-        <hemisphereLight args={["#8fc8ff", "#f0d49a", toon ? 1.5 : 1.15]} />
-        <directionalLight position={SUN.clone().multiplyScalar(14).toArray()} intensity={toon ? 1.9 : 2.8} color="#ffe6b0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={1} shadow-camera-far={40} shadow-bias={-0.0004} shadow-normalBias={0.03} />
+        <hemisphereLight args={["#8fc8ff", "#f0d49a", toon ? 1.5 : rich ? 0.75 : 1.15]} />
+        {rich && <RichEnv />}
+        <directionalLight position={SUN.clone().multiplyScalar(14).toArray()} intensity={toon ? 1.9 : rich ? 3.1 : 2.8} color="#ffe6b0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={1} shadow-camera-far={40} shadow-bias={-0.0004} shadow-normalBias={0.03} />
         <RicksCamera cam={cam} />
-        <Post cam={cam} ao={toon ? 0 : def.ao ?? 0.15} {...(toon ? { toon: true } : {})} />
-        {(() => { const world = <>{def.parts.map((p, i) => <PartView key={i} p={p} tx={tx} cam={cam} t={t} />)}{def.extras?.(t, cam)}</>; return toon ? <Toonify look={look}>{world}</Toonify> : world; })()}
+        <Post cam={cam} {...(rich ? { exposure: 1.12, sat: 1.22 } : {})} ao={toon || rich ? 0 : def.ao ?? 0.15} {...(toon ? { toon: true } : {})} />
+        {(() => { const world = <>{def.parts.map((p, i) => <PartView key={i} p={p} tx={tx} cam={cam} t={t} />)}{def.extras?.(t, cam)}</>; return <LookCtx.Provider value={look}>{toon ? <Toonify look={look}>{world}</Toonify> : rich ? <Richify>{world}</Richify> : world}</LookCtx.Provider>; })()}
         {list.map((a) => <Billboard key={a.key} pos={V(a.x, a.y - a.drop * a.W, a.z)} person={a.person} face={a.face} pose={a.pose} cam={cam} sun={SUN} W={a.W} px={def.px ?? 190} />)}
       </ThreeCanvas>
-      {!toon && <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 62%, rgba(20,20,60,.22) 100%)", pointerEvents: "none" }} />}
+      {/* B98: the corners a little darker so the middle reads lit (soft on the cartoon set) */}
+      <div style={{ position: "absolute", inset: 0, background: toon ? "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(40,24,70,.2) 100%)" : "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 62%, rgba(20,20,60,.22) 100%)", pointerEvents: "none" }} />
       {def.words && <Captions words={def.words} t={t} />}
     </AbsoluteFill>
   );

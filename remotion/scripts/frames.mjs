@@ -10,20 +10,20 @@ import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const raw = process.argv.slice(2), sheet = raw.includes("--sheet");
+const raw = process.argv.slice(2), sheet = raw.includes("--sheet"), lookArg = raw[raw.indexOf("--look") + 1], inputProps = raw.includes("--look") ? { look: lookArg } : {};   // --look <name>: a ricks3 set look test
 const strips = raw.flatMap((a, i) => (raw[i - 1] === "--strip" ? [a] : []));
-const [id, dir, ...times] = raw.filter((a, i) => a !== "--sheet" && a !== "--strip" && raw[i - 1] !== "--strip");
+const [id, dir, ...times] = raw.filter((a, i) => a !== "--sheet" && a !== "--strip" && raw[i - 1] !== "--strip" && a !== "--look" && raw[i - 1] !== "--look");
 for (const st of strips) { const [a, b, step = 0.2] = st.split(":").map(Number); if (![a, b, step].every(Number.isFinite) || !(step > 0) || b < a) { console.error(`bad --strip "${st}": use a:b[:step]`); process.exit(1); } for (let x = a; x <= b + 1e-9; x += step) times.push(x.toFixed(2)); }
 if (!id || !dir || !times.length) { console.error("usage: node scripts/frames.mjs <composition> <folder> <seconds...> [--strip a:b[:step]] [--sheet]"); process.exit(1); }
 const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "index.ts"), publicDir: path.join(ROOT, "public") });
 const chromiumOptions = { gl: "angle" };
-const composition = await selectComposition({ serveUrl, id, chromiumOptions, logLevel: "error" });
+const composition = await selectComposition({ serveUrl, id, chromiumOptions, inputProps, logLevel: "error" });
 const outDir = path.join(ROOT, "out", dir);
 mkdirSync(outDir, { recursive: true });
 for (const s of times) {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(Number(s) * composition.fps));
   const output = path.join(outDir, `t-${Number(s).toFixed(2)}.png`);
-  await renderStill({ composition, serveUrl, output, frame, chromiumOptions, imageFormat: "png", logLevel: "error", timeoutInMilliseconds: 120000 });  // fonts can take longer than the default 30 s on a busy machine
+  await renderStill({ composition, serveUrl, output, frame, chromiumOptions, inputProps, imageFormat: "png", logLevel: "error", timeoutInMilliseconds: 120000 });  // fonts can take longer than the default 30 s on a busy machine
   console.log(output);
 }
 if (sheet) {                                         // one labelled thumbnail per frame, then one tile image

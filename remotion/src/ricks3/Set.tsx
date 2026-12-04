@@ -7,6 +7,7 @@
    field and the colour grade are Post.tsx. Every shot is a pure function of (shot, t). */
 import React, { useMemo } from "react";
 import * as THREE from "three";
+import { PBRMat } from "./pbr.tsx";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { V, painted, rnd } from "./core.ts";
@@ -117,10 +118,10 @@ const toonMap = (() => { const d = new Uint8Array([120, 120, 120, 255, 200, 200,
 const useRep = (t: THREE.Texture | undefined, rx: number, ry: number) => useMemo(() => { if (!t) return undefined; const c = t.clone(); c.repeat.set(rx, ry); c.needsUpdate = true; return c; }, [t, rx, ry]);
 type V3 = [number, number, number];
 /** a rounded (bevelled) box: every edge catches a light highlight */
-export const RBox: React.FC<{ size: V3; pos: V3; rot?: V3; color?: string; map?: THREE.Texture; rep?: [number, number]; r?: number; rough?: number; metal?: number; cast?: boolean }> = ({ size, pos, rot = [0, 0, 0], color = "#ffffff", map, rep = [1, 1], r = 0.03, rough = 0.7, metal = 0, cast = true }) => {
+export const RBox: React.FC<{ size: V3; pos: V3; rot?: V3; color?: string; map?: THREE.Texture; rep?: [number, number]; r?: number; rough?: number; metal?: number; cast?: boolean; ph?: string; phRep?: [number, number] }> = ({ size, pos, rot = [0, 0, 0], color = "#ffffff", map, rep = [1, 1], r = 0.03, rough = 0.7, metal = 0, cast = true, ph, phRep }) => {
   const geo = useMemo(() => new RoundedBoxGeometry(size[0], size[1], size[2], 3, Math.min(r, Math.min(...size) / 2.2)), [size[0], size[1], size[2], r]);
   const m = useRep(map, rep[0], rep[1]);
-  return <mesh geometry={geo} position={pos} rotation={rot} castShadow={cast} receiveShadow><meshStandardMaterial color={color} map={m} roughness={rough} metalness={metal} /></mesh>;
+  return <mesh geometry={geo} position={pos} rotation={rot} castShadow={cast} receiveShadow>{ph ? <PBRMat ph={ph} rep={phRep ?? rep} color={color} metal={metal} /> : <meshStandardMaterial color={color} map={m} roughness={rough} metalness={metal} />}</mesh>;
 };
 export const Cyl: React.FC<{ r: number; h: number; pos: V3; rot?: V3; color: string; seg?: number; rough?: number; metal?: number; rb?: number }> = ({ r, h, pos, rot = [0, 0, 0], color, seg = 20, rough = 0.5, metal = 0, rb }) =>
   <mesh position={pos} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r, rb ?? r, h, seg]} /><meshStandardMaterial color={color} roughness={rough} metalness={metal} /></mesh>;

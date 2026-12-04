@@ -8,9 +8,10 @@
 import React, { useLayoutEffect, useRef } from "react";
 import * as THREE from "three";
 
-export type Look = "v1" | "toon" | "toon-line" | "toon-flat";
-/** B87: the default look of every ricks3 scene is the outlined toon set; "v1" is the pre-B87 realistic set (videos before B87 pin it) */
-export const DEFAULT_LOOK: Look = "toon-line";
+export type Look = "v1" | "toon" | "toon-line" | "toon-flat" | "rich";   // "rich": real Poly Haven materials (pbr.tsx), a test
+/** B99: the default look of every ricks3 scene is "rich" (Poly Haven materials, pbr.tsx); "toon-line" is the B87 cartoon set (alasan-ilmiah pins it),
+    "v1" the pre-B87 realistic set (es balok, telur pin it) */
+export const DEFAULT_LOOK: Look = "rich";
 export const OUTLINE = "#2a2238", OUTLINE_PX = 4;
 
 const stepMap = (steps: number[]) => { const d = new Uint8Array(steps.flatMap((v) => [v, v, v, 255])), t = new THREE.DataTexture(d, steps.length, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; };

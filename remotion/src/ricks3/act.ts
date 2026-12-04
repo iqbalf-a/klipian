@@ -17,7 +17,7 @@
      { t, hop: n, dur, laugh? }                     n hops in dur s (a squash before and after each, arms up with an overshoot, a laugh face)
      { t, lean: deg }                               an extra base lean from t on (eased 0.3 s) */
 import type { Face, Person, Pose } from "./draw.ts";
-import { FACE, armTo, blendArm, breath, bump, clamp, idle, kf1, legTo, lerp, mouthAt, reachWorld, rnd, walkPose, withBlink, STEP } from "./rig.ts";
+import { FACE, armTo, blendArm, breath, bump, clamp, idle, kf1, legFront, lerp, mouthAt, reachWorld, rnd, walkPose, withBlink, STEP } from "./rig.ts";
 
 export type Pt = [number, number, number];
 export type Target = Pt | string | ((t: number) => Pt);
@@ -131,7 +131,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>) {
     const hipM = S.hh * W;   // the hip height in metres
     // legs
     const wide = S.opW, sx = lerp(0.16, S.op?.stance ?? 0.4, wide), air = clamp(S.hy / 0.15), fy = S.hh - 0.32 * air;
-    const legs: Pose["leg"] = walking && w ? w.legs : [legTo(-1, -(sx + 0.06 * air), fy, -1), legTo(1, sx + 0.06 * air, fy, 1)];
+    const legs: Pose["leg"] = walking && w ? w.legs : [legFront(-1, -(sx + 0.06 * air), fy), legFront(1, sx + 0.06 * air, fy)];
     // arms: stance (blended 0.35 s), then walk swing, hop, beat, lift, point, operate on top
     const stanceBlend = (hand: Hand) => { const l = bs.filter((b): b is Extract<Beat, { stance: Stance }> => "stance" in b && b.t <= t && (!b.hand || b.hand === hand)); const c = l[l.length - 1], p = l[l.length - 2]; const a = stanceArm(c ? c.stance : "rest"), b = stanceArm(p ? p.stance : "rest"), u = c ? clamp((t - c.t) / (0.35 * S.tp)) : 1, e = u * u * (3 - 2 * u); return blendArm(b, a, e); };
     const arm = (hand: Hand): number[] => {

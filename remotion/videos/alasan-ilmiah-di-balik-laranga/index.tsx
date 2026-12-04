@@ -21,8 +21,8 @@ const READ = WORDS as CapWord[];
 const HOOK_END = story.beats[0].dur;
 
 const parts: SceneDef["parts"] = [{ part: "sky" }];
-const mainDef: SceneDef = { seconds: LOOP_AT, cast, shots, parts, extras: (t) => <World t={t} /> };
-const outroDef: SceneDef = { seconds: TOTAL - LOOP_AT, cast, shots: outroShots, parts, extras: (t) => <World t={t} /> };
+const mainDef: SceneDef = { seconds: LOOP_AT, cast, shots, parts, look: "toon-line", extras: (t) => <World t={t} /> };
+const outroDef: SceneDef = { seconds: TOTAL - LOOP_AT, cast, shots: outroShots, parts, look: "toon-line", extras: (t) => <World t={t} /> };
 
 // ---------- the hook claim at frame 0 (B41): 2 to 5 words, big, in the top third; it fades after the first sentence and comes back over the last 0.5 s (the loop) ----------
 const HOOK_LINES = [{ text: "", key: "PAYUNG", rest: " DIBUKA" }, { text: "DI DALAM", key: "", rest: "" }, { text: "RUMAH", key: "", rest: "" }];

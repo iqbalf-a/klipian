@@ -1,13 +1,15 @@
-"""B87 set-look checks of klipian/pack_check.py: PBR materials and a look "v1" pin fail in a new video, noise textures warn, the pre-B87 videos are grandfathered."""
+"""Set-look checks of klipian/pack_check.py. B99: a new ricks3 video uses the "rich" set (Poly Haven materials) and pins no older look; B100: its world has a ground that
+runs past every frame (PHGround); B87's noise-texture WARN stays; the videos made before B87 (v1) and under B87 (toon-line) are grandfathered."""
 import unittest
 from pathlib import Path
 from tests.test_ricks3_b86 import CAST, folder
 from klipian import pack_check as pc
 
-WORLD_OK = 'import { flatPlanks } from "../../src/ricks3/flat.ts";\nexport const W = () => <mesh><boxGeometry /><meshToonMaterial color="#f2a23a" /></mesh>;\n'
-WORLD_PBR = 'export const W = () => <mesh><boxGeometry /><meshStandardMaterial color="#b87a45" roughness={0.8} /></mesh>;\n'
+WORLD_OK = ('import { PHGround } from "../../src/ricks3/stage.tsx";\n'
+            'export const W = () => <group><PHGround ph="leafy_grass" /><RBox ph="kitchen_wood" size={[1, 1, 1]} pos={[0, 0.5, 0]} /></group>;\n')
+WORLD_FLAT = 'export const W = () => <mesh><boxGeometry /><meshToonMaterial color="#f2a23a" /></mesh>;\n'
+WORLD_NO_GROUND = 'export const W = () => <RBox ph="kitchen_wood" size={[1, 1, 1]} pos={[0, 0.5, 0]} />;\n'
 NOISE = 'const t = painted(256, 256, (c) => { for (let i = 0; i < 900; i++) { c.fillRect(rnd(i) * 256, rnd(i + 9) * 256, 3, 3); } });\n'
-PIN = 'const d = { seconds: 8, look: "v1" };\n'
 
 
 def video(name: str, **files: str) -> Path:
@@ -17,21 +19,32 @@ def video(name: str, **files: str) -> Path:
     return d
 
 
-class B87(unittest.TestCase):
-    def test_clean_new_video_passes(self):
-        self.assertEqual([l for l in pc.ricks3_lines(video("new-video", **{"world.tsx": WORLD_OK}), 8.4) if "B87" in l], [])
+def look_lines(d: Path) -> list[str]:
+    return [l for l in pc.ricks3_lines(d, 8.4) if "B99" in l or "B100" in l]
 
-    def test_pbr_material_fails(self):
-        out = "\n".join(pc.ricks3_lines(video("new-video", **{"world.tsx": WORLD_PBR}), 8.4))
-        self.assertIn("B87", out)
-        self.assertIn("meshStandardMaterial", out)
 
-    def test_v1_pin_fails(self):
-        self.assertIn('pins look "v1"', "\n".join(pc.ricks3_lines(video("new-video", **{"index.tsx": PIN}), 8.4)))
+class B99(unittest.TestCase):
+    def test_rich_world_with_ground_passes(self):
+        self.assertEqual(look_lines(video("new-video", **{"world.tsx": WORLD_OK})), [])
 
-    def test_pre_b87_videos_are_grandfathered(self):
-        for slug in pc.RICKS3_LOOK_V1:
-            self.assertEqual([l for l in pc.ricks3_lines(video(slug, **{"world.tsx": WORLD_PBR, "index.tsx": PIN}), 8.4) if "B87" in l], [])
+    def test_flat_world_fails(self):
+        out = "\n".join(look_lines(video("new-video", **{"world.tsx": WORLD_FLAT})))
+        self.assertIn("no Poly Haven material", out)
+        self.assertIn("B100", out)
+
+    def test_no_ground_fails(self):
+        out = look_lines(video("new-video", **{"world.tsx": WORLD_NO_GROUND}))
+        self.assertEqual(len(out), 1)
+        self.assertIn("PHGround", out[0])
+
+    def test_older_look_pin_fails(self):
+        for look in ("v1", "toon-line"):
+            out = "\n".join(look_lines(video("new-video", **{"world.tsx": WORLD_OK, "index.tsx": f'const d = {{ seconds: 8, look: "{look}" }};\n'})))
+            self.assertIn(f'pins look "{look}"', out)
+
+    def test_older_videos_are_grandfathered(self):
+        for slug in pc.RICKS3_LOOK_V1 + pc.RICKS3_LOOK_TOON:
+            self.assertEqual(look_lines(video(slug, **{"world.tsx": WORLD_FLAT, "index.tsx": 'const d = { look: "v1" };\n'})), [])
 
     def test_noise_texture_warns(self):
         self.assertEqual(len(pc.ricks3_look_warnings(video("new-video", **{"world.tsx": NOISE}))), 1)

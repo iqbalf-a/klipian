@@ -87,6 +87,7 @@ def ricks_camera(idx: str) -> list[str]:
 
 # ---------------------------------------------------------------- ricks3 (the flat-2D kit, src/ricks3): the same B64 / B67 / B69 rules, read from the video's shot list and cast
 RICKS3_LOOK_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di"]   # ricks3 videos made before B87 (the cartoon set): they pin look "v1" and keep the realistic set
+RICKS3_LOOK_TOON = ["alasan-ilmiah-di-balik-laranga"]   # made under B87 (the cartoon set, before B99): it pins look "toon-line"
 RICKS3_CAMERA_V1 = ["penjual-es-balok-yang-mengubur"]               # ricks3 videos made before B86 (narrative camera): they keep the old camera checks only
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
 RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)
@@ -431,15 +432,19 @@ def _own_sources(folder: Path):
 
 
 def ricks3_look(folder: Path) -> list[str]:
-    """B87 FAILs (new videos only): no PBR material written out in the video, no look \"v1\" pin"""
-    out = []
+    """B99 and B100 FAILs (new videos only): no pin of an older set look, real Poly Haven materials, a ground that runs past every frame"""
+    out, src = [], ""
     for f, txt in _own_sources(folder):
+        src += txt
         for n, ln in enumerate(txt.split(chr(10)), 1):
             code = ln.split("//")[0]
-            if re.search(r"mesh(Standard|Physical)Material", code):
-                out.append(f"FAIL set look (B87): {f.name}:{n} writes a `meshStandardMaterial` / `meshPhysicalMaterial`: the set is a cartoon, build with `RBox`, `Cyl`, a toon material or a flat colour and the `flat.ts` helper textures (`flatPlanks`, `flatTiles`, `flatSlats`, `flatGrain`, `flatStripes`)")
-            if re.search(r"""\blook\s*:\s*["']v1["']""", code):
-                out.append(f"FAIL set look (B87): {f.name}:{n} pins look \"v1\" (the pre-B87 realistic set): only the videos made before B87 pin it, a new video uses the default cartoon set")
+            m = re.search(r"""\blook\s*:\s*["'](v1|toon|toon-line|toon-flat)["']""", code)
+            if m:
+                out.append(f"FAIL set look (B99): {f.name}:{n} pins look \"{m.group(1)}\" (an older set): only the videos made before B99 pin it, a new video uses the default \"rich\" set")
+    if not re.search(r"\bph=|<PBRMat\b|<PHGround\b|\brich=\{", src):
+        out.append("FAIL set look (B99): the set uses no Poly Haven material: floors, walls, wood, ground and roofs are `PBRMat` / `RBox ph=` / `PHGround` textures (`node scripts/polyhaven.mjs <id>` fetches one)")
+    if not re.search(r"<PHGround\b", src):
+        out.append("FAIL no off-stage (B100): the world has no `PHGround`: the ground runs past every frame edge and the set stands among buildings, never in empty sky (`src/ricks3/stage.tsx`)")
     return out
 
 
@@ -468,7 +473,7 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
         except (OSError, ValueError):
             total = 60.0
     r = _R3(src, words)
-    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_LOOK_V1 else ricks3_look(folder))
+    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
 
 
 def is_ricks3(folder: Path) -> bool:

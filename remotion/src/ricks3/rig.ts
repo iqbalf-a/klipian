@@ -42,6 +42,12 @@ export const armTo = (out: number, down: number, up = false): [number, number, n
 export function legTo(s: number, fx: number, fy: number, kd: number): Leg {
   const hx = s * 0.16, r = ik2(fx - hx, fy, LEG, (ex) => ex * kd); return [hx + r[0], r[1], fx, fy];
 }
+/** a leg seen from the FRONT (standing, crouching, a hop): a bent knee goes toward the camera, so it reads as a shorter leg with the knee only a little outward,
+    never the bow legs "( )" that a sideways IK gives (ian 2026-12-04: "kaki karakter kenapa bengkok oval, tidak normal posturnya") */
+export function legFront(s: number, fx: number, fy: number): Leg {
+  const hx = s * 0.16, bend = clamp(1 - Math.hypot(fx - hx, fy) / (LEG[0] + LEG[1]), 0, 1);
+  return [(hx + fx) / 2 + s * Math.min(0.035, 0.12 * bend), fy * 0.5, fx, fy];
+}
 
 // ---------- body geometry (draw.ts: the head centre is 1.37 W above the hips, the shoulders 0.81 W above them) ----------------------------
 export const BUILD_BW = { slim: 0.5, normal: 0.56, round: 0.66 };
