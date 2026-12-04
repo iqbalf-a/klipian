@@ -72,15 +72,16 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--r-pill);
 }
-/* The same look as the page's buttons: compact, bordered, square-ish corners; the open one in the accent colour (like .rm-seg on /remotion). */
-.area-switch { background: none; border: 0; padding: 0; border-radius: 0; gap: 6px; }
+/* The tool switch Clips | Motion: one bordered box with two compact segments (the button shape, no pill); the open tool in the accent colour
+   (like .rm-seg on /remotion). It sits left, right after the channel; .top-context then pushes Library and the rest to the right. */
+.area-switch { background: none; border: 1px solid var(--glass-border); padding: 2px; border-radius: var(--r-ctl); gap: 2px; flex: none; }
 .area-switch a {
   font: inherit; font-size: var(--t-13); font-weight: 600;
   color: var(--text-muted);
   text-decoration: none;
   border: 1px solid transparent;
-  border-radius: var(--r-s);
-  padding: 6px 12px;
+  border-radius: var(--r-ctl);
+  padding: 4px 12px;
   white-space: nowrap;                /* "Cut Clips" and "Create Motion" broke over 2 lines beside the editor's file name */
   cursor: pointer;
   transition: color var(--fast), background var(--fast), border-color var(--fast);
@@ -91,12 +92,17 @@
   border-color: var(--accent);
   background: var(--accent-soft);
 }
-/* ian: better on the right, just left of the Theme icon, rather than
-   next to the logo -- so it moved again, this time to a genuinely
-   page-independent rule: margin-left:auto on the switch itself, not on
-   whatever happens to follow it. One rule, correct on both pages,
-   nothing to keep in sync by hand. */
-.area-switch { margin-left: auto; }
+/* The page's context between the switch and the right-hand controls (Edit: project > video). Always there, empty on most pages: it is the
+   flexible gap that keeps Library, theme, "?" and the clock on the right. */
+.top-context { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+/* Library: a place, not a tool, so a quiet link beside the theme and "?" rather than a third segment of the switch. */
+.top-link {
+  font-size: var(--t-13); font-weight: 600; color: var(--text-muted); text-decoration: none; white-space: nowrap;
+  padding: 5px 10px; border: 1px solid transparent; border-radius: var(--r-ctl);
+  transition: color var(--fast), background var(--fast), border-color var(--fast);
+}
+.top-link:hover { color: var(--text); background: var(--glass); }
+.top-link[aria-current="page"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 
 /* ══════════════════════════ topbar right-hand side ══════════════════════════
    Theme, "?" and the clock, in that order, on BOTH pages -- ian's fix for

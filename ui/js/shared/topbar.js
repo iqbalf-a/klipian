@@ -106,24 +106,25 @@ setInterval(updateTopClock, 30000);
 })();
 
 
-/* The area switch, ONE copy for every page. A page only has `<nav class="tabs area-switch" aria-label="Area" data-area="edit|workspace|sources|motion|autopilot|guide">`
-   (and data-guide="#motion" for a guide anchor); the links are made here. A profile that only makes Motion videos (/api/profiles "focus": "motion", from
-   klipian/profiles.py) gets Motion first and its brand link goes to /create-motion, so it does not land on an empty Edit screen. */
+/* The tool switch, ONE copy for every page: Clips | Motion, klipian's two tools. A page only has `<nav class="tabs area-switch" data-area="edit|workspace|
+   sources|motion|autopilot|guide">` (made by topbar-build.js); the links are made here. Library is its own link at the right of the bar and Guide lives in
+   the "?" panel, so neither is in the switch. A profile that only makes Motion videos (/api/profiles "focus": "motion", from klipian/profiles.py) gets
+   Motion first and its brand link goes to /create-motion, so it does not land on an empty Edit screen. */
 (function areaSwitch() {
   const navs = [...document.querySelectorAll("nav.area-switch[data-area]")];
   if (!navs.length) return;
-  // Four goals in the bar; Edit, Sources and Autopilot are one goal ("Cut": clips from a long video) with a second row under the bar.
-  const PAGES = { edit: "/", sources: "/sources", autopilot: "/autopilot", motion: "/create-motion", workspace: "/library", guide: "/guide" };
-  const GROUPS = { create: ["motion"], cut: ["edit", "sources", "autopilot"], clips: ["workspace"], guide: ["guide"] };
-  const LABEL = { create: "Create Motion", cut: "Cut Clips", clips: "Library", guide: "Guide", edit: "Edit", sources: "Sources", autopilot: "Autopilot" };
-  const ORDER = { edit: ["cut", "clips", "create", "guide"], motion: ["create", "clips", "cut", "guide"] };
+  // Two tools; Edit, Sources and Autopilot are one tool ("Clips": clips from a long video) with a second row under the bar.
+  const PAGES = { edit: "/", sources: "/sources", autopilot: "/autopilot", motion: "/create-motion" };
+  const GROUPS = { create: ["motion"], cut: ["edit", "sources", "autopilot"] };
+  const LABEL = { create: "Motion", cut: "Clips", edit: "Edit", sources: "Sources", autopilot: "Autopilot" };
+  const ORDER = { edit: ["cut", "create"], motion: ["create", "cut"] };
   const groupOf = (area) => Object.keys(GROUPS).find((g) => GROUPS[g].includes(area));
   const draw = (focus) => {
     for (const nav of navs) {
       const here = groupOf(nav.dataset.area);
       nav.replaceChildren(...ORDER[focus].map((g) => {
         const a = document.createElement("a");
-        a.href = PAGES[GROUPS[g][0]] + (g === "guide" ? nav.dataset.guide || "" : "");
+        a.href = PAGES[GROUPS[g][0]];
         a.textContent = LABEL[g];
         if (g === here) a.setAttribute("aria-current", "page");
         return a;

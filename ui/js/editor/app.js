@@ -1089,7 +1089,6 @@ const goHomeDeliberately = () => {
   toStage("home");
 };
 $("#toHome")?.addEventListener("click", goHomeDeliberately);
-$("#toMenuBtn")?.addEventListener("click", goHomeDeliberately);
 
 /* Caption sub-tabs. Plain show/hide -- each panel's contents are already
    drawn and kept current by renderCaptions()/drawCaptionOptions(), so

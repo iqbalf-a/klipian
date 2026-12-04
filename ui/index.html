@@ -34,9 +34,11 @@
            brand.css for why these are plain links with
            aria-current="page", not role="tab". -->
   <header class="topbar" data-topbar="edit" data-guide="#claude">
-    <template data-slot="lead"><button class="brand" id="toHome" title="Back to home">klipian</button>
-    <button class="btn btn-home work-only" id="toMenuBtn">Home</button>
-    <span class="file work-only">
+    <template data-slot="brand"><button class="brand" id="toHome" title="Back to your projects">klipian</button></template>
+    <!-- project > video: where the work is. The old Home button did what the brand does, so it is gone. -->
+    <template data-slot="lead"><span class="file work-only">
+      <span class="crumb-project" id="crumbProject"></span>
+      <span class="crumb-sep" aria-hidden="true">›</span>
       <span class="name" id="fileName"></span>
       <span class="data" id="fileDuration"></span>
     </span></template>

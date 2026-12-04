@@ -746,6 +746,8 @@ async function fetchProject(ref) {
    video to put on screen, rather than the one the project was last left on. */
 function applyProject(d, preferFile) {
   activeProjectId = d.id || null;
+  const crumb = document.getElementById("crumbProject");   // the topbar's "project > video"
+  if (crumb) crumb.textContent = crumb.title = d.name || projectPrimaryFile(d) || "Untitled project";
   // The project's first video (`video` in a file the server hasn't
   // migrated -- it no longer writes that field).
   primaryVideo = projectPrimaryFile(d) || null;   // null: every video removed

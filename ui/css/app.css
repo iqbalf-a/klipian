@@ -121,6 +121,11 @@ h1, h2, h3 {
 /* one line: a long video name wrapped to 4 lines at 1024 and was cut off above the topbar; the full name is in its title */
 .file .name { font-size: var(--t-13); font-weight: 550; color: var(--text); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .file .data { color: var(--text-faint); flex: none; }
+/* project > video: the project keeps up to 40% of the room, the video name takes the rest and gets the ellipsis first */
+.file .crumb-project { font-size: var(--t-13); font-weight: 550; color: var(--text-muted); min-width: 0; max-width: 40%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+.file .crumb-project:empty, .file .crumb-project:empty + .crumb-sep { display: none; }
+.file .crumb-sep { color: var(--text-faint); flex: none; }
+.file .name { flex: 0 1 auto; }
 
 /* ═══════════════════════════════════════════════ stage */
 

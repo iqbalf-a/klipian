@@ -38,7 +38,7 @@
 .profile-chip { position: relative; display: inline-flex; }
 .profile-chip-btn {
   display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: var(--t-13); font-weight: 700;
-  color: var(--text); background: transparent; border: 1px solid var(--glass-border);
+  color: var(--text); background: transparent; border: 1px solid color-mix(in srgb, var(--pc, var(--text-faint)) 70%, transparent);   /* the channel's colour: the wrong one shows at a glance */
   border-radius: var(--r-ctl); padding: 4px 10px 4px 8px; cursor: pointer;
   white-space: nowrap;                /* the name broke over 2 lines in the editor topbar */
 }
@@ -52,7 +52,7 @@
 .profile-yt[data-light="red"] { background: var(--yt-red); }
 .profile-yt[hidden] { display: block; visibility: hidden; }   /* keeps its room, so the chip does not widen when the dot shows */
 .profile-menu {
-  position: absolute; right: 0; top: calc(100% + 6px); z-index: 1000; min-width: 220px;
+  position: absolute; left: 0; top: calc(100% + 6px); z-index: 1000; min-width: 220px;   /* the chip is at the left of the bar now */
   background: var(--bg-2); border: 1px solid var(--glass-border); border-radius: var(--r-m);
   box-shadow: 0 10px 30px rgba(0, 0, 0, .5); padding: 6px; display: flex; flex-direction: column;
 }
