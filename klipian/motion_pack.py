@@ -14,7 +14,8 @@ from . import motion_brief, paths
 REMOTION = paths.ROOT / "remotion"
 # approved videos per look (ricks: the ricks3 kit since 2026-12-01; the two old-kit videos taught the old kit, which a new video no longer uses; the second, ibu-kos, is the B99/B105 set: modelled props and materials made in code, B105), the FIRST is the main model: they differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
 # 2d: the first has several places (B75), the second is an older one-place video kept for its drawing style only.
-EXAMPLES = {"iso": ("kenapa-ac-meneteskan-air", "kenapa-soda-menyembur-kalau-di"), "2d": ("minum-air-es-habis-makan-bikin", "kenapa-kaget-kayak-jatuh-pas-m"),
+# iso: the first has four places, a real-size fridge, a thick door (IsoTurned) and an opened cabin (IsoCavity) (B106); the second is an older one-place video kept for its drawing style only.
+EXAMPLES = {"iso": ("apa-yang-terjadi-di-dalam-kulk", "kenapa-ac-meneteskan-air"), "2d": ("minum-air-es-habis-makan-bikin", "kenapa-kaget-kayak-jatuh-pas-m"),
             "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("telur-baru-dibeli-kok-malah-di", "ibu-kos-yang-selalu-memasukkan")}
 SKIP_FILES = {"TREATMENT.md"}                          # the treatment text of a video is not part of the example
 TEXT = {".ts", ".tsx", ".json", ".mjs", ".md", ".txt"}

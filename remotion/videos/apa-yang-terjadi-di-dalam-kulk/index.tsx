@@ -7,7 +7,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import {
   BLACK, CaptionLayer, FONT_MONO, FPS, FRAME, G1, G2, G3, G4, HOT1, HOT2, ISO, IsoBlock, IsoCavity, IsoTurned, Motes, Pill, Polys, RED, STEAM,
-  TopText, WHITE, YELLOW, cylinder, isoAt, layerTransform, planeXZ, planeYZ, ptsAttr, smoothPath, turnedAt, useFonts, type P2, type P3, type StoryT, type Tones,
+  TopText, WHITE, YELLOW, cylinder, isoAt, isoOrder, layerTransform, planeXZ, planeYZ, ptsAttr, smoothPath, turnedAt, useFonts, type P2, type P3, type StoryT, type Tones,
 } from "../../src/design/index.ts";
 import { FRIDGE, O, PLACE, SPAN, U, makePlan } from "./plan.ts";
 import storyJson from "./story.json";
@@ -153,31 +153,45 @@ const Window: React.FC<{ tt: number }> = ({ tt }) => {
   );
 };
 
-/** The kitchen: the shell, a window, a counter with a stove and a steaming kettle, an upper cabinet, the fridge, the room thermometer. */
-const Dapur: React.FC<{ tt: number; st: ReturnType<ReturnType<typeof makePlan>["state"]>; sw: number }> = ({ tt, st, sw }) => (
-  <g>
-    <g opacity={sw}>
-      <Shell floor={ISO.floor} wall={ISO.wall} />
-      <Window tt={tt} />
+/** The objects of a place in their paint order (B106 g): each with the world box that holds all of it, sorted by isoOrder, never by hand. */
+type Thing = { id: string; a: P3; b: P3; node: React.ReactNode };
+const Ordered: React.FC<{ things: Thing[] }> = ({ things }) => <>{isoOrder(things).map((x) => <React.Fragment key={x.id}>{x.node}</React.Fragment>)}</>;
+
+/** The kitchen: the shell and a window, then (in isoOrder) a counter with a stove and a steaming kettle, an upper cabinet, the room thermometer, a floor
+    mat and the fridge (its box holds the swung door), then the air that moves. The room fades in with `sw`; the fridge is there from frame 0. */
+const Dapur: React.FC<{ tt: number; st: ReturnType<ReturnType<typeof makePlan>["state"]>; sw: number }> = ({ tt, st, sw }) => {
+  const room = (node: React.ReactNode) => <g opacity={sw}>{node}</g>;
+  const things: Thing[] = [
+    { id: "lemari-atas", a: [0.85, 0, 1.45], b: [2.3, 0.34, 2.05], node: room(<>
       <Box a={[0.85, 0, 1.45]} b={[2.3, 0.34, 2.05]} tones={ISO.plastic} />
       <g transform={planeXZ(0.34, U, O)}>{[0.9, 1.6].map((x) => <rect key={x} x={x + 0.03} y={1.5} width={0.64} height={0.5} rx={0.02} fill="none" stroke={G3} strokeWidth={0.012} />)}</g>
+    </>) },
+    { id: "lemari-bawah", a: [0.85, 0, 0], b: [2.3, 0.6, 0.86], node: room(<>
       <Box a={[0.85, 0, 0]} b={[2.3, 0.6, 0.86]} tones={ISO.plastic} />
       <g transform={planeXZ(0.6, U, O)}>{[0.9, 1.4, 1.85].map((x) => <g key={x}><rect x={x} y={0.1} width={0.42} height={0.7} rx={0.02} fill="none" stroke={G3} strokeWidth={0.012} /><rect x={x + 0.34} y={0.62} width={0.03} height={0.12} rx={0.015} fill={ISO.metal[2]} /></g>)}</g>
-      <Box a={[0.83, -0.02, 0.86]} b={[2.32, 0.64, 0.9]} tones={ISO.stone} />
-      <Box a={[1.5, 0.12, 0.9]} b={[2.12, 0.5, 0.93]} tones={ISO.dark} />
+    </>) },
+    { id: "meja", a: [0.83, -0.02, 0.86], b: [2.32, 0.64, 0.9], node: room(<Box a={[0.83, -0.02, 0.86]} b={[2.32, 0.64, 0.9]} tones={ISO.stone} />) },
+    { id: "kompor", a: [1.5, 0.12, 0.9], b: [2.12, 0.5, 0.93], node: room(<Box a={[1.5, 0.12, 0.9]} b={[2.12, 0.5, 0.93]} tones={ISO.dark} />) },
+    { id: "ketel", a: [1.69, 0.19, 0.93], b: [1.91, 0.41, 1.1], node: room(<>
       <Can x={1.8} y={0.3} z0={0.93} z1={1.1} r={0.11} r1={0.08} tones={ISO.metal} />
       {[0, 1, 2].map((i) => {
-        const ph = (((tt * 1.2 + i / 3) % 1) + 1) % 1, b = P(1.8, 0.3, 1.12 + ph * 0.35);
+        const ph = (((tt * 1.2 + i / 3) % 1) + 1) % 1, b = P(1.8, 0.3, 1.12 + ph * 0.3);
         return <circle key={i} cx={b[0] + Math.sin(ph * 6 + i) * 14} cy={b[1]} r={14 + 22 * ph} fill={STEAM} opacity={0.7 * Math.sin(Math.PI * ph)} />;
       })}
-      <Thermo x={2.5} k={st.room} />
-      <Box a={[-0.7, 0.9, 0]} b={[-0.1, 1.5, 0.02]} tones={ISO.brass} />
+    </>) },
+    { id: "termometer", a: [2.5, 0, 0.5], b: [2.74, 0.06, 1.55], node: room(<Thermo x={2.5} k={st.room} />) },
+    { id: "keset", a: [-0.7, 0.9, 0], b: [-0.1, 1.5, 0.02], node: room(<Box a={[-0.7, 0.9, 0]} b={[-0.1, 1.5, 0.02]} tones={ISO.brass} />) },
+    { id: "kulkas", a: [-FT, 0, 0], b: [FW, FD + FW + FT, FH], node: <Fridge deg={st.door} gauge={st.cabin} /> },
+  ];
+  return (
+    <g>
+      {room(<><Shell floor={ISO.floor} wall={ISO.wall} /><Window tt={tt} /></>)}
+      <Ordered things={things} />
+      <Mist tt={tt} k={st.cold * 0.9} />
+      <WarmIn tt={tt} k={st.warmIn} />
     </g>
-    <Fridge deg={st.door} gauge={st.cabin} />
-    <Mist tt={tt} k={st.cold * 0.9} />
-    <WarmIn tt={tt} k={st.warmIn} />
-  </g>
-);
+  );
+};
 
 /** A wall thermometer on the back wall at `x`: a tube whose red column rises as the room warms (`k` 0..1). */
 const Thermo: React.FC<{ x: number; k: number }> = ({ x, k }) => (
@@ -208,6 +222,8 @@ const Penampang: React.FC<{ tt: number; t: number; st: ReturnType<ReturnType<typ
   return (
     <g>
       <Shell floor={ISO.labPlastic} wall={ISO.labPlastic} tile={0.25} />
+      <Ordered things={[
+        { id: "kulkas-belah", a: [0, 0, 0], b: [xc, FD + FT, FH], node: <>
       <Box a={[0.03, 0.03, 0]} b={[xc, FD + FT - 0.03, 0.075]} tones={ISO.dark} />
       <Box a={[0, 0, 0.075]} b={[xc, FD + FT, FH]} tones={ISO.plastic} />
       <g transform={planeYZ(xc, U, O)}>
@@ -241,11 +257,12 @@ const Penampang: React.FC<{ tt: number; t: number; st: ReturnType<ReturnType<typ
         <rect x={0.48} y={0.45} width={0.035} height={0.22} rx={0.017} fill={G4} stroke={G3} strokeWidth={0.006} />
         <rect x={0.4845} y={0.455} width={0.026} height={0.2 * st.cabin + 0.005} rx={0.013} fill={st.cabin > 0.55 ? RED : ISO.water[1]} />
       </g>
-      {/* a workbench lamp and a toolbox: the place is a workshop table, not the kitchen */}
-      <Box a={[1.2, 0.2, 0]} b={[2.4, 0.9, 0.75]} tones={ISO.wall} />
-      <Box a={[1.4, 0.35, 0.75]} b={[1.9, 0.65, 0.95]} tones={ISO.brass} />
-      <Can x={2.15} y={0.5} z0={0.75} z1={1.3} r={0.02} tones={ISO.dark} />
-      <Can x={2.15} y={0.5} z0={1.3} z1={1.42} r={0.1} r1={0.05} tones={ISO.sun} />
+        </> },
+        // a workbench, a toolbox and a lamp: the place is a workshop table, not the kitchen
+        { id: "meja-kerja", a: [1.2, 0.2, 0], b: [2.4, 0.9, 0.75], node: <Box a={[1.2, 0.2, 0]} b={[2.4, 0.9, 0.75]} tones={ISO.wall} /> },
+        { id: "kotak-alat", a: [1.4, 0.35, 0.75], b: [1.9, 0.65, 0.95], node: <Box a={[1.4, 0.35, 0.75]} b={[1.9, 0.65, 0.95]} tones={ISO.brass} /> },
+        { id: "lampu-meja", a: [2.05, 0.4, 0.75], b: [2.25, 0.6, 1.42], node: <><Can x={2.15} y={0.5} z0={0.75} z1={1.3} r={0.02} tones={ISO.dark} /><Can x={2.15} y={0.5} z0={1.3} z1={1.42} r={0.1} r1={0.05} tones={ISO.sun} /></> },
+      ]} />
     </g>
   );
 };
@@ -267,10 +284,12 @@ const Meteran: React.FC<{ tt: number; t: number; k: number }> = ({ tt, t, k }) =
         <rect x={2.7} y={1.1} width={0.75} height={0.85} fill="none" stroke={ISO.brass[2]} strokeWidth={0.02} />
         <circle cx={2.72} cy={1.0} r={0.03} fill={ISO.metal[2]} />
       </g>
-      {/* the conduits into the meter */}
-      <Box a={[0.62, 0.01, 0]} b={[0.68, 0.07, 1.0]} tones={ISO.metal} />
-      <Box a={[0.62, 0.01, 1.78]} b={[0.68, 0.07, 3.4]} tones={ISO.metal} />
-      {/* the meter box: the counter window, the disc window, a red lamp that blinks with the load */}
+      <Ordered things={[
+        // the conduits into the meter
+        { id: "pipa-bawah", a: [0.62, 0.01, 0], b: [0.68, 0.07, 1.0], node: <Box a={[0.62, 0.01, 0]} b={[0.68, 0.07, 1.0]} tones={ISO.metal} /> },
+        { id: "pipa-atas", a: [0.62, 0.01, 1.78], b: [0.68, 0.07, 3.4], node: <Box a={[0.62, 0.01, 1.78]} b={[0.68, 0.07, 3.4]} tones={ISO.metal} /> },
+        // the meter box: the counter window, the disc window, a red lamp that blinks with the load
+        { id: "meteran", a: [0.3, 0, 1.0], b: [1.0, 0.2, 1.78], node: <>
       <Box a={[0.3, 0, 1.0]} b={[1.0, 0.2, 1.78]} tones={ISO.plastic} />
       <g transform={planeXZ(0.2, U, O)}>
         <rect x={0.38} y={1.52} width={0.54} height={0.16} rx={0.02} fill={G1} />
@@ -281,13 +300,14 @@ const Meteran: React.FC<{ tt: number; t: number; k: number }> = ({ tt, t, k }) =
         <circle cx={0.48} cy={1.04} r={0.025} fill={RED} opacity={0.3 + 0.7 * (Math.sin(tt * TAU * (2 + 10 * k)) > 0 ? 1 : 0)} />
         <rect x={0.58} y={1.02} width={0.3} height={0.04} rx={0.01} fill={G3} />
       </g>
-      {/* the wall lamp and its moth */}
-      <Box a={[1.6, 0, 2.0]} b={[1.9, 0.12, 2.2]} tones={ISO.plastic} />
+        </> },
+        // the wall lamp (its glow and the moth fly in front of it)
+        { id: "lampu", a: [1.6, 0, 2.0], b: [1.9, 0.12, 2.2], node: <Box a={[1.6, 0, 2.0]} b={[1.9, 0.12, 2.2]} tones={ISO.plastic} /> },
+        // the potted plant: the pot, then the leaves standing out of it
+        { id: "pot", a: [1.8, 0.25, 0], b: [2.2, 0.65, 0.9], node: <><Can x={2.0} y={0.45} z0={0} z1={0.3} r={0.16} r1={0.2} tones={ISO.soil} />{[0, 1, 2, 3, 4].map(leaf)}</> },
+      ]} />
       <circle cx={P(1.75, 0.15, 2.1)[0]} cy={P(1.75, 0.15, 2.1)[1]} r={110 + 6 * Math.sin(tt * TAU * 4)} fill={YELLOW} opacity={0.18} />
       <circle cx={moth[0]} cy={moth[1]} r={7} fill={G2} />
-      {/* the potted plant */}
-      {[0, 1, 2, 3, 4].map(leaf)}
-      <Can x={2.0} y={0.45} z0={0} z1={0.3} r={0.16} r1={0.2} tones={ISO.soil} />
     </g>
   );
 };
@@ -300,8 +320,10 @@ const Belakang: React.FC<{ tt: number; t: number; st: ReturnType<ReturnType<type
   return (
     <g>
       <Shell floor={ISO.floor} wall={ISO.wall} />
-      <Thermo x={2.3} k={st.room} />
-      {/* the fridge stands 0.9 m along x, pulled out from the wall: the same drawing moved by its screen offset */}
+      <Ordered things={[
+        { id: "termometer", a: [2.3, 0, 0.5], b: [2.54, 0.06, 1.55], node: <Thermo x={2.3} k={st.room} /> },
+        // the fridge stands 0.9 m along x, pulled out from the wall: the same drawing moved by its screen offset (its box, the cord and the heat included)
+        { id: "kulkas-belakang", a: [0.9, y0, 0], b: [0.9 + FW + 0.5, y1 + 0.35, FH + 0.5], node:
       <g transform={`translate(${P(0.9, 0, 0)[0] - O[0]} ${P(0.9, 0, 0)[1] - O[1]})`}>
       <Box a={[0.03, y0 + 0.03, 0]} b={[FW - 0.03, y1 - 0.03, 0.075]} tones={ISO.dark} />
       <Box a={[0, y0, 0.075]} b={[FW, y1, FH]} tones={ISO.plastic} />
@@ -326,7 +348,8 @@ const Belakang: React.FC<{ tt: number; t: number; st: ReturnType<ReturnType<type
           return <path key={i} d={d} fill="none" stroke={i % 2 ? RED : HOT2} strokeWidth={10} strokeLinecap="round" opacity={Math.sin(Math.PI * ph)} />;
         })}
       </g>}
-      </g>
+      </g> },
+      ]} />
     </g>
   );
 };

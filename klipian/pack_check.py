@@ -562,6 +562,8 @@ def check(folder: Path) -> list[str]:
             places = []
         if not isinstance(places, list) or len({str(x) for x in places}) < 3:
             out.append(f'FAIL set.json: a {story.get("look")} video has at least 3 places ({"B75" if story.get("look") == "2d" else "B106"}): add "places": ["...", "...", "..."] (another room, a cross section, another side, a zoom into a lens), each drawn in index.tsx; a camera push over one drawing is not a place')
+    if story.get("look") == "iso" and not any("isoOrder(" in f.read_text(encoding="utf-8") for f in folder.glob("*.tsx")):   # B106 g
+        out.append("FAIL index.tsx: an iso video draws the objects of each place through isoOrder(things) (B106 g: each { id, a, b, node } with the world box that holds all of it), never in an order written by hand: a nearer object drawn first makes the farther one pass through it")
     if kind and kind in section(rec, "Set kinds"):
         out.append(f"FAIL set.json: the set kind \"{kind}\" is used by a recent video: draw a different set")
     return out

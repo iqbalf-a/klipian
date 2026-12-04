@@ -290,6 +290,7 @@ if ((look === "2d" || look === "iso") && !/^selftest/.test(slug)) {   // B75 (2d
 }
 if (look === "iso" && /const (Door|Lid|Drawer|Pintu|Tutup)\b/.test(sources) && !/IsoTurned|turnedBox|IsoCavity|cavity\(/.test(sources))
   add("FLAG", "B106: a door, lid or drawer is drawn without IsoTurned / IsoCavity: a door is a slab with a thickness and an opened thing shows a cavity with depth");
+if (look === "iso" && !/^selftest/.test(slug)) add(/isoOrder\(/.test(sources) ? "PASS" : "FLAG", "B106 g: the objects of each place are drawn through isoOrder(things), never in an order written by hand");
 if (look === "text") add("INFO", "B27.15: look text has no set, so no set.json is needed");
 else if (look === "ricks") add("INFO", "B27.15: look ricks builds its set in three.js in the video's own files (no iso set kind, no set.json); B42 still applies");
 else if (!/^selftest/.test(slug)) {

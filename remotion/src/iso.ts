@@ -74,6 +74,24 @@ export function cavity(a: P3, b: P3, u: number, o: P2 = [0, 0]): { walls: Poly[]
   };
 }
 
+/** B106 (g): the paint order of the objects of an iso place, from their world boxes (a = min corner, b = max corner, the box that holds the whole object,
+    a swung door included). A is behind B when a plane separates them with B on the viewer's side: A.b[k] <= B.a[k] on some axis k (the viewer looks from
+    +x, +y, +z). A stable topological sort: objects that do not touch keep the order given. Never order the objects of a place by hand. */
+export function isoOrder<T extends { a: P3; b: P3 }>(items: readonly T[]): T[] {
+  const eps = 1e-6;
+  const behind = (p: T, q: T) => [0, 1, 2].some((k) => p.b[k] <= q.a[k] + eps);
+  const n = items.length, before: number[][] = items.map(() => []), deg = items.map(() => 0);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && behind(items[i], items[j]) && !behind(items[j], items[i])) { before[i].push(j); deg[j]++; }
+  const out: T[] = [], done = items.map(() => false);
+  for (let k = 0; k < n; k++) {
+    let i = deg.findIndex((d, x) => d === 0 && !done[x]);
+    if (i < 0) i = done.findIndex((d) => !d);                    // a cycle (boxes that overlap): keep the given order for the rest
+    done[i] = true; out.push(items[i]);
+    for (const j of before[i]) deg[j]--;
+  }
+  return out;
+}
+
 /** Outline points of shapes in a plane's own 2D coordinates. */
 export function roundRectPts(cx: number, cz: number, w: number, h: number, r: number, n = 8): P2[] {
   const out: P2[] = [];
