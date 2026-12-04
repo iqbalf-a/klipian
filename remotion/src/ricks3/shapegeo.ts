@@ -1,0 +1,28 @@
+/* B105 geometry built from numbers (no file), for shapes.tsx and the kit check:
+   - extrudeGeometry: a flat silhouette [x, y][] (metres, x right, y up) given a thickness and rounded edges, centred on its thickness: knives, scissors, keys,
+     sandals, chair backs, sign boards, phone and remote bodies, leaves, slices of bread, a cut-out shape on a wall;
+   - blobGeometry: a sphere pushed in and out by smooth seeded bumps, then stretched to `size`: fruit, vegetables, rocks, bread, buns, cushions, bags, bushes. */
+import * as THREE from "three";
+
+export function extrudeGeometry(outline: [number, number][], depth: number, bevel = 0.004): THREE.ExtrudeGeometry {
+  const s = new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, y)));
+  const b = Math.min(bevel, depth / 2 - 1e-4);
+  const g = new THREE.ExtrudeGeometry(s, { depth: depth - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 16 });
+  g.translate(0, 0, -(depth - 2 * b) / 2);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** a lump: radius 1 sphere, each point moved along its normal by `lumpy` x a smooth seeded bump field, then scaled by size / 2 (so size is the whole width, height, depth) */
+export function blobGeometry(size: [number, number, number], lumpy = 0.12, seed = 1, seg = 32): THREE.SphereGeometry {
+  const g = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.7)), p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3();
+  const f = [1.7, 2.3, 3.1].map((k, i) => k + ((Math.sin(seed * (i + 1) * 12.9898) * 43758.5453) % 1) * 0.8);
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const bump = (Math.sin(v.x * f[0] * 2 + seed) * Math.sin(v.y * f[1] * 2 + seed * 1.3) + Math.sin(v.z * f[2] * 2 + seed * 0.7) * Math.sin(v.x * f[1] + v.y * f[2]) * 0.6) / 1.6;
+    v.multiplyScalar(1 + lumpy * bump);
+    p.setXYZ(i, (v.x * size[0]) / 2, (v.y * size[1]) / 2, (v.z * size[2]) / 2);
+  }
+  g.computeVertexNormals();
+  return g;
+}

@@ -5,6 +5,8 @@ import { captionGroups, captionAt } from "../src/ricks3/captionLogic.ts";
 import { camAt, cardStretch, dolly, frame, orbit, tiltTo, V } from "../src/ricks3/core.ts";
 import { KID } from "../src/ricks3/bengkelScene.ts";
 import { ARM, armTo, blendArm, idle, legFront } from "../src/ricks3/rig.ts";
+import { fbm, kindOf } from "../src/ricks3/proctex.ts";
+import { blobGeometry, extrudeGeometry } from "../src/ricks3/shapegeo.ts";
 const m = { name: "a", person: KID, at: [3, 1] as [number, number] };
 const c = makeCast([m], { a: [{ t: 1, walk: [0.5, 1], dur: 3 }] });
 assert.deepEqual(c.place("a", 0), [3, 1]); assert.deepEqual(c.place("a", 5).map((v) => +v.toFixed(6)), [0.5, 1]);
@@ -41,3 +43,12 @@ for (const fy of [1.2, 0.95, 0.8]) for (const s of [-1, 1]) { const [kx, , fx] =
   const a = arm(K), b = arm(T); assert.ok(a.pose.rArm.every((v, i) => Math.abs(v - b.pose.rArm[i]) < 1e-6), `B102: the arm differs along one camera ray`); assert.ok(b.near, "B102: an operating actor reports the prop it holds"); }
 // B104: a card seen from above is stretched by 1 / cos of the view angle (not squashed), at most 2; at eye level it is not stretched
 { const at = (y: number, d: number) => cardStretch({ pos: V(d, y, 0), look: V(0, 1, 0) }, 0, 0, 0, 0.5); assert.ok(Math.abs(at(0.75, 3) - 1) < 1e-9); assert.ok(Math.abs(at(3.75, 3) - Math.SQRT2) < 1e-9); assert.equal(at(20, 1), 2); }
+// B105: materials are made in code: old ids are aliases, an unknown kind is refused, the noise repeats without a seam
+assert.equal(kindOf("kitchen_wood"), "wood"); assert.equal(kindOf("tiles"), "tiles"); assert.throws(() => kindOf("marble_01"), /unknown material/);
+for (const v of [0.1, 0.5, 0.9]) assert.ok(Math.abs(fbm(0, v, 4, 6, 3) - fbm(1, v, 4, 6, 3)) < 1e-9 && Math.abs(fbm(v, 0, 4, 6, 3) - fbm(v, 1, 4, 6, 3)) < 1e-9, "B105: a texture seam");
+// B105 e: an extruded silhouette keeps its outline and thickness; a blob fills its size, stays lumpy within bounds and is the same every time (seeded)
+{ const e = extrudeGeometry([[0, 0], [0.2, 0], [0.2, 0.05], [0, 0.05]], 0.02, 0.003); e.computeBoundingBox(); const b = e.boundingBox!;
+  assert.ok(Math.abs(b.max.z - b.min.z - 0.02) < 1e-6 && Math.abs(b.max.z + b.min.z) < 1e-6 && Math.abs(b.max.x - b.min.x - 0.206) < 1e-6, "B105: extrude size");
+  const g = blobGeometry([0.1, 0.08, 0.1], 0.2, 3); g.computeBoundingBox(); const s = g.boundingBox!.getSize(new (g.boundingBox!.min.constructor as any)());
+  assert.ok(s.x > 0.07 && s.x < 0.13 && s.y > 0.05 && s.y < 0.11, `B105: blob size ${s.x} ${s.y}`);
+  assert.deepEqual(Array.from(blobGeometry([1, 1, 1], 0.2, 3).attributes.position.array.slice(0, 30)), Array.from(blobGeometry([1, 1, 1], 0.2, 3).attributes.position.array.slice(0, 30))); }

@@ -8,8 +8,8 @@
 import React, { useLayoutEffect, useRef } from "react";
 import * as THREE from "three";
 
-export type Look = "v1" | "toon" | "toon-line" | "toon-flat" | "rich";   // "rich": real Poly Haven materials (pbr.tsx), a test
-/** B99: the default look of every ricks3 scene is "rich" (Poly Haven materials, pbr.tsx); "toon-line" is the B87 cartoon set (alasan-ilmiah pins it),
+export type Look = "v1" | "toon" | "toon-line" | "toon-flat" | "rich";   // "rich": real-looking materials made in code (pbr.tsx, proctex.ts; B99, B105)
+/** B99: the default look of every ricks3 scene is "rich" (materials made in code, pbr.tsx and proctex.ts, B105); "toon-line" is the B87 cartoon set (alasan-ilmiah pins it),
     "v1" the pre-B87 realistic set (es balok, telur pin it) */
 export const DEFAULT_LOOK: Look = "rich";
 export const OUTLINE = "#2a2238", OUTLINE_PX = 4;

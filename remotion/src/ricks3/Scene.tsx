@@ -39,7 +39,7 @@ export type SceneDef = {
   extras?: (t: number, cam: Cam) => React.ReactNode;
   /** ambient occlusion strength of Post (default 0.15) and the billboard resolution (px per head width, default 190) */
   ao?: number; px?: number;
-  /** the set look (toon.tsx): default "rich" (B99, Poly Haven materials); "toon-line" = the B87 cartoon set (alasan-ilmiah); "v1" = the pre-B87 realistic set (es balok, telur); also read from the render's input props `look` (look tests) */
+  /** the set look (toon.tsx): default "rich" (B99, real-looking materials made in code, B105); "toon-line" = the B87 cartoon set (alasan-ilmiah); "v1" = the pre-B87 realistic set (es balok, telur); also read from the render's input props `look` (look tests) */
   look?: Look;
 };
 export const sceneFrames = (d: SceneDef, fps = 30) => Math.round(d.seconds * fps);

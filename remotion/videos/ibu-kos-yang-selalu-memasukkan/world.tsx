@@ -5,10 +5,11 @@
    Spoons, the kettle and the salt jar follow the same hand paths as the cast (cast.ts), as pure functions of the voice's seconds `t`. Written new for this topic (B89). */
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { Cyl, RBox } from "../../src/ricks3/Set.tsx";
+import { RBox } from "../../src/ricks3/Set.tsx";
 import { Glow, LightPool, Dust, Sway } from "../../src/ricks3/alive.tsx";
 import { useLook } from "../../src/ricks3/pbr.tsx";
 import { Ceiling, House, PHGround } from "../../src/ricks3/stage.tsx";
+import { Beam, Bevel, Blob, Extrude, Lathe, Tube } from "../../src/ricks3/shapes.tsx";
 import { painted } from "../../src/ricks3/core.ts";
 import { flatPlanks, flatSlats, flatTiles, flatStripes } from "../../src/ricks3/flat.ts";
 import type { Pt } from "../../src/ricks3/act.ts";
@@ -17,6 +18,9 @@ import { BOWL_Z, FIST, HIDE, ISLAND, KETTLE, KETTLE_HOME, LIFT, POT, SALT_HOME, 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sm = (u: number) => { const k = clamp(u); return k * k * (3 - 2 * k); };
 const STEEL = "#dfe6ee", WOOD = "#f2a23a", WOOD_D = "#c8701e";
+/** a flip-flop sole seen from above (x across, y along the foot, toe up), metres */
+const SANDAL: [number, number][] = [[-0.035, -0.11], [0.03, -0.11], [0.045, -0.06], [0.04, 0.0], [0.05, 0.06], [0.04, 0.1], [0.0, 0.12], [-0.04, 0.1], [-0.048, 0.04], [-0.04, -0.03], [-0.045, -0.08]];
+const METAL = { metal: 0.85, rough: 0.25 }, CERAMIC = { metal: 0, rough: 0.22 }, PLASTIC = { metal: 0, rough: 0.42 };
 
 const sign = (txt: string, bg: string, fg: string, w = 256, h = 256, fs = 170) => painted(w, h, (c) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.fillStyle = fg; c.font = `900 ${fs}px Arial Black, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, w / 2, h / 2 + 8); });
 const useTx = () => useMemo(() => ({
@@ -34,7 +38,7 @@ const useTx = () => useMemo(() => ({
 type Tx = ReturnType<typeof useTx>;
 
 const Mat: React.FC<{ c: string; map?: THREE.Texture }> = ({ c, map }) => useLook() === "rich" ? <meshStandardMaterial color={c} map={map} roughness={0.55} /> : <meshToonMaterial color={c} map={map} />;
-/** look "rich" (test): the same box with a Poly Haven material [texture, repeat, tint] in place of its flat texture */
+/** look "rich": the same box with a material made in code (B105) [kind, repeat, tint] in place of its flat texture */
 const RB: React.FC<React.ComponentProps<typeof RBox> & { rich: [string, [number, number], string?] }> = ({ rich, ...p }) =>
   useLook() === "rich" ? <RBox {...p} map={undefined} ph={rich[0]} phRep={rich[1]} color={rich[2] ?? "#ffffff"} /> : <RBox {...p} />;
 const Plane: React.FC<{ p: Pt; s: [number, number]; map?: THREE.Texture; c?: string; r?: [number, number, number] }> = ({ p, s, map, c = "#ffffff", r = [0, 0, 0] }) => (
@@ -44,8 +48,8 @@ const Plane: React.FC<{ p: Pt; s: [number, number]; map?: THREE.Texture; c?: str
 // ---------- a metal spoon: the handle from the hand point `p` down to the bowl (tilt in radians about z, a = about x) --------------------------------------
 const Spoon: React.FC<{ p: Pt; tilt?: number; tx?: number; s?: number }> = ({ p, tilt = 0, tx = 0, s = 1 }) => (
   <group position={p} rotation={[tx, 0, tilt]} scale={s}>
-    <mesh position={[0, -0.11, 0]}><boxGeometry args={[0.018, 0.22, 0.008]} /><Mat c={STEEL} /></mesh>
-    <mesh position={[0, -0.25, 0]} scale={[0.036, 0.055, 0.016]}><sphereGeometry args={[1, 14, 10]} /><Mat c="#c9d3de" /></mesh>
+    <Tube pts={[[0, 0, 0], [0, -0.1, 0.004], [0, -0.2, 0]]} r={0.006} color={STEEL} {...METAL} seg={12} />
+    <Lathe profile={[[0, 0], [0.022, 0.004], [0.034, 0.016], [0.036, 0.022], [0.03, 0.02], [0, 0.008]]} rot={[Math.PI / 2, 0, 0]} scale={[1, 1, 1.5]} pos={[0, -0.235, -0.01]} color="#c9d3de" {...METAL} seg={20} />
   </group>
 );
 /** a spoon standing in the pot, leaning on the rim */
@@ -91,12 +95,14 @@ const SoupPot: React.FC<{ t: number }> = ({ t }) => {
   return (
     <group>
       <group position={POT}>
-        <mesh position={[0, 0.12, 0]}><cylinderGeometry args={[0.21, 0.21, 0.24, 28, 1, true]} /><meshToonMaterial color={STEEL} side={THREE.DoubleSide} /></mesh>
-        <mesh position={[0, 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.21, 28]} /><Mat c={STEEL} /></mesh>
-        <Cyl r={0.035} h={0.08} pos={[0.25, 0.19, 0]} rot={[0, 0, Math.PI / 2]} color="#2b2d3c" seg={8} />
-        <Cyl r={0.035} h={0.08} pos={[-0.25, 0.19, 0]} rot={[0, 0, Math.PI / 2]} color="#2b2d3c" seg={8} />
+        {/* a steel stock pot: a rounded foot, straight walls, a rolled rim, two riveted loop handles */}
+        <Lathe profile={[[0, 0], [0.19, 0], [0.205, 0.012], [0.21, 0.04], [0.21, 0.222], [0.222, 0.232], [0.225, 0.243], [0.213, 0.248], [0.2, 0.238], [0.2, 0.014], [0, 0.014]]} color={STEEL} {...METAL} seg={48} />
+        {[1, -1].map((s) => <group key={s} scale={[s, 1, 1]}>
+          <Tube pts={[[0.205, 0.165, -0.065], [0.255, 0.19, -0.055], [0.278, 0.205, 0], [0.255, 0.19, 0.055], [0.205, 0.165, 0.065]]} r={0.011} color="#2b2d3c" metal={0.4} rough={0.35} seg={24} />
+          {[-0.065, 0.065].map((z) => <Lathe key={z} profile={[[0, 0], [0.012, 0], [0.012, 0.006], [0, 0.009]]} rot={[0, 0, -Math.PI / 2]} pos={[0.208, 0.165, z]} color="#2b2d3c" {...METAL} seg={10} />)}
+        </group>)}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, level, 0]}><circleGeometry args={[0.195, 28]} /><Mat c="#f2b84a" /></mesh>
-        {VEG.map(([x, z, c], i) => <mesh key={i} position={[x + 0.01 * Math.sin(t * 1.6 + i), level + 0.008, z + 0.01 * Math.cos(t * 1.3 + i)]} scale={[0.03, 0.012, 0.03]}><sphereGeometry args={[1, 8, 6]} /><Mat c={c} /></mesh>)}
+        {VEG.map(([x, z, c], i) => <Blob key={i} size={[0.06, 0.022, 0.055]} lumpy={0.25} seed={i + 1} seg={16} pos={[x + 0.01 * Math.sin(t * 1.6 + i), level + 0.006, z + 0.01 * Math.cos(t * 1.3 + i)]} rot={[0, i, 0]} color={c} rough={0.5} />)}
       </group>
       <Steam p={[POT[0], POT[1] + 0.26, POT[2]]} t={t} />
       <Splash t={t} t0={T.satu + 0.25} /><Splash t={t} t0={T.lima + 0.3} /><Splash t={t} t0={T.sendokK + 0.45} /><Splash t={t} t0={T.satu2 + 0.4} big />
@@ -112,17 +118,21 @@ const Kettle: React.FC<{ t: number }> = ({ t }) => {
   const u1 = pourU(t, T.nuang - 0.5), u2 = pourU(t, T.diam - 0.4), u = Math.max(u1, u2), pour = u > 0.75;
   const hx = KETTLE_HOME[0] + ((POT[0] + 0.42) - KETTLE_HOME[0]) * u, hy = KETTLE_HOME[1] + (1.38 - KETTLE_HOME[1]) * u;   // the handle follows the hands (KPOUR)
   const tilt = 0.95 * sm((u - 0.5) / 0.5), lid = sm((t - (T.kosong - 0.4)) / 0.3) * (1 - sm((t - (T.minggu - 0.3)) / 0.3));
-  const spoutX = hx - 0.15 - 0.2 * Math.cos(tilt) + 0.02, spoutY = hy - 0.22 + 0.06 - 0.2 * Math.sin(tilt);
+  // B103: the kettle turns about its handle, where the hands are; the spout's tip is (-0.40, -0.01) from the handle, turned by the tilt
+  const spoutX = hx - 0.4 * Math.cos(tilt) + 0.01 * Math.sin(tilt), spoutY = hy - 0.4 * Math.sin(tilt) - 0.01 * Math.cos(tilt);
   return (
     <group>
-      <group position={[hx - 0.15, hy - 0.22, KETTLE[2]]} rotation={[0, 0, tilt]}>
-        <mesh position={[0, 0.09, 0]}><cylinderGeometry args={[0.1, 0.13, 0.18, 22, 1, true]} /><meshToonMaterial color="#ffcf33" side={THREE.DoubleSide} /></mesh>
-        <mesh position={[0, 0.003, 0]} rotation={[Math.PI / 2, 0, 0]}><circleGeometry args={[0.13, 22]} /><Mat c="#ffcf33" /></mesh>
-        <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.125, 20]} /><Mat c="#7a7f8f" /></mesh>
-        <group position={[0.22 * lid, 0.185 + 0.05 * lid, 0.05 * lid]}><Cyl r={0.1} h={0.025} pos={[0, 0, 0]} color="#e0a21c" seg={18} /><Cyl r={0.018} h={0.03} pos={[0, 0.025, 0]} color="#2b2d3c" seg={8} /></group>
-        <Cyl r={0.022} rb={0.03} h={0.2} pos={[-0.15, 0.12, 0]} rot={[0, 0, 0.9]} color="#ffcf33" seg={10} />
-        <mesh position={[0.11, 0.17, 0]} rotation={[0, 0, 0]}><torusGeometry args={[0.07, 0.014, 8, 18, Math.PI]} /><Mat c="#2b2d3c" /></mesh>
-      </group>
+      <group position={[hx, hy, KETTLE[2]]} rotation={[0, 0, tilt]}><group position={[-0.15, -0.22, 0]}>
+        {/* an enamel kettle: a wide belly narrowing to the neck (and its empty inside), a domed lid with a knob, a curved spout, a bent handle */}
+        <Lathe profile={[[0, 0], [0.12, 0], [0.135, 0.018], [0.142, 0.06], [0.132, 0.118], [0.106, 0.158], [0.088, 0.178], [0.088, 0.19], [0.08, 0.19], [0.08, 0.176], [0.12, 0.12], [0.128, 0.03], [0, 0.03]]} color="#ffcf33" metal={0.1} rough={0.3} seg={40} />
+        <Lathe profile={[[0, 0.031], [0.122, 0.031], [0, 0.032]]} color="#6b707e" {...METAL} seg={30} />
+        <group position={[0.22 * lid, 0.186 + 0.05 * lid, 0.05 * lid]}>
+          <Lathe profile={[[0, 0], [0.094, 0], [0.092, 0.012], [0.06, 0.03], [0.022, 0.038], [0, 0.039]]} color="#e0a21c" metal={0.1} rough={0.3} seg={32} />
+          <Lathe profile={[[0, 0.03], [0.012, 0.03], [0.012, 0.045], [0.022, 0.055], [0.016, 0.068], [0, 0.07]]} color="#2b2d3c" {...PLASTIC} seg={16} />
+        </group>
+        <Tube pts={[[-0.12, 0.05, 0], [-0.17, 0.075, 0], [-0.205, 0.12, 0], [-0.23, 0.175, 0], [-0.25, 0.21, 0]]} r={0.022} color="#ffcf33" metal={0.1} rough={0.3} seg={24} />
+        <Tube pts={[[0.06, 0.172, 0], [0.09, 0.255, 0], [0.16, 0.265, 0], [0.2, 0.18, 0], [0.135, 0.085, 0]]} r={0.014} color="#2b2d3c" {...PLASTIC} seg={30} />
+      </group></group>
       {pour && <mesh position={[(spoutX + POT[0]) / 2 + 0.05, (spoutY + SOUP_Y) / 2, POT[2]]} rotation={[0, 0, 0.25]}><cylinderGeometry args={[0.012, 0.018, Math.max(0.05, spoutY - SOUP_Y), 8]} /><meshBasicMaterial color="#bfe8ff" transparent opacity={0.85} /></mesh>}
     </group>
   );
@@ -134,8 +144,8 @@ const SaltJar: React.FC<{ t: number; tx: Tx }> = ({ t, tx }) => {
   return (
     <group>
       <group position={p} rotation={[0, 0, tilt]}>
-        <Cyl r={0.06} h={0.16} pos={[0, 0, 0]} color="#fdfbf3" seg={16} />
-        <Cyl r={0.062} h={0.035} pos={[0, 0.095, 0]} color="#2f7fd8" seg={16} />
+        <Lathe profile={[[0, -0.08], [0.054, -0.08], [0.06, -0.072], [0.06, 0.04], [0.052, 0.066], [0.038, 0.078], [0, 0.08]]} color="#fdfbf3" {...PLASTIC} seg={28} />
+        <Lathe profile={[[0, 0.074], [0.041, 0.074], [0.043, 0.108], [0.034, 0.114], [0, 0.114]]} color="#2f7fd8" {...PLASTIC} seg={24} />
         <mesh position={[0, 0, 0.061]}><planeGeometry args={[0.1, 0.04]} /><Mat c="#ffffff" map={tx.garam} /></mesh>
       </group>
       {u > 0.6 && Array.from({ length: 14 }, (_, i) => { const k = (t * 2.4 + i / 14) % 1; return <mesh key={i} position={[p[0] - 0.09 + 0.02 * Math.sin(i * 3), p[1] - 0.06 - k * (p[1] - 0.06 - SOUP_Y), p[2] + 0.02 * Math.cos(i * 5)]} scale={0.007}><boxGeometry args={[1, 1, 1]} /><meshBasicMaterial color="#ffffff" /></mesh>; })}
@@ -146,24 +156,30 @@ const SaltJar: React.FC<{ t: number; tx: Tx }> = ({ t, tx }) => {
 // ---------- the kitchen island and the hob ----------------------------------------------------------------------------------------------------
 const Burner: React.FC<{ x: number; t: number; on: boolean }> = ({ x, t, on }) => (
   <group position={[x, TOP, POT[2]]}>
-    <Cyl r={0.13} h={0.03} pos={[0, 0.015, 0]} color="#2b2d3c" seg={18} />
+    <Lathe profile={[[0, 0], [0.13, 0], [0.13, 0.02], [0.09, 0.03], [0.05, 0.036], [0, 0.036]]} color="#2b2d3c" metal={0.6} rough={0.4} seg={32} />
+    {[0, 1, 2, 3].map((i) => <Tube key={i} pts={[[0.04, 0.05, 0], [0.1, 0.052, 0], [0.15, 0.05, 0]]} r={0.008} rot={[0, (i * Math.PI) / 2 + Math.PI / 4, 0]} color="#1c1e28" metal={0.5} rough={0.5} seg={8} />)}
     {on && Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * 6.28; return <mesh key={i} position={[Math.cos(a) * 0.1, 0.045 + 0.006 * Math.sin(t * 20 + i), Math.sin(a) * 0.1]} scale={[0.012, 0.03 + 0.008 * Math.sin(t * 17 + i * 2), 0.012]}><coneGeometry args={[1, 1, 6]} /><meshBasicMaterial color={i % 2 ? "#4aa8ff" : "#7fd0ff"} /></mesh>; })}
   </group>
 );
 const Island: React.FC<{ t: number; tx: Tx }> = ({ t, tx }) => (
   <group>
-    <RB rich={["kitchen_wood", [3, 1], "#f0574a"]} size={[ISLAND.x1 - ISLAND.x0, TOP - 0.05, ISLAND.d]} pos={[(ISLAND.x0 + ISLAND.x1) / 2, (TOP - 0.05) / 2, ISLAND.z]} map={tx.island} r={0.03} />
+    <RB rich={["wood", [3, 1], "#f0574a"]} size={[ISLAND.x1 - ISLAND.x0, TOP - 0.05, ISLAND.d]} pos={[(ISLAND.x0 + ISLAND.x1) / 2, (TOP - 0.05) / 2, ISLAND.z]} map={tx.island} r={0.03} />
     <RBox size={[ISLAND.x1 - ISLAND.x0 + 0.08, 0.05, ISLAND.d + 0.08]} pos={[(ISLAND.x0 + ISLAND.x1) / 2, TOP - 0.025, ISLAND.z]} color="#fff3d6" r={0.02} />
-    {[-3.2, -2.4, -1.6, -0.9].map((x, i) => <RBox key={i} size={[0.05, 0.04, 0.02]} pos={[x, 0.62, ISLAND.z + ISLAND.d / 2 + 0.01]} color="#2b2d3c" r={0.01} />)}
-    <RBox size={[1.1, 0.05, 0.46]} pos={[-2.15, TOP + 0.02, POT[2]]} color="#3a3f55" r={0.02} />
+    {[-3.2, -2.4, -1.6, -0.9].map((x, i) => <Tube key={i} pts={[[x - 0.06, 0.62, ISLAND.z + ISLAND.d / 2], [x - 0.05, 0.62, ISLAND.z + ISLAND.d / 2 + 0.03], [x + 0.05, 0.62, ISLAND.z + ISLAND.d / 2 + 0.03], [x + 0.06, 0.62, ISLAND.z + ISLAND.d / 2]]} r={0.007} color="#c9d3de" {...METAL} seg={16} />)}
+    <Bevel size={[1.1, 0.05, 0.46]} pos={[-2.15, TOP + 0.02, POT[2]]} color="#2e3245" metal={0.3} rough={0.18} r={0.015} />
+    {[POT[0], KETTLE[0]].map((x, i) => <Lathe key={i} profile={[[0, 0], [0.028, 0], [0.03, 0.012], [0.02, 0.02], [0.01, 0.034], [0, 0.034]]} rot={[Math.PI / 2, 0, 0]} pos={[x, TOP + 0.02, POT[2] + 0.23]} color="#e8e8ee" {...METAL} seg={20} />)}
     <Burner x={POT[0]} t={t} on /><Burner x={KETTLE[0]} t={t} on={t > T.besok && t < T.kosong - 0.3} />
     {/* the spoon holder: a tin cup of spoons */}
-    <group position={HOLDER}><Cyl r={0.055} h={0.14} pos={[0, 0.07, 0]} color="#3cc4b0" seg={14} />{[0, 1, 2].map((i) => <Spoon key={i} p={[0.02 * (i - 1), 0.32, 0.01 * i]} tilt={(i - 1) * 0.2} s={0.9} />)}</group>
+    <group position={HOLDER}><Lathe profile={[[0, 0], [0.05, 0], [0.055, 0.005], [0.058, 0.135], [0.062, 0.14], [0.054, 0.14], [0.052, 0.01], [0, 0.01]]} color="#3cc4b0" metal={0.5} rough={0.3} seg={28} />{[0, 1, 2].map((i) => <Spoon key={i} p={[0.02 * (i - 1), 0.32, 0.01 * i]} tilt={(i - 1) * 0.2} s={0.9} />)}</group>
     {/* a chopping board with a carrot and a knife, a bowl of chillies */}
-    <RB rich={["kitchen_wood", [1, 1]]} size={[0.42, 0.025, 0.28]} pos={[-0.85, TOP + 0.012, -0.85]} map={tx.plank} r={0.01} />
-    <mesh position={[-0.88, TOP + 0.05, -0.85]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 1]}><coneGeometry args={[0.025, 0.2, 10]} /><Mat c="#f08a2c" /></mesh>
-    <Cyl r={0.07} rb={0.04} h={0.06} pos={[-0.65, TOP + 0.03, -0.72]} color="#fdfbf3" seg={14} />
-    {[0, 1, 2].map((i) => <mesh key={i} position={[-0.66 + 0.02 * i, TOP + 0.07, -0.72]} rotation={[0, i, 1.2]}><coneGeometry args={[0.01, 0.06, 6]} /><Mat c="#e0392b" /></mesh>)}
+    <Extrude outline={[[-0.21, -0.14], [0.17, -0.14], [0.21, -0.1], [0.21, 0.1], [0.17, 0.14], [-0.17, 0.14], [-0.21, 0.1]]} depth={0.025} bevel={0.006} rot={[-Math.PI / 2, 0, 0]} pos={[-0.85, TOP + 0.013, -0.85]} ph="wood" rep={[0.6, 0.4]} color="#f3c890" />
+    {/* a carrot: a tapering lumpy root with a green top */}
+    <group position={[-0.88, TOP + 0.05, -0.85]} rotation={[0, 0.3, Math.PI / 2]}>
+      <Lathe profile={[[0, -0.1], [0.008, -0.09], [0.016, -0.04], [0.022, 0.02], [0.026, 0.07], [0.024, 0.09], [0.012, 0.1], [0, 0.1]]} color="#f08a2c" rough={0.55} seg={16} />
+      {[-0.4, 0, 0.4].map((a, i) => <Tube key={i} pts={[[0, 0.1, 0], [0.01 * Math.sin(a), 0.14, 0.01], [0.03 * Math.sin(a), 0.17, 0.02 * Math.cos(a)]]} r={0.004} color="#3fae49" seg={8} />)}
+    </group>
+    <Lathe profile={[[0, 0], [0.035, 0], [0.04, 0.006], [0.062, 0.04], [0.072, 0.062], [0.068, 0.064], [0.058, 0.044], [0.03, 0.012], [0, 0.01]]} pos={[-0.65, TOP, -0.72]} color="#fdfbf3" {...CERAMIC} seg={28} />
+    {[0, 1, 2].map((i) => <Tube key={i} pts={[[-0.68 + 0.02 * i, TOP + 0.03, -0.73], [-0.665 + 0.02 * i, TOP + 0.05, -0.72], [-0.645 + 0.02 * i, TOP + 0.075, -0.71 + 0.01 * i]]} r={0.007} color="#e0392b" rough={0.3} seg={10} />)}
   </group>
 );
 
@@ -172,24 +188,27 @@ const Bowl: React.FC<{ x: number; t: number }> = ({ x, t }) => {
   const full = sm((t - (T.sup - 0.2)) / 0.5) * (t < T.besok ? 1 : 0.5) + (t >= T.besok ? 0.5 : 0);
   return (
     <group position={[x, TABLE_TOP, BOWL_Z]}>
-      <Cyl r={0.1} rb={0.06} h={0.07} pos={[0, 0.035, 0]} color="#fdfbf3" seg={18} />
-      <Cyl r={0.101} rb={0.098} h={0.012} pos={[0, 0.06, 0]} color="#2f7fd8" seg={18} />
-      {full > 0.05 && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.045 + 0.02 * full, 0]}><circleGeometry args={[0.085, 18]} /><Mat c="#f2b84a" /></mesh>}
+      <Lathe profile={[[0, 0], [0.048, 0], [0.052, 0.008], [0.048, 0.014], [0.085, 0.04], [0.104, 0.072], [0.1, 0.076], [0.082, 0.05], [0.04, 0.034], [0, 0.032]]} color="#fdfbf3" {...CERAMIC} seg={36} />
+      <Tube pts={Array.from({ length: 12 }, (_, i) => [0.102 * Math.cos((i / 12) * 6.283), 0.069, 0.102 * Math.sin((i / 12) * 6.283)] as [number, number, number])} closed r={0.004} color="#2f7fd8" {...CERAMIC} seg={36} />
+      {full > 0.05 && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.045 + 0.02 * full, 0]}><circleGeometry args={[0.08, 24]} /><Mat c="#f2b84a" /></mesh>}
     </group>
   );
 };
 const Stool: React.FC<{ x: number; z: number; c: string }> = ({ x, z, c }) => (
-  <group position={[x, 0, z]}><Cyl r={0.16} rb={0.2} h={0.42} pos={[0, 0.21, 0]} color={c} seg={16} /><Cyl r={0.17} h={0.03} pos={[0, 0.43, 0]} color={c} seg={16} /></group>
+  <group position={[x, 0, z]}><Lathe profile={[[0.19, 0], [0.19, 0.012], [0.172, 0.02], [0.142, 0.4], [0.168, 0.41], [0.176, 0.432], [0.165, 0.442], [0, 0.442], [0, 0.43], [0.155, 0.428], [0.13, 0.4], [0.165, 0.02], [0.178, 0.0]]} color={c} {...PLASTIC} seg={36} /></group>
 );
 const Dining: React.FC<{ t: number; tx: Tx }> = ({ t, tx }) => (
   <group>
-    <RB rich={["kitchen_wood", [3, 1]]} size={[TABLE.x1 - TABLE.x0, 0.06, TABLE.d]} pos={[(TABLE.x0 + TABLE.x1) / 2, TABLE_TOP - 0.03, TABLE.z]} map={tx.plank} r={0.02} />
+    <RB rich={["wood", [3, 1]]} size={[TABLE.x1 - TABLE.x0, 0.06, TABLE.d]} pos={[(TABLE.x0 + TABLE.x1) / 2, TABLE_TOP - 0.03, TABLE.z]} map={tx.plank} r={0.02} />
     {[[TABLE.x0 + 0.1, -0.3], [TABLE.x1 - 0.1, -0.3], [TABLE.x0 + 0.1, -0.8], [TABLE.x1 - 0.1, -0.8]].map(([x, z], i) => <RBox key={i} size={[0.07, TABLE_TOP - 0.06, 0.07]} pos={[x, (TABLE_TOP - 0.06) / 2, z]} color={WOOD_D} r={0.015} />)}
     {[...SEATS, ARYA_T[0] + 0.45].map((x, i) => <Bowl key={i} x={x} t={t} />)}
     {/* a rice tub and a jug of iced tea in the middle */}
-    <Cyl r={0.15} rb={0.12} h={0.14} pos={[2.05, TABLE_TOP + 0.07, -0.45]} color="#e0392b" seg={18} />
+    <Lathe profile={[[0, 0], [0.11, 0], [0.12, 0.01], [0.14, 0.11], [0.152, 0.135], [0.155, 0.142], [0.145, 0.142], [0.132, 0.115], [0.112, 0.012], [0, 0.012]]} pos={[2.05, TABLE_TOP, -0.45]} color="#e0392b" {...PLASTIC} seg={36} />
     <mesh position={[2.05, TABLE_TOP + 0.145, -0.45]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.14, 18]} /><Mat c="#fdfbf3" /></mesh>
-    <Cyl r={0.07} h={0.24} pos={[3.45, TABLE_TOP + 0.12, -0.4]} color="#c8701e" seg={16} />
+    <group position={[3.45, TABLE_TOP, -0.4]}>
+      <Lathe profile={[[0, 0], [0.06, 0], [0.066, 0.01], [0.072, 0.12], [0.066, 0.2], [0.058, 0.23], [0.062, 0.24], [0.056, 0.242], [0, 0.242]]} color="#c8701e" rough={0.15} seg={32} />
+      <Tube pts={[[0.065, 0.2, 0], [0.11, 0.19, 0], [0.12, 0.12, 0], [0.072, 0.07, 0]]} r={0.01} color="#e8e2d8" {...PLASTIC} seg={16} />
+    </group>
     {[[1.35, -0.05, "#2f7fd8"], [2.75, -0.05, "#e0392b"], [4.05, -0.05, "#3cc4b0"]].map(([x, z, c], i) => <Stool key={i} x={x as number} z={z as number} c={c as string} />)}
   </group>
 );
@@ -198,9 +217,9 @@ const Dining: React.FC<{ t: number; tx: Tx }> = ({ t, tx }) => (
 const Lamp: React.FC<{ t: number }> = ({ t }) => (
   <group>
     <Sway t={t} amp={3} period={4.2} p={[2.5, 3.2, -0.55]}>
-      <Cyl r={0.006} h={0.9} pos={[0, -0.45, 0]} color="#2b2d3c" seg={6} />
-      <Cyl r={0.05} rb={0.24} h={0.18} pos={[0, -0.99, 0]} color="#e0392b" seg={20} />
-      <mesh position={[0, -1.09, 0]}><sphereGeometry args={[0.06, 12, 8]} /><meshBasicMaterial color="#fff6d0" /></mesh>
+      <Tube pts={[[0, 0, 0], [0, -0.45, 0], [0, -0.9, 0]]} r={0.006} color="#2b2d3c" seg={8} />
+      <Lathe profile={[[0.24, -1.08], [0.236, -1.07], [0.16, -1.0], [0.06, -0.92], [0.04, -0.9], [0.02, -0.895], [0, -0.895], [0.02, -0.9], [0.055, -0.925], [0.152, -1.002], [0.226, -1.07], [0.23, -1.08]]} color="#e0392b" metal={0.2} rough={0.35} seg={40} />
+      <Lathe profile={[[0, -1.15], [0.04, -1.13], [0.06, -1.09], [0.05, -1.05], [0.025, -1.03], [0.022, -1.0], [0, -1.0]]} color="#fff6d0" rough={0.1} seg={24} />
       <Glow p={[0, -1.1, 0]} r={0.32} t={t} />
     </Sway>
     <LightPool p={[2.5 + 0.06 * Math.sin((t / 4.2) * Math.PI * 2), TABLE_TOP + 0.005, TABLE.z]} r={1.05} color="#ffd27a" strength={0.5} />
@@ -210,6 +229,7 @@ const Lamp: React.FC<{ t: number }> = ({ t }) => (
 const WindowLight: React.FC<{ t: number }> = ({ t }) => (
   <group>
     <LightPool p={[-2.6, 0.006, -1.7]} r={1.1} color="#fff1c0" strength={0.45} stretch={1.4} rot={[-Math.PI / 2, 0, 0.25]} />
+    <Beam from={[-2.9, 2.15, -2.36]} to={[-2.6, 0.02, -1.55]} r0={0.42} r1={0.75} strength={0.09} />
     <Dust box={[[-3.5, 1.0, -2.3], [-2.0, 2.7, -1.2]]} t={t} n={34} />
     <Glow p={[POT[0], TOP + 0.08, POT[2]]} r={0.22} color="#7fd0ff" t={t} flicker strength={0.55} />
   </group>
@@ -218,33 +238,43 @@ const WindowLight: React.FC<{ t: number }> = ({ t }) => (
 // ---------- the room: floor, walls, window, rack, gallon, doors, sandals, towel line ------------------------------------------------------------
 const Room: React.FC<{ t: number; tx: Tx }> = ({ t, tx }) => (
   <group>
-    <RB rich={["patterned_terracotta_tiling", [3.2, 1.8]]} size={[16, 0.1, 9]} pos={[0.5, -0.05, -0.2]} map={tx.floor} rep={[1, 1]} r={0.01} cast={false} />
+    <RB rich={["terracotta", [3.2, 1.8]]} size={[16, 0.1, 9]} pos={[0.5, -0.05, -0.2]} map={tx.floor} rep={[1, 1]} r={0.01} cast={false} />
     {/* kitchen wall */}
-    <RB rich={["plastered_wall_04", [3, 2], "#a6ecd0"]} size={[5.2, 3.2, 0.12]} pos={[-2.4, 1.6, -2.45]} map={tx.wallMint} r={0.02} cast={false} />
-    <RB rich={["long_white_tiles", [4, 0.6]]} size={[4.0, 0.6, 0.04]} pos={[-2.1, 1.2, -2.38]} map={tx.backsplash} r={0.01} cast={false} />
-    <RBox size={[1.1, 0.8, 0.06]} pos={[-2.9, 2.15, -2.37]} color="#fdfbf3" r={0.02} />
+    <RB rich={["plaster", [3, 2], "#a6ecd0"]} size={[5.2, 3.2, 0.12]} pos={[-2.4, 1.6, -2.45]} map={tx.wallMint} r={0.02} cast={false} />
+    <RB rich={["tiles", [4, 0.6]]} size={[4.0, 0.6, 0.04]} pos={[-2.1, 1.2, -2.38]} map={tx.backsplash} r={0.01} cast={false} />
+    <Bevel size={[1.1, 0.8, 0.06]} pos={[-2.9, 2.15, -2.37]} color="#fdfbf3" rough={0.4} r={0.02} />
     <Plane p={[-2.9, 2.15, -2.33]} s={[0.94, 0.66]} map={tx.leaf} />
-    <RBox size={[0.06, 0.66, 0.03]} pos={[-2.9, 2.15, -2.31]} color="#fdfbf3" r={0.01} />
+    <Bevel size={[0.06, 0.66, 0.03]} pos={[-2.9, 2.15, -2.31]} color="#fdfbf3" rough={0.4} r={0.01} />
     {/* a spice rack with three jars */}
-    <RB rich={["kitchen_wood", [1, 0.2]]} size={[0.9, 0.04, 0.18]} pos={[-1.45, 1.85, -2.3]} map={tx.plank} r={0.01} />
-    {[["#e0392b", -1.75], ["#ffcf33", -1.45], ["#6fd04a", -1.15]].map(([c, x], i) => <group key={i}><Cyl r={0.05} h={0.14} pos={[x as number, 1.94, -2.28]} color="#fdfbf3" seg={12} /><Cyl r={0.052} h={0.04} pos={[x as number, 2.03, -2.28]} color={c as string} seg={12} /></group>)}
+    <Bevel size={[0.9, 0.04, 0.18]} pos={[-1.45, 1.85, -2.3]} ph="wood" rep={[1, 0.2]} r={0.012} />
+    {[-1.8, -1.1].map((x, i) => <Extrude key={i} outline={[[0, 0], [0.14, 0], [0, -0.12]]} depth={0.02} bevel={0.003} rot={[0, Math.PI / 2, 0]} pos={[x, 1.83, -2.36]} color="#2b2d3c" {...METAL} />)}
+    {[["#e0392b", -1.75], ["#ffcf33", -1.45], ["#6fd04a", -1.15]].map(([c, x], i) => <group key={i} position={[x as number, 1.87, -2.28]}><Lathe profile={[[0, 0], [0.045, 0], [0.05, 0.01], [0.05, 0.11], [0.04, 0.13], [0.032, 0.14], [0, 0.14]]} color="#fdfbf3" {...CERAMIC} seg={24} /><Lathe profile={[[0, 0.132], [0.036, 0.132], [0.037, 0.17], [0.03, 0.175], [0, 0.175]]} color={c as string} {...PLASTIC} seg={20} /></group>)}
     {/* a water gallon on its stand */}
-    <group position={[-4.15, 0, -1.9]}><RBox size={[0.36, 0.95, 0.36]} pos={[0, 0.475, 0]} color="#fdfbf3" r={0.03} /><Cyl r={0.15} h={0.4} pos={[0, 1.15, 0]} color="#7fc8f0" seg={18} /><Cyl r={0.05} h={0.04} pos={[0, 0.97, 0]} color="#2f7fd8" seg={10} /><RBox size={[0.08, 0.06, 0.06]} pos={[0.06, 0.7, 0.2]} color="#e0392b" r={0.01} /></group>
+    <group position={[-4.15, 0, -1.9]}>
+      <Bevel size={[0.36, 0.95, 0.36]} pos={[0, 0.475, 0]} color="#fdfbf3" {...PLASTIC} r={0.04} />
+      {/* the gallon upside down: neck and cap in the stand, ribbed shoulders, the base up */}
+      <Lathe profile={[[0, 0.95], [0.05, 0.95], [0.05, 0.99], [0.1, 1.02], [0.15, 1.06], [0.155, 1.12], [0.15, 1.16], [0.155, 1.22], [0.15, 1.3], [0.13, 1.34], [0, 1.35]]} color="#7fc8f0" metal={0} rough={0.08} seg={36} />
+      <Tube pts={[[0.06, 0.72, 0.18], [0.06, 0.72, 0.22], [0.06, 0.68, 0.23]]} r={0.012} color="#e0392b" {...PLASTIC} seg={10} />
+    </group>
     {/* the rooms' wall with four doors and the house sign */}
-    <RB rich={["plastered_wall_04", [4, 2], "#ffe08a"]} size={[7.0, 3.2, 0.12]} pos={[3.7, 1.6, -2.45]} map={tx.wallYellow} r={0.02} cast={false} />
+    <RB rich={["plaster", [4, 2], "#ffe08a"]} size={[7.0, 3.2, 0.12]} pos={[3.7, 1.6, -2.45]} map={tx.wallYellow} r={0.02} cast={false} />
     <Plane p={[2.4, 2.75, -2.38]} s={[1.6, 0.34]} map={tx.kos} />
     {[0.9, 2.1, 3.3, 4.5].map((x, i) => (
       <group key={i} position={[x + 0.5, 0, -2.37]}>
-        <RB rich={["blue_painted_planks", [1, 2], "#7fb6ff"]} size={[0.86, 2.0, 0.05]} pos={[0, 1.0, 0]} color="#2f7fd8" r={0.02} />
+        <RB rich={["planks", [1, 2], "#7fb6ff"]} size={[0.86, 2.0, 0.05]} pos={[0, 1.0, 0]} color="#2f7fd8" r={0.02} />
         <Plane p={[0, 1.55, 0.03]} s={[0.22, 0.22]} map={[tx.d1, tx.d2, tx.d3, tx.d4][i]} />
-        <Cyl r={0.025} h={0.05} pos={[0.32, 1.0, 0.04]} rot={[Math.PI / 2, 0, 0]} color="#ffd447" seg={8} />
+        <Lathe profile={[[0, 0], [0.03, 0], [0.03, 0.006], [0.01, 0.012], [0.01, 0.03], [0.028, 0.045], [0.022, 0.062], [0, 0.064]]} rot={[Math.PI / 2, 0, 0]} pos={[0.32, 1.0, 0.025]} color="#ffd447" {...METAL} seg={24} />
         {/* a pair of sandals in front of every door */}
-        <RBox size={[0.1, 0.02, 0.24]} pos={[-0.08, 0.01, 0.3]} color={["#e0392b", "#3cc4b0", "#ffcf33", "#8e5bd6"][i]} r={0.01} />
-        <RBox size={[0.1, 0.02, 0.24]} pos={[0.08, 0.01, 0.32]} color={["#e0392b", "#3cc4b0", "#ffcf33", "#8e5bd6"][i]} r={0.01} />
+        {[[-0.08, 0.3, 1], [0.08, 0.32, -1]].map(([x, z, s], k) => (
+          <group key={k} position={[x, 0, z]} scale={[s, 1, 1]}>
+            <Extrude outline={SANDAL} depth={0.018} bevel={0.004} rot={[-Math.PI / 2, 0, 0]} pos={[0, 0.009, 0]} color={["#e0392b", "#3cc4b0", "#ffcf33", "#8e5bd6"][i]} {...PLASTIC} />
+            <Tube pts={[[-0.04, 0.018, 0.02], [-0.015, 0.03, -0.02], [0, 0.022, -0.06], [0.015, 0.03, -0.02], [0.04, 0.018, 0.02]]} r={0.007} color="#fdfbf3" {...PLASTIC} seg={16} />
+          </group>
+        ))}
       </group>
     ))}
     {/* a towel line between the doors, the towels sway a little */}
-    <Cyl r={0.008} h={4.4} pos={[3.2, 2.25, -2.2]} rot={[0, 0, Math.PI / 2]} color="#2b2d3c" seg={6} />
+    <Tube pts={[[1.0, 2.26, -2.2], [3.2, 2.22, -2.2], [5.4, 2.26, -2.2]]} r={0.008} color="#2b2d3c" seg={24} />
     {[1.8, 3.0, 4.2].map((x, i) => <group key={i} position={[x, 2.24, -2.2]} rotation={[0.08 * Math.sin(t * 1.3 + i), 0, 0]}><Plane p={[0, -0.22, 0]} s={[0.36, 0.44]} map={tx.towel} /></group>)}
   </group>
 );
@@ -252,7 +282,7 @@ const Room: React.FC<{ t: number; tx: Tx }> = ({ t, tx }) => (
 // ---------- B100 no off-stage: the kos stands in its yard, its rooms' block behind the back wall, the neighbours round it, a fence and the lane in front -------------------
 const Surround: React.FC = () => (
   <group>
-    <PHGround ph="leafy_grass" size={160} tile={3} color="#b8ef7a" />
+    <PHGround ph="grass" size={160} tile={3} color="#b8ef7a" />
     <mesh position={[1, -0.05, 6.5]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[2.4, 4.5]} /><meshStandardMaterial color="#d9d2c3" roughness={0.8} /></mesh>
     {/* the block of the four rooms (their doors are on the back wall) and the kitchen's back, with tiled roofs */}
     <House p={[1.1, 0, -6.4]} size={[12.8, 3.2, 5]} wall="#ffe08a" roof="#e0613a" windows={0} door={false} pitch={0.2} />
@@ -265,7 +295,7 @@ const Surround: React.FC = () => (
     <House p={[-17, 0, -10]} size={[7, 3.0, 6]} wall="#ffe0b8" roof="#c8492b" rot={0.4} />
     <House p={[18, 0, -9]} size={[7, 3.3, 6]} wall="#f2d7ff" roof="#e57a3c" rot={-0.4} />
     {/* the fence and gate in front, the lane and the houses across it */}
-    {[-8, -4.5, 4.5, 8].map((x, i) => <RB key={i} rich={["plastered_wall_04", [1.2, 0.4], "#fdfbf3"]} size={[3.4, 1.0, 0.2]} pos={[x, 0.5, 9]} color="#fdfbf3" r={0.03} />)}
+    {[-8, -4.5, 4.5, 8].map((x, i) => <RB key={i} rich={["plaster", [1.2, 0.4], "#fdfbf3"]} size={[3.4, 1.0, 0.2]} pos={[x, 0.5, 9]} color="#fdfbf3" r={0.03} />)}
     <mesh position={[0, -0.04, 13]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[80, 5]} /><meshStandardMaterial color="#5b5f6b" roughness={0.9} /></mesh>
     <House p={[-7, 0, 20]} size={[8, 3.3, 6]} wall="#ffe7a8" roof="#d4532f" rot={Math.PI} />
     <House p={[6, 0, 20]} size={[8, 3.1, 6]} wall="#c9f0ec" roof="#e0613a" rot={Math.PI} />

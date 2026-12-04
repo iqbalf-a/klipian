@@ -1,14 +1,14 @@
-"""Set-look checks of klipian/pack_check.py. B99: a new ricks3 video uses the "rich" set (Poly Haven materials) and pins no older look; B100: its world has a ground that
-runs past every frame (PHGround); B87's noise-texture WARN stays; the videos made before B87 (v1) and under B87 (toon-line) are grandfathered."""
+"""Set-look checks of klipian/pack_check.py. B99: a new ricks3 video uses the "rich" set (materials made in code, B105) and pins no older look; B100: its world has a ground
+that runs past every frame (PHGround); B105: its props are modelled in code (Lathe / Tube / Bevel) and it loads no file; B87's noise-texture WARN stays; the videos made before B87 (v1) and under B87 (toon-line) are grandfathered."""
 import unittest
 from pathlib import Path
 from tests.test_ricks3_b86 import CAST, folder
 from klipian import pack_check as pc
 
 WORLD_OK = ('import { PHGround } from "../../src/ricks3/stage.tsx";\n'
-            'export const W = () => <group><PHGround ph="leafy_grass" /><RBox ph="kitchen_wood" size={[1, 1, 1]} pos={[0, 0.5, 0]} /></group>;\n')
+            'export const W = () => <group><PHGround ph="grass" /><RBox ph="wood" size={[1, 1, 1]} pos={[0, 0.5, 0]} /><Lathe profile={[[0, 0], [0.1, 0.1]]} /></group>;\n')
 WORLD_FLAT = 'export const W = () => <mesh><boxGeometry /><meshToonMaterial color="#f2a23a" /></mesh>;\n'
-WORLD_NO_GROUND = 'export const W = () => <RBox ph="kitchen_wood" size={[1, 1, 1]} pos={[0, 0.5, 0]} />;\n'
+WORLD_NO_GROUND = 'export const W = () => <group><RBox ph="wood" size={[1, 1, 1]} pos={[0, 0.5, 0]} /><Tube pts={[]} r={0.01} /></group>;\n'
 NOISE = 'const t = painted(256, 256, (c) => { for (let i = 0; i < 900; i++) { c.fillRect(rnd(i) * 256, rnd(i + 9) * 256, 3, 3); } });\n'
 
 
@@ -20,7 +20,7 @@ def video(name: str, **files: str) -> Path:
 
 
 def look_lines(d: Path) -> list[str]:
-    return [l for l in pc.ricks3_lines(d, 8.4) if "B99" in l or "B100" in l]
+    return [l for l in pc.ricks3_lines(d, 8.4) if "B99" in l or "B100" in l or "B105" in l]
 
 
 class B99(unittest.TestCase):
@@ -29,13 +29,30 @@ class B99(unittest.TestCase):
 
     def test_flat_world_fails(self):
         out = "\n".join(look_lines(video("new-video", **{"world.tsx": WORLD_FLAT})))
-        self.assertIn("no Poly Haven material", out)
+        self.assertIn("no real-looking material", out)
         self.assertIn("B100", out)
+        self.assertIn("no prop is modelled", out)
 
     def test_no_ground_fails(self):
         out = look_lines(video("new-video", **{"world.tsx": WORLD_NO_GROUND}))
         self.assertEqual(len(out), 1)
         self.assertIn("PHGround", out[0])
+
+    def test_mostly_primitives_fails(self):
+        prims = "".join(f'<Cyl r={{0.1}} h={{0.2}} pos={{[{i}, 0, 0]}} />' for i in range(3))
+        out = "\n".join(look_lines(video("new-video", **{"world.tsx": WORLD_OK + f"export const P = () => <group>{prims}</group>;\n"})))
+        self.assertIn("4 plain primitives", out)          # 3 cylinders and WORLD_OK's 1 m box against its one Lathe
+
+    def test_small_plain_boxes_count_walls_do_not(self):
+        props = "".join(f'<RBox size={{[0.1, 0.02, 0.24]}} pos={{[{i}, 0, 0]}} />' for i in range(2)) + '<RBox size={[5.2, 3.2, 0.12]} pos={[0, 1.6, -2]} />'
+        out = "\n".join(look_lines(video("new-video", **{"world.tsx": WORLD_OK + f"export const P = () => <group>{props}</group>;\n"})))
+        self.assertIn("3 plain primitives", out)          # two sandals and WORLD_OK's box, not the wall
+        ok = WORLD_OK + 'export const P = () => <group><Extrude outline={[[0, 0], [1, 0], [0, 1]]} depth={0.02} /><Blob size={[0.1, 0.1, 0.1]} /></group>;\n'
+        self.assertEqual(look_lines(video("new-video", **{"world.tsx": ok})), [])
+
+    def test_loaded_file_fails(self):
+        out = "\n".join(look_lines(video("new-video", **{"world.tsx": WORLD_OK + 'const t = useTexture("wood.jpg");\n'})))
+        self.assertIn("no downloaded assets", out)
 
     def test_older_look_pin_fails(self):
         for look in ("v1", "toon-line"):

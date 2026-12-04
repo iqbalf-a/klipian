@@ -431,8 +431,20 @@ def _own_sources(folder: Path):
     return [(f, f.read_text(encoding="utf-8")) for f in sorted(folder.iterdir()) if f.suffix in (".ts", ".tsx") and f.name not in ("sfx.ts", "cast.ts", "plan.ts")]
 
 
+SMALL_BOX = 1.5   # B105: a plain box no side of which is longer than this (m) is a prop, not a wall, a floor or the ground
+
+
+def _small_boxes(src: str) -> int:
+    """B105: plain boxes with a literal size of at most SMALL_BOX on every side (`RBox` / `RB` size, `boxGeometry` args; a bare `<boxGeometry />` is a scaled prop)"""
+    num = r"\s*-?\d*\.?\d+\s*"
+    sizes = re.findall(r"<(?:RBox|RB)\b[^>]*?\bsize=\{\[([^\]]*)\]\}", src) + re.findall(r"<boxGeometry\s+args=\{\[([^\]]*)\]\}", src)
+    lit = [[float(x) for x in s.split(",")] for s in sizes if re.fullmatch(f"{num},{num},{num}", s)]
+    return sum(1 for s in lit if max(abs(x) for x in s) <= SMALL_BOX) + len(re.findall(r"<boxGeometry\s*/>", src))
+
+
 def ricks3_look(folder: Path) -> list[str]:
-    """B99 and B100 FAILs (new videos only): no pin of an older set look, real Poly Haven materials, a ground that runs past every frame"""
+    """B99, B100, B105 FAILs (new videos only): no pin of an older set look, real-looking materials made in code, a ground that runs past every frame,
+    props modelled in code (Lathe / Tube / Bevel) and no loaded file (texture, model)"""
     out, src = [], ""
     for f, txt in _own_sources(folder):
         src += txt
@@ -442,7 +454,15 @@ def ricks3_look(folder: Path) -> list[str]:
             if m:
                 out.append(f"FAIL set look (B99): {f.name}:{n} pins look \"{m.group(1)}\" (an older set): only the videos made before B99 pin it, a new video uses the default \"rich\" set")
     if not re.search(r"\bph=|<PBRMat\b|<PHGround\b|\brich=\{", src):
-        out.append("FAIL set look (B99): the set uses no Poly Haven material: floors, walls, wood, ground and roofs are `PBRMat` / `RBox ph=` / `PHGround` textures (`node scripts/polyhaven.mjs <id>` fetches one)")
+        out.append("FAIL set look (B99): the set uses no real-looking material: floors, walls, wood, ground and roofs are `PBRMat ph=` / `RBox ph=` / `PHGround ph=` materials made in code (B105, `src/ricks3/proctex.ts`: wood, planks, plaster, tiles, terracotta, grass, concrete, roof, brick, fabric)")
+    plain, model = len(re.findall(r"<Cyl\b|cylinderGeometry|sphereGeometry|coneGeometry", src)) + _small_boxes(src), len(re.findall(r"<(?:Lathe|Tube|Bevel|Extrude|Blob)\b", src))
+    if not model:
+        out.append("FAIL modelled props (B105): no prop is modelled: pots, cups, jars, bottles, bowls, handles, pipes, bars and counters are `Lathe` / `Tube` / `Bevel` / `Extrude` / `Blob` from `src/ricks3/shapes.tsx` (a rim, a belly, a curved handle), never a plain box or cylinder")
+    elif plain > model:
+        out.append(f"FAIL modelled props (B105): {plain} plain primitives (cylinders, spheres, cones, boxes of at most {SMALL_BOX} m) against {model} modelled shapes: the props are mostly primitives; model them with `Lathe` / `Tube` / `Bevel` / `Extrude` / `Blob` (walls, floors and the ground, boxes over {SMALL_BOX} m, are not counted)")
+    m = re.search(r"staticFile\(|useGLTF|useTexture|TextureLoader|GLTFLoader|\.(glb|gltf|obj|fbx|jpe?g|png|webp|hdr|exr)[\"']", src)
+    if m:
+        out.append(f"FAIL no downloaded assets (B105): the world loads a file ({m.group(0)}): every model and texture is made in code, so the video builds outside this repo too")
     if not re.search(r"<PHGround\b", src):
         out.append("FAIL no off-stage (B100): the world has no `PHGround`: the ground runs past every frame edge and the set stands among buildings, never in empty sky (`src/ricks3/stage.tsx`)")
     return out

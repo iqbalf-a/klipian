@@ -256,7 +256,7 @@ class RoundTrip(unittest.TestCase):
             if look == "ricks":
                 self.assertTrue([n for n in names if n.startswith("src/ricks3/")] and "examples/ricks/telur-baru-dibeli-kok-malah-di/cast.ts" in names)
             self.assertEqual({n.split("/")[1] for n in names if n.startswith("examples/")}, {look})
-            self.assertEqual(len({n.split("/")[2] for n in names if n.startswith("examples/")}), 1 if look == "ricks" else 2, look)      # two samples per look (ricks: one, on the ricks3 kit)
+            self.assertEqual(len({n.split("/")[2] for n in names if n.startswith("examples/")}), 2, look)      # two samples per look (ricks: telur for the camera and acting, ibu-kos for the modelled set, B105)
             self.assertFalse([n for n in names if n.endswith("TREATMENT.md")])
             self.assertEqual(look == "2d", "**B75." in zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "d.zip", look, lite=True)).read("DESIGN-lite.md").decode(), look)
         everything = motion_pack.build(Path(tempfile.mkdtemp()) / "all.zip")
