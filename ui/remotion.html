@@ -51,8 +51,10 @@
           <p class="rm-hint">Claude: claude.ai, Plugins, Add, Upload plugin. ChatGPT: the plugins page, upload plugin (the zip holds <code>skills/klipian-create/SKILL.md</code>, the layout ChatGPT asks for). Both zips hold the same rules.</p>
         </div>
         <div id="rmVideosPane">
-        <!-- the new-video form: every choice in view, one section per question, heading on the left (audit 004 follow-up, ian 2026-12-05: no folded "Optional") -->
-        <form class="ws-panel rm-new" id="rmNew" autocomplete="off" hidden>
+        <!-- the new-video form: every choice in view, one section per question, heading on the left (audit 004 follow-up, ian 2026-12-05: no folded "Optional");
+             on a wide screen a summary column on the right (the look's sample, every choice in one list, Create), at the foot of the form otherwise -->
+        <form class="rm-new" id="rmNew" autocomplete="off" hidden>
+          <div class="ws-panel rm-nf-main">
           <section class="rm-nf-sec">
             <div class="rm-nf-head"><h2 id="rmTopicH">Topic</h2><p class="rm-hint">What the video explains, in one line.</p></div>
             <div class="rm-nf-body">
@@ -87,7 +89,6 @@
                     <select class="ws-input rm-boxed" data-opt="music"><option value="auto" selected>Automatic (from the topic)</option><option value="sunny">Cheerful</option><option value="bounce">Bouncy</option><option value="glow">Warm</option><option value="curious">Curious</option><option value="circuit">Technology (circuit)</option><option value="neon">Technology (neon)</option><option value="pixel">Technology (pixel)</option><option value="study">Study</option><option value="breeze">Relaxed</option><option value="lullaby">Lullaby</option><option value="dream">Dreamy</option><option value="sleepy">Sleepy</option><option value="rainy">Rainy day</option><option value="minimal">Minimal</option><option value="lofi">Lo-fi</option><option value="groove">Jazzy groove</option><option value="funk">Funk</option><option value="disco">Disco</option><option value="picnic">Picnic</option><option value="island">Island</option><option value="march">March</option><option value="sparkle">Sparkle</option><option value="campfire">Campfire</option><option value="train">Shuffle</option><option value="waltz">Waltz</option><option value="pulse">Pulse (tech)</option><option value="orbit">Orbit (tech)</option><option value="clockwork">Clockwork (tech)</option><option value="boot">Boot (tech)</option><option value="wonder">Wonder</option><option value="calm">Calm (old)</option><option value="tech">Technology (old)</option><option value="none">No music</option></select>
                   </label>
                 </div>
-                <video class="rm-look-img" muted loop autoplay playsinline hidden></video>
               </div>
             </section>
             <section class="rm-nf-sec">
@@ -139,11 +140,20 @@
               </div>
             </section>
           </div>
-          <div class="rm-nf-foot">
-            <button class="btn main" type="submit">Create</button>
-            <button class="btn" type="button" id="rmNewCancel">Cancel</button>
-            <span class="rm-err" id="rmNewErr" role="alert"></span>
           </div>
+          <aside class="ws-panel rm-nf-side" aria-labelledby="rmNfSumH">
+            <div class="rm-nf-preview">
+              <video class="rm-nf-video" id="rmNfVideo" muted loop autoplay playsinline hidden></video>
+              <p class="rm-hint rm-nf-auto" id="rmNfAuto">Look: automatic. Claude Code picks it from the topic; choose a look to see a sample.</p>
+            </div>
+            <h2 class="rm-nf-sumh" id="rmNfSumH">Summary</h2>
+            <dl class="rm-nf-sum" id="rmNfSum"></dl>
+            <div class="rm-nf-actions">
+              <button class="btn main" type="submit">Create</button>
+              <button class="btn" type="button" id="rmNewCancel">Cancel</button>
+              <span class="rm-err" id="rmNewErr" role="alert"></span>
+            </div>
+          </aside>
         </form>
         <div class="rm-lbar" id="rmListBar" hidden></div>
         <div id="rmList" class="rm-list" role="list"></div>

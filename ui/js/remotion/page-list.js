@@ -199,3 +199,32 @@ byId("rmNew").addEventListener("submit", async (e) => {
     location.href = `/create-motion#${encodeURIComponent(j.project.id)}`;   // the new video's steps, on the videos page
   } catch (ex) { err.textContent = ex.message; }
 });
+
+// the summary beside the form (under it on a narrow screen): every choice in one list and the chosen look's sample, redrawn on each change
+function drawNewSummary() {
+  const form = byId("rmNew");
+  const pick = (sel) => form.querySelector(sel);
+  const short = (s) => s.selectedOptions[0].text.replace(/\s*[(:].*$/, "");   // "2D", "Fact", "Automatic", "Custom"
+  const on = (opt, label) => (pick(`[data-opt="${opt}"]`).checked ? [label] : []);
+  const apps = [...form.querySelectorAll("[data-opt-app]:checked")].map((x) => x.parentElement.textContent.trim());
+  const zip = pick('input[name="rmMaker"]:checked').value === "zip";
+  const rows = [
+    ["Topic", byId("rmTopic").value.trim()],
+    ["Duration", `${newDuration} s`],
+    ["Look", short(pick('[data-opt="look"]'))],
+    ["Story", short(pick('[data-opt="story"]'))],
+    ["Music", short(pick('[data-opt="music"]'))],
+    ["Opening", [...on("loop", "Loop"), ...on("sting", "Intip yuk!"), ...on("direct", "Straight hook")].join(", ")],
+    ["Voice", apps.join(", ")],
+    ["Made by", `${zip ? "Another AI (zip)" : "Claude Code"}, ${short(pick('[data-opt="kind"]')).toLowerCase()}`],
+  ];
+  byId("rmNfSum").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd${v ? "" : ' class="rm-nf-empty"'}>${esc(v || (k === "Topic" ? "not written yet" : "none"))}</dd></div>`).join("");
+  const look = pick('[data-opt="look"]').value, video = byId("rmNfVideo");
+  byId("rmNfAuto").hidden = look !== "auto";
+  video.hidden = look === "auto";
+  if (look === "auto") video.pause();
+  else if (!video.src.endsWith(`/${look}.mp4`)) { video.src = `/ui/img/looks/${look}.mp4`; video.play().catch(() => {}); }
+}
+["input", "change"].forEach((t) => byId("rmNew").addEventListener(t, () => setTimeout(drawNewSummary)));   // after the document-level look handler (ricks unticks "Intip yuk!")
+byId("rmDur").addEventListener("click", drawNewSummary);   // after the listener above that sets newDuration
+if (VIEW === "new") drawNewSummary();
