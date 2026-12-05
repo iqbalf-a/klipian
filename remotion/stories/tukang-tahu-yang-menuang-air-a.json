@@ -7,12 +7,12 @@
     "Air Basi Dituang ke Susu Kedelai, Pegawai Baru Ketawa",
     "Tiga Ratus Potong Tahu dari Seember Air Kecut"
   ],
-  "duration": 58.21,
+  "duration": 56.24,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.5,
+      "dur": 2.94,
       "narration": "Pak Sarmin menuang air asam ke susu kedelai.",
       "text": "Air asam ke susu kedelai",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "setup",
       "kind": "normal",
-      "dur": 6.52,
+      "dur": 7.52,
       "narration": "Bayu, pegawai barunya, pakai air keran bening. Taruhannya: tiga ratus potong tahu untuk pasar subuh.",
       "text": "Tiga ratus potong tahu",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "ragu",
       "kind": "normal",
-      "dur": 6.52,
+      "dur": 6.7,
       "narration": "Bayu menutup hidung. \"Air basi kok dicampur, Pak?\" Pak Sarmin diam, menuang satu gayung lagi.",
       "text": "Air basi kok dicampur?",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "naik",
       "kind": "normal",
-      "dur": 6.09,
+      "dur": 5.82,
       "narration": "Dapur bau kecut sampai ke jalan. Bayu ngakak, \"Ini mau bikin tahu atau acar?\"",
       "text": "Tahu atau acar?",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "petunjuk",
       "kind": "normal",
-      "dur": 6.09,
+      "dur": 5.12,
       "narration": "Tapi di panci Pak Sarmin, awan putih kecil mulai mengambang di air kuning bening.",
       "text": "Awan putih mulai muncul",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "datang",
       "kind": "normal",
-      "dur": 6.96,
+      "dur": 7.72,
       "narration": "Jam empat subuh, mobil bak pasar sudah klakson. Panci Bayu? Masih susu cair, tanpa satu gumpalan.",
       "text": "Jam empat, masih cair",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "rahasia",
       "kind": "result",
-      "dur": 11.74,
+      "dur": 11.88,
       "narration": "Rahasianya, protein di susu kedelai saling tolak, jadi tetap mengambang. Air sisa tahu kemarin sudah asam. Asam meredam tolakan itu, dan proteinnya langsung saling nempel jadi tahu.",
       "text": "Asam bikin protein nempel",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "ludes",
       "kind": "normal",
-      "dur": 6.09,
+      "dur": 4.66,
       "narration": "Tiga ratus potong tahu Pak Sarmin naik ke mobil. Air basi itu justru kuncinya.",
       "text": "Air basi justru kuncinya",
       "scene": {
@@ -156,7 +156,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 4.0,
+      "dur": 3.18,
       "narration": "Besok subuhnya, Bayu yang menuang air asam ke susunya.",
       "text": "Bayu ikut menuang asam",
       "scene": {

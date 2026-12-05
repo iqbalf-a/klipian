@@ -1,0 +1,222 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Tukang tahu yang menuang air asam ke susu kedelai",
+  "titles": [
+    "Tukang Tahu yang Menuang Air Asam ke Susu Kedelai",
+    "Air Basi Dituang ke Susu Kedelai, Pegawai Baru Ketawa",
+    "Tiga Ratus Potong Tahu dari Seember Air Kecut"
+  ],
+  "duration": 56.24,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 2.94,
+      "narration": "Pak Sarmin menuang air asam ke susu kedelai.",
+      "text": "Air asam ke susu kedelai",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Air asam ke susu kedelai",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 7.52,
+      "narration": "Bayu, pegawai barunya, pakai air keran bening. Taruhannya: tiga ratus potong tahu untuk pasar subuh.",
+      "text": "Tiga ratus potong tahu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga ratus potong tahu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ragu",
+      "kind": "normal",
+      "dur": 6.7,
+      "narration": "Bayu menutup hidung. \"Air basi kok dicampur, Pak?\" Pak Sarmin diam, menuang satu gayung lagi.",
+      "text": "Air basi kok dicampur?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Air basi kok dicampur?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "naik",
+      "kind": "normal",
+      "dur": 5.82,
+      "narration": "Dapur bau kecut sampai ke jalan. Bayu ngakak, \"Ini mau bikin tahu atau acar?\"",
+      "text": "Tahu atau acar?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tahu atau acar?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "petunjuk",
+      "kind": "normal",
+      "dur": 5.12,
+      "narration": "Tapi di panci Pak Sarmin, awan putih kecil mulai mengambang di air kuning bening.",
+      "text": "Awan putih mulai muncul",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Awan putih mulai muncul",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "datang",
+      "kind": "normal",
+      "dur": 7.72,
+      "narration": "Jam empat subuh, mobil bak pasar sudah klakson. Panci Bayu? Masih susu cair, tanpa satu gumpalan.",
+      "text": "Jam empat, masih cair",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jam empat, masih cair",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 11.88,
+      "narration": "Rahasianya, protein di susu kedelai saling tolak, jadi tetap mengambang. Air sisa tahu kemarin sudah asam. Asam meredam tolakan itu, dan proteinnya langsung saling nempel jadi tahu.",
+      "text": "Asam bikin protein nempel",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Asam bikin protein nempel",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ludes",
+      "kind": "normal",
+      "dur": 4.66,
+      "narration": "Tiga ratus potong tahu Pak Sarmin naik ke mobil. Air basi itu justru kuncinya.",
+      "text": "Air basi justru kuncinya",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Air basi justru kuncinya",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 3.18,
+      "narration": "Besok subuhnya, Bayu yang menuang air asam ke susunya.",
+      "text": "Bayu ikut menuang asam",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bayu ikut menuang asam",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Tahu dibuat dari susu kedelai yang dididihkan lalu digumpalkan dengan garam atau asam; saat muatan protein dinetralkan, protein saling menempel dan menggumpal.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tofu"
+      ]
+    },
+    {
+      "text": "Air sisa pembuatan tahu (whey tahu) bersifat asam dan bisa dipakai sebagai penggumpal: ia menurunkan pH sari kacang sehingga proteinnya beragregasi menjadi gumpalan (curd); whey yang didiamkan beberapa hari pH-nya lebih rendah.",
+      "beats": [
+        "hook",
+        "rahasia",
+        "ludes"
+      ],
+      "sources": [
+        "https://jurnal.uns.ac.id/ilmupangan/article/download/17462/13948"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Tukang tahu yang menuang air sisa tahu kemarin, yang sudah asam, ke susu kedelai, dan pegawai baru yang menertawakannya. Ceritanya karangan, ilmunya nyata: asam meredam tolakan antar protein kedelai, jadi proteinnya saling menempel menjadi tahu.",
+    "hashtags": [
+      "#tahu",
+      "#faktaseru",
+      "#sains",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Air *basi* malah bikin tahu?",
+  "needs": [],
+  "captions": true
+}
