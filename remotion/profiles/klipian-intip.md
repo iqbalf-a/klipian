@@ -1,6 +1,10 @@
 # klipian intip: the profile's own rules
 
-These bind only videos for the `klipian-intip` profile (looks iso, 2d, text). They are not repo-wide rules: `remotion/DESIGN.md` still applies in full, and nothing here applies to Sebatang Cerita or any other profile. Where a rule here narrows a DESIGN.md rule, it says which.
+These bind only videos for the `klipian-intip` profile (looks iso and 2d). They are not repo-wide rules: `remotion/DESIGN.md` still applies in full, and nothing here applies to Sebatang Cerita or any other profile. Where a rule here narrows a DESIGN.md rule, it says which.
+
+## Look (ian 2026-12-05)
+
+**The look is 2d or iso (2.5D isometric), never text.** When the `-create` message names no look, choose 2d or iso from the topic (B28 with text taken out): never choose text yourself. Alternate the two across the week so no two videos in a row share a look.
 
 ## Story shape and hook (ian 2026-12-05, after the yt-audit of the channel with YouTube Studio data)
 
