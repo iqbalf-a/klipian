@@ -1,0 +1,1760 @@
+{
+  "bible": 1,
+  "question": "Kenapa Bu Rina melarang anak-anaknya menahan bersin?",
+  "titles": [
+    "Bu Rina Melarang Anaknya Menahan Bersin, Ternyata Ini Alasannya",
+    "Bersin Ditahan Diam-Diam, Lehernya Bunyi Pletak",
+    "Yoga Bilang Itu Mitos, Dokter Pernah Mencatatnya"
+  ],
+  "duration": 143.22,
+  "look": "2d",
+  "theme": "peach",
+  "stage": "round",
+  "captions": true,
+  "music": {
+    "track": "bed-march"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.96,
+      "narration": "Bu Rina melarang anak-anaknya menahan bersin.",
+      "text": "Dilarang tahan bersin!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dilarang tahan bersin!",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Bu",
+          "a": 0.0,
+          "b": 0.24
+        },
+        {
+          "w": "Rina",
+          "a": 0.24,
+          "b": 0.58
+        },
+        {
+          "w": "melarang",
+          "a": 0.58,
+          "b": 1.32
+        },
+        {
+          "w": "anak-anaknya",
+          "a": 1.32,
+          "b": 2.02
+        },
+        {
+          "w": "menahan",
+          "a": 2.02,
+          "b": 2.52
+        },
+        {
+          "w": "bersin.",
+          "a": 2.52,
+          "b": 3.81
+        }
+      ]
+    },
+    {
+      "id": "sting",
+      "kind": "sting",
+      "dur": 1.34,
+      "narration": "Intip yuk!",
+      "text": "Intip yuk!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Intip yuk!",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Intip",
+          "a": 0.0,
+          "b": 0.28
+        },
+        {
+          "w": "yuk!",
+          "a": 0.28,
+          "b": 1.19
+        }
+      ]
+    },
+    {
+      "id": "kulkas",
+      "kind": "normal",
+      "dur": 10.32,
+      "narration": "Di rumahnya di ujung gang, aturan itu ditempel di pintu kulkas, di sebelah jadwal piket. Mau bersin? Bersin saja, tutup pakai siku.",
+      "text": "Aturan di pintu kulkas",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Aturan di pintu kulkas",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.34
+        },
+        {
+          "w": "rumahnya",
+          "a": 0.34,
+          "b": 1.06
+        },
+        {
+          "w": "di",
+          "a": 1.06,
+          "b": 1.26
+        },
+        {
+          "w": "ujung",
+          "a": 1.26,
+          "b": 1.56
+        },
+        {
+          "w": "gang,",
+          "a": 1.56,
+          "b": 2.28
+        },
+        {
+          "w": "aturan",
+          "a": 2.28,
+          "b": 2.6
+        },
+        {
+          "w": "itu",
+          "a": 2.6,
+          "b": 2.8
+        },
+        {
+          "w": "ditempel",
+          "a": 2.8,
+          "b": 3.26
+        },
+        {
+          "w": "di",
+          "a": 3.26,
+          "b": 3.38
+        },
+        {
+          "w": "pintu",
+          "a": 3.38,
+          "b": 3.6
+        },
+        {
+          "w": "kulkas,",
+          "a": 3.6,
+          "b": 4.18
+        },
+        {
+          "w": "di",
+          "a": 4.18,
+          "b": 4.46
+        },
+        {
+          "w": "sebelah",
+          "a": 4.46,
+          "b": 4.78
+        },
+        {
+          "w": "jadwal",
+          "a": 4.78,
+          "b": 5.06
+        },
+        {
+          "w": "piket.",
+          "a": 5.06,
+          "b": 5.78
+        },
+        {
+          "w": "Mau",
+          "a": 5.78,
+          "b": 6.26
+        },
+        {
+          "w": "bersin?",
+          "a": 6.26,
+          "b": 6.94
+        },
+        {
+          "w": "Bersin",
+          "a": 6.94,
+          "b": 7.44
+        },
+        {
+          "w": "saja,",
+          "a": 7.44,
+          "b": 8.44
+        },
+        {
+          "w": "tutup",
+          "a": 8.44,
+          "b": 8.72
+        },
+        {
+          "w": "pakai",
+          "a": 8.72,
+          "b": 8.88
+        },
+        {
+          "w": "siku.",
+          "a": 8.88,
+          "b": 10.17
+        }
+      ]
+    },
+    {
+      "id": "yoga",
+      "kind": "normal",
+      "dur": 10.36,
+      "narration": "Yoga, anak sulungnya yang kelas sebelas, menganggap aturan itu kuno. Yoga bilang, \"Bu, itu cuma mitos zaman dulu!\" Dia malah bangga bisa bersin tanpa suara.",
+      "text": "Kata Yoga: cuma mitos",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kata Yoga: cuma mitos",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Yoga,",
+          "a": 0.0,
+          "b": 0.8
+        },
+        {
+          "w": "anak",
+          "a": 0.8,
+          "b": 1.12
+        },
+        {
+          "w": "sulungnya",
+          "a": 1.12,
+          "b": 1.56
+        },
+        {
+          "w": "yang",
+          "a": 1.56,
+          "b": 1.7
+        },
+        {
+          "w": "kelas",
+          "a": 1.7,
+          "b": 2.1
+        },
+        {
+          "w": "sebelas,",
+          "a": 2.1,
+          "b": 2.5
+        },
+        {
+          "w": "menganggap",
+          "a": 2.5,
+          "b": 2.96
+        },
+        {
+          "w": "aturan",
+          "a": 2.96,
+          "b": 3.26
+        },
+        {
+          "w": "itu",
+          "a": 3.26,
+          "b": 3.46
+        },
+        {
+          "w": "kuno.",
+          "a": 3.46,
+          "b": 4.22
+        },
+        {
+          "w": "Yoga",
+          "a": 4.22,
+          "b": 4.68
+        },
+        {
+          "w": "bilang,",
+          "a": 4.68,
+          "b": 5.58
+        },
+        {
+          "w": "\"Bu,",
+          "a": 5.58,
+          "b": 6.1
+        },
+        {
+          "w": "itu",
+          "a": 6.1,
+          "b": 6.38
+        },
+        {
+          "w": "cuma",
+          "a": 6.38,
+          "b": 6.6
+        },
+        {
+          "w": "mitos",
+          "a": 6.6,
+          "b": 6.88
+        },
+        {
+          "w": "zaman",
+          "a": 6.88,
+          "b": 7.1
+        },
+        {
+          "w": "dulu!\"",
+          "a": 7.1,
+          "b": 8.02
+        },
+        {
+          "w": "Dia",
+          "a": 8.02,
+          "b": 8.66
+        },
+        {
+          "w": "malah",
+          "a": 8.66,
+          "b": 8.9
+        },
+        {
+          "w": "bangga",
+          "a": 8.9,
+          "b": 9.24
+        },
+        {
+          "w": "bisa",
+          "a": 9.24,
+          "b": 9.52
+        },
+        {
+          "w": "bersin",
+          "a": 9.52,
+          "b": 9.86
+        },
+        {
+          "w": "tanpa",
+          "a": 9.86,
+          "b": 10.04
+        },
+        {
+          "w": "suara.",
+          "a": 10.04,
+          "b": 10.21
+        }
+      ]
+    },
+    {
+      "id": "diam",
+      "kind": "normal",
+      "dur": 12.4,
+      "narration": "Di kelas, di masjid, di depan gebetan, caranya selalu sama. Hidung dicubit, mulut dikatup rapat, bersinnya ditelan diam-diam. Teman-temannya sampai kagum.",
+      "text": "Hidung dicubit, mulut dikatup",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hidung dicubit, mulut dikatup",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 1.28
+        },
+        {
+          "w": "kelas,",
+          "a": 1.28,
+          "b": 2.12
+        },
+        {
+          "w": "di",
+          "a": 2.12,
+          "b": 2.3
+        },
+        {
+          "w": "masjid,",
+          "a": 2.3,
+          "b": 3.12
+        },
+        {
+          "w": "di",
+          "a": 3.12,
+          "b": 3.2
+        },
+        {
+          "w": "depan",
+          "a": 3.2,
+          "b": 3.46
+        },
+        {
+          "w": "gebetan,",
+          "a": 3.46,
+          "b": 4.44
+        },
+        {
+          "w": "caranya",
+          "a": 4.44,
+          "b": 4.74
+        },
+        {
+          "w": "selalu",
+          "a": 4.74,
+          "b": 5.02
+        },
+        {
+          "w": "sama.",
+          "a": 5.02,
+          "b": 5.92
+        },
+        {
+          "w": "Hidung",
+          "a": 5.92,
+          "b": 6.2
+        },
+        {
+          "w": "dicubit,",
+          "a": 6.2,
+          "b": 7.08
+        },
+        {
+          "w": "mulut",
+          "a": 7.08,
+          "b": 7.42
+        },
+        {
+          "w": "dikatup",
+          "a": 7.42,
+          "b": 7.8
+        },
+        {
+          "w": "rapat,",
+          "a": 7.8,
+          "b": 8.58
+        },
+        {
+          "w": "bersinnya",
+          "a": 8.58,
+          "b": 8.96
+        },
+        {
+          "w": "ditelan",
+          "a": 8.96,
+          "b": 9.4
+        },
+        {
+          "w": "diam-diam.",
+          "a": 9.4,
+          "b": 10.32
+        },
+        {
+          "w": "Teman-temannya",
+          "a": 10.32,
+          "b": 10.94
+        },
+        {
+          "w": "sampai",
+          "a": 10.94,
+          "b": 11.14
+        },
+        {
+          "w": "kagum.",
+          "a": 11.14,
+          "b": 12.25
+        }
+      ]
+    },
+    {
+      "id": "tanda",
+      "kind": "normal",
+      "dur": 11.16,
+      "narration": "Tapi tiap kali begitu, ada yang aneh. Telinganya berdenging sebentar, matanya berair, dan lehernya terasa seperti ditekan dari dalam.",
+      "text": "Telinga berdenging, leher tertekan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Telinga berdenging, leher tertekan",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Tapi",
+          "a": 0.0,
+          "b": 0.64
+        },
+        {
+          "w": "tiap",
+          "a": 0.64,
+          "b": 1.04
+        },
+        {
+          "w": "kali",
+          "a": 1.04,
+          "b": 1.28
+        },
+        {
+          "w": "begitu,",
+          "a": 1.28,
+          "b": 1.98
+        },
+        {
+          "w": "ada",
+          "a": 1.98,
+          "b": 2.22
+        },
+        {
+          "w": "yang",
+          "a": 2.22,
+          "b": 2.36
+        },
+        {
+          "w": "aneh.",
+          "a": 2.36,
+          "b": 3.54
+        },
+        {
+          "w": "Telinganya",
+          "a": 3.54,
+          "b": 3.92
+        },
+        {
+          "w": "berdenging",
+          "a": 3.92,
+          "b": 4.48
+        },
+        {
+          "w": "sebentar,",
+          "a": 4.48,
+          "b": 5.56
+        },
+        {
+          "w": "matanya",
+          "a": 5.56,
+          "b": 5.92
+        },
+        {
+          "w": "berair,",
+          "a": 5.92,
+          "b": 6.82
+        },
+        {
+          "w": "dan",
+          "a": 6.82,
+          "b": 7.18
+        },
+        {
+          "w": "lehernya",
+          "a": 7.18,
+          "b": 7.6
+        },
+        {
+          "w": "terasa",
+          "a": 7.6,
+          "b": 7.94
+        },
+        {
+          "w": "seperti",
+          "a": 7.94,
+          "b": 8.3
+        },
+        {
+          "w": "ditekan",
+          "a": 8.3,
+          "b": 8.86
+        },
+        {
+          "w": "dari",
+          "a": 8.86,
+          "b": 9.06
+        },
+        {
+          "w": "dalam.",
+          "a": 9.06,
+          "b": 11.01
+        }
+      ]
+    },
+    {
+      "id": "tantang",
+      "kind": "normal",
+      "dur": 10.32,
+      "narration": "Bu Rina cuma menggeleng. Bu Rina bilang, \"Bersin itu harus keluar, Ga.\" Yoga menantang balik: seminggu penuh dia akan menahan semua bersinnya.",
+      "text": "Tantangan seminggu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tantangan seminggu",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Bu",
+          "a": 0.0,
+          "b": 0.16
+        },
+        {
+          "w": "Rina",
+          "a": 0.16,
+          "b": 0.34
+        },
+        {
+          "w": "cuma",
+          "a": 0.34,
+          "b": 0.54
+        },
+        {
+          "w": "menggeleng.",
+          "a": 0.54,
+          "b": 1.32
+        },
+        {
+          "w": "Bu",
+          "a": 1.32,
+          "b": 1.7
+        },
+        {
+          "w": "Rina",
+          "a": 1.7,
+          "b": 1.88
+        },
+        {
+          "w": "bilang,",
+          "a": 1.88,
+          "b": 2.74
+        },
+        {
+          "w": "\"Bersin",
+          "a": 2.74,
+          "b": 3.08
+        },
+        {
+          "w": "itu",
+          "a": 3.08,
+          "b": 3.4
+        },
+        {
+          "w": "harus",
+          "a": 3.4,
+          "b": 3.9
+        },
+        {
+          "w": "keluar,",
+          "a": 3.9,
+          "b": 4.45
+        },
+        {
+          "w": "Ga.\"",
+          "a": 4.45,
+          "b": 4.64
+        },
+        {
+          "w": "Yoga",
+          "a": 4.64,
+          "b": 5.84
+        },
+        {
+          "w": "menantang",
+          "a": 5.84,
+          "b": 6.24
+        },
+        {
+          "w": "balik:",
+          "a": 6.24,
+          "b": 7.0
+        },
+        {
+          "w": "seminggu",
+          "a": 7.0,
+          "b": 7.32
+        },
+        {
+          "w": "penuh",
+          "a": 7.32,
+          "b": 7.74
+        },
+        {
+          "w": "dia",
+          "a": 7.74,
+          "b": 8.02
+        },
+        {
+          "w": "akan",
+          "a": 8.02,
+          "b": 8.2
+        },
+        {
+          "w": "menahan",
+          "a": 8.2,
+          "b": 8.56
+        },
+        {
+          "w": "semua",
+          "a": 8.56,
+          "b": 9.22
+        },
+        {
+          "w": "bersinnya.",
+          "a": 9.22,
+          "b": 10.17
+        }
+      ]
+    },
+    {
+      "id": "tasya",
+      "kind": "normal",
+      "dur": 12.2,
+      "narration": "Lebih gawat lagi, Tasya, adiknya yang kelas lima, mulai ikut-ikutan mencubit hidung tiap mau bersin. Tasya bilang, \"Kak Yoga aja bisa, aku juga!\" Bu Rina makin khawatir.",
+      "text": "Tasya ikut-ikutan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tasya ikut-ikutan",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lebih",
+          "a": 0.0,
+          "b": 0.68
+        },
+        {
+          "w": "gawat",
+          "a": 0.68,
+          "b": 0.88
+        },
+        {
+          "w": "lagi,",
+          "a": 0.88,
+          "b": 1.7
+        },
+        {
+          "w": "Tasya,",
+          "a": 1.7,
+          "b": 2.5
+        },
+        {
+          "w": "adiknya",
+          "a": 2.5,
+          "b": 2.8
+        },
+        {
+          "w": "yang",
+          "a": 2.8,
+          "b": 2.92
+        },
+        {
+          "w": "kelas",
+          "a": 2.92,
+          "b": 3.27
+        },
+        {
+          "w": "lima,",
+          "a": 3.27,
+          "b": 3.62
+        },
+        {
+          "w": "mulai",
+          "a": 3.62,
+          "b": 4.0
+        },
+        {
+          "w": "ikut-ikutan",
+          "a": 4.0,
+          "b": 4.44
+        },
+        {
+          "w": "mencubit",
+          "a": 4.44,
+          "b": 4.8
+        },
+        {
+          "w": "hidung",
+          "a": 4.8,
+          "b": 5.1
+        },
+        {
+          "w": "tiap",
+          "a": 5.1,
+          "b": 5.34
+        },
+        {
+          "w": "mau",
+          "a": 5.34,
+          "b": 5.46
+        },
+        {
+          "w": "bersin.",
+          "a": 5.46,
+          "b": 6.08
+        },
+        {
+          "w": "Tasya",
+          "a": 6.08,
+          "b": 6.7
+        },
+        {
+          "w": "bilang,",
+          "a": 6.7,
+          "b": 7.5
+        },
+        {
+          "w": "\"Kak",
+          "a": 7.5,
+          "b": 7.64
+        },
+        {
+          "w": "Yoga",
+          "a": 7.64,
+          "b": 7.8
+        },
+        {
+          "w": "aja",
+          "a": 7.8,
+          "b": 8.02
+        },
+        {
+          "w": "bisa,",
+          "a": 8.02,
+          "b": 8.66
+        },
+        {
+          "w": "aku",
+          "a": 8.66,
+          "b": 8.9
+        },
+        {
+          "w": "juga!\"",
+          "a": 8.9,
+          "b": 10.06
+        },
+        {
+          "w": "Bu",
+          "a": 10.06,
+          "b": 10.3
+        },
+        {
+          "w": "Rina",
+          "a": 10.3,
+          "b": 10.5
+        },
+        {
+          "w": "makin",
+          "a": 10.5,
+          "b": 10.74
+        },
+        {
+          "w": "khawatir.",
+          "a": 10.74,
+          "b": 12.05
+        }
+      ]
+    },
+    {
+      "id": "upacara",
+      "kind": "normal",
+      "dur": 10.16,
+      "narration": "Senin pagi, upacara bendera. Debu lapangan beterbangan, hidung Yoga gatal luar biasa, tepat saat kepala sekolah mulai berpidato di depan barisan.",
+      "text": "Senin, upacara bendera",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Senin, upacara bendera",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Senin",
+          "a": 0.0,
+          "b": 0.58
+        },
+        {
+          "w": "pagi,",
+          "a": 0.58,
+          "b": 1.4
+        },
+        {
+          "w": "upacara",
+          "a": 1.4,
+          "b": 1.78
+        },
+        {
+          "w": "bendera.",
+          "a": 1.78,
+          "b": 2.84
+        },
+        {
+          "w": "Debu",
+          "a": 2.84,
+          "b": 3.3
+        },
+        {
+          "w": "lapangan",
+          "a": 3.3,
+          "b": 3.68
+        },
+        {
+          "w": "beterbangan,",
+          "a": 3.68,
+          "b": 4.74
+        },
+        {
+          "w": "hidung",
+          "a": 4.74,
+          "b": 5.1
+        },
+        {
+          "w": "Yoga",
+          "a": 5.1,
+          "b": 5.38
+        },
+        {
+          "w": "gatal",
+          "a": 5.38,
+          "b": 6.06
+        },
+        {
+          "w": "luar",
+          "a": 6.06,
+          "b": 6.3
+        },
+        {
+          "w": "biasa,",
+          "a": 6.3,
+          "b": 7.26
+        },
+        {
+          "w": "tepat",
+          "a": 7.26,
+          "b": 7.62
+        },
+        {
+          "w": "saat",
+          "a": 7.62,
+          "b": 7.9
+        },
+        {
+          "w": "kepala",
+          "a": 7.9,
+          "b": 8.24
+        },
+        {
+          "w": "sekolah",
+          "a": 8.24,
+          "b": 8.62
+        },
+        {
+          "w": "mulai",
+          "a": 8.62,
+          "b": 9.0
+        },
+        {
+          "w": "berpidato",
+          "a": 9.0,
+          "b": 9.48
+        },
+        {
+          "w": "di",
+          "a": 9.48,
+          "b": 9.6
+        },
+        {
+          "w": "depan",
+          "a": 9.6,
+          "b": 9.8
+        },
+        {
+          "w": "barisan.",
+          "a": 9.8,
+          "b": 10.01
+        }
+      ]
+    },
+    {
+      "id": "tahan",
+      "kind": "normal",
+      "dur": 13.16,
+      "narration": "Yoga mencubit hidung, mengatup mulut, dan menahan bersin sekuat tenaga. Ada bunyi pletak kecil di lehernya. Suaranya serak sampai jam istirahat.",
+      "text": "Pletak di leher",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pletak di leher",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Yoga",
+          "a": 0.0,
+          "b": 1.34
+        },
+        {
+          "w": "mencubit",
+          "a": 1.34,
+          "b": 1.74
+        },
+        {
+          "w": "hidung,",
+          "a": 1.74,
+          "b": 2.5
+        },
+        {
+          "w": "mengatup",
+          "a": 2.5,
+          "b": 2.92
+        },
+        {
+          "w": "mulut,",
+          "a": 2.92,
+          "b": 3.44
+        },
+        {
+          "w": "dan",
+          "a": 3.44,
+          "b": 3.7
+        },
+        {
+          "w": "menahan",
+          "a": 3.7,
+          "b": 4.14
+        },
+        {
+          "w": "bersin",
+          "a": 4.14,
+          "b": 4.48
+        },
+        {
+          "w": "sekuat",
+          "a": 4.48,
+          "b": 5.1
+        },
+        {
+          "w": "tenaga.",
+          "a": 5.1,
+          "b": 6.88
+        },
+        {
+          "w": "Ada",
+          "a": 6.88,
+          "b": 7.68
+        },
+        {
+          "w": "bunyi",
+          "a": 7.68,
+          "b": 7.98
+        },
+        {
+          "w": "pletak",
+          "a": 7.98,
+          "b": 8.44
+        },
+        {
+          "w": "kecil",
+          "a": 8.44,
+          "b": 8.9
+        },
+        {
+          "w": "di",
+          "a": 8.9,
+          "b": 9.04
+        },
+        {
+          "w": "lehernya.",
+          "a": 9.04,
+          "b": 10.16
+        },
+        {
+          "w": "Suaranya",
+          "a": 10.16,
+          "b": 10.62
+        },
+        {
+          "w": "serak",
+          "a": 10.62,
+          "b": 11.06
+        },
+        {
+          "w": "sampai",
+          "a": 11.06,
+          "b": 11.5
+        },
+        {
+          "w": "jam",
+          "a": 11.5,
+          "b": 11.7
+        },
+        {
+          "w": "istirahat.",
+          "a": 11.7,
+          "b": 13.01
+        }
+      ]
+    },
+    {
+      "id": "hp",
+      "kind": "normal",
+      "dur": 9.46,
+      "narration": "Di ruang UKS, Yoga mencari di HP-nya. Ternyata dokter pernah mencatat kejadian sungguhan, dan yang itu jauh lebih parah.",
+      "text": "Dokter pernah mencatat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dokter pernah mencatat",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.58
+        },
+        {
+          "w": "ruang",
+          "a": 0.58,
+          "b": 0.8
+        },
+        {
+          "w": "UKS,",
+          "a": 0.8,
+          "b": 1.74
+        },
+        {
+          "w": "Yoga",
+          "a": 1.74,
+          "b": 1.98
+        },
+        {
+          "w": "mencari",
+          "a": 1.98,
+          "b": 2.38
+        },
+        {
+          "w": "di",
+          "a": 2.38,
+          "b": 2.52
+        },
+        {
+          "w": "HP-nya.",
+          "a": 2.52,
+          "b": 3.38
+        },
+        {
+          "w": "Ternyata",
+          "a": 3.38,
+          "b": 4.36
+        },
+        {
+          "w": "dokter",
+          "a": 4.36,
+          "b": 4.82
+        },
+        {
+          "w": "pernah",
+          "a": 4.82,
+          "b": 5.08
+        },
+        {
+          "w": "mencatat",
+          "a": 5.08,
+          "b": 5.48
+        },
+        {
+          "w": "kejadian",
+          "a": 5.48,
+          "b": 5.8
+        },
+        {
+          "w": "sungguhan,",
+          "a": 5.8,
+          "b": 6.44
+        },
+        {
+          "w": "dan",
+          "a": 6.44,
+          "b": 6.82
+        },
+        {
+          "w": "yang",
+          "a": 6.82,
+          "b": 6.96
+        },
+        {
+          "w": "itu",
+          "a": 6.96,
+          "b": 7.22
+        },
+        {
+          "w": "jauh",
+          "a": 7.22,
+          "b": 7.72
+        },
+        {
+          "w": "lebih",
+          "a": 7.72,
+          "b": 7.88
+        },
+        {
+          "w": "parah.",
+          "a": 7.88,
+          "b": 9.31
+        }
+      ]
+    },
+    {
+      "id": "fakta",
+      "kind": "result",
+      "dur": 12.76,
+      "narration": "Seorang pria tiga puluh empat tahun menahan bersin yang kuat dengan mencubit hidung dan menutup mulut. Bagian belakang tenggorokannya robek. Menelan jadi sangat sakit, suaranya hampir hilang.",
+      "text": "Tenggorokan robek",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tenggorokan robek",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Seorang",
+          "a": 0.0,
+          "b": 0.76
+        },
+        {
+          "w": "pria",
+          "a": 0.76,
+          "b": 0.97
+        },
+        {
+          "w": "tiga",
+          "a": 0.97,
+          "b": 1.18
+        },
+        {
+          "w": "puluh",
+          "a": 1.18,
+          "b": 1.39
+        },
+        {
+          "w": "empat",
+          "a": 1.39,
+          "b": 1.6
+        },
+        {
+          "w": "tahun",
+          "a": 1.6,
+          "b": 2.18
+        },
+        {
+          "w": "menahan",
+          "a": 2.18,
+          "b": 2.76
+        },
+        {
+          "w": "bersin",
+          "a": 2.76,
+          "b": 3.08
+        },
+        {
+          "w": "yang",
+          "a": 3.08,
+          "b": 3.22
+        },
+        {
+          "w": "kuat",
+          "a": 3.22,
+          "b": 3.62
+        },
+        {
+          "w": "dengan",
+          "a": 3.62,
+          "b": 3.96
+        },
+        {
+          "w": "mencubit",
+          "a": 3.96,
+          "b": 4.38
+        },
+        {
+          "w": "hidung",
+          "a": 4.38,
+          "b": 4.74
+        },
+        {
+          "w": "dan",
+          "a": 4.74,
+          "b": 4.96
+        },
+        {
+          "w": "menutup",
+          "a": 4.96,
+          "b": 5.3
+        },
+        {
+          "w": "mulut.",
+          "a": 5.3,
+          "b": 6.24
+        },
+        {
+          "w": "Bagian",
+          "a": 6.24,
+          "b": 7.0
+        },
+        {
+          "w": "belakang",
+          "a": 7.0,
+          "b": 7.32
+        },
+        {
+          "w": "tenggorokannya",
+          "a": 7.32,
+          "b": 7.82
+        },
+        {
+          "w": "robek.",
+          "a": 7.82,
+          "b": 9.14
+        },
+        {
+          "w": "Menelan",
+          "a": 9.14,
+          "b": 9.5
+        },
+        {
+          "w": "jadi",
+          "a": 9.5,
+          "b": 9.66
+        },
+        {
+          "w": "sangat",
+          "a": 9.66,
+          "b": 9.92
+        },
+        {
+          "w": "sakit,",
+          "a": 9.92,
+          "b": 10.82
+        },
+        {
+          "w": "suaranya",
+          "a": 10.82,
+          "b": 11.16
+        },
+        {
+          "w": "hampir",
+          "a": 11.16,
+          "b": 11.34
+        },
+        {
+          "w": "hilang.",
+          "a": 11.34,
+          "b": 12.61
+        }
+      ]
+    },
+    {
+      "id": "rawat",
+      "kind": "normal",
+      "dur": 11.38,
+      "narration": "Dia dirawat tujuh hari, makan lewat selang. Dokternya menulis, menahan bersin dengan menutup hidung dan mulut itu berbahaya. Kejadiannya jarang, tapi nyata.",
+      "text": "Tujuh hari di rumah sakit",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tujuh hari di rumah sakit",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Dia",
+          "a": 0.0,
+          "b": 0.2
+        },
+        {
+          "w": "dirawat",
+          "a": 0.2,
+          "b": 0.53
+        },
+        {
+          "w": "tujuh",
+          "a": 0.53,
+          "b": 0.86
+        },
+        {
+          "w": "hari,",
+          "a": 0.86,
+          "b": 1.74
+        },
+        {
+          "w": "makan",
+          "a": 1.74,
+          "b": 1.96
+        },
+        {
+          "w": "lewat",
+          "a": 1.96,
+          "b": 2.22
+        },
+        {
+          "w": "selang.",
+          "a": 2.22,
+          "b": 3.6
+        },
+        {
+          "w": "Dokternya",
+          "a": 3.6,
+          "b": 4.06
+        },
+        {
+          "w": "menulis,",
+          "a": 4.06,
+          "b": 4.78
+        },
+        {
+          "w": "menahan",
+          "a": 4.78,
+          "b": 5.3
+        },
+        {
+          "w": "bersin",
+          "a": 5.3,
+          "b": 5.66
+        },
+        {
+          "w": "dengan",
+          "a": 5.66,
+          "b": 5.84
+        },
+        {
+          "w": "menutup",
+          "a": 5.84,
+          "b": 6.18
+        },
+        {
+          "w": "hidung",
+          "a": 6.18,
+          "b": 6.56
+        },
+        {
+          "w": "dan",
+          "a": 6.56,
+          "b": 6.72
+        },
+        {
+          "w": "mulut",
+          "a": 6.72,
+          "b": 7.04
+        },
+        {
+          "w": "itu",
+          "a": 7.04,
+          "b": 7.18
+        },
+        {
+          "w": "berbahaya.",
+          "a": 7.18,
+          "b": 8.34
+        },
+        {
+          "w": "Kejadiannya",
+          "a": 8.34,
+          "b": 8.8
+        },
+        {
+          "w": "jarang,",
+          "a": 8.8,
+          "b": 9.42
+        },
+        {
+          "w": "tapi",
+          "a": 9.42,
+          "b": 9.86
+        },
+        {
+          "w": "nyata.",
+          "a": 9.86,
+          "b": 11.23
+        }
+      ]
+    },
+    {
+      "id": "siku",
+      "kind": "normal",
+      "dur": 13.54,
+      "narration": "Senin berikutnya, debu lapangan datang lagi. Yoga menunduk, menutup mulut dengan sikunya, dan bersin keras-keras. Di rumah, Tasya ikut bersin ke siku, dan Bu Rina tersenyum ke pintu kulkas.",
+      "text": "Bersin ke siku",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bersin ke siku",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Senin",
+          "a": 0.0,
+          "b": 0.64
+        },
+        {
+          "w": "berikutnya,",
+          "a": 0.64,
+          "b": 1.48
+        },
+        {
+          "w": "debu",
+          "a": 1.48,
+          "b": 1.94
+        },
+        {
+          "w": "lapangan",
+          "a": 1.94,
+          "b": 2.26
+        },
+        {
+          "w": "datang",
+          "a": 2.26,
+          "b": 2.56
+        },
+        {
+          "w": "lagi.",
+          "a": 2.56,
+          "b": 3.38
+        },
+        {
+          "w": "Yoga",
+          "a": 3.38,
+          "b": 3.66
+        },
+        {
+          "w": "menunduk,",
+          "a": 3.66,
+          "b": 4.78
+        },
+        {
+          "w": "menutup",
+          "a": 4.78,
+          "b": 5.1
+        },
+        {
+          "w": "mulut",
+          "a": 5.1,
+          "b": 5.38
+        },
+        {
+          "w": "dengan",
+          "a": 5.38,
+          "b": 5.6
+        },
+        {
+          "w": "sikunya,",
+          "a": 5.6,
+          "b": 6.38
+        },
+        {
+          "w": "dan",
+          "a": 6.38,
+          "b": 6.68
+        },
+        {
+          "w": "bersin",
+          "a": 6.68,
+          "b": 7.3
+        },
+        {
+          "w": "keras-keras.",
+          "a": 7.3,
+          "b": 8.48
+        },
+        {
+          "w": "Di",
+          "a": 8.48,
+          "b": 8.76
+        },
+        {
+          "w": "rumah,",
+          "a": 8.76,
+          "b": 9.52
+        },
+        {
+          "w": "Tasya",
+          "a": 9.52,
+          "b": 9.84
+        },
+        {
+          "w": "ikut",
+          "a": 9.84,
+          "b": 10.14
+        },
+        {
+          "w": "bersin",
+          "a": 10.14,
+          "b": 10.52
+        },
+        {
+          "w": "ke",
+          "a": 10.52,
+          "b": 10.64
+        },
+        {
+          "w": "siku,",
+          "a": 10.64,
+          "b": 11.16
+        },
+        {
+          "w": "dan",
+          "a": 11.16,
+          "b": 11.62
+        },
+        {
+          "w": "Bu",
+          "a": 11.62,
+          "b": 11.77
+        },
+        {
+          "w": "Rina",
+          "a": 11.77,
+          "b": 12.06
+        },
+        {
+          "w": "tersenyum",
+          "a": 12.06,
+          "b": 12.76
+        },
+        {
+          "w": "ke",
+          "a": 12.76,
+          "b": 12.88
+        },
+        {
+          "w": "pintu",
+          "a": 12.88,
+          "b": 13.14
+        },
+        {
+          "w": "kulkas.",
+          "a": 13.14,
+          "b": 13.39
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Seorang pria 34 tahun merobek bagian belakang tenggorokannya saat menahan bersin kuat dengan mencubit hidung dan menutup mulut; ia sangat sakit saat menelan dan suaranya hampir hilang (BMJ Case Reports, 2018).",
+      "beats": [
+        "hp",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.eurekalert.org/news-releases/702031"
+      ]
+    },
+    {
+      "text": "Pria itu dirawat, diberi makan lewat selang dan antibiotik infus, lalu pulang setelah tujuh hari; dokternya menulis bahwa menahan bersin dengan menutup lubang hidung dan mulut adalah manuver berbahaya, dan robekan tenggorokan spontan seperti ini jarang terjadi.",
+      "beats": [
+        "rawat"
+      ],
+      "sources": [
+        "https://www.eurekalert.org/news-releases/702031"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dongeng rumah: Bu Rina melarang anak-anaknya menahan bersin, Yoga menganggapnya mitos. Faktanya nyata: dokter pernah mencatat pria 34 tahun yang tenggorokannya robek karena menahan bersin dengan mencubit hidung dan menutup mulut. Kejadiannya jarang. Ceritanya karangan, faktanya bersumber.",
+    "hashtags": [
+      "#menahanbersin",
+      "#bersin",
+      "#tubuhmanusia",
+      "#faktaseru",
+      "#intipyuk",
+      "#shorts"
+    ]
+  },
+  "thumb": "Bersin ditahan, *leher* bunyi pletak?",
+  "needs": []
+}
