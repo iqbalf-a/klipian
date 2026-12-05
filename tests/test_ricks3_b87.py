@@ -50,6 +50,14 @@ class B99(unittest.TestCase):
         ok = WORLD_OK + 'export const P = () => <group><Extrude outline={[[0, 0], [1, 0], [0, 1]]} depth={0.02} /><Blob size={[0.1, 0.1, 0.1]} /></group>;\n'
         self.assertEqual(look_lines(video("new-video", **{"world.tsx": ok})), [])
 
+    def test_made_props_count_as_modelled(self):   # B112: <Made> and the made.tsx builders are modelled shapes
+        made = ('import { PHGround } from "../../src/ricks3/stage.tsx";\n'
+                'const POT = () => ({ steel: lathe([[0, 0], [0.3, 0.4]]), handle: [tube([[0, 0, 0], [0.1, 0.1, 0]], 0.01)] });\n'
+                'export const W = () => <group><PHGround ph="grass" /><RBox ph="wood" size={[4, 0.1, 4]} /><Made id="pot" parts={POT} mat={{}} />'
+                '<Cyl r={0.1} h={0.2} /><Cyl r={0.1} h={0.2} /></group>;\n')
+        self.assertEqual(look_lines(video("new-video", **{"world.tsx": made})), [])
+        self.assertIn("against 1 modelled", "\n".join(look_lines(video("new-video", **{"world.tsx": made.replace('lathe(', 'Q(').replace('tube(', 'Q(').replace('<Made id="pot" parts={POT} mat={{}} />', '<Lathe profile={[]} />')}))))
+
     def test_loaded_file_fails(self):
         out = "\n".join(look_lines(video("new-video", **{"world.tsx": WORLD_OK + 'const t = useTexture("wood.jpg");\n'})))
         self.assertIn("no downloaded assets", out)

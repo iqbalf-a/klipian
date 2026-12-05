@@ -465,7 +465,7 @@ def ricks3_solids(r: _R3) -> list[str]:
 
 def ricks3_look(folder: Path) -> list[str]:
     """B99, B100, B105 FAILs (new videos only): no pin of an older set look, real-looking materials made in code, a ground that runs past every frame,
-    props modelled in code (Lathe / Tube / Bevel) and no loaded file (texture, model)"""
+    props modelled in code (made.tsx `Made` parts, B112, or Lathe / Tube / Bevel) and no loaded file (texture, model)"""
     out, src = [], ""
     for f, txt in _own_sources(folder):
         src += txt
@@ -476,11 +476,11 @@ def ricks3_look(folder: Path) -> list[str]:
                 out.append(f"FAIL set look (B99): {f.name}:{n} pins look \"{m.group(1)}\" (an older set): only the videos made before B99 pin it, a new video uses the default \"rich\" set")
     if not re.search(r"\bph=|<PBRMat\b|<PHGround\b|\brich=\{", src):
         out.append("FAIL set look (B99): the set uses no real-looking material: floors, walls, wood, ground and roofs are `PBRMat ph=` / `RBox ph=` / `PHGround ph=` materials made in code (B105, `src/ricks3/proctex.ts`: wood, planks, plaster, tiles, terracotta, grass, concrete, roof, brick, fabric)")
-    plain, model = len(re.findall(r"<Cyl\b|cylinderGeometry|sphereGeometry|coneGeometry", src)) + _small_boxes(src), len(re.findall(r"<(?:Lathe|Tube|Bevel|Extrude|Blob)\b", src))
+    plain, model = len(re.findall(r"<Cyl\b|cylinderGeometry|sphereGeometry|coneGeometry", src)) + _small_boxes(src), len(re.findall(r"<(?:Lathe|Tube|Bevel|Extrude|Blob|Made)\b|\b(?:lathe|tube|ext|rbox)\(", src))
     if not model:
-        out.append("FAIL modelled props (B105): no prop is modelled: pots, cups, jars, bottles, bowls, handles, pipes, bars and counters are `Lathe` / `Tube` / `Bevel` / `Extrude` / `Blob` from `src/ricks3/shapes.tsx` (a rim, a belly, a curved handle), never a plain box or cylinder")
+        out.append("FAIL modelled props (B105): no prop is modelled: pots, cups, jars, bottles, bowls, handles, pipes, bars and counters are MADE props (B112: `<Made>` from `src/ricks3/made.tsx`, parts built with `lathe` / `tube` / `ext` / `rbox`, the worked example `src/ricks3/madeExample.tsx`) or `Lathe` / `Tube` / `Bevel` / `Extrude` / `Blob` from `src/ricks3/shapes.tsx` (a rim, a belly, a curved handle), never a plain box or cylinder")
     elif plain > model:
-        out.append(f"FAIL modelled props (B105): {plain} plain primitives (cylinders, spheres, cones, boxes of at most {SMALL_BOX} m) against {model} modelled shapes: the props are mostly primitives; model them with `Lathe` / `Tube` / `Bevel` / `Extrude` / `Blob` (walls, floors and the ground, boxes over {SMALL_BOX} m, are not counted)")
+        out.append(f"FAIL modelled props (B105): {plain} plain primitives (cylinders, spheres, cones, boxes of at most {SMALL_BOX} m) against {model} modelled shapes: the props are mostly primitives; model them as `<Made>` props (B112, `src/ricks3/made.tsx`) or with `Lathe` / `Tube` / `Bevel` / `Extrude` / `Blob` (walls, floors and the ground, boxes over {SMALL_BOX} m, are not counted)")
     m = re.search(r"staticFile\(|useGLTF|useTexture|TextureLoader|GLTFLoader|\.(glb|gltf|obj|fbx|jpe?g|png|webp|hdr|exr)[\"']", src)
     if m:
         out.append(f"FAIL no downloaded assets (B105): the world loads a file ({m.group(0)}): every model and texture is made in code, so the video builds outside this repo too")

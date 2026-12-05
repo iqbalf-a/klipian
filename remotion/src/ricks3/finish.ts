@@ -1,9 +1,8 @@
-/* Surface maps for the forma props, MADE IN CODE like src/ricks3/proctex.ts (B105: nothing loaded): the kit's kinds are walls and wood, these are the finishes
-   of made things: brushed steel (fine streaks round a spun pot), chrome (near mirror, soft smudge in the roughness only), moulded plastic (a faint grain),
+/* B108/B112: the finishes of MADE things, made in code like proctex.ts (B105: nothing loaded): proctex's kinds are walls, wood, cloth and stone, these are brushed steel (fine streaks round a spun pot), chrome (near mirror, soft smudge in the roughness only), moulded plastic (a faint grain),
    tyre rubber (a block tread), car paint and enamel (a gentle orange peel under a clear coat), a braided cord. Each kind is a seamless 512 px colour map
    (near white: the part's colour tints it), a normal map from its height and a roughness map. Clean and bright, never worn or dirty (DESIGN 13 a2). */
 import * as THREE from "three";
-import { fbm } from "../../src/ricks3/proctex.ts";
+import { fbm } from "./proctex.ts";
 
 export const FINISHES = ["brushed", "chrome", "plastic", "rubber", "paint", "enamel", "cord"] as const;
 export type Finish = (typeof FINISHES)[number];
