@@ -58,6 +58,12 @@ class B99(unittest.TestCase):
         self.assertEqual(look_lines(video("new-video", **{"world.tsx": made})), [])
         self.assertIn("against 1 modelled", "\n".join(look_lines(video("new-video", **{"world.tsx": made.replace('lathe(', 'Q(').replace('tube(', 'Q(').replace('<Made id="pot" parts={POT} mat={{}} />', '<Lathe profile={[]} />')}))))
 
+    def test_sculpted_parts_count_as_modelled(self):   # B113: a part meshed with sculpt() from sdf.ts is a modelled shape
+        made = ('import { PHGround } from "../../src/ricks3/stage.tsx";\n'
+                'const BUN = () => ({ bread: sculpt(SU(0.02, ell([0, 0.04, 0], [0.06, 0.04, 0.05]), sph([0, 0.06, 0], 0.03)), [[-0.1, -0.02, -0.1], [0.1, 0.12, 0.1]], 70) });\n'
+                'export const W = () => <group><PHGround ph="grass" /><RBox ph="wood" size={[4, 0.1, 4]} /><Cyl r={0.1} h={0.2} /></group>;\n')
+        self.assertEqual(look_lines(video("new-video", **{"world.tsx": made})), [])
+
     def test_loaded_file_fails(self):
         out = "\n".join(look_lines(video("new-video", **{"world.tsx": WORLD_OK + 'const t = useTexture("wood.jpg");\n'})))
         self.assertIn("no downloaded assets", out)

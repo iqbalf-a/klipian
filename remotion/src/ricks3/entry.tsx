@@ -5,6 +5,7 @@ import { RicksMotion } from "./Bengkel.tsx";
 import { MOTION_SECONDS } from "./bengkelScene.ts";
 import { RicksCamDemo, DEMO_SECONDS } from "./CamDemo.tsx";
 import { RicksSet, SET_SECONDS, type ShotId } from "./SetSheet.tsx";
+import { RicksSculptDemo, SCULPT_DEMO_SECONDS } from "./SculptDemo.tsx";
 
 const Clip: React.FC<{ shot?: ShotId }> = ({ shot = "d" }) => { const f = useCurrentFrame(); return <RicksSet shot={shot} t={f / 30} />; };
 const Root: React.FC = () => (
@@ -12,6 +13,7 @@ const Root: React.FC = () => (
     <Composition id="RicksSet" component={RicksSet} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ shot: "a" as ShotId, t: 0 }} />
     <Composition id="RicksSetClip" component={Clip} width={1080} height={1920} fps={30} durationInFrames={Math.round(SET_SECONDS * 30)} defaultProps={{ shot: "d" as ShotId }} />
     <Composition id="RicksMotion" component={RicksMotion} width={1080} height={1920} fps={30} durationInFrames={Math.round(MOTION_SECONDS * 30)} />
+    <Composition id="RicksSculptDemo" component={RicksSculptDemo} width={1080} height={1920} fps={30} durationInFrames={Math.round(SCULPT_DEMO_SECONDS * 30)} />
     <Composition id="RicksCamDemo" component={RicksCamDemo} width={1080} height={1920} fps={30} durationInFrames={Math.round(DEMO_SECONDS * 30)} />
   </>
 );

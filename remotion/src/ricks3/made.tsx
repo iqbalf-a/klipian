@@ -13,6 +13,7 @@ import { mergeGeometries, mergeVertices, toCreasedNormals } from "three/examples
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { materialMaps } from "./proctex.ts";
 import { contactMap, finishMaps, type Finish } from "./finish.ts";
+import type { Sdf } from "./sdf.ts";
 
 type P3 = [number, number, number];
 export type Box = { min: P3; max: P3 };
@@ -27,14 +28,16 @@ export type MadeMat = {
 
 const smooth = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 
-/** a part's shaded geometry from positions and triangles: `box` is the whole prop's box (for the foot occlusion), `stands` = it stands on something */
-export function madeGeometry(pos: Float32Array, tris: ArrayLike<number>, opt: { box: Box; stands: boolean }): THREE.BufferGeometry {
+/** a part's shaded geometry from positions and triangles: `box` is the whole prop's box (for the foot occlusion), `stands` = it stands on something,
+    `sdf` = a sculpted part's distance function (sdf.ts), which gives its exact normals and occlusion */
+export function madeGeometry(pos: Float32Array, tris: ArrayLike<number>, opt: { box: Box; stands: boolean; sdf?: Sdf }): THREE.BufferGeometry {
   const keep: number[] = [];
   for (let t = 0; t < tris.length; t += 3) {   // drop zero-area triangles (B110): their NaN normal, once a pixel hits one, spreads through bloom and DOF and blanks the frame
     const [a, b, c] = [tris[t], tris[t + 1], tris[t + 2]].map((k) => new THREE.Vector3(pos[3 * k], pos[3 * k + 1], pos[3 * k + 2]));
     if (b.clone().sub(a).cross(c.clone().sub(a)).lengthSq() > 1e-14) keep.push(tris[t], tris[t + 1], tris[t + 2]);
   }
   const idx = new Uint32Array(keep), g0 = new THREE.BufferGeometry();
+  if (opt.sdf) return sculptedGeometry(pos, idx, opt.sdf, opt.box, opt.stands);
   g0.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g0.setIndex(new THREE.BufferAttribute(idx, 1)); g0.computeVertexNormals();
   // cavity: the mean cosine between a vertex's normal and the edges to its neighbours (> 0 a fold, < 0 an edge)
   const nv = pos.length / 3, nrm = g0.getAttribute("normal").array as Float32Array, acc = new Float32Array(nv), cnt = new Uint16Array(nv);
@@ -57,6 +60,35 @@ export function madeGeometry(pos: Float32Array, tris: ArrayLike<number>, opt: { 
     uv[2 * i] = u; uv[2 * i + 1] = v;
     const s = shade[idx[i]]; col[3 * i] = col[3 * i + 1] = col[3 * i + 2] = s;
   }
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.computeBoundingSphere();
+  return g;
+}
+
+/** B113 a sculpted part: the mesher's triangles are uneven, so the normals and the cavity come from the distance function itself (its gradient, and how
+    much of a short walk out along the normal is still near the shape), smooth everywhere; UVs by each face's own plane, as above */
+function sculptedGeometry(pos: Float32Array, idx: Uint32Array, f: Sdf, box: Box, stands: boolean): THREE.BufferGeometry {
+  const nv = pos.length / 3, nrm = new Float32Array(nv * 3), shade = new Float32Array(nv), e = 1e-4;
+  const size = Math.max(box.max[0] - box.min[0], box.max[1] - box.min[1], box.max[2] - box.min[2]), step = 0.02 * size, hgt = box.max[1] - box.min[1];
+  for (let v = 0; v < nv; v++) {
+    const x = pos[3 * v], y = pos[3 * v + 1], z = pos[3 * v + 2];
+    let gx = f(x + e, y, z) - f(x - e, y, z), gy = f(x, y + e, z) - f(x, y - e, z), gz = f(x, y, z + e) - f(x, y, z - e);
+    const l = Math.hypot(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l; nrm[3 * v] = gx; nrm[3 * v + 1] = gy; nrm[3 * v + 2] = gz;
+    let occ = 0;
+    for (let i = 1; i <= 4; i++) { const d = i * step; occ += Math.max(0, d - f(x + gx * d, y + gy * d, z + gz * d)) / d / 2 ** i; }
+    const ground = stands ? 0.68 + 0.32 * smooth(0, Math.min(0.35, Math.max(0.12, 0.3 * hgt)), y - box.min[1]) : 1;
+    shade[v] = Math.min(1.05, Math.max(0.5, 1.05 - 1.1 * occ)) * ground;
+  }
+  const n = idx.length, P = new Float32Array(n * 3), N = new Float32Array(n * 3), uv = new Float32Array(n * 2), col = new Float32Array(n * 3);
+  for (let t = 0; t < n; t += 3) {
+    const [a, b, c] = [idx[t], idx[t + 1], idx[t + 2]], ax = Math.abs(nrm[3 * a] + nrm[3 * b] + nrm[3 * c]), ay = Math.abs(nrm[3 * a + 1] + nrm[3 * b + 1] + nrm[3 * c + 1]), az = Math.abs(nrm[3 * a + 2] + nrm[3 * b + 2] + nrm[3 * c + 2]);
+    [a, b, c].forEach((k, j) => {
+      const o = t + j; P.set(pos.subarray(3 * k, 3 * k + 3), 3 * o); N.set(nrm.subarray(3 * k, 3 * k + 3), 3 * o); col.fill(shade[k], 3 * o, 3 * o + 3);
+      const [px, py, pz] = [pos[3 * k], pos[3 * k + 1], pos[3 * k + 2]], [u, w] = ax >= ay && ax >= az ? [pz, py] : ay >= az ? [px, pz] : [px, py];
+      uv[2 * o] = u; uv[2 * o + 1] = w;
+    });
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.BufferAttribute(N, 3));
   g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.computeBoundingSphere();
   return g;
 }
@@ -127,10 +159,11 @@ const BUILT = new Map<string, Built>();
 /** a prop's parts built and shaded once per process, by id (the build runs on the first frame only) */
 export function madeProp(id: string, build: () => MadeParts, stands: boolean): Built {
   const hit = BUILT.get(id); if (hit) return hit;
-  const welded = Object.entries(build()).map(([k, g]) => [k, weld(g)] as const);
+  // a sculpted part (sdf.ts) comes welded and keeps its distance function; the rest are welded here
+  const welded = Object.entries(build()).map(([k, g]) => [k, !Array.isArray(g) && g.userData.sdf ? g : weld(g)] as const);
   const bb = new THREE.Box3(); for (const [, g] of welded) { g.computeBoundingBox(); bb.union(g.boundingBox!); }
   const box: Box = { min: bb.min.toArray() as P3, max: bb.max.toArray() as P3 };
-  const geos = Object.fromEntries(welded.map(([k, g]) => [k, madeGeometry(new Float32Array(g.getAttribute("position").array), g.index!.array, { box, stands })]));
+  const geos = Object.fromEntries(welded.map(([k, g]) => [k, madeGeometry(new Float32Array(g.getAttribute("position").array), g.index!.array, { box, stands, sdf: g.userData.sdf })]));
   const out = { geos, box }; BUILT.set(id, out); return out;
 }
 
