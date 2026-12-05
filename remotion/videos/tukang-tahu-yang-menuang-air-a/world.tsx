@@ -5,7 +5,7 @@
    ian's test of 2026-12-05), the walls, floor, stove and milk from the kit (RBox with proctex, Lathe, Bevel, Blob, Tube). Every moving thing (the dippers, the curd, the
    smell, the pickup, the trays) is a pure function of the voice's seconds `t` (cast.ts). Written new for this topic (B89). */
 import React, { useMemo } from "react";
-import { Dust, Glow, LightPool, Steam, Sway } from "../../src/ricks3/alive.tsx";
+import { Dust, Glow, LightPool, Steam, Sway, flickerAt } from "../../src/ricks3/alive.tsx";
 import { House, PHGround } from "../../src/ricks3/stage.tsx";
 import { Bevel, Blob, Extrude, Tube } from "../../src/ricks3/shapes.tsx";
 import { RBox } from "../../src/ricks3/Set.tsx";
@@ -65,6 +65,8 @@ const Stove: React.FC<{ t: number }> = ({ t }) => (
         {/* the fire bed: glowing embers (Blob) and a flicker of light out of the mouth */}
         {[-0.08, 0.02, 0.1].map((dx, k) => <Blob key={k} size={[0.12, 0.06, 0.08]} lumpy={0.3} seed={k + 3 * i} color="#ff7a2e" metal={0} rough={0.6} pos={[dx, 0.06, 0.03]} />)}
         <Glow p={[0, 0.14, 0.12]} r={0.32} color="#ff9a3c" t={t + i} flicker strength={0.9} />
+        {/* the fire lights the floor, the firewood and the men's legs warm (a real light, flickering with the Glow) */}
+        <pointLight position={[0, 0.2, 0.4]} color="#ff8a3c" intensity={2.6 * flickerAt(t + i, 0.14 * 3)} distance={3.2} decay={2} />
         <LightPool p={[0, 0.01, 0.55]} r={0.6} color="#ffb060" strength={0.45} t={t + i} flicker stretch={1.4} />
       </group>
     ))}
@@ -183,10 +185,13 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
         <group key={i}>
           <Sway t={t} amp={2} period={4} phase={i * 1.3} p={[x, 3.25, -1.25]}><Forma prop="lampu" pos={[0, -0.8, 0]} /><Tube pts={[[0, 0, 0], [0, 0.75, 0]]} r={0.005} color="#1e1e24" metal={0} rough={0.6} seg={2} /></Sway>
           <Glow p={[x, 2.32, -1.25]} r={0.4} color="#ffe9a0" t={t + i} flicker strength={0.75} />
+          <pointLight position={[x, 2.3, -1.25]} color="#ffd9a0" intensity={4.5} distance={5} decay={2} />
           <LightPool p={[x, 0.01, -0.9]} r={1.1} color="#ffe2a0" strength={0.3} t={t} stretch={1.3} />
         </group>
       ))}
       <Dust box={[[-3.5, 0.6, -2.3], [2.5, 2.6, 0.8]]} t={t} n={34} color="#fff6d8" />
+      {/* the blue morning from the open front: a cool rim on the far side of every prop against the warm lamps and fire */}
+      <directionalLight position={[-6, 3, 9]} color="#9cc8ff" intensity={0.7} />
       {/* the market pickup (forma): drives in on "Jam empat subuh", trays in its bed */}
       {tx < 20 && (
         <group position={[tx, 0, PARK.z]}>
