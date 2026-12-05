@@ -28,6 +28,8 @@ import { totalFrames } from "./src/timeline.ts";
 import { loadVoice, mixTrack } from "./sfx/mix.mjs";
 import { writeWav } from "./sfx/wav.mjs";
 import { pruneBundles, touchBundle } from "./scripts/cleanCache.mjs";
+import { registerHooks } from "node:module";
+registerHooks({ load: (url, ctx, next) => next(url, url.endsWith(".json") ? { ...ctx, importAttributes: { ...ctx.importAttributes, type: "json" } } : ctx) });   // B111: a sfx.ts reads the voice through cast.ts, which imports words.json
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 let OUT_DIR = path.join(ROOT, "out");                     // a job may name another root ("outRoot": klipian keeps its renders in the profile's folder)

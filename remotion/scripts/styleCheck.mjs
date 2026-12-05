@@ -17,6 +17,9 @@ import { borrowedSets, declaredKind, freeSets } from "../src/sets.ts";
 import { loadSetOwners } from "./setOwners.mjs";
 import { checkImports } from "./importCheck.mjs";
 import { profileOf, sameAxes } from "./sixAxes.mjs";
+import { namesOf } from "./storyNames.mjs";
+import { registerHooks } from "node:module";
+registerHooks({ load: (url, ctx, next) => next(url, url.endsWith(".json") ? { ...ctx, importAttributes: { ...ctx.importAttributes, type: "json" } } : ctx) });   // B111: a sfx.ts reads the voice through cast.ts, which imports words.json
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const slug = process.argv[2];
@@ -86,8 +89,6 @@ async function b48() {
   add(!me.names.size ? "INFO" : nameHit.length ? "FAIL" : "PASS", `B48/B60: the sound names (${me.names.size} distinct): ${!me.names.size ? "sfx.ts not written yet" : nameHit.length ? `REUSED from the recent videos: ${nameHit.map((x) => `${x.n} (${x.v.length}: ${x.v.slice(0, 2).map((o) => o.name).join(", ")}${x.v.length > 2 ? ", ..." : ""})`).join("; ")}` : "none is used by the recent videos (only the fixed jingles repeat)"}`);
   // ian, 2026-11-25 (B42, B46 i and k): the people and the props are checked by machine too, a hit is a FAIL (people) or a FLAG (props, a word list that grows).
   // People: a name ("Pak Darto") that an earlier story already gave to a person, and an Outfit that is not different from every earlier one in at least three of its parts.
-  const TITLES = "Pak|Bu|Bang|Mbak|Mas|Mbah|Kak|Dek|Ibu|Bapak|Mang|Teh|Kang|Om|Tante|Pakde|Bude|Koh|Cik";
-  const namesOf = (txt) => new Set([...txt.matchAll(new RegExp(`\\b(?:${TITLES})\\s+([A-Z][a-z]+)`, "g"))].map((m) => m[1]));
   const narr = (d) => { try { return (JSON.parse(readFileSync(path.join(d, "story.json"), "utf8")).beats ?? []).map((b) => b.narration ?? "").join(" "); } catch { return ""; } };
   const myNames = namesOf(narr(dir));
   const nameClash = [...myNames].map((n) => ({ n, v: others.filter((o) => namesOf(narr(path.join(vroot, o.name))).has(n)) })).filter((x) => x.v.length);

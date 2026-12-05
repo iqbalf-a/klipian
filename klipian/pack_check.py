@@ -90,6 +90,7 @@ RICKS3_LOOK_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah
 RICKS3_LOOK_TOON = ["alasan-ilmiah-di-balik-laranga"]   # made under B87 (the cartoon set, before B99): it pins look "toon-line"
 RICKS3_CAMERA_V1 = ["penjual-es-balok-yang-mengubur"]               # ricks3 videos made before B86 (narrative camera): they keep the old camera checks only
 RICKS3_SOLIDS_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan"]   # made before B107: no SOLIDS
+RICKS3_SFX_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-kelapa-muda-yang-membu"]   # made before B111: sound times as numbers
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
 RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)
 RICKS3_WALK_MAX = 1.1                                                # act.ts WALK_MAX: the walk cycle cannot keep up above this (m/s); the render throws otherwise
@@ -443,6 +444,18 @@ def _small_boxes(src: str) -> int:
     return sum(1 for s in lit if max(abs(x) for x in s) <= SMALL_BOX) + len(re.findall(r"<boxGeometry\s*/>", src))
 
 
+def ricks3_sfx_times(folder: Path) -> list[str]:
+    """B111 (new videos only): every sound time in sfx.ts comes from the voice (`T` and `shots` of cast.ts), so a new voice moves every sound with it"""
+    try:
+        src = (folder / "sfx.ts").read_text(encoding="utf-8")
+    except OSError:
+        return []
+    hits = [n for n, line in enumerate(src.splitlines(), 1) if re.search(r"\badd\(\s*-?\d|\bCUTS\s*=\s*\[\s*-?\d", line)]
+    if not hits:
+        return []
+    return [f"FAIL sound times (B111): sfx.ts lines {', '.join(map(str, hits[:8]))}{' ...' if len(hits) > 8 else ''} write a time as a number: write it from the voice, `add(T.<word> + 0.1, ...)`, and the cuts as `shots.slice(1).map((s) => s.from)` (import `T` and `shots` from ./cast.ts)"]
+
+
 def ricks3_solids(r: _R3) -> list[str]:
     """B107 (new videos only): the cast passes its solids, `makeCast(members, tracks, SOLIDS)`, so act.ts refuses anyone standing in or walking through a thing or a person"""
     if re.search(r"\bmakeCast\(\s*\w+\s*,\s*\w+\s*,\s*\w+", r.src):
@@ -501,7 +514,7 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
         except (OSError, ValueError):
             total = 60.0
     r = _R3(src, words)
-    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
+    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ([] if folder.name in RICKS3_SFX_V1 else ricks3_sfx_times(folder)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
 
 
 def is_ricks3(folder: Path) -> bool:
