@@ -7,12 +7,12 @@
     "Kelapa Dibungkus Karung Basah, Lapak Sebelah Ketawa",
     "Dua Ember Air untuk Kelapa Paling Dingin di Pinggir Jalan"
   ],
-  "duration": 62.53,
+  "duration": 62.24,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.34,
+      "dur": 3.02,
       "narration": "Mas Gilang membungkus kelapanya pakai karung basah.",
       "text": "Kelapa dibungkus karung basah",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "setup",
       "kind": "normal",
-      "dur": 7.26,
+      "dur": 6.54,
       "narration": "Di seberang, kelapa Bang Tigor ditutup terpal plastik. Rebutannya: rombongan tukang bangunan yang haus tiap siang.",
       "text": "Lapak sebelah pakai terpal",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "ragu",
       "kind": "normal",
-      "dur": 7.26,
+      "dur": 7.98,
       "narration": "Bang Tigor ngakak. \"Kelapa kok diselimuti, Mas? Masuk angin?\" Gilang diam, terus menyiram karungnya pakai gayung.",
       "text": "Kelapa kok diselimuti?",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "naik",
       "kind": "normal",
-      "dur": 8.13,
+      "dur": 8.84,
       "narration": "Jam sepuluh, karungnya kering. Gilang siram lagi, dua ember habis. Bang Tigor teriak, \"Airnya lebih mahal dari kelapanya!\"",
       "text": "Dua ember habis",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "petunjuk",
       "kind": "normal",
-      "dur": 6.82,
+      "dur": 7.22,
       "narration": "Tapi tiap Gilang menepuk karung, tangannya terasa dingin. Kelapa Bang Tigor? Terjemur di bawah terpal.",
       "text": "Karungnya terasa dingin",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "datang",
       "kind": "normal",
-      "dur": 6.82,
+      "dur": 6.14,
       "narration": "Jam dua belas, dua puluh tukang bangunan turun dari truk, semuanya minta yang paling dingin.",
       "text": "Dua puluh pembeli haus",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "rahasia",
       "kind": "result",
-      "dur": 11.6,
+      "dur": 12.86,
       "narration": "Rahasianya penguapan. Air di karung menguap, dan untuk menguap, ia mencuri panas dari kelapa. Peneliti MIT mencatat, pendingin penguapan sederhana bisa mendinginkan lebih dari delapan derajat.",
       "text": "Air menguap, panas hilang",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "ludes",
       "kind": "normal",
-      "dur": 5.95,
+      "dur": 5.12,
       "narration": "Kelapa Gilang ludes duluan. Dia menyodorkan satu ke Bang Tigor. \"Minum dulu, Bang.\"",
       "text": "Kelapa Gilang ludes",
       "scene": {
@@ -156,7 +156,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 4.65,
+      "dur": 3.82,
       "narration": "Besok paginya, Bang Tigor ikut membungkus kelapanya pakai karung basah.",
       "text": "Tigor ikut pakai karung",
       "scene": {
