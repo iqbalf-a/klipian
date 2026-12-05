@@ -1,1 +1,191 @@
-{"bible": 1, "look": "ricks", "question": "Penjual berondong yang memanggang beras di tabung tertutup", "titles": ["Penjual Berondong yang Memanggang Beras di Tabung Besi", "Beras Dipanggang di Tabung Terkunci, Lalu DOR!", "Kenapa Tabung Berondong Harus Dipukul Palu"], "duration": 55, "thumb": "Beras dikunci di *tabung besi*", "beats": [{"id": "hook", "kind": "hook", "dur": 4, "narration": "Bang Juned memanggang beras di tabung besi.", "text": "Beras dipanggang di tabung", "scene": {"bg": "room", "items": [{"type": "banner", "text": "Beras dipanggang di tabung"}]}, "sfx": "none"}, {"id": "setup", "kind": "normal", "dur": 7, "narration": "Tabungnya dikunci rapat, diputar di atas api, di pinggir lapangan pas jam pulang sekolah.", "text": "Dikunci rapat, diputar", "scene": {"bg": "room", "items": [{"type": "banner", "text": "Dikunci rapat, diputar"}]}, "sfx": "none"}, {"id": "ejek", "kind": "normal", "dur": 6, "narration": "Mas Tegar, pedagang keripik sebelah, ketawa. \"Beras kok dipanggang, Bang? Gosong nanti!\"", "text": "Gosong nanti!", "scene": {"bg": "room", "items": [{"type": "banner", "text": "Gosong nanti!"}]}, "sfx": "none"}, {"id": "putar", "kind": "normal", "dur": 7, "narration": "Bang Juned diam saja. Tabung terus diputar, sepuluh menit penuh. Anak-anak mulai menutup kuping.", "text": "Sepuluh menit diputar", "scene": {"bg": "room", "items": [{"type": "banner", "text": "Sepuluh menit diputar"}]}, "sfx": "none"}, {"id": "dor", "kind": "normal", "dur": 7, "narration": "Mas Tegar mendekat. \"Kok nggak dibuka-buka?\" Bang Juned memasang karung, mengangkat palu, lalu... DOR!", "text": "DOR!", "scene": {"bg": "room", "items": [{"type": "banner", "text": "DOR!"}]}, "sfx": "none"}, {"id": "uap", "kind": "result", "dur": 15, "narration": "Karung langsung menggembung. Di dalam tabung, air di tiap butir beras jadi uap panas, menekan sampai dua belas kali tekanan udara. Begitu tutup dibuka mendadak, uapnya mengembang seketika dan beras meledak jadi berondong.", "text": "Dua belas kali tekanan", "scene": {"bg": "room", "items": [{"type": "banner", "text": "Dua belas kali tekanan"}]}, "sfx": "none"}, {"id": "balas", "kind": "normal", "dur": 8, "narration": "Mas Tegar terpental kaget. Sekarang dia yang antre paling depan, nonton Bang Juned memanggang beras di tabung besi.", "text": "Antre paling depan", "scene": {"bg": "room", "items": [{"type": "banner", "text": "Antre paling depan"}]}, "sfx": "none"}, {"id": "outro", "kind": "outro", "dur": 1, "narration": "", "text": "", "scene": {"bg": "room", "items": []}, "sfx": "none"}], "claims": [{"text": "Penjual berondong keliling memanaskan beras di dalam tabung baja bertekanan yang diputar di atas api, dan bunyi dentuman saat tekanan dilepas menjadi penarik pembeli.", "beats": ["hook", "setup", "dor"], "sources": ["https://en.wikipedia.org/wiki/Puffed_rice"]}, {"text": "Di dalam tabung besi yang ditutup rapat dan dipanaskan, tekanan naik sampai sekitar 180 psi (sekitar dua belas kali tekanan udara 14,7 psi); tabung dibuka mendadak dengan pukulan pada tuasnya.", "beats": ["dor", "uap"], "sources": ["https://www.popsci.com/technology/article/2013-06/exclusive-video-exploding-rice-puffs", "https://en.wikipedia.org/wiki/Puffed_rice"]}, {"text": "Saat tekanan dilepas mendadak, air di dalam butir menguap seketika dan mengembang berkali-kali lipat, sehingga butir beras mengembang menjadi beras kembung.", "beats": ["uap"], "sources": ["https://www.popsci.com/technology/article/2013-06/exclusive-video-exploding-rice-puffs", "https://en.wikipedia.org/wiki/Puffed_rice"]}], "post": {"description": "Bang Juned memanggang beras di tabung besi yang dikunci rapat, lalu memukulnya dengan palu. Tekanan uap di dalam butir beras yang dilepas mendadak membuat beras mengembang jadi berondong. Ceritanya karangan, ilmunya nyata.", "hashtags": ["#berondong", "#sebatangcerita", "#shorts"]}, "needs": [], "music": {"track": "bed-island"}}
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Penjual berondong yang memanggang beras di tabung tertutup",
+  "titles": [
+    "Penjual Berondong yang Memanggang Beras di Tabung Besi",
+    "Beras Dipanggang di Tabung Terkunci, Lalu DOR!",
+    "Kenapa Tabung Berondong Harus Dipukul Palu"
+  ],
+  "duration": 46.04,
+  "thumb": "Beras dikunci di *tabung besi*",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 2.36,
+      "narration": "Bang Juned memanggang beras di tabung besi.",
+      "text": "Beras dipanggang di tabung",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Beras dipanggang di tabung"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 5.82,
+      "narration": "Tabungnya dikunci rapat, diputar di atas api, di pinggir lapangan pas jam pulang sekolah.",
+      "text": "Dikunci rapat, diputar",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dikunci rapat, diputar"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 5.62,
+      "narration": "Mas Tegar, pedagang keripik sebelah, ketawa. \"Beras kok dipanggang, Bang? Gosong nanti!\"",
+      "text": "Gosong nanti!",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gosong nanti!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "putar",
+      "kind": "normal",
+      "dur": 6.0,
+      "narration": "Bang Juned diam saja. Tabung terus diputar, sepuluh menit penuh. Anak-anak mulai menutup kuping.",
+      "text": "Sepuluh menit diputar",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sepuluh menit diputar"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "dor",
+      "kind": "normal",
+      "dur": 6.52,
+      "narration": "Mas Tegar mendekat. \"Kok nggak dibuka-buka?\" Bang Juned memasang karung, mengangkat palu, lalu... DOR!",
+      "text": "DOR!",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "DOR!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uap",
+      "kind": "result",
+      "dur": 12.64,
+      "narration": "Karung langsung menggembung. Di dalam tabung, air di tiap butir beras jadi uap panas, menekan sampai dua belas kali tekanan udara. Begitu tutup dibuka mendadak, uapnya mengembang seketika dan beras meledak jadi berondong.",
+      "text": "Dua belas kali tekanan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dua belas kali tekanan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balas",
+      "kind": "normal",
+      "dur": 6.38,
+      "narration": "Mas Tegar terpental kaget. Sekarang dia yang antre paling depan, nonton Bang Juned memanggang beras di tabung besi.",
+      "text": "Antre paling depan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Antre paling depan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Penjual berondong keliling memanaskan beras di dalam tabung baja bertekanan yang diputar di atas api, dan bunyi dentuman saat tekanan dilepas menjadi penarik pembeli.",
+      "beats": [
+        "hook",
+        "setup",
+        "dor"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Puffed_rice"
+      ]
+    },
+    {
+      "text": "Di dalam tabung besi yang ditutup rapat dan dipanaskan, tekanan naik sampai sekitar 180 psi (sekitar dua belas kali tekanan udara 14,7 psi); tabung dibuka mendadak dengan pukulan pada tuasnya.",
+      "beats": [
+        "dor",
+        "uap"
+      ],
+      "sources": [
+        "https://www.popsci.com/technology/article/2013-06/exclusive-video-exploding-rice-puffs",
+        "https://en.wikipedia.org/wiki/Puffed_rice"
+      ]
+    },
+    {
+      "text": "Saat tekanan dilepas mendadak, air di dalam butir menguap seketika dan mengembang berkali-kali lipat, sehingga butir beras mengembang menjadi beras kembung.",
+      "beats": [
+        "uap"
+      ],
+      "sources": [
+        "https://www.popsci.com/technology/article/2013-06/exclusive-video-exploding-rice-puffs",
+        "https://en.wikipedia.org/wiki/Puffed_rice"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Bang Juned memanggang beras di tabung besi yang dikunci rapat, lalu memukulnya dengan palu. Tekanan uap di dalam butir beras yang dilepas mendadak membuat beras mengembang jadi berondong. Ceritanya karangan, ilmunya nyata.",
+    "hashtags": [
+      "#berondong",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "needs": [],
+  "music": {
+    "track": "bed-picnic"
+  }
+}
