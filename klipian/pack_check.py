@@ -490,7 +490,7 @@ def ricks3_look(folder: Path) -> list[str]:
 
 
 def ricks3_look_warnings(folder: Path) -> list[str]:
-    """B87 WARNs: a painted() drawing that loops more than about 60 times is a noise texture (grain, flakes, grit); use a flat helper or fewer marks"""
+    """B87 WARNs: a painted() drawing that loops more than about 60 times is a noise texture (grain, flakes, grit); use a flat helper or fewer marks. B114: a scene with no sounds (`hits`)"""
     out = []
     for f, txt in _own_sources(folder):
         for m in re.finditer(r"\bpainted\(", txt):
@@ -498,6 +498,9 @@ def ricks3_look_warnings(folder: Path) -> list[str]:
             big = [int(k) for k in re.findall(r"\w\s*<\s*(\d+)", body) if int(k) > 60]
             if big:
                 out.append(f"WARN set texture (B87): {f.name}:{txt.count(chr(10), 0, m.start()) + 1} a painted() texture loops {max(big)} times (noise): use a material kind made in code (`ph=`, B105) in place of painted noise")
+    src = "\n".join(txt for _, txt in _own_sources(folder))
+    if re.search(r"<RicksScene\b", src) and not re.search(r"\bhits\s*:", src):
+        out.append("WARN sounds move the set (B114): no SceneDef passes `hits: sfx(story)`: the lamps, steam and hanging things (alive.tsx) only answer the sounds when the scene has them")
     return out
 
 

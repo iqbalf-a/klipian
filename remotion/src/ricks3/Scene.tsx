@@ -18,6 +18,8 @@ import { LookCtx, RichEnv, Richify } from "./pbr.tsx";
 import { Barrel, Bike, Clutter, Crate, FarLayer, Ground, Plant, SUN, Shed, Sky, Stall, Tyre, useTextures, type Tx } from "./Set.tsx";
 import { V, camAt, type Cam, type Shot } from "./core.ts";
 import type { Cast } from "./act.ts";
+import { HitsCtx, type Hit } from "./hits.ts";
+import { heldTime, shakeCam, type Hold, type Shake } from "./hyperMath.ts";
 
 export const RicksCamera: React.FC<{ cam: Cam }> = ({ cam }) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
@@ -41,6 +43,12 @@ export type SceneDef = {
   ao?: number; px?: number;
   /** the set look (toon.tsx): default "rich" (B99, real-looking materials made in code, B105); "toon-line" = the B87 cartoon set (alasan-ilmiah); "v1" = the pre-B87 realistic set (es balok, telur); also read from the render's input props `look` (look tests) */
   look?: Look;
+  /** B114: the video's sounds (`sfx(story)`): the living set (alive.tsx) and any prop that calls useHits() answer them */
+  hits?: readonly Hit[];
+  /** B115: camera shakes for a hyperbole beat (an impact, a launch): `{ t, amp?, dur? }`, amp as a share of the camera's distance to its target (default 0.012, at most 12 cm), `punch` a jab toward the target */
+  shake?: Shake[];
+  /** B115 hit-stop: the picture (camera, cast, set) holds on a hit for `dur` s; the shake, the sounds and the captions go on */
+  hold?: Hold[];
 };
 export const sceneFrames = (d: SceneDef, fps = 30) => Math.round(d.seconds * fps);
 
@@ -61,7 +69,7 @@ const PartView: React.FC<{ p: SetPart; tx: Tx; cam: Cam; t: number }> = ({ p, tx
 };
 
 export const RicksScene: React.FC<{ def: SceneDef }> = ({ def }) => {
-  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps, look = def.look ?? (getInputProps().look as Look | undefined) ?? DEFAULT_LOOK, toon = look !== "v1" && look !== "rich", rich = look === "rich", tx = useTextures(toon), cam = camAt(def.shots, t, def.seconds), list = def.cast.actors(t, cam);
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps, tS = heldTime(t, def.hold), look = def.look ?? (getInputProps().look as Look | undefined) ?? DEFAULT_LOOK, toon = look !== "v1" && look !== "rich", rich = look === "rich", tx = useTextures(toon), cam = shakeCam(camAt(def.shots, tS, def.seconds), def.shake, t), list = def.cast.actors(tS, cam);
   return (
     <AbsoluteFill style={{ background: "#d4ebfb" }}>
       <ThreeCanvas shadows width={1080} height={1920} camera={{ fov: 40, near: 0.05, far: 220, position: cam.pos.toArray() as [number, number, number] }}>
@@ -71,7 +79,7 @@ export const RicksScene: React.FC<{ def: SceneDef }> = ({ def }) => {
         <directionalLight position={SUN.clone().multiplyScalar(14).toArray()} intensity={toon ? 1.9 : rich ? 3.1 : 2.8} color="#ffe6b0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={1} shadow-camera-far={40} shadow-bias={-0.0004} shadow-normalBias={0.03} />
         <RicksCamera cam={cam} />
         <Post cam={cam} {...(rich ? { exposure: 1.12, sat: 1.22 } : {})} ao={toon || rich ? 0 : def.ao ?? 0.15} {...(toon ? { toon: true } : {})} />
-        {(() => { const world = <>{def.parts.map((p, i) => <PartView key={i} p={p} tx={tx} cam={cam} t={t} />)}{def.extras?.(t, cam)}</>; return <LookCtx.Provider value={look}>{toon ? <Toonify look={look}>{world}</Toonify> : rich ? <Richify>{world}</Richify> : world}</LookCtx.Provider>; })()}
+        {(() => { const world = <>{def.parts.map((p, i) => <PartView key={i} p={p} tx={tx} cam={cam} t={tS} />)}{def.extras?.(tS, cam)}</>; return <HitsCtx.Provider value={{ hits: def.hits ?? [], t }}><LookCtx.Provider value={look}>{toon ? <Toonify look={look}>{world}</Toonify> : rich ? <Richify>{world}</Richify> : world}</LookCtx.Provider></HitsCtx.Provider>; })()}
         {list.map((a) => <Billboard key={a.key} pos={V(a.x, a.y - a.drop * a.W, a.z)} person={a.person} face={a.face} pose={a.pose} cam={cam} sun={SUN} W={a.W} px={def.px ?? 190} near={a.near} />)}
       </ThreeCanvas>
       {/* B98: the corners a little darker so the middle reads lit (soft on the cartoon set) */}

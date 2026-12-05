@@ -80,6 +80,9 @@ class B99(unittest.TestCase):
     def test_noise_texture_warns(self):
         self.assertEqual(len(pc.ricks3_look_warnings(video("new-video", **{"world.tsx": NOISE}))), 1)
         self.assertEqual(pc.ricks3_look_warnings(video("new-video", **{"world.tsx": WORLD_OK})), [])
+        scene = 'export const V = () => <RicksScene def={{ seconds: 3, cast, shots, parts }} />;\n'   # B114: a scene without the video's sounds
+        self.assertIn("B114", "\n".join(pc.ricks3_look_warnings(video("new-video", **{"world.tsx": WORLD_OK, "index.tsx": scene}))))
+        self.assertEqual(pc.ricks3_look_warnings(video("new-video", **{"world.tsx": WORLD_OK, "index.tsx": scene.replace("parts }}", "parts, hits: sfx(story) }}")})), [])
 
 
 if __name__ == "__main__":

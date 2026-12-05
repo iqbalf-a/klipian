@@ -15,7 +15,9 @@
      { t, talk: [[a, b], ...], accents?, beats?, lift?, seed? }     the mouth on the word times (a mouth shape every ~0.15 s), a nod + brow lift + lean on each accent, a free-hand beat at `beats` (default: the accents), the prop hand lifts at `lift`
      { t, face: "laugh"|"surprise"|"focus"|"talk"|"neutral", dur }   a face state held for dur s (and 0.45 s of grin after a laugh)
      { t, hop: n, dur, laugh? }                     n hops in dur s (a squash before and after each, arms up with an overshoot, a laugh face)
-     { t, lean: deg }                               an extra base lean from t on (eased 0.3 s) */
+     { t, lean: deg }                               an extra base lean from t on (eased 0.3 s)
+     { t, fly: metres, dur, back? }                 B115 hyperbole: a crouch (0.3 s before t), then shot up `metres` in `dur` s, faster and faster, arms up, hair flying, a
+                                                    surprised face; it stays up there (gone into the sky) unless `back`: then up and down in `dur` s and a landing squash */
 import type { Face, Person, Pose } from "./draw.ts";
 import { cardStretch, type Cam } from "./core.ts";
 import { FACE, armTo, blendArm, breath, bump, clamp, idle, kf1, legFront, lerp, mouthAt, reachWorld, rnd, walkPose, withBlink, STEP } from "./rig.ts";
@@ -34,7 +36,8 @@ export type Beat =
   | { t: number; talk: ([number, number] | [number, number, string])[]; accents?: number[]; beats?: number[]; lift?: number[]; seed?: number }
   | { t: number; face: "laugh" | "surprise" | "focus" | "talk" | "neutral"; dur: number }
   | { t: number; hop: number; dur: number; laugh?: boolean }
-  | { t: number; lean: number };
+  | { t: number; lean: number }
+  | { t: number; fly: number; dur: number; back?: boolean };
 export type Member = { name: string; person: Person; at: [number, number]; W?: number; seed?: number; tempo?: number; prop?: { hand: Hand; kind: NonNullable<Pose["prop"]> } };
 export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number; near?: Pt };
 
@@ -127,6 +130,15 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     if (hop) { const p = hop.dur / hop.hop, k = (t - hop.t) / p;
       if (t >= hop.t && t < hop.t + hop.dur) { const i = Math.floor(k), uu = k - i, amp = 1 - 0.3 * i / Math.max(1, hop.hop); if (uu < 0.6) { const a = Math.sin((Math.PI * uu) / 0.6); hy = 0.2 * amp * a; hair = a; hd = 0; } else hd = 0.2 * amp * Math.sin((Math.PI * (uu - 0.6)) / 0.4); }
       hArms = kf1([[hop.t - 0.2, 0], [hop.t + 0.12, 1, "back"], [hop.t + hop.dur - 0.2, 0.85, "io"], [hop.t + hop.dur + 0.4, 0, "io"]], t); }
+    // B115 fly: overrides the hop's height, squash, hair and arms while it runs (and for good once a one-way flight has left)
+    const fl = bs.filter((b): b is Extract<Beat, { fly: number }> => "fly" in b && t >= b.t - 0.35 && (!b.back || t < b.t + b.dur + 0.4)).pop();
+    if (fl) {
+      const u = clamp((t - fl.t) / fl.dur), land = fl.t + fl.dur;
+      hy = t < fl.t ? 0 : fl.back ? fl.fly * 4 * u * (1 - u) : fl.fly * u ** 2.2;
+      hd = t < fl.t ? 0.3 * Math.sin((Math.PI / 2) * clamp((t - fl.t + 0.35) / 0.3)) : fl.back && t >= land ? 0.25 * Math.sin((Math.PI * (t - land)) / 0.4) : 0;
+      hair = t >= fl.t && (!fl.back || t < land) ? 1 : 0;
+      hArms = t < fl.t ? -0.8 * clamp((t - fl.t + 0.35) / 0.25) : fl.back && t >= land ? kf1([[land, 1], [land + 0.4, 0, "io"]], t) : 1;
+    }
     const ops = bs.filter((b): b is Extract<Beat, { operate: object }> => "operate" in b), opW = ops.reduce((mx, b) => Math.max(mx, kf1([[b.t, 0], [b.t + 0.4, 1, "io"], [b.t + b.dur - 0.4, 1], [b.t + b.dur, 0, "io"]], t)), 0), op = ops.find((b) => t >= b.t && t <= b.t + b.dur)?.operate;
     // ---- lean
     const base = bs.filter((b): b is Extract<Beat, { lean: number }> => "lean" in b && !("point" in b)); let baseLean = 0; for (let i = 0; i < base.length; i++) baseLean = lerp(baseLean, base[i].lean, clamp((t - base[i].t) / 0.3));
@@ -140,7 +152,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     // ---- body height in W: a walk sets it, standing is slightly bent (1.14), a job sets it, a point dips the knees, a hop squashes
     const standH = w ? 1.2 - w.drop : 1.14;
     const hh = lerp(standH, op ? op.height(t) : standH, opW) - ptDip / W - hd;
-    return { m, W, tp, id, P, w, walking, head, headTurn, bodyTurn, pt, ptBeat, tk, acc, beatH, liftH, fb, hy, hd, hair, hArms, hop, op, opW, lean, hh, toward, quiet };
+    return { m, W, tp, id, P, w, walking, head, headTurn, bodyTurn, pt, ptBeat, tk, acc, beatH, liftH, fb, hy, hd, hair, hArms, hop, fl, op, opW, lean, hh, toward, quiet };
   }
 
   function actor(m: Member, t: number, cam?: Cam): Actor {
@@ -181,6 +193,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const bobS = S.op?.bob; f.tilt = tilt + (S.toward || Math.sign(S.head.turn) || 1) * (5 * S.acc + 4 * Math.abs(S.pt)) + S.hair * -9 + (bobS ? -4 * (bobS(t - 0.1) - bobS(t)) * S.opW : 0);
     const laughing = !!S.fb && S.fb.face === "laugh" || S.hair > 0 || S.hArms > 0.2;
     if (S.hop && (S.hop.laugh ?? true) && (t >= S.hop.t && t < S.hop.t + S.hop.dur + 0.45)) { f.eyeL = f.eyeR = "arc"; f.mouth = { shape: Math.floor((t - S.hop.t) / 0.11) % 2 ? "talk" : "grin", x: 0 }; }
+    if (S.fl && t >= S.fl.t && (!S.fl.back || t < S.fl.t + S.fl.dur)) Object.assign(f, FACE.surprise(), { look: f.look, turn: f.turn, tilt: f.tilt, hatTilt: f.hatTilt });
     const fin = withBlink(f, id.blink && !laughing && !S.tk);
     // a slow breath (ian 2026-12-04, replaces B80 c's "no breathing"): full when standing, half while talking or pointing, none while walking or hopping
     const br = breath(t, m.seed ?? 1) * (walking || S.hy > 0 ? 0 : S.quiet ? 1 : 0.5);
