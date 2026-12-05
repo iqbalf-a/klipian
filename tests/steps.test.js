@@ -6,17 +6,18 @@ const { narrationFile, narrationCopyText } = require("../ui/js/remotion/narratio
 let n = 0;
 const eq = (got, want, what) => { n++; assert.deepStrictEqual(got, want, `${what}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
 
-// the order: video baru, brief, story (the folder, or the AI's answer), facts and title, the voice script, the voice, the preview, the render
-eq(S.stepsFor("custom").map((s) => s.id), ["new", "brief", "story", "facts", "script", "voice", "preview", "render"], "Khusus: the steps in order");
-eq(S.stepsFor("template").map((s) => s.id), ["new", "brief", "answer", "facts", "script", "voice", "preview", "render"], "Otomatis: the AI's answer takes the place of the folder");
-eq(S.stepsFor("custom").map((s) => s.num), [1, 2, 3, 4, 5, 6, 7, 8], "numbered 1 to 8");
-eq(S.stepNum("custom", "render"), 8, "the render is step 8");
+// the order: video baru, brief, story (the folder, or the AI's answer), facts, title, the voice script, the voice, the preview, the render
+eq(S.stepsFor("custom").map((s) => s.id), ["new", "brief", "story", "facts", "title", "script", "voice", "preview", "render"], "Khusus: the steps in order");
+eq(S.stepsFor("template").map((s) => s.id), ["new", "brief", "answer", "facts", "title", "script", "voice", "preview", "render"], "Otomatis: the AI's answer takes the place of the folder");
+eq(S.stepsFor("custom").map((s) => s.num), [1, 2, 3, 4, 5, 6, 7, 8, 9], "numbered 1 to 9");
+eq(S.stepNum("custom", "render"), 9, "the render is step 9");
+eq(S.stepNum("custom", "title"), S.stepNum("custom", "facts") + 1, "the title is its own step, right after the facts");
 eq(S.stepNum("custom", "script") < S.stepNum("custom", "voice"), true, "the script for the voice app comes before the voice is imported");
 eq(S.stepNum("custom", "preview") < S.stepNum("custom", "render"), true, "the preview comes before the final render");
 eq(S.stepNum("custom", "answer"), "", "Khusus has no answer step");
 
 // voice first (options.flow = "voice"): the story is pasted, the voice comes before the picture is built
-eq(S.stepsFor("custom", "voice").map((s) => s.id), ["new", "brief", "answer", "facts", "script", "voice", "build", "preview", "render"], "voice first: the build comes after the voice");
+eq(S.stepsFor("custom", "voice").map((s) => s.id), ["new", "brief", "answer", "facts", "title", "script", "voice", "build", "preview", "render"], "voice first: the build comes after the voice");
 eq(S.stepsFor("custom", "picture").map((s) => s.id), S.stepsFor("custom").map((s) => s.id), "picture first is the order every video had before");
 eq(S.stepsFor("template", "voice").map((s) => s.id), S.stepsFor("template").map((s) => s.id), "a template video has no voice-first order");
 eq(S.stepNum("custom", "build", "voice") < S.stepNum("custom", "render", "voice"), true, "voice first: the build comes before the render");
@@ -40,13 +41,14 @@ eq(S.activeStepFor(d("take")), "story", "take the story");
 eq(S.activeStepFor(d("retake")), "story", "take it again");
 eq(S.activeStepFor(d("take", { kind: "template" })), "answer", "Otomatis: the answer");
 eq(S.activeStepFor(d("paste", { kind: "template" })), "answer", "paste the answer");
-eq(["fix", "facts", "title"].map((k) => S.activeStepFor(d(k))), ["facts", "facts", "facts"], "claims and title: the facts step");
+eq(["fix", "facts", "title"].map((k) => S.activeStepFor(d(k))), ["facts", "facts", "title"], "claims: the facts step; the title: its own step");
 eq(S.activeStepFor(d("align")), "voice", "match the voice");
 eq(S.activeStepFor(d("render")), "render", "render");
 eq(S.activeStepFor(d("clips")), "render", "a current render: the render step");
 eq(S.activeStepFor(d("blocked", { renderBlock: { reasons: ["The story in the folder changed: load it again first."] } })), "story", "blocked by a changed folder: the story step");
 eq(S.activeStepFor(d("blocked", { renderBlock: { reasons: ["The voice is not matched with the narration yet: match it first."] } })), "voice", "blocked by the voice: the voice step");
 eq(S.activeStepFor(d("blocked", { renderBlock: { reasons: ["Claim 2 is not checked yet."] } })), "facts", "blocked by a claim: the facts step");
+eq(S.activeStepFor(d("blocked", { renderBlock: { reasons: ["No title is chosen yet."] } })), "title", "blocked by the title: the title step");
 
 // the length: the voiced one when there is a voice, with one decimal
 eq(S.fmtSeconds(53.3), "53.3", "one decimal");
@@ -65,14 +67,17 @@ const full = { kind: "custom", duration: 45, options: { loop: true, sting: true,
   story: { beats: new Array(8).fill({}) }, facts: [{ status: "checked" }, { status: "checked" }], title: "Judul", folder: { state: "loaded" },
   length: { planned: 45, voiced: 53.3, seconds: 53.3 }, voice: { name: "suara.wav", duration: 53.3, aligned: true }, preview: { stale: false }, next: { key: "clips" }, renderBlock: { state: "done" } };
 eq(S.stepSummary("story", full), "8 beats · 53.3 s (voice)", "the story step shows the voiced length");
-eq(S.stepSummary("facts", full), "2 claims checked · title chosen", "the facts step");
+eq(S.stepSummary("facts", full), "2 claims checked", "the facts step");
+eq(S.stepSummary("title", full), "Judul", "the title step shows the chosen title");
+eq(S.stepSummary("title", { ...full, title: "" }), "no title chosen", "no title yet");
 eq(S.stepSummary("voice", full), "suara.wav · 53.3 s · matched", "the voice step");
 eq(S.stepSummary("render", full), "rendered", "the render step");
 eq(S.stepSummary("script", full), "voicestudio, elevenlabs", "the script step lists the apps");
-eq(S.stepSummary("facts", { ...full, facts: [{ status: "checked" }, { status: "pending" }] }), "1 of 2 claims not checked · title chosen", "claims waiting");
+eq(S.stepSummary("facts", { ...full, facts: [{ status: "checked" }, { status: "pending" }] }), "1 of 2 claims not checked", "claims waiting");
 eq(S.stepSummary("brief", full).includes("loop") && S.stepSummary("brief", full).includes("2 voice apps"), true, "the brief step names the options");
 eq(S.stepState("render", full), "active", "the render is the active step");
 eq(S.stepState("facts", full), "done", "the facts are done");
+eq([S.stepState("title", full), S.stepState("title", { ...full, title: "" }), S.stepState("facts", { ...full, title: "" })], ["done", "waiting", "done"], "the title has its own state; checked claims are done without a title");
 eq(S.stepState("voice", { ...full, voice: null }), "optional", "no voice: optional");
 eq(S.stepState("story", { ...full, folder: { state: "changed" }, next: { key: "retake" } }), "active", "a changed folder: the story step is the active one");
 eq(S.stepState("story", { ...full, folder: { state: "changed" } }), "stale", "a changed folder: the story is stale when it is not the active step");

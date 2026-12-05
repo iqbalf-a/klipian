@@ -1,8 +1,8 @@
-/* klipian — the /remotion page, part of ui/js/remotion/page.js (split out, no change of behaviour): steps 4 to 6: facts and title, the voice script, the voice.
+/* klipian — the /remotion page, part of ui/js/remotion/page.js (split out, no change of behaviour): steps 4 to 7: the facts, the title, the voice script, the voice.
    A classic script: the names are shared with the other page-*.js files; page.js loads last and starts the page. */
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
-// 4 facts and the title
+// 4 facts and 5 the title
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 const rejectedBeats = () => [...new Set((CUR.facts || []).filter((f) => f.status === "rejected").flatMap((f) => f.beats))];
@@ -13,7 +13,7 @@ function bodyFacts(d) {
   const rej = facts.some((f) => f.status === "rejected");
   const pending = facts.filter((f) => f.status !== "checked" && f.status !== "rejected").length;
   return `
-    <p>Open every source and make sure the claim is right. The render is allowed once every claim is checked and one title is chosen.</p>
+    <p>Open every source and make sure the claim is right. The render is allowed once every claim is checked (and a title is chosen in the next step).</p>
     ${facts.length ? "" : `<p class="rm-hint">This story has no claims.</p>`}
     ${pending ? `<div class="rm-actions"><button class="btn ${rej ? "" : "main"}" type="button" data-act="allRight">All correct</button><span class="rm-hint">Marks the ${pending} waiting claim${pending === 1 ? "" : "s"} as correct, with today's date.</span></div>` : ""}
     <div class="rm-claims">${facts.map((f, i) => `
@@ -28,9 +28,6 @@ function bodyFacts(d) {
           ${f.status === "rejected" ? `<input class="ws-input" type="text" data-note="${i}" maxlength="500" placeholder="Why is it rejected? (for the AI)" value="${esc(f.note || "")}">` : ""}
         </div>
       </div>`).join("")}</div>
-    <h3 class="rm-sub-h">Title</h3>
-    <p>Choose one. It becomes the title in Library and on YouTube.</p>
-    <div class="rm-titles">${d.story.titles.map((t) => `<button class="btn" type="button" data-act="title" data-t="${esc(t)}" aria-pressed="${d.title === t}">${esc(t)}<small>${t.length}</small></button>`).join("")}</div>
     ${rej ? `
     <h3 class="rm-sub-h">Revision for the rejected claims</h3>
     <p>Only the beats that use those claims (${rejectedBeats().map(esc).join(", ")}) are sent to the AI, not the whole video.</p>
@@ -39,6 +36,14 @@ function bodyFacts(d) {
     <textarea class="ws-input rm-boxed rm-paste" id="rmPasteRevise" placeholder="Paste the AI's revision answer (JSON with beats and claims)" spellcheck="false"></textarea>
     <div class="rm-actions"><button class="btn" data-act="pasteRevise" type="button">Check and save the revision</button></div>
     <div class="rm-result" id="rmReviseResult"></div>` : ""}`;
+}
+
+// the title: its own step after the facts (it was a section of the facts step; ian 2026-12-05)
+function bodyTitle(d) {
+  if (!d.story) return `<p class="rm-hint">Load the story first (step 3).</p>`;
+  return `
+    <p>Choose one. It becomes the title in Library and on YouTube. The render is allowed once a title is chosen.</p>
+    <div class="rm-titles">${d.story.titles.map((t) => `<button class="btn" type="button" data-act="title" data-t="${esc(t)}" aria-pressed="${d.title === t}">${esc(t)}<small>${t.length}</small></button>`).join("")}</div>`;
 }
 
 byId("rmMain").addEventListener("change", async (e) => {
@@ -76,7 +81,7 @@ async function setTitle(t) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
-// 5 the script for the voice app (used before the voice is made)
+// 6 the script for the voice app (used before the voice is made)
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 // the texts are loaded when the step opens: nothing is opened for the person, and the first checked app is the one shown
@@ -172,7 +177,7 @@ function downloadNarration(key, part) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
-// 6 the voice: a recorded narration (or a local text-to-speech command's), matched to the words; the beats then last as long as it
+// 7 the voice: a recorded narration (or a local text-to-speech command's), matched to the words; the beats then last as long as it
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 function bodyVoice(d) {

@@ -3,12 +3,12 @@
    tested by node tests/steps.test.js. The facts all come from the server's detail (klipian/motion.py: next, renderBlock, length); nothing here decides a rule. */
 
 // the steps, in order. Khusus (the main flow): the story comes from the folder Claude Code made. Otomatis (hidden under "Advanced settings"): the AI's answer is pasted.
-const STEPS_CUSTOM = ["new", "brief", "story", "facts", "script", "voice", "preview", "render"];
-const STEPS_TEMPLATE = ["new", "brief", "answer", "facts", "script", "voice", "preview", "render"];
+const STEPS_CUSTOM = ["new", "brief", "story", "facts", "title", "script", "voice", "preview", "render"];
+const STEPS_TEMPLATE = ["new", "brief", "answer", "facts", "title", "script", "voice", "preview", "render"];
 // Khusus, voice first (the option "flow"): the story is pasted as text, the voice is made and matched, and only then Claude Code builds the folder to the voice
-const STEPS_CUSTOM_VOICE = ["new", "brief", "answer", "facts", "script", "voice", "build", "preview", "render"];
+const STEPS_CUSTOM_VOICE = ["new", "brief", "answer", "facts", "title", "script", "voice", "build", "preview", "render"];
 const STEP_TITLE = {
-  new: "New video", brief: "Brief", story: "Story", answer: "Answer", facts: "Facts",
+  new: "New video", brief: "Brief", story: "Story", answer: "Answer", facts: "Facts", title: "Title",
   script: "Script", voice: "Voice", build: "Build", preview: "Preview", render: "Render",
 };
 const STEP_TITLE_VOICE_FIRST = { answer: "Story" };
@@ -42,13 +42,15 @@ function activeStepFor(d) {
   if (key === "brief") return "brief";
   if (key === "paste") return "answer";
   if (key === "take" || key === "retake") return custom ? "story" : "answer";
-  if (key === "fix" || key === "facts" || key === "title") return "facts";
+  if (key === "fix" || key === "facts") return "facts";
+  if (key === "title") return "title";
   if (key === "align") return "voice";
   if (key === "blocked") {
     const why = ((d.renderBlock && d.renderBlock.reasons) || (d.gate || []))[0] || "";
     if (/folder/i.test(why)) return isVoiceFirst(d) ? "build" : custom ? "story" : "answer";
     if (/voice|narration/i.test(why)) return "voice";
-    if (/claim|title/i.test(why)) return "facts";
+    if (/claim/i.test(why)) return "facts";
+    if (/title/i.test(why)) return "title";
     return "render";
   }
   return "render";
@@ -126,8 +128,9 @@ function stepSummary(id, d) {
   }
   if (id === "facts") {
     if (!d.story) return "waiting for the story";
-    return `${claims.length ? (open ? `${open} of ${claims.length} claims not checked` : `${claims.length} claims checked`) : "no claims"} · ${d.title ? "title chosen" : "no title chosen"}`;
+    return claims.length ? (open ? `${open} of ${claims.length} claims not checked` : `${claims.length} claims checked`) : "no claims";
   }
+  if (id === "title") return !d.story ? "waiting for the story" : d.title || "no title chosen";
   if (id === "script") return d.story ? (d.options && d.options.voiceTargets || []).map((k) => (typeof VOICE_APP_LABELS !== "undefined" && VOICE_APP_LABELS[k]) || k).join(", ") : "waiting for the story";
   if (id === "voice") {
     if (!v || !v.name) return "no voice yet";
@@ -150,7 +153,8 @@ function stepState(id, d) {
   if (id === "brief") return d.briefAt || d.story ? "done" : "waiting";
   if (id === "build") return !(v && v.aligned) ? "waiting" : d.folder && d.folder.state === "loaded" ? "done" : d.folder && d.folder.state === "changed" ? "stale" : "waiting";
   if (id === "story" || id === "answer") return !d.story ? "waiting" : !isVoiceFirst(d) && d.folder && d.folder.state === "changed" ? "stale" : "done";
-  if (id === "facts") return !d.story ? "waiting" : claimsOpen || !d.title ? "waiting" : "done";
+  if (id === "facts") return !d.story || claimsOpen ? "waiting" : "done";
+  if (id === "title") return d.story && d.title ? "done" : "waiting";
   if (id === "script") return d.story ? "optional" : "waiting";
   if (id === "voice") return v && v.name ? (v.aligned ? "done" : "waiting") : "optional";
   if (id === "preview") return d.preview ? (d.preview.stale ? "stale" : "done") : "optional";

@@ -1,8 +1,8 @@
-/* klipian — the /remotion page, part of ui/js/remotion/page.js (split out, no change of behaviour): steps 7 and 8: the preview and the render.
+/* klipian — the /remotion page, part of ui/js/remotion/page.js (split out, no change of behaviour): steps 8 and 9 (voice first: 9 and 10): the preview and the render.
    A classic script: the names are shared with the other page-*.js files; page.js loads last and starts the page. */
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
-// 7 the preview video
+// 8 the preview video
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 function bodyPreview(d) {
@@ -23,7 +23,7 @@ async function startPreviewVideo() {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
-// 8 render
+// 9 render
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 function jobHTML(job, kind) {
