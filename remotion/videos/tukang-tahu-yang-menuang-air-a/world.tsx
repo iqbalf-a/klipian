@@ -6,7 +6,7 @@
    smell, the pickup, the trays) is a pure function of the voice's seconds `t` (cast.ts). Written new for this topic (B89). */
 import React, { useMemo } from "react";
 import { Dust, Glow, LightPool, Steam, Sway, flickerAt } from "../../src/ricks3/alive.tsx";
-import { House, PHGround } from "../../src/ricks3/stage.tsx";
+import { PHGround } from "../../src/ricks3/stage.tsx";
 import { Bevel, Blob, Extrude, Tube } from "../../src/ricks3/shapes.tsx";
 import { RBox } from "../../src/ricks3/Set.tsx";
 import { painted, rnd } from "../../src/ricks3/core.ts";
@@ -24,7 +24,8 @@ const MILK = "#f4ecd4", WHEY = "#dcc866", CURD = "#fffbf0", SOUR = "#e2cc5e", CL
 const sign = (txt: string, bg: string, fg: string, w = 1024, h = 220, fs = 128) => painted(w, h, (c) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.strokeStyle = fg; c.lineWidth = 14; c.strokeRect(14, 14, w - 28, h - 28); c.fillStyle = fg; c.font = `900 ${fs}px Arial Black, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, w / 2, h / 2 + 6); });
 
 // ---------- the milk in a pot: a disc that turns from milk to yellow whey, and white curd clouds (Blob) that bloom on it as the acid works ---------------------------------
-const CLOUDS = Array.from({ length: 16 }, (_, i) => ({ r: 0.06 + 0.27 * Math.sqrt(rnd(i + 3)), a: rnd(i + 40) * Math.PI * 2, s: 0.07 + 0.07 * rnd(i + 70), on: (i + 0.5) / 16 }));
+// every cloud stays inside the pot's inner wall (0.389 m): its centre within 0.24 m, its half width at most 0.13 m
+const CLOUDS = Array.from({ length: 16 }, (_, i) => ({ r: 0.05 + 0.19 * Math.sqrt(rnd(i + 3)), a: rnd(i + 40) * Math.PI * 2, s: 0.06 + 0.06 * rnd(i + 70), on: (i + 0.5) / 16 }));
 const Milk: React.FC<{ p: Pt; curd: number; scoop?: number; t: number }> = ({ p, curd, scoop = 0, t }) => {
   const y = p[1] + 0.47, left = 1 - scoop;
   return (
@@ -57,20 +58,18 @@ const Stream: React.FC<{ from: Pt; t: number; k: number; color: string; face?: n
 // ---------- the brick stove: a long brick block with two fire mouths (a dark arch with a glowing fire bed), a brick chimney at the back --------------------------------
 const Stove: React.FC<{ t: number }> = ({ t }) => (
   <group>
-    <RBox size={[STOVE.w, STOVE.h, STOVE.d]} pos={[STOVE.x, STOVE.h / 2, STOVE.z]} ph="brick" phRep={[3, 0.6]} color="#e8875a" r={0.02} />
-    <RBox size={[STOVE.w + 0.06, 0.05, STOVE.d + 0.06]} pos={[STOVE.x, STOVE.h + 0.02, STOVE.z]} ph="concrete" phRep={[3, 1]} color="#e9e2d6" r={0.015} />
+    {/* forma dapur: the brick block on a plinth course, two arched fire tunnels with iron frames and sooty backs, holes the pots sit in, a concrete cap, the chimney */}
+    <Forma prop="dapur" pos={[STOVE.x, 0, STOVE.z]} />
     {[POT_S[0], POT_B[0]].map((x, i) => (
       <group key={i} position={[x, 0, STOVE.z + STOVE.d / 2]}>
-        <Extrude outline={[[-0.2, 0], [0.2, 0], [0.2, 0.18], [0.14, 0.27], [0, 0.3], [-0.14, 0.27], [-0.2, 0.18]]} depth={0.02} bevel={0.004} pos={[0, 0.02, -0.005]} color="#1b1414" metal={0} rough={0.9} />
         {/* the fire bed: glowing embers (Blob) and a flicker of light out of the mouth */}
-        {[-0.08, 0.02, 0.1].map((dx, k) => <Blob key={k} size={[0.12, 0.06, 0.08]} lumpy={0.3} seed={k + 3 * i} color="#ff7a2e" metal={0} rough={0.6} pos={[dx, 0.06, 0.03]} />)}
-        <Glow p={[0, 0.14, 0.12]} r={0.32} color="#ff9a3c" t={t + i} flicker strength={0.9} />
+        {[-0.08, 0.02, 0.1].map((dx, k) => <Blob key={k} size={[0.12, 0.06, 0.08]} lumpy={0.3} seed={k + 3 * i} color="#ff7a2e" metal={0} rough={0.6} pos={[dx, 0.04, -0.14]} />)}
+        <Glow p={[0, 0.12, -0.05]} r={0.32} color="#ff9a3c" t={t + i} flicker strength={0.9} />
         {/* the fire lights the floor, the firewood and the men's legs warm (a real light, flickering with the Glow) */}
         <pointLight position={[0, 0.2, 0.4]} color="#ff8a3c" intensity={2.6 * flickerAt(t + i, 0.14 * 3)} distance={3.2} decay={2} />
         <LightPool p={[0, 0.01, 0.55]} r={0.6} color="#ffb060" strength={0.45} t={t + i} flicker stretch={1.4} />
       </group>
     ))}
-    <RBox size={[0.45, 3.8, 0.45]} pos={[1.15, 1.9, STOVE.z - 0.55]} ph="brick" phRep={[0.6, 4]} color="#e07a52" r={0.02} />
   </group>
 );
 
@@ -83,27 +82,29 @@ const Shell: React.FC<{ signTx: ReturnType<typeof sign> }> = ({ signTx }) => (
     <mesh position={[0, -0.035, 3.3]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[90, 3.6]} /><meshStandardMaterial color="#5f636e" roughness={0.9} /></mesh>
     <RBox size={[40, 0.1, 0.22]} pos={[0, 0.0, 1.55]} ph="concrete" phRep={[20, 1]} color="#d9d2c3" />
     {Array.from({ length: 14 }, (_, i) => <mesh key={i} position={[-26 + 4 * i, -0.03, 4.9]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.6, 0.1]} /><meshStandardMaterial color="#fdfbf3" roughness={0.7} /></mesh>)}
-    <RBox size={[10.2, 3.8, 0.25]} pos={[-0.2, 1.9, -2.75]} ph="brick" phRep={[6, 2]} color="#f0946a" r={0.01} />
-    <RBox size={[0.22, 3.8, 4.0]} pos={[-5.2, 1.9, -0.75]} ph="plaster" phRep={[2, 2]} color="#fff1c9" r={0.01} />
-    {[-5.0, 4.8].map((x, i) => <Tube key={i} pts={[[x, 0, -0.55], [x, 4.0, -0.55]]} r={0.07} color="#9a6a3e" {...WOODY} seg={4} />)}
-    {/* a lean-to roof over the back half only, so the high and aerial shots see into the workshop */}
-    <Bevel size={[10.8, 0.08, 2.6]} r={0.02} pos={[-0.2, 4.1, -1.6]} rot={[-0.18, 0, 0]} ph="roof" rep={[6, 2]} color="#e0613a" />
-    <Bevel size={[10.4, 0.12, 0.16]} r={0.02} pos={[-0.2, 3.95, -0.55]} ph="wood" rep={[6, 1]} color="#a87444" />
-    <mesh position={[-2.9, 2.35, -2.6]}><planeGeometry args={[2.4, 0.46]} /><meshStandardMaterial map={signTx} roughness={0.6} /></mesh>
-    <House p={[-4.0, 0, -6.4]} size={[6, 3.6, 3.4]} wall="#a6ecd0" roof="#d4532f" />
-    <House p={[3.6, 0, -6.2]} size={[5.4, 3.3, 3.4]} wall="#ffd1dc" roof="#c8492b" />
-    <House p={[-11, 0, -3]} size={[6, 3.2, 5]} wall="#cfe3ff" roof="#e57a3c" rot={Math.PI / 2} />
-    <House p={[10.6, 0, -2.6]} size={[6, 3.5, 5]} wall="#fff1c9" roof="#e0613a" rot={-Math.PI / 2} />
-    <House p={[-2, 0, -13]} size={[9, 3.4, 5]} wall="#f2d7ff" roof="#c8492b" />
-    <House p={[8, 0, -12.5]} size={[8, 3.2, 5]} wall="#ffe0b8" roof="#e57a3c" />
+    {/* forma: the brick back wall (pilasters, a plinth, a ring beam, two rows of roster breeze blocks), the plastered side wall with a barred window,
+        two timber posts on stone footings, a lean-to roof over the back half only (tiles in laps on rafters and purlins, a fascia, the front beam) so the
+        high and aerial shots see into the workshop, the sign board */}
+    <Forma prop="dinding" pos={[-0.2, 0, -2.75]} />
+    <Forma prop="sisi" pos={[-5.2, 0, -0.75]} />
+    {[-5.0, 4.8].map((x, i) => <Forma key={i} prop="tiang" pos={[x, 0, -0.55]} />)}
+    <Forma prop="atap" pos={[-0.2, 0, -1.6]} />
+    <Forma prop="papan" pos={[-2.9, 2.35, -2.61]} />
+    <mesh position={[-2.9, 2.35, -2.592]}><planeGeometry args={[2.4, 0.46]} /><meshStandardMaterial map={signTx} roughness={0.6} /></mesh>
+    {/* forma houses all round (B100): plinth, framed windows with sills and mullions, a panelled door, a ring beam, eaves, a hip roof of tiles */}
+    <Forma prop="rumahA" pos={[-4.0, 0, -6.4]} tint={{ wall: "#a6ecd0", roof: "#d4532f" }} />
+    <Forma prop="rumahA" pos={[3.6, 0, -6.2]} scale={[0.9, 0.917, 1]} tint={{ wall: "#ffd1dc", roof: "#c8492b" }} />
+    <Forma prop="rumahC" pos={[-11, 0, -3]} rot={[0, Math.PI / 2, 0]} tint={{ wall: "#cfe3ff", roof: "#e57a3c" }} />
+    <Forma prop="rumahC" pos={[10.6, 0, -2.6]} rot={[0, -Math.PI / 2, 0]} scale={[1, 1.094, 1]} tint={{ wall: "#fff1c9", roof: "#e0613a" }} />
+    <Forma prop="rumahD" pos={[-2, 0, -13]} tint={{ wall: "#f2d7ff", roof: "#c8492b" }} />
+    <Forma prop="rumahD" pos={[8, 0, -12.5]} scale={[0.889, 0.941, 1]} tint={{ wall: "#ffe0b8", roof: "#e57a3c" }} />
   </group>
 );
 
 // ---------- the press table (Bevel top, Tube legs) with two forma tofu molds under cloth and a stone; a strainer cloth hung to dry that sways -------------------------
 const Press: React.FC<{ t: number; full: number }> = ({ t, full }) => (
   <group position={[PRESS.x, 0, PRESS.z]}>
-    <Bevel size={[1.5, 0.07, 0.8]} r={0.015} pos={[0, 0.78, 0]} ph="planks" rep={[3, 1]} color="#d99a58" {...WOODY} />
-    {[[-0.68, -0.33], [0.68, -0.33], [-0.68, 0.33], [0.68, 0.33]].map(([x, z], i) => <Tube key={i} pts={[[x, 0, z], [x, 0.75, z]]} r={0.035} color="#8a5a2b" {...WOODY} seg={4} />)}
+    <Forma prop="meja" />   {/* forma: a plank top with a drain rim open at the front, an apron, chamfered legs, a low shelf */}
     <Forma prop="cetak" pos={[-0.36, 0.84, 0]} scale={[1, 1 + 0.25 * full, 1]} />
     <Forma prop="cetak" pos={[0.36, 0.84, 0]} only={["wood", "slat", "cloth"]} />
     <Sway t={t} amp={3} period={3} p={[0, 1.95, -0.45]}>
@@ -122,8 +123,7 @@ const Tray: React.FC<{ p: Pt; rot?: number }> = ({ p, rot = 0 }) => (
 );
 const Rack: React.FC<{ n: number }> = ({ n }) => (
   <group position={[RACK.x, 0, RACK.z]}>
-    {[0.35, 0.8, 1.25].map((y, i) => <Bevel key={i} size={[0.85, 0.04, 0.6]} r={0.01} pos={[0, y, 0]} ph="planks" rep={[2, 1]} color="#c98a44" {...WOODY} />)}
-    {[[-0.4, -0.27], [0.4, -0.27], [-0.4, 0.27], [0.4, 0.27]].map(([x, z], i) => <Tube key={i} pts={[[x, 0, z], [x, 1.4, z]]} r={0.025} color="#8a5a2b" {...WOODY} seg={4} />)}
+    <Forma prop="rak" />   {/* forma: three slatted shelves on bearers, chamfered posts, an X brace at the back, skids */}
     {Array.from({ length: n }, (_, i) => <Tray key={i} p={[0, 0.37 + 0.45 * (i % 3), i < 3 ? -0.0 : 0.0]} />).slice(0, Math.min(n, 3))}
     {n > 3 && Array.from({ length: n - 3 }, (_, i) => <Tray key={"f" + i} p={[0, 0.06 + 0.07 * i, 0.55]} />)}
   </group>

@@ -20,17 +20,17 @@ type Mat = {
 /** the material of each kind of part (literal colours are allowed in a ricks video's own files, DESIGN 13 g2); `rough` scales the map's roughness */
 export const MAT: Record<string, Mat> = {
   "vat__steel": { color: "#e4e9ef", metal: 0.92, fin: "brushed", rep: [3, 3], env: 2.6 }, "vat__band": { color: "#a9b2bc", metal: 0.92, fin: "brushed", rep: [4, 4], env: 2.4 },
-  "vat__handle": { color: "#c3cbd4", metal: 0.92, fin: "brushed", rep: [6, 6], env: 2.4 },
+  "vat__handle": { color: "#c3cbd4", metal: 0.92, fin: "brushed", rep: [6, 6], env: 2.4 }, "vat__rivet": { color: "#cfd6de", metal: 0.95, fin: "chrome", rep: [8, 8], env: 2.6 },
   "ember__plastic": { color: "#34b868", fin: "plastic", rep: [2, 2], clear: 0.35 }, "ember__rib": { color: "#2b9f58", fin: "plastic", rep: [2, 2], clear: 0.35 },
-  "ember__wire": { color: "#a3aeb8", metal: 0.9, fin: "brushed", rep: [8, 8], env: 2.4 },
+  "ember__wire": { color: "#a3aeb8", metal: 0.9, fin: "brushed", rep: [8, 8], env: 2.4 }, "ember__grip": { color: "#2e3138", fin: "plastic", rep: [6, 6], clear: 0.3 },
   "gayung__plastic": { color: "#ff6a9a", fin: "plastic", rep: [3, 3], clear: 0.45 }, "gayung__grip": { color: "#ff6a9a", fin: "plastic", rep: [3, 3], clear: 0.45 },
   "keran__chrome": { color: "#eef2f6", metal: 1, fin: "chrome", rep: [4, 4], env: 3 }, "keran__lever": { color: "#e8453c", fin: "plastic", rep: [4, 4], clear: 0.6 },
   "cetak__wood": { color: "#e6ae6c", rough: 0.85, ph: "wood", rep: [2, 2] }, "cetak__slat": { color: "#cc8c46", rough: 0.9, ph: "wood", rep: [2, 1] },
   "cetak__lid": { color: "#ecb87a", rough: 0.85, ph: "wood", rep: [2, 2] },
   "cetak__cloth": { color: "#fdfaf2", ph: "fabric", rep: [3, 3], sheen: "#ffffff" }, "cetak__stone": { color: "#a39d93", ph: "concrete", rep: [1, 1] },
-  "drum__blue": { color: "#2370de", fin: "plastic", rep: [2, 2], clear: 0.5 }, "drum__cap": { color: "#f4f6f8", fin: "plastic", rep: [3, 3], clear: 0.5 },
+  "drum__blue": { color: "#2370de", fin: "plastic", rep: [2, 2], clear: 0.5 }, "drum__cap": { color: "#2370de", fin: "plastic", rep: [3, 3], clear: 0.5 },
   "kayu__log": { color: "#b57c48", ph: "wood", rep: [3, 1] },
-  "lampu__enamel": { color: "#2a9c68", metal: 0.1, fin: "enamel", rep: [4, 4], clear: 1, inner: "#fbf8ef" }, "lampu__cord": { color: "#26262e", fin: "cord", rep: [6, 6] },
+  "lampu__enamel": { color: "#2a9c68", metal: 0.1, fin: "enamel", rep: [4, 4], clear: 1 }, "lampu__white": { color: "#fbf8ef", fin: "enamel", rep: [4, 4], clear: 1 }, "lampu__socket": { color: "#1e1e24", fin: "plastic", rep: [8, 8], clear: 0.4 }, "lampu__cord": { color: "#26262e", fin: "cord", rep: [6, 6] },
   "lampu__bulb": { color: "#fff4c8", emissive: "#ffe9a0" },
   "nampan__wood": { color: "#f2c084", rough: 0.85, ph: "wood", rep: [3, 2] },
   "giling__frame": { color: "#3a5878", metal: 0.4, fin: "paint", rep: [3, 3], clear: 0.7 }, "giling__steel": { color: "#d3d9df", metal: 0.92, fin: "brushed", rep: [3, 3], env: 2.6 },
@@ -39,11 +39,31 @@ export const MAT: Record<string, Mat> = {
   "mobil__glass": { color: "#bfe6fa", metal: 0.1, rough: 0.05, opacity: 0.6, clear: 1, env: 2 },
   "mobil__frame": { color: "#2a2d36", metal: 0.5, fin: "paint", rep: [3, 3], clear: 0.4 }, "mobil__tyre": { color: "#2a2c32", fin: "rubber", rep: [3, 3] },
   "mobil__hub": { color: "#d3d9df", metal: 0.92, fin: "brushed", rep: [6, 6], env: 2.6 }, "mobil__chrome": { color: "#eef2f6", metal: 1, fin: "chrome", rep: [3, 3], env: 3 },
-  "mobil__lamp": { color: "#fff6d0", emissive: "#fff0b0" },
+  "mobil__lamp": { color: "#fff6d0", emissive: "#fff0b0" }, "mobil__tail": { color: "#d8322c", fin: "plastic", rep: [6, 6], clear: 1 },
+  "kayu__end": { color: "#e8b47c", ph: "wood", rep: [9, 9] }, "nampan__nail": { color: "#9aa4ad", metal: 0.9, fin: "brushed", rep: [8, 8], env: 2 },
+  "giling__bolt": { color: "#c9d0d8", metal: 0.9, fin: "chrome", rep: [8, 8], env: 2.4 },
+  // the workshop and the houses (ian 2026-12-05: "lanjut ke tembok dan objek besar lainnya juga"): rep is repeats per metre (a brick course about 8 cm)
+  "dapur__brick": { color: "#e8875a", ph: "brick", rep: [0.9, 1.3] }, "dapur__cap": { color: "#e9e2d6", ph: "concrete", rep: [1, 1] },
+  "dapur__soot": { color: "#1b1414", rough: 0.95 }, "dapur__iron": { color: "#34363d", metal: 0.7, fin: "paint", rep: [4, 4] },
+  "dinding__brick": { color: "#f0946a", ph: "brick", rep: [0.9, 1.3] }, "dinding__trim": { color: "#ece6da", ph: "concrete", rep: [1, 1] },
+  "dinding__roster": { color: "#f4efe6", ph: "concrete", rep: [2, 2] },
+  "sisi__plaster": { color: "#fff1c9", ph: "plaster", rep: [0.5, 0.5] }, "sisi__trim": { color: "#ece6da", ph: "concrete", rep: [1, 1] },
+  "sisi__frame": { color: "#a87444", ph: "wood", rep: [2, 2] }, "sisi__bar": { color: "#2a2d36", metal: 0.6, fin: "paint", rep: [6, 6] },
+  "tiang__wood": { color: "#9a6a3e", ph: "wood", rep: [2, 1] }, "tiang__stone": { color: "#a39d93", ph: "concrete", rep: [2, 2] },
+  "atap__tile": { color: "#e0613a", ph: "roof", rep: [0.55, 0.77] }, "atap__rafter": { color: "#a87444", ph: "wood", rep: [2, 2] },
+  "rak__wood": { color: "#c98a44", ph: "wood", rep: [2, 2] }, "rak__post": { color: "#8a5a2b", ph: "wood", rep: [2, 2] },
+  "meja__wood": { color: "#d99a58", ph: "wood", rep: [2, 2] }, "meja__leg": { color: "#8a5a2b", ph: "wood", rep: [2, 2] },
+  "papan__wood": { color: "#7a5232", ph: "wood", rep: [2, 2] }, "papan__hook": { color: "#9aa4ad", metal: 0.9, fin: "brushed", rep: [8, 8], env: 2 },
 };
+for (const h of ["rumahA", "rumahC", "rumahD"]) Object.assign(MAT, {   // the houses round the workshop: the wall and roof colours come from each one's tint
+  [`${h}__wall`]: { color: "#f6d7a7", ph: "plaster", rep: [0.4, 0.4] }, [`${h}__trim`]: { color: "#fdfbf3", fin: "paint", rep: [2, 2], clear: 0.3 },
+  [`${h}__glass`]: { color: "#2a3b55", metal: 0.4, rough: 0.12, clear: 1, env: 2 }, [`${h}__door`]: { color: "#b9764a", ph: "wood", rep: [2, 2] },
+  [`${h}__roof`]: { color: "#e0613a", ph: "roof", rep: [0.6, 0.6] },
+});
 /** props that stand on something get a contact shadow and the occlusion near their foot (the hanging lamp, the wall tap and the dipper in a hand do not) */
-const STANDS = new Set(["vat", "ember", "cetak", "drum", "kayu", "giling", "mobil", "nampan"]);
-const NO_BLOB = new Set(["nampan", "vat"]);   // stacked trays and pots sunk in the stove: occlusion only, no blob
+const STANDS = new Set(["vat", "ember", "cetak", "drum", "kayu", "giling", "mobil", "nampan", "dapur", "dinding", "sisi", "tiang", "rak", "meja", "rumahA", "rumahC", "rumahD"]);
+// stacked trays, pots sunk in the stove, walls and houses: occlusion only, no blob
+const NO_BLOB = new Set(["nampan", "vat", "dapur", "dinding", "sisi", "tiang", "rumahA", "rumahC", "rumahD"]);
 
 const bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer;
 const Q = 65535;
@@ -77,7 +97,7 @@ export function formaGeo(name: string): THREE.BufferGeometry {
   const shade = new Float32Array(nv);
   for (let v = 0; v < nv; v++) {
     const c = cnt[v] ? acc[v] / cnt[v] : 0, cav = Math.min(1.12, Math.max(0.5, 1 - 1.1 * Math.max(0, c) + 0.3 * Math.max(0, -c)));
-    const ground = foot ? 0.68 + 0.32 * smooth(0, Math.max(0.12, 0.3 * hgt), pos[3 * v + 1] - box.min[1]) : 1;
+    const ground = foot ? 0.68 + 0.32 * smooth(0, Math.min(0.35, Math.max(0.12, 0.3 * hgt)), pos[3 * v + 1] - box.min[1]) : 1;   // a wall darkens only its foot
     shade[v] = cav * ground;
   }
   const g = toCreasedNormals(g0, (34 * Math.PI) / 180);   // un-indexed: its vertex k is the old vertex idx[k]
@@ -118,7 +138,7 @@ const PartMesh: React.FC<{ name: string; tint?: string }> = ({ name, tint }) => 
     : <meshStandardMaterial {...common} color={c} side={side} />;
   return m.inner
     ? <><mesh geometry={geo} castShadow receiveShadow>{mat(THREE.FrontSide)}</mesh><mesh geometry={geo} receiveShadow>{mat(THREE.BackSide, m.inner)}</mesh></>
-    : <mesh geometry={geo} castShadow={!m.opacity} receiveShadow>{mat(THREE.DoubleSide)}</mesh>;
+    : <mesh geometry={geo} castShadow={!m.opacity} receiveShadow>{mat(THREE.FrontSide)}</mesh>;   // forma parts are closed: front faces only, so a camera inside a house or wall sees through it as the kit's boxes do
 };
 
 /** the soft shadow on the ground under a standing prop */

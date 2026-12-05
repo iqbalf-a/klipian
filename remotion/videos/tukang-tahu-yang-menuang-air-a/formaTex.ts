@@ -10,7 +10,7 @@ export type Finish = (typeof FINISHES)[number];
 type Px = { c: number; h: number; r: number };   // brightness 0..1 (times the tint), height 0..1, roughness 0..1
 
 const F: Record<Finish, (u: number, v: number) => Px> = {
-  brushed: (u, v) => { const s = fbm(u, v, 2, 512, 3, 2), b = fbm(u, v, 3, 3, 5, 3); return { c: 0.94 + 0.04 * s + 0.03 * b, h: 0.3 * s, r: 0.2 + 0.08 * s + 0.08 * b }; },
+  brushed: (u, v) => { const s = fbm(u, v, 2, 512, 3, 2), b = fbm(u, v, 3, 3, 5, 3), sc = Math.max(0, fbm(u + 0.3 * v, v, 3, 700, 9, 2) - 0.72) * 3; return { c: 0.94 + 0.04 * s + 0.03 * b + 0.03 * sc, h: 0.3 * s, r: 0.2 + 0.08 * s + 0.08 * b + 0.12 * sc }; },   // sc: a few fine hairline scratches, seen only in the roughness
   chrome: (u, v) => { const b = fbm(u, v, 3, 3, 11, 4); return { c: 0.97 + 0.03 * b, h: 0.02 * b, r: 0.05 + 0.08 * b }; },
   plastic: (u, v) => { const g = fbm(u, v, 64, 64, 17, 2), b = fbm(u, v, 4, 4, 19, 3); return { c: 0.94 + 0.04 * b + 0.02 * g, h: 0.18 * g, r: 0.32 + 0.12 * b }; },
   rubber: (u, v) => {
