@@ -1,4 +1,4 @@
-/* Tukang tahu dan air asam: this video's own world. A home tofu workshop before dawn: a brick wood-fired stove with two steel pots of hot soy milk sunk in it (Sarmin's
+/* Tukang tahu dan air asam: this video's own world. A home tofu workshop before dawn: a brick wood-fired stove with two steel pots of hot soy milk sunk in it (Karyo's
    on the left, Bayu's on the right), fire glowing in the stove mouths, firewood in front; a green bucket of yesterday's sour whey with a pink dipper; Bayu's tap on the post
    and his bucket of clear water; a press table with wooden tofu molds under cloth and a stone; a rack of trays of tofu; a soybean grinder and blue soaking drums; two
    enamel lamps; the front lane where the blue market pickup drives in; houses all round (B100). The props are MODELLED WITH THE FORMA MCP (forma.ts, formaMesh.tsx:
@@ -40,7 +40,7 @@ const Milk: React.FC<{ p: Pt; curd: number; scoop?: number; t: number }> = ({ p,
 
 // ---------- the dipper (forma gayung) with what it carries, and the stream it pours: an arc of drops from its lip into the pot ----------------------------------------
 const Dipper: React.FC<{ p: Pt; tip: number; fill?: string; curd?: boolean; face?: number }> = ({ p, tip, fill, curd, face = 1 }) => (
-  // p is the hand on the grip's end; face 1 = the cup on the hand's +x side (Sarmin), -1 = on its -x side (Bayu); tip 0..1 rolls the cup about the handle
+  // p is the hand on the grip's end; face 1 = the cup on the hand's +x side (Karyo), -1 = on its -x side (Bayu); tip 0..1 rolls the cup about the handle
   <group position={p} rotation={[0, face > 0 ? Math.PI : 0, 0]}>
     <group rotation={[(face > 0 ? -1 : 1) * tip * 1.5, 0, 0]}>   {/* the wrist rolls about the handle: the cup's mouth tips toward the camera side */}
       <group position={[-0.38, -0.24, 0]}>
@@ -130,7 +130,7 @@ const Rack: React.FC<{ n: number }> = ({ n }) => (
 );
 
 export const World: React.FC<{ t: number }> = ({ t }) => {
-  const signTx = useMemo(() => sign("TAHU SARMIN", "#2f9b6a", "#fff3d6"), []);
+  const signTx = useMemo(() => sign("TAHU KARYO", "#2f9b6a", "#fff3d6"), []);
   const newDay = t >= T.besok;
   const ds = dipAt(t, POURS_S), db = dipAt(t, POURS_B);
   const lifting = t >= T.rahasia - 0.2 && t < T.protein;
@@ -149,9 +149,9 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
       <Steam p={[POT_S[0], RIM, POT_S[2]]} t={t} n={7} h={1.0} w={0.22} />
       <Steam p={[POT_B[0], RIM, POT_B[2]]} t={t + 1.3} n={7} h={1.0} w={0.22} />
       <Steam p={[1.15, 3.85, STOVE.z - 0.55]} t={t + 0.5} n={6} h={1.6} w={0.35} color="#f2f2f2" />
-      {/* the sour smell drifting from Sarmin's pot out to the lane (Dapur bau kecut sampai ke jalan) */}
+      {/* the sour smell drifting from Karyo's pot out to the lane (Dapur bau kecut sampai ke jalan) */}
       {smell > 0.02 && [0, 1, 2, 3, 4].map((i) => <Steam key={i} p={[POT_S[0] - 0.4 * i, 1.1 + 0.05 * i, POT_S[2] + 0.95 * i]} t={t + i * 0.4} n={5} h={0.5} w={0.3 + 0.05 * i} color={lerpHex("#ffffff", "#e8e06a", smell)} />)}
-      {/* Sarmin's bucket of sour whey and his dipper; on the reveal he lifts a dipper of curd */}
+      {/* Karyo's bucket of sour whey and his dipper; on the reveal he lifts a dipper of curd */}
       <Forma prop="ember" pos={EMBER} />
       <mesh position={[EMBER[0], 0.3, EMBER[2]]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.16, 28]} /><meshStandardMaterial color={SOUR} roughness={0.1} transparent opacity={0.92} /></mesh>
       {lifting ? <Dipper p={LIFT(t)} tip={0} curd />

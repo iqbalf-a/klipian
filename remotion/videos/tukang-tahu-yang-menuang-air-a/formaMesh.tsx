@@ -84,7 +84,12 @@ export function formaGeo(name: string): THREE.BufferGeometry {
   const f = FORMA[name]; if (!f) throw new Error(`forma part ${name} is not in forma.ts`);
   const q = new Uint16Array(bytes(f.p)), pos = new Float32Array(q.length);
   for (let i = 0; i < q.length; i++) pos[i] = f.o[i % 3] + q[i] * f.s[i % 3];
-  const idx = new Uint16Array(bytes(f.i)), g0 = new THREE.BufferGeometry();
+  const all = new Uint16Array(bytes(f.i)), keep: number[] = [];
+  for (let t = 0; t < all.length; t += 3) {   // drop zero-area triangles (forma booleans leave some): their NaN normal, once a pixel hits one, spreads through bloom and DOF and blanks the frame
+    const [a, b, c] = [all[t], all[t + 1], all[t + 2]].map((k) => new THREE.Vector3(pos[3 * k], pos[3 * k + 1], pos[3 * k + 2]));
+    if (b.clone().sub(a).cross(c.clone().sub(a)).lengthSq() > 1e-14) keep.push(all[t], all[t + 1], all[t + 2]);
+  }
+  const idx = new Uint16Array(keep), g0 = new THREE.BufferGeometry();
   g0.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g0.setIndex(new THREE.BufferAttribute(idx, 1)); g0.computeVertexNormals();
   // cavity: the mean cosine between a vertex's normal and the edges to its neighbours (> 0 a fold, < 0 an edge)
   const nv = pos.length / 3, nrm = g0.getAttribute("normal").array as Float32Array, acc = new Float32Array(nv), cnt = new Uint16Array(nv);
