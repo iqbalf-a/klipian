@@ -15,3 +15,20 @@ Why: in the public views of the first 12 Shorts (2026-11-24 to 12-04), only thre
 5. **Title:** "[Penjual/Tukang/... X] yang [odd action] [thing]".
 
 Re-check these rules against the channel's views after the next 5 videos made with them; they rest on 12 videos.
+
+## The measure: Stayed to watch at least 75 % (YouTube Studio, 2026-12-05)
+
+Studio's "Stayed to watch" (the share of feed viewers who did not swipe away in the first second or two) splits the channel in two with nothing in between, so the opening decides the reach:
+
+| Video | Views | Length | Avg % viewed | Stayed to watch | Subs |
+|---|---:|---:|---:|---:|---:|
+| Es puter + garam | 13,166 | 0:56 | 94 % | **75.0 %** | 10 |
+| Es balok + serbuk gergaji | 7,373 | 0:54 | 97 % | **78.7 %** | 5 |
+| 36 telur | 7,085 | 1:35 | 82 % | **78.3 %** | 6 |
+| the other 8 (Dimas, teknisi TV, lab, SPBU, nasi, payung, kucing, salaman) | 1,366 to 3,242 | 0:53 to 1:34 | 37 to 84 % | 56.0 to 66.8 % | 0 to 4 |
+
+(Lifetime to 2026-12-03: 44.6k views, 39 subscribers, 98 % new viewers.)
+
+6. **Target:** Stayed to watch at least **75 %**. Check it in Studio 48 hours after upload (Advanced mode, Content, metric "Stayed to watch"). Under 65 % means the opening failed (rule 1 or 2): change the topic shape or the first sentence and frame next time, not the look or the voice.
+7. **Length only hurts a weak topic:** the 36-telur video kept 82 % at 1:35, but kucing (1:25) and salaman (1:34) kept only 37 % and 43 %. Stay at 50 to 60 s (rule 4) unless the topic already passes rule 1.
+8. **Subscribers follow reach:** the longer story videos earned about 3 subscribers per 1,000 views against 0.8 for es puter, but they were not pushed, so the total stays small. Do not add a "subscribe" ask to fix this; fix the opening first.
