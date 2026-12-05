@@ -1,0 +1,317 @@
+{
+ "bible": 1,
+ "question": "Kenapa Bu Rina melarang anak-anaknya menahan bersin?",
+ "titles": [
+  "Bu Rina Melarang Anaknya Menahan Bersin, Ternyata Ini Alasannya",
+  "Bersin Ditahan Diam-Diam, Lehernya Bunyi Pletak",
+  "Yoga Bilang Itu Mitos, Dokter Pernah Mencatatnya"
+ ],
+ "duration": 149,
+ "look": "2d",
+ "theme": "peach",
+ "stage": "steps",
+ "captions": true,
+ "music": {
+  "track": "bed-sparkle"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 4,
+   "narration": "Bu Rina melarang anak-anaknya menahan bersin.",
+   "text": "Dilarang tahan bersin!",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Dilarang tahan bersin!",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "sting",
+   "kind": "sting",
+   "dur": 1,
+   "narration": "Intip yuk!",
+   "text": "Intip yuk!",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Intip yuk!",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "kulkas",
+   "kind": "normal",
+   "dur": 11,
+   "narration": "Di rumahnya di ujung gang, aturan itu ditempel di pintu kulkas, di sebelah jadwal piket. Mau bersin? Bersin saja, tutup pakai siku.",
+   "text": "Aturan di pintu kulkas",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Aturan di pintu kulkas",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "yoga",
+   "kind": "normal",
+   "dur": 13,
+   "narration": "Yoga, anak sulungnya yang kelas sebelas, menganggap aturan itu kuno. Yoga bilang, \"Bu, itu cuma mitos zaman dulu!\" Dia malah bangga bisa bersin tanpa suara.",
+   "text": "Kata Yoga: cuma mitos",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kata Yoga: cuma mitos",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "diam",
+   "kind": "normal",
+   "dur": 11,
+   "narration": "Di kelas, di masjid, di depan gebetan, caranya selalu sama. Hidung dicubit, mulut dikatup rapat, bersinnya ditelan diam-diam. Teman-temannya sampai kagum.",
+   "text": "Hidung dicubit, mulut dikatup",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Hidung dicubit, mulut dikatup",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tanda",
+   "kind": "normal",
+   "dur": 10,
+   "narration": "Tapi tiap kali begitu, ada yang aneh. Telinganya berdenging sebentar, matanya berair, dan lehernya terasa seperti ditekan dari dalam.",
+   "text": "Telinga berdenging, leher tertekan",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Telinga berdenging, leher tertekan",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tantang",
+   "kind": "normal",
+   "dur": 11,
+   "narration": "Bu Rina cuma menggeleng. Bu Rina bilang, \"Bersin itu harus keluar, Ga.\" Yoga menantang balik: seminggu penuh dia akan menahan semua bersinnya.",
+   "text": "Tantangan seminggu",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Tantangan seminggu",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tasya",
+   "kind": "normal",
+   "dur": 14,
+   "narration": "Lebih gawat lagi, Tasya, adiknya yang kelas lima, mulai ikut-ikutan mencubit hidung tiap mau bersin. Tasya bilang, \"Kak Yoga aja bisa, aku juga!\" Bu Rina makin khawatir.",
+   "text": "Tasya ikut-ikutan",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Tasya ikut-ikutan",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "upacara",
+   "kind": "normal",
+   "dur": 11,
+   "narration": "Senin pagi, upacara bendera. Debu lapangan beterbangan, hidung Yoga gatal luar biasa, tepat saat kepala sekolah mulai berpidato di depan barisan.",
+   "text": "Senin, upacara bendera",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Senin, upacara bendera",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tahan",
+   "kind": "normal",
+   "dur": 11,
+   "narration": "Yoga mencubit hidung, mengatup mulut, dan menahan bersin sekuat tenaga. Ada bunyi pletak kecil di lehernya. Suaranya serak sampai jam istirahat.",
+   "text": "Pletak di leher",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Pletak di leher",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "hp",
+   "kind": "normal",
+   "dur": 10,
+   "narration": "Di ruang UKS, Yoga mencari di HP-nya. Ternyata dokter pernah mencatat kejadian sungguhan, dan yang itu jauh lebih parah.",
+   "text": "Dokter pernah mencatat",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Dokter pernah mencatat",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "fakta",
+   "kind": "result",
+   "dur": 14,
+   "narration": "Seorang pria tiga puluh empat tahun menahan bersin yang kuat dengan mencubit hidung dan menutup mulut. Bagian belakang tenggorokannya robek. Menelan jadi sangat sakit, suaranya hampir hilang.",
+   "text": "Tenggorokan robek",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Tenggorokan robek",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "rawat",
+   "kind": "normal",
+   "dur": 11,
+   "narration": "Dia dirawat tujuh hari, makan lewat selang. Dokternya menulis, menahan bersin dengan menutup hidung dan mulut itu berbahaya. Kejadiannya jarang, tapi nyata.",
+   "text": "Tujuh hari di rumah sakit",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Tujuh hari di rumah sakit",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "siku",
+   "kind": "normal",
+   "dur": 15,
+   "narration": "Senin berikutnya, debu lapangan datang lagi. Yoga menunduk, menutup mulut dengan sikunya, dan bersin keras-keras. Di rumah, Tasya ikut bersin ke siku, dan Bu Rina tersenyum ke pintu kulkas.",
+   "text": "Bersin ke siku",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Bersin ke siku",
+      "fs": 64
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 2,
+   "narration": "",
+   "text": "",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Seorang pria 34 tahun merobek bagian belakang tenggorokannya saat menahan bersin kuat dengan mencubit hidung dan menutup mulut; ia sangat sakit saat menelan dan suaranya hampir hilang (BMJ Case Reports, 2018).",
+   "beats": [
+    "hp",
+    "fakta"
+   ],
+   "sources": [
+    "https://www.eurekalert.org/news-releases/702031"
+   ]
+  },
+  {
+   "text": "Pria itu dirawat, diberi makan lewat selang dan antibiotik infus, lalu pulang setelah tujuh hari; dokternya menulis bahwa menahan bersin dengan menutup lubang hidung dan mulut adalah manuver berbahaya, dan robekan tenggorokan spontan seperti ini jarang terjadi.",
+   "beats": [
+    "rawat"
+   ],
+   "sources": [
+    "https://www.eurekalert.org/news-releases/702031"
+   ]
+  }
+ ],
+ "post": {
+  "description": "Dongeng rumah: Bu Rina melarang anak-anaknya menahan bersin, Yoga menganggapnya mitos. Faktanya nyata: dokter pernah mencatat pria 34 tahun yang tenggorokannya robek karena menahan bersin dengan mencubit hidung dan menutup mulut. Kejadiannya jarang. Ceritanya karangan, faktanya bersumber.",
+  "hashtags": [
+   "#menahanbersin",
+   "#bersin",
+   "#tubuhmanusia",
+   "#faktaseru",
+   "#intipyuk",
+   "#shorts"
+  ]
+ },
+ "thumb": "Bersin ditahan, *leher* bunyi pletak?",
+ "needs": []
+}
