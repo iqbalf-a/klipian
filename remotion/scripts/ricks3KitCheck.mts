@@ -17,6 +17,12 @@ const foot = (t: number) => { const a = w.actors(t)[0], l = a.pose.leg!, st = l[
 let worst = 0; for (let t = 0.3; t < 2.7; t += 1 / 30) { const p = foot(t), q = foot(t + 1 / 30); if (p.id === q.id) worst = Math.max(worst, Math.abs(q.x - p.x)); }
 assert.ok(worst < 0.012, `a planted foot slides ${worst.toFixed(3)} m in one frame`);
 assert.throws(() => makeCast([m], { a: [{ t: 0, walk: [-3, 1], dur: 2 }] }), /B64/);
+// B107: a walk through a solid or through another person throws; a walk around it does not
+const bench = [{ id: "bench", x: [1, 2] as [number, number], z: [0.8, 1.2] as [number, number] }];
+assert.throws(() => makeCast([m], { a: [{ t: 0, walk: [0, 1], dur: 3 }] }, bench), /B107: a walks through bench/);
+assert.doesNotThrow(() => makeCast([m], { a: [{ t: 0, walk: [3, 2], dur: 1.5 }, { t: 1.5, walk: [0, 2], dur: 3 }] }, bench));
+assert.throws(() => makeCast([m, { name: "b", person: KID, at: [1.5, 1] }], { a: [{ t: 0, walk: [0, 1], dur: 3 }] }, []), /B107: a and b overlap/);
+assert.doesNotThrow(() => makeCast([m], { a: [{ t: 0, walk: [0, 1], dur: 3 }] }));   // no solids given: a video made before B107, not checked
 const g = captionGroups([{ w: "Ani", a: 0, b: 0.3 }, { w: "lari", a: 0.3, b: 0.6 }, { w: "ke", a: 0.6, b: 0.8 }, { w: "pasar.", a: 0.8, b: 1.2 }, { w: "Lalu", a: 1.9, b: 2.1 }]);
 assert.deepEqual(g.map((x) => x.text), ["Ani", "lari", "ke", "pasar", "Lalu"]); assert.equal(captionAt(g, 0.1), "Ani"); assert.equal(captionAt(g, 0.3), "lari"); assert.equal(captionAt(g, 1.0), "pasar"); assert.equal(captionAt(g, 1.6), "", "a sentence end clears 0.25 s after the word");
 const cam = (x: number) => ({ pos: V(x, 1, 5), look: V(x, 1, 0) });

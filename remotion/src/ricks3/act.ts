@@ -40,6 +40,10 @@ export type Actor = { key: string; person: Person; W: number; x: number; y: numb
 
 /** the walk cycle cannot keep up above this (B64): a longer walk needs more seconds, never a faster walk */
 export const WALK_MAX = 1.1;
+/** B107: the footprint on the ground (metres, x from..to, z from..to) of a thing nobody may stand in or walk through: a bench, a post, a bucket, a vehicle, a wall */
+export type Solid = { id: string; x: [number, number]; z: [number, number] };
+/** B107: a body on the ground is a circle of this many head widths W (the torso's half width; the billboard sweeps it as the camera turns) */
+export const BODY_R = 0.45;
 const REST: Record<Stance, [number, number, boolean]> = { rest: [0.14, 0.98, false], chest: [0.42, 0.66, false], listen: [0.38, 0.62, false], hip: [0.3, 0.74, true] };
 const stanceArm = (s: Stance) => armTo(...REST[s]);
 const sgn = (v: number) => clamp(v / 0.3, -1, 1);
@@ -56,7 +60,7 @@ function segsOf(m: Member, beats: Beat[]): Seg[] {
   return out;
 }
 
-export function makeCast(members: Member[], tracks: Record<string, Beat[]>) {
+export function makeCast(members: Member[], tracks: Record<string, Beat[]>, solids?: Solid[]) {
   // glance = two attend beats; everything sorted by time
   const prepared: Record<string, Beat[]> = {};
   for (const m of members) {
@@ -79,6 +83,19 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>) {
       x = s.from[0]; z = s.from[1]; break;
     }
     return { x, z, walk, lastEnd };
+  }
+  // B107 (a video passes its solids; the videos made before B107 pass none and are not checked): every frame from 0 to 1 s after the last walk, nobody stands in or walks through a solid, and no two people share a spot (0.8 of their two radii)
+  const rOf = (m: Member) => BODY_R * (m.W ?? 0.5), tEnd = Math.max(1, ...Object.values(segs).flat().map((s) => s.t1 + 1)), xz = (v: number[]) => `[${v.map((k) => k.toFixed(2)).join(", ")}]`;
+  if (solids) for (let f = 0; f <= tEnd * 30; f++) {
+    const t = f / 30, ps = members.map((m) => ({ m, p: place(m.name, t), r: rOf(m) }));
+    for (const { m, p, r } of ps) for (const s of solids) {
+      const dx = Math.max(s.x[0] - p.x, 0, p.x - s.x[1]), dz = Math.max(s.z[0] - p.z, 0, p.z - s.z[1]);
+      if (Math.hypot(dx, dz) < r) throw new Error(`B107: ${m.name} ${p.walk ? "walks through" : "stands in"} ${s.id} at ${t.toFixed(2)} s (at ${xz([p.x, p.z])}, body radius ${r.toFixed(2)} m): route the walk around it (a second walk beat) or move the person or the thing`);
+    }
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      const A = ps[i], B = ps[j], d = Math.hypot(A.p.x - B.p.x, A.p.z - B.p.z);
+      if (d < 0.8 * (A.r + B.r)) throw new Error(`B107: ${A.m.name} and ${B.m.name} overlap at ${t.toFixed(2)} s (${d.toFixed(2)} m apart at ${xz([A.p.x, A.p.z])}): one walks through the other; stagger the walks or give them separate lanes`);
+    }
   }
   const where = (tg: Target, t: number): Pt => typeof tg === "string" ? (() => { const p = place(tg, t); return [p.x, 0.95, p.z] as Pt; })() : typeof tg === "function" ? tg(t) : tg;
 

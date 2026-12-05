@@ -9,7 +9,7 @@
       the main road z 1.4 .. 4.6; the builders' truck parked on it at x 3.6 .. 6.8, z 2.8; the four builders wait behind its bed at z 2.1 (only their helmets show)
    All times come from the voice (words.json) through `T` below. */
 import type { Person } from "../../src/ricks3/draw.ts";
-import { makeCast, type Beat, type Member, type Pt } from "../../src/ricks3/act.ts";
+import { makeCast, type Beat, type Member, type Pt, type Solid } from "../../src/ricks3/act.ts";
 import { V, dolly, frame, orbit, tiltTo, type Shot } from "../../src/ricks3/core.ts";
 import WORDS from "./words.json";
 
@@ -28,11 +28,21 @@ export const TOP = 0.55;
 export const BENCH_G = { x: -2.0, z: -0.6, w: 2.0, d: 0.7 }, BENCH_T = { x: 2.3, z: -0.6, w: 2.0, d: 0.7 };
 export const PILE_G: Pt = [BENCH_G.x, TOP, BENCH_G.z], PILE_T: Pt = [BENCH_T.x, TOP, BENCH_T.z];
 export const BUCKET1: Pt = [-0.75, 0, -0.25], BUCKET2: Pt = [-0.75, 0, 0.1];
-export const G_AT: [number, number] = [-2.0, -1.25], T_AT: [number, number] = [2.3, -1.25], T_VISIT: [number, number] = [-0.3, -0.95];
+export const G_AT: [number, number] = [-2.0, -1.25], T_AT: [number, number] = [2.3, -1.25], T_VISIT: [number, number] = [-0.3, -1.22];   // Tigor walks behind the benches, clear of them (B107)
 export const TRUCK = { x: 5.6, z: 3.5 };
-export const WAIT: [number, number][] = [[4.4, 2.8], [5.2, 2.8], [6.0, 2.8], [6.8, 2.8]];
-export const SERVE: [number, number][] = [[-0.9, 0.4], [-1.6, 0.55], [-2.3, 0.55], [-3.0, 0.4]];
-export const LEAVE: [number, number][] = [[-5.2, 1.3], [-5.9, 1.5], [-6.6, 1.4], [-7.3, 1.3]];
+export const WAIT: [number, number][] = [[4.0, 2.15], [4.8, 2.15], [5.6, 2.15], [6.4, 2.15]];   // beside the truck on the stall side, never inside it (B107)
+export const SERVE: [number, number][] = [[-3.4, 0.7], [-2.8, 0.8], [-1.3, 0.8], [-0.7, 0.75]];   // clear of the buckets, a gap in front of Gilang so he stays seen; the first to come goes furthest, so nobody passes one who stands (B107)
+export const LEAVE: [number, number][] = SERVE.map(([x, z]) => [x - 4.3, z + 0.75]);   // one shared move: they leave in formation, the front one first, nobody walks through another (B107)
+/** the stall posts, relative to the bench centre (world.tsx draws them from here) */
+export const POSTS: [number, number][] = [[-1.05, 0.45], [1.05, 0.45], [-1.05, -0.95], [1.05, -0.95]];
+const box = (id: string, x: number, z: number, hw: number, hd: number): Solid => ({ id, x: [x - hw, x + hw], z: [z - hd, z + hd] });
+/** B107: what nobody may stand in or walk through (footprints from world.tsx) */
+export const SOLIDS: Solid[] = [
+  ...[["Gilang's bench", BENCH_G], ["Tigor's bench", BENCH_T]].flatMap(([n, b]) => { const B = b as typeof BENCH_G; return [box(n as string, B.x, B.z, B.w / 2, B.d / 2 + 0.01), ...POSTS.map(([px, pz], i) => box(`${n} post ${i + 1}`, B.x + px, B.z + pz, 0.05, 0.05))]; }),
+  box("the red bucket", BUCKET1[0], BUCKET1[2], 0.18, 0.18), box("the yellow bucket", BUCKET2[0], BUCKET2[2], 0.18, 0.18),
+  { id: "the truck", x: [TRUCK.x - 1.9, TRUCK.x + 1.88], z: [TRUCK.z - 0.92, TRUCK.z + 0.92] },
+  box("the left palm", -4.6, -1.6, 0.16, 0.16), box("the right palm", 4.4, -2.2, 0.16, 0.16),
+];
 
 type WW = { w: string; a: number; b: number };
 const X = WORDS as WW[];
@@ -105,7 +115,7 @@ const builder = (i: number, ph: number): Beat[] => [
   { t: T.turun + 0.2 * i, walk: SERVE[i], dur: Math.hypot(SERVE[i][0] - WAIT[i][0], SERVE[i][1] - WAIT[i][1]) / 1.05 },
   { t: T.minta + 0.15 * i, point: [BENCH_G.x, 0.9, BENCH_G.z], dur: 1.0, hand: i % 2 ? "l" : "r", lean: 10, dip: 0.05 },
   { t: T.ludes + 0.1 * i, face: "laugh", dur: 1.0 }, { t: T.ludes + 0.3, attend: "gilang", amt: 0.4 },
-  { t: T.menyodor - 0.2 + 0.25 * i + ph, walk: LEAVE[i], dur: Math.hypot(LEAVE[i][0] - SERVE[i][0], LEAVE[i][1] - SERVE[i][1]) / 1.05 },
+  { t: T.menyodor - 0.2 + 0.3 * i + ph, walk: LEAVE[i], dur: Math.hypot(LEAVE[i][0] - SERVE[i][0], LEAVE[i][1] - SERVE[i][1]) / 1.05 },
 ];
 
 const tracks: Record<string, Beat[]> = {
@@ -146,7 +156,7 @@ const tracks: Record<string, Beat[]> = {
   kosim: [...builder(2, 0), { t: T.q2e, glance: "tigor", dur: 1.0 }],
   wawan: builder(3, 0),
 };
-export const cast = makeCast(members, tracks);
+export const cast = makeCast(members, tracks, SOLIDS);
 
 // ---------- the shot list: written from the target list of the voice (B86): one shot per thing the voice names, the size by what it is ------------------------------------------
 const GILANG_AT = { pos: V(-2.0, 0, -1.25), h: 1.7 }, TIGOR_AT = { pos: V(2.3, 0, -1.25), h: 1.7 };

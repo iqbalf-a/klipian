@@ -10,7 +10,7 @@ import { Bevel, Blob, Extrude, Lathe, Tube } from "../../src/ricks3/shapes.tsx";
 import { RBox } from "../../src/ricks3/Set.tsx";
 import { painted, rnd } from "../../src/ricks3/core.ts";
 import type { Pt } from "../../src/ricks3/act.ts";
-import { BENCH_G, BENCH_T, BUCKET1, BUCKET2, DRAPE, GIVE, DRINK, POURS, SPLASH, T, TOP, TRUCK, T_WRAP, drapeU, pourAt, stockG, tWrapU, wetG } from "./cast.ts";
+import { BENCH_G, BENCH_T, BUCKET1, BUCKET2, DRAPE, POSTS, GIVE, DRINK, POURS, SPLASH, T, TOP, TRUCK, T_WRAP, drapeU, pourAt, stockG, tWrapU, wetG } from "./cast.ts";
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sm = (u: number) => { const k = clamp(u); return k * k * (3 - 2 * k); };
@@ -56,7 +56,7 @@ const Stall: React.FC<{ x: number; z: number; roof: string; signTx: ReturnType<t
     <Bevel size={[1.8, 0.04, 0.55]} r={0.01} pos={[0, 0.18, 0]} ph="wood" rep={[2, 1]} color="#c98a44" />
     {[[-0.92, -0.3], [0.92, -0.3], [-0.92, 0.3], [0.92, 0.3]].map(([lx, lz], i) => <Tube key={i} pts={[[lx, 0, lz], [lx * 0.99, TOP - 0.07, lz]]} r={0.03} color="#8a5a2b" {...WOODY} seg={6} />)}
     {/* the roof: four bamboo posts, a slanted plank roof, a painted sign on its front edge */}
-    {[[-1.05, 0.45], [1.05, 0.45], [-1.05, -0.95], [1.05, -0.95]].map(([px, pz], i) => <Tube key={i} pts={[[px, 0, pz], [px, pz > 0 ? 2.35 : 2.6, pz]]} r={0.04} color="#d9b46a" {...WOODY} seg={6} />)}
+    {POSTS.map(([px, pz], i) => <Tube key={i} pts={[[px, 0, pz], [px, pz > 0 ? 2.35 : 2.6, pz]]} r={0.04} color="#d9b46a" {...WOODY} seg={6} />)}
     <Bevel size={[2.4, 0.06, 1.7]} r={0.02} pos={[0, 2.5, -0.25]} rot={[-0.16, 0, 0]} ph="planks" rep={[4, 2]} color={roof} />
     <mesh position={[0, 2.22, 0.5]}><planeGeometry args={[1.9, 0.4]} /><meshStandardMaterial map={signTx} roughness={0.6} /></mesh>
     {/* a fringe of dry palm leaves along the roof edge that moves in the hot wind */}
@@ -144,7 +144,7 @@ const Surround: React.FC = () => (
     <RBox size={[1.4, 0.04, 6]} pos={[0.1, -0.03, -1.0]} ph="concrete" phRep={[1, 4]} color="#ece6da" />
     <mesh position={[0, -0.035, 3.3]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[90, 3.8]} /><meshStandardMaterial color="#5b5f6b" roughness={0.9} /></mesh>
     {Array.from({ length: 14 }, (_, i) => <mesh key={i} position={[-26 + 4 * i, -0.03, 3.3]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.6, 0.12]} /><meshStandardMaterial color="#fdfbf3" roughness={0.7} /></mesh>)}
-    <RBox size={[30, 0.12, 0.3]} pos={[0, 0.0, 1.3]} ph="concrete" phRep={[20, 1]} color="#d9d2c3" />
+    <RBox size={[30, 0.04, 0.3]} pos={[0, -0.015, 1.3]} ph="concrete" phRep={[20, 1]} color="#d9d2c3" />
     <House p={[-3.2, 0, -4.4]} size={[5.2, 3.6, 3.2]} wall="#ffe08a" roof="#e0613a" />
     <House p={[2.8, 0, -4.4]} size={[5.0, 3.4, 3.2]} wall="#a6ecd0" roof="#d4532f" />
     <House p={[-9.6, 0, -4.0]} size={[6, 3.2, 4]} wall="#ffd1dc" roof="#c8492b" />

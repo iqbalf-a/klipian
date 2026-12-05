@@ -133,6 +133,11 @@ async function b48() {
       let ws = []; try { ws = JSON.parse(w.stdout); } catch { /* no python output: nothing to warn */ }
       add(ws.length ? "WARN" : "PASS", `B87 (ricks3 set look: cartoon textures, klipian/pack_check.py): flat graphic textures, no painted() noise loop${ws.length ? `; ${ws.join(" | ")}` : ""}`);
     }
+    {   // B107: nobody stands in or walks through a thing or another person (act.ts refuses it when the cast passes its SOLIDS; videos made before B107 pass none)
+      const r = spawnSync(process.execPath, [path.join(ROOT, "scripts", "ricks3Paths.mts"), path.basename(dir)], { encoding: "utf8" });
+      const line = (r.stdout || r.stderr || "").trim().split(/\r?\n/).pop() ?? "";
+      add(r.status === 0 ? "PASS" : "FAIL", `B107 (ricks3 paths, act.ts): nobody stands in or walks through a solid or another person; ${line}`);
+    }
     {   // B90: the reference face (a wider flat-topped head, big oval eyes with a thick brow touching them): every Person of a new video sets face: "ricks"
       const cs = existsSync(path.join(dir, "cast.ts")) ? readFileSync(path.join(dir, "cast.ts"), "utf8") : "", decls = [...cs.matchAll(/:\s*Person\s*=\s*\{([^}]*)\}/g)], old = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di"].includes(path.basename(dir)), bad = decls.filter((m) => !/face:\s*"ricks"/.test(m[1]));
       add(old ? "INFO" : !decls.length || bad.length ? "FAIL" : "PASS", `B90 (the reference face): every Person sets face: "ricks"${old ? " (a pre-B90 video: grandfathered)" : !decls.length ? "; no Person found in cast.ts" : bad.length ? `; ${bad.length} of ${decls.length} Person objects do not` : ""}`);

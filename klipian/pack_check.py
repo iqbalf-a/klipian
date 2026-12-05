@@ -89,6 +89,7 @@ def ricks_camera(idx: str) -> list[str]:
 RICKS3_LOOK_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di"]   # ricks3 videos made before B87 (the cartoon set): they pin look "v1" and keep the realistic set
 RICKS3_LOOK_TOON = ["alasan-ilmiah-di-balik-laranga"]   # made under B87 (the cartoon set, before B99): it pins look "toon-line"
 RICKS3_CAMERA_V1 = ["penjual-es-balok-yang-mengubur"]               # ricks3 videos made before B86 (narrative camera): they keep the old camera checks only
+RICKS3_SOLIDS_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan"]   # made before B107: no SOLIDS
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
 RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)
 RICKS3_WALK_MAX = 1.1                                                # act.ts WALK_MAX: the walk cycle cannot keep up above this (m/s); the render throws otherwise
@@ -442,6 +443,13 @@ def _small_boxes(src: str) -> int:
     return sum(1 for s in lit if max(abs(x) for x in s) <= SMALL_BOX) + len(re.findall(r"<boxGeometry\s*/>", src))
 
 
+def ricks3_solids(r: _R3) -> list[str]:
+    """B107 (new videos only): the cast passes its solids, `makeCast(members, tracks, SOLIDS)`, so act.ts refuses anyone standing in or walking through a thing or a person"""
+    if re.search(r"\bmakeCast\(\s*\w+\s*,\s*\w+\s*,\s*\w+", r.src):
+        return []
+    return ["FAIL solids (B107): cast.ts calls makeCast without its solids: export `SOLIDS: Solid[]` (the footprint of every bench, post, bucket, vehicle, wall and stall people walk near) and call `makeCast(members, tracks, SOLIDS)`; then `node scripts/ricks3Paths.mts <slug>`"]
+
+
 def ricks3_look(folder: Path) -> list[str]:
     """B99, B100, B105 FAILs (new videos only): no pin of an older set look, real-looking materials made in code, a ground that runs past every frame,
     props modelled in code (Lathe / Tube / Bevel) and no loaded file (texture, model)"""
@@ -493,7 +501,7 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
         except (OSError, ValueError):
             total = 60.0
     r = _R3(src, words)
-    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
+    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
 
 
 def is_ricks3(folder: Path) -> bool:
