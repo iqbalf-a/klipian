@@ -1,242 +1,937 @@
 {
- "bible": 1,
- "question": "Kenapa Pak RT melarang bawa HP ke WC masjid?",
- "titles": [
-  "Pak RT Melarang Bawa HP ke WC Masjid, Ternyata Ini Alasannya",
-  "Fikri Bawa HP ke WC, Keluar 15 Menit Kemudian",
-  "Main HP di Toilet, Dokter Mencatat Risikonya"
- ],
- "duration": 70,
- "look": "iso",
- "theme": "sky",
- "stage": "strip",
- "captions": true,
- "music": {
-  "track": "bed-bounce"
- },
- "beats": [
-  {
-   "id": "hook",
-   "kind": "hook",
-   "dur": 5,
-   "narration": "Pak RT Sarmin melarang warga bawa HP ke WC masjid.",
-   "text": "HP dilarang masuk WC",
-   "scene": {
-    "bg": "brand",
-    "items": [
-     {
-      "type": "banner",
+  "bible": 1,
+  "question": "Kenapa Pak RT melarang bawa HP ke WC masjid?",
+  "titles": [
+    "Pak RT Melarang Bawa HP ke WC Masjid, Ternyata Ini Alasannya",
+    "Fikri Bawa HP ke WC, Keluar 15 Menit Kemudian",
+    "Main HP di Toilet, Dokter Mencatat Risikonya"
+  ],
+  "duration": 68.1,
+  "look": "iso",
+  "theme": "sky",
+  "stage": "strip",
+  "captions": true,
+  "music": {
+    "track": "bed-bounce"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.6,
+      "narration": "Pak RT Sarmin melarang warga bawa HP ke WC masjid.",
       "text": "HP dilarang masuk WC",
-      "fs": 64
-     }
-    ]
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "sting",
-   "kind": "sting",
-   "dur": 1,
-   "narration": "Intip yuk!",
-   "text": "Intip yuk!",
-   "scene": {
-    "bg": "brand",
-    "items": []
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "protes",
-   "kind": "normal",
-   "dur": 7,
-   "narration": "Fikri, remaja masjid, langsung protes. Fikri bilang, \"Cuma sebentar, Pak!\" HP-nya tetap ikut masuk.",
-   "text": "Kata Fikri: cuma sebentar",
-   "scene": {
-    "bg": "brand",
-    "items": [
-     {
-      "type": "banner",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "HP dilarang masuk WC",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pak",
+          "a": 0.0,
+          "b": 0.14
+        },
+        {
+          "w": "RT",
+          "a": 0.14,
+          "b": 0.44
+        },
+        {
+          "w": "Sarmin",
+          "a": 0.44,
+          "b": 0.98
+        },
+        {
+          "w": "melarang",
+          "a": 0.98,
+          "b": 1.64
+        },
+        {
+          "w": "warga",
+          "a": 1.64,
+          "b": 2.12
+        },
+        {
+          "w": "bawa",
+          "a": 2.12,
+          "b": 2.5
+        },
+        {
+          "w": "HP",
+          "a": 2.5,
+          "b": 2.82
+        },
+        {
+          "w": "ke",
+          "a": 2.82,
+          "b": 3.0
+        },
+        {
+          "w": "WC",
+          "a": 3.0,
+          "b": 3.18
+        },
+        {
+          "w": "masjid.",
+          "a": 3.18,
+          "b": 4.45
+        }
+      ]
+    },
+    {
+      "id": "sting",
+      "kind": "sting",
+      "dur": 0.7,
+      "narration": "Intip yuk!",
+      "text": "Intip yuk!",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Intip",
+          "a": 0.0,
+          "b": 0.35
+        },
+        {
+          "w": "yuk!",
+          "a": 0.35,
+          "b": 0.55
+        }
+      ]
+    },
+    {
+      "id": "protes",
+      "kind": "normal",
+      "dur": 7.6,
+      "narration": "Fikri, remaja masjid, langsung protes. Fikri bilang, \"Cuma sebentar, Pak!\" HP-nya tetap ikut masuk.",
       "text": "Kata Fikri: cuma sebentar",
-      "fs": 64
-     }
-    ]
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "kira",
-   "kind": "normal",
-   "dur": 7,
-   "narration": "Jamaah mengira soal adab, atau takut HP kecemplung kloset. Pak Sarmin cuma senyum.",
-   "text": "Soal adab? Takut kecemplung?",
-   "scene": {
-    "bg": "brand",
-    "items": [
-     {
-      "type": "banner",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kata Fikri: cuma sebentar",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Fikri,",
+          "a": 0.0,
+          "b": 0.4
+        },
+        {
+          "w": "remaja",
+          "a": 0.4,
+          "b": 0.8
+        },
+        {
+          "w": "masjid,",
+          "a": 0.8,
+          "b": 1.46
+        },
+        {
+          "w": "langsung",
+          "a": 1.46,
+          "b": 1.84
+        },
+        {
+          "w": "protes.",
+          "a": 1.84,
+          "b": 2.58
+        },
+        {
+          "w": "Fikri",
+          "a": 2.58,
+          "b": 3.06
+        },
+        {
+          "w": "bilang,",
+          "a": 3.06,
+          "b": 3.54
+        },
+        {
+          "w": "\"Cuma",
+          "a": 3.54,
+          "b": 3.84
+        },
+        {
+          "w": "sebentar,",
+          "a": 3.84,
+          "b": 4.32
+        },
+        {
+          "w": "Pak!\"",
+          "a": 4.32,
+          "b": 5.06
+        },
+        {
+          "w": "HP-nya",
+          "a": 5.06,
+          "b": 5.74
+        },
+        {
+          "w": "tetap",
+          "a": 5.74,
+          "b": 6.06
+        },
+        {
+          "w": "ikut",
+          "a": 6.06,
+          "b": 6.24
+        },
+        {
+          "w": "masuk.",
+          "a": 6.24,
+          "b": 7.45
+        }
+      ]
+    },
+    {
+      "id": "kira",
+      "kind": "normal",
+      "dur": 6.9,
+      "narration": "Jamaah mengira soal adab, atau takut HP kecemplung kloset. Pak Sarmin cuma senyum.",
       "text": "Soal adab? Takut kecemplung?",
-      "fs": 64
-     }
-    ]
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "antre",
-   "kind": "normal",
-   "dur": 7,
-   "narration": "Tiap habis Isya, antrean WC mengular. Dari balik pintu terdengar suara video, lalu sunyi lama.",
-   "text": "Antrean habis Isya",
-   "scene": {
-    "bg": "brand",
-    "items": [
-     {
-      "type": "banner",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Soal adab? Takut kecemplung?",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Jamaah",
+          "a": 0.0,
+          "b": 0.62
+        },
+        {
+          "w": "mengira",
+          "a": 0.62,
+          "b": 1.02
+        },
+        {
+          "w": "soal",
+          "a": 1.02,
+          "b": 1.36
+        },
+        {
+          "w": "adab,",
+          "a": 1.36,
+          "b": 1.9
+        },
+        {
+          "w": "atau",
+          "a": 1.9,
+          "b": 2.42
+        },
+        {
+          "w": "takut",
+          "a": 2.42,
+          "b": 2.86
+        },
+        {
+          "w": "HP",
+          "a": 2.86,
+          "b": 3.1
+        },
+        {
+          "w": "kecemplung",
+          "a": 3.1,
+          "b": 3.5
+        },
+        {
+          "w": "kloset.",
+          "a": 3.5,
+          "b": 4.34
+        },
+        {
+          "w": "Pak",
+          "a": 4.34,
+          "b": 4.78
+        },
+        {
+          "w": "Sarmin",
+          "a": 4.78,
+          "b": 5.1
+        },
+        {
+          "w": "cuma",
+          "a": 5.1,
+          "b": 5.3
+        },
+        {
+          "w": "senyum.",
+          "a": 5.3,
+          "b": 6.75
+        }
+      ]
+    },
+    {
+      "id": "antre",
+      "kind": "normal",
+      "dur": 9.24,
+      "narration": "Tiap habis Isya, antrean WC mengular. Dari balik pintu terdengar suara video, lalu sunyi lama.",
       "text": "Antrean habis Isya",
-      "fs": 64
-     }
-    ]
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "catat",
-   "kind": "normal",
-   "dur": 7,
-   "narration": "Pak Sarmin mencatat jamnya. Fikri masuk, dan baru keluar lima belas menit kemudian.",
-   "text": "15 menit di dalam",
-   "scene": {
-    "bg": "brand",
-    "items": [
-     {
-      "type": "banner",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Antrean habis Isya",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Tiap",
+          "a": 0.0,
+          "b": 0.42
+        },
+        {
+          "w": "habis",
+          "a": 0.42,
+          "b": 0.76
+        },
+        {
+          "w": "Isya,",
+          "a": 0.76,
+          "b": 1.78
+        },
+        {
+          "w": "antrean",
+          "a": 1.78,
+          "b": 2.16
+        },
+        {
+          "w": "WC",
+          "a": 2.16,
+          "b": 2.48
+        },
+        {
+          "w": "mengular.",
+          "a": 2.48,
+          "b": 3.98
+        },
+        {
+          "w": "Dari",
+          "a": 3.98,
+          "b": 4.76
+        },
+        {
+          "w": "balik",
+          "a": 4.76,
+          "b": 5.02
+        },
+        {
+          "w": "pintu",
+          "a": 5.02,
+          "b": 5.44
+        },
+        {
+          "w": "terdengar",
+          "a": 5.44,
+          "b": 6.14
+        },
+        {
+          "w": "suara",
+          "a": 6.14,
+          "b": 6.42
+        },
+        {
+          "w": "video,",
+          "a": 6.42,
+          "b": 6.84
+        },
+        {
+          "w": "lalu",
+          "a": 6.84,
+          "b": 7.38
+        },
+        {
+          "w": "sunyi",
+          "a": 7.38,
+          "b": 8.04
+        },
+        {
+          "w": "lama.",
+          "a": 8.04,
+          "b": 9.09
+        }
+      ]
+    },
+    {
+      "id": "catat",
+      "kind": "normal",
+      "dur": 7.18,
+      "narration": "Pak Sarmin mencatat jamnya. Fikri masuk, dan baru keluar lima belas menit kemudian.",
       "text": "15 menit di dalam",
-      "fs": 64
-     }
-    ]
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "meringis",
-   "kind": "normal",
-   "dur": 9,
-   "narration": "Belakangan Fikri duduk miring di karpet, dan meringis tiap mau duduk. Fikri bilang, \"Nggak apa-apa, Pak.\"",
-   "text": "Duduk pun meringis",
-   "scene": {
-    "bg": "brand",
-    "items": [
-     {
-      "type": "banner",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "15 menit di dalam",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pak",
+          "a": 0.0,
+          "b": 0.76
+        },
+        {
+          "w": "Sarmin",
+          "a": 0.76,
+          "b": 1.12
+        },
+        {
+          "w": "mencatat",
+          "a": 1.12,
+          "b": 1.54
+        },
+        {
+          "w": "jamnya.",
+          "a": 1.54,
+          "b": 2.64
+        },
+        {
+          "w": "Fikri",
+          "a": 2.64,
+          "b": 3.4
+        },
+        {
+          "w": "masuk,",
+          "a": 3.4,
+          "b": 3.82
+        },
+        {
+          "w": "dan",
+          "a": 3.82,
+          "b": 4.08
+        },
+        {
+          "w": "baru",
+          "a": 4.08,
+          "b": 4.32
+        },
+        {
+          "w": "keluar",
+          "a": 4.32,
+          "b": 4.59
+        },
+        {
+          "w": "lima",
+          "a": 4.59,
+          "b": 4.85
+        },
+        {
+          "w": "belas",
+          "a": 4.85,
+          "b": 5.12
+        },
+        {
+          "w": "menit",
+          "a": 5.12,
+          "b": 5.84
+        },
+        {
+          "w": "kemudian.",
+          "a": 5.84,
+          "b": 7.03
+        }
+      ]
+    },
+    {
+      "id": "meringis",
+      "kind": "normal",
+      "dur": 8.26,
+      "narration": "Belakangan Fikri duduk miring di karpet, dan meringis tiap mau duduk. Fikri bilang, \"Nggak apa-apa, Pak.\"",
       "text": "Duduk pun meringis",
-      "fs": 64
-     }
-    ]
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "fakta",
-   "kind": "normal",
-   "dur": 9,
-   "narration": "Pak Sarmin menyodorkan penelitian dokter: pemain HP di toilet lebih sering duduk di kloset lebih dari lima menit.",
-   "text": "Lebih dari 5 menit",
-   "scene": {
-    "bg": "brand",
-    "items": [
-     {
-      "type": "banner",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Duduk pun meringis",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Belakangan",
+          "a": 0.0,
+          "b": 1.02
+        },
+        {
+          "w": "Fikri",
+          "a": 1.02,
+          "b": 1.56
+        },
+        {
+          "w": "duduk",
+          "a": 1.56,
+          "b": 1.82
+        },
+        {
+          "w": "miring",
+          "a": 1.82,
+          "b": 2.12
+        },
+        {
+          "w": "di",
+          "a": 2.12,
+          "b": 2.24
+        },
+        {
+          "w": "karpet,",
+          "a": 2.24,
+          "b": 2.74
+        },
+        {
+          "w": "dan",
+          "a": 2.74,
+          "b": 3.06
+        },
+        {
+          "w": "meringis",
+          "a": 3.06,
+          "b": 3.7
+        },
+        {
+          "w": "tiap",
+          "a": 3.7,
+          "b": 3.96
+        },
+        {
+          "w": "mau",
+          "a": 3.96,
+          "b": 4.12
+        },
+        {
+          "w": "duduk.",
+          "a": 4.12,
+          "b": 5.38
+        },
+        {
+          "w": "Fikri",
+          "a": 5.38,
+          "b": 6.14
+        },
+        {
+          "w": "bilang,",
+          "a": 6.14,
+          "b": 6.37
+        },
+        {
+          "w": "\"Nggak",
+          "a": 6.37,
+          "b": 6.9
+        },
+        {
+          "w": "apa-apa,",
+          "a": 6.9,
+          "b": 7.28
+        },
+        {
+          "w": "Pak.\"",
+          "a": 7.28,
+          "b": 8.11
+        }
+      ]
+    },
+    {
+      "id": "fakta",
+      "kind": "normal",
+      "dur": 8.2,
+      "narration": "Pak Sarmin menyodorkan penelitian dokter: pemain HP di toilet lebih sering duduk di kloset lebih dari lima menit.",
       "text": "Lebih dari 5 menit",
-      "fs": 64
-     }
-    ]
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "wasir",
-   "kind": "result",
-   "dur": 9,
-   "narration": "Risiko wasirnya tercatat empat puluh enam persen lebih tinggi. Duduk kelamaan diduga menekan pembuluh darah di bawah sana.",
-   "text": "Risiko wasir +46%",
-   "scene": {
-    "bg": "brand",
-    "items": [
-     {
-      "type": "banner",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lebih dari 5 menit",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pak",
+          "a": 0.0,
+          "b": 0.74
+        },
+        {
+          "w": "Sarmin",
+          "a": 0.74,
+          "b": 1.28
+        },
+        {
+          "w": "menyodorkan",
+          "a": 1.28,
+          "b": 1.92
+        },
+        {
+          "w": "penelitian",
+          "a": 1.92,
+          "b": 2.44
+        },
+        {
+          "w": "dokter:",
+          "a": 2.44,
+          "b": 3.1
+        },
+        {
+          "w": "pemain",
+          "a": 3.1,
+          "b": 3.86
+        },
+        {
+          "w": "HP",
+          "a": 3.86,
+          "b": 4.2
+        },
+        {
+          "w": "di",
+          "a": 4.2,
+          "b": 4.4
+        },
+        {
+          "w": "toilet",
+          "a": 4.4,
+          "b": 4.8
+        },
+        {
+          "w": "lebih",
+          "a": 4.8,
+          "b": 5.34
+        },
+        {
+          "w": "sering",
+          "a": 5.34,
+          "b": 5.66
+        },
+        {
+          "w": "duduk",
+          "a": 5.66,
+          "b": 6.0
+        },
+        {
+          "w": "di",
+          "a": 6.0,
+          "b": 6.1
+        },
+        {
+          "w": "kloset",
+          "a": 6.1,
+          "b": 6.52
+        },
+        {
+          "w": "lebih",
+          "a": 6.52,
+          "b": 6.94
+        },
+        {
+          "w": "dari",
+          "a": 6.94,
+          "b": 7.21
+        },
+        {
+          "w": "lima",
+          "a": 7.21,
+          "b": 7.48
+        },
+        {
+          "w": "menit.",
+          "a": 7.48,
+          "b": 8.05
+        }
+      ]
+    },
+    {
+      "id": "wasir",
+      "kind": "result",
+      "dur": 9.36,
+      "narration": "Risiko wasirnya tercatat empat puluh enam persen lebih tinggi. Duduk kelamaan diduga menekan pembuluh darah di bawah sana.",
       "text": "Risiko wasir +46%",
-      "fs": 64
-     }
-    ]
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "rak",
-   "kind": "normal",
-   "dur": 8,
-   "narration": "Sekarang Fikri yang menjaga rak HP di depan WC. Pak Sarmin tinggal menempel satu tulisan lagi.",
-   "text": "Fikri jaga rak HP",
-   "scene": {
-    "bg": "brand",
-    "items": [
-     {
-      "type": "banner",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Risiko wasir +46%",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Risiko",
+          "a": 0.0,
+          "b": 0.6
+        },
+        {
+          "w": "wasirnya",
+          "a": 0.6,
+          "b": 1.12
+        },
+        {
+          "w": "tercatat",
+          "a": 1.12,
+          "b": 1.44
+        },
+        {
+          "w": "empat",
+          "a": 1.44,
+          "b": 1.75
+        },
+        {
+          "w": "puluh",
+          "a": 1.75,
+          "b": 2.07
+        },
+        {
+          "w": "enam",
+          "a": 2.07,
+          "b": 2.38
+        },
+        {
+          "w": "persen",
+          "a": 2.38,
+          "b": 3.02
+        },
+        {
+          "w": "lebih",
+          "a": 3.02,
+          "b": 3.22
+        },
+        {
+          "w": "tinggi.",
+          "a": 3.22,
+          "b": 3.56
+        },
+        {
+          "w": "Duduk",
+          "a": 3.56,
+          "b": 4.6
+        },
+        {
+          "w": "kelamaan",
+          "a": 4.6,
+          "b": 5.02
+        },
+        {
+          "w": "diduga",
+          "a": 5.02,
+          "b": 5.82
+        },
+        {
+          "w": "menekan",
+          "a": 5.82,
+          "b": 6.28
+        },
+        {
+          "w": "pembuluh",
+          "a": 6.28,
+          "b": 6.74
+        },
+        {
+          "w": "darah",
+          "a": 6.74,
+          "b": 7.08
+        },
+        {
+          "w": "di",
+          "a": 7.08,
+          "b": 7.16
+        },
+        {
+          "w": "bawah",
+          "a": 7.16,
+          "b": 7.42
+        },
+        {
+          "w": "sana.",
+          "a": 7.42,
+          "b": 9.21
+        }
+      ]
+    },
+    {
+      "id": "rak",
+      "kind": "normal",
+      "dur": 5.36,
+      "narration": "Sekarang Fikri yang menjaga rak HP di depan WC. Pak Sarmin tinggal menempel satu tulisan lagi.",
       "text": "Fikri jaga rak HP",
-      "fs": 64
-     }
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Fikri jaga rak HP",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Sekarang",
+          "a": 0.0,
+          "b": 0.76
+        },
+        {
+          "w": "Fikri",
+          "a": 0.76,
+          "b": 1.26
+        },
+        {
+          "w": "yang",
+          "a": 1.26,
+          "b": 1.38
+        },
+        {
+          "w": "menjaga",
+          "a": 1.38,
+          "b": 1.68
+        },
+        {
+          "w": "rak",
+          "a": 1.68,
+          "b": 1.82
+        },
+        {
+          "w": "HP",
+          "a": 1.82,
+          "b": 2.0
+        },
+        {
+          "w": "di",
+          "a": 2.0,
+          "b": 2.12
+        },
+        {
+          "w": "depan",
+          "a": 2.12,
+          "b": 2.34
+        },
+        {
+          "w": "WC.",
+          "a": 2.34,
+          "b": 2.92
+        },
+        {
+          "w": "Pak",
+          "a": 2.92,
+          "b": 3.24
+        },
+        {
+          "w": "Sarmin",
+          "a": 3.24,
+          "b": 3.66
+        },
+        {
+          "w": "tinggal",
+          "a": 3.66,
+          "b": 3.98
+        },
+        {
+          "w": "menempel",
+          "a": 3.98,
+          "b": 4.4
+        },
+        {
+          "w": "satu",
+          "a": 4.4,
+          "b": 4.72
+        },
+        {
+          "w": "tulisan",
+          "a": 4.72,
+          "b": 5.1
+        },
+        {
+          "w": "lagi.",
+          "a": 5.1,
+          "b": 5.21
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Dalam survei 125 orang dewasa yang menjalani kolonoskopi di Beth Israel Deaconess Medical Center (PLOS One, September 2025), 37,3 % pengguna HP di toilet duduk lebih dari lima menit per kunjungan, dibanding 7,1 % yang tidak memakai HP.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0329983",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407481",
+        "https://www.eurekalert.org/news-releases/1096101"
+      ]
+    },
+    {
+      "text": "Setelah disesuaikan dengan usia, jenis kelamin, IMT, olahraga, mengejan dan asupan serat, memakai HP di toilet berhubungan dengan risiko wasir 46 % lebih tinggi; penelitinya menduga duduk lama di kloset tanpa sandaran panggul menambah tekanan pada bantalan pembuluh darah anus, dan desain potong-lintang tidak bisa membuktikan sebab-akibat.",
+      "beats": [
+        "wasir"
+      ],
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0329983",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407481",
+        "https://www.eurekalert.org/news-releases/1096101"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dongeng masjid: Pak RT Sarmin melarang warga bawa HP ke WC, Fikri menganggapnya berlebihan. Faktanya bersumber: penelitian dokter di Boston (PLOS One, 2025) mencatat pemain HP di toilet lebih sering duduk lebih dari lima menit, dan risiko wasirnya 46 persen lebih tinggi. Ini hubungan, belum tentu sebab pasti. Ceritanya karangan, faktanya bersumber.",
+    "hashtags": [
+      "#wasir",
+      "#mainhpditoilet",
+      "#kesehatan",
+      "#faktaseru",
+      "#intipyuk",
+      "#shorts"
     ]
-   },
-   "sfx": "none"
   },
-  {
-   "id": "outro",
-   "kind": "outro",
-   "dur": 1,
-   "narration": "",
-   "text": "",
-   "scene": {
-    "bg": "brand",
-    "items": []
-   },
-   "sfx": "none"
-  }
- ],
- "claims": [
-  {
-   "text": "Dalam survei 125 orang dewasa yang menjalani kolonoskopi di Beth Israel Deaconess Medical Center (PLOS One, September 2025), 37,3 % pengguna HP di toilet duduk lebih dari lima menit per kunjungan, dibanding 7,1 % yang tidak memakai HP.",
-   "beats": [
-    "fakta"
-   ],
-   "sources": [
-    "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0329983",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407481",
-    "https://www.eurekalert.org/news-releases/1096101"
-   ]
-  },
-  {
-   "text": "Setelah disesuaikan dengan usia, jenis kelamin, IMT, olahraga, mengejan dan asupan serat, memakai HP di toilet berhubungan dengan risiko wasir 46 % lebih tinggi; penelitinya menduga duduk lama di kloset tanpa sandaran panggul menambah tekanan pada bantalan pembuluh darah anus, dan desain potong-lintang tidak bisa membuktikan sebab-akibat.",
-   "beats": [
-    "wasir"
-   ],
-   "sources": [
-    "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0329983",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407481",
-    "https://www.eurekalert.org/news-releases/1096101"
-   ]
-  }
- ],
- "post": {
-  "description": "Dongeng masjid: Pak RT Sarmin melarang warga bawa HP ke WC, Fikri menganggapnya berlebihan. Faktanya bersumber: penelitian dokter di Boston (PLOS One, 2025) mencatat pemain HP di toilet lebih sering duduk lebih dari lima menit, dan risiko wasirnya 46 persen lebih tinggi. Ini hubungan, belum tentu sebab pasti. Ceritanya karangan, faktanya bersumber.",
-  "hashtags": [
-   "#wasir",
-   "#mainhpditoilet",
-   "#kesehatan",
-   "#faktaseru",
-   "#intipyuk",
-   "#shorts"
-  ]
- },
- "thumb": "HP di WC, risikonya *46%*?",
- "needs": []
+  "thumb": "HP di WC, risikonya *46%*?",
+  "needs": []
 }
