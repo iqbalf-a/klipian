@@ -27,6 +27,12 @@ assert.equal(sample.beats.reduce((a: number, b: any) => a + b.dur, 0), 42, "42 s
 n++;
 for (const b of sample.beats) { assert.ok(wordCount(b.text) <= 6, `${b.id} screen text`); n++; }
 
+// the length: up to 180 s (a Short is at most 3 minutes, B74), never more
+const long = (total: number) => { const x = clone(); x.beats.forEach((b: any) => (b.dur = total / x.beats.length)); x.duration = total; return x; };
+ok(long(150), "a 150 s story");
+ok(long(180), "a 180 s story");
+bad(long(184), "a 184 s story", /duration/);
+
 let s = clone();
 s.beats[2].scene.items[1] = { type: "hologram", x: 1, y: 1 };
 bad(s, "an unknown component", /scene\.items\.1/);

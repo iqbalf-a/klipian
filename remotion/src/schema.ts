@@ -158,7 +158,7 @@ export const Story = z.object({
   bible: z.literal(1).optional(),                                         // the Style Bible marker: its warnings become errors (bibleWarnings)
   question: z.string().min(3).max(140),
   titles: z.tuple([z.string().min(1).max(100), z.string().min(1).max(100), z.string().min(1).max(100)]),
-  duration: num.min(1).max(120),
+  duration: num.min(1).max(180),                                         // a Short is at most 3 minutes (klipian/motion.py MAX_DURATION, B74, B92)
   beats: z.array(Beat).min(1).max(16),
   claims: z.array(Claim),
   post: z.object({ description: z.string().max(2000), hashtags: z.array(z.string().regex(/^#\S+$/)).max(10) }).strict(),
