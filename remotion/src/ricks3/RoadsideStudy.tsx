@@ -189,7 +189,7 @@ const Clouds: React.FC = () => {
 };
 
 const HOLE_GEO = withShade(lathe([[0, -0.01], [0.1, -0.012], [0.14, 0.012], [0.2, 0.032], [0.27, 0.018], [0.34, 0.0]], 40), () => 1);
-const SOWER: Person = { role: "petani", hat: "caping", skin: "#ffffff", hair: "jambul", hairColor: "#2b1a10", shirt: "#f2a93b", shirt2: "#fff1d6", garment: "buttons", pants: "#3b4a6b", shoe: "#ece6d8", build: "slim", face: "ricks" };
+const SOWER: Person = { head: "lancip", eyeHigh: 0.6, brow: "tebal", role: "petani", hat: "caping", skin: "#ffffff", hair: "jambul", hairColor: "#2b1a10", shirt: "#f2a93b", shirt2: "#fff1d6", garment: "buttons", pants: "#3b4a6b", shoe: "#ece6d8", build: "slim", face: "ricks" };
 
 // ---------- B118 test: a lawn chair on the shoulder under a tilted roadside umbrella (the man in it sits in its shade, the sower in the sun), a man sitting in
 // the tall grass by the tree, a boy knocked back off his feet ---------------------------------------------------------------------------------------
@@ -228,9 +228,9 @@ const Umbrella: React.FC = () => (
     </group>
   </>
 );
-const LOUNGER: Person = { role: "warga", skin: "#ffffff", hair: "cepak", hairColor: "#3a2a1c", hat: "cap", hatColor: "#d43c30", hatColor2: "#ffffff", shirt: "#2a9d8f", shirt2: "#e6f4f1", garment: "vest", pants: "#5b5046", shoe: "#2d2a26", build: "normal", face: "ricks" };
-const RESTER: Person = { role: "warga", skin: "#ffffff", hair: "keriting", hairColor: "#1e1612", shirt: "#4a6fd1", shirt2: "#dfe7fb", garment: "jacket", pants: "#2f3a33", shoe: "#8a5a3a", build: "round", face: "ricks" };
-const BOY: Person = { role: "anak", skin: "#ffffff", hair: "jabrik", hairColor: "#24180f", shirt: "#f6d548", shirt2: "#fff7d0", garment: "buttons", pants: "#7a4a2a", shoe: "#f1efe9", build: "slim", face: "ricks" };
+const LOUNGER: Person = { head: "lebar", lids: 0.3, mouthW: 1.2, mark: "lesung", role: "warga", skin: "#ffffff", hair: "cepak", hairColor: "#3a2a1c", hat: "cap", hatColor: "#d43c30", hatColor2: "#ffffff", shirt: "#2a9d8f", shirt2: "#e6f4f1", garment: "vest", pants: "#5b5046", shoe: "#2d2a26", build: "normal", face: "ricks" };
+const RESTER: Person = { head: "kotak", eyeSize: 0.85, stubble: true, role: "warga", skin: "#ffffff", hair: "keriting", hairColor: "#1e1612", shirt: "#4a6fd1", shirt2: "#dfe7fb", garment: "jacket", pants: "#2f3a33", shoe: "#8a5a3a", build: "round", face: "ricks" };
+const BOY: Person = { eyeSize: 1.25, eyeGap: 0.9, mark: "bintik", brow: "lengkung", role: "anak", skin: "#ffffff", hair: "jabrik", hairColor: "#24180f", shirt: "#f6d548", shirt2: "#fff7d0", garment: "buttons", pants: "#7a4a2a", shoe: "#f1efe9", build: "slim", face: "ricks" };
 export const ROADSIDE_STUDY_SECONDS = 2.5;
 const def: SceneDef = {   // frames: 5 the crouch and the chair in the umbrella's shade, 40 the tree, 47 / 52 / 59 the fall, 65 the lawn chair close (B119)
   seconds: ROADSIDE_STUDY_SECONDS,

@@ -17,6 +17,7 @@ import { borrowedSets, declaredKind, freeSets } from "../src/sets.ts";
 import { loadSetOwners } from "./setOwners.mjs";
 import { checkImports } from "./importCheck.mjs";
 import { profileOf, sameAxes } from "./sixAxes.mjs";
+import { FACE_MIN_ACROSS, FACE_PARTS, faceDiff, faceProblems } from "../src/ricks3/faces.ts";
 import { namesOf } from "./storyNames.mjs";
 import { registerHooks } from "node:module";
 registerHooks({ load: (url, ctx, next) => next(url, url.endsWith(".json") ? { ...ctx, importAttributes: { ...ctx.importAttributes, type: "json" } } : ctx) });   // B111: a sfx.ts reads the voice through cast.ts, which imports words.json
@@ -116,6 +117,17 @@ async function b48() {
       others.forEach((o) => outfitsOf(path.join(vroot, o.name)).forEach((y) => { if (differ(x.o, y.o, FACE_KEYS) < 2) badF.push(`${x.id} ~ ${y.id} of ${o.name}`); })); });
     add(badF.length ? "FAIL" : "PASS", `B61: the faces differ in at least 2 face parts from every other face here and in the recent videos${badF.length ? `; TOO CLOSE: ${badF.slice(0, 6).join("; ")}` : ""}`);
     add(bad.length ? "FAIL" : "PASS", `B46 i/k: ${mineO.length} outfits, each differs in at least 3 parts from every other one here and in the recent videos${bad.length ? `; TOO CLOSE: ${bad.slice(0, 6).join("; ")}` : ""}`);
+  }
+  // B121 (ian 2026-12-06: "mukanya sama semua, walaupun rambut dan baju berbeda"): the face proper (src/ricks3/faces.ts: jaw, eyes, lids, mouth width, mark, stubble, brow, ...), not hair or hat,
+  // differs in at least 3 parts inside the video (makeCast refuses it too) and in at least 2 from every face of the recent videos; asked of people who give a role (B120 and later)
+  const facesOf = (d) => readdirSync(d).filter((f) => /\.tsx?$/.test(f)).flatMap((f) => [...readFileSync(path.join(d, f), "utf8").matchAll(/(?:const|let)\s+([A-Z_0-9]+)\s*:\s*Person\s*=\s*\{([^}]*)\}/g)])
+    .map((m) => ({ id: m[1], role: /\brole\s*:/.test(m[2]), p: Object.fromEntries(FACE_PARTS.map(([k]) => [k, new RegExp(`\\b${k}\\s*:\\s*("[^"]*"|true|false|-?[0-9.]+)`).exec(m[2])?.[1]]).filter(([, v]) => v !== undefined)
+      .map(([k, v]) => [k, v.startsWith('"') ? v.slice(1, -1) : v === "true" ? true : v === "false" ? false : Number(v)])) }));
+  const mineF = facesOf(dir).filter((x) => x.role);
+  if (mineF.length) {
+    const inside = faceProblems(mineF.map((x) => [x.id, x.p])), across = [];
+    mineF.forEach((x) => others.forEach((o) => facesOf(path.join(vroot, o.name)).forEach((y) => { const d = faceDiff(x.p, y.p); if (d.length < FACE_MIN_ACROSS) across.push(`${x.id} ~ ${y.id} of ${o.name} (${d.join(", ") || "the same face"})`); })));
+    add(inside.length + across.length ? "FAIL" : "PASS", `B121: the faces proper (jaw, eyes, lids, mouth width, mark, stubble, brow; not hair or hat) differ in 3 parts inside this video and in ${FACE_MIN_ACROSS} from the recent videos${inside.length ? `; INSIDE: ${inside.slice(0, 4).join("; ")}` : ""}${across.length ? `; TOO CLOSE: ${across.slice(0, 6).join("; ")}` : ""}`);
   }
   // Props: physical-object words of this video's own source that the recent videos use too (a look-alike counts, B42). Heuristic, so a FLAG: the human line below still stands.
   const KINDS = ["sofa", "couch", "rug", "carpet", "clock", "window", "curtain", "door", "shelf", "plant", "lamp", "vase", "table", "stool", "bench", "cabinet", "calendar", "aquarium", "fish", "radio", "ladder", "kettle", "fridge", "fan", "mirror", "umbrella", "cable", "dispenser", "bulb", "basket", "bed", "pillow", "kitchen", "stove", "pot", "cup", "bottle", "book", "poster", "billboard", "cart", "bicycle", "tree", "cloud", "bird"];

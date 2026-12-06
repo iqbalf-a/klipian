@@ -12,12 +12,16 @@ export type Hat = "beanie" | "tophat" | "bowler" | "helmet" | "ranger" | "headse
 export type Person = {
   skin: string; hair: "bald" | "short" | "long" | "bun" | "fringe" | "curly" | HairCut; hairColor: string; hat?: Hat; hatColor?: string; hatColor2?: string;
   shirt: string; shirt2: string; garment: Garment; pants: string; shoe: string; /** B120: who the person is (src/ricks3/roles.ts): it decides the garment, hat, hair and extras */ role?: string; /** B120: a tie (its colour) */ tie?: string; /** B120: an ID card on a lanyard (the lanyard colour) */ idcard?: string;
-  build: "slim" | "normal" | "round"; mustache?: boolean; beard?: boolean; glasses?: boolean; scarf?: string; badge?: boolean; patch?: string; headAspect?: number; /** B90: "ricks" = the reference face: a wider, flatter-topped head (not a circle), big oval eyes with a thick brow touching them */ face?: "ricks"; brow?: BrowStyle; backpack?: string; hem?: string; rag?: string; grime?: boolean;
+  build: "slim" | "normal" | "round"; mustache?: boolean; beard?: boolean; glasses?: boolean; scarf?: string; badge?: boolean; patch?: string; headAspect?: number; /** B121: the face parts of the ricks face, who the person is (the expression is the Face): the jaw, the eyes' size, spacing and height, resting lids, the mouth width, a mark, stubble (no nose: ian 2026-12-06) */ head?: HeadShape; eyeSize?: number; eyeGap?: number; eyeHigh?: number; lids?: number; mouthW?: number; mark?: Mark; stubble?: boolean; /** B90: "ricks" = the reference face: a wider, flatter-topped head (not a circle), big oval eyes with a thick brow touching them */ face?: "ricks"; brow?: BrowStyle; backpack?: string; hem?: string; rag?: string; grime?: boolean;
 };
 /** B97 (ian 2026-12-04, option D): the new cuts of the ricks face, drawn as a cap with pointed tufts, darker strands and a light sheen */
 /** B120: tee = a t-shirt, overall = a bib overall over the shirt, koko = baju koko (a band collar and an embroidered placket), service = a service uniform (collar flaps,
     shoulder straps, two flap pockets, a name tag), school = a school shirt (collar, a pocket with the school badge); "uniform" is the old plain button shirt */
 export type Garment = "buttons" | "vest" | "dress" | "apron" | "uniform" | "jacket" | "tee" | "overall" | "koko" | "service" | "school";
+/** B121: the jaw of the ricks head (the top, where the hair sits, stays): bulat = the default, kotak = a square jaw, lancip = a pointed chin, lebar = full cheeks, lonjong = a long chin */
+export type HeadShape = "bulat" | "kotak" | "lancip" | "lebar" | "lonjong";
+/** B121: tahi = a mole on the cheek, bintik = freckles, lesung = dimples by the mouth, codet = a slit through one brow */
+export type Mark = "tahi" | "bintik" | "lesung" | "codet";
 export type HairCut = "acak" | "sapuan" | "jabrik" | "belah" | "jambul" | "cepak" | "keriting" | "undercut";
 export type Leg = [number, number, number, number];   // knee x, knee y, foot x, foot y in W from the hip centre (x absolute, y down)
 export type Pose = { breath?: number; lArm: [number, number, number, number]; rArm: [number, number, number, number]; legs: "stand" | "wide" | "step"; lean?: number; turn?: number; leg?: [Leg, Leg]; /** B118: 0 = the knee is a soft control point (standing, walking), 1 = the leg goes through its knee (a crouch, a sit) */ bend?: number; prop?: "cup" | "paper" | "wrench" | "helmet"; propL?: "cup" | "paper" | "wrench" | "helmet" };   // turn = body turn -1..1 (moves the costume centre line)   // lean = body lean in degrees about the hips (+ = clockwise, top to the right)   // arm = [elbow x, elbow y, hand x, hand y] in W from the shoulder, x positive = away from the body
@@ -26,6 +30,7 @@ export type Light = { x: number; y: number };   // the direction TO the light (u
 const INK = "#0d0b10", OUT = 0.03, LIMB = 0.068;
 const rgb = (h: string) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const shade = (h: string, k: number) => { const [r, g, b] = rgb(h), t = k < 0 ? 0 : 255, a = Math.abs(k); const f = (v: number) => Math.round(v + (t - v) * a); return `rgb(${f(r)},${f(g)},${f(b)})`; };
+const rndF = (i: number) => { const v = Math.sin(i * 91.7 + 13.3) * 43758.5453; return v - Math.floor(v); };
 const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 
 export const FACES: Record<string, Face> = {
@@ -36,23 +41,30 @@ export const FACES: Record<string, Face> = {
   angry: { eyeL: "bar", eyeR: "bar", lidL: 0.2, lidR: 0.2, tiltL: 10, tiltR: -10, browL: { angle: 16, lift: -0.02 }, browR: { angle: 16, lift: -0.02 }, mouth: { shape: "shout", x: 0 }, look: { x: 0, y: 0 } },
 };
 
-const hp = (c: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, R = false, jaw = 0) => { for (let i = 0; i <= 64; i++) { const t = (i / 64) * Math.PI * 2, sn = Math.sin(t), cs = Math.cos(t), n = R ? (sn < 0 ? 2.5 : 2.15) : 2, ux = R ? Math.sign(cs) * Math.pow(Math.abs(cs), 2 / n) : cs, uy = R ? Math.sign(sn) * Math.pow(Math.abs(sn), 2 / n) : sn; (i ? c.lineTo : c.moveTo).call(c, x + rx * ux * (1 - 0.1 * Math.pow(Math.max(0, (uy + 0.35) / 1.35), 2)), y + ry * uy * (uy > 0 ? 1 + jaw : 1)); } c.closePath(); };
+const hp = (c: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, R = false, jaw = 0, shape: HeadShape = "bulat") => { for (let i = 0; i <= 64; i++) { const t = (i / 64) * Math.PI * 2, sn = Math.sin(t), cs = Math.cos(t), n = R ? (sn < 0 ? 2.5 : shape === "kotak" ? 3.4 : 2.15) : 2, ux = R ? Math.sign(cs) * Math.pow(Math.abs(cs), 2 / n) : cs, uy = R ? Math.sign(sn) * Math.pow(Math.abs(sn), 2 / n) : sn, lo = Math.max(0, uy);
+  const wx = shape === "lancip" ? 1 - 0.3 * lo ** 1.6 : shape === "lebar" ? 1 + 0.09 * Math.sin(Math.PI * Math.min(1, lo * 1.15)) : shape === "lonjong" ? 1 - 0.1 * lo ** 2 : 1, wy = shape === "lonjong" ? 1.16 : shape === "lancip" ? 1.06 : 1;   // B121: the jaw
+  (i ? c.lineTo : c.moveTo).call(c, x + rx * ux * wx * (1 - 0.1 * Math.pow(Math.max(0, (uy + 0.35) / 1.35), 2)), y + ry * uy * (uy > 0 ? (1 + jaw) * wy : 1)); } c.closePath(); };
 /** the head: its centre (x, y), the interior width W. Draws skin, shading, hair, face, hat. */
 export function drawHead(c: CanvasRenderingContext2D, x: number, y: number, W: number, p: Person, f: Face, light: Light) {
   const lw = OUT * W * 1.15, asp = p.headAspect ?? 0.95, rx = W / 2 + lw / 2, ry = (W * asp) / 2 + lw / 2;
-  const R = p.face === "ricks", eyeY = y + (W * asp) / 2 - 0.5 * W, ex = (R ? 0.135 : 0.15) * W, jaw = R ? (MOUTH_OPEN[f.mouth.shape] ?? 0) * 0.06 : 0;   // B97: the jaw drops with the mouth   // the eye centre is 0.5 W above the chin line of the white
+  const R = p.face === "ricks", hs = R ? p.head ?? "bulat" : "bulat", up = R ? (p.eyeHigh ?? 0) * 0.05 * W : 0, eyeY = y + (W * asp) / 2 - 0.5 * W - up, ex = (R ? 0.135 * (p.eyeGap ?? 1) : 0.15) * W, jaw = R ? (MOUTH_OPEN[f.mouth.shape] ?? 0) * 0.06 : 0;   // B97: the jaw drops with the mouth   // the eye centre is 0.5 W above the chin line of the white
   c.save(); c.lineCap = c.lineJoin = "round";
   if (f.tilt) { const ny = y + 0.45 * W; c.translate(x, ny); c.rotate((f.tilt * Math.PI) / 180); c.translate(-x, -ny); }
   const T = f.turn ?? 0, tsg = Math.sign(T), ta = Math.abs(T), ecx = (side: number) => x + T * 0.19 * W + side * ex * (side === tsg ? 1 - 0.1 * ta : 1 + 0.1 * ta), esc = (side: number) => (side === tsg ? 1 - 0.3 * ta : 1);   // the far eye is narrower and nearer the edge
   if (p.hair === "long") { c.fillStyle = p.hairColor; c.strokeStyle = INK; c.lineWidth = lw; c.beginPath(); c.moveTo(x - rx * 1.05, y - ry * 0.1); c.quadraticCurveTo(x - rx * 1.16, y + ry * 0.7, x - rx * 0.9, y + ry * 0.82); c.lineTo(x + rx * 0.9, y + ry * 0.82); c.quadraticCurveTo(x + rx * 1.16, y + ry * 0.7, x + rx * 1.05, y - ry * 0.1); c.closePath(); c.fill(); c.stroke(); }   // the back of long hair, behind the head
-  c.beginPath(); hp(c, x, y, rx, ry, R, jaw); c.fillStyle = p.skin; c.fill();
-  c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, jaw); c.clip();   // soft shading: a crescent on the side away from the light, no hard edge
+  c.beginPath(); hp(c, x, y, rx, ry, R, jaw, hs); c.fillStyle = p.skin; c.fill();
+  c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, jaw, hs); c.clip();   // soft shading: a crescent on the side away from the light, no hard edge
   const g = c.createRadialGradient(x + light.x * 0.34 * W, y + light.y * 0.34 * W, W * 0.3, x + light.x * 0.34 * W, y + light.y * 0.34 * W, W * 0.8);   // B118 b: a rounder head (from 0.42 W, .26 before)
   g.addColorStop(0, "rgba(70,55,110,0)"); g.addColorStop(1, "rgba(70,55,110,.34)"); c.fillStyle = g; c.fillRect(x - W, y - W, 2 * W, 2 * W); c.restore();
-  c.strokeStyle = INK; c.lineWidth = lw; c.beginPath(); hp(c, x, y, rx, ry, R, jaw); c.stroke();
+  c.strokeStyle = INK; c.lineWidth = lw; c.beginPath(); hp(c, x, y, rx, ry, R, jaw, hs); c.stroke();
   drawHair(c, x, y, W, asp, p, lw, f.turn ?? 0);
-  if (p.beard) { c.fillStyle = p.hairColor; c.strokeStyle = INK; c.lineWidth = lw * 0.9; c.save(); c.beginPath(); hp(c, x, y, rx, ry, R); c.clip(); c.beginPath(); c.moveTo(x - rx * 1.1, y + ry * 0.35); c.quadraticCurveTo(x - rx * 0.5, y + ry * 0.66, x, y + ry * 0.64); c.quadraticCurveTo(x + rx * 0.5, y + ry * 0.66, x + rx * 1.1, y + ry * 0.35); c.lineTo(x + rx * 1.1, y + ry * 1.3); c.lineTo(x - rx * 1.1, y + ry * 1.3); c.closePath(); c.fill(); c.restore(); c.beginPath(); c.moveTo(x - rx * 0.95, y + ry * 0.35); c.quadraticCurveTo(x - rx * 0.5, y + ry * 0.66, x, y + ry * 0.64); c.quadraticCurveTo(x + rx * 0.5, y + ry * 0.66, x + rx * 0.95, y + ry * 0.35); c.stroke(); }
+  if (p.beard) { c.fillStyle = p.hairColor; c.strokeStyle = INK; c.lineWidth = lw * 0.9; c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, 0, hs); c.clip(); c.beginPath(); c.moveTo(x - rx * 1.1, y + ry * 0.35); c.quadraticCurveTo(x - rx * 0.5, y + ry * 0.66, x, y + ry * 0.64); c.quadraticCurveTo(x + rx * 0.5, y + ry * 0.66, x + rx * 1.1, y + ry * 0.35); c.lineTo(x + rx * 1.1, y + ry * 1.3); c.lineTo(x - rx * 1.1, y + ry * 1.3); c.closePath(); c.fill(); c.restore(); c.beginPath(); c.moveTo(x - rx * 0.95, y + ry * 0.35); c.quadraticCurveTo(x - rx * 0.5, y + ry * 0.66, x, y + ry * 0.64); c.quadraticCurveTo(x + rx * 0.5, y + ry * 0.66, x + rx * 0.95, y + ry * 0.35); c.stroke(); }
   // ---- face ----
+  const fx = (k: number) => x + T * k * W;   // a point of the face moves with the head turn
+  if (R && p.stubble) { c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, jaw, hs); c.clip(); const sy = eyeY + up + 0.15 * W, sg = c.createLinearGradient(0, sy, 0, sy + 0.08 * W); sg.addColorStop(0, "rgba(60,52,80,0)"); sg.addColorStop(1, "rgba(60,52,80,.17)"); c.fillStyle = sg; c.beginPath(); c.moveTo(x - rx * 1.2, sy - 0.1 * W); c.quadraticCurveTo(fx(0.2), sy + 0.02 * W, x + rx * 1.2, sy - 0.1 * W); c.lineTo(x + rx * 1.2, y + ry * 2); c.lineTo(x - rx * 1.2, y + ry * 2); c.closePath(); c.fill();
+    c.fillStyle = "rgba(40,34,56,.32)"; for (let i = 0; i < 46; i++) { const a = rndF(i) * 2 - 1, b = rndF(i + 91); c.beginPath(); c.arc(fx(0.2) + a * rx * 0.95, sy + 0.05 * W + b * (ry * 0.8), 0.007 * W, 0, 7); c.fill(); } c.restore(); }   // B121: a shaved jaw, a shadow with fine dots
+  if (R && p.mark === "bintik") { c.fillStyle = "rgba(176,112,74,.6)"; for (const s of [-1, 1]) for (const [dx, dy] of [[0, 0], [0.05, 0.03], [-0.045, 0.035], [0.012, 0.06]]) { c.beginPath(); c.arc(ecx(s) + s * dx * W, eyeY + 0.11 * W + dy * W, 0.012 * W, 0, 7); c.fill(); } }
+  if (R && p.mark === "tahi") { c.fillStyle = "#3a2622"; c.beginPath(); c.arc(fx(0.2) + 0.2 * W, eyeY + up + 0.2 * W, 0.018 * W, 0, 7); c.fill(); }
   const eye = (side: -1 | 1, shape: EyeShape, lid: number, tilt: number) => {
     const cx = ecx(side), ow = (R ? 0.135 : 0.1) * W * esc(side), oh = (R ? 0.165 : 0.125) * W, ly = eyeY - oh / 2 + lid * oh * 0.5, lx = f.look.x * 0.03 * W, lyy = f.look.y * 0.03 * W;
     c.fillStyle = INK; c.strokeStyle = INK;
@@ -64,7 +76,9 @@ export function drawHead(c: CanvasRenderingContext2D, x: number, y: number, W: n
     else if (shape === "arc") { c.lineWidth = 0.04 * W; c.beginPath(); c.arc(cx, eyeY + 0.03 * W, 0.085 * W, Math.PI * 1.08, Math.PI * 1.92); c.stroke(); }
     else { c.lineWidth = 0.036 * W; c.beginPath(); c.moveTo(cx - 0.085 * W, eyeY); c.lineTo(cx + 0.085 * W, eyeY); c.stroke(); }
   };
-  if (R) { eyeD(c, ecx(-1), eyeY, W, -1, f.eyeL, f.lidL, f.browL, f.look, esc(-1), p.brow); eyeD(c, ecx(1), eyeY, W, 1, f.eyeR, f.lidR, f.browR, f.look, esc(1), p.brow); }
+  if (R) { const es = p.eyeSize ?? 1, rl = p.lids ?? 0; eyeD(c, ecx(-1), eyeY, W, -1, f.eyeL, Math.min(0.62, f.lidL + rl), f.browL, f.look, esc(-1), p.brow, es); eyeD(c, ecx(1), eyeY, W, 1, f.eyeR, Math.min(0.62, f.lidR + rl), f.browR, f.look, esc(1), p.brow, es);
+    if (p.mark === "codet") { c.save(); c.strokeStyle = p.skin; c.lineWidth = 0.028 * W; c.lineCap = "butt"; const bx = ecx(1) + 0.035 * W * esc(1), by = eyeY - 0.092 * W * es - 0.05 * W; c.beginPath(); c.moveTo(bx - 0.03 * W, by - 0.07 * W); c.lineTo(bx + 0.02 * W, by + 0.06 * W); c.stroke(); c.restore(); }   // B121: a slit through the brow
+}
   else { eye(-1, f.eyeL, f.lidL, f.tiltL); eye(1, f.eyeR, f.lidR, f.tiltR); }
   // the brow: a plain bar. B90 (the reference face): a thick bar lying directly on the eye (touching it), the expression is the angle and a small lift, the lid pulls it down
   const brow = (side: -1 | 1, b: Brow, lid: number) => { c.save(); if (R) { c.translate(ecx(side), eyeY - 0.098 * W - b.lift * W * 0.4 + lid * 0.035 * W); c.rotate((b.angle * -side * Math.PI) / 180); c.lineWidth = 0.075 * W; c.strokeStyle = INK; c.beginPath(); c.moveTo(-0.115 * W * esc(side), 0); c.lineTo(0.115 * W * esc(side), 0); c.stroke(); c.restore(); return; }
@@ -72,8 +86,8 @@ export function drawHead(c: CanvasRenderingContext2D, x: number, y: number, W: n
   if (!R) { brow(-1, f.browL, f.lidL); brow(1, f.browR, f.lidR); }
   if (p.glasses) { c.strokeStyle = INK; c.lineWidth = 0.018 * W; for (const s of [-1, 1]) { c.beginPath(); c.arc(ecx(s), eyeY, 0.125 * W * esc(s), 0, 7); c.stroke(); } c.beginPath(); c.moveTo(ecx(-1) + 0.125 * W * esc(-1), eyeY); c.lineTo(ecx(1) - 0.125 * W * esc(1), eyeY); c.stroke(); }
   // mouth: 24 % W below the eye centre
-  const mx = x + T * 0.2 * W + f.mouth.x * W, my = eyeY + 0.24 * W + (R ? (MOUTH_OPEN[f.mouth.shape] ?? 0) * 0.03 * W : 0);
-  if (R) mouthD(c, mx, my, W, f.mouth.shape, f.mouth.tilt ?? 0);
+  const mx = x + T * 0.2 * W + f.mouth.x * W, my = eyeY + up + 0.24 * W + (R ? (MOUTH_OPEN[f.mouth.shape] ?? 0) * 0.03 * W : 0);
+  if (R) { const mw = p.mouthW ?? 1; mouthD(c, mx, my, W, f.mouth.shape, f.mouth.tilt ?? 0, mw); if (p.mark === "lesung") { c.save(); c.strokeStyle = INK; c.lineWidth = 0.016 * W; c.lineCap = "round"; for (const s of [-1, 1]) { const dx = mx + s * (0.09 * mw + 0.05) * W; c.beginPath(); c.arc(dx - s * 0.03 * W, my - 0.005 * W, 0.03 * W, s > 0 ? -0.35 * Math.PI : 0.65 * Math.PI, s > 0 ? 0.35 * Math.PI : 1.35 * Math.PI); c.stroke(); } c.restore(); } }   // B121: the mouth width, dimples by its corners
   else { c.save(); c.translate(mx, my); c.rotate(((f.mouth.tilt ?? 0) * Math.PI) / 180); c.fillStyle = INK; c.strokeStyle = INK;
   const m = f.mouth.shape;
   if (m === "line") { c.lineWidth = 0.04 * W; c.beginPath(); c.moveTo(-0.045 * W, 0); c.lineTo(0.045 * W, 0); c.stroke(); }
@@ -93,7 +107,7 @@ function drawHair(c: CanvasRenderingContext2D, x: number, y: number, W: number, 
   if (p.hair === "bald") return;
   if (p.hair in CUTS) { const rx = W / 2 + lw / 2, ry = (W * asp) / 2 + lw / 2; drawCut(c, x + T * 0.06 * W, y, W, rx, ry, CUTS[p.hair as HairCut], p.hairColor, lw); return; }
   const R = p.face === "ricks", rx = W / 2 + lw / 2, ry = (W * asp) / 2 + lw / 2; c.fillStyle = p.hairColor; c.strokeStyle = INK; c.lineWidth = lw * 0.9;
-  c.save(); c.beginPath(); hp(c, x, y, rx, ry, R); c.clip();
+  c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, 0, R ? p.head ?? "bulat" : "bulat"); c.clip();
   const base = p.hair === "fringe" ? -0.7 : -0.85, n = 8, inR = Math.min(0.98, Math.max(0.45, 0.8 + 0.3 * T)), inL = Math.min(0.98, Math.max(0.45, 0.8 - 0.3 * T)), xr = x + rx * inR * 0.9, xl = x - rx * inL * 0.9, jx = (i: number) => xr - (i / n) * (xr - xl);   // facing right: the hair mass grows on the left (back) and thins on the right
   c.beginPath(); c.moveTo(x - rx * 1.1, y + ry * 0.25); c.lineTo(x - rx * 1.1, y - ry * 1.2); c.lineTo(x + rx * 1.1, y - ry * 1.2); c.lineTo(x + rx * 1.1, y + ry * 0.25); c.lineTo(x + rx * (inR + 0.06), y + ry * 0.4);   // the tuft that hangs lowest
   for (let j = 0; j <= 4; j++) c.lineTo(x + rx * (inR + (j % 2 ? 0.05 : -0.01) + 0.012 * Math.sin(j * 2.3)), y + ry * (0.22 - j * 0.2));
@@ -242,9 +256,9 @@ function drawBrow(c: CanvasRenderingContext2D, W: number, side: -1 | 1, bs: Brow
     c.bezierCurveTo(side * 0.09 * W, 0.03 * W, -side * 0.09 * W, 0.035 * W, -side * 0.09 * W, 0.01 * W); c.fill(); }
 }
 /** an eye of the ricks face: a black oval cut by the lid, a small highlight, a brow of one thick line with round ends, lightly arched, lying on the lid (ring, arc and line eyes keep their shapes) */
-function eyeD(c: CanvasRenderingContext2D, cx: number, ey: number, W: number, side: -1 | 1, shape: EyeShape, lid: number, b: Brow, look: { x: number; y: number }, sc: number, bs: BrowStyle = "garis") {
+function eyeD(c: CanvasRenderingContext2D, cx: number, ey: number, W: number, side: -1 | 1, shape: EyeShape, lid: number, b: Brow, look: { x: number; y: number }, sc: number, bs: BrowStyle = "garis", es = 1) {
   c.save(); c.lineCap = "round"; c.fillStyle = INK; c.strokeStyle = INK;
-  const ow = 0.068 * W * sc, oh = 0.092 * W, lx = look.x * 0.025 * W, ly = look.y * 0.025 * W;
+  const ow = 0.068 * W * sc * es, oh = 0.092 * W * es, lx = look.x * 0.025 * W, ly = look.y * 0.025 * W;
   let top = ey - oh;
   if (shape === "dot" || shape === "bar") {
     const cover = Math.min(0.7, lid + (shape === "bar" ? 0.18 : 0.08)); top = ey - oh + 2 * oh * cover;
@@ -258,8 +272,8 @@ function eyeD(c: CanvasRenderingContext2D, cx: number, ey: number, W: number, si
   c.restore();
 }
 /** the mouth of the ricks face: a closed line (m, b, p), the open vowels A (talk), E, O (o), U, a shout, a smirk smile and the laugh grin; dark inside, upper teeth, tongue */
-function mouthD(c: CanvasRenderingContext2D, mx: number, my: number, W: number, m: MouthShape, tilt: number) {
-  c.save(); c.translate(mx, my); c.rotate((tilt * Math.PI) / 180); c.scale(W, W); c.lineJoin = c.lineCap = "round"; c.strokeStyle = INK;
+function mouthD(c: CanvasRenderingContext2D, mx: number, my: number, W: number, m: MouthShape, tilt: number, mw = 1) {
+  c.save(); c.translate(mx, my); c.rotate((tilt * Math.PI) / 180); c.scale(W * mw, W); c.lineJoin = c.lineCap = "round"; c.strokeStyle = INK;
   const both = m === "E" || m === "shout" || m === "grin";
   const open = (path: () => void) => {
     path(); c.fillStyle = "#3b0f19"; c.fill(); c.save(); path(); c.clip();
