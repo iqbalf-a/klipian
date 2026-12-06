@@ -163,8 +163,9 @@ def _style_check(slug: str, force: bool = False) -> list[str]:
     p = subprocess.run([motion._node.exe(), str(motion.REMOTION / "scripts" / "styleCheck.mjs"), slug], cwd=str(motion.REMOTION),
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
     lines = (p.stdout or "").splitlines()
-    if p.returncode not in (0, 1) and not lines:
-        raise motion.MotionError("style", "styleCheck: " + ((p.stderr or "no output").strip()[-300:]))
+    # a finished check ends with its summary line; a crash also exits 1 (like a check with FAILs), and taking it for a pass would import the video unchecked
+    if not any(ln.startswith("summary:") for ln in lines):
+        raise motion.MotionError("style", "styleCheck did not finish: " + ((p.stderr or "no output").strip()[-300:]))
     return style_verdict(lines, force)
 
 

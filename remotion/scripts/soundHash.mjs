@@ -6,6 +6,7 @@
 // src/catalog.ts), and the SFX table. Each entry is hashed on its own, and the set's hash is the hash of those entries, so a change to any of them
 // changes the hash. Music beds added later (PLAN-VARIETY, B15 amended) are an OPEN set: they are listed, but they are not part of the approved hash
 // until ian approves them and they are recorded in `approved`. The record keeps the hash of the approved set as it was approved (`legacyHash`).
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -39,7 +40,9 @@ export function soundSet() {
   for (const f of readdirSync(path.join(ROOT, "sfx", "wav")).filter((f) => /\.wav$/i.test(f)).sort()) {
     (OPEN_SFX.includes(f.replace(/\.wav$/i, "")) ? open : approved)[`sfx/wav/${f}`] = sha(readFileSync(path.join(ROOT, "sfx", "wav", f)));
   }
-  for (const f of readdirSync(path.join(ROOT, "sfx", "music")).filter((f) => /\.wav$/i.test(f)).sort()) {
+  const beds = path.join(ROOT, "sfx", "music");
+  if (!existsSync(beds) || !readdirSync(beds).some((f) => /\.wav$/i.test(f))) spawnSync(process.execPath, [path.join(ROOT, "sfx", "music.mjs")], { stdio: "ignore" });   // the beds are not in git: made on demand, as sfx/mix.mjs does
+  for (const f of readdirSync(beds).filter((f) => /\.wav$/i.test(f)).sort()) {
     const name = f.replace(/\.wav$/i, "");
     const entry = `sfx/music/${f}`;
     if (APPROVED_BEDS.includes(name)) approved[entry] = sha(readFileSync(path.join(ROOT, "sfx", "music", f)));

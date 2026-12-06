@@ -54,6 +54,16 @@ class ZipChecks(unittest.TestCase):
                 motion_import.style_verdict([reuse, musts], force=force)
             self.assertNotIn("overridable", cm.exception.extra)
 
+    def test_a_crashed_style_check_is_not_a_pass(self):
+        import subprocess
+        run = lambda out, err="", code=1: unittest.mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], code, stdout=out, stderr=err))
+        with unittest.mock.patch.object(motion._node, "ready", return_value=(True, "")), unittest.mock.patch.object(motion._node, "exe", return_value="node"):
+            with run("", "Error: ENOENT: no such file or directory, scandir 'sfx\\music'"), self.assertRaises(motion.MotionError) as cm:   # a crash exits 1 with no FAIL line
+                motion_import._style_check("zz")
+            self.assertIn("did not finish", str(cm.exception))
+            with run("PASS   a\nFLAG   b\n\nsummary: 1 pass, 0 fail, 1 flag"):                                                         # a finished check with only a FLAG passes
+                self.assertEqual(motion_import._style_check("zz"), ["FLAG   b"])
+
     def test_bad(self):
         self.bad({**OK, "my-video/../evil.ts": b"x"})
         self.bad({**OK, "/abs/x.ts": b"x"})
