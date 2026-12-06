@@ -1,0 +1,223 @@
+{
+  "bible": 1,
+  "question": "Kenapa Bang Ucok mengganti minyak gorengnya tiap tiga kali goreng?",
+  "titles": [
+    "Bang Ucok Ganti Minyak Tiap 3 Kali Goreng, Ternyata Ini Alasannya",
+    "Minyak Masih Bening Kok Dibuang? Wajan Sebelah Keburu Berasap",
+    "Kenapa Minyak Goreng Bekas Gampang Berasap dan Berbusa"
+  ],
+  "duration": 63.0,
+  "look": "2d",
+  "theme": "peach",
+  "stage": "round",
+  "captions": true,
+  "music": {
+    "track": "bed-waltz"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 5.0,
+      "narration": "Bang Ucok selalu mengganti minyak gorengnya tiap tiga kali goreng.",
+      "text": "Minyak dibuang tiap 3 goreng",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Minyak dibuang tiap 3 goreng",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sting",
+      "kind": "sting",
+      "dur": 1.3,
+      "narration": "Intip yuk!",
+      "text": "Intip yuk!",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tantang",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Bang Jefri, tukang gorengan di seberang, tertawa. \"Masih bening kok dibuang, Cok?\"",
+      "text": "Masih bening kok dibuang?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masih bening kok dibuang?",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hemat",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Minyak di wajan Jefri tidak pernah diganti, cuma ditambah sedikit tiap pagi.",
+      "text": "Jefri cuma menambah minyak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jefri cuma menambah minyak",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ramai",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Tahu basah, pisang, bakwan, ratusan potong masuk ke wajan yang sama setiap hari.",
+      "text": "Ratusan potong sehari",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ratusan potong sehari",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tanda",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Hari ketiga, minyaknya menggelap. Hari kelima, mengental. Tiap tahu masuk, busanya naik sampai bibir wajan.",
+      "text": "Gelap, kental, berbusa",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gelap, kental, berbusa",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "asap",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Sabtu sore, antrean sedang panjang-panjangnya. Wajan Jefri tiba-tiba berasap tebal. Pembeli batuk-batuk, lalu pindah ke seberang.",
+      "text": "Wajan Jefri berasap tebal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Wajan Jefri berasap tebal",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "fakta",
+      "kind": "result",
+      "dur": 12,
+      "narration": "Ternyata, air dari adonan dan udara memecah minyak panas tiap kali menggoreng. Pecahannya menumpuk: minyak mengental, berbusa, menggelap, dan berasap di suhu lebih rendah.",
+      "text": "Air dan udara memecah minyak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Air dan udara memecah minyak",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "senin",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Senin pagi, Jefri datang membawa jeriken minyak baru. Ucok tersenyum, lalu menghitung, satu, dua, tiga.",
+      "text": "Jefri bawa minyak baru",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jefri bawa minyak baru",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Saat minyak dipanaskan lama di suhu tinggi (sekitar 170 sampai 190 derajat Celsius), uap air dari makanan dan oksigen dari udara mempercepat kerusakan minyak lewat hidrolisis, oksidasi dan polimerisasi (Foods, MDPI, 2025).",
+      "beats": [
+        "ramai",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.mdpi.com/2304-8158/14/9/1572"
+      ]
+    },
+    {
+      "text": "Makin banyak senyawa polar hasil kerusakan itu, minyak makin kental, mudah berbusa, titik asapnya turun, warnanya menggelap dan baunya tidak sedap (Foods, MDPI, 2025).",
+      "beats": [
+        "tanda",
+        "asap",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.mdpi.com/2304-8158/14/9/1572"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dongeng gerobak: Bang Ucok mengganti minyak gorengnya tiap tiga kali goreng, Bang Jefri di seberang menertawakannya. Faktanya: tiap kali menggoreng, air dari makanan dan udara memecah minyak yang panas; minyak jadi kental, mudah berbusa, makin gelap, dan berasap di suhu yang lebih rendah. Ceritanya karangan, faktanya bersumber.",
+    "hashtags": [
+      "#jelantah",
+      "#gorengan",
+      "#faktaseru",
+      "#minyakgoreng",
+      "#intipyuk",
+      "#shorts"
+    ]
+  },
+  "thumb": "Minyak masih bening, kok *dibuang*?",
+  "needs": []
+}
