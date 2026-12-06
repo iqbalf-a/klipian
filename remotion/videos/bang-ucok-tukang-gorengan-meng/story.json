@@ -1,0 +1,836 @@
+{
+  "bible": 1,
+  "question": "Kenapa Bang Ucok mengganti minyak gorengnya tiap tiga kali goreng?",
+  "titles": [
+    "Bang Ucok Ganti Minyak Tiap 3 Kali Goreng, Ternyata Ini Alasannya",
+    "Minyak Masih Bening Kok Dibuang? Wajan Sebelah Keburu Berasap",
+    "Kenapa Minyak Goreng Bekas Gampang Berasap dan Berbusa"
+  ],
+  "duration": 59.28,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.38,
+      "narration": "Bang Ucok selalu mengganti minyak gorengnya tiap tiga kali goreng.",
+      "words": [
+        {
+          "w": "Bang",
+          "a": 0,
+          "b": 0.14
+        },
+        {
+          "w": "Ucok",
+          "a": 0.14,
+          "b": 0.48
+        },
+        {
+          "w": "selalu",
+          "a": 0.48,
+          "b": 0.8
+        },
+        {
+          "w": "mengganti",
+          "a": 0.8,
+          "b": 1.16
+        },
+        {
+          "w": "minyak",
+          "a": 1.16,
+          "b": 1.42
+        },
+        {
+          "w": "gorengnya",
+          "a": 1.42,
+          "b": 1.9
+        },
+        {
+          "w": "tiap",
+          "a": 1.9,
+          "b": 2.32
+        },
+        {
+          "w": "tiga",
+          "a": 2.32,
+          "b": 2.52
+        },
+        {
+          "w": "kali",
+          "a": 2.52,
+          "b": 2.7
+        },
+        {
+          "w": "goreng.",
+          "a": 2.7,
+          "b": 3.02
+        }
+      ],
+      "text": "Minyak dibuang tiap 3 goreng",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Minyak dibuang tiap 3 goreng",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sting",
+      "kind": "sting",
+      "dur": 1.48,
+      "narration": "Intip yuk!",
+      "words": [
+        {
+          "w": "Intip",
+          "a": 0,
+          "b": 0.15
+        },
+        {
+          "w": "yuk!",
+          "a": 0.15,
+          "b": 0.3
+        }
+      ],
+      "text": "Intip yuk!",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tantang",
+      "kind": "normal",
+      "dur": 5.3,
+      "narration": "Bang Jefri, tukang gorengan di seberang, tertawa. \"Masih bening kok dibuang, Cok?\"",
+      "words": [
+        {
+          "w": "Bang",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "Jefri,",
+          "a": 0.68,
+          "b": 1.18
+        },
+        {
+          "w": "tukang",
+          "a": 1.18,
+          "b": 1.38
+        },
+        {
+          "w": "gorengan",
+          "a": 1.38,
+          "b": 1.7
+        },
+        {
+          "w": "di",
+          "a": 1.7,
+          "b": 1.8
+        },
+        {
+          "w": "seberang,",
+          "a": 1.8,
+          "b": 2.16
+        },
+        {
+          "w": "tertawa.",
+          "a": 2.26,
+          "b": 2.58
+        },
+        {
+          "w": "\"Masih",
+          "a": 2.9,
+          "b": 3.46
+        },
+        {
+          "w": "bening",
+          "a": 3.46,
+          "b": 3.88
+        },
+        {
+          "w": "kok",
+          "a": 3.88,
+          "b": 4.02
+        },
+        {
+          "w": "dibuang,",
+          "a": 4.02,
+          "b": 4.46
+        },
+        {
+          "w": "Cok?\"",
+          "a": 4.6,
+          "b": 4.68
+        }
+      ],
+      "text": "Masih bening kok dibuang?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masih bening kok dibuang?",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hemat",
+      "kind": "normal",
+      "dur": 4.8,
+      "narration": "Minyak di wajan Jefri tidak pernah diganti, cuma ditambah sedikit tiap pagi.",
+      "words": [
+        {
+          "w": "Minyak",
+          "a": 0,
+          "b": 0.54
+        },
+        {
+          "w": "di",
+          "a": 0.54,
+          "b": 0.66
+        },
+        {
+          "w": "wajan",
+          "a": 0.66,
+          "b": 0.94
+        },
+        {
+          "w": "Jefri",
+          "a": 0.94,
+          "b": 1.3
+        },
+        {
+          "w": "tidak",
+          "a": 1.3,
+          "b": 1.52
+        },
+        {
+          "w": "pernah",
+          "a": 1.52,
+          "b": 1.72
+        },
+        {
+          "w": "diganti,",
+          "a": 1.72,
+          "b": 2.16
+        },
+        {
+          "w": "cuma",
+          "a": 2.46,
+          "b": 2.66
+        },
+        {
+          "w": "ditambah",
+          "a": 2.66,
+          "b": 3.4
+        },
+        {
+          "w": "sedikit",
+          "a": 3.4,
+          "b": 3.72
+        },
+        {
+          "w": "tiap",
+          "a": 3.72,
+          "b": 3.9
+        },
+        {
+          "w": "pagi.",
+          "a": 3.9,
+          "b": 4.14
+        }
+      ],
+      "text": "Jefri cuma menambah minyak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jefri cuma menambah minyak",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ramai",
+      "kind": "normal",
+      "dur": 6.12,
+      "narration": "Tahu basah, pisang, bakwan, ratusan potong masuk ke wajan yang sama setiap hari.",
+      "words": [
+        {
+          "w": "Tahu",
+          "a": 0,
+          "b": 0.22
+        },
+        {
+          "w": "basah,",
+          "a": 0.22,
+          "b": 0.68
+        },
+        {
+          "w": "pisang,",
+          "a": 1.02,
+          "b": 1.5
+        },
+        {
+          "w": "bakwan,",
+          "a": 1.86,
+          "b": 2.3
+        },
+        {
+          "w": "ratusan",
+          "a": 2.78,
+          "b": 3.16
+        },
+        {
+          "w": "potong",
+          "a": 3.16,
+          "b": 3.54
+        },
+        {
+          "w": "masuk",
+          "a": 3.54,
+          "b": 3.8
+        },
+        {
+          "w": "ke",
+          "a": 3.8,
+          "b": 3.94
+        },
+        {
+          "w": "wajan",
+          "a": 3.94,
+          "b": 4.32
+        },
+        {
+          "w": "yang",
+          "a": 4.32,
+          "b": 4.44
+        },
+        {
+          "w": "sama",
+          "a": 4.44,
+          "b": 4.86
+        },
+        {
+          "w": "setiap",
+          "a": 4.86,
+          "b": 5.34
+        },
+        {
+          "w": "hari.",
+          "a": 5.34,
+          "b": 5.52
+        }
+      ],
+      "text": "Ratusan potong sehari",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ratusan potong sehari",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tanda",
+      "kind": "normal",
+      "dur": 7.3,
+      "narration": "Hari ketiga, minyaknya menggelap. Hari kelima, mengental. Tiap tahu masuk, busanya naik sampai bibir wajan.",
+      "words": [
+        {
+          "w": "Hari",
+          "a": 0,
+          "b": 0.32
+        },
+        {
+          "w": "ketiga,",
+          "a": 0.32,
+          "b": 0.76
+        },
+        {
+          "w": "minyaknya",
+          "a": 1.02,
+          "b": 1.48
+        },
+        {
+          "w": "menggelap.",
+          "a": 1.48,
+          "b": 1.9
+        },
+        {
+          "w": "Hari",
+          "a": 2.2,
+          "b": 2.54
+        },
+        {
+          "w": "kelima,",
+          "a": 2.54,
+          "b": 2.92
+        },
+        {
+          "w": "mengental.",
+          "a": 3.22,
+          "b": 3.62
+        },
+        {
+          "w": "Tiap",
+          "a": 4.2,
+          "b": 4.7
+        },
+        {
+          "w": "tahu",
+          "a": 4.7,
+          "b": 4.86
+        },
+        {
+          "w": "masuk,",
+          "a": 4.86,
+          "b": 5.22
+        },
+        {
+          "w": "busanya",
+          "a": 5.42,
+          "b": 5.7
+        },
+        {
+          "w": "naik",
+          "a": 5.7,
+          "b": 6.08
+        },
+        {
+          "w": "sampai",
+          "a": 6.08,
+          "b": 6.6
+        },
+        {
+          "w": "bibir",
+          "a": 6.6,
+          "b": 6.92
+        },
+        {
+          "w": "wajan.",
+          "a": 6.92,
+          "b": 7.3
+        }
+      ],
+      "text": "Gelap, kental, berbusa",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gelap, kental, berbusa",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "asap",
+      "kind": "normal",
+      "dur": 9.06,
+      "narration": "Sabtu sore, antrean sedang panjang-panjangnya. Wajan Jefri tiba-tiba berasap tebal. Pembeli batuk-batuk, lalu pindah ke seberang.",
+      "words": [
+        {
+          "w": "Sabtu",
+          "a": 0,
+          "b": 0.94
+        },
+        {
+          "w": "sore,",
+          "a": 0.94,
+          "b": 1.2
+        },
+        {
+          "w": "antrean",
+          "a": 1.52,
+          "b": 1.84
+        },
+        {
+          "w": "sedang",
+          "a": 1.84,
+          "b": 2.34
+        },
+        {
+          "w": "panjang-panjangnya.",
+          "a": 2.34,
+          "b": 3.72
+        },
+        {
+          "w": "Wajan",
+          "a": 3.72,
+          "b": 4.08
+        },
+        {
+          "w": "Jefri",
+          "a": 4.08,
+          "b": 4.46
+        },
+        {
+          "w": "tiba-tiba",
+          "a": 4.46,
+          "b": 4.84
+        },
+        {
+          "w": "berasap",
+          "a": 4.84,
+          "b": 5.16
+        },
+        {
+          "w": "tebal.",
+          "a": 5.16,
+          "b": 5.42
+        },
+        {
+          "w": "Pembeli",
+          "a": 5.74,
+          "b": 6.26
+        },
+        {
+          "w": "batuk-batuk,",
+          "a": 6.26,
+          "b": 7.14
+        },
+        {
+          "w": "lalu",
+          "a": 7.14,
+          "b": 7.62
+        },
+        {
+          "w": "pindah",
+          "a": 7.62,
+          "b": 8.06
+        },
+        {
+          "w": "ke",
+          "a": 8.06,
+          "b": 8.16
+        },
+        {
+          "w": "seberang.",
+          "a": 8.16,
+          "b": 8.52
+        }
+      ],
+      "text": "Wajan Jefri berasap tebal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Wajan Jefri berasap tebal",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "fakta",
+      "kind": "result",
+      "dur": 11.76,
+      "narration": "Ternyata, air dari adonan dan udara memecah minyak panas tiap kali menggoreng. Pecahannya menumpuk: minyak mengental, berbusa, menggelap, dan berasap di suhu lebih rendah.",
+      "words": [
+        {
+          "w": "Ternyata,",
+          "a": 0,
+          "b": 0.62
+        },
+        {
+          "w": "air",
+          "a": 0.9,
+          "b": 1.44
+        },
+        {
+          "w": "dari",
+          "a": 1.44,
+          "b": 1.68
+        },
+        {
+          "w": "adonan",
+          "a": 1.68,
+          "b": 2.22
+        },
+        {
+          "w": "dan",
+          "a": 2.22,
+          "b": 2.38
+        },
+        {
+          "w": "udara",
+          "a": 2.38,
+          "b": 2.88
+        },
+        {
+          "w": "memecah",
+          "a": 2.88,
+          "b": 3.54
+        },
+        {
+          "w": "minyak",
+          "a": 3.54,
+          "b": 3.76
+        },
+        {
+          "w": "panas",
+          "a": 3.76,
+          "b": 4.08
+        },
+        {
+          "w": "tiap",
+          "a": 4.08,
+          "b": 4.42
+        },
+        {
+          "w": "kali",
+          "a": 4.42,
+          "b": 4.64
+        },
+        {
+          "w": "menggoreng.",
+          "a": 4.64,
+          "b": 5.06
+        },
+        {
+          "w": "Pecahannya",
+          "a": 5.46,
+          "b": 6
+        },
+        {
+          "w": "menumpuk:",
+          "a": 6,
+          "b": 6.46
+        },
+        {
+          "w": "minyak",
+          "a": 6.82,
+          "b": 7.16
+        },
+        {
+          "w": "mengental,",
+          "a": 7.16,
+          "b": 8.04
+        },
+        {
+          "w": "berbusa,",
+          "a": 8.04,
+          "b": 8.7
+        },
+        {
+          "w": "menggelap,",
+          "a": 9.12,
+          "b": 9.54
+        },
+        {
+          "w": "dan",
+          "a": 9.64,
+          "b": 9.94
+        },
+        {
+          "w": "berasap",
+          "a": 9.94,
+          "b": 10.48
+        },
+        {
+          "w": "di",
+          "a": 10.48,
+          "b": 10.62
+        },
+        {
+          "w": "suhu",
+          "a": 10.62,
+          "b": 10.9
+        },
+        {
+          "w": "lebih",
+          "a": 10.9,
+          "b": 11.08
+        },
+        {
+          "w": "rendah.",
+          "a": 11.08,
+          "b": 11.4
+        }
+      ],
+      "text": "Air dan udara memecah minyak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Air dan udara memecah minyak",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "senin",
+      "kind": "normal",
+      "dur": 9.38,
+      "narration": "Senin pagi, Jefri datang membawa jeriken minyak baru. Ucok tersenyum, lalu menghitung, satu, dua, tiga.",
+      "words": [
+        {
+          "w": "Senin",
+          "a": 0,
+          "b": 0.5
+        },
+        {
+          "w": "pagi,",
+          "a": 0.5,
+          "b": 0.98
+        },
+        {
+          "w": "Jefri",
+          "a": 0.98,
+          "b": 1.52
+        },
+        {
+          "w": "datang",
+          "a": 1.52,
+          "b": 1.9
+        },
+        {
+          "w": "membawa",
+          "a": 1.9,
+          "b": 2.22
+        },
+        {
+          "w": "jeriken",
+          "a": 2.22,
+          "b": 2.56
+        },
+        {
+          "w": "minyak",
+          "a": 2.56,
+          "b": 2.8
+        },
+        {
+          "w": "baru.",
+          "a": 2.8,
+          "b": 3.04
+        },
+        {
+          "w": "Ucok",
+          "a": 4.1,
+          "b": 4.82
+        },
+        {
+          "w": "tersenyum,",
+          "a": 4.82,
+          "b": 5.3
+        },
+        {
+          "w": "lalu",
+          "a": 5.48,
+          "b": 5.84
+        },
+        {
+          "w": "menghitung,",
+          "a": 5.84,
+          "b": 6.28
+        },
+        {
+          "w": "satu,",
+          "a": 6.28,
+          "b": 7.46
+        },
+        {
+          "w": "dua,",
+          "a": 7.58,
+          "b": 8.42
+        },
+        {
+          "w": "tiga.",
+          "a": 8.72,
+          "b": 9.38
+        }
+      ],
+      "text": "Jefri bawa minyak baru",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jefri bawa minyak baru",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Saat minyak dipanaskan lama di suhu tinggi (sekitar 170 sampai 190 derajat Celsius), uap air dari makanan dan oksigen dari udara mempercepat kerusakan minyak lewat hidrolisis, oksidasi dan polimerisasi (Foods, MDPI, 2025).",
+      "beats": [
+        "ramai",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.mdpi.com/2304-8158/14/9/1572"
+      ]
+    },
+    {
+      "text": "Makin banyak senyawa polar hasil kerusakan itu, minyak makin kental, mudah berbusa, titik asapnya turun, warnanya menggelap dan baunya tidak sedap (Foods, MDPI, 2025).",
+      "beats": [
+        "tanda",
+        "asap",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.mdpi.com/2304-8158/14/9/1572"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dongeng gerobak: Bang Ucok mengganti minyak gorengnya tiap tiga kali goreng, Bang Jefri di seberang menertawakannya. Faktanya: tiap kali menggoreng, air dari makanan dan udara memecah minyak yang panas; minyak jadi kental, mudah berbusa, makin gelap, dan berasap di suhu yang lebih rendah. Ceritanya karangan, faktanya bersumber.",
+    "hashtags": [
+      "#jelantah",
+      "#gorengan",
+      "#faktaseru",
+      "#minyakgoreng",
+      "#intipyuk",
+      "#shorts"
+    ]
+  },
+  "thumb": "Minyak masih bening, kok *dibuang*?",
+  "needs": [],
+  "stage": "round",
+  "theme": "peach",
+  "look": "2d",
+  "captions": true,
+  "music": {
+    "track": "bed-waltz"
+  }
+}
