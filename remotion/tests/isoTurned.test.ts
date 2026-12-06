@@ -1,6 +1,6 @@
 /* B106: turnedBox (a door on its hinge) and cavity (an opened thing). At angle 0 a turned box is the same box as block(); a cavity shows three inner faces. */
 import assert from "node:assert/strict";
-import { block, cavity, isoOrder, turnedBox, turnedAt } from "../src/iso.ts";
+import { block, cavity, isoOrder, PERSON_R, turnedBox, turnedAt } from "../src/iso.ts";
 
 const close = (a: readonly (readonly number[])[], b: readonly (readonly number[])[]) => a.length === b.length && a.every((p, i) => Math.hypot(p[0] - b[i][0], p[1] - b[i][1]) < 1e-6);
 const key = (pts: readonly (readonly number[])[]) => pts.map((p) => `${p[0].toFixed(3)},${p[1].toFixed(3)}`).sort().join(" ");
@@ -25,4 +25,13 @@ const at = (id: string) => ord.indexOf(id);
 assert.ok(at("fridge") < at("base") && at("fridge") < at("cabinet") && at("fridge") < at("top"), `the fridge is behind the counter: ${ord}`);
 assert.ok(at("base") < at("top") && at("top") < at("kettle") && at("kettle") < at("cabinet"), `counter parts bottom up: ${ord}`);
 assert.ok(at("mat") < at("fridge"), `the mat under the door first: ${ord}`);
+// B127: a queue 0.35 m apart (the WC queue of pak-rt-menempel-tulisan-dilara, faces piled on screen) throws; PERSON_R apart (0.5 m) is fine;
+// a person on a chair lists it in `with`; the two iso videos made before B127 pass allowOverlap
+const man = (id: string, x: number, y: number, extra: object = {}) => ({ id, a: [x - PERSON_R, y - PERSON_R, 0] as [number, number, number], b: [x + PERSON_R, y + PERSON_R, 1.7] as [number, number, number], ...extra });
+assert.throws(() => isoOrder([man("j1", 2, 1), man("j2", 2, 1.35)]), /B127: "j1" and "j2" pass through each other/);
+assert.equal(isoOrder([man("j1", 2, 1), man("j2", 2, 1.5)]).length, 2, "people 2 PERSON_R apart touch at most");
+const chair = box("chair", [0, 0, 0], [0.5, 0.5, 0.9]);
+assert.throws(() => isoOrder([chair, man("sitter", 0.25, 0.3)]), /B127/);
+assert.equal(isoOrder([chair, man("sitter", 0.25, 0.3, { with: ["chair"] })]).length, 2, "a sitter lists the chair");
+assert.equal(isoOrder([man("j1", 2, 1), man("j2", 2, 1.35)], { allowOverlap: true }).length, 2, "pre-B127 videos");
 console.log("isoTurned: ok");

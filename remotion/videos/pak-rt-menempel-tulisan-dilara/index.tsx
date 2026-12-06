@@ -29,7 +29,7 @@ const Can: React.FC<{ x: number; y: number; z0: number; z1: number; r: number; t
   <Polys polys={cylinder([x, y, z0], [x, y, z1], r, r1 ?? r, [1, 0, 0], [0, 1, 0], U, O)} tones={tones} />
 );
 type Thing = { id: string; a: P3; b: P3; node: React.ReactNode };
-const Ordered: React.FC<{ things: Thing[] }> = ({ things }) => <>{isoOrder(things).map((x) => <React.Fragment key={x.id}>{x.node}</React.Fragment>)}</>;
+const Ordered: React.FC<{ things: Thing[] }> = ({ things }) => <>{isoOrder(things, { allowOverlap: true }).map((x) => <React.Fragment key={x.id}>{x.node}</React.Fragment>)}</>;
 /** a person card as a thing of the set: the box it stands in (feet at x, y) */
 const who = (id: string, x: number, y: number, node: React.ReactNode, seat = false): Thing => ({ id, a: [x - 0.25, y - 0.1, 0], b: [x + 0.25, y + 0.1, seat ? 1.1 : 1.7], node: <Stand at={P(x, y, 0)}>{node}</Stand> });
 /** text drawn on a wall plane, in metres (the plane flips z up, so the text flips back) */

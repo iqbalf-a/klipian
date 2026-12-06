@@ -76,9 +76,17 @@ export function cavity(a: P3, b: P3, u: number, o: P2 = [0, 0]): { walls: Poly[]
 
 /** B106 (g): the paint order of the objects of an iso place, from their world boxes (a = min corner, b = max corner, the box that holds the whole object,
     a swung door included). A is behind B when a plane separates them with B on the viewer's side: A.b[k] <= B.a[k] on some axis k (the viewer looks from
-    +x, +y, +z). A stable topological sort: objects that do not touch keep the order given. Never order the objects of a place by hand. */
-export function isoOrder<T extends { a: P3; b: P3 }>(items: readonly T[]): T[] {
+    +x, +y, +z). A stable topological sort: objects that do not touch keep the order given. Never order the objects of a place by hand.
+    B127: two boxes that share volume throw (one passes through the other), unless one lists the other in `with` (the chair it sits on, the cubby it stands in,
+    the open door a person walks past). A person's box is their footprint, PERSON_R around their feet. `allowOverlap` is only for the iso videos made before B127. */
+export const PERSON_R = 0.25;   // B127: half a person's footprint (shoulders and elbows): two people this far apart never have overlapping faces on screen
+export function isoOrder<T extends { a: P3; b: P3; id?: string; with?: readonly string[] }>(items: readonly T[], opts: { allowOverlap?: boolean } = {}): T[] {
   const eps = 1e-6;
+  if (!opts.allowOverlap) for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const p = items[i], q = items[j];
+    if ((q.id !== undefined && p.with?.includes(q.id)) || (p.id !== undefined && q.with?.includes(p.id))) continue;
+    if ([0, 1, 2].every((k) => p.a[k] < q.b[k] - eps && q.a[k] < p.b[k] - eps)) throw new Error(`B127: "${p.id}" and "${q.id}" pass through each other: boxes [${p.a}]-[${p.b}] and [${q.a}]-[${q.b}] share volume (move one, or list the other in "with" if it sits on or in it)`);
+  }
   const behind = (p: T, q: T) => [0, 1, 2].some((k) => p.b[k] <= q.a[k] + eps);
   const n = items.length, before: number[][] = items.map(() => []), deg = items.map(() => 0);
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && behind(items[i], items[j]) && !behind(items[j], items[i])) { before[i].push(j); deg[j]++; }

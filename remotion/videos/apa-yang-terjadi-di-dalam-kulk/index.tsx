@@ -168,7 +168,7 @@ const Window: React.FC<{ tt: number }> = ({ tt }) => {
 
 /** The objects of a place in their paint order (B106 g): each with the world box that holds all of it, sorted by isoOrder, never by hand. */
 type Thing = { id: string; a: P3; b: P3; node: React.ReactNode };
-const Ordered: React.FC<{ things: Thing[] }> = ({ things }) => <>{isoOrder(things).map((x) => <React.Fragment key={x.id}>{x.node}</React.Fragment>)}</>;
+const Ordered: React.FC<{ things: Thing[] }> = ({ things }) => <>{isoOrder(things, { allowOverlap: true }).map((x) => <React.Fragment key={x.id}>{x.node}</React.Fragment>)}</>;
 
 /** The kitchen: the shell and a window, then (in isoOrder) a counter with a stove and a steaming kettle, an upper cabinet, the room thermometer, a floor
     mat and the fridge (its box holds the swung door), then the air that moves. The room fades in with `sw`; the fridge is there from frame 0. */

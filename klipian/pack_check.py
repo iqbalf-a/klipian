@@ -93,6 +93,7 @@ RICKS3_SOLIDS_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-mal
 RICKS3_SFX_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-kelapa-muda-yang-membu"]   # made before B111: sound times as numbers
 RICKS3_UNDERFOOT_V1 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu", "telur-baru-dibeli-kok-malah-di"]   # made before B119: no underfoot (berondong and tukang tahu left it on 2026-12-06: B125 a)
 RICKS3_ROLE_V1 = list(RICKS3_UNDERFOOT_V1)  # made before B120: no role per person
+ISO_OVERLAP_V1 = ["apa-yang-terjadi-di-dalam-kulk", "pak-rt-menempel-tulisan-dilara"]   # iso videos made before B127: isoOrder(things, { allowOverlap: true })
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
 RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)
 RICKS3_WALK_MAX = 1.1                                                # act.ts WALK_MAX: the walk cycle cannot keep up above this (m/s); the render throws otherwise
@@ -609,6 +610,8 @@ def check(folder: Path) -> list[str]:
             out.append(f'FAIL set.json: a {story.get("look")} video has at least 3 places ({"B75" if story.get("look") == "2d" else "B106"}): add "places": ["...", "...", "..."] (another room, a cross section, another side, a zoom into a lens), each drawn in index.tsx; a camera push over one drawing is not a place')
     if story.get("look") == "iso" and not any("isoOrder(" in f.read_text(encoding="utf-8") for f in folder.glob("*.tsx")):   # B106 g
         out.append("FAIL index.tsx: an iso video draws the objects of each place through isoOrder(things) (B106 g: each { id, a, b, node } with the world box that holds all of it), never in an order written by hand: a nearer object drawn first makes the farther one pass through it")
+    if folder.name not in ISO_OVERLAP_V1 and any("allowOverlap" in f.read_text(encoding="utf-8") for f in folder.glob("*.tsx")):   # B127
+        out.append("FAIL index.tsx: allowOverlap is only for the iso videos made before B127: fix the clash isoOrder names (move one, give a person PERSON_R around the feet, or list what they sit on in `with`)")
     if kind and kind in section(rec, "Set kinds"):
         out.append(f"FAIL set.json: the set kind \"{kind}\" is used by a recent video: draw a different set")
     return out
