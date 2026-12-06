@@ -14,14 +14,18 @@ import WORDS from "./words.json";
 import { LOOP_AT, T, TOTAL, cast, cutawayAt, outroShots, shots } from "./cast.ts";
 import { World } from "./world.tsx";
 import { Cutaway } from "./cutaway.tsx";
+import { sfx } from "./sfx.ts";
 
 export const story = storyJson as unknown as StoryT;
 const FPS = 30;
 const READ = WORDS as CapWord[];
 
+const HITS = sfx(story);   // B114: the lamps, the steam and the hanging things answer the sounds
+/** B119, B125 b: gravel round the people of the lane; the workshop's clean tiled floor gets none (the cooks and the porter stand among the stove, the buckets and the rack) */
+const UNDERFOOT: SceneDef["underfoot"] = [{ kind: "gravel", who: ["rohim", "dika"] }];
 const parts: SceneDef["parts"] = [{ part: "sky" }];
-const mainDef: SceneDef = { seconds: LOOP_AT, cast, shots, parts, extras: (t) => <World t={t} /> };
-const outroDef: SceneDef = { seconds: TOTAL - LOOP_AT, cast, shots: outroShots, parts, extras: (t) => <World t={t} /> };
+const mainDef: SceneDef = { seconds: LOOP_AT, cast, shots, parts, hits: HITS, underfoot: UNDERFOOT, extras: (t) => <World t={t} /> };
+const outroDef: SceneDef = { seconds: TOTAL - LOOP_AT, cast, shots: outroShots, parts, hits: HITS, underfoot: UNDERFOOT, extras: (t) => <World t={t} /> };
 
 // ---------- the hook claim at frame 0 (B41): 2 to 5 words, big, in the top third; it fades after the first sentence and comes back over the last 0.5 s (the loop) ----------
 const HOOK_LINES = [{ text: "AIR ", key: "ASAM", rest: "" }, { text: "KE SUSU", key: "", rest: "" }, { text: "KEDELAI", key: "", rest: "" }];

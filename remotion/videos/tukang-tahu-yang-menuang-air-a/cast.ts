@@ -17,11 +17,12 @@ import WORDS from "./words.json";
 export const TOTAL = 56.52, LOOP_AT = 55.82;   // the voice ends at 55.82 s; from there the picture is the first moment again (the loop)
 
 // ---------- the people (all new for this video) --------------------------------------------------------------------------------------
-export const KARYO: Person = { skin: "#ffffff", hair: "sapuan", hairColor: "#2b2420", shirt: "#f2efe6", shirt2: "#3f6fb0", garment: "apron", pants: "#4a4038", shoe: "#7a5232", build: "round", mustache: true, rag: "#f6c453", headAspect: 0.9, face: "ricks" };
-export const BAYU: Person = { skin: "#ffffff", hair: "jambul", hairColor: "#1d1a24", hat: "beanie", hatColor: "#2f9b6a", shirt: "#ff8a3d", shirt2: "#e0692a", garment: "buttons", pants: "#3a5fb0", shoe: "#f4efe2", build: "slim", headAspect: 0.86, face: "ricks" };
-export const ROHIM: Person = { skin: "#ffffff", hair: "fringe", hairColor: "#3a2414", shirt: "#2f6b4f", shirt2: "#24553e", garment: "jacket", pants: "#2b2d3c", shoe: "#c9302c", build: "normal", badge: true, headAspect: 0.92, face: "ricks" };
-export const JALU: Person = { skin: "#ffffff", hair: "curly", hairColor: "#20160e", shirt: "#8aa0b8", shirt2: "#6c8299", garment: "uniform", pants: "#5a3d2b", shoe: "#2f2f3a", build: "round", scarf: "#ff7aa8", headAspect: 0.94, face: "ricks" };
-export const DIKA: Person = { skin: "#ffffff", hair: "short", hairColor: "#5a3418", hat: "headset", hatColor: "#2b2d3c", shirt: "#cfe3ff", shirt2: "#9a5cc4", garment: "vest", pants: "#7a8c99", shoe: "#ffd447", build: "slim", backpack: "#e8453c", headAspect: 0.88, face: "ricks" };
+// B120 roles: Karyo and his new helper Bayu are cooks at the tofu vats (aprons), Rohim and Jalu labourers loading the market pickup (bandanas), Dika a neighbour on the lane; B121 faces
+export const KARYO: Person = { role: "juru_masak", skin: "#ffffff", hair: "sapuan", hairColor: "#2b2420", shirt: "#f2efe6", shirt2: "#3f6fb0", garment: "apron", pants: "#4a4038", shoe: "#7a5232", build: "round", mustache: true, rag: "#f6c453", headAspect: 0.9, lids: 0.3, mouthW: 1.3, mark: "codet", brow: "tebal", face: "ricks" };
+export const BAYU: Person = { role: "juru_masak", skin: "#ffffff", hair: "jambul", hairColor: "#1d1a24", hat: "cap", hatColor: "#2f9b6a", shirt: "#ff8a3d", shirt2: "#f4efe2", garment: "apron", pants: "#3a5fb0", shoe: "#f4efe2", build: "slim", headAspect: 0.86, head: "lancip", eyeSize: 1.3, eyeGap: 0.85, mark: "bintik", brow: "lengkung", face: "ricks" };
+export const ROHIM: Person = { role: "tukang", skin: "#ffffff", hair: "fringe", hairColor: "#3a2414", hat: "bandana", hatColor: "#e8453c", shirt: "#f2c14e", shirt2: "#24553e", garment: "vest", pants: "#2b2d3c", shoe: "#c9302c", build: "normal", headAspect: 0.92, head: "kotak", eyeHigh: -0.8, lids: 0.15, stubble: true, brow: "lurus", face: "ricks" };
+export const JALU: Person = { role: "tukang", skin: "#ffffff", hair: "curly", hairColor: "#20160e", hat: "bandana", hatColor: "#ffd447", shirt: "#8aa0b8", shirt2: "#6c8299", garment: "tee", pants: "#5a3d2b", shoe: "#2f2f3a", build: "round", scarf: "#ff7aa8", headAspect: 0.94, head: "lonjong", eyeGap: 1.2, mouthW: 0.85, mark: "lesung", brow: "kacang", face: "ricks" };
+export const DIKA: Person = { role: "warga", skin: "#ffffff", hair: "short", hairColor: "#5a3418", hat: "cap", hatColor: "#2b2d3c", shirt: "#cfe3ff", shirt2: "#9a5cc4", garment: "vest", pants: "#7a8c99", shoe: "#ffd447", build: "slim", headAspect: 0.88, eyeSize: 0.8, eyeHigh: 0.8, mark: "tahi", brow: "pendek", face: "ricks" };
 
 // ---------- the places ---------------------------------------------------------------------------------------------------------------
 export const STOVE = { x: -0.5, z: -1.7, w: 3.6, d: 0.8, h: 0.5 };
@@ -123,14 +124,16 @@ const members: Member[] = [
 
 const op = (grip: (t: number) => Pt, t0: number, dur: number, lean = 14, height = 1.03): Beat => ({ t: t0, dur, operate: { grip, lean: () => lean, height: () => height, stance: 0.3 } });
 const pourOp = (p: Pour, lean = 14): Beat => op((t) => { const d = dipAt(t, [p]); return d ? d.p : p.home; }, p.t0 - 0.1, p.hold + 1.3, lean);
+/** B116 a, B118 d: the dipper rests in a bucket on the floor, out of reach standing: he stoops to take it out and again to put it back */
+const dips = (p: Pour): Beat[] => [{ t: p.t0 - 0.2, body: "stoop", dur: 0.3 }, { t: p.t0 + p.hold + 0.7, body: "stoop", dur: 0.5 }];
 const say = (a: number, b: number, seed: number): Beat[] => [{ t: a - 0.1, face: "talk", dur: b - a + 0.2 }, { t: a - 0.1, talk: win(a, b + 0.05), accents: accents(a, b), seed }];
 
 const tracks: Record<string, Beat[]> = {
   karyo: [
-    pourOp(POURS_S[0], 16), { t: 0, attend: [POT_S[0], RIM, POT_S[2]], amt: 0.5 }, { t: T.kedelai + 0.3, face: "focus", dur: 1.0 },
+    pourOp(POURS_S[0], 16), ...dips(POURS_S[0]), { t: 0, attend: [POT_S[0], RIM, POT_S[2]], amt: 0.5 }, { t: T.kedelai + 0.3, face: "focus", dur: 1.0 },
     { t: T.bayu + 0.2, glance: "bayu", dur: 1.4 }, { t: T.tiga, stance: "hip", hand: "l" }, { t: T.tiga + 0.1, face: "laugh", dur: 0.8 },
     { t: T.menutup + 0.2, glance: "bayu", dur: 1.0 }, { t: T.q1 + 0.4, face: "focus", dur: 1.0 },
-    { t: T.diam - 0.1, face: "neutral", dur: 1.0 }, { t: T.diam, attend: null }, pourOp(POURS_S[1], 16), { t: T.lagi + 0.3, stance: "chest", hand: "r" },
+    { t: T.diam - 0.1, face: "neutral", dur: 1.0 }, { t: T.diam, attend: null }, pourOp(POURS_S[1], 16), ...dips(POURS_S[1]), { t: T.lagi + 0.3, stance: "chest", hand: "r" },
     { t: T.ngakak + 0.2, glance: "bayu", dur: 1.2 }, { t: T.q2e + 0.2, lean: -4 },
     { t: T.tapi - 0.1, lean: 0 }, { t: T.tapi, attend: [POT_S[0], RIM, POT_S[2]], amt: 0.55 }, { t: T.awan, face: "focus", dur: 2.4 }, { t: T.kuning, point: [POT_S[0], RIM, POT_S[2]], dur: 1.2, hand: "r", lean: 10, dip: 0.05 },
     { t: T.jam + 0.2, attend: null }, { t: T.klakson, glance: [PARK.x, 1.2, PARK.z], dur: 1.3 }, { t: T.klakson + 0.1, face: "laugh", dur: 0.7 },
@@ -138,13 +141,13 @@ const tracks: Record<string, Beat[]> = {
     op(LIFT, T.rahasia - 0.2, 1.8, 18), { t: T.rahasia + 0.5, face: "laugh", dur: 1.0 },
     { t: T.tiga2 - 0.6, walk: [-2.85, -0.65], dur: 0.7 }, { t: T.tiga2 + 0.1, walk: [-2.6, 0.9], dur: 1.5 }, { t: T.naik, walk: [-1.6, 1.6], dur: 1.4 }, { t: T.naik + 0.2, point: [PARK.x - 1.4, 1.0, PARK.z], dur: 1.2, hand: "r", lean: 8, dip: 0.04 },
     { t: T.airBasi - 0.1, attend: "bayu", amt: 0.5 }, { t: T.airBasi + 0.3, face: "laugh", dur: 1.2 }, { t: T.kunci, stance: "chest", hand: "l" },
-    { t: T.besok - 1.4, walk: [-2.85, -0.6], dur: 2.35 }, { t: T.besok + 0.99, walk: [-2.3, -1.05], dur: 0.75 }, { t: T.besok + 0.2, attend: null },
-    pourOp(POURS_S[2], 16), { t: POURS_S[2].t0, attend: [POT_S[0], RIM, POT_S[2]], amt: 0.5 },
+    { t: T.besok - 1.6, walk: [-2.85, -0.6], dur: 2.35 }, { t: T.besok + 0.78, walk: [-2.3, -1.05], dur: 0.68 },   // back at the stove before he stoops for the dipper { t: T.besok + 0.2, attend: null },
+    pourOp(POURS_S[2], 16), ...dips(POURS_S[2]), { t: POURS_S[2].t0, attend: [POT_S[0], RIM, POT_S[2]], amt: 0.5 },
   ],
   bayu: [
     { t: 0, attend: [POT_B[0], RIM, POT_B[2]], amt: 0.4 }, { t: 0, stance: "chest", hand: "l" },
-    { t: T.bayu - 0.4, walk: B_TAP, dur: 0.8 }, { t: T.pegawai, face: "laugh", dur: 0.8 }, pourOp(POURS_B[0], 14), { t: T.taruhan - 0.4, walk: [1.3, -1.05], dur: 0.8 },
-    { t: T.taruhan, point: [POT_B[0], RIM, POT_B[2]], dur: 1.2, hand: "r", lean: 8, dip: 0.04 }, { t: T.tiga, hop: 1, dur: 0.5 },
+    { t: T.bayu - 0.4, walk: B_TAP, dur: 0.8 }, { t: T.pegawai, face: "laugh", dur: 0.8 }, pourOp(POURS_B[0], 14), ...dips(POURS_B[0]), { t: T.tiga - 0.35, walk: [1.3, -1.05], dur: 0.6 },   // back to his pot once the dipper is in its bucket
+    { t: T.taruhan + 0.55, point: [POT_B[0], RIM, POT_B[2]], dur: 1.2, hand: "r", lean: 8, dip: 0.04 }, { t: T.tiga + 0.3, hop: 1, dur: 0.5 },
     { t: T.menutup - 0.1, dur: T.q1 - T.menutup + 0.1, operate: { grip: NOSE(1.3, -1.05), lean: () => -6, height: () => 1.03, stance: 0.3 } }, { t: T.menutup, face: "focus", dur: 0.9 },
     { t: T.q1 - 0.15, point: [POT_S[0], RIM, POT_S[2]], dur: T.q1e - T.q1 + 0.4, hand: "l", lean: 12, dip: 0.05 }, ...say(T.q1, T.q1e, 4),
     { t: T.q1e + 0.2, stance: "hip", hand: "l" }, { t: T.diam, glance: "karyo", dur: 1.5 },
@@ -157,8 +160,8 @@ const tracks: Record<string, Beat[]> = {
     { t: T.masih, face: "surprise", dur: 1.6 }, { t: T.tanpa, face: "focus", dur: 1.6 },
     { t: T.rahasia + 0.2, glance: [POT_S[0], RIM + 0.4, POT_S[2]], dur: 1.6 }, { t: T.rahasia + 0.4, face: "surprise", dur: 1.0 },
     { t: T.tiga2, attend: null }, { t: T.tiga2, walk: [0.9, 0.4], dur: 1.6 }, { t: T.airBasi, face: "surprise", dur: 1.0 }, { t: T.airBasi + 0.1, attend: "karyo", amt: 0.4 },
-    { t: T.besok, walk: [1.3, -1.05], dur: 1.5 }, { t: T.besok + 0.2, attend: null },
-    pourOp(POURS_B[1], 14), { t: T.asam3, face: "focus", dur: 1.0 },
+    { t: T.besok - 0.6, walk: [1.3, -1.05], dur: 1.5 }, { t: T.besok + 0.2, attend: null },
+    pourOp(POURS_B[1], 14), ...dips(POURS_B[1]), { t: T.asam3, face: "focus", dur: 1.0 },
   ],
   rohim: [   // the market loader: waits on the lane for the pickup, then takes the trays into its bed
     { t: 0, attend: "karyo", amt: 0.3 }, { t: T.klakson + 0.5, glance: "karyo", dur: 1.2 }, { t: T.klakson + 0.6, stance: "hip", hand: "l" },

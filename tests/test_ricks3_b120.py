@@ -19,7 +19,7 @@ class RoleTest(unittest.TestCase):
         self.assertEqual(role_lines("new-video", ', role: "satpam", hat: "police", badge: true'), [])
 
     def test_old_video_not_asked(self):
-        self.assertEqual(role_lines("tukang-tahu-yang-menuang-air-a", ""), [])
+        self.assertEqual(role_lines("penjual-kelapa-muda-yang-membu", ""), [])
 
 
 if __name__ == "__main__":

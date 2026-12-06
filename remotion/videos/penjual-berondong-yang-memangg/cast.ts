@@ -19,13 +19,13 @@ export const TOTAL = 46.04, LOOP_AT = 45.34;   // the voice ends at 45.34 s; fro
 
 // ---------- the people (all new for this video) --------------------------------------------------------------------------------------
 /** Bang Juned, the puffed-rice seller: a working vest over a yellow tee, an orange towel round his neck, side-parted hair, sandals */
-export const JUNED: Person = { skin: "#ffffff", hair: "belah", hairColor: "#2a1e18", shirt: "#ffd23f", shirt2: "#33357a", garment: "vest", pants: "#4f6b3a", shoe: "#e8e0cc", build: "normal", rag: "#ff6b4a", headAspect: 0.87, face: "ricks" };
-/** Mas Tegar, the chip seller next to him: a red shirt, glasses (the one in five), spiky hair, slim */
-export const TEGAR: Person = { skin: "#ffffff", hair: "jabrik", hairColor: "#3a1f12", shirt: "#e8453c", shirt2: "#ffe9c2", garment: "buttons", pants: "#2f3b5a", shoe: "#ffd447", build: "slim", glasses: true, headAspect: 0.84, face: "ricks" };
-/** three schoolboys on their way home: the white-and-red primary uniform, each with his own hair, hat and bag */
-export const ANAK1: Person = { skin: "#ffffff", hair: "short", hairColor: "#1d1a24", hat: "cap", hatColor: "#d6303a", shirt: "#f7f7f2", shirt2: "#d6303a", garment: "uniform", pants: "#d6303a", shoe: "#2b2d3c", build: "slim", backpack: "#2f7fd8", headAspect: 0.9, face: "ricks" };
-export const ANAK2: Person = { skin: "#ffffff", hair: "curly", hairColor: "#5a3418", shirt: "#f7f7f2", shirt2: "#d6303a", garment: "uniform", pants: "#d6303a", shoe: "#f4efe2", build: "round", backpack: "#ffd447", headAspect: 0.95, face: "ricks" };
-export const ANAK3: Person = { skin: "#ffffff", hair: "fringe", hairColor: "#2a1a12", hat: "beanie", hatColor: "#3cc4b0", shirt: "#f7f7f2", shirt2: "#d6303a", garment: "uniform", pants: "#d6303a", shoe: "#c9302c", build: "normal", backpack: "#8a5cd8", headAspect: 0.88, face: "ricks" };
+export const JUNED: Person = { role: "penjual", skin: "#ffffff", hair: "belah", hairColor: "#2a1e18", shirt: "#ffd23f", shirt2: "#33357a", garment: "vest", pants: "#4f6b3a", shoe: "#e8e0cc", build: "normal", rag: "#ff6b4a", headAspect: 0.87, head: "kotak", eyeSize: 0.85, mouthW: 1.2, stubble: true, brow: "tebal", face: "ricks" };
+/** Mas Tegar, the chip seller next to him: a red shirt, a teal rag on the shoulder (a seller, B120), glasses (the one in five), spiky hair, slim */
+export const TEGAR: Person = { role: "penjual", skin: "#ffffff", hair: "jabrik", hairColor: "#3a1f12", shirt: "#e8453c", shirt2: "#ffe9c2", garment: "buttons", pants: "#2f3b5a", shoe: "#ffd447", build: "slim", rag: "#3cc4b0", glasses: true, headAspect: 0.84, head: "lancip", eyeGap: 1.15, mark: "tahi", brow: "lengkung", face: "ricks" };
+/** three schoolboys on their way home (pelajar, B120): the white-and-red primary school clothes, each with his own neat hair, cap or none, bag and face (B121) */
+export const ANAK1: Person = { role: "pelajar", skin: "#ffffff", hair: "short", hairColor: "#1d1a24", hat: "cap", hatColor: "#d6303a", shirt: "#f7f7f2", shirt2: "#d6303a", garment: "school", pants: "#d6303a", shoe: "#2b2d3c", build: "slim", backpack: "#2f7fd8", headAspect: 0.9, eyeSize: 1.25, eyeHigh: -0.8, mark: "bintik", brow: "pendek", face: "ricks" };
+export const ANAK2: Person = { role: "pelajar", skin: "#ffffff", hair: "cepak", hairColor: "#5a3418", shirt: "#f7f7f2", shirt2: "#d6303a", garment: "school", pants: "#d6303a", shoe: "#f4efe2", build: "round", backpack: "#ffd447", headAspect: 0.95, head: "lebar", eyeGap: 0.85, lids: 0.2, mouthW: 0.85, brow: "kacang", face: "ricks" };
+export const ANAK3: Person = { role: "pelajar", skin: "#ffffff", hair: "fringe", hairColor: "#2a1a12", shirt: "#f7f7f2", shirt2: "#d6303a", garment: "school", pants: "#d6303a", shoe: "#c9302c", build: "normal", backpack: "#8a5cd8", headAspect: 0.88, head: "lonjong", eyeHigh: 0.6, mark: "lesung", brow: "lurus", face: "ricks" };
 
 // ---------- the places ---------------------------------------------------------------------------------------------------------------
 export const DRUM = { x: 0, y: 0.78, r: 0.2, half: 0.45 };          // the drum's centre, radius and half length along x
@@ -39,7 +39,7 @@ export const CABINET = { x: -0.3, z: -1.3 }, BASIN: Pt = [-1.5, 0, -0.45];
 export const STAND = { x: -2.4, z: -0.5 }, HAMMER_REST: Pt = [0.95, 0.03, 0.28];
 const K1_AT: [number, number] = [2.4, 1.6], K2_AT: [number, number] = [0.5, 1.75], K3_AT: [number, number] = [2.6, 1.15];
 /** the queue at the end, off to the front left of Juned: the boys line up while the cut-away hides the field, Tegar takes the front on "Sekarang" */
-const Q: [number, number][] = [[-1.6, 1.3], [-2.0, 1.8], [-2.4, 2.3], [-2.8, 2.8]];
+export const Q: [number, number][] = [[-1.6, 1.3], [-2.0, 1.8], [-2.4, 2.3], [-2.8, 2.8]];
 
 /** B107: the footprints people never stand in or walk through */
 const box = (id: string, x: number, z: number, hw: number, hd: number): Solid => ({ id, x: [x - hw, x + hw], z: [z - hd, z + hd] });
@@ -78,7 +78,7 @@ export const mix = (a: Pt, b: Pt, u: number): Pt => [a[0] + (b[0] - a[0]) * u, a
 /** the cutaway hides the 3D world from "dalam" to "Mas" (the reset of the drum, the lid and the sack happens there) */
 export const cutawayAt: [number, number] = [T.dalam - 0.1, T.mas2 - 0.08];
 const LOAD = [T.tabung - 0.1, T.diputar - 0.15] as const;   // the drum stands still with its lid open while the insert shows the rice inside (B116 e)
-const STOP = T.bang2 - 0.6, RESUME = T.dalam + 2.5, SPIN = 2 * Math.PI * 0.55;   // the crank turns about once in two seconds, stops when Juned goes to the sack
+const STOP = T.q2 - 0.1, RESUME = T.dalam + 2.5, SPIN = 2 * Math.PI * 0.55;   // the crank turns about once in two seconds, stops on Tegar's question, when Juned goes to the sack (he is there before he crouches for the hoop)
 /** the drum's turn angle at t (radians) */
 const turned = (t: number) => (t < LOAD[0] ? t : t < LOAD[1] ? LOAD[0] : t - (LOAD[1] - LOAD[0]));   // seconds of turning so far
 export const drumAngle = (t: number) => (t < STOP ? SPIN * turned(t) : t < RESUME ? SPIN * turned(STOP) : SPIN * turned(STOP) + SPIN * (t - RESUME));
@@ -142,8 +142,9 @@ const tracks: Record<string, Beat[]> = {
     { t: T.bang1 - 0.1, face: "neutral", dur: 1.6 }, { t: T.diam, attend: [DRUM.x, DRUM.y, 0], amt: 0.6 }, { t: T.sepuluh, face: "focus", dur: 1.4 },
     { t: T.q2e + 0.05, glance: "tegar", dur: 0.7 },
     { t: STOP, walk: J_MOUTH, dur: 1.8 }, { t: STOP + 0.2, attend: null },
-    op(HOOP, T.memasang - 0.15, 0.95, 18, 1.0), { t: T.memasang, face: "focus", dur: 1.0 },
-    op(HAMMER, T.mengangkat - 0.3, T.dor - T.mengangkat + 1.3, 6, 1.05, HAMMER_FREE), { t: T.mengangkat, face: "laugh", dur: 0.9 },
+    // B116 a, B118 d: the hoop and the hammer lie on the grass, out of reach standing: he crouches to take each up
+    op(HOOP, T.memasang - 0.15, 0.95, 18, 1.0), { t: T.memasang - 0.25, body: "crouch", dur: 0.3 }, { t: T.memasang, face: "focus", dur: 1.0 },
+    op(HAMMER, T.mengangkat - 0.3, T.dor - T.mengangkat + 1.3, 6, 1.05, HAMMER_FREE), { t: T.mengangkat - 0.35, body: "crouch", dur: 0.3 }, { t: T.mengangkat, face: "laugh", dur: 0.9 },
     { t: T.dor - 0.05, face: "surprise", dur: 0.6 }, { t: T.dor + 0.7, face: "laugh", dur: 1.2 },
     { t: T.dalam + 1.2, walk: J_AT, dur: 2.2 }, op(CRANK, RESUME, TOTAL - RESUME), { t: RESUME, attend: [DRUM.x, DRUM.y, 0], amt: 0.5 },
     { t: T.terpental + 0.2, glance: "tegar", dur: 1.2 }, { t: T.kaget, face: "laugh", dur: 0.9 },

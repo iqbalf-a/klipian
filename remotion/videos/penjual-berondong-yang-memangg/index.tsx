@@ -13,7 +13,7 @@ import { ImpactFrame, SpeedLines } from "../../src/ricks3/hyper.tsx";
 import type { StoryT } from "../../src/schema.ts";
 import storyJson from "./story.json";
 import WORDS from "./words.json";
-import { LOOP_AT, T, TOTAL, cast, cutawayAt, outroShots, shots } from "./cast.ts";
+import { LOOP_AT, Q, T, TOTAL, cast, cutawayAt, outroShots, shots } from "./cast.ts";
 import { World } from "./world.tsx";
 import { Cutaway } from "./cutaway.tsx";
 import { sfx } from "./sfx.ts";
@@ -23,14 +23,16 @@ const FPS = 30;
 const READ = WORDS as CapWord[];
 const HITS = sfx(story);
 const LAND = T.terpental + 1.1;   // Tegar lands from his flight
+/** B119: dug earth round the machine's worn dirt patch where everyone stands; tall grass where the queue stands at the patch's edge */
+const UNDERFOOT: SceneDef["underfoot"] = [{ kind: "soil" }, { kind: "grass", at: [Q[1], Q[2], Q[3]] }];
 
 const parts: SceneDef["parts"] = [{ part: "sky" }];
 const mainDef: SceneDef = {
-  seconds: LOOP_AT, cast, shots, parts, hits: HITS, extras: (t) => <World t={t} />,
+  seconds: LOOP_AT, cast, shots, parts, hits: HITS, underfoot: UNDERFOOT, extras: (t) => <World t={t} />,
   hold: [{ t: T.dor, dur: 0.13 }, { t: T.terpental + 0.05, dur: 0.1 }],
   shake: [{ t: T.dor, amp: 0.015, punch: 0.12, dur: 0.5 }, { t: LAND, amp: 0.01, punch: 0.06, dur: 0.35 }],
 };
-const outroDef: SceneDef = { seconds: TOTAL - LOOP_AT, cast, shots: outroShots, parts, hits: HITS, extras: (t) => <World t={t} /> };
+const outroDef: SceneDef = { seconds: TOTAL - LOOP_AT, cast, shots: outroShots, parts, hits: HITS, underfoot: UNDERFOOT, extras: (t) => <World t={t} /> };
 
 // ---------- the hook claim at frame 0 (B41): 2 to 5 words, big, in the top third; it fades after the first sentence and comes back over the last 0.5 s (the loop) ----------
 const HOOK_LINES = [{ text: "BERAS DI", key: "", rest: "" }, { text: "", key: "TABUNG BESI", rest: "" }];

@@ -91,7 +91,7 @@ RICKS3_LOOK_TOON = ["alasan-ilmiah-di-balik-laranga"]   # made under B87 (the ca
 RICKS3_CAMERA_V1 = ["penjual-es-balok-yang-mengubur"]               # ricks3 videos made before B86 (narrative camera): they keep the old camera checks only
 RICKS3_SOLIDS_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan"]   # made before B107: no SOLIDS
 RICKS3_SFX_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-kelapa-muda-yang-membu"]   # made before B111: sound times as numbers
-RICKS3_UNDERFOOT_V1 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-berondong-yang-memangg", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu", "telur-baru-dibeli-kok-malah-di", "tukang-tahu-yang-menuang-air-a"]   # made before B119: no underfoot
+RICKS3_UNDERFOOT_V1 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu", "telur-baru-dibeli-kok-malah-di"]   # made before B119: no underfoot (berondong and tukang tahu left it on 2026-12-06: B125 a)
 RICKS3_ROLE_V1 = list(RICKS3_UNDERFOOT_V1)  # made before B120: no role per person
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
 RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)

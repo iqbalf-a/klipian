@@ -19,7 +19,7 @@ class UnderfootTest(unittest.TestCase):
         self.assertEqual(foot_lines("new-video", ', underfoot: [{ kind: "soil", who: ["ani"] }]'), [])
 
     def test_old_video_not_asked(self):
-        self.assertEqual(foot_lines("penjual-berondong-yang-memangg", ""), [])
+        self.assertEqual(foot_lines("penjual-kelapa-muda-yang-membu", ""), [])
 
 
 if __name__ == "__main__":
