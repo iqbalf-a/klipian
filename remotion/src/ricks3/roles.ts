@@ -1,12 +1,12 @@
 /* B120 (ian 2026-12-06): a person's look comes from their role. Each cast member says who they are (`role: "satpam"`), and the role decides
    the garment, the hat, the hair and the job items they may have; uniqueness (B61, B70) is then found INSIDE the role: colours, hair, build,
    headAspect, glasses or a scarf, never an off-role hat or garment. makeCast refuses a person whose look does not fit their role. */
-import type { Garment, Hat, Person } from "./draw.ts";
+import { FEM_HAIR, type Garment, type Hat, type Person } from "./draw.ts";
 
 type Hair = Person["hair"];
 /** the things that say a job; scarf, hem, grime, glasses and the face are free in every role */
 type Item = "rag" | "backpack" | "badge" | "patch" | "idcard" | "tie";
-type Rule = { what: string; garment: Garment[]; hat: (Hat | "none")[]; hair?: Hair[]; items: Item[]; must?: [string, (p: Person) => boolean][]; colour?: [string, (p: Person) => boolean][] };
+type Rule = { what: string; men?: true; garment: Garment[]; hat: (Hat | "none")[]; hair?: Hair[]; items: Item[]; must?: [string, (p: Person) => boolean][]; colour?: [string, (p: Person) => boolean][] };
 
 const NEAT: Hair[] = ["short", "cepak", "belah", "sapuan", "bald"];
 const lum = (hex: string) => { const n = parseInt(hex.replace("#", "").slice(0, 6), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
@@ -37,27 +37,33 @@ export const ROLES = {
   operator: { what: "a call or radio operator, a DJ, a pilot on the radio: the only role with a headset", garment: ["buttons", "service", "tee", "jacket"], hat: ["headset"], items: ["idcard", "patch", "badge"] },
   warga: { what: "a passer-by, a neighbour, a buyer, a customer, a father at home", garment: ["tee", "buttons", "jacket", "koko", "vest"], hat: ["none", "cap", "peci", "beanie"], items: [] },
   anak: { what: "a child at play (not in school clothes)", garment: ["tee", "buttons"], hat: ["none", "cap", "beanie"], items: ["backpack"] },
-  kakek: { what: "an old man at home or at the mosque (B82: at most 1 person in 5 is older)", garment: ["koko", "buttons"], hat: ["none", "peci"], items: [] },
+  kakek: { what: "an old man at home or at the mosque (B82: at most 1 person in 5 is older)", men: true, garment: ["koko", "buttons"], hat: ["none", "peci"], items: [] },
 } satisfies Record<string, Rule>;
 export type Role = keyof typeof ROLES;
 
-/** long hair reads as a drifter, a fisherman or a student; a bun reads female (the casts are male for now, B122) */
+/** long hair reads as a drifter, a fisherman or a student; the old bun is the rejected female design (a woman's bun is cepol, B123) */
 const LONG_OK: Role[] = ["warga", "mahasiswa", "nelayan"];
 const NO_ROLE_HATS: Hat[] = ["tophat", "bowler", "ranger"];
 const NO_ROLE_GARMENTS: Garment[] = ["dress", "uniform"];
 const ITEMS: Item[] = ["rag", "backpack", "badge", "patch", "idcard", "tie"];
+/** B123: a woman (lashes) wears her own hair, in a role with a neat-hair list a neat one, or a hijab; a blus where the role has a shirt, a gamis where it has a koko */
+const NEAT_F: Hair[] = ["bob", "cepol", "kuncir", "kepang"];
+const hers = (p: Person) => [p.hijab && "a hijab", p.skirt && "a skirt", (p.garment === "blus" || p.garment === "gamis") && `a ${p.garment}`, (FEM_HAIR as Hair[]).includes(p.hair) && `hair "${p.hair}"`].filter(Boolean);
 
 /** what is wrong with this person's look for their role: [] when it fits; a person with no role gets one line asking for it */
 export function roleProblems(p: Person): string[] {
   if (!p.role) return ["no role: give every person a role from src/ricks3/roles.ts (B120)"];
   const r: Rule | undefined = (ROLES as Record<string, Rule>)[p.role];
   if (!r) return [`unknown role "${p.role}": one of ${Object.keys(ROLES).join(", ")}`];
-  const out: string[] = [], hat = p.hat ?? "none";
-  if (NO_ROLE_GARMENTS.includes(p.garment) || !r.garment.includes(p.garment)) out.push(`garment "${p.garment}" is not a ${p.role}'s (${r.garment.join(", ")})`);
+  const out: string[] = [], hat = p.hat ?? "none", woman = !!p.lashes;
+  const garments: Garment[] = [...r.garment, ...(woman && r.garment.includes("buttons") ? ["blus" as const] : []), ...(woman && r.garment.includes("koko") ? ["gamis" as const] : [])];
+  if (NO_ROLE_GARMENTS.includes(p.garment) || !garments.includes(p.garment)) out.push(`garment "${p.garment}" is not a ${p.role}'s (${garments.join(", ")})`);
   if ((hat !== "none" && NO_ROLE_HATS.includes(hat)) || !r.hat.includes(hat)) out.push(`hat "${hat}" is not a ${p.role}'s (${r.hat.join(", ")})`);
-  if (p.hair === "bun") out.push(`hair "bun" reads female (the casts are male for now, B122)`);
-  else if (p.hair === "long" && !LONG_OK.includes(p.role as Role)) out.push(`long hair only for ${LONG_OK.join(", ")}`);
-  else if (r.hair && !r.hair.includes(p.hair)) out.push(`hair "${p.hair}" is not a ${p.role}'s (${r.hair.join(", ")})`);
+  if (woman) { const ok = r.hair ? NEAT_F : (FEM_HAIR as Hair[]); if (r.men) out.push(`a ${p.role} is a man (B123)`); if (p.hijab && hat !== "none") out.push(`a hijab hides the hat (B123: hat none)`); if (!p.hijab && !ok.includes(p.hair)) out.push(`a woman's hair is a hijab or ${ok.join(", ")} (B123), not "${p.hair}"`); }
+  else if (hers(p).length) out.push(`${hers(p).join(", ")}: a woman's (B123), and a woman has lashes`);
+  if (p.hair === "bun") out.push(`hair "bun" is the old female design (a woman wears cepol, B123)`);
+  else if (!woman && p.hair === "long" && !LONG_OK.includes(p.role as Role)) out.push(`long hair only for ${LONG_OK.join(", ")}`);
+  else if (!woman && r.hair && !r.hair.includes(p.hair)) out.push(`hair "${p.hair}" is not a ${p.role}'s (${r.hair.join(", ")})`);
   for (const it of ITEMS) if (p[it] && !r.items.includes(it)) out.push(`${it} is not a ${p.role}'s (${r.items.join(", ") || "no job items"})`);
   for (const [need, ok] of [...(r.must ?? []), ...(r.colour ?? [])]) if (!ok(p)) out.push(`a ${p.role} needs ${need}`);
   if (hat === "peci" && !dark(p.hatColor ?? "#1d1b24")) out.push(`a peci is black or very dark (hatColor ${p.hatColor})`);
@@ -91,3 +97,17 @@ const SAMPLES: [Role, Omit<Person, keyof typeof base>][] = [
   ["kakek", { role: "kakek", head: "lonjong", eyeSize: 0.8, lids: 0.35, mouthW: 1.1, hair: "short", hairColor: "#d8d4cc", hat: "peci", shirt: "#f2efe6", shirt2: "#d8d0bc", garment: "koko", pants: "#3a3a40", mustache: true }],
 ];
 export const ROLE_SAMPLES: [Role, Person][] = SAMPLES.map(([r, p]) => [r, { ...base, ...p }]);
+
+/** B123: the approved women (ian 2026-12-06, option A of the sheet RicksWomenSheet: lashes, no blush, no lip colour), each in a role, each her own face (B121);
+    copy how a woman is made (lashes, her hair or a hijab, a skirt, a blus or a gamis), never these colours and faces */
+const WOMEN: [string, Omit<Person, keyof typeof base> & Partial<Person>][] = [
+  ["ibu (warga)", { role: "warga", lashes: true, brow: "lengkung", lids: 0.3, mouthW: 1.2, hijab: "#c86a8a", hair: "bald", hairColor: "#222", shirt: "#4a6fa5", shirt2: "#f2e6c8", garment: "gamis", pants: "#3a3a40" }],
+  ["pelajar", { role: "pelajar", lashes: true, brow: "lengkung", head: "lancip", eyeSize: 1.15, hair: "kuncir", hairColor: "#2a1c18", shirt: "#f7f6f1", shirt2: "#e6e4dc", garment: "school", pants: "#2a2a30", skirt: "#7d8592", skirtLen: "lutut", shoe: "#1d1b22" }],
+  ["pegawai", { role: "pegawai", lashes: true, head: "lonjong", eyeGap: 0.9, mouthW: 0.85, hair: "bob", hairColor: "#3a2418", shirt: "#f2c4c4", shirt2: "#ffffff", garment: "blus", pants: "#2a2a30", skirt: "#2e3a52", skirtLen: "lutut", idcard: "#2e6db4" }],
+  ["mahasiswa", { role: "mahasiswa", lashes: true, brow: "lengkung", eyeSize: 1.27, mark: "tahi", hair: "panjang", hairColor: "#4a2c1c", shirt: "#e8b04a", shirt2: "#c98a2a", garment: "tee", pants: "#3a4a62" }],
+  ["penjual", { role: "penjual", lashes: true, brow: "kacang", head: "lebar", lids: 0.3, hair: "cepol", hairColor: "#20181a", shirt: "#3d8b5a", shirt2: "#f4efe0", garment: "apron", pants: "#2a2a30", skirt: "#b8324f", skirtLen: "mata_kaki", sleeve: true, build: "round" }],
+  ["anak", { role: "anak", lashes: true, brow: "pendek", headAspect: 0.88, eyeSize: 1.25, eyeHigh: -0.4, hair: "kuncir2", hairColor: "#2a1a12", shirt: "#ff8fb0", shirt2: "#e06a90", garment: "tee", pants: "#2a2a30", skirt: "#ffd23f", skirtLen: "lutut", build: "slim" }],
+  ["remaja (warga)", { role: "warga", lashes: true, brow: "lengkung", head: "lancip", eyeHigh: -0.4, eyeGap: 1.1, hijab: "#5fb3a8", hijab2: "#ffffff", hair: "bald", hairColor: "#222", shirt: "#f4efe0", shirt2: "#5fb3a8", garment: "blus", sleeve: true, pants: "#2a2a30", skirt: "#2e3a52", skirtLen: "mata_kaki" }],
+  ["guru", { role: "guru", lashes: true, brow: "lengkung", head: "lonjong", eyeSize: 0.85, mark: "bintik", hair: "kepang", hairColor: "#3a2416", shirt: "#7a4fb0", shirt2: "#5a3a88", garment: "buttons", pants: "#2b2d3c" }],
+];
+export const WOMAN_SAMPLES: [string, Person][] = WOMEN.map(([n, p]) => [n, { ...base, ...p }]);

@@ -87,6 +87,8 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
   for (const m of members) if (m.person.role) { const bad = roleProblems(m.person); if (bad.length) throw new Error(`B120: ${m.name} (${m.person.role}): ${bad.join("; ")}`); }
   // B121: in a cast that gives roles (a video made after B120), every two faces differ in at least 3 face parts
   if (members.length && members.every((m) => m.person.role)) { const bad = faceProblems(members.map((m) => [m.name, m.person])); if (bad.length) throw new Error(`B121: ${bad.join("; ")}`); }
+  // B123: the cast stays mostly male: fewer women (lashes) than men among the people who give a role
+  { const roled = members.filter((m) => m.person.role), women = roled.filter((m) => m.person.lashes); if (women.length && 2 * women.length >= roled.length) throw new Error(`B123: ${women.length} of the ${roled.length} people with a role are women (${women.map((m) => m.name).join(", ")}): fewer women than men`); }
   // glance = two attend beats; everything sorted by time
   const prepared: Record<string, Beat[]> = {};
   for (const m of members) {

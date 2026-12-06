@@ -1,9 +1,10 @@
-/* B120 roles (src/ricks3/roles.ts): `npm test`. Every sample of the role sheet fits its role; an off-role hat, garment, hair or job item is named;
+/* B120 roles (src/ricks3/roles.ts) and B123 women: `npm test`. Every sample of the role sheet fits its role; an off-role hat, garment, hair or job item is named;
    a missing must (a satpam's badge, a kurir's backpack) is named; makeCast refuses a person whose look does not fit the role they give. */
 import assert from "node:assert/strict";
 import { makeCast } from "../src/ricks3/act.ts";
 import type { Person } from "../src/ricks3/draw.ts";
-import { ROLES, ROLE_SAMPLES, roleProblems } from "../src/ricks3/roles.ts";
+import { ROLES, ROLE_SAMPLES, WOMAN_SAMPLES, roleProblems } from "../src/ricks3/roles.ts";
+import { faceProblems } from "../src/ricks3/faces.ts";
 
 
 let n = 0;
@@ -29,4 +30,21 @@ yes(roleProblems({ ...base, hat: undefined }).some((s) => s.includes("hat \"none
 assert.throws(() => makeCast([{ name: "Rudi", person: { ...base, hat: "bowler" }, at: [0, 0] }], {}), /B120: Rudi \(satpam\)/);
 yes(!!makeCast([{ name: "Rudi", person: base, at: [0, 0] }], {}), "makeCast takes a person who fits");
 yes(!!makeCast([{ name: "Old", person: { ...base, role: undefined, hat: "bowler" }, at: [0, 0] }], {}), "a person without a role (a video made before B120) is not refused");
+// B123: the approved women fit their roles and have their own faces; her parts are a woman's; the cast stays mostly male
+for (const [name, look] of WOMAN_SAMPLES) yes(roleProblems(look).length === 0, `the woman ${name} fits: ${roleProblems(look).join("; ")}`);
+yes(faceProblems(WOMAN_SAMPLES).length === 0, `the women's faces differ: ${faceProblems(WOMAN_SAMPLES).join("; ")}`);
+const her: Person = { ...base, role: "warga", garment: "tee", hat: undefined, badge: false, lashes: true, hair: "kuncir" };
+yes(roleProblems(her).length === 0, "a woman with a ponytail in a tee fits warga");
+yes(roleProblems({ ...her, hair: "short" }).some((s) => s.includes("a woman's hair")), "a woman wears her own hair or a hijab");
+yes(roleProblems({ ...her, role: "satpam", garment: "service", hat: "police", badge: true, hair: "panjang" }).some((s) => s.includes("bob, cepol")), "a satpam woman wears neat hair");
+yes(roleProblems({ ...her, garment: "blus" }).length === 0 && roleProblems({ ...her, garment: "gamis" }).length === 0, "a warga woman may wear a blus or a gamis");
+yes(roleProblems({ ...her, role: "ojek", garment: "blus", hat: "helmet" }).some((s) => s.includes("garment \"blus\"")), "no blus where the role wears no shirt");
+yes(roleProblems({ ...her, hijab: "#5fb3a8", hat: "cap" }).some((s) => s.includes("hijab hides the hat")), "a hijab hides the hat");
+yes(roleProblems({ ...her, role: "kakek" }).some((s) => s.includes("is a man")), "a kakek is a man");
+yes(roleProblems({ ...her, lashes: undefined }).some((s) => s.includes("a woman's (B123)")), "a man has no women's hair");
+yes(roleProblems({ ...base, skirt: "#2e3a52" }).some((s) => s.includes("a skirt")), "a man wears no skirt");
+const man = (i: number, face: Partial<Person>) => ({ name: `M${i}`, person: { ...base, ...face }, at: [i, 0] as [number, number] });
+const woman = { name: "Sari", person: { ...WOMAN_SAMPLES[2][1] }, at: [5, 0] as [number, number] };
+assert.throws(() => makeCast([man(0, {}), woman], {}), /B123: 1 of the 2 people with a role are women/);
+yes(!!makeCast([man(0, {}), man(1, { head: "kotak", eyeSize: 1.3, mark: "tahi" }), woman], {}), "one woman with two men is a cast");
 console.log(`roles: ${n + 1} checks pass`);
