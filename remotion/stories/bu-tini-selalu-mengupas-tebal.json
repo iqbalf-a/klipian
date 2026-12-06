@@ -1,0 +1,247 @@
+{
+  "bible": 1,
+  "question": "Kenapa Bu Tini selalu mengupas tebal kentang yang kehijauan?",
+  "titles": [
+    "Bu Tini Selalu Kupas Tebal Kentang Hijau, Ternyata Ini Alasannya",
+    "Kentang Hijau Masih Bisa Dimakan? Perkedel Dodi Keburu Pahit",
+    "Kenapa Kentang yang Kehijauan Harus Dikupas Tebal"
+  ],
+  "duration": 63.0,
+  "look": "2d",
+  "theme": "cream",
+  "stage": "slab",
+  "captions": true,
+  "music": {
+    "track": "bed-curious"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.0,
+      "narration": "Bu Tini selalu mengupas tebal kentang yang kehijauan.",
+      "text": "Kulit hijau dikupas tebal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kulit hijau dikupas tebal",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sting",
+      "kind": "sting",
+      "dur": 1.3,
+      "narration": "Intip yuk!",
+      "text": "Intip yuk!",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tantang",
+      "kind": "normal",
+      "dur": 5.0,
+      "narration": "Dodi, pegawai barunya, protes. \"Sayang, Bu, itu masih bisa dimakan!\"",
+      "text": "Itu masih bisa dimakan!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Itu masih bisa dimakan!",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "buang",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Tiap pagi, sebaskom kulit tebal masuk tong sampah. Kata Dodi, itu sama saja buang uang.",
+      "text": "Sebaskom kulit tiap pagi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sebaskom kulit tiap pagi",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "coba",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Sabtu, Bu Tini ke pasar. Dodi memasak perkedel, kulitnya dikupas tipis. Katanya, \"Hijaunya hilang kok kalau digoreng.\"",
+      "text": "Dodi mengupas tipis",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dodi mengupas tipis",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jendela",
+      "kind": "normal",
+      "dur": 7.0,
+      "narration": "Padahal, karung kentang itu tiap pagi kena matahari dari jendela. Tunasnya pun sudah mencuat.",
+      "text": "Karung kena matahari",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Karung kena matahari",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pahit",
+      "kind": "normal",
+      "dur": 8.0,
+      "narration": "Siangnya, Pak Harun, langganan paling setia, menggigit perkedel pertama. \"Kok pahit? Lidahku kayak kebakar!\" Piringnya didorong.",
+      "text": "Kok pahit?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok pahit?",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "fakta",
+      "kind": "result",
+      "dur": 13.5,
+      "narration": "Ternyata, hijaunya cuma klorofil, tidak beracun. Tapi cahaya yang membuatnya hijau juga memicu racun solanin, paling banyak di kulit dan mata tunas. Digoreng pun, kadarnya hampir tidak turun.",
+      "text": "Cahaya memicu solanin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Cahaya memicu solanin",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "senin",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Senin pagi, Dodi memindahkan karung kentang ke lemari yang gelap. Lalu ia mengupas, tebal sekali.",
+      "text": "Karung pindah ke gelap",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Karung pindah ke gelap",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Warna hijau pada kentang adalah klorofil, yang muncul karena cahaya dan tidak beracun; cahaya yang sama juga menaikkan solanin, makin lama dan makin terang cahayanya makin banyak (Purdue University, 2020).",
+      "beats": [
+        "jendela",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.purdue.edu/hla/sites/yardandgarden/shining-a-light-on-why-potatoes-turn-green/"
+      ]
+    },
+    {
+      "text": "Glikoalkaloid seperti solanin paling banyak ada di kulit kentang, dan kadarnya sangat tinggi di tunas dan mata tunas (BfR; Purdue University).",
+      "beats": [
+        "hook",
+        "jendela",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.bfr.bund.de/en/faq/solanine__glycoalkaloids__in_potatoes-204310.html",
+        "https://www.purdue.edu/hla/sites/yardandgarden/shining-a-light-on-why-potatoes-turn-green/"
+      ]
+    },
+    {
+      "text": "Memasak (memanggang, merebus, menggoreng, microwave) tidak menurunkan kadar glikoalkaloid secara berarti; rasa pahit atau rasa terbakar di mulut adalah tanda awalnya, dan kentang seperti itu jangan dimakan (Health Canada; BfR).",
+      "beats": [
+        "coba",
+        "pahit",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/glycoalkaloids-foods.html",
+        "https://www.bfr.bund.de/en/faq/solanine__glycoalkaloids__in_potatoes-204310.html"
+      ]
+    },
+    {
+      "text": "Bagian yang hijau dan mata tunas sebaiknya dibuang dengan banyak, dan kentang disimpan di tempat yang sejuk, kering dan gelap (BfR; Health Canada).",
+      "beats": [
+        "hook",
+        "senin"
+      ],
+      "sources": [
+        "https://www.bfr.bund.de/en/faq/solanine__glycoalkaloids__in_potatoes-204310.html",
+        "https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/glycoalkaloids-foods.html"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dongeng warung: Bu Tini selalu mengupas tebal kentang yang kehijauan, Dodi pegawai barunya menganggap itu buang uang. Faktanya: hijaunya cuma klorofil, tapi cahaya yang membuat kentang hijau juga memicu solanin, yang paling banyak di kulit dan mata tunas, dan hampir tidak berkurang saat dimasak. Simpan kentang di tempat gelap. Ceritanya karangan, faktanya bersumber: Purdue University, BfR (Jerman), Health Canada.",
+    "hashtags": [
+      "#kentang",
+      "#solanin",
+      "#faktaseru",
+      "#dapur",
+      "#intipyuk",
+      "#shorts"
+    ]
+  },
+  "thumb": "Kentang hijau, *kok dikupas tebal*?",
+  "needs": []
+}
