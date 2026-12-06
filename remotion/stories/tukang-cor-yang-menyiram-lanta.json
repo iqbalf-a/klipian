@@ -7,12 +7,12 @@
     "Lantai Cor Disiram Tujuh Hari, Tukang Sebelah Ketawa",
     "Lantai Basah Bang Sapto Lawan Lantai Kering Tetangga"
   ],
-  "duration": 58.97,
+  "duration": 57.42,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.48,
+      "dur": 3.02,
       "narration": "Bang Sapto menyiram lantai cor barunya tiap pagi.",
       "text": "Lantai cor disiram tiap pagi",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "setup",
       "kind": "normal",
-      "dur": 7.39,
+      "dur": 5.58,
       "narration": "Di seberang gang, Bang Rusdi juga ngecor lantai garasi. Lantai yang paling kuat dapat proyek gudang juragan.",
       "text": "Lantai terkuat dapat proyek",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 7.83,
+      "dur": 8.08,
       "narration": "Bang Rusdi ngakak. \"Lantai kok dimandiin, Bang? Biar wangi?\" Sapto diam, terus menyemprotnya pakai selang, tujuh hari penuh.",
       "text": "Lantai kok dimandiin?",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "kering",
       "kind": "normal",
-      "dur": 7.83,
+      "dur": 6.86,
       "narration": "Hari kedua, lantai Rusdi sudah kering dan terang. Dia mondar-mandir di atasnya. \"Punyaku udah kering. Punyamu masih mandi?\"",
       "text": "Lantai Rusdi sudah kering",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "retak",
       "kind": "normal",
-      "dur": 6.96,
+      "dur": 8.06,
       "narration": "Hari ketiga, garis-garis tipis muncul di lantai Rusdi. Retak rambut. Lantai Sapto masih gelap dan basah.",
       "text": "Retak rambut hari ketiga",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "linggis",
       "kind": "normal",
-      "dur": 6.52,
+      "dur": 8.78,
       "narration": "Hari kedelapan, juragan menghantamkan linggis ke dua lantai itu. Lantai Sapto berdenting. Lantai Rusdi gompal.",
       "text": "Linggis di hari kedelapan",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "rahasia",
       "kind": "result",
-      "dur": 12.17,
+      "dur": 11.78,
       "narration": "Rahasianya: semen mengeras bukan karena kering, tapi karena bereaksi dengan air. Kalau airnya menguap duluan, beton menyusut dan retak. Beton kering cuma sekuat separuh beton yang terus dibasahi.",
       "text": "Semen mengeras karena air",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "selang",
       "kind": "normal",
-      "dur": 6.09,
+      "dur": 4.56,
       "narration": "Proyek gudang jatuh ke Sapto. Dia menyodorkan selangnya ke Rusdi. \"Siram tiap pagi, Rus.\"",
       "text": "Rusdi pegang selang",
       "scene": {
