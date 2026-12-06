@@ -171,7 +171,7 @@ class _R3:
                     val = self.num(v)
                     if val is not None:
                         self.consts[f"{mm.group(1)}.{k.strip()}"] = val
-        for mm in re.finditer(r"(?:export\s+)?const\s+([A-Za-z_]\w*)\s*=\s*((?:cam|frame|orbit|dolly|tiltTo)\()", src):
+        for mm in re.finditer(r"(?:export\s+)?const\s+([A-Za-z_]\w*)\s*=\s*((?:cam|frame|orbit|dolly|tiltTo|lens)\()", src):
             self.cams[mm.group(1)] = src[mm.start(2):_balanced(src, mm.end() - 1, "(", ")")]
 
     def word(self, tok: str, n: int, end: bool) -> float | None:
@@ -206,11 +206,11 @@ class _R3:
         return None
 
     def meta(self, txt: str) -> tuple[str | None, str | None]:
-        """(size, angle) a frame() call declares, looking through orbit / dolly / tiltTo"""
+        """(size, angle) a frame() call declares, looking through orbit / dolly / tiltTo / lens"""
         t = txt.strip()
         if t in self.cams:
             return self.meta(self.cams[t])
-        m = re.fullmatch(r"(orbit|dolly|tiltTo)\((.*)\)", t, re.S)
+        m = re.fullmatch(r"(orbit|dolly|tiltTo|lens)\((.*)\)", t, re.S)
         if m:
             return self.meta(_split_top(m.group(2))[0])
         m = re.fullmatch(r"frame\((.*)\)", t, re.S)
@@ -253,12 +253,14 @@ class _R3:
                 elif k.strip() == "w":
                     w = self.num(v)
             return frame_cam(tg[0], tg[1], sz, ag, side, w)
-        m = re.fullmatch(r"(orbit|dolly|tiltTo)\((.*)\)", t, re.S)
+        m = re.fullmatch(r"(orbit|dolly|tiltTo|lens)\((.*)\)", t, re.S)
         if m:
             a = _split_top(m.group(2))
             base = self.cam(a[0]) if len(a) == 2 else None
             if base is None:
                 return None
+            if m.group(1) == "lens":
+                return base   # B117: a lens changes the picture's width, not where the camera is or looks
             if m.group(1) == "tiltTo":
                 tg = self.target(a[1]) if a[1].strip().startswith(("V(", "{")) or re.fullmatch(r"\s*[A-Za-z_]\w*\s*", a[1]) else None
                 return base[:3] + tg[0] if tg else None

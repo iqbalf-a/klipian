@@ -39,6 +39,11 @@ class B86(unittest.TestCase):
         flat = CAST.replace('"top"', '"eye"').replace(', target: "aerial"', "")
         self.assertEqual([l for l in pc.ricks3_lines(folder("penjual-es-balok-yang-mengubur", flat), 8.4) if "B86" in l], [])
 
+    def test_lens_is_read(self):
+        wide = CAST.replace('import { V, frame,', 'import { V, lens, frame,').replace('a: solo, b: dolly(solo, 0.12)', 'a: lens(solo, 60), b: lens(dolly(solo, 0.12), 60)')
+        out = pc.ricks3_lines(folder("new-video", wide), 8.4)
+        self.assertEqual([l for l in out if "B86" in l or "cannot read" in l], [], out)
+
     def test_steep_medium_fails(self):
         steep = CAST.replace('frame(SOLO, "close", "eye")', 'frame(SOLO, "medium", "high")')
         self.assertIn("steep", "\n".join(pc.ricks3_lines(folder("new-video", steep), 8.4)))

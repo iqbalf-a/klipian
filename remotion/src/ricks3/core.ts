@@ -7,7 +7,7 @@ export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 export const CAST = 1;
 export type Size = "aerial" | "wide" | "medium" | "close" | "insert";
 export type Angle = "eye" | "low" | "high" | "top" | "threeq";
-export type Cam = { pos: THREE.Vector3; look: THREE.Vector3; size?: Size; angle?: Angle };
+export type Cam = { pos: THREE.Vector3; look: THREE.Vector3; size?: Size; angle?: Angle; /** the vertical lens angle in degrees (default 40; set it with lens(), B117) */ fov?: number };
 /** B104: how much a person's upright card is stretched in height so it is not squashed when the camera looks down (or up) at it: 1 / cos of the angle
  *  from the chest to the camera, at most 2 (60 degrees; steeper shots keep people small, B86). An upright card stretched like this looks on screen
  *  like a card leaning back to face the camera, but it keeps standing on its spot, so a counter in front still hides it and a wall behind never cuts it. */
@@ -28,7 +28,7 @@ const EZ = { io: (u: number) => u * u * (3 - 2 * u), lin: (u: number) => u, out:
 export function camAt(shots: Shot[], t: number, total: number): Cam {
   let i = 0; for (let k = 0; k < shots.length; k++) if (t >= shots[k].from) i = k;
   const s = shots[i], end = i + 1 < shots.length ? shots[i + 1].from : total, k = EZ[s.ease ?? "io"](clamp((t - s.from) / (end - s.from))), b = s.b ?? s.a;
-  return { pos: s.a.pos.clone().lerp(b.pos, k), look: s.a.look.clone().lerp(b.look, k) };
+  return { pos: s.a.pos.clone().lerp(b.pos, k), look: s.a.look.clone().lerp(b.look, k), ...(s.a.fov ?? b.fov ? { fov: (s.a.fov ?? 40) + ((b.fov ?? s.a.fov ?? 40) - (s.a.fov ?? 40)) * k } : {}) };
 }
 
 /* B86: a shot written as intent. `target` is a world point (the soles of a person, the base of a prop) or { pos, h } with h = its height in metres (a person 1.7);
@@ -53,3 +53,5 @@ export const orbit = (c: Cam, deg: number): Cam => ({ ...c, pos: c.pos.clone().s
 export const tiltTo = (c: Cam, look: THREE.Vector3): Cam => ({ ...c, look: look.clone() });
 /** the camera moved the fraction `f` of the way to its look-at point (a push-in, f > 0) or away from it (a pull-back, f < 0) */
 export const dolly = (c: Cam, f: number): Cam => ({ ...c, pos: c.pos.clone().lerp(c.look, f) });
+/** B117: the same camera through another lens, `fov` degrees high (default 40): a wide establishing shot of a long place (a road, a field, a yard) takes 55 to 65 */
+export const lens = (c: Cam, fov: number): Cam => ({ ...c, fov });

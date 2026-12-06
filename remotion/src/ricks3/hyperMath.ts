@@ -27,7 +27,7 @@ export function shakeCam(cam: Cam, shakes: Shake[] | undefined, t: number): Cam 
   }
   if (!off.lengthSq() && !jab) return cam;
   const pos = cam.pos.clone().lerp(cam.look, Math.min(0.3, jab)).add(off); pos.y = Math.max(pos.y, Math.min(cam.pos.y, 0.15));   // a low camera never shakes into the ground
-  return { pos, look: cam.look.clone().add(off.multiplyScalar(0.6)) };
+  return { ...cam, pos, look: cam.look.clone().add(off.multiplyScalar(0.6)) };   // keeps the lens (fov) and the framing tags
 }
 
 /** hit-stop: the picture freezes on the frame of a hit for `dur` s (3 to 5 frames), then goes on where the clock is (the voice never waits) */

@@ -23,7 +23,7 @@ import { heldTime, shakeCam, type Hold, type Shake } from "./hyperMath.ts";
 
 export const RicksCamera: React.FC<{ cam: Cam }> = ({ cam }) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
-  useLayoutEffect(() => { camera.position.copy(cam.pos); camera.lookAt(cam.look); camera.updateProjectionMatrix(); }, [camera, cam]);
+  useLayoutEffect(() => { camera.position.copy(cam.pos); camera.lookAt(cam.look); camera.fov = cam.fov ?? 40; camera.updateProjectionMatrix(); }, [camera, cam]);
   return null;
 };
 
