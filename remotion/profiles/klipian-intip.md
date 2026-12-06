@@ -1,10 +1,12 @@
 # klipian intip: the profile's own rules
 
-These bind only videos for the `klipian-intip` profile (looks iso and 2d). They are not repo-wide rules: `remotion/DESIGN.md` still applies in full, and nothing here applies to Sebatang Cerita or any other profile. Where a rule here narrows a DESIGN.md rule, it says which.
+These bind only videos for the `klipian-intip` profile (look 2d; some of its older videos are iso). They are not repo-wide rules: `remotion/DESIGN.md` still applies in full, and nothing here applies to Sebatang Cerita or any other profile. Where a rule here narrows a DESIGN.md rule, it says which.
 
-## Look (ian 2026-12-05)
+## Look (ian 2026-12-05; 2d only since 2026-12-06)
 
-**The look is 2d or iso (2.5D isometric), never text.** When the `-create` message names no look, choose 2d or iso from the topic (B28 with text taken out): never choose text yourself. Alternate the two across the week so no two videos in a row share a look.
+**The look is 2d, never iso or text** (ian 2026-12-06: "oke, intip yuk fokus 2d, tapi yang sudah terupload biarkan"). When the `-create` message names no look, the look is 2d: never choose iso or text yourself. Iso (2.5D isometric) is kept for a separate channel ian plans, so each channel has one look; a message that forces `iso` is not an intip video. The iso videos already made for intip (uploaded, or rendered and scheduled) stay as they are: no re-render and no 2d remake. A topic planned as iso in the upload sheet is made in 2d.
+
+Why: one look per channel, and in YouTube Studio (2026-12-06) the 2d videos kept more viewers than the iso ones (median stayed 51.6 % against 47.6 %, views about the same: 1,270 against 1,322).
 
 ## Story shape and hook (ian 2026-12-05, after the yt-audit of the channel with YouTube Studio data)
 
