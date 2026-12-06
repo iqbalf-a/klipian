@@ -11,7 +11,7 @@
      { t, glance: target, dur }                     look at the target for `dur` s, then back to the previous attend
      { t, stance: "rest"|"chest"|"listen"|"hip", hand?: "l"|"r" }   what the hand(s) do when nothing else asks (the default is rest; a hand never hangs straight in an acted line: use chest/listen/hip)
      { t, point: target, dur, hand?, lean?, dip? }  anticipate (pull back), thrust at the target with an overshoot, hold `dur` s, release; the body leans `lean` degrees (default 22) to it and the knees dip `dip` m (default 0.12) so the arm really gets there
-     { t, operate: { grip, lean, height, bob?, stance? }, dur }   a repeating job with both hands on a moving point: grip(t) = world point, lean(t) = degrees, height(t) = hip height in W, bob(t) = the signal the head follows a beat later; fades in and out over 0.4 s
+     { t, operate: { grip, gripL?, lean, height, bob?, stance? }, dur }   a repeating job with both hands on a moving point: grip(t) = world point (gripL(t): the left hand's own point, e.g. both hands over the ears, B116), lean(t) = degrees, height(t) = hip height in W, bob(t) = the signal the head follows a beat later; fades in and out over 0.4 s
      { t, talk: [[a, b], ...], accents?, beats?, lift?, seed? }     the mouth on the word times (a mouth shape every ~0.15 s), a nod + brow lift + lean on each accent, a free-hand beat at `beats` (default: the accents), the prop hand lifts at `lift`
      { t, face: "laugh"|"surprise"|"focus"|"talk"|"neutral", dur }   a face state held for dur s (and 0.45 s of grin after a laugh)
      { t, hop: n, dur, laugh? }                     n hops in dur s (a squash before and after each, arms up with an overshoot, a laugh face)
@@ -32,7 +32,7 @@ export type Beat =
   | { t: number; glance: Target; dur: number }
   | { t: number; stance: Stance; hand?: Hand }
   | { t: number; point: Target; dur: number; hand?: Hand; lean?: number; dip?: number }
-  | { t: number; dur: number; operate: { grip: (t: number) => Pt; lean: (t: number) => number; height: (t: number) => number; bob?: (t: number) => number; stance?: number } }
+  | { t: number; dur: number; operate: { grip: (t: number) => Pt; gripL?: (t: number) => Pt; lean: (t: number) => number; height: (t: number) => number; bob?: (t: number) => number; stance?: number } }
   | { t: number; talk: ([number, number] | [number, number, string])[]; accents?: number[]; beats?: number[]; lift?: number[]; seed?: number }
   | { t: number; face: "laugh" | "surprise" | "focus" | "talk" | "neutral"; dur: number }
   | { t: number; hop: number; dur: number; laugh?: boolean }
@@ -182,7 +182,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
       if (prop && S.liftH > 0) a = blendArm(a, armTo(0.4, 0.4, true), S.liftH);
       if (S.hArms) { const up = armTo(0.62, -0.55, true), down = armTo(0.3, 1.02), tgt = S.hArms < 0 ? down : up; a = blendArm(a, tgt, Math.min(1, Math.abs(S.hArms))); }
       if (S.ptBeat && S.pt !== 0) { const side2 = S.ptBeat.hand ?? (S.toward < 0 ? "l" : "r"); if (side2 === hand) { const tg = onCard(where(S.ptBeat.point, t)), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, tg[0], tg[1], false, W); a = S.pt < 0 ? a.map((v, i) => lerp(v, r[i], S.pt)) : blendArm(a, r, S.pt); } }
-      if (S.op && S.opW > 0) { const g = onCard(S.op.grip(t)), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, g[0] + (side > 0 ? 0.04 : -0.06), g[1] + 0.03, false, W); a = blendArm(a, r, S.opW); }
+      if (S.op && S.opW > 0) { const g = onCard((hand === "l" && S.op.gripL ? S.op.gripL : S.op.grip)(t)), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, g[0] + (side > 0 ? 0.04 : -0.06), g[1] + 0.03, false, W); a = blendArm(a, r, S.opW); }
       return a;
     };
     // the face

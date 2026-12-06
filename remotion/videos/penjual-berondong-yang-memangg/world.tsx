@@ -15,7 +15,7 @@ import { painted, rnd } from "../../src/ricks3/core.ts";
 import type { Pt } from "../../src/ricks3/act.ts";
 import {
   BASIN, CABINET, CRANK_R, CRANK_X, DRUM, HAMMER, HAMMER_LEN, HOOP, MOUTH, SACK_END, STAND, T, T_NEAR,
-  drumAngle, hammerTilt, hoopU, lidOpen, sackBlow,
+  drumAngle, gaugeNeedle, hammerTilt, hammerYaw, hoopU, latchDown, lidOpen, riceShown, sackBlow,
 } from "./cast.ts";
 
 type P3 = [number, number, number];
@@ -47,13 +47,15 @@ const FRAME_PARTS = (): MadeParts => ({
   face: lathe([[0, 0], [0.05, 0], [0.05, 0.002], [0, 0.002]], 40).rotateZ(Math.PI / 2).translate(-0.565, DRUM.y + 0.2, 0.05),
   stem: tube([[-0.53, DRUM.y + 0.02, 0.05], [-0.53, DRUM.y + 0.16, 0.05]], 0.008),
 });
+const NEEDLE_PARTS = (): MadeParts => ({ needle: rbox(0.003, 0.042, 0.006, 0.0012).translate(0, 0.014, 0), hub: rbox(0.004, 0.01, 0.01, 0.002) });   // the gauge needle and its hub, turned about x on the dial
+const NEEDLE_MAT: Record<string, MadeMat> = { needle: { color: "#d8231c", rough: 0.4 }, hub: { color: "#2a2a2e", metal: 0.8, fin: "brushed" } };
 const FRAME_MAT: Record<string, MadeMat> = { frame: IRON, gauge: { color: "#c9ced6", metal: 0.95, fin: "chrome", rep: [6, 6], env: 2.8 }, face: { color: "#fbf7ea", rough: 0.4 }, stem: { color: "#b8bec6", metal: 0.9, fin: "brushed" } };
-// the lid: a domed iron cap with a rim, a hinge lug on top and the latch bar across it (it is hit with the hammer)
+// the lid: a domed iron cap with a rim and a hinge lug on top; the latch bar is its own part (it drops on "dikunci", the hammer knocks the lid open)
 const LID_PARTS = (): MadeParts => ({
   cap: toX(lathe([[0, 0.05], [0.07, 0.048], [0.115, 0.03], [0.13, 0.0], [0.13, -0.02], [0.0, -0.02]], 48)),
-  latch: rbox(0.03, 0.3, 0.05, 0.008).translate(0.05, -0.14, 0),
   lug: rbox(0.04, 0.05, 0.08, 0.008).translate(0.0, 0.0, 0),
 });
+const LATCH_PARTS = (): MadeParts => ({ latch: rbox(0.03, 0.3, 0.05, 0.008) });   // the latch bar alone, pinned at its top (it drops on "dikunci")
 const LID_MAT: Record<string, MadeMat> = { cap: { color: "#303139", metal: 0.65, fin: "paint", rep: [4, 4], env: 2.2 }, latch: { color: "#55575f", metal: 0.85, fin: "brushed", env: 2.4 }, lug: IRON };
 // the clay brazier: a turned terracotta pot with a flared rim on three short feet; the coals inside are sculpted lumps melted together, their glowing cracks painted
 const COALS: Sdf = U(...Array.from({ length: 11 }, (_, i) => ell([0.15 * Math.cos(i * 2.4) * Math.sqrt(rnd(i + 5)), 0.37 + 0.03 * rnd(i), 0.15 * Math.sin(i * 2.4) * Math.sqrt(rnd(i + 5))], [0.06, 0.035, 0.05])));
@@ -156,6 +158,15 @@ const FENCE_PARTS = (): MadeParts => ({
 // a dirt patch round the machine where the grass is worn away
 const DIRT_PARTS = (): MadeParts => ({ dirt: lathe([[0, 0.012], [1.7, 0.01], [2.0, 0.004], [2.1, 0.0], [0, 0.0]], 48).scale(1.5, 1, 1) });
 
+/** the raw rice inside the open mouth: small grains heaped in the neck of the drum (seen in the insert on "beras di tabung besi") */
+const GRAINS = Array.from({ length: 120 }, (_, i) => { const a = Math.PI * (0.05 + 0.9 * rnd(i + 3)), r = 0.1 * Math.sqrt(rnd(i + 7)); return { p: [MOUTH[0] - 0.015 - 0.05 * rnd(i + 11), DRUM.y - r * Math.sin(a) * 0.9 + 0.01, r * Math.cos(a)] as P3, r: [rnd(i) * 3, rnd(i + 1) * 3, rnd(i + 2) * 3] as P3 }; });
+const RiceInMouth: React.FC = () => (
+  <group>
+    <mesh position={[MOUTH[0] - 0.09, DRUM.y - 0.05, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.1, 0.1, 0.06, 24]} /><meshStandardMaterial color="#d9c9a2" roughness={0.9} /></mesh>
+    {GRAINS.map((g, i) => <mesh key={i} position={g.p} rotation={g.r} scale={[0.02, 0.008, 0.008]}><sphereGeometry args={[1, 8, 6]} /><meshStandardMaterial color={i % 4 ? "#fbf6e8" : "#eadcb8"} roughness={0.55} /></mesh>)}
+  </group>
+);
+
 /** the painted sign on the cabinet: BERONDONG, red on yellow */
 const SignBoard: React.FC = () => {
   const tex = useMemo(() => painted(1024, 256, (c) => { c.fillStyle = "#ffd447"; c.fillRect(0, 0, 1024, 256); c.strokeStyle = "#c8261e"; c.lineWidth = 16; c.strokeRect(16, 16, 992, 224); c.fillStyle = "#c8261e"; c.font = "900 150px Arial Black, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("BERONDONG", 512, 136); }), []);
@@ -196,14 +207,17 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
       <Glow p={[0, 0.5, 0]} r={0.45} color="#ffb060" t={t} flicker strength={0.6 + 0.3 * hot} on={["fire-crackle", "door-slam"]} />
       <LightPool p={[0, 0.012, 0]} r={1.1} color="#ffa64a" t={t} flicker strength={0.45} on={["fire-crackle"]} />
       <Made id="berondong-frame" parts={FRAME_PARTS} mat={FRAME_MAT} pos={[0, 0, 0]} />
+      <Made id="berondong-needle" parts={NEEDLE_PARTS} mat={NEEDLE_MAT} stands={false} blob={false} pos={[-0.57, DRUM.y + 0.2, 0.05]} rot={[-2.3 + 4.6 * gaugeNeedle(t), 0, 0]} />
       <group position={[DRUM.x, DRUM.y, 0]} rotation={[a, 0, 0]}><Made id="berondong-drum" parts={DRUM_PARTS} mat={DRUM_MAT} stands={false} /></group>
-      <group position={[MOUTH[0], DRUM.y + 0.13, 0]} rotation={[0, 0, 2.1 * lid]}><group position={[0, -0.13, 0]}><Made id="berondong-lid" parts={LID_PARTS} mat={LID_MAT} stands={false} /></group></group>
+      <group position={[MOUTH[0], DRUM.y + 0.13, 0]} rotation={[0, 0, 2.1 * lid]}><group position={[0, -0.13, 0]}><Made id="berondong-lid" parts={LID_PARTS} mat={LID_MAT} stands={false} />
+        <group position={[0.05, 0.01, 0]} rotation={[0, 0, (1 - latchDown(t)) * 1.3]}><group position={[0, -0.15, 0]}><Made id="berondong-latch" parts={LATCH_PARTS} mat={LID_MAT} stands={false} /></group></group></group></group>
+      {riceShown(t) && <RiceInMouth />}
       {!cut && t < T.dor && <Steam p={[0.1, DRUM.y + 0.2, 0]} t={t} n={4 + Math.round(4 * hot)} h={0.7} w={0.12} />}
       {/* the sack and its hoop */}
       <group position={hp} rotation={[0, Math.PI / 2, 0]}><group rotation={[(1 - hu) * Math.PI / 2, 0, 0]}><Made id="berondong-hoop" parts={HOOP_PARTS} mat={{ wire: { color: "#8d949c", metal: 0.9, fin: "brushed" } }} stands={false} /></group></group>
       <Neck a={[hp[0] + 0.02, hp[1] - 0.02, 0]} b={[1.12, 0.1 + 0.08 * blow, 0]} r={0.15 + 0.05 * blow} />
       <Made id="berondong-sack" parts={SACK_PARTS} mat={SACK_MAT} pos={[2.05, 0, 0]} scale={[1 + 0.04 * blow, 1 + 1.1 * blow, 1 + 0.45 * blow]} />
-      <group position={hm} rotation={[0, 0, hammerTilt(t)]}><Made id="berondong-hammer" parts={HAMMER_PARTS} mat={HAMMER_MAT} stands={false} /></group>
+      <group position={hm} rotation={[0, hammerYaw(t), hammerTilt(t)]}><Made id="berondong-hammer" parts={HAMMER_PARTS} mat={HAMMER_MAT} stands={false} /></group>
       {/* the bang (B115): a burst at the lid, a cel steam cloud, a shockwave, the geyser with its trail and ink streaks, a twinkle where it peaks */}
       <Burst p={[MOUTH[0] + 0.1, DRUM.y + 0.1, 0.25]} t={t} at={T.dor} size={1.8} />
       <DustCloud p={[MOUTH[0] + 0.3, 0.3, 0]} t={t} at={T.dor} size={0.45} n={9} spread={1.8} />

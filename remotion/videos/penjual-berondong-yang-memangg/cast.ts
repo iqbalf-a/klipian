@@ -31,9 +31,8 @@ export const ANAK3: Person = { skin: "#ffffff", hair: "fringe", hairColor: "#2a1
 export const DRUM = { x: 0, y: 0.78, r: 0.2, half: 0.45 };          // the drum's centre, radius and half length along x
 export const MOUTH: Pt = [DRUM.half + 0.04, DRUM.y, 0];              // the lid end
 export const CRANK_X = -0.66, CRANK_R = 0.16;
-const T_ROUND: [number, number] = [-1.6, 1.45];   // Tegar goes round Juned, not through him
 export const J_AT: [number, number] = [-0.95, 0.65], J_MOUTH: [number, number] = [0.95, 0.7];
-export const T_AT: [number, number] = [-2.4, 0.15], T_NEAR: [number, number] = [-0.35, 1.35];
+export const T_AT: [number, number] = [-2.4, 0.15], T_NEAR: [number, number] = [-1.3, 1.25];   // in front of Juned, left of him: reached before "Kok nggak dibuka-buka?" (B116 c)
 export const HOOP_REST: Pt = [1.05, 0.05, 0];                         // the sack's wire hoop lying on the grass
 export const SACK_END: Pt = [3.0, 0.16, 0];                           // the sack's far (open) end
 export const CABINET = { x: -0.3, z: -1.3 }, BASIN: Pt = [-1.5, 0, -0.45];
@@ -78,13 +77,19 @@ export const sm = (u: number) => { const k = clamp(u); return k * k * (3 - 2 * k
 export const mix = (a: Pt, b: Pt, u: number): Pt => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
 /** the cutaway hides the 3D world from "dalam" to "Mas" (the reset of the drum, the lid and the sack happens there) */
 export const cutawayAt: [number, number] = [T.dalam - 0.1, T.mas2 - 0.08];
+const LOAD = [T.tabung - 0.1, T.diputar - 0.15] as const;   // the drum stands still with its lid open while the insert shows the rice inside (B116 e)
 const STOP = T.bang2 - 0.6, RESUME = T.dalam + 2.5, SPIN = 2 * Math.PI * 0.55;   // the crank turns about once in two seconds, stops when Juned goes to the sack
 /** the drum's turn angle at t (radians) */
-export const drumAngle = (t: number) => (t < STOP ? SPIN * t : t < RESUME ? SPIN * STOP : SPIN * STOP + SPIN * (t - RESUME));
+const turned = (t: number) => (t < LOAD[0] ? t : t < LOAD[1] ? LOAD[0] : t - (LOAD[1] - LOAD[0]));   // seconds of turning so far
+export const drumAngle = (t: number) => (t < STOP ? SPIN * turned(t) : t < RESUME ? SPIN * turned(STOP) : SPIN * turned(STOP) + SPIN * (t - RESUME));
 /** Juned's hand on the crank knob */
 export const CRANK = (t: number): Pt => { const a = drumAngle(t); return [CRANK_X - 0.04, DRUM.y + CRANK_R * Math.cos(a), CRANK_R * Math.sin(a)]; };
 /** the lid: 0 shut, 1 thrown open by the hammer (on "DOR"); shut again inside the cut-away */
-export const lidOpen = (t: number) => (t < T.dor ? 0 : t < cutawayAt[0] + 1 ? Math.min(1, (t - T.dor) / 0.08) : 0);
+export const lidOpen = (t: number) => (t >= LOAD[0] && t < T.dikunci + 0.05 ? 1 - sm((t - (T.dikunci - 0.3)) / 0.35) : t < T.dor ? 0 : t < cutawayAt[0] + 1 ? Math.min(1, (t - T.dor) / 0.08) : 0);
+/** the latch bar: 0 up (open), 1 down across the lid (locked), on "dikunci" */
+export const latchDown = (t: number) => (t >= LOAD[0] && t < T.dikunci + 0.3 ? sm((t - T.dikunci) / 0.25) : t >= T.dor && t < cutawayAt[0] + 1 ? 0 : 1);
+/** the rice in the open mouth (B116 e: the word "beras" is seen) */
+export const riceShown = (t: number) => t >= LOAD[0] && t < T.dikunci + 0.1;
 /** the sack's hoop: lying on the grass, lifted onto the drum's mouth on "memasang karung", back on the grass inside the cut-away */
 export const hoopU = (t: number) => (t >= cutawayAt[0] + 1 ? 0 : sm((t - (T.memasang - 0.1)) / 0.7));
 export const HOOP = (t: number): Pt => mix(HOOP_REST, [MOUTH[0] + 0.12, MOUTH[1], 0], hoopU(t));
@@ -95,19 +100,28 @@ export const sackBlow = (t: number) => {
 };
 /** the hammer: lying on the grass, picked up on "mengangkat palu", held high, struck down on "DOR", dropped after */
 export const HAMMER_LEN = 0.42;
-const HAMMER_UP: Pt = [J_MOUTH[0] - 0.05, 1.72, J_MOUTH[1] - 0.15], LATCH: Pt = [MOUTH[0] + 0.37, 1.2, 0.12];   // the grip when the head (0.42 m on, toward -x) lands on the lid's latch
+// B116 a: a hand reaches about 0.5 m from the shoulder (about 0.93 m up for Juned): the raised hammer is held out to his right, beside his head, and the blow ends
+// with the grip in front of his chest, the head of the hammer on the lid (hammerHead below gives where the head is)
+// B116 b: the hammer is one-handed; the free (left) hand reaches out toward the drum at chest height, so on the flat card no arm crosses his face
+const HAMMER_FREE = (_t: number): Pt => [J_MOUTH[0] - 0.33, 0.98, J_MOUTH[1] - 0.12];
+const HAMMER_UP: Pt = [J_MOUTH[0] + 0.36, 1.3, J_MOUTH[1] + 0.05], LATCH: Pt = [0.9, 1.02, 0.34];
 export const HAMMER = (t: number): Pt => {
   if (t < T.mengangkat - 0.25 || t >= cutawayAt[0] + 1) return HAMMER_REST;
   if (t < T.mengangkat + 0.5) return mix(HAMMER_REST, HAMMER_UP, sm((t - (T.mengangkat - 0.25)) / 0.75));
   if (t < T.dor - 0.14) return [HAMMER_UP[0], HAMMER_UP[1] + 0.05 * sm((t - (T.dor - 0.6)) / 0.4), HAMMER_UP[2]];   // a little wind-up before the blow
   if (t < T.dor) return mix(HAMMER_UP, LATCH, sm((t - (T.dor - 0.14)) / 0.14));
   if (t < T.dor + 0.25) return mix(LATCH, [LATCH[0] + 0.1, LATCH[1] + 0.22, LATCH[2] + 0.1], sm((t - T.dor) / 0.25));   // the rebound
-  return mix([LATCH[0] + 0.1, LATCH[1] + 0.22, LATCH[2] + 0.1], [J_MOUTH[0] - 0.1, 1.05, J_MOUTH[1] - 0.2], sm((t - (T.dor + 0.25)) / 0.6));
+  return mix([LATCH[0] + 0.1, LATCH[1] + 0.22, LATCH[2] + 0.1], [J_MOUTH[0] + 0.2, 0.85, J_MOUTH[1] + 0.05], sm((t - (T.dor + 0.25)) / 0.6));
 };
 /** the hammer's swing: 0 head forward at rest, up to -1.6 rad raised, +0.3 on the blow */
+/** the hammer's turn about the vertical: 0 (head toward -x) while raised, -0.6 rad on the blow so the head reaches the lid behind the grip */
+// the pressure gauge's needle, 0 (rest) to 1 (just before DOR), back to 0 as the lid flies: "sepuluh menit penuh" is shown as the needle climbing (B116 e)
+export const gaugeNeedle = (t: number) => (t < T.dor ? 0.2 * sm((t - T.diputar) / (T.sepuluh - T.diputar)) + 0.65 * sm((t - T.sepuluh) / 0.9) + 0.15 * sm((t - T.anak) / (T.mengangkat - T.anak)) : Math.max(0, 1 - (t - T.dor) / 0.4));   // most of the climb inside the insert, so the ten minutes pass on screen
+export const hammerYaw = (t: number) => (t < T.dor - 0.14 || t >= cutawayAt[0] + 1 ? 0 : t < T.dor ? -0.6 * sm((t - (T.dor - 0.14)) / 0.14) : -0.6 * (1 - sm((t - T.dor - 0.25) / 0.6)));
 export const hammerTilt = (t: number) => (t < T.mengangkat - 0.25 || t >= cutawayAt[0] + 1 ? 0 : t < T.dor - 0.14 ? -1.5 * sm((t - (T.mengangkat - 0.25)) / 0.75) : t < T.dor ? -1.5 + 1.9 * sm((t - (T.dor - 0.14)) / 0.14) : 0.4 - 0.4 * sm((t - T.dor) / 0.8));
 /** a hand at a person's ear (the boys cover their ears) */
-const EAR = (x: number, z: number) => (_t: number): Pt => [x + 0.1, 1.12, z + 0.06];
+/** B116 b: each hand over its own ear (operate gripL), the head is about 1.0 m up on a boy */
+const EAR = (x: number, z: number, s: 1 | -1) => (_t: number): Pt => [x + s * 0.3, 0.98, z + 0.05];
 
 const members: Member[] = [
   { name: "juned", person: JUNED, at: J_AT, W: 0.5, seed: 7 },
@@ -117,9 +131,9 @@ const members: Member[] = [
   { name: "anak3", person: ANAK3, at: [6.9, 1.5], W: 0.42, seed: 37, tempo: 0.82 },
 ];
 
-const op = (grip: (t: number) => Pt, t0: number, dur: number, lean = 10, height = 1.03): Beat => ({ t: t0, dur, operate: { grip, lean: () => lean, height: () => height, stance: 0.3 } });
+const op = (grip: (t: number) => Pt, t0: number, dur: number, lean = 10, height = 1.03, gripL?: (t: number) => Pt): Beat => ({ t: t0, dur, operate: { grip, gripL, lean: () => lean, height: () => height, stance: 0.3 } });
 const say = (a: number, b: number, seed: number): Beat[] => [{ t: a - 0.1, face: "talk", dur: b - a + 0.2 }, { t: a - 0.1, talk: win(a, b + 0.05), accents: accents(a, b), seed }];
-const ears = (at: [number, number], t0: number): Beat => ({ t: t0, dur: T.dor - t0 + 0.6, operate: { grip: EAR(at[0], at[1]), lean: () => -4, height: () => 1.03, stance: 0.3 } });
+const ears = (at: [number, number], t0: number): Beat => ({ t: t0, dur: T.dor - t0 + 0.6, operate: { grip: EAR(at[0], at[1], 1), gripL: EAR(at[0], at[1], -1), lean: () => -4, height: () => 1.03, stance: 0.3 } });
 
 const tracks: Record<string, Beat[]> = {
   juned: [
@@ -129,7 +143,7 @@ const tracks: Record<string, Beat[]> = {
     { t: T.q2e + 0.05, glance: "tegar", dur: 0.7 },
     { t: STOP, walk: J_MOUTH, dur: 1.8 }, { t: STOP + 0.2, attend: null },
     op(HOOP, T.memasang - 0.15, 0.95, 18, 1.0), { t: T.memasang, face: "focus", dur: 1.0 },
-    op(HAMMER, T.mengangkat - 0.3, T.dor - T.mengangkat + 1.3, 6, 1.05), { t: T.mengangkat, face: "laugh", dur: 0.9 },
+    op(HAMMER, T.mengangkat - 0.3, T.dor - T.mengangkat + 1.3, 6, 1.05, HAMMER_FREE), { t: T.mengangkat, face: "laugh", dur: 0.9 },
     { t: T.dor - 0.05, face: "surprise", dur: 0.6 }, { t: T.dor + 0.7, face: "laugh", dur: 1.2 },
     { t: T.dalam + 1.2, walk: J_AT, dur: 2.2 }, op(CRANK, RESUME, TOTAL - RESUME), { t: RESUME, attend: [DRUM.x, DRUM.y, 0], amt: 0.5 },
     { t: T.terpental + 0.2, glance: "tegar", dur: 1.2 }, { t: T.kaget, face: "laugh", dur: 0.9 },
@@ -141,7 +155,7 @@ const tracks: Record<string, Beat[]> = {
     { t: T.ketawa - 0.1, hop: 1, dur: 0.6, laugh: true }, { t: T.ketawa - 0.05, face: "laugh", dur: 0.6 },
     { t: T.q1 - 0.15, point: [DRUM.x, DRUM.y, 0], dur: T.q1e - T.q1 + 0.4, hand: "r", lean: 10, dip: 0.05 }, ...say(T.q1, T.q1e, 5), { t: T.q1e + 0.15, face: "laugh", dur: 1.0 },
     { t: T.q1e + 0.4, stance: "chest", hand: "r" }, { t: T.anak + 0.3, glance: [1.6, 1.0, 1.3], dur: 1.0 },
-    { t: T.mas1 + 0.05, walk: T_ROUND, dur: 1.5 }, { t: T.mas1 + 1.6, walk: T_NEAR, dur: 1.3 }, { t: T.mendekat, face: "focus", dur: 0.8 },
+    { t: T.mas1 - 0.25, walk: T_NEAR, dur: 1.7 }, { t: T.mendekat, face: "focus", dur: 0.8 },
     { t: T.q2 - 0.15, point: [DRUM.x, DRUM.y, 0], dur: T.q2e - T.q2 + 0.4, hand: "l", lean: 8, dip: 0.04 }, ...say(T.q2, T.q2e, 11),
     { t: T.q2e + 0.3, attend: "juned", amt: 0.5 }, { t: T.mengangkat + 0.2, face: "surprise", dur: 1.0 },
     { t: T.dor, lean: -14 }, { t: T.dor, face: "surprise", dur: 2.0 }, { t: T.dor + 0.6, lean: 0 },
@@ -183,11 +197,11 @@ export const cast = makeCast(members, tracks, SOLIDS);
 // 43.12 nonton Bang Juned memanggang (the hook framing)
 const JUNED_AT = { pos: V(-0.95, 0, 0.65), h: 1.7 }, DRUM_AT = { pos: V(0, 0.55, 0), h: 0.5 }, FIRE_AT = { pos: V(0, 0.1, 0), h: 0.55 };
 const FIELD_AT = { pos: V(0.6, 0, 0.6), h: 1.7 }, KIDS_AT = { pos: V(1.5, 0, 1.4), h: 1.4 }, TEGAR_AT = { pos: V(-2.4, 0, 0.15), h: 1.7 };
-const TINS_AT = { pos: V(-2.4, 0, -0.5), h: 0.95 }, NEAR_AT = { pos: V(-0.35, 0, 1.35), h: 1.7 }, MOUTHJ_AT = { pos: V(0.95, 0, 0.7), h: 1.7 };
+const TINS_AT = { pos: V(-2.4, 0, -0.5), h: 0.95 }, NEAR_AT = { pos: V(-1.3, 0, 1.25), h: 1.7 }, MOUTHJ_AT = { pos: V(0.95, 0, 0.7), h: 1.7 };
 const DOR_AT = { pos: V(1.35, 0, 0.3), h: 2.0 }, SACK_AT = { pos: V(1.9, 0, 0), h: 0.7 }, QUEUE_AT = { pos: V(-2.4, 0, 1.9), h: 1.6 };
 export const HOOK_CAM = frame({ pos: V(-0.45, 0, 0.35), h: 1.6 }, "medium", "eye", { side: 28 });
 
-const C1 = frame(DRUM_AT, "insert", "threeq", { w: 1.1, side: 30 });        // tabung besi, dikunci rapat
+const C1 = frame({ pos: V(0.45, 0.62, 0), h: 0.36 }, "insert", "threeq", { w: 0.8, side: 62 });   // beras di tabung besi, dikunci rapat: into the open mouth
 const C2 = frame(JUNED_AT, "medium", "threeq", { side: 35 });                // diputar: Juned on the crank
 const C3 = frame(FIRE_AT, "insert", "top", { w: 1.0 });                      // di atas api (top-down)
 const C4 = frame(FIELD_AT, "aerial", "high", { side: -20 });                 // di pinggir lapangan
@@ -198,26 +212,28 @@ const C8 = frame(TEGAR_AT, "close", "eye", { side: -10 });                   // 
 const C9 = frame(TEGAR_AT, "medium", "threeq", { side: 40 });                // "Gosong nanti!" pointing at the drum
 const C10 = frame(JUNED_AT, "close", "low", { side: 18 });                   // Bang Juned diam saja (low angle)
 const C11 = frame(DRUM_AT, "insert", "high", { w: 1.1, side: -25 });         // tabung terus diputar, sepuluh menit
+const C11G = frame({ pos: V(-0.567, 0.92, 0.05), h: 0.12 }, "insert", "eye", { w: 0.3, side: -105 });   // sepuluh menit penuh: the gauge needle climbing (B116 e)
 const C12 = frame(KIDS_AT, "wide", "threeq", { side: 20 });                  // anak-anak menutup kuping
-const C13 = frame({ pos: V(-1.4, 0, 0.8), h: 1.7 }, "medium", "eye", { side: 10 });   // Mas Tegar mendekat
+const C13 = frame({ pos: V(-2.3, 0, 0.3), h: 1.7 }, "medium", "eye", { side: 15 });   // Mas Tegar mendekat: the camera tracks him (B116 d)
+const C13B = frame({ pos: V(-1.55, 0, 1.0), h: 1.7 }, "medium", "eye", { side: 15 });
 const C14 = frame(NEAR_AT, "close", "eye", { side: -15 });                   // "Kok nggak dibuka-buka?"
 const C15 = frame(MOUTHJ_AT, "medium", "threeq", { side: 30 });              // memasang karung
 const C16 = frame(MOUTHJ_AT, "medium", "low", { side: 15 });                 // mengangkat palu (low angle)
 const C17 = frame(DOR_AT, "wide", "eye", { side: 25 });                      // DOR
 const C18 = frame(SACK_AT, "insert", "top", { w: 2.6 });                     // karung menggembung (top-down)
-const C20 = frame(NEAR_AT, "wide", "low", { side: -25 });                    // Mas Tegar terpental (low)
+const C20 = frame(NEAR_AT, "wide", "low", { side: 30 });                      // Mas Tegar terpental (low)
 const C21 = frame(QUEUE_AT, "wide", "high", { side: 15 });                   // antre paling depan
 
 export const shots: Shot[] = [
   { from: 0, target: "Bang Juned turns the drum of rice over the fire", a: HOOK_CAM, b: dolly(HOOK_CAM, 0.05), ease: "io" },
-  // MOVE: orbit round the drum to its locked lid
-  { from: T.tabung - 0.1, target: "tabung besi, dikunci rapat (insert)", a: C1, b: orbit(C1, 8), ease: "out" },
+  // MOVE: a push into the open mouth: the rice inside, the lid swings shut and latches
+  { from: T.tabung - 0.1, target: "tabung besi, dikunci rapat (insert)", a: C1, b: dolly(C1, 0.18), ease: "out" },
   // MOVE: slow push on the man at the crank
   { from: T.diputar - 0.1, target: "diputar: Juned on the crank", a: C2, b: dolly(C2, 0.06), ease: "io" },
   // MOVE: top-down, a slow descent onto the coals
   { from: T.api - 0.25, target: "di atas api (top)", a: C3, b: dolly(C3, 0.04), ease: "in" },
-  // MOVE: aerial over the field
-  { from: T.pinggir - 0.12, target: "pinggir lapangan (aerial)", a: C4, b: orbit(C4, 1.5), ease: "lin" },
+  // MOVE: aerial, pushing forward over the field
+  { from: T.pinggir - 0.12, target: "pinggir lapangan (aerial)", a: C4, b: dolly(C4, 0.035), ease: "lin" },
   // MOVE: wide as the boys come across the field
   { from: T.pas - 0.1, target: "pas jam pulang sekolah: the boys", a: C5, b: orbit(C5, -3), ease: "lin" },
   // MOVE: push on the rival
@@ -233,9 +249,10 @@ export const shots: Shot[] = [
   // MOVE: high orbit round the turning drum
   { from: T.tabung2 - 0.15, target: "tabung terus diputar, sepuluh menit", a: C11, b: orbit(C11, 10), ease: "io" },
   // MOVE: push on the boys covering their ears
+  { from: T.sepuluh - 0.1, target: "sepuluh menit penuh: the gauge needle climbs (insert)", a: C11G, b: dolly(C11G, 0.12), ease: "out" },
   { from: T.anak - 0.1, target: "anak-anak menutup kuping", a: C12, b: dolly(C12, 0.06), ease: "io" },
-  // MOVE: side track as Tegar walks up
-  { from: T.mas1 - 0.1, target: "Mas Tegar mendekat", a: C13, b: orbit(C13, -10), ease: "lin" },
+  // MOVE: a tracking shot: the camera walks with Tegar
+  { from: T.mas1 - 0.1, target: "Mas Tegar mendekat", a: C13, b: C13B, ease: "io" },
   // MOVE: held close-up on the question
   { from: T.q2 - 0.2, target: "Kok nggak dibuka-buka?", a: C14, b: dolly(C14, 0.04), ease: "io" },
   // MOVE: push on Juned fitting the sack
