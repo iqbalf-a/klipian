@@ -41,7 +41,7 @@ export const ROLES = {
 } satisfies Record<string, Rule>;
 export type Role = keyof typeof ROLES;
 
-/** long hair reads as a drifter, a fisherman or a student; a bun reads female (the casts are all male) */
+/** long hair reads as a drifter, a fisherman or a student; a bun reads female (the casts are male for now, B122) */
 const LONG_OK: Role[] = ["warga", "mahasiswa", "nelayan"];
 const NO_ROLE_HATS: Hat[] = ["tophat", "bowler", "ranger"];
 const NO_ROLE_GARMENTS: Garment[] = ["dress", "uniform"];
@@ -55,7 +55,7 @@ export function roleProblems(p: Person): string[] {
   const out: string[] = [], hat = p.hat ?? "none";
   if (NO_ROLE_GARMENTS.includes(p.garment) || !r.garment.includes(p.garment)) out.push(`garment "${p.garment}" is not a ${p.role}'s (${r.garment.join(", ")})`);
   if ((hat !== "none" && NO_ROLE_HATS.includes(hat)) || !r.hat.includes(hat)) out.push(`hat "${hat}" is not a ${p.role}'s (${r.hat.join(", ")})`);
-  if (p.hair === "bun") out.push(`hair "bun" reads female (the casts are all male)`);
+  if (p.hair === "bun") out.push(`hair "bun" reads female (the casts are male for now, B122)`);
   else if (p.hair === "long" && !LONG_OK.includes(p.role as Role)) out.push(`long hair only for ${LONG_OK.join(", ")}`);
   else if (r.hair && !r.hair.includes(p.hair)) out.push(`hair "${p.hair}" is not a ${p.role}'s (${r.hair.join(", ")})`);
   for (const it of ITEMS) if (p[it] && !r.items.includes(it)) out.push(`${it} is not a ${p.role}'s (${r.items.join(", ") || "no job items"})`);
