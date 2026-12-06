@@ -65,7 +65,7 @@ export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Fac
   useFrame(({ scene }) => {
     scene.updateMatrixWorld();
     const casters: THREE.Object3D[] = [];
-    scene.traverseVisible((o) => { const m = o as THREE.Mesh, mt = m.material as THREE.Material; if (m.isMesh && m.castShadow && !Array.isArray(mt) && mt.opacity > 0.3) casters.push(m); });
+    scene.traverseVisible((o) => { const m = o as THREE.Mesh, mt = m.material as THREE.Material; if (m.isMesh && m.castShadow && !m.userData.underfoot && !Array.isArray(mt) && mt.opacity > 0.3) casters.push(m); });
     const side = new THREE.Vector3(cam.pos.x - pos.x, 0, cam.pos.z - pos.z).normalize().cross(UP).multiplyScalar(0.25 * W);
     const at = (dy: number, s = 0, from = pos.y) => new THREE.Vector3(pos.x, from + dy, pos.z).addScaledVector(side, s);
     const pts: [THREE.Vector3, number][] = [[at(2.54 * W), 0.3], [at(1.75 * W, -1), 0.2], [at(1.75 * W, 1), 0.2], [at(1.25 * W), 0.15], [at(0.3 * W, 0, sole), 0.15]];

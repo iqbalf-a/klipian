@@ -4,7 +4,7 @@
    posts, a ploughed field to the horizon, a big tree (a ridged trunk, tapered limbs, clumps of leaves bright outside and dark inside), 3D clouds.
    The road runs along z and the camera looks toward +z, so the kit's sun (SUN, ahead and to the left) throws the fence posts' shadows across the verge.
    B118 test: a crouching sower, a man in a lawn chair in the shade of a roadside umbrella, a man sitting in the grass by the tree and a boy knocked back.
-   Render: npx remotion still src/ricks3/entry.tsx RicksRoadsideStudy out/ricks3/roadside-a.png --frame=5 --gl=angle (--frame=40 for the tree, 52 and 59 the fall). */
+   Render: npx remotion still src/ricks3/entry.tsx RicksRoadsideStudy out/ricks3/roadside-a.png --frame=5 --gl=angle (--frame=40 for the tree, 52 and 59 the fall, 65 the chair close). */
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { RicksScene, type SceneDef } from "./Scene.tsx";
@@ -15,6 +15,7 @@ import { PBRMat } from "./pbr.tsx";
 import { PHGround } from "./stage.tsx";
 import { SUN } from "./Set.tsx";
 import { lathe, tube } from "./made.tsx";
+import { BLADE, withShade } from "./underfoot.ts";
 
 type P3 = [number, number, number];
 const ROAD = { x0: -8.8, x1: -1.6 }, SHOULDER = 0.6, FENCE_X = 2.6, TREE: P3 = [1.5, 0, 24], HOLE: P3 = [0.55, 0, -4.9];   // a 3.6 m verge between the shoulder and the fence
@@ -29,21 +30,7 @@ const Instances: React.FC<{ geo: THREE.BufferGeometry; mats: THREE.Matrix4[]; co
     <meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={rough} />
   </instancedMesh>
 );
-const withShade = (g: THREE.BufferGeometry, shade: (x: number, y: number, z: number) => number) => {
-  const p = g.attributes.position, c: number[] = [];
-  for (let i = 0; i < p.count; i++) { const s = shade(p.getX(i), p.getY(i), p.getZ(i)); c.push(s, s, s); }
-  g.setAttribute("color", new THREE.Float32BufferAttribute(c, 3)); return g;
-};
-
-// ---------- grass: real blades (a tapered strip bent forward, dark at the root), instanced in clumps ----------------------------------------------
-const BLADE = (() => {
-  const seg = 4, pos: number[] = [], idx: number[] = [];
-  for (let i = 0; i <= seg; i++) { const v = i / seg, w = 0.5 * (1 - v) ** 0.7, z = 0.35 * v * v; pos.push(-w, v, z, w, v, z); }
-  for (let i = 0; i < seg; i++) { const a = 2 * i; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
-  g.setAttribute("normal", new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));   // normals up: the blades are lit like the ground they grow from
-  return withShade(g, (_x, y) => 0.4 + 0.6 * y);
-})();
+// ---------- grass: real blades (the kit's BLADE, underfoot.tsx: a tapered strip bent forward, dark at the root), instanced in clumps ------------------
 const GREENS = ["#86c23c", "#9bd14a", "#72b032", "#acd95e", "#679f2b", "#b8d86a"].map(col);
 type Patch = { x: [number, number]; z: [number, number]; n: number; h: [number, number]; clump?: number; w?: number };
 const growGrass = (patches: Patch[], seed: number) => {
@@ -244,8 +231,8 @@ const Umbrella: React.FC = () => (
 const LOUNGER: Person = { skin: "#ffffff", hair: "cepak", hairColor: "#3a2a1c", hat: "cap", hatColor: "#d43c30", hatColor2: "#ffffff", shirt: "#2a9d8f", shirt2: "#e6f4f1", garment: "vest", pants: "#5b5046", shoe: "#2d2a26", build: "normal", face: "ricks" };
 const RESTER: Person = { skin: "#ffffff", hair: "keriting", hairColor: "#1e1612", shirt: "#4a6fd1", shirt2: "#dfe7fb", garment: "jacket", pants: "#2f3a33", shoe: "#8a5a3a", build: "round", face: "ricks" };
 const BOY: Person = { skin: "#ffffff", hair: "jabrik", hairColor: "#24180f", shirt: "#f6d548", shirt2: "#fff7d0", garment: "buttons", pants: "#7a4a2a", shoe: "#f1efe9", build: "slim", face: "ricks" };
-export const ROADSIDE_STUDY_SECONDS = 2;
-const def: SceneDef = {   // frames: 5 the crouch and the chair in the umbrella's shade, 40 the tree, 47 / 52 / 59 the fall
+export const ROADSIDE_STUDY_SECONDS = 2.5;
+const def: SceneDef = {   // frames: 5 the crouch and the chair in the umbrella's shade, 40 the tree, 47 / 52 / 59 the fall, 65 the lawn chair close (B119)
   seconds: ROADSIDE_STUDY_SECONDS,
   cast: makeCast([{ name: "sower", person: SOWER, at: [0.9, -4.5], W: 0.5, seed: 4 }, { name: "lounger", person: LOUNGER, at: LOUNGE_AT, W: 0.5, seed: 7 }, { name: "rester", person: RESTER, at: [0.5, 22.4], W: 0.5, seed: 2 }, { name: "boy", person: BOY, at: [-0.9, 20.0], W: 0.42, seed: 9 }], {
     sower: [{ t: 0, attend: [1.25, 0, HOLE[2]], amt: 0.8 }, { t: -0.5, body: "crouch", dur: 1.4 }],   // the hole, on screen right
@@ -257,8 +244,11 @@ const def: SceneDef = {   // frames: 5 the crouch and the chair in the umbrella'
     { from: 0, target: "the verge, the hole, the road and the fence (low, a wide lens)", a: lens({ pos: V(0.45, 1.15, -7.6), look: V(0.1, -0.52, 2.4), size: "medium", angle: "eye" }, 62) },
     { from: 1, target: "the big tree by the road (from the road, looking up)", a: lens({ pos: V(-2.6, 1.0, 12.8), look: V(0.49, 3.98, 22.3), size: "wide", angle: "low" }, 60) },
     { from: 1.5, target: "the man sitting in the grass by the tree and the boy knocked back (from the road)", a: lens({ pos: V(-2.4, 0.9, 17.6), look: V(-0.2, 0.55, 21.4), size: "medium", angle: "eye" }, 45) },
+    { from: 2, target: "the man in the lawn chair among the tall grass and the gravel (close)", a: { pos: V(-0.2, 1.0, -3.4), look: V(-1.2, 0.45, -0.6), size: "medium", angle: "eye" } },
   ],
   parts: [],
+  // B119: dug earth and clods round the sower and the hole, gravel and tall grass round the lawn chair, dry leaves under the tree, broken chunks of the road's crumbling edge where the boy falls
+  underfoot: [{ kind: "soil", who: ["sower"], at: [[HOLE[0], HOLE[2]]] }, { kind: "gravel", who: ["lounger"] }, { kind: "grass", who: ["lounger"] }, { kind: "leaves", who: ["rester"] }, { kind: "rubble", who: ["boy"] }],
   extras: (t) => (
     <>
       <PHGround ph="grass" color="#9ccf55" tile={2} />

@@ -91,6 +91,7 @@ RICKS3_LOOK_TOON = ["alasan-ilmiah-di-balik-laranga"]   # made under B87 (the ca
 RICKS3_CAMERA_V1 = ["penjual-es-balok-yang-mengubur"]               # ricks3 videos made before B86 (narrative camera): they keep the old camera checks only
 RICKS3_SOLIDS_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan"]   # made before B107: no SOLIDS
 RICKS3_SFX_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-kelapa-muda-yang-membu"]   # made before B111: sound times as numbers
+RICKS3_UNDERFOOT_V1 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-berondong-yang-memangg", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu", "telur-baru-dibeli-kok-malah-di", "tukang-tahu-yang-menuang-air-a"]   # made before B119: no underfoot
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
 RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)
 RICKS3_WALK_MAX = 1.1                                                # act.ts WALK_MAX: the walk cycle cannot keep up above this (m/s); the render throws otherwise
@@ -465,6 +466,14 @@ def ricks3_solids(r: _R3) -> list[str]:
     return ["FAIL solids (B107): cast.ts calls makeCast without its solids: export `SOLIDS: Solid[]` (the footprint of every bench, post, bucket, vehicle, wall and stall people walk near) and call `makeCast(members, tracks, SOLIDS)`; then `node scripts/ricks3Paths.mts <slug>`"]
 
 
+def ricks3_underfoot(folder: Path) -> list[str]:
+    """B119 (new videos only): the scene puts small things round the people's feet (`underfoot` in the SceneDef: grass, gravel, soil, rubble, leaves)"""
+    src = "\n".join(txt for _, txt in _own_sources(folder))
+    if not re.search(r"\bSceneDef\b|<RicksScene\b", src) or re.search(r"\bunderfoot\s*:", src):
+        return []
+    return ["FAIL underfoot (B119): no SceneDef sets `underfoot`: people stand AMONG things, so give the scene `underfoot: \"grass\" | \"gravel\" | \"soil\" | \"rubble\" | \"leaves\"` for its ground, or patches `[{ kind, who?, at? }]` per person and at a hole or a chair (`src/ricks3/underfoot.tsx`, the study `src/ricks3/RoadsideStudy.tsx`)"]
+
+
 def ricks3_look(folder: Path) -> list[str]:
     """B99, B100, B105 FAILs (new videos only): no pin of an older set look, real-looking materials made in code, a ground that runs past every frame,
     props modelled in code (made.tsx `Made` parts, B112, or Lathe / Tube / Bevel) and no loaded file (texture, model)"""
@@ -519,7 +528,7 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
         except (OSError, ValueError):
             total = 60.0
     r = _R3(src, words)
-    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ([] if folder.name in RICKS3_SFX_V1 else ricks3_sfx_times(folder)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
+    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ([] if folder.name in RICKS3_SFX_V1 else ricks3_sfx_times(folder)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_UNDERFOOT_V1 else ricks3_underfoot(folder)) + ([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
 
 
 def is_ricks3(folder: Path) -> bool:

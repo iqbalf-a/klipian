@@ -5,12 +5,13 @@
 
    Set parts (painted cartoon textures, plain three.js): sky, far (hills, trees, a building), ground, shed, clutter, stall (= ground + shed + clutter), and loose objects: bike, tyre, barrel, crate,
    plant (B85: a foreground object is a prop at a fixed world position, never placed from the camera). `extras(t, cam)` draws anything else (a pump, a sign) as three.js children. */
-import React, { useLayoutEffect } from "react";
+import React, { useLayoutEffect, useMemo } from "react";
 import { AbsoluteFill, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { Billboard } from "./Billboard.tsx";
+import { underfootBatches, type Batch, type Underfoot } from "./underfoot.ts";
 import { Captions, type CapWord } from "./Captions.tsx";
 import { Post } from "./Post.tsx";
 import { DEFAULT_LOOK, Toonify, type Look } from "./toon.tsx";
@@ -49,8 +50,22 @@ export type SceneDef = {
   shake?: Shake[];
   /** B115 hit-stop: the picture (camera, cast, set) holds on a hit for `dur` s; the shake, the sounds and the captions go on */
   hold?: Hold[];
+  /** B119: small things on the ground round the people's feet (underfoot.tsx): "grass" | "gravel" | "soil" | "rubble" | "leaves", or patches per person and at points */
+  underfoot?: Underfoot;
 };
 export const sceneFrames = (d: SceneDef, fps = 30) => Math.round(d.seconds * fps);
+
+/** B119: the scene's underfoot, one instanced mesh per shape (blades, pebbles, clods, chunks, leaves); the card shade (B118) skips them by userData.underfoot */
+const UnderfootView: React.FC<{ u: Underfoot; cast: Cast; seconds: number }> = ({ u, cast, seconds }) => {
+  const batches = useMemo(() => underfootBatches(u, cast, seconds), [u, cast, seconds]);
+  return <>{batches.map((b, i) => (b.mats.length ? <Batched key={i} b={b} /> : null))}</>;
+};
+const Batched: React.FC<{ b: Batch }> = ({ b }) => (
+  <instancedMesh args={[b.geo, undefined, b.mats.length]} castShadow={b.shadow} receiveShadow userData={{ underfoot: true }}
+    ref={(im) => { if (!im) return; b.mats.forEach((mm, i) => { im.setMatrixAt(i, mm); im.setColorAt(i, b.cols[i]); }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.computeBoundingSphere(); }}>
+    <meshStandardMaterial vertexColors flatShading={b.flat} side={THREE.DoubleSide} roughness={b.rough} />
+  </instancedMesh>
+);
 
 const PartView: React.FC<{ p: SetPart; tx: Tx; cam: Cam; t: number }> = ({ p, tx, cam, t }) => {
   switch (p.part) {
@@ -79,7 +94,7 @@ export const RicksScene: React.FC<{ def: SceneDef }> = ({ def }) => {
         <directionalLight position={SUN.clone().multiplyScalar(14).toArray()} intensity={toon ? 1.9 : rich ? 3.1 : 2.8} color="#ffe6b0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={1} shadow-camera-far={40} shadow-bias={-0.0004} shadow-normalBias={0.03} />
         <RicksCamera cam={cam} />
         <Post cam={cam} {...(rich ? { exposure: 1.12, sat: 1.22 } : {})} ao={toon || rich ? 0 : def.ao ?? 0.15} {...(toon ? { toon: true } : {})} />
-        {(() => { const world = <>{def.parts.map((p, i) => <PartView key={i} p={p} tx={tx} cam={cam} t={tS} />)}{def.extras?.(tS, cam)}</>; return <HitsCtx.Provider value={{ hits: def.hits ?? [], t }}><LookCtx.Provider value={look}>{toon ? <Toonify look={look}>{world}</Toonify> : rich ? <Richify>{world}</Richify> : world}</LookCtx.Provider></HitsCtx.Provider>; })()}
+        {(() => { const world = <>{def.parts.map((p, i) => <PartView key={i} p={p} tx={tx} cam={cam} t={tS} />)}{def.extras?.(tS, cam)}{def.underfoot && <UnderfootView u={def.underfoot} cast={def.cast} seconds={def.seconds} />}</>; return <HitsCtx.Provider value={{ hits: def.hits ?? [], t }}><LookCtx.Provider value={look}>{toon ? <Toonify look={look}>{world}</Toonify> : rich ? <Richify>{world}</Richify> : world}</LookCtx.Provider></HitsCtx.Provider>; })()}
         {list.map((a) => <Billboard key={a.key} pos={V(a.x, a.y - a.drop * a.W, a.z)} person={a.person} face={a.face} pose={a.pose} cam={cam} sun={SUN} W={a.W} px={def.px ?? 190} near={a.near} sole={a.y} grade={toon ? [1.08, 1] : rich ? [1.22, 1.08] : [1.28, 1.08]} />)}
       </ThreeCanvas>
       {/* B98: the corners a little darker so the middle reads lit (soft on the cartoon set) */}
