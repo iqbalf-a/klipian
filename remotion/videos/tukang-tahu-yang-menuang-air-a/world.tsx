@@ -190,8 +190,8 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
         </group>
       ))}
       <Dust box={[[-3.5, 0.6, -2.3], [2.5, 2.6, 0.8]]} t={t} n={34} color="#fff6d8" />
-      {/* the blue morning from the open front: a cool rim on the far side of every prop against the warm lamps and fire */}
-      <directionalLight position={[-6, 3, 9]} color="#9cc8ff" intensity={0.7} />
+      {/* the blue night from the open front (B126: before dawn): a faint cool rim on the far side of every prop against the warm lamps and fire */}
+      <directionalLight position={[-6, 3, 9]} color="#9cc8ff" intensity={0.25} />
       {/* the market pickup (forma): drives in on "Jam empat subuh", trays in its bed */}
       {tx < 20 && (
         <group position={[tx, 0, PARK.z]}>

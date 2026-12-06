@@ -43,10 +43,12 @@ function contactBlob() {
 }
 /** B118 b: the card in full sun is white (the texture as drawn), in the set's shade this cool grey */
 export const CARD_SHADE = new THREE.Color(0.6, 0.63, 0.71);
+/** B126: at night the card is lit by the set's lamps and fires, not the moon: one warm, dimmer colour, no moon shade */
+export const NIGHT_CARD = new THREE.Color(0.62, 0.53, 0.43);
 const ray = new THREE.Raycaster(), UP = new THREE.Vector3(0, 1, 0);
 ray.far = 15;   // a house further than this would not reach the shadow map's box either (Scene: +-10 m)
 
-export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Face; pose: Pose; cam: Cam; sun: THREE.Vector3; W?: number; px?: number; shadow?: number; near?: [number, number, number]; grade?: [number, number]; floor?: number; sole?: number }> = ({ pos, person, face, pose, cam, sun, W = 0.5, px = 170, shadow = 0.55, near, grade = [1, 1], floor = 0, sole = pos.y }) => {
+export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Face; pose: Pose; cam: Cam; sun: THREE.Vector3; W?: number; px?: number; shadow?: number; near?: [number, number, number]; grade?: [number, number]; floor?: number; sole?: number; night?: boolean }> = ({ night = false, pos, person, face, pose, cam, sun, W = 0.5, px = 170, shadow = 0.55, near, grade = [1, 1], floor = 0, sole = pos.y }) => {
   const cw = Math.round(BB.w * px), ch = Math.round(BB.h * px);
   const res = useMemo(() => {
     const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
@@ -63,6 +65,7 @@ export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Fac
   const mats = useMemo(() => { const card = gradedCard(...grade), arms = gradedCard(...grade); card.map = res.tex; arms.map = res.atex; return { card, arms }; }, [res, grade[0], grade[1]]);
   // B118 b: how much of the body the sun reaches, on this frame's set (before Post renders it)
   useFrame(({ scene }) => {
+    if (night) { mats.card.color.copy(NIGHT_CARD); mats.arms.color.copy(NIGHT_CARD); return; }
     scene.updateMatrixWorld();
     const casters: THREE.Object3D[] = [];
     scene.traverseVisible((o) => { const m = o as THREE.Mesh, mt = m.material as THREE.Material; if (m.isMesh && m.castShadow && !m.userData.underfoot && !Array.isArray(mt) && mt.opacity > 0.3) casters.push(m); });

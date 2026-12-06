@@ -214,6 +214,19 @@ export const Sky: React.FC<{ tx: Tx }> = ({ tx }) => (
   </group>
 );
 
+/** B126: the night sky (SceneDef time "night": after dusk or before dawn): deep navy, a dim indigo band at the horizon, stars, a thin moon; painted in code (B105) */
+const nightDome = (c: CanvasRenderingContext2D) => {
+  const g = c.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, "#050920"); g.addColorStop(0.3, "#0a1234"); g.addColorStop(0.46, "#18224f"); g.addColorStop(0.51, "#263266"); g.addColorStop(0.58, "#161c42"); g.addColorStop(1, "#0e1334");
+  c.fillStyle = g; c.fillRect(0, 0, 2048, 1024);
+  for (let i = 0; i < 560; i++) { const y = 490 * rnd(i + 2) ** 1.25, a = (0.3 + 0.7 * rnd(i + 5)) * (1 - 0.6 * (y / 490)); c.fillStyle = `rgba(255,250,232,${a.toFixed(3)})`; c.beginPath(); c.arc(2048 * rnd(i), y, 0.7 + 2.1 * rnd(i + 9) ** 4, 0, 7); c.fill(); }
+  c.fillStyle = "rgba(255,246,216,.18)"; c.beginPath(); c.arc(1460, 250, 52, 0, 7); c.fill();   // the moon's halo, then a thin crescent
+  c.fillStyle = "#fff6d8"; c.beginPath(); c.arc(1460, 250, 30, 0, 7); c.fill(); c.fillStyle = "#0b1335"; c.beginPath(); c.arc(1473, 243, 27, 0, 7); c.fill();
+};
+export const NightSky: React.FC = () => {
+  const tex = useMemo(() => painted(2048, 1024, nightDome), []);
+  return <mesh><sphereGeometry args={[185, 32, 20]} /><meshBasicMaterial map={tex} side={THREE.BackSide} fog={false} toneMapped={false} depthWrite={false} /></mesh>;
+};
+
 // ---------- far layer, poles and wires -----------------------------------------------------------------------------------------------
 export const FarLayer: React.FC<{ tx: Tx }> = ({ tx }) => (
   <group>

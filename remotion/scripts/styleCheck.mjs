@@ -19,6 +19,7 @@ import { checkImports } from "./importCheck.mjs";
 import { profileOf, sameAxes } from "./sixAxes.mjs";
 import { FACE_MIN_ACROSS, FACE_PARTS, faceDiff, faceProblems } from "../src/ricks3/faces.ts";
 import { namesOf } from "./storyNames.mjs";
+import { nightWords } from "../src/ricks3/timeOfDay.ts";
 import { registerHooks } from "node:module";
 registerHooks({ load: (url, ctx, next) => next(url, url.endsWith(".json") ? { ...ctx, importAttributes: { ...ctx.importAttributes, type: "json" } } : ctx) });   // B111: a sfx.ts reads the voice through cast.ts, which imports words.json
 
@@ -129,6 +130,13 @@ async function b48() {
     mineF.forEach((x) => others.forEach((o) => facesOf(path.join(vroot, o.name)).forEach((y) => { const d = faceDiff(x.p, y.p); if (d.length < FACE_MIN_ACROSS) across.push(`${x.id} ~ ${y.id} of ${o.name} (${d.join(", ") || "the same face"})`); })));
     add(inside.length + across.length ? "FAIL" : "PASS", `B121: the faces proper (jaw, eyes, lids, mouth width, mark, stubble, brow; not hair or hat) differ in 3 parts inside this video and in ${FACE_MIN_ACROSS} from the recent videos${inside.length ? `; INSIDE: ${inside.slice(0, 4).join("; ")}` : ""}${across.length ? `; TOO CLOSE: ${across.slice(0, 6).join("; ")}` : ""}`);
   }
+  // B126 (ian 2026-12-06: "narasi jam 4 subuh, tapi langit cerah, harusnya jam 4 subuh masih gelap"): the picture shows the time the narration says; a ricks3 video
+  // whose narration names a night time sets time: "night" in its SceneDefs (a FLAG: "untuk pasar subuh" names a market, not the hour)
+  { const cs = existsSync(path.join(dir, "cast.ts")) ? readFileSync(path.join(dir, "cast.ts"), "utf8") : "";
+    if (/makeCast\(/.test(cs)) {
+      const said = [...new Set(nightWords(narr(dir)))], night = readdirSync(dir).filter((f) => /\.tsx?$/.test(f)).some((f) => /\btime\s*:\s*"night"/.test(readFileSync(path.join(dir, f), "utf8")));
+      add(said.length && !night ? "FLAG" : "PASS", `B126: the time of day: ${said.length ? `the narration says ${said.join(", ")}` : "the narration names no night time"}${night ? '; the scenes set time: "night"' : said.length ? '; NO SceneDef sets time: "night" (a dark sky, the lamps and fires as the light) unless the word only names a thing' : ""}`);
+    } }
   // Props: physical-object words of this video's own source that the recent videos use too (a look-alike counts, B42). Heuristic, so a FLAG: the human line below still stands.
   const KINDS = ["sofa", "couch", "rug", "carpet", "clock", "window", "curtain", "door", "shelf", "plant", "lamp", "vase", "table", "stool", "bench", "cabinet", "calendar", "aquarium", "fish", "radio", "ladder", "kettle", "fridge", "fan", "mirror", "umbrella", "cable", "dispenser", "bulb", "basket", "bed", "pillow", "kitchen", "stove", "pot", "cup", "bottle", "book", "poster", "billboard", "cart", "bicycle", "tree", "cloud", "bird"];
   // code only: no comments, no sfx.ts or plan.ts, no hyphenated names ("bed-funk", "bird-chirp")
