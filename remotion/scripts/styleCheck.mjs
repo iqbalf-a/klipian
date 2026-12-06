@@ -65,12 +65,14 @@ async function b48() {
     .map((d) => ({ name: d.name, t: when(d.name) })).sort((a, b) => b.t - a.t).slice(0, 10);
   const profile = (d) => {
     const read = (f) => (existsSync(path.join(d, f)) ? readFileSync(path.join(d, f), "utf8") : "");
-    const src = readdirSync(d).filter((f) => /\.(ts|tsx)$/.test(f)).map(read).join("\n");
+    // the drawing code only: not sfx.ts (sound names such as "angklung-shake" and their notes), not comments
+    const src = readdirSync(d).filter((f) => /\.(ts|tsx)$/.test(f) && f !== "sfx.ts").map(read).join("\n").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
     const sfxSrc = read("sfx.ts"), st = existsSync(path.join(d, "story.json")) ? JSON.parse(read("story.json")) : {};
     let set = ""; try { set = JSON.parse(read("set.json")).kind ?? ""; } catch { /* no set.json */ }
     const track = /track:\s*"([\w-]+)"/.exec(sfxSrc)?.[1] ?? st.music?.track ?? "";
     const names = new Set(Object.keys(SFX).filter((n) => new RegExp(`"${n}"`).test(sfxSrc)));
-    const fx = new Set(FX_NAMES.filter((n) => new RegExp(`\\b${n}\\b`).test(src)));
+    const drawn = usesRicks3(d) ? src.replace(/\bshake:\s*\[/g, "") : src;   // B115: SceneDef.shake is the kit's camera punch on a hyperbole, asked of every ricks3 video, not an effect one video owns
+    const fx = new Set(FX_NAMES.filter((n) => new RegExp(`(?<![\\w-])${n}(?![\\w-])`).test(drawn)));   // a whole name, never part of a hyphenated one
     return { set, track, names, fx, theme: st.theme ?? "", stage: st.stage ?? "", look: st.look ?? "" };
   };
   const me = profile(dir);
