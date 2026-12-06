@@ -1,0 +1,224 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Tukang cor yang menyiram lantai barunya tiap pagi",
+  "titles": [
+    "Tukang Cor yang Menyiram Lantai Barunya Tiap Pagi",
+    "Lantai Cor Disiram Tujuh Hari, Tukang Sebelah Ketawa",
+    "Lantai Basah Bang Sapto Lawan Lantai Kering Tetangga"
+  ],
+  "duration": 58.97,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.48,
+      "narration": "Bang Sapto menyiram lantai cor barunya tiap pagi.",
+      "text": "Lantai cor disiram tiap pagi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lantai cor disiram tiap pagi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 7.39,
+      "narration": "Di seberang gang, Bang Rusdi juga ngecor lantai garasi. Lantai yang paling kuat dapat proyek gudang juragan.",
+      "text": "Lantai terkuat dapat proyek",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lantai terkuat dapat proyek",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 7.83,
+      "narration": "Bang Rusdi ngakak. \"Lantai kok dimandiin, Bang? Biar wangi?\" Sapto diam, terus menyemprotnya pakai selang, tujuh hari penuh.",
+      "text": "Lantai kok dimandiin?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lantai kok dimandiin?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kering",
+      "kind": "normal",
+      "dur": 7.83,
+      "narration": "Hari kedua, lantai Rusdi sudah kering dan terang. Dia mondar-mandir di atasnya. \"Punyaku udah kering. Punyamu masih mandi?\"",
+      "text": "Lantai Rusdi sudah kering",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lantai Rusdi sudah kering",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "retak",
+      "kind": "normal",
+      "dur": 6.96,
+      "narration": "Hari ketiga, garis-garis tipis muncul di lantai Rusdi. Retak rambut. Lantai Sapto masih gelap dan basah.",
+      "text": "Retak rambut hari ketiga",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Retak rambut hari ketiga",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "linggis",
+      "kind": "normal",
+      "dur": 6.52,
+      "narration": "Hari kedelapan, juragan menghantamkan linggis ke dua lantai itu. Lantai Sapto berdenting. Lantai Rusdi gompal.",
+      "text": "Linggis di hari kedelapan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Linggis di hari kedelapan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 12.17,
+      "narration": "Rahasianya: semen mengeras bukan karena kering, tapi karena bereaksi dengan air. Kalau airnya menguap duluan, beton menyusut dan retak. Beton kering cuma sekuat separuh beton yang terus dibasahi.",
+      "text": "Semen mengeras karena air",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Semen mengeras karena air",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "selang",
+      "kind": "normal",
+      "dur": 6.09,
+      "narration": "Proyek gudang jatuh ke Sapto. Dia menyodorkan selangnya ke Rusdi. \"Siram tiap pagi, Rus.\"",
+      "text": "Rusdi pegang selang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rusdi pegang selang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Beton mendapat kekuatannya dari reaksi kimia semen dengan air (hidrasi), dan reaksi itu terus berlangsung selama air masih ada.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/curing/curing.html",
+        "https://www.jove.com/science-education/v/16916/curing-of-concrete"
+      ]
+    },
+    {
+      "text": "Kekurangan air membuat beton menyusut; tegangan susut itu bisa membuat permukaannya retak sebelum beton cukup kuat.",
+      "beats": [
+        "retak",
+        "rahasia"
+      ],
+      "sources": [
+        "https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/curing/curing.html"
+      ]
+    },
+    {
+      "text": "Beton yang dibiarkan mengering di udara hanya mencapai sekitar 50% kekuatan beton yang terus dirawat basah.",
+      "beats": [
+        "rahasia",
+        "linggis"
+      ],
+      "sources": [
+        "https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/curing/curing.html",
+        "https://www.nrmca.org/wp-content/uploads/2021/01/11pr.pdf"
+      ]
+    },
+    {
+      "text": "Perawatan basah beton (menggenangi, menyemprot air, atau penutup basah) dianjurkan minimal 7 hari.",
+      "beats": [
+        "ejek"
+      ],
+      "sources": [
+        "https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/curing/curing.html"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Tukang cor yang menyiram lantai barunya tiap pagi selama tujuh hari, dan tukang sebelah yang menertawakannya. Ceritanya karangan, ilmunya nyata: semen mengeras karena bereaksi dengan air, bukan karena kering, jadi beton yang dibiarkan kering cuma sekuat separuh beton yang terus dibasahi.",
+    "hashtags": [
+      "#betoncor",
+      "#tukangbangunan",
+      "#sains",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Lantai cor kok *disiram*?",
+  "needs": [],
+  "captions": true
+}
