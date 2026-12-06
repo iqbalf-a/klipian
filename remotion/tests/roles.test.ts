@@ -45,6 +45,8 @@ yes(roleProblems({ ...her, lashes: undefined }).some((s) => s.includes("a woman'
 yes(roleProblems({ ...base, skirt: "#2e3a52" }).some((s) => s.includes("a skirt")), "a man wears no skirt");
 const man = (i: number, face: Partial<Person>) => ({ name: `M${i}`, person: { ...base, ...face }, at: [i, 0] as [number, number] });
 const woman = { name: "Sari", person: { ...WOMAN_SAMPLES[2][1] }, at: [5, 0] as [number, number] };
-assert.throws(() => makeCast([man(0, {}), woman], {}), /B123: 1 of the 2 people with a role are women/);
+assert.throws(() => makeCast([man(0, {}), woman], {}), /B124: 1 of the 2 people with a role are women/);
 yes(!!makeCast([man(0, {}), man(1, { head: "kotak", eyeSize: 1.3, mark: "tahi" }), woman], {}), "one woman with two men is a cast");
+const men4 = [man(0, {}), man(1, { head: "kotak", eyeSize: 1.3, mark: "tahi" }), man(2, { head: "lancip", eyeGap: 1.2, stubble: true }), man(3, { head: "lebar", lids: 0.35, glasses: true })];
+assert.throws(() => makeCast([...men4, woman, { ...woman, name: "Rina", person: { ...WOMAN_SAMPLES[6][1] }, at: [6, 0] }], {}), /B124: 2 of the 6 people with a role are women/);
 console.log(`roles: ${n + 1} checks pass`);
