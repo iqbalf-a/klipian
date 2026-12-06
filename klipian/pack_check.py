@@ -92,6 +92,7 @@ RICKS3_CAMERA_V1 = ["penjual-es-balok-yang-mengubur"]               # ricks3 vid
 RICKS3_SOLIDS_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan"]   # made before B107: no SOLIDS
 RICKS3_SFX_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-kelapa-muda-yang-membu"]   # made before B111: sound times as numbers
 RICKS3_UNDERFOOT_V1 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-berondong-yang-memangg", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu", "telur-baru-dibeli-kok-malah-di", "tukang-tahu-yang-menuang-air-a"]   # made before B119: no underfoot
+RICKS3_ROLE_V1 = list(RICKS3_UNDERFOOT_V1)  # made before B120: no role per person
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
 RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)
 RICKS3_WALK_MAX = 1.1                                                # act.ts WALK_MAX: the walk cycle cannot keep up above this (m/s); the render throws otherwise
@@ -471,7 +472,16 @@ def ricks3_underfoot(folder: Path) -> list[str]:
     src = "\n".join(txt for _, txt in _own_sources(folder))
     if not re.search(r"\bSceneDef\b|<RicksScene\b", src) or re.search(r"\bunderfoot\s*:", src):
         return []
-    return ["FAIL underfoot (B119): no SceneDef sets `underfoot`: people stand AMONG things, so give the scene `underfoot: \"grass\" | \"gravel\" | \"soil\" | \"rubble\" | \"leaves\"` for its ground, or patches `[{ kind, who?, at? }]` per person and at a hole or a chair (`src/ricks3/underfoot.tsx`, the study `src/ricks3/RoadsideStudy.tsx`)"]
+    return ["FAIL underfoot (B119): no SceneDef sets `underfoot`: people stand AMONG things, so give the scene `underfoot: \"grass\" | \"gravel\" | \"soil\" | \"rubble\" | \"leaves\"` for its ground, or patches `[{ kind, who?, at? }]` per person and at a hole or a chair (`src/ricks3/underfoot.ts`, the study `src/ricks3/RoadsideStudy.tsx`)"]
+
+
+def ricks3_roles(folder: Path) -> list[str]:
+    """B120 (new videos only): every person says their role (`role: "satpam"`, src/ricks3/roles.ts), so makeCast can check the garment, hat, hair and job items"""
+    src = "\n".join(txt for _, txt in _own_sources(folder))
+    missing = [m.group(1) for m in re.finditer(r"(?:const|let)\s+(\w+)\s*:\s*Person\s*=\s*\{([^}]*)\}", src) if not re.search(r"\brole\s*:", m.group(2))]
+    if not missing:
+        return []
+    return [f"FAIL roles (B120): {', '.join(missing)} give no `role`: give every person a role from `src/ricks3/roles.ts` (penjual, satpam, petani, pelajar, warga, ...) and dress them in what that role allows; makeCast refuses a look that does not fit (the sheet `RicksRoleSheet` shows one person per role)"]
 
 
 def ricks3_look(folder: Path) -> list[str]:
@@ -528,7 +538,7 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
         except (OSError, ValueError):
             total = 60.0
     r = _R3(src, words)
-    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ([] if folder.name in RICKS3_SFX_V1 else ricks3_sfx_times(folder)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_UNDERFOOT_V1 else ricks3_underfoot(folder)) + ([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
+    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ([] if folder.name in RICKS3_SFX_V1 else ricks3_sfx_times(folder)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_UNDERFOOT_V1 else ricks3_underfoot(folder)) + ([] if folder.name in RICKS3_ROLE_V1 else ricks3_roles(folder)) +([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
 
 
 def is_ricks3(folder: Path) -> bool:

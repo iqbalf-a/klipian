@@ -1,0 +1,93 @@
+/* B120 (ian 2026-12-06): a person's look comes from their role. Each cast member says who they are (`role: "satpam"`), and the role decides
+   the garment, the hat, the hair and the job items they may have; uniqueness (B61, B70) is then found INSIDE the role: colours, hair, build,
+   headAspect, glasses or a scarf, never an off-role hat or garment. makeCast refuses a person whose look does not fit their role. */
+import type { Garment, Hat, Person } from "./draw.ts";
+
+type Hair = Person["hair"];
+/** the things that say a job; scarf, hem, grime, glasses and the face are free in every role */
+type Item = "rag" | "backpack" | "badge" | "patch" | "idcard" | "tie";
+type Rule = { what: string; garment: Garment[]; hat: (Hat | "none")[]; hair?: Hair[]; items: Item[]; must?: [string, (p: Person) => boolean][]; colour?: [string, (p: Person) => boolean][] };
+
+const NEAT: Hair[] = ["short", "cepak", "belah", "sapuan", "bald"];
+const lum = (hex: string) => { const n = parseInt(hex.replace("#", "").slice(0, 6), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
+const light = (hex: string) => lum(hex) >= 0.82;
+const dark = (hex: string) => lum(hex) <= 0.32;
+const any = (...k: (keyof Person)[]) => (p: Person) => k.some((x) => !!p[x]);
+const tradeCloth = (p: Person) => p.garment === "apron" || !!p.rag;
+
+export const ROLES = {
+  penjual: { what: "a stall or street seller", garment: ["apron", "vest", "tee", "buttons", "koko"], hat: ["none", "cap", "bandana", "peci"], items: ["rag", "patch"], must: [["an apron or a rag", tradeCloth]] },
+  juru_masak: { what: "a cook at a stall or a home kitchen", garment: ["apron"], hat: ["none", "bandana", "cap", "chef"], items: ["rag"] },
+  koki: { what: "a restaurant chef", garment: ["apron"], hat: ["chef"], items: ["rag", "patch"], colour: [["a white chef's shirt", (p) => light(p.shirt)]] },
+  petani: { what: "a farmer in the field", garment: ["buttons", "tee"], hat: ["caping"], items: ["rag"] },
+  nelayan: { what: "a fisherman", garment: ["tee", "vest"], hat: ["caping", "bandana", "beanie", "cap"], items: ["rag"] },
+  tukang: { what: "a builder or a labourer", garment: ["tee", "vest"], hat: ["hardhat", "bandana"], items: ["rag"] },
+  montir: { what: "a mechanic", garment: ["overall"], hat: ["none", "cap", "bandana"], items: ["rag", "patch"] },
+  ojek: { what: "a motorbike taxi rider", garment: ["jacket"], hat: ["helmet"], items: ["backpack", "patch"] },
+  sopir: { what: "a driver (angkot, truck, car)", garment: ["buttons", "tee", "jacket"], hat: ["none", "cap", "peci"], items: ["rag"] },
+  kurir: { what: "a delivery courier", garment: ["jacket"], hat: ["cap", "helmet"], items: ["backpack", "patch", "idcard"], must: [["a backpack (the parcel)", any("backpack")]] },
+  satpam: { what: "a security guard", garment: ["service"], hat: ["police"], hair: ["cepak", "short", "bald", "belah"], items: ["badge", "patch", "idcard"], must: [["a badge", any("badge")]] },
+  polisi: { what: "a police officer", garment: ["service"], hat: ["police"], hair: ["cepak", "short", "bald"], items: ["badge", "patch"], must: [["a badge", any("badge")]] },
+  petugas: { what: "an official on duty (dishub, PLN, petugas SPBU, ticket clerk)", garment: ["service", "vest"], hat: ["none", "cap"], hair: NEAT, items: ["badge", "patch", "idcard"], must: [["a badge, a patch or an ID card", any("badge", "patch", "idcard")]] },
+  tukang_parkir: { what: "a parking attendant", garment: ["vest"], hat: ["none", "cap"], items: ["patch", "rag", "badge"] },
+  pelajar: { what: "a school pupil", garment: ["school"], hat: ["none", "cap"], hair: [...NEAT, "fringe"], items: ["backpack"], colour: [["a white school shirt", (p) => light(p.shirt)]] },
+  mahasiswa: { what: "a university student", garment: ["jacket", "tee", "buttons"], hat: ["none", "cap", "beanie"], items: ["backpack", "idcard"] },
+  pegawai: { what: "an office worker", garment: ["buttons"], hat: ["none"], hair: NEAT, items: ["tie", "idcard"], must: [["a tie or an ID card", any("tie", "idcard")]] },
+  guru: { what: "a teacher", garment: ["buttons", "koko", "service"], hat: ["none", "peci"], hair: NEAT, items: ["idcard", "tie", "badge"] },
+  operator: { what: "a call or radio operator, a DJ, a pilot on the radio: the only role with a headset", garment: ["buttons", "service", "tee", "jacket"], hat: ["headset"], items: ["idcard", "patch", "badge"] },
+  warga: { what: "a passer-by, a neighbour, a buyer, a customer, a father at home", garment: ["tee", "buttons", "jacket", "koko", "vest"], hat: ["none", "cap", "peci", "beanie"], items: [] },
+  anak: { what: "a child at play (not in school clothes)", garment: ["tee", "buttons"], hat: ["none", "cap", "beanie"], items: ["backpack"] },
+  kakek: { what: "an old man at home or at the mosque (B82: at most 1 person in 5 is older)", garment: ["koko", "buttons"], hat: ["none", "peci"], items: [] },
+} satisfies Record<string, Rule>;
+export type Role = keyof typeof ROLES;
+
+/** long hair reads as a drifter, a fisherman or a student; a bun reads female (the casts are all male) */
+const LONG_OK: Role[] = ["warga", "mahasiswa", "nelayan"];
+const NO_ROLE_HATS: Hat[] = ["tophat", "bowler", "ranger"];
+const NO_ROLE_GARMENTS: Garment[] = ["dress", "uniform"];
+const ITEMS: Item[] = ["rag", "backpack", "badge", "patch", "idcard", "tie"];
+
+/** what is wrong with this person's look for their role: [] when it fits; a person with no role gets one line asking for it */
+export function roleProblems(p: Person): string[] {
+  if (!p.role) return ["no role: give every person a role from src/ricks3/roles.ts (B120)"];
+  const r: Rule | undefined = (ROLES as Record<string, Rule>)[p.role];
+  if (!r) return [`unknown role "${p.role}": one of ${Object.keys(ROLES).join(", ")}`];
+  const out: string[] = [], hat = p.hat ?? "none";
+  if (NO_ROLE_GARMENTS.includes(p.garment) || !r.garment.includes(p.garment)) out.push(`garment "${p.garment}" is not a ${p.role}'s (${r.garment.join(", ")})`);
+  if ((hat !== "none" && NO_ROLE_HATS.includes(hat)) || !r.hat.includes(hat)) out.push(`hat "${hat}" is not a ${p.role}'s (${r.hat.join(", ")})`);
+  if (p.hair === "bun") out.push(`hair "bun" reads female (the casts are all male)`);
+  else if (p.hair === "long" && !LONG_OK.includes(p.role as Role)) out.push(`long hair only for ${LONG_OK.join(", ")}`);
+  else if (r.hair && !r.hair.includes(p.hair)) out.push(`hair "${p.hair}" is not a ${p.role}'s (${r.hair.join(", ")})`);
+  for (const it of ITEMS) if (p[it] && !r.items.includes(it)) out.push(`${it} is not a ${p.role}'s (${r.items.join(", ") || "no job items"})`);
+  for (const [need, ok] of [...(r.must ?? []), ...(r.colour ?? [])]) if (!ok(p)) out.push(`a ${p.role} needs ${need}`);
+  if (hat === "peci" && !dark(p.hatColor ?? "#1d1b24")) out.push(`a peci is black or very dark (hatColor ${p.hatColor})`);
+  return out;
+}
+
+const base = { skin: "#ffffff", face: "ricks", shoe: "#4a3424", build: "normal" } as const;
+/** one worked example per role (the sheet RicksRoleSheet draws them): copy the role's garment, hat and items, then make the person your own by colours, hair, build and headAspect */
+const SAMPLES: [Role, Omit<Person, keyof typeof base>][] = [
+  ["penjual", { role: "penjual", hair: "acak", hairColor: "#3a2416", hat: "bandana", hatColor: "#c0392b", shirt: "#e9d9a8", shirt2: "#3d8b5a", garment: "apron", pants: "#2b2d3c" }],
+  ["juru_masak", { role: "juru_masak", hair: "short", hairColor: "#20181a", hat: "bandana", hatColor: "#f2f2ee", shirt: "#d98a1f", shirt2: "#f4efe0", garment: "apron", pants: "#33302c", rag: "#e8e2cf" }],
+  ["koki", { role: "koki", hair: "short", hairColor: "#171419", hat: "chef", shirt: "#f7f6f1", shirt2: "#2a2a30", garment: "apron", pants: "#26262c" }],
+  ["petani", { role: "petani", hair: "short", hairColor: "#2b1b14", hat: "caping", shirt: "#6b8f5a", shirt2: "#4d6b3e", garment: "buttons", pants: "#4a3d30", rag: "#d8c7a0" }],
+  ["nelayan", { role: "nelayan", hair: "keriting", hairColor: "#20181a", hat: "caping", hatColor: "#c9a45a", shirt: "#2e6db4", shirt2: "#1f4d80", garment: "tee", pants: "#3c3a36" }],
+  ["tukang", { role: "tukang", hair: "jabrik", hairColor: "#2a2230", hat: "hardhat", hatColor: "#ffcc1f", shirt: "#8a8f99", shirt2: "#ff7a1a", garment: "vest", pants: "#3b4256" }],
+  ["montir", { role: "montir", hair: "undercut", hairColor: "#171419", hat: "cap", hatColor: "#b8324f", shirt: "#d4d0c4", shirt2: "#2d4f7c", garment: "overall", pants: "#2d4f7c", rag: "#c0392b" }],
+  ["ojek", { role: "ojek", hair: "short", hairColor: "#20181a", hat: "helmet", hatColor: "#3d8b5a", shirt: "#3d8b5a", shirt2: "#1d5a38", garment: "jacket", pants: "#2b2d3c" }],
+  ["sopir", { role: "sopir", hair: "belah", hairColor: "#3a2416", hat: "peci", shirt: "#a8c4d8", shirt2: "#7a9ab0", garment: "buttons", pants: "#3a3530" }],
+  ["kurir", { role: "kurir", hair: "sapuan", hairColor: "#20181a", hat: "cap", hatColor: "#d98a1f", shirt: "#d98a1f", shirt2: "#9a5a10", garment: "jacket", pants: "#2b2d3c", backpack: "#d98a1f" }],
+  ["satpam", { role: "satpam", hair: "cepak", hairColor: "#171419", hat: "police", hatColor: "#2b3a5c", shirt: "#f2f2ee", shirt2: "#2b3a5c", garment: "service", pants: "#2b3a5c", badge: true }],
+  ["polisi", { role: "polisi", hair: "cepak", hairColor: "#20181a", hat: "police", hatColor: "#6b5a44", hatColor2: "#3a2e22", shirt: "#8a7458", shirt2: "#5a4a36", garment: "service", pants: "#5a4a36", badge: true }],
+  ["petugas", { role: "petugas", hair: "short", hairColor: "#2b1b14", hat: "cap", hatColor: "#2e6db4", shirt: "#e8e6df", shirt2: "#ffd21f", garment: "vest", pants: "#2e3a52", idcard: "#2e6db4" }],
+  ["tukang_parkir", { role: "tukang_parkir", hair: "acak", hairColor: "#2a2230", hat: "cap", hatColor: "#3d3d4b", shirt: "#4d4d6b", shirt2: "#ff7a1a", garment: "vest", pants: "#33302c", patch: "PARKIR" }],
+  ["pelajar", { role: "pelajar", hair: "fringe", hairColor: "#171419", shirt: "#f7f6f1", shirt2: "#e6e4dc", garment: "school", pants: "#8a8f99", backpack: "#2e6db4" }],
+  ["mahasiswa", { role: "mahasiswa", hair: "long", hairColor: "#20181a", hat: "beanie", hatColor: "#7a4fb0", shirt: "#4a6b8a", shirt2: "#3a5570", garment: "jacket", pants: "#3a4a62", backpack: "#3d3d4b" }],
+  ["pegawai", { role: "pegawai", hair: "belah", hairColor: "#20181a", shirt: "#dce8f2", shirt2: "#b9cad8", garment: "buttons", pants: "#2b2d3c", tie: "#8a1f2c", idcard: "#c0392b" }],
+  ["guru", { role: "guru", hair: "sapuan", hairColor: "#3a2416", hat: "peci", shirt: "#c4a878", shirt2: "#8a6a48", garment: "service", pants: "#3a3530", badge: true }],
+  ["operator", { role: "operator", hair: "jambul", hairColor: "#171419", hat: "headset", hatColor: "#26262c", shirt: "#2a8c8c", shirt2: "#1d6060", garment: "tee", pants: "#2b2d3c", idcard: "#2a8c8c" }],
+  ["warga", { role: "warga", hair: "keriting", hairColor: "#2b1b14", shirt: "#b8324f", shirt2: "#8a1f36", garment: "tee", pants: "#5a6a7a" }],
+  ["anak", { role: "anak", hair: "fringe", hairColor: "#20181a", hat: "cap", hatColor: "#ffcc1f", shirt: "#3d8b5a", shirt2: "#2a6a42", garment: "tee", pants: "#2e6db4" }],
+  ["kakek", { role: "kakek", hair: "short", hairColor: "#d8d4cc", hat: "peci", shirt: "#f2efe6", shirt2: "#d8d0bc", garment: "koko", pants: "#3a3a40", mustache: true }],
+];
+export const ROLE_SAMPLES: [Role, Person][] = SAMPLES.map(([r, p]) => [r, { ...base, ...p }]);

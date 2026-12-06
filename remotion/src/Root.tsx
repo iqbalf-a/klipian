@@ -16,6 +16,7 @@ import { ChoreoTest, CHOREO_SECONDS } from "./ChoreoTest.tsx";
 import { RicksCastSheet } from "./RicksCastSheet.tsx";
 import { FACE_OPTIONS_SIZE, RicksFaceOptions } from "./ricks3/FaceOptions.tsx";
 import { HAIR_SHEET_SIZE, RicksHairSheet } from "./ricks3/HairSheet.tsx";
+import { ROLE_SHEET_SIZE, RicksRoleSheet } from "./ricks3/RoleSheet.tsx";
 import { BROW_SHEET_SIZE, RicksBrowSheet } from "./ricks3/BrowSheet.tsx";
 import { Avatar, Banner, Watermark } from "./ChannelAssets.tsx";
 import { StageDemo, HeroStageFixture } from "./StageDemo.tsx";
@@ -73,6 +74,7 @@ export const Root: React.FC = () => (
   <Composition id="ChannelBanner" component={Banner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
   <Composition id="ChannelWatermark" component={Watermark} width={300} height={300} fps={FPS} durationInFrames={1} />
   <Composition id="RicksHairSheet" component={RicksHairSheet} width={HAIR_SHEET_SIZE.width} height={HAIR_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
+  <Composition id="RicksRoleSheet" component={RicksRoleSheet} width={ROLE_SHEET_SIZE.width} height={ROLE_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksFaceOptions" component={RicksFaceOptions} width={FACE_OPTIONS_SIZE.width} height={FACE_OPTIONS_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksCastSheet" component={RicksCastSheet} width={1280} height={2100} fps={FPS} durationInFrames={1} />
   <Composition id="IsoDemo" component={IsoDemo} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={ISO_DEMO_SECONDS * FPS} />

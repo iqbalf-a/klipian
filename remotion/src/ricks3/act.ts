@@ -24,6 +24,7 @@
                                                     (arms up, surprised), landing sitting on the ground with a squash. A chair someone sits in is not one of their SOLIDS */
 import type { Face, Person, Pose } from "./draw.ts";
 import { cardStretch, type Cam } from "./core.ts";
+import { roleProblems } from "./roles.ts";
 import type { Leg } from "./draw.ts";
 import { FACE, armTo, blendArm, breath, bump, clamp, idle, kf1, legFront, lerp, mouthAt, reachWorld, rnd, walkPose, withBlink, STEP } from "./rig.ts";
 
@@ -81,6 +82,8 @@ function segsOf(m: Member, beats: Beat[]): Seg[] {
 }
 
 export function makeCast(members: Member[], tracks: Record<string, Beat[]>, solids?: Solid[]) {
+  // B120: a person who says their role must look it (videos made before B120 give no role)
+  for (const m of members) if (m.person.role) { const bad = roleProblems(m.person); if (bad.length) throw new Error(`B120: ${m.name} (${m.person.role}): ${bad.join("; ")}`); }
   // glance = two attend beats; everything sorted by time
   const prepared: Record<string, Beat[]> = {};
   for (const m of members) {
