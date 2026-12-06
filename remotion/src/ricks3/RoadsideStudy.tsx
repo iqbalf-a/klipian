@@ -3,7 +3,8 @@
    code (B105): a two-lane country road with gravel shoulders and painted lines, a mown verge with tall grass of real blades and dandelions, a wire fence on wooden
    posts, a ploughed field to the horizon, a big tree (a ridged trunk, tapered limbs, clumps of leaves bright outside and dark inside), 3D clouds.
    The road runs along z and the camera looks toward +z, so the kit's sun (SUN, ahead and to the left) throws the fence posts' shadows across the verge.
-   Render: npx remotion still src/ricks3/entry.tsx RicksRoadsideStudy out/ricks3/roadside-a.png --frame=5 --gl=angle (--frame=40 for the tree). */
+   B118 test: a crouching sower, a man in a lawn chair in the shade of a roadside umbrella, a man sitting in the grass by the tree and a boy knocked back.
+   Render: npx remotion still src/ricks3/entry.tsx RicksRoadsideStudy out/ricks3/roadside-a.png --frame=5 --gl=angle (--frame=40 for the tree, 52 and 59 the fall). */
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { RicksScene, type SceneDef } from "./Scene.tsx";
@@ -16,7 +17,7 @@ import { SUN } from "./Set.tsx";
 import { lathe, tube } from "./made.tsx";
 
 type P3 = [number, number, number];
-const ROAD = { x0: -8.8, x1: -1.6 }, SHOULDER = 0.6, FENCE_X = 2.6, TREE: P3 = [1.5, 0, 24], HOLE: P3 = [0.05, 0, -4.9];   // a 3.6 m verge between the shoulder and the fence
+const ROAD = { x0: -8.8, x1: -1.6 }, SHOULDER = 0.6, FENCE_X = 2.6, TREE: P3 = [1.5, 0, 24], HOLE: P3 = [0.55, 0, -4.9];   // a 3.6 m verge between the shoulder and the fence
 const col = (h: string) => new THREE.Color(h);
 const canvasTex = (w: number, h: number, draw: (x: CanvasRenderingContext2D) => void) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const mix = (a: THREE.Color, b: THREE.Color, k: number) => a.clone().lerp(b, Math.min(1, Math.max(0, k)));
@@ -202,13 +203,60 @@ const Clouds: React.FC = () => {
 
 const HOLE_GEO = withShade(lathe([[0, -0.01], [0.1, -0.012], [0.14, 0.012], [0.2, 0.032], [0.27, 0.018], [0.34, 0.0]], 40), () => 1);
 const SOWER: Person = { skin: "#ffffff", hair: "jambul", hairColor: "#2b1a10", shirt: "#f2a93b", shirt2: "#fff1d6", garment: "buttons", pants: "#3b4a6b", shoe: "#ece6d8", build: "slim", face: "ricks" };
+
+// ---------- B118 test: a lawn chair on the shoulder under a tilted roadside umbrella (the man in it sits in its shade, the sower in the sun), a man sitting in
+// the tall grass by the tree, a boy knocked back off his feet ---------------------------------------------------------------------------------------
+// NOTE the kit reads a target's world x as the screen side (cameras that look toward -z); these cameras look toward +z, so a target meant on screen right is given at a larger x
+const CHAIR: P3 = [-1.3, 0, -0.6], CHAIR_YAW = Math.PI / 2;   // on the gravel, side-on to the camera, its front to the road (screen right)
+const LOUNGE_AT: [number, number] = [CHAIR[0] + 0.1, CHAIR[2]];   // the card through the seat, the hips at its back: the near arm of the chair is in front of the body, the legs come out over the front
+const CHAIR_TUBES = [-1, 1].flatMap((s) => [
+  tube([[s * 0.28, 0, -0.25], [s * 0.28, 0.3, -0.235], [s * 0.28, 0.37, -0.2], [s * 0.28, 0.37, 0.18], [s * 0.28, 0.3, 0.22], [s * 0.28, 0, 0.25]], 0.012),   // a U-shaped leg loop
+  tube([[s * 0.27, 0.37, 0.18], [s * 0.27, 0.95, 0.34]], 0.011),   // the back upright, leaning back
+  tube([[s * 0.28, 0.37, -0.21], [s * 0.29, 0.6, -0.3]], 0.01),   // the arm's front post
+  tube([[s * 0.27, 0.6, 0.27], [s * 0.29, 0.6, -0.32]], 0.018),   // the arm rest
+]).concat([tube([[-0.28, 0.37, -0.2], [0.28, 0.37, -0.2]], 0.012), tube([[-0.28, 0.37, 0.18], [0.28, 0.37, 0.18]], 0.012), tube([[-0.27, 0.95, 0.34], [0.27, 0.95, 0.34]], 0.012)]);
+const WEB = ["#2f9a6a", "#eef1ea"];
+const LawnChair: React.FC = () => (
+  <group position={CHAIR} rotation={[0, CHAIR_YAW, 0]}>
+    {CHAIR_TUBES.map((g, i) => <mesh key={i} geometry={g} castShadow><meshStandardMaterial color="#c9cdd2" metalness={0.85} roughness={0.32} /></mesh>)}
+    {/* the webbing: strips front to back and across, woven green and white, on the seat and on the back */}
+    {Array.from({ length: 6 }, (_, i) => <mesh key={`s${i}`} position={[-0.25 + (i + 0.5) * (0.5 / 6), 0.366, -0.01]} castShadow><boxGeometry args={[0.07, 0.006, 0.4]} /><meshStandardMaterial color={WEB[i % 2]} roughness={0.7} /></mesh>)}
+    {Array.from({ length: 5 }, (_, j) => <mesh key={`c${j}`} position={[0, 0.372, -0.17 + j * 0.085]} castShadow><boxGeometry args={[0.56, 0.006, 0.065]} /><meshStandardMaterial color={WEB[(j + 1) % 2]} roughness={0.7} /></mesh>)}
+    <group position={[0, 0.66, 0.26]} rotation={[0.27, 0, 0]}>
+      {Array.from({ length: 6 }, (_, i) => <mesh key={`b${i}`} position={[-0.25 + (i + 0.5) * (0.5 / 6), 0, 0]} castShadow><boxGeometry args={[0.07, 0.58, 0.006]} /><meshStandardMaterial color={WEB[i % 2]} roughness={0.7} /></mesh>)}
+      {Array.from({ length: 6 }, (_, j) => <mesh key={`h${j}`} position={[0, -0.24 + j * 0.095, 0.004]} castShadow><boxGeometry args={[0.54, 0.065, 0.006]} /><meshStandardMaterial color={WEB[(j + 1) % 2]} roughness={0.7} /></mesh>)}
+    </group>
+  </group>
+);
+/** a roadside umbrella tilted 25 degrees toward the sun so its shade falls on the chair (the shade of a canopy 1.85 m up lands 2.7 m away from it at this sun):
+    a pole and eight panels, red and white (the canopy is a lathe cut into eighths) */
+const POLE_BASE = V(-0.13, 0, -0.26), POLE_TOP = V(0.6, 1.85, -0.02), POLE_DIR = POLE_TOP.clone().sub(POLE_BASE).normalize();
+const PANEL = (k: number) => new THREE.LatheGeometry([[0, 0.3], [0.3, 0.25], [0.8, 0.12], [1.3, -0.02], [1.31, -0.08]].map(([r, y]) => new THREE.Vector2(r, y)), 6, (k * Math.PI) / 4, Math.PI / 4);
+const PANELS = Array.from({ length: 8 }, (_, k) => PANEL(k)), POLE = tube([POLE_BASE.toArray() as P3, POLE_TOP.clone().addScaledVector(POLE_DIR, 0.3).toArray() as P3], 0.02);
+const Umbrella: React.FC = () => (
+  <>
+    <mesh geometry={POLE} castShadow><meshStandardMaterial color="#e8e4da" metalness={0.5} roughness={0.4} /></mesh>
+    <group position={POLE_TOP} quaternion={new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), POLE_DIR)}>
+      {PANELS.map((g, k) => <mesh key={k} geometry={g} castShadow receiveShadow><meshStandardMaterial color={k % 2 ? "#f4f0e6" : "#d9412f"} roughness={0.6} side={THREE.DoubleSide} /></mesh>)}
+    </group>
+  </>
+);
+const LOUNGER: Person = { skin: "#ffffff", hair: "cepak", hairColor: "#3a2a1c", hat: "cap", hatColor: "#d43c30", hatColor2: "#ffffff", shirt: "#2a9d8f", shirt2: "#e6f4f1", garment: "vest", pants: "#5b5046", shoe: "#2d2a26", build: "normal", face: "ricks" };
+const RESTER: Person = { skin: "#ffffff", hair: "keriting", hairColor: "#1e1612", shirt: "#4a6fd1", shirt2: "#dfe7fb", garment: "jacket", pants: "#2f3a33", shoe: "#8a5a3a", build: "round", face: "ricks" };
+const BOY: Person = { skin: "#ffffff", hair: "jabrik", hairColor: "#24180f", shirt: "#f6d548", shirt2: "#fff7d0", garment: "buttons", pants: "#7a4a2a", shoe: "#f1efe9", build: "slim", face: "ricks" };
 export const ROADSIDE_STUDY_SECONDS = 2;
-const def: SceneDef = {
+const def: SceneDef = {   // frames: 5 the crouch and the chair in the umbrella's shade, 40 the tree, 47 / 52 / 59 the fall
   seconds: ROADSIDE_STUDY_SECONDS,
-  cast: makeCast([{ name: "sower", person: SOWER, at: [0.4, -4.5], W: 0.5, seed: 4 }], { sower: [{ t: 0, attend: HOLE, amt: 0.8 }] }),
+  cast: makeCast([{ name: "sower", person: SOWER, at: [0.9, -4.5], W: 0.5, seed: 4 }, { name: "lounger", person: LOUNGER, at: LOUNGE_AT, W: 0.5, seed: 7 }, { name: "rester", person: RESTER, at: [0.5, 22.4], W: 0.5, seed: 2 }, { name: "boy", person: BOY, at: [-0.9, 20.0], W: 0.42, seed: 9 }], {
+    sower: [{ t: 0, attend: [1.25, 0, HOLE[2]], amt: 0.8 }, { t: -0.5, body: "crouch", dur: 1.4 }],   // the hole, on screen right
+    lounger: [{ t: 0, attend: [1, 1, -1.8], amt: 0.5 }, { t: -1, body: "sit", seat: 0.4, dur: 5 }],
+    rester: [{ t: -1, body: "sit", seat: 0, dur: 5 }],
+    boy: [{ t: 0, attend: [1.5, 1.2, 24], amt: 0.6 }, { t: 1.55, body: "fall", dur: 1 }],
+  }),
   shots: [
     { from: 0, target: "the verge, the hole, the road and the fence (low, a wide lens)", a: lens({ pos: V(0.45, 1.15, -7.6), look: V(0.1, -0.52, 2.4), size: "medium", angle: "eye" }, 62) },
     { from: 1, target: "the big tree by the road (from the road, looking up)", a: lens({ pos: V(-2.6, 1.0, 12.8), look: V(0.49, 3.98, 22.3), size: "wide", angle: "low" }, 60) },
+    { from: 1.5, target: "the man sitting in the grass by the tree and the boy knocked back (from the road)", a: lens({ pos: V(-2.4, 0.9, 17.6), look: V(-0.2, 0.55, 21.4), size: "medium", angle: "eye" }, 45) },
   ],
   parts: [],
   extras: (t) => (
@@ -218,6 +266,7 @@ const def: SceneDef = {
       <mesh geometry={HOLE_GEO} position={HOLE} receiveShadow><PBRMat ph="concrete" rep={[1, 1]} color="#6f4c33" rough={1} /></mesh>
       <mesh position={[HOLE[0] + 0.03, 0.02, HOLE[2]]} scale={[0.03, 0.022, 0.025]}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial color="#8a6a3c" roughness={0.8} /></mesh>
       {t >= 1 && <Tree />}
+      <LawnChair /><Umbrella />
     </>
   ),
 };

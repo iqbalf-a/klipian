@@ -3,10 +3,15 @@
    then writes the world's depth and draws this layer on top, so a prop or the ground in front hides the legs and the white head gets no bloom halo.
    The shadow is a second plane on the ground: the card's four corners are projected along the sun direction onto the floor and the plane is textured
    with a blurred copy of the same silhouette (a real shadow of a standing flat person, long and soft, not a circle).
-   The head's shading crescent comes from the same sun, projected into the screen plane of the current camera. */
+   The head's shading crescent comes from the same sun, projected into the screen plane of the current camera.
+   B118 (people lit by the set, learned from RicksClips3000): the card is tone mapped, fogged and graded like the world (the same saturation and contrast as
+   Post's grade pass), it darkens to a cool shade when the set stands between it and the sun (rays from the head, chest, hips and shins to the sun against the
+   meshes that cast shadows), a soft contact blob sits under the soles, and the long shadow is cast onto the floor, not onto the card's lowered origin. */
 import React, { useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { CAST, cardStretch, type Cam } from "./core.ts";
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 import { drawPerson, type Face, type Person, type Pose } from "./draw.ts";
 
 export const BB = { w: 4, h: 3.95, headY: 1.3, feetY: 3.84 };   // canvas size in head widths, the head centre and the soles measured from the top (1.3 above the head: a chef hat or a top hat is not cut)
@@ -18,7 +23,30 @@ export function screenLight(cam: Cam, sun: THREE.Vector3) {
   return { x: x / n, y: y / n };
 }
 
-export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Face; pose: Pose; cam: Cam; sun: THREE.Vector3; W?: number; px?: number; shadow?: number; near?: [number, number, number] }> = ({ pos, person, face, pose, cam, sun, W = 0.5, px = 170, shadow = 0.55, near }) => {
+/** B118 a: the card's grade, injected after the fog like Post's grade pass after the tone mapping (display values) */
+function gradedCard(sat: number, con: number) {
+  const m = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.02 });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.gSat = { value: sat }; sh.uniforms.gCon = { value: con };
+    sh.fragmentShader = "uniform float gSat; uniform float gCon;\n" + sh.fragmentShader.replace("#include <fog_fragment>", "#include <fog_fragment>\n  { float gLum = dot(gl_FragColor.rgb, vec3(.2126, .7152, .0722)); gl_FragColor.rgb = clamp((mix(vec3(gLum), gl_FragColor.rgb, gSat) - .5) * gCon + .5, 0., 1.); }");
+  };
+  m.customProgramCacheKey = () => `card-grade-${sat}-${con}`;
+  return m;
+}
+/** B118 c: the soft dark blob under the soles (the ground in contact), one texture for every card */
+let blobTex: THREE.CanvasTexture | null = null;
+function contactBlob() {
+  if (blobTex) return blobTex;
+  const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!, g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.45, "rgba(255,255,255,.7)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128);
+  return (blobTex = new THREE.CanvasTexture(cv));
+}
+/** B118 b: the card in full sun is white (the texture as drawn), in the set's shade this cool grey */
+export const CARD_SHADE = new THREE.Color(0.6, 0.63, 0.71);
+const ray = new THREE.Raycaster(), UP = new THREE.Vector3(0, 1, 0);
+ray.far = 15;   // a house further than this would not reach the shadow map's box either (Scene: +-10 m)
+
+export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Face; pose: Pose; cam: Cam; sun: THREE.Vector3; W?: number; px?: number; shadow?: number; near?: [number, number, number]; grade?: [number, number]; floor?: number; sole?: number }> = ({ pos, person, face, pose, cam, sun, W = 0.5, px = 170, shadow = 0.55, near, grade = [1, 1], floor = 0, sole = pos.y }) => {
   const cw = Math.round(BB.w * px), ch = Math.round(BB.h * px);
   const res = useMemo(() => {
     const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
@@ -32,6 +60,18 @@ export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Fac
     geo.setIndex([0, 2, 1, 2, 3, 1]);
     return { cv, sc, ac, tex, stex, atex, geo };
   }, [cw, ch]);
+  const mats = useMemo(() => { const card = gradedCard(...grade), arms = gradedCard(...grade); card.map = res.tex; arms.map = res.atex; return { card, arms }; }, [res, grade[0], grade[1]]);
+  // B118 b: how much of the body the sun reaches, on this frame's set (before Post renders it)
+  useFrame(({ scene }) => {
+    scene.updateMatrixWorld();
+    const casters: THREE.Object3D[] = [];
+    scene.traverseVisible((o) => { const m = o as THREE.Mesh, mt = m.material as THREE.Material; if (m.isMesh && m.castShadow && !Array.isArray(mt) && mt.opacity > 0.3) casters.push(m); });
+    const side = new THREE.Vector3(cam.pos.x - pos.x, 0, cam.pos.z - pos.z).normalize().cross(UP).multiplyScalar(0.25 * W);
+    const at = (dy: number, s = 0, from = pos.y) => new THREE.Vector3(pos.x, from + dy, pos.z).addScaledVector(side, s);
+    const pts: [THREE.Vector3, number][] = [[at(2.54 * W), 0.3], [at(1.75 * W, -1), 0.2], [at(1.75 * W, 1), 0.2], [at(1.25 * W), 0.15], [at(0.3 * W, 0, sole), 0.15]];
+    let lit = 0; for (const [p, w] of pts) { ray.set(p, sun); if (!ray.intersectObjects(casters, false).length) lit += w; }
+    mats.card.color.copy(CARD_SHADE).lerp(new THREE.Color(1, 1, 1), lit); mats.arms.color.copy(mats.card.color);
+  }, 0);
   // paint the person, then a blurred copy of the silhouette for the shadow
   const c = res.cv.getContext("2d")!; c.clearRect(0, 0, cw, ch);
   drawPerson(c, cw / 2, BB.headY * px, px, person, face, pose, screenLight(cam, sun));
@@ -51,30 +91,37 @@ export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Fac
   const corner = (sx: number, sy: number) => {
     const y = pos.y - bottom + sy * wh;
     const wx = pos.x + sx * hw * cosS, wz = pos.z - sx * hw * sinS;
-    const yy = Math.max(0, y - pos.y), k = yy / sun.y;   // slide along the sun direction down to the floor
-    return [wx - sun.x * k, pos.y + 0.012, wz - sun.z * k];
+    const k = (y - floor) / sun.y;   // slide along the sun direction down to the floor (B118: the floor, not the card's origin, which a crouch lowers below it; not clamped, so the soles land on the feet)
+    return [wx - sun.x * k, floor + 0.012, wz - sun.z * k];
   };
   const P = [corner(-1, 1), corner(1, 1), corner(-1, 0), corner(1, 0)].flat();
+  const air = Math.max(0, sole - floor), blobR = W * (0.55 + 0.3 * clamp01((sole - pos.y) / W / 0.6));   // a crouch or a sit spreads the blob
   (res.geo.attributes.position as THREE.BufferAttribute).set(P); res.geo.attributes.position.needsUpdate = true; res.geo.computeBoundingSphere();
   return (
     <>
       <group position={[pos.x, pos.y, pos.z]} rotation={[0, yaw, 0]} scale={[1, k, 1]}>
         <mesh position={[0, wh / 2 - bottom, 0]} layers={CAST} renderOrder={5}>
           <planeGeometry args={[BB.w * W, BB.h * W]} />
-          <meshBasicMaterial map={res.tex} transparent alphaTest={0.02} toneMapped={false} fog={false} />
+          <primitive object={mats.card} attach="material" />
         </mesh>
       </group>
       {near && pull < 1 && (
         <group position={cam.pos.clone().add(pos.clone().sub(cam.pos).multiplyScalar(pull)).toArray()} rotation={[0, yaw, 0]} scale={[pull, pull * k, pull]}>
           <mesh position={[0, wh / 2 - bottom, 0]} layers={CAST} renderOrder={6}>
             <planeGeometry args={[BB.w * W, BB.h * W]} />
-            <meshBasicMaterial map={res.atex} transparent alphaTest={0.02} toneMapped={false} fog={false} />
+            <primitive object={mats.arms} attach="material" />
           </mesh>
         </group>
       )}
       <mesh geometry={res.geo} renderOrder={1}>
-        <meshBasicMaterial map={res.stex} color="#140a24" transparent opacity={shadow} depthWrite={false} side={THREE.DoubleSide} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
+        <meshBasicMaterial map={res.stex} color="#140a24" transparent opacity={shadow * clamp01(1 - air / 3)} depthWrite={false} side={THREE.DoubleSide} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
       </mesh>
+      {air < 0.3 && (
+        <mesh position={[pos.x, floor + 0.014, pos.z]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+          <planeGeometry args={[blobR * 2, blobR * 2]} />
+          <meshBasicMaterial map={contactBlob()} color="#140a24" transparent opacity={0.45 * (1 - air / 0.3)} depthWrite={false} polygonOffset polygonOffsetFactor={-3} polygonOffsetUnits={-3} />
+        </mesh>
+      )}
     </>
   );
 };

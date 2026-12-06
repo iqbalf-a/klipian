@@ -80,7 +80,7 @@ export const RicksScene: React.FC<{ def: SceneDef }> = ({ def }) => {
         <RicksCamera cam={cam} />
         <Post cam={cam} {...(rich ? { exposure: 1.12, sat: 1.22 } : {})} ao={toon || rich ? 0 : def.ao ?? 0.15} {...(toon ? { toon: true } : {})} />
         {(() => { const world = <>{def.parts.map((p, i) => <PartView key={i} p={p} tx={tx} cam={cam} t={tS} />)}{def.extras?.(tS, cam)}</>; return <HitsCtx.Provider value={{ hits: def.hits ?? [], t }}><LookCtx.Provider value={look}>{toon ? <Toonify look={look}>{world}</Toonify> : rich ? <Richify>{world}</Richify> : world}</LookCtx.Provider></HitsCtx.Provider>; })()}
-        {list.map((a) => <Billboard key={a.key} pos={V(a.x, a.y - a.drop * a.W, a.z)} person={a.person} face={a.face} pose={a.pose} cam={cam} sun={SUN} W={a.W} px={def.px ?? 190} near={a.near} />)}
+        {list.map((a) => <Billboard key={a.key} pos={V(a.x, a.y - a.drop * a.W, a.z)} person={a.person} face={a.face} pose={a.pose} cam={cam} sun={SUN} W={a.W} px={def.px ?? 190} near={a.near} sole={a.y} grade={toon ? [1.08, 1] : rich ? [1.22, 1.08] : [1.28, 1.08]} />)}
       </ThreeCanvas>
       {/* B98: the corners a little darker so the middle reads lit (soft on the cartoon set) */}
       <div style={{ position: "absolute", inset: 0, background: toon ? "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(40,24,70,.2) 100%)" : "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 62%, rgba(20,20,60,.22) 100%)", pointerEvents: "none" }} />

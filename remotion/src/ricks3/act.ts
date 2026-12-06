@@ -17,9 +17,14 @@
      { t, hop: n, dur, laugh? }                     n hops in dur s (a squash before and after each, arms up with an overshoot, a laugh face)
      { t, lean: deg }                               an extra base lean from t on (eased 0.3 s)
      { t, fly: metres, dur, back? }                 B115 hyperbole: a crouch (0.3 s before t), then shot up `metres` in `dur` s, faster and faster, arms up, hair flying, a
-                                                    surprised face; it stays up there (gone into the sky) unless `back`: then up and down in `dur` s and a landing squash */
+                                                    surprised face; it stays up there (gone into the sky) unless `back`: then up and down in `dur` s and a landing squash
+     { t, body: "crouch"|"sit"|"stoop"|"fall", dur, seat?, lean? }   B118: the hips drop and the knees bend, held `dur` s, then back up in 0.35 s (standing still only):
+                                                    crouch = down on the heels, knees out, leaning (default 14 degrees) to what it attends; stoop = bent over (32 degrees);
+                                                    sit = on a seat `seat` m high (default 0.45; 0 = on the ground, knees up); fall = knocked back off the feet in 0.3 s
+                                                    (arms up, surprised), landing sitting on the ground with a squash. A chair someone sits in is not one of their SOLIDS */
 import type { Face, Person, Pose } from "./draw.ts";
 import { cardStretch, type Cam } from "./core.ts";
+import type { Leg } from "./draw.ts";
 import { FACE, armTo, blendArm, breath, bump, clamp, idle, kf1, legFront, lerp, mouthAt, reachWorld, rnd, walkPose, withBlink, STEP } from "./rig.ts";
 
 export type Pt = [number, number, number];
@@ -37,7 +42,9 @@ export type Beat =
   | { t: number; face: "laugh" | "surprise" | "focus" | "talk" | "neutral"; dur: number }
   | { t: number; hop: number; dur: number; laugh?: boolean }
   | { t: number; lean: number }
-  | { t: number; fly: number; dur: number; back?: boolean };
+  | { t: number; fly: number; dur: number; back?: boolean }
+  | { t: number; body: BodyKind; dur: number; seat?: number; lean?: number };
+export type BodyKind = "crouch" | "sit" | "stoop" | "fall";
 export type Member = { name: string; person: Person; at: [number, number]; W?: number; seed?: number; tempo?: number; prop?: { hand: Hand; kind: NonNullable<Pose["prop"]> } };
 export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number; near?: Pt };
 
@@ -50,6 +57,16 @@ export const BODY_R = 0.45;
 const REST: Record<Stance, [number, number, boolean]> = { rest: [0.14, 0.98, false], chest: [0.42, 0.66, false], listen: [0.38, 0.62, false], hip: [0.3, 0.74, true] };
 const stanceArm = (s: Stance) => armTo(...REST[s]);
 const sgn = (v: number) => clamp(v / 0.3, -1, 1);
+/** B118: a leg [knee x, y, foot x, y] (W from the hip centre) of a body beat, drawn SIDE-ON like RicksClips3000 (a front view of a bent knee reads as a short
+    straight leg): both knees point to `side` (the screen side the person faces, +1 right), the feet on the ground (hip height hh); s = -1 left leg, +1 right */
+export function bodyLeg(kind: BodyKind | "ground", side: number, s: number, hh: number): Leg {
+  if (kind === "crouch") return [side * 0.46 + s * 0.05, 0.14, side * 0.12 + s * 0.07, hh];    // a squat: the thighs forward, the shins back down to the heels
+  if (kind === "stoop") return [side * 0.2 + s * 0.05, 0.5, side * 0.02 + s * 0.1, hh];        // bent over, the knees a little forward
+  if (kind === "sit") return [side * 0.5 + s * 0.04, 0.06, side * 0.56 + s * 0.06, hh];        // on a chair: the thighs level forward, the shins down
+  return [side * 0.5 + s * 0.04, hh - 0.3, side * 0.92 + s * 0.05, hh];                        // on the ground (and after a fall): the knees up, the feet out in front
+}
+/** the hands of a body beat: [forward (toward `side`), down] in W from the shoulder: on the way to the ground, hanging, on the thighs, braced behind */
+const BODY_ARM: Record<BodyKind | "ground", [number, number]> = { crouch: [0.38, 0.85], stoop: [0.3, 1.0], sit: [0.32, 0.66], fall: [-0.3, 0.8], ground: [-0.3, 0.82] };
 
 type Seg = { t0: number; t1: number; from: [number, number]; to: [number, number]; cycles: number; step: number; dir: number };
 function segsOf(m: Member, beats: Beat[]): Seg[] {
@@ -139,6 +156,22 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
       hair = t >= fl.t && (!fl.back || t < land) ? 1 : 0;
       hArms = t < fl.t ? -0.8 * clamp((t - fl.t + 0.35) / 0.25) : fl.back && t >= land ? kf1([[land, 1], [land + 0.4, 0, "io"]], t) : 1;
     }
+    // B118 body: the newest crouch / sit / stoop / fall that is running (or easing back up)
+    const bd = walking ? undefined : bs.filter((b): b is Extract<Beat, { body: BodyKind }> => "body" in b && t >= b.t && t < b.t + b.dur + 0.35).pop();
+    let bodyW = 0, bodyH = 1.14, bodyLean = 0, ground = false, side = 1;
+    if (bd) {
+      side = Math.sign(head.turn) || 1;
+      const fall = bd.body === "fall", land = bd.t + 0.3, end = bd.t + bd.dur;
+      ground = fall || (bd.body === "sit" && (bd.seat ?? 0.45) < 0.12);
+      bodyW = kf1([[bd.t, 0], [fall ? land : bd.t + 0.25 * tp, 1, bd.body === "sit" || fall ? "io" : "back"], [end, 1], [end + 0.35, 0, "io"]], t);
+      bodyH = ground ? 0.13 : bd.body === "crouch" ? 0.62 : bd.body === "stoop" ? 1.0 : (bd.seat ?? 0.45) / W;
+      bodyLean = side * (bd.lean ?? (bd.body === "crouch" ? 22 : bd.body === "stoop" ? 40 : ground ? -8 : -4));
+      if (fall) {
+        if (t < land) { const u = (t - bd.t) / 0.3; hy = Math.max(hy, 0.18 * Math.sin(Math.PI * u)); bodyLean = -side * 25 * Math.sin((Math.PI / 2) * Math.min(1, u * 1.6)); }
+        else { hd = Math.max(hd, 0.05 * Math.sin(Math.PI * clamp((t - land) / 0.25))); bodyLean = lerp(-side * 25, -side * 8, clamp((t - land) / 0.3)); }
+        hArms = Math.max(hArms, kf1([[bd.t, 0], [bd.t + 0.12, 1, "back"], [land, 1], [land + 0.3, 0, "io"]], t));
+      }
+    }
     const ops = bs.filter((b): b is Extract<Beat, { operate: object }> => "operate" in b), opW = ops.reduce((mx, b) => Math.max(mx, kf1([[b.t, 0], [b.t + 0.4, 1, "io"], [b.t + b.dur - 0.4, 1], [b.t + b.dur, 0, "io"]], t)), 0), op = ops.find((b) => t >= b.t && t <= b.t + b.dur)?.operate;
     // ---- lean
     const base = bs.filter((b): b is Extract<Beat, { lean: number }> => "lean" in b && !("point" in b)); let baseLean = 0; for (let i = 0; i < base.length; i++) baseLean = lerp(baseLean, base[i].lean, clamp((t - base[i].t) / 0.3));
@@ -148,11 +181,11 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const ptLean = ptBeat ? toward * (ptBeat.lean ?? 22) * pt : 0, ptDip = ptBeat ? (ptBeat.dip ?? 0.12) * pt : 0;
     const handLean = (tk ? 3 * acc : 0) * (toward || sgn(head.turn));
     const opLean = op ? op.lean(t) * opW : 0;
-    const lean = baseLean + (walking ? w!.bobLean : stopLean * (P.lastEnd > -9 ? 1 : 0)) + ptLean + handLean + opLean + id.lean * 0.5 * quiet;
+    const lean = baseLean + (walking ? w!.bobLean : stopLean * (P.lastEnd > -9 ? 1 : 0)) + ptLean + handLean + opLean + id.lean * 0.5 * quiet * (1 - bodyW) + bodyLean * (bd?.body === "fall" ? 1 : bodyW);
     // ---- body height in W: a walk sets it, standing is slightly bent (1.14), a job sets it, a point dips the knees, a hop squashes
     const standH = w ? 1.2 - w.drop : 1.14;
-    const hh = lerp(standH, op ? op.height(t) : standH, opW) - ptDip / W - hd;
-    return { m, W, tp, id, P, w, walking, head, headTurn, bodyTurn, pt, ptBeat, tk, acc, beatH, liftH, fb, hy, hd, hair, hArms, hop, fl, op, opW, lean, hh, toward, quiet };
+    const hh = lerp(lerp(standH, op ? op.height(t) : standH, opW), bodyH, bodyW) - ptDip / W - hd;
+    return { m, W, tp, id, P, w, walking, head, headTurn: lerp(headTurn, side * 0.5, bodyW), bodyTurn: lerp(bodyTurn, side * 0.8, bodyW), pt, ptBeat, tk, acc, beatH, liftH, fb, hy, hd, hair, hArms, hop, fl, op, opW, lean, hh, toward, quiet, bd, bodyW, ground, side };
   }
 
   function actor(m: Member, t: number, cam?: Cam): Actor {
@@ -172,12 +205,14 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const hipM = S.hh * W;   // the hip height in metres
     // legs
     const wide = S.opW, sx = lerp(0.16, S.op?.stance ?? 0.4, wide), air = clamp(S.hy / 0.15), fy = S.hh - 0.32 * air;
-    const legs: Pose["leg"] = walking && w ? w.legs : [legFront(-1, -(sx + 0.06 * air), fy), legFront(1, sx + 0.06 * air, fy)];
+    let legs: Pose["leg"] = walking && w ? w.legs : [legFront(-1, -(sx + 0.06 * air), fy), legFront(1, sx + 0.06 * air, fy)];
+    if (S.bd && S.bodyW > 0) legs = legs!.map((l, i) => { const b = bodyLeg(S.ground ? "ground" : S.bd!.body, S.side, i ? 1 : -1, S.hh); return l.map((v, k) => k === 3 ? fy : lerp(v, b[k], S.bodyW)) as Leg; }) as Pose["leg"];
     // arms: stance (blended 0.35 s), then walk swing, hop, beat, lift, point, operate on top
     const stanceBlend = (hand: Hand) => { const l = bs.filter((b): b is Extract<Beat, { stance: Stance }> => "stance" in b && b.t <= t && (!b.hand || b.hand === hand)); const c = l[l.length - 1], p = l[l.length - 2]; const a = stanceArm(c ? c.stance : "rest"), b = stanceArm(p ? p.stance : "rest"), u = c ? clamp((t - c.t) / (0.35 * S.tp)) : 1, e = u * u * (3 - 2 * u); return blendArm(b, a, e); };
     const arm = (hand: Hand): number[] => {
       let a = stanceBlend(hand); const side = hand === "l" ? -1 : 1, prop = m.prop?.hand === hand;
       if (walking && w) { const swing = w.armSwing * (hand === "l" ? 1 : -1) * (prop ? 0.3 : 1); a = armTo(0.14 + 0.3 * swing, 0.97 - 0.05 * Math.abs(swing)); }
+      if (S.bd && S.bodyW > 0) { const [fw, dn] = BODY_ARM[S.ground ? "ground" : S.bd.body]; a = blendArm(a, armTo(fw * S.side * side, dn), S.bodyW); }
       const bt = S.beatH * (prop ? 0 : 1) * (S.ptBeat && S.pt && S.ptBeat.hand === hand ? 0 : 1); if (bt > 0) a = blendArm(a, armTo(0.66, 0.2, true), bt);
       if (prop && S.liftH > 0) a = blendArm(a, armTo(0.4, 0.4, true), S.liftH);
       if (S.hArms) { const up = armTo(0.62, -0.55, true), down = armTo(0.3, 1.02), tgt = S.hArms < 0 ? down : up; a = blendArm(a, tgt, Math.min(1, Math.abs(S.hArms))); }
@@ -194,10 +229,11 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const laughing = !!S.fb && S.fb.face === "laugh" || S.hair > 0 || S.hArms > 0.2;
     if (S.hop && (S.hop.laugh ?? true) && (t >= S.hop.t && t < S.hop.t + S.hop.dur + 0.45)) { f.eyeL = f.eyeR = "arc"; f.mouth = { shape: Math.floor((t - S.hop.t) / 0.11) % 2 ? "talk" : "grin", x: 0 }; }
     if (S.fl && t >= S.fl.t && (!S.fl.back || t < S.fl.t + S.fl.dur)) Object.assign(f, FACE.surprise(), { look: f.look, turn: f.turn, tilt: f.tilt, hatTilt: f.hatTilt });
+    if (S.bd?.body === "fall" && t < S.bd.t + 0.9) Object.assign(f, FACE.surprise(), { look: f.look, turn: f.turn, tilt: f.tilt, hatTilt: f.hatTilt });
     const fin = withBlink(f, id.blink && !laughing && !S.tk);
     // a slow breath (ian 2026-12-04, replaces B80 c's "no breathing"): full when standing, half while talking or pointing, none while walking or hopping
     const br = breath(t, m.seed ?? 1) * (walking || S.hy > 0 ? 0 : S.quiet ? 1 : 0.5);
-    const pose: Pose = { breath: br, legs: S.opW > 0.5 ? "wide" : walking ? "step" : "stand", lean: S.lean, turn: S.bodyTurn, lArm: arm("l") as Pose["lArm"], rArm: arm("r") as Pose["rArm"], leg: legs, prop: m.prop?.hand === "r" ? m.prop.kind : undefined, propL: m.prop?.hand === "l" ? m.prop.kind : undefined };
+    const pose: Pose = { bend: S.bodyW, breath: br, legs: S.opW > 0.5 ? "wide" : walking ? "step" : "stand", lean: S.lean, turn: S.bodyTurn, lArm: arm("l") as Pose["lArm"], rArm: arm("r") as Pose["rArm"], leg: legs, prop: m.prop?.hand === "r" ? m.prop.kind : undefined, propL: m.prop?.hand === "l" ? m.prop.kind : undefined };
     return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose, near: S.op && S.opW > 0.3 ? S.op.grip(t) : undefined };
   }
   return { members, place: (name: string, t: number) => { const p = place(name, t); return [p.x, p.z] as [number, number]; }, actors: (t: number, cam?: Cam) => members.map((m) => actor(m, t, cam)) };
