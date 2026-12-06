@@ -485,6 +485,32 @@ def ricks3_roles(folder: Path) -> list[str]:
     return [f"FAIL roles (B120): {', '.join(missing)} give no `role`: give every person a role from `src/ricks3/roles.ts` (penjual, satpam, petani, pelajar, warga, ...) and dress them in what that role allows; makeCast refuses a look that does not fit (the sheet `RicksRoleSheet` shows one person per role)"]
 
 
+def ricks3_women(folder: Path) -> list[str]:
+    """B124 (as makeCast, so an AI that cannot render learns it here): at most one woman (`lashes: true`) among the people with a role, and two men beside her"""
+    src = "\n".join(txt for _, txt in _own_sources(folder))
+    people = [m.group(1) for m in re.finditer(r"(?:const|let)\s+\w+\s*:\s*Person\s*=\s*\{([^}]*)\}", src) if re.search(r"\brole\s*:", m.group(1))]
+    women = [x for x in people if re.search(r"\blashes\s*:\s*true", x)]
+    if len(women) > 1 or (women and 2 * len(women) >= len(people)):
+        return [f"FAIL women (B124): {len(women)} of the {len(people)} people are women: the lead is a man, at most one woman and only when the story needs her, with at least two men beside her (makeCast refuses the cast)"]
+    return []
+
+
+# B126: the night words of src/ricks3/timeOfDay.ts ("semalam", last night, is not one)
+NIGHT = re.compile(r"(?<![^\W\d_])(subuh[^\W\d_]*|dini hari|tengah malam|malam[^\W\d_]*|magh?rib|isya|sebelum fajar|jam (?:satu|dua|tiga|empat|[1-4]) pagi)(?![^\W\d_])", re.I)
+
+
+def ricks3_time(folder: Path) -> list[str]:
+    """B126 (a WARN, as styleCheck's FLAG: "pasar subuh" names a market, not the hour): a narration that names a night time sets `time: "night"` in its SceneDefs"""
+    try:
+        beats = json.loads((folder / "story.json").read_text(encoding="utf-8")).get("beats", [])
+    except (OSError, ValueError):
+        return []
+    said = sorted({m.group(1).lower() for b in beats for m in NIGHT.finditer(b.get("narration") or "")})
+    if not said or any(re.search(r'\btime\s*:\s*"night"', txt) for _, txt in _own_sources(folder)):
+        return []
+    return [f"WARN time of day (B126): the narration says {', '.join(said)} but no SceneDef sets `time: \"night\"`: a night story sets it in the main and the outro SceneDef (a dark sky with stars, its lamps and fires as point lights), unless the word only names a thing (\"pasar subuh\")"]
+
+
 def ricks3_look(folder: Path) -> list[str]:
     """B99, B100, B105 FAILs (new videos only): no pin of an older set look, real-looking materials made in code, a ground that runs past every frame,
     props modelled in code (made.tsx `Made` parts, B112, or Lathe / Tube / Bevel) and no loaded file (texture, model)"""
@@ -539,7 +565,7 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
         except (OSError, ValueError):
             total = 60.0
     r = _R3(src, words)
-    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ([] if folder.name in RICKS3_SFX_V1 else ricks3_sfx_times(folder)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_UNDERFOOT_V1 else ricks3_underfoot(folder)) + ([] if folder.name in RICKS3_ROLE_V1 else ricks3_roles(folder)) +([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
+    return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ([] if folder.name in RICKS3_SFX_V1 else ricks3_sfx_times(folder)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_UNDERFOOT_V1 else ricks3_underfoot(folder)) + ([] if folder.name in RICKS3_ROLE_V1 else ricks3_roles(folder) + ricks3_women(folder)) + ricks3_time(folder) +([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
 
 
 def is_ricks3(folder: Path) -> bool:

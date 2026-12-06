@@ -12,11 +12,12 @@ from pathlib import Path
 from . import motion_brief, paths
 
 REMOTION = paths.ROOT / "remotion"
-# approved videos per look (ricks: the ricks3 kit since 2026-12-01; the two old-kit videos taught the old kit, which a new video no longer uses; the second, ibu-kos, is the B99/B105 set: modelled props and materials made in code, B105), the FIRST is the main model: they differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
+# approved videos per look (ricks: the ricks3 kit since 2026-12-01; since 2026-12-06 the first, berondong, is made to every rule up to B125 and the second, tukang cor, is the newest set made in code (B105, B112); telur and ibu-kos were made before B107 to B125), the FIRST is the main model: they differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
 # 2d: the first has several places (B75), the second is an older one-place video kept for its drawing style only.
 # iso: the first has four places, a real-size fridge, a thick door (IsoTurned) and an opened cabin (IsoCavity) (B106); the second is an older one-place video kept for its drawing style only.
 EXAMPLES = {"iso": ("apa-yang-terjadi-di-dalam-kulk", "kenapa-ac-meneteskan-air"), "2d": ("minum-air-es-habis-makan-bikin", "kenapa-kaget-kayak-jatuh-pas-m"),
-            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("telur-baru-dibeli-kok-malah-di", "ibu-kos-yang-selalu-memasukkan")}
+            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("penjual-berondong-yang-memangg", "tukang-cor-yang-menyiram-lanta")}
+PROFILES = {"ricks": "sebatang-cerita.md"}          # the channel profile of a look (remotion/profiles/); every other look is klipian intip
 SKIP_FILES = {"TREATMENT.md"}                          # the treatment text of a video is not part of the example
 TEXT = {".ts", ".tsx", ".json", ".mjs", ".md", ".txt"}
 ALWAYS = ("schema.ts", "catalog.ts")                  # the story schema and the lists of what exists: every video is written against them
@@ -32,6 +33,7 @@ The person sends the brief as the text of the message that carries this zip. The
 
 ## What is in this pack
 - `DESIGN.md` (read it in full first){design_iso}, the rules of the channel.
+- `profiles/`: the channel's own rules for this look (ricks: `sebatang-cerita.md`, the channel Sebatang Cerita; iso, 2d, text: `klipian-intip.md`). Read it BEFORE the story: its topic, hook, length, pace and look rules bind the story and come before the brief's defaults.
 - `src/`: only the code the look **{looks}** imports (components, kit, schema, catalog). Other looks are not in this pack on purpose.
 - `examples/{looks}/`: the approved video(s) of the look (the first is the main model; a second, where there is one, solves the same job another way). Copy the structure and style, do not invent a new one, and do not copy any one's set, hero, people or props.
 - `templates/video/`: the empty video folder.
@@ -51,9 +53,10 @@ Then say: look, slug, and which DESIGN.md rules you could not check without a re
 
 RICKS_RULES = "".join(f"- Look ricks: {t}\n" for t in motion_brief.RICKS_TEXTS)       # one source (motion_brief.py): the brief, this pack and the skill say the same
 SRC_NOTE = "The code of `src/` is NOT in this pack. Do not invent a component or a prop the example does not use; klipian checks the video when it is imported."
-SRC_NOTE_RICKS = "`src/ricks3/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names the kit exports (`Person`, `makeCast`, `Beat`, `RicksScene`, `Captions`, `Shot`, `V`, `RBox`, `PBRMat`, `PHGround`, `Lathe`, `Tube`, `Bevel`, `Extrude`, `Blob`, ...), copy how `examples/ricks/telur-baru-dibeli-kok-malah-di/` uses them (and `examples/ricks/ibu-kos-yang-selalu-memasukkan/world.tsx` for the B105 set made in code), never edit `src/`; klipian checks the video when it is imported."
+SRC_NOTE_RICKS = "`src/ricks3/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names the kit exports (`Person`, `makeCast`, `Beat`, `RicksScene`, `Captions`, `Shot`, `V`, `RBox`, `PBRMat`, `PHGround`, `Lathe`, `Tube`, `Bevel`, `Extrude`, `Blob`, ...), copy how `examples/ricks/penjual-berondong-yang-memangg/` uses them (and `examples/ricks/tukang-cor-yang-menyiram-lanta/world.tsx` for the B105, B112 set made in code), never edit `src/`; klipian checks the video when it is imported."
 LITE_HOWTO = HOWTO.split("## What is in this pack")[0] + """## What is in this pack (the SMALL pack: made to cost few tokens)
 - `DESIGN-lite.md`: the rules you must follow (the spec table, layout, text, the quality bar, the hand-back checklist). Read all of it, nothing else is needed.
+- `profiles/`: the channel's own rules for this look (ricks: `sebatang-cerita.md`, the channel Sebatang Cerita; iso, 2d, text: `klipian-intip.md`). Read it BEFORE the story: its topic, hook, length, pace and look rules bind the story and come before the brief's defaults.
 - `examples/{looks}/`: the approved video(s) of the look. **Read the first one whole (index.tsx, plan.ts, sfx.ts, set.json or cast.ts and world.tsx, story.json) and copy its structure, its imports and its style: it is the main reference.** Where there is a second one, read it for how it differs (another set, another hero, another way to time the parts). Never reuse their set, hero, people or props.
 - `design-api.md`: every name you may import from `../../src/design/index.ts`. Import only names listed there.
 - `sfx-names.md`: the ONLY sound names that exist (and their families). A name that is not in it fails the import (B15): never invent one.
@@ -178,6 +181,12 @@ def src_closure(starts: list[Path]) -> set[Path]:
     return {f for f in seen if src in f.parents}
 
 
+def _profiles(z: zipfile.ZipFile, looks: list[str]) -> None:
+    """The channel rules of the looks (topic, hook, pace, look), the same files the repo's -create reads in stage 1."""
+    for name in sorted({PROFILES.get(k, "klipian-intip.md") for k in looks}):
+        z.write(REMOTION / "profiles" / name, f"profiles/{name}")
+
+
 def build(out: Path, look: str | None = None, lite: bool = False, extras: bool = False) -> Path:
     """The pack. lite: the small one (few tokens). extras: the complete pack (all the code and DESIGN.md) PLUS the small pack's check.py, sound names, recent
     list and API names, for an AI that takes many files (the Claude and ChatGPT skills)."""
@@ -196,6 +205,7 @@ def build(out: Path, look: str | None = None, lite: bool = False, extras: bool =
             z.writestr("recent-used.md", _recent_used())
         for f in ("DESIGN.md", "package.json", "tsconfig.json") + (("DESIGN-iso.md",) if "iso" in looks else ()):
             z.write(REMOTION / f, f)
+        _profiles(z, looks)
         kit = list((REMOTION / "src" / "ricks3").glob("*.ts*")) if "ricks" in looks else []   # the whole ricks3 kit (shapes, stage, alive...), not only what the example imports
         for f in sorted(src_closure(starts + kit)):
             z.write(f, f.relative_to(REMOTION).as_posix())
@@ -218,6 +228,7 @@ def _build_lite(out: Path, look: str | None) -> Path:
         for name, data in _kit_files():
             z.writestr(name, data)
         z.writestr("DESIGN-lite.md", _lite_design(look))
+        _profiles(z, looks)
         if "iso" in looks:
             z.write(REMOTION / "DESIGN-iso.md", "DESIGN-iso.md")
         z.write(REMOTION / "src" / "design" / "index.ts", "design-api.md")

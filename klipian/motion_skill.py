@@ -40,7 +40,7 @@ ZIP_PLACE = """
 ## Where things are (this skill)
 
 1. Read `references/<look>/brief.md` and follow it exactly. It is the klipian brief: where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the length is the seconds above, the notes are the text after the topic.
-2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the code the look imports under `src/`, the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`. Read ONLY the look chosen.
+2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the channel's own rules `profiles/` (read them before the story, stage 1), the code the look imports under `src/`, the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`. Read ONLY the look chosen.
 3. There is no `klipian-motion-pack.zip` to ask for: the pack is already the folder `references/<look>/pack/`, open it with your file tools. Where the brief says `remotion/X`, read it as `X` in that folder.
 4. Stage 2: the person attaches the wav. Time the story to it with the kit: `python references/<look>/pack/kit/timewav.py <story.json> <the wav> <out-folder>` writes `<out-folder>/story.voiced.json` (save it as the video's `story.json` and `remotion/stories/<slug>.json`) and `<out-folder>/words.json`. There is no other kit to ask the person for.
 5. Before you zip, RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK. You cannot run `npm` or a render: list each skipped check under "Not checked". A check you cannot run is NEVER a reason to stop in stage 2.
@@ -50,7 +50,7 @@ ZIP_PLACE = """
 GEM_PLACE = """
 ## Where things are (this skill, for Gemini)
 
-Gemini takes only PDF, CSV, PY, TXT and MD, so the files are flat. `knowledge-<look>.md` is the klipian brief of that look (where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the notes are the text after the topic) followed by every pack file as a section that starts `=== FILE: pack/<name> ===` (read `pack/HOW-TO.md` first; where the brief says `remotion/X`, read it as `pack/X`). Read ONLY the file of the chosen look. `timewav.py` and `voicelib.py` are the kit (the same text is in the knowledge file as `pack/kit/`).
+Gemini takes only PDF, CSV, PY, TXT and MD, so the files are flat. `knowledge-<look>.md` is the klipian brief of that look (where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the notes are the text after the topic) followed by every pack file as a section that starts `=== FILE: pack/<name> ===` (read `pack/HOW-TO.md` first, then `pack/profiles/...`, the channel's own rules, before the story; where the brief says `remotion/X`, read it as `pack/X`). Read ONLY the file of the chosen look. `timewav.py` and `voicelib.py` are the kit (the same text is in the knowledge file as `pack/kit/`).
 
 Stage 2: the person attaches the wav. Time the story to it with the kit when you can run Python (`python timewav.py story.json voice.wav out`, it writes `out/story.voiced.json` and `out/words.json`); when you cannot, spread each beat's words over the wav's length by hand in proportion to the words' lengths and say so under "Not checked". You cannot run npm, a render or the checker: list each skipped check under "Not checked".
 
