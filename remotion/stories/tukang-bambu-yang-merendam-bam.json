@@ -7,33 +7,60 @@
     "Bambu Ditenggelamkan Tiga Bulan, Tetangga Bilang Bakal Busuk",
     "Kolam Bau Asam yang Bikin Kursi Bambu Tidak Dimakan Kumbang"
   ],
-  "duration": 55.9,
+  "duration": 56.64,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 2.9,
+      "dur": 2.76,
       "narration": "Pak Narto menenggelamkan bambunya di kolam.",
       "text": "Bambu ditenggelamkan di kolam",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Bambu ditenggelamkan di kolam", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bambu ditenggelamkan di kolam",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "setup",
       "kind": "normal",
-      "dur": 7.8,
+      "dur": 7.2,
       "narration": "Di sebelah, Mas Ipul menumpuk bambunya kering di gudang. Rebutannya: pesanan dua puluh tiga kursi untuk warung baru.",
       "text": "Rebutan dua puluh tiga kursi",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Rebutan dua puluh tiga kursi", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan dua puluh tiga kursi",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "ragu",
       "kind": "normal",
-      "dur": 7.0,
+      "dur": 7.72,
       "narration": "Mas Ipul ngakak. \"Bambu kok direndam, Pak? Mau busuk?\" Pak Narto diam, menindih bambunya pakai batu.",
       "text": "Bambu kok direndam?",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Bambu kok direndam?", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bambu kok direndam?",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
@@ -42,43 +69,88 @@
       "dur": 7.0,
       "narration": "Sebulan lewat, air kolamnya keruh dan bau asam. Mas Ipul tutup hidung. \"Kolam apa got, Pak?\"",
       "text": "Kolam apa got?",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Kolam apa got?", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kolam apa got?",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "petunjuk",
       "kind": "normal",
-      "dur": 7.0,
+      "dur": 7.94,
       "narration": "Sementara di gudang Mas Ipul, ada serbuk kuning halus di bawah tiap batang. Bambunya bolong kecil-kecil.",
       "text": "Serbuk di bawah bambu",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Serbuk di bawah bambu", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Serbuk di bawah bambu",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "patah",
       "kind": "normal",
-      "dur": 7.4,
+      "dur": 7.74,
       "narration": "Bulan ketiga, Pak Narto mengangkat bambunya. Hari itu, kursi contoh Mas Ipul patah, kakinya penuh serbuk.",
       "text": "Kursi contoh patah",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Kursi contoh patah", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kursi contoh patah",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "rahasia",
       "kind": "result",
-      "dur": 9.1,
+      "dur": 9.82,
       "narration": "Rahasianya pati. Bambu segar menyimpan pati, makanan kumbang bubuk. Dua sampai tiga bulan di kolam, patinya terurai dan hanyut. Kumbangnya kelaparan.",
       "text": "Patinya hanyut, kumbang kelaparan",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Patinya hanyut, kumbang kelaparan", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Patinya hanyut, kumbang kelaparan",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 7.0,
+      "dur": 5.76,
       "narration": "Pesanan dua puluh tiga kursi jatuh ke Pak Narto. Besoknya, Mas Ipul ikut menenggelamkan bambunya di kolam.",
       "text": "Ipul ikut merendam bambu",
-      "scene": { "bg": "brand", "items": [ { "type": "banner", "text": "Ipul ikut merendam bambu", "fs": 66 } ] },
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ipul ikut merendam bambu",
+            "fs": 66
+          }
+        ]
+      },
       "sfx": "none"
     },
     {
@@ -87,7 +159,10 @@
       "dur": 0.7,
       "narration": "",
       "text": "",
-      "scene": { "bg": "brand", "items": [] },
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
       "sfx": "none"
     }
   ],
