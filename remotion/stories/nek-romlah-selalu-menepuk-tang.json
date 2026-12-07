@@ -1,0 +1,235 @@
+{
+  "bible": 1,
+  "question": "Kenapa Nek Romlah selalu menepuk tangan cucunya tiap ia mengucek mata?",
+  "titles": [
+    "Nek Romlah Tepuk Tangan Cucu yang Kucek Mata, Ternyata Ini Alasannya",
+    "Mata Gatal Kok Makin Gatal Kalau Dikucek? Bima Baru Percaya Setelah Bengkak",
+    "Kenapa Mata yang Gatal Tidak Boleh Dikucek"
+  ],
+  "duration": 64.5,
+  "look": "2d",
+  "theme": "peach",
+  "stage": "steps",
+  "captions": true,
+  "music": {
+    "track": "bed-sunny"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 5.0,
+      "narration": "Nek Romlah selalu menepuk tangan cucunya tiap ia mengucek mata.",
+      "text": "Kucek mata langsung ditepuk",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kucek mata langsung ditepuk",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sting",
+      "kind": "sting",
+      "dur": 1.3,
+      "narration": "Intip yuk!",
+      "text": "Intip yuk!",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tantang",
+      "kind": "normal",
+      "dur": 5.0,
+      "narration": "Bima, cucunya yang kelas tiga, cemberut. \"Cuma gatal sedikit, Nek!\"",
+      "text": "Bima protes",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bima protes",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "aturan",
+      "kind": "normal",
+      "dur": 6.0,
+      "narration": "Tiap tangan Bima naik ke mata, plak! Tangan nenek selalu lebih cepat.",
+      "text": "Tangan nenek lebih cepat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tangan nenek lebih cepat",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "coba",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Minggu, Bima main layangan seharian di lapangan berdebu. Pulangnya, nenek sedang tidur siang.",
+      "text": "Main layangan seharian",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Main layangan seharian",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kucek",
+      "kind": "normal",
+      "dur": 7.0,
+      "narration": "Matanya gatal. Ia kucek kuat-kuat. Makin dikucek, makin gatal, jadi ia kucek lagi.",
+      "text": "Makin dikucek, makin gatal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Makin dikucek, makin gatal",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "merah",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Nek Romlah bangun. Mata Bima merah, bengkak, dan berair. \"Lho, kamu habis nangis?\"",
+      "text": "Merah dan bengkak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Merah dan bengkak",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "fakta",
+      "kind": "result",
+      "dur": 14.0,
+      "narration": "Ternyata, mengucek membuat sel di selaput mata melepas histamin, zat yang bikin gatal dan merah. Makin dikucek, makin banyak histaminnya. Tangan yang kotor juga membawa kuman ke mata.",
+      "text": "Kucek melepas histamin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kucek melepas histamin",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "besok",
+      "kind": "normal",
+      "dur": 12.5,
+      "narration": "Nenek menyuruh Bima cuci tangan, lalu menempelkan kain basah yang dingin di matanya. Besoknya, adiknya mengucek mata. Plak! Kali ini tangan Bima yang lebih cepat.",
+      "text": "Kini Bima yang menepuk",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kini Bima yang menepuk",
+            "fs": 64
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Mengucek mata membuat sel mast di selaput mata (konjungtiva) melepaskan histamin dan zat peradangan lain, sehingga gatal, merah dan bengkaknya makin parah (Harvard Health Publishing, 2024; Cleveland Clinic, 2024).",
+      "beats": [
+        "kucek",
+        "merah",
+        "fakta"
+      ],
+      "sources": [
+        "https://www.health.harvard.edu/allergies/whats-causing-your-itching-teary-eyes",
+        "https://health.clevelandclinic.org/dangers-of-rubbing-itchy-eyes"
+      ]
+    },
+    {
+      "text": "Mengucek mata dengan tangan yang belum dicuci membawa kuman ke mata; CDC menyarankan tidak menyentuh atau mengucek mata dengan tangan yang belum dicuci, dan sering mencuci tangan (Cleveland Clinic, 2024; CDC, 2024).",
+      "beats": [
+        "coba",
+        "fakta",
+        "besok"
+      ],
+      "sources": [
+        "https://health.clevelandclinic.org/dangers-of-rubbing-itchy-eyes",
+        "https://www.cdc.gov/conjunctivitis/prevention/index.html"
+      ]
+    },
+    {
+      "text": "Untuk meredakan mata yang gatal, dokter mata menyarankan kompres dingin yang lembap atau tetes mata, bukan mengucek (Cleveland Clinic, 2024).",
+      "beats": [
+        "besok"
+      ],
+      "sources": [
+        "https://health.clevelandclinic.org/dangers-of-rubbing-itchy-eyes"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dongeng rumah nenek: Nek Romlah selalu menepuk tangan cucunya tiap ia mengucek mata, dan Bima menganggap itu berlebihan. Faktanya: mengucek membuat sel di selaput mata melepas histamin, jadi gatal dan merahnya makin parah, dan tangan yang kotor membawa kuman ke mata. Ceritanya karangan, faktanya bersumber: Harvard Health Publishing, Cleveland Clinic, CDC.",
+    "hashtags": [
+      "#mata",
+      "#histamin",
+      "#faktaseru",
+      "#kesehatan",
+      "#intipyuk",
+      "#shorts"
+    ]
+  },
+  "thumb": "Kucek mata, *kok ditepuk nenek*?",
+  "needs": []
+}
