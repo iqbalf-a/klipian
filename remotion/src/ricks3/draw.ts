@@ -48,12 +48,14 @@ const hp = (c: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: n
   const wx = shape === "lancip" ? 1 - 0.3 * lo ** 1.6 : shape === "lebar" ? 1 + 0.09 * Math.sin(Math.PI * Math.min(1, lo * 1.15)) : shape === "lonjong" ? 1 - 0.1 * lo ** 2 : 1, wy = shape === "lonjong" ? 1.16 : shape === "lancip" ? 1.06 : 1;   // B121: the jaw
   (i ? c.lineTo : c.moveTo).call(c, x + rx * ux * wx * (1 - 0.1 * Math.pow(Math.max(0, (uy + 0.35) / 1.35), 2)), y + ry * uy * (uy > 0 ? (1 + jaw) * wy : 1)); } c.closePath(); };
 /** the head: its centre (x, y), the interior width W. Draws skin, shading, hair, face, hat. */
+/** B128: how far the face (the eyes' centre, the mouth) moves over at a full head turn, in head widths: 0.3 (the three-quarter of RicksClips3000; 0.19 read as a front face) */
+export const TURN_K = 0.3;
 export function drawHead(c: CanvasRenderingContext2D, x: number, y: number, W: number, p: Person, f: Face, light: Light) {
   const lw = OUT * W * 1.15, asp = p.headAspect ?? 0.95, rx = W / 2 + lw / 2, ry = (W * asp) / 2 + lw / 2;
   const R = p.face === "ricks", hs = R ? p.head ?? "bulat" : "bulat", up = R ? (p.eyeHigh ?? 0) * 0.05 * W : 0, eyeY = y + (W * asp) / 2 - 0.5 * W - up, ex = (R ? 0.135 * (p.eyeGap ?? 1) : 0.15) * W, jaw = R ? (MOUTH_OPEN[f.mouth.shape] ?? 0) * 0.06 : 0;   // B97: the jaw drops with the mouth   // the eye centre is 0.5 W above the chin line of the white
   c.save(); c.lineCap = c.lineJoin = "round";
   if (f.tilt) { const ny = y + 0.45 * W; c.translate(x, ny); c.rotate((f.tilt * Math.PI) / 180); c.translate(-x, -ny); }
-  const T = f.turn ?? 0, tsg = Math.sign(T), ta = Math.abs(T), ecx = (side: number) => x + T * 0.19 * W + side * ex * (side === tsg ? 1 - 0.1 * ta : 1 + 0.1 * ta), esc = (side: number) => (side === tsg ? 1 - 0.3 * ta : 1);   // the far eye is narrower and nearer the edge
+  const T = f.turn ?? 0, tsg = Math.sign(T), ta = Math.abs(T), ecx = (side: number) => x + T * TURN_K * W + side * ex * (side === tsg ? 1 - 0.22 * ta : 1 + 0.05 * ta), esc = (side: number) => (side === tsg ? 1 - 0.45 * ta : 1);   // the far eye is narrower and nearer the edge (B128: the RicksClips three-quarter, the face well over to the facing side)
   if (p.hair === "long") { c.fillStyle = p.hairColor; c.strokeStyle = INK; c.lineWidth = lw; c.beginPath(); c.moveTo(x - rx * 1.05, y - ry * 0.1); c.quadraticCurveTo(x - rx * 1.16, y + ry * 0.7, x - rx * 0.9, y + ry * 0.82); c.lineTo(x + rx * 0.9, y + ry * 0.82); c.quadraticCurveTo(x + rx * 1.16, y + ry * 0.7, x + rx * 1.05, y - ry * 0.1); c.closePath(); c.fill(); c.stroke(); }   // the back of long hair, behind the head
   c.beginPath(); hp(c, x, y, rx, ry, R, jaw, hs); c.fillStyle = p.skin; c.fill();
   c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, jaw, hs); c.clip();   // soft shading: a crescent on the side away from the light, no hard edge
@@ -63,7 +65,7 @@ export function drawHead(c: CanvasRenderingContext2D, x: number, y: number, W: n
   if (p.hijab) drawHijab(c, x, y, W, rx, ry, eyeY, f.turn ?? 0, p, lw); else drawHair(c, x, y, W, asp, p, lw, f.turn ?? 0);
   if (p.beard) { c.fillStyle = p.hairColor; c.strokeStyle = INK; c.lineWidth = lw * 0.9; c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, 0, hs); c.clip(); c.beginPath(); c.moveTo(x - rx * 1.1, y + ry * 0.35); c.quadraticCurveTo(x - rx * 0.5, y + ry * 0.66, x, y + ry * 0.64); c.quadraticCurveTo(x + rx * 0.5, y + ry * 0.66, x + rx * 1.1, y + ry * 0.35); c.lineTo(x + rx * 1.1, y + ry * 1.3); c.lineTo(x - rx * 1.1, y + ry * 1.3); c.closePath(); c.fill(); c.restore(); c.beginPath(); c.moveTo(x - rx * 0.95, y + ry * 0.35); c.quadraticCurveTo(x - rx * 0.5, y + ry * 0.66, x, y + ry * 0.64); c.quadraticCurveTo(x + rx * 0.5, y + ry * 0.66, x + rx * 0.95, y + ry * 0.35); c.stroke(); }
   // ---- face ----
-  const fx = (k: number) => x + T * k * W;   // a point of the face moves with the head turn
+  const fx = (k: number) => x + T * k * (TURN_K / 0.19) * W;   // a point of the face moves with the head turn
   if (R && p.stubble) { c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, jaw, hs); c.clip(); const sy = eyeY + up + 0.15 * W, sg = c.createLinearGradient(0, sy, 0, sy + 0.08 * W); sg.addColorStop(0, "rgba(60,52,80,0)"); sg.addColorStop(1, "rgba(60,52,80,.17)"); c.fillStyle = sg; c.beginPath(); c.moveTo(x - rx * 1.2, sy - 0.1 * W); c.quadraticCurveTo(fx(0.2), sy + 0.02 * W, x + rx * 1.2, sy - 0.1 * W); c.lineTo(x + rx * 1.2, y + ry * 2); c.lineTo(x - rx * 1.2, y + ry * 2); c.closePath(); c.fill();
     c.fillStyle = "rgba(40,34,56,.32)"; for (let i = 0; i < 46; i++) { const a = rndF(i) * 2 - 1, b = rndF(i + 91); c.beginPath(); c.arc(fx(0.2) + a * rx * 0.95, sy + 0.05 * W + b * (ry * 0.8), 0.007 * W, 0, 7); c.fill(); } c.restore(); }   // B121: a shaved jaw, a shadow with fine dots
   if (R && p.mark === "bintik") { c.fillStyle = "rgba(176,112,74,.6)"; for (const s of [-1, 1]) for (const [dx, dy] of [[0, 0], [0.05, 0.03], [-0.045, 0.035], [0.012, 0.06]]) { c.beginPath(); c.arc(ecx(s) + s * dx * W, eyeY + 0.11 * W + dy * W, 0.012 * W, 0, 7); c.fill(); } }
@@ -89,7 +91,7 @@ export function drawHead(c: CanvasRenderingContext2D, x: number, y: number, W: n
   if (!R) { brow(-1, f.browL, f.lidL); brow(1, f.browR, f.lidR); }
   if (p.glasses) { c.strokeStyle = INK; c.lineWidth = 0.018 * W; for (const s of [-1, 1]) { c.beginPath(); c.arc(ecx(s), eyeY, 0.125 * W * esc(s), 0, 7); c.stroke(); } c.beginPath(); c.moveTo(ecx(-1) + 0.125 * W * esc(-1), eyeY); c.lineTo(ecx(1) - 0.125 * W * esc(1), eyeY); c.stroke(); }
   // mouth: 24 % W below the eye centre
-  const mx = x + T * 0.2 * W + f.mouth.x * W, my = eyeY + up + 0.24 * W + (R ? (MOUTH_OPEN[f.mouth.shape] ?? 0) * 0.03 * W : 0);
+  const mx = x + T * (TURN_K + 0.01) * W + f.mouth.x * W, my = eyeY + up + 0.24 * W + (R ? (MOUTH_OPEN[f.mouth.shape] ?? 0) * 0.03 * W : 0);
   if (R) { const mw = p.mouthW ?? 1; mouthD(c, mx, my, W, f.mouth.shape, f.mouth.tilt ?? 0, mw); if (p.mark === "lesung") { c.save(); c.strokeStyle = INK; c.lineWidth = 0.016 * W; c.lineCap = "round"; for (const s of [-1, 1]) { const dx = mx + s * (0.09 * mw + 0.05) * W; c.beginPath(); c.arc(dx - s * 0.03 * W, my - 0.005 * W, 0.03 * W, s > 0 ? -0.35 * Math.PI : 0.65 * Math.PI, s > 0 ? 0.35 * Math.PI : 1.35 * Math.PI); c.stroke(); } c.restore(); } }   // B121: the mouth width, dimples by its corners
   else { c.save(); c.translate(mx, my); c.rotate(((f.mouth.tilt ?? 0) * Math.PI) / 180); c.fillStyle = INK; c.strokeStyle = INK;
   const m = f.mouth.shape;
@@ -103,12 +105,12 @@ export function drawHead(c: CanvasRenderingContext2D, x: number, y: number, W: n
   c.restore(); }
   if (p.mustache) { c.fillStyle = p.hairColor === "#e8e8e8" ? "#bdbdbd" : p.hairColor; c.strokeStyle = INK; c.lineWidth = 0.016 * W; c.beginPath(); c.moveTo(mx, my - 0.1 * W); c.quadraticCurveTo(mx - 0.16 * W, my - 0.17 * W, mx - 0.25 * W, my - 0.05 * W); c.quadraticCurveTo(mx - 0.12 * W, my - 0.07 * W, mx, my - 0.04 * W); c.quadraticCurveTo(mx + 0.12 * W, my - 0.07 * W, mx + 0.25 * W, my - 0.05 * W); c.quadraticCurveTo(mx + 0.16 * W, my - 0.17 * W, mx, my - 0.1 * W); c.fill(); c.stroke(); }
   if (f.sweat) { c.fillStyle = "#7cc8ff"; c.strokeStyle = INK; c.lineWidth = 0.02 * W; const sx = x - 0.43 * W, sy = y - 0.28 * W; c.beginPath(); c.moveTo(sx, sy - 0.09 * W); c.quadraticCurveTo(sx + 0.075 * W, sy + 0.03 * W, sx, sy + 0.06 * W); c.quadraticCurveTo(sx - 0.075 * W, sy + 0.03 * W, sx, sy - 0.09 * W); c.fill(); c.stroke(); }
-  if (p.hat && !p.hijab) { c.save(); if (f.hatTilt) { c.translate(x, y - 0.1 * W); c.rotate((f.hatTilt * Math.PI) / 180); c.translate(-x, -(y - 0.1 * W)); } drawHat(c, x, y, W, asp, p, lw); c.restore(); }
+  if (p.hat && !p.hijab) { c.save(); if (f.hatTilt) { c.translate(x, y - 0.1 * W); c.rotate((f.hatTilt * Math.PI) / 180); c.translate(-x, -(y - 0.1 * W)); } if (p.hat === "bandana" && T < -0.15) { c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0); } drawHat(c, x, y, W, asp, p, lw); c.restore(); }   // B128: the bandana's knot hangs at the back of the head
   c.restore();
 }
 /** a hijab (pashmina style): the scarf covers the head, ears and neck and falls over the chest; the face shows in an oval with the inner cap's band round it. It is one shape bigger than the head (the head never shows through it). */
 function drawHijab(c: CanvasRenderingContext2D, x: number, y: number, W: number, rx: number, ry: number, eyeY: number, T: number, p: Person, lw: number) {
-  const col = p.hijab!, m = 0.06 * W, ox = T * 0.05 * W, fcx = x + T * 0.19 * W, fcy = eyeY + 0.07 * W, frx = 0.375 * W, fry = 0.4 * W;
+  const col = p.hijab!, m = 0.06 * W, ox = T * 0.05 * W, fcx = x + T * TURN_K * W, fcy = eyeY + 0.07 * W, frx = 0.375 * W, fry = 0.4 * W;
   const hood = () => { c.moveTo(x + ox, y - ry - m); c.bezierCurveTo(x + ox + (rx + m) * 0.72, y - ry - m, x + rx + m, y - ry * 0.62, x + rx + m, y + ry * 0.1);
     c.bezierCurveTo(x + rx + m * 0.8, y + ry * 0.7, x + 0.56 * W, y + 0.6 * W, x + 0.54 * W, y + 0.8 * W); c.quadraticCurveTo(x + 0.3 * W, y + 0.92 * W, x, y + 0.94 * W); c.quadraticCurveTo(x - 0.3 * W, y + 0.92 * W, x - 0.54 * W, y + 0.8 * W);
     c.bezierCurveTo(x - 0.56 * W, y + 0.6 * W, x - rx - m * 0.8, y + ry * 0.7, x - rx - m, y + ry * 0.1); c.bezierCurveTo(x - rx - m, y - ry * 0.62, x + ox - (rx + m) * 0.72, y - ry - m, x + ox, y - ry - m); c.closePath(); };
@@ -159,7 +161,7 @@ function drawFemHair(c: CanvasRenderingContext2D, x: number, y: number, W: numbe
 function drawHair(c: CanvasRenderingContext2D, x: number, y: number, W: number, asp: number, p: Person, lw: number, T = 0) {
   if (p.hair === "bald") return;
   if ((FEM_HAIR as string[]).includes(p.hair)) { drawFemHair(c, x, y, W, p, lw, T); return; }
-  if (p.hair in CUTS) { const rx = W / 2 + lw / 2, ry = (W * asp) / 2 + lw / 2; drawCut(c, x + T * 0.06 * W, y, W, rx, ry, CUTS[p.hair as HairCut], p.hairColor, lw); return; }
+  if (p.hair in CUTS) { const rx = W / 2 + lw / 2, ry = (W * asp) / 2 + lw / 2; drawCut(c, x + T * 0.1 * W, y, W, rx, ry, CUTS[p.hair as HairCut], p.hairColor, lw); return; }
   const R = p.face === "ricks", rx = W / 2 + lw / 2, ry = (W * asp) / 2 + lw / 2; c.fillStyle = p.hairColor; c.strokeStyle = INK; c.lineWidth = lw * 0.9;
   c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, 0, R ? p.head ?? "bulat" : "bulat"); c.clip();
   const base = p.hair === "fringe" ? -0.7 : -0.85, n = 8, inR = Math.min(0.98, Math.max(0.45, 0.8 + 0.3 * T)), inL = Math.min(0.98, Math.max(0.45, 0.8 - 0.3 * T)), xr = x + rx * inR * 0.9, xl = x - rx * inL * 0.9, jx = (i: number) => xr - (i / n) * (xr - xl);   // facing right: the hair mass grows on the left (back) and thins on the right
@@ -243,7 +245,7 @@ export function drawBody(c: CanvasRenderingContext2D, x: number, y: number, W: n
   c.fillStyle = p.shirt; c.fill(); c.save(); tp(); c.clip();
   c.fillStyle = p.hem ?? (p.skirt && p.garment !== "gamis" ? p.skirt : shade(p.shirt, -0.22)); c.fillRect(x - bb, bot - 0.26 * W, 2 * bb, 0.4 * W);   // the darker lower band
   if (p.grime) { c.fillStyle = "rgba(35,25,18,.42)"; for (const [dx, dy, r] of [[-0.18, 0.5, 0.09], [0.12, 0.72, 0.07], [-0.05, 0.88, 0.1], [0.2, 0.46, 0.05], [-0.26, 0.74, 0.05]]) { c.beginPath(); c.ellipse(x + dx * W, top + dy * W, r * W, r * 0.7 * W, 0.4, 0, 7); c.fill(); } }
-  c.save(); c.translate((pose.turn ?? 0) * 0.13 * W, 0);   // the costume centre line follows the body turn
+  c.save(); c.translate((pose.turn ?? 0) * 0.22 * W, 0);   // the costume centre line follows the body turn (B128: well over, a three-quarter body)
   c.fillStyle = p.shirt2; c.strokeStyle = INK; c.lineWidth = lw * 0.6;
   if (p.garment === "buttons" || p.garment === "uniform") { c.beginPath(); c.moveTo(x - 0.14 * W, top - 0.04 * W); c.lineTo(x, top + 0.2 * W); c.lineTo(x + 0.14 * W, top - 0.04 * W); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x, top + 0.2 * W); c.lineTo(x, bot); c.stroke(); c.fillStyle = INK; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(x, top + 0.34 * W + i * 0.16 * W, 0.026 * W, 0, 7); c.fill(); } }
   else if (p.garment === "vest") { c.beginPath(); c.moveTo(x - bw / 2, top); c.lineTo(x - 0.09 * W, top); c.lineTo(x, top + 0.45 * W); c.lineTo(x - 0.05 * W, bot); c.lineTo(x - bb / 2, bot); c.closePath(); c.fill(); c.beginPath(); c.moveTo(x + bw / 2, top); c.lineTo(x + 0.09 * W, top); c.lineTo(x, top + 0.45 * W); c.lineTo(x + 0.05 * W, bot); c.lineTo(x + bb / 2, bot); c.closePath(); c.fill(); }

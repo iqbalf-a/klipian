@@ -23,6 +23,11 @@ assert.throws(() => makeCast([m], { a: [{ t: 0, walk: [0, 1], dur: 3 }] }, bench
 assert.doesNotThrow(() => makeCast([m], { a: [{ t: 0, walk: [3, 2], dur: 1.5 }, { t: 1.5, walk: [0, 2], dur: 3 }] }, bench));
 assert.throws(() => makeCast([m, { name: "b", person: KID, at: [1.5, 1] }], { a: [{ t: 0, walk: [0, 1], dur: 3 }] }, []), /B107: a and b overlap/);
 assert.doesNotThrow(() => makeCast([m], { a: [{ t: 0, walk: [0, 1], dur: 3 }] }));   // no solids given: a video made before B107, not checked
+// B128: a person's turn is their direction on the ground as THIS camera sees it: looking at b is a three-quarter right from the front, a three-quarter left from behind, near front-on from b's side
+{ const tc = makeCast([{ name: "a", person: KID, at: [0, 0] }, { name: "b", person: KID, at: [2, 0] }], { a: [{ t: 0, attend: "b" }] }), turn = (pos: ReturnType<typeof V>) => tc.actors(2, { pos, look: V(0, 1, 0) })[0].face.turn!;
+  const f = turn(V(0, 1.5, 5)), b = turn(V(0, 1.5, -5)), s = turn(V(5, 1.5, 0.3)); assert.ok(f > 0.4 && b < -0.4 && Math.abs(s) < 0.45, `B128: turn from the front ${f}, behind ${b}, b's side ${s}`);
+  const wk = makeCast([{ name: "a", person: KID, at: [0, 0] }], { a: [{ t: 0, walk: [0, -3], dur: 4 }] }), wt = (x: number) => wk.actors(2, { pos: V(x, 1.5, 4), look: V(0, 1, -2) })[0].face.turn!;
+  for (let x = -0.4; x <= 0.4; x += 0.1) assert.ok(Math.abs(wt(x) - wt(x + 0.1)) < 0.4, `B128: a walk away flips at camera x ${x.toFixed(1)}: ${wt(x)} -> ${wt(x + 0.1)}`); }
 const g = captionGroups([{ w: "Ani", a: 0, b: 0.3 }, { w: "lari", a: 0.3, b: 0.6 }, { w: "ke", a: 0.6, b: 0.8 }, { w: "pasar.", a: 0.8, b: 1.2 }, { w: "Lalu", a: 1.9, b: 2.1 }]);
 assert.deepEqual(g.map((x) => x.text), ["Ani", "lari", "ke", "pasar", "Lalu"]); assert.equal(captionAt(g, 0.1), "Ani"); assert.equal(captionAt(g, 0.3), "lari"); assert.equal(captionAt(g, 1.0), "pasar"); assert.equal(captionAt(g, 1.6), "", "a sentence end clears 0.25 s after the word");
 const cam = (x: number) => ({ pos: V(x, 1, 5), look: V(x, 1, 0) });

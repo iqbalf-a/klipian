@@ -59,6 +59,23 @@ export const BODY_R = 0.45;
 const REST: Record<Stance, [number, number, boolean]> = { rest: [0.14, 0.98, false], chest: [0.42, 0.66, false], listen: [0.38, 0.62, false], hip: [0.3, 0.74, true] };
 const stanceArm = (s: Stance) => armTo(...REST[s]);
 const sgn = (v: number) => clamp(v / 0.3, -1, 1);
+/** B128: the camera's frame on the ground at (x, z): r = the screen's right, c = towards the camera (unit x, z). No camera: the old front view from +z */
+export type Ground = { r: [number, number]; c: [number, number] };
+export function camGround(cam: Cam | undefined, x: number, z: number): Ground {
+  if (!cam) return { r: [1, 0], c: [0, 1] };
+  const fx = cam.look.x - cam.pos.x, fz = cam.look.z - cam.pos.z, fl = Math.hypot(fx, fz) || 1;
+  let cx = cam.pos.x - x, cz = cam.pos.z - z; if (Math.hypot(cx, cz) < 0.05) { cx = -fx; cz = -fz; }   // straight overhead: towards the camera = against its look
+  const n = Math.hypot(cx, cz) || 1; return { r: [-fz / fl, fx / fl], c: [cx / n, cz / n] };
+}
+/** B128 (RicksClips3000: the same man is a three-quarter right from one camera and a three-quarter left from the next): how a person facing the ground
+    direction (dx, dz) is drawn from this camera, -1..1, + = turned to the screen's right, 1 = the full three-quarter view. Facing away from the camera
+    keeps the full turn on its side (the cast has no back view) and only goes back through 0 when nearly straight away, so a walk away never flips left-right
+    from one frame to the next. 0 with no direction. */
+export function screenTurn(g: Ground, dx: number, dz: number) {
+  const l = Math.hypot(dx, dz); if (l < 1e-3) return 0;
+  const s = (dx * g.r[0] + dz * g.r[1]) / l, front = (dx * g.c[0] + dz * g.c[1]) / l;
+  return front >= 0 ? s : clamp(3 * s, -1, 1);
+}
 /** B118: a leg [knee x, y, foot x, y] (W from the hip centre) of a body beat, drawn SIDE-ON like RicksClips3000 (a front view of a bent knee reads as a short
     straight leg): both knees point to `side` (the screen side the person faces, +1 right), the feet on the ground (hip height hh); s = -1 left leg, +1 right */
 export function bodyLeg(kind: BodyKind | "ground", side: number, s: number, hh: number): Leg {
@@ -104,13 +121,13 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
 
   /** where a person stands at t: x, z, and the walk state */
   function place(name: string, t: number) {
-    const m = byName[name], ss = segs[name]; let x = m.at[0], z = m.at[1], walk: null | { phase: number; ramp: number; dir: number; step: number; u: number } = null, lastEnd = -9;
+    const m = byName[name], ss = segs[name]; let x = m.at[0], z = m.at[1], walk: null | { phase: number; ramp: number; dir: number; step: number; u: number; v: [number, number] } = null, lastEnd = -9, lastV: [number, number] | null = null;
     for (const s of ss) {
-      if (t >= s.t1) { x = s.to[0]; z = s.to[1]; lastEnd = s.t1; continue; }
-      if (t > s.t0) { const u = (t - s.t0) / (s.t1 - s.t0), e = (1 - Math.cos(Math.PI * u)) / 2, phase = 0.25 + s.cycles * e; x = lerp(s.from[0], s.to[0], e); z = lerp(s.from[1], s.to[1], e); walk = { phase, ramp: clamp(u / 0.04) * clamp((1 - u) / 0.06), dir: s.dir, step: s.step, u }; break; }
+      if (t >= s.t1) { x = s.to[0]; z = s.to[1]; lastEnd = s.t1; lastV = [s.to[0] - s.from[0], s.to[1] - s.from[1]]; continue; }
+      if (t > s.t0) { const u = (t - s.t0) / (s.t1 - s.t0), e = (1 - Math.cos(Math.PI * u)) / 2, phase = 0.25 + s.cycles * e; x = lerp(s.from[0], s.to[0], e); z = lerp(s.from[1], s.to[1], e); walk = { phase, ramp: clamp(u / 0.04) * clamp((1 - u) / 0.06), dir: s.dir, step: s.step, u, v: [s.to[0] - s.from[0], s.to[1] - s.from[1]] }; break; }
       x = s.from[0]; z = s.from[1]; break;
     }
-    return { x, z, walk, lastEnd };
+    return { x, z, walk, lastEnd, lastV };
   }
   // B107 (a video passes its solids; the videos made before B107 pass none and are not checked): every frame from 0 to 1 s after the last walk, nobody stands in or walks through a solid, and no two people share a spot (0.8 of their two radii)
   const rOf = (m: Member) => BODY_R * (m.W ?? 0.5), tEnd = Math.max(1, ...Object.values(segs).flat().map((s) => s.t1 + 1)), xz = (v: number[]) => `[${v.map((k) => k.toFixed(2)).join(", ")}]`;
@@ -131,17 +148,22 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
   /** each person's own rhythm (B83 e): the turn, stance and point timings are scaled by it; 1 = the old timing, under 1 quick, over 1 slow */
   const tempoOf = (m: Member) => m.tempo ?? 0.85 + 0.3 * rnd((m.seed ?? 1) * 31 + m.name.length);
 
-  function state(m: Member, t: number) {
+  function state(m: Member, t: number, cam?: Cam) {
     const tp = tempoOf(m);
-    const bs = prepared[m.name], W = m.W ?? 0.5, id = idle(t, m.seed ?? 1), P = place(m.name, t), walking = !!P.walk;
-    const w = P.walk ? walkPose(P.walk.phase, P.walk.dir, P.walk.ramp, P.walk.step) : null;
+    const bs = prepared[m.name], W = m.W ?? 0.5, id = idle(t, m.seed ?? 1), P = place(m.name, t), walking = !!P.walk, g = camGround(cam, P.x, P.z);
+    // B128: a walk is drawn as the camera sees it: its screen side, and a stride as long as its sideways part (walking at the camera steps nearly on the spot)
+    const wv = P.walk ? P.walk.v : P.lastV, hw = wv ? screenTurn(g, wv[0], wv[1]) : 0, wl = wv ? Math.hypot(wv[0], wv[1]) || 1 : 1;
+    const sd = P.walk ? Math.sign(hw) || P.walk.dir : 1, lat = wv ? Math.abs(wv[0] * g.r[0] + wv[1] * g.r[1]) / wl : 1;
+    const w = P.walk ? walkPose(P.walk.phase, sd, P.walk.ramp, P.walk.step * Math.max(0.2, lat)) : null;
+    const across = (p: Pt) => (p[0] - P.x) * g.r[0] + (p[2] - P.z) * g.r[1];   // metres to the screen's right of the person
     // ---- attend: body and head turn, blended over 0.35 s from the previous target
     const att = bs.filter((b): b is Extract<Beat, { attend: Target | null }> => "attend" in b && b.t <= t + 1e-9);
-    const hv = (b: Extract<Beat, { attend: Target | null }> | undefined) => { if (!b || b.attend === null) return { turn: 0, lx: 0, ly: 0 }; const tg = where(b.attend, t), sg = sgn(tg[0] - P.x), down = clamp((0.62 * W * 2 + 0.55 - tg[1]) / 0.9, -0.3, 1), amt = (b.amt ?? 0.75) * (1 - 0.6 * Math.max(0, down)); return { turn: sg * amt, lx: sg * 0.9 * (1 - 0.3 * Math.max(0, down)), ly: 0.6 * down }; };
+    // B128: the turn is the target's direction ON THE GROUND seen from this camera (not its world x), so a cut to another side turns the person on screen
+    const hv = (b: Extract<Beat, { attend: Target | null }> | undefined) => { if (!b || b.attend === null) return { turn: 0, lx: 0, ly: 0 }; const tg = where(b.attend, t), s = screenTurn(g, tg[0] - P.x, tg[2] - P.z), down = clamp((0.62 * W * 2 + 0.55 - tg[1]) / 0.9, -0.3, 1), amt = Math.min(1, (b.amt ?? 0.75) / 0.75) * (1 - 0.6 * Math.max(0, down)); return { turn: s * amt, lx: sgn(s) * 0.9 * (1 - 0.3 * Math.max(0, down)), ly: 0.6 * down }; };
     const cur = att[att.length - 1], prev = att[att.length - 2], u = cur ? clamp((t - cur.t) / (0.35 * tp)) : 1, ue = u * u * (3 - 2 * u), a0 = hv(prev), a1 = hv(cur);
     const head = { turn: lerp(a0.turn, a1.turn, ue), lx: lerp(a0.lx, a1.lx, ue), ly: lerp(a0.ly, a1.ly, ue) };
-    const wk = walking ? 1 : clamp(1 - (t - P.lastEnd) / 0.35), wdir = P.walk ? P.walk.dir : 0;
-    const headTurn = lerp(head.turn, wdir * 0.4, wk * (cur ? 0.5 : 1)), bodyTurn = lerp(head.turn * 0.55, wdir * 0.35, wk);
+    const wk = walking ? 1 : clamp(1 - (t - P.lastEnd) / 0.35);
+    const headTurn = lerp(head.turn, hw * 0.95, wk * (cur ? 0.5 : 1)), bodyTurn = lerp(head.turn * 0.85, hw * 0.9, wk);   // B128: the body turns with the head (a capsule seen three-quarter), not a front card
     // ---- point
     let pt = 0, ptBeat: Extract<Beat, { point: Target }> | undefined;
     for (const b of bs) if ("point" in b) { const e = kf1([[b.t, 0], [b.t + 0.2 * tp, -0.4, "io"], [b.t + 0.38 * tp, 1, "back"], [b.t + Math.max(b.dur, 0.45 * tp), 1, "io"], [b.t + Math.max(b.dur, 0.45 * tp) + 0.35 * tp, 0, "io"]], t); if (Math.abs(e) > Math.abs(pt) || (e !== 0 && !ptBeat)) { pt = e; ptBeat = b; } }
@@ -183,9 +205,9 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const ops = bs.filter((b): b is Extract<Beat, { operate: object }> => "operate" in b), opW = ops.reduce((mx, b) => Math.max(mx, kf1([[b.t, 0], [b.t + 0.4, 1, "io"], [b.t + b.dur - 0.4, 1], [b.t + b.dur, 0, "io"]], t)), 0), op = ops.find((b) => t >= b.t && t <= b.t + b.dur)?.operate;
     // ---- lean
     const base = bs.filter((b): b is Extract<Beat, { lean: number }> => "lean" in b && !("point" in b)); let baseLean = 0; for (let i = 0; i < base.length; i++) baseLean = lerp(baseLean, base[i].lean, clamp((t - base[i].t) / 0.3));
-    const stopLean = walking ? P.walk!.dir * 3 : kf1([[P.lastEnd, 3], [P.lastEnd + 0.4, -0.5, "io"], [P.lastEnd + 0.8, 0, "io"]], t);
+    const stopLean = walking ? sd * 3 : kf1([[P.lastEnd, 3], [P.lastEnd + 0.4, -0.5, "io"], [P.lastEnd + 0.8, 0, "io"]], t);
     const quiet = (walking || opW > 0.05 || pt !== 0 ? 0 : 1);
-    const toward = ptBeat ? sgn(where(ptBeat.point, t)[0] - P.x) : 0;
+    const toward = ptBeat ? sgn(across(where(ptBeat.point, t))) : 0;
     const ptLean = ptBeat ? toward * (ptBeat.lean ?? 22) * pt : 0, ptDip = ptBeat ? (ptBeat.dip ?? 0.12) * pt : 0;
     const handLean = (tk ? 3 * acc : 0) * (toward || sgn(head.turn));
     const opLean = op ? op.lean(t) * opW : 0;
@@ -197,7 +219,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
   }
 
   function actor(m: Member, t: number, cam?: Cam): Actor {
-    const S = state(m, t), { W, id, P, w, walking } = S, bs = prepared[m.name];
+    const S = state(m, t, cam), { W, id, P, w, walking } = S, bs = prepared[m.name];
     // B102: a world target seen through the camera lands on the person's card (a vertical plane at P facing the camera): x along the card (as a world x) and the height,
     // so the drawn hand covers the prop on screen from any camera, not only from straight ahead
     const onCard = (tg: Pt): [number, number] => {
@@ -209,7 +231,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
       return [P.x + ((qx - P.x) * nz - (qz - P.z) * nx) / nl, sole + (qy - sole) / k];
     };
     // lag: the head follows the body's lean 0.1 s late, the hat 0.2 s
-    const l1 = state(m, t - 0.1).lean, l2 = state(m, t - 0.2).lean, tilt = l1 - S.lean + id.tilt * 0.5, hatTilt = (l2 - l1) * 0.9;
+    const l1 = state(m, t - 0.1, cam).lean, l2 = state(m, t - 0.2, cam).lean, tilt = l1 - S.lean + id.tilt * 0.5, hatTilt = (l2 - l1) * 0.9;
     const hipM = S.hh * W;   // the hip height in metres
     // legs
     const wide = S.opW, sx = lerp(0.16, S.op?.stance ?? 0.4, wide), air = clamp(S.hy / 0.15), fy = S.hh - 0.32 * air;
@@ -232,7 +254,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const f0 = (S.fb ? FACE[S.fb.face]() : S.opW > 0.5 ? FACE.focus() : S.tk ? FACE.talk() : FACE.neutral()); const f = f0;
     if (S.tk) f.mouth = mouthAt(t, S.tk.talk, S.tk.seed ?? 5); else if (S.fb?.face === "laugh") f.mouth = { shape: Math.floor((t - S.fb.t) / 0.11) % 2 ? "talk" : "grin", x: 0 };
     if (S.tk) f.browL = f.browR = { angle: -4, lift: 0.03 + 0.08 * S.acc };
-    f.look = { x: S.head.lx + id.look.x * 0.3 * (S.walking ? 0 : 1), y: S.head.ly + id.look.y }; f.turn = S.headTurn + (S.walking || S.tk ? 0 : id.headTurn * 0.3); f.hatTilt = hatTilt;
+    f.look = { x: S.head.lx + id.look.x * 0.3 * (S.walking ? 0 : 1), y: S.head.ly + id.look.y }; f.turn = clamp(S.headTurn + (S.walking || S.tk ? 0 : id.headTurn * 0.3), -1, 1); f.hatTilt = hatTilt;
     const bobS = S.op?.bob; f.tilt = tilt + (S.toward || Math.sign(S.head.turn) || 1) * (5 * S.acc + 4 * Math.abs(S.pt)) + S.hair * -9 + (bobS ? -4 * (bobS(t - 0.1) - bobS(t)) * S.opW : 0);
     const laughing = !!S.fb && S.fb.face === "laugh" || S.hair > 0 || S.hArms > 0.2;
     if (S.hop && (S.hop.laugh ?? true) && (t >= S.hop.t && t < S.hop.t + S.hop.dur + 0.45)) { f.eyeL = f.eyeR = "arc"; f.mouth = { shape: Math.floor((t - S.hop.t) / 0.11) % 2 ? "talk" : "grin", x: 0 }; }

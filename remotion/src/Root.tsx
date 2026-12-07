@@ -17,6 +17,7 @@ import { RicksCastSheet } from "./RicksCastSheet.tsx";
 import { FACE_OPTIONS_SIZE, RicksFaceOptions } from "./ricks3/FaceOptions.tsx";
 import { HAIR_SHEET_SIZE, RicksHairSheet } from "./ricks3/HairSheet.tsx";
 import { ROLE_SHEET_SIZE, RicksRoleSheet } from "./ricks3/RoleSheet.tsx";
+import { TURN_SHEET_SIZE, RicksTurnSheet } from "./ricks3/TurnSheet.tsx";
 import { WOMEN_SHEET_SIZE, RicksWomenSheet } from "./ricks3/WomenSheet.tsx";
 import { BROW_SHEET_SIZE, RicksBrowSheet } from "./ricks3/BrowSheet.tsx";
 import { Avatar, Banner, Watermark } from "./ChannelAssets.tsx";
@@ -76,6 +77,7 @@ export const Root: React.FC = () => (
   <Composition id="ChannelWatermark" component={Watermark} width={300} height={300} fps={FPS} durationInFrames={1} />
   <Composition id="RicksHairSheet" component={RicksHairSheet} width={HAIR_SHEET_SIZE.width} height={HAIR_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksRoleSheet" component={RicksRoleSheet} width={ROLE_SHEET_SIZE.width} height={ROLE_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
+  <Composition id="RicksTurnSheet" component={RicksTurnSheet} width={TURN_SHEET_SIZE.width} height={TURN_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksWomenSheet" component={RicksWomenSheet} width={WOMEN_SHEET_SIZE.width} height={WOMEN_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksFaceOptions" component={RicksFaceOptions} width={FACE_OPTIONS_SIZE.width} height={FACE_OPTIONS_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksCastSheet" component={RicksCastSheet} width={1280} height={2100} fps={FPS} durationInFrames={1} />
