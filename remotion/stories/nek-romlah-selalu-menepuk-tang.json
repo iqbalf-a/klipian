@@ -6,7 +6,7 @@
     "Mata Gatal Kok Makin Gatal Kalau Dikucek? Bima Baru Percaya Setelah Bengkak",
     "Kenapa Mata yang Gatal Tidak Boleh Dikucek"
   ],
-  "duration": 64.5,
+  "duration": 66.36,
   "look": "2d",
   "theme": "peach",
   "stage": "steps",
@@ -18,7 +18,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 5.0,
+      "dur": 3.9,
       "narration": "Nek Romlah selalu menepuk tangan cucunya tiap ia mengucek mata.",
       "text": "Kucek mata langsung ditepuk",
       "scene": {
@@ -31,24 +31,64 @@
           }
         ]
       },
-      "sfx": "none"
-    },
-    {
-      "id": "sting",
-      "kind": "sting",
-      "dur": 1.3,
-      "narration": "Intip yuk!",
-      "text": "Intip yuk!",
-      "scene": {
-        "bg": "brand",
-        "items": []
-      },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Nek",
+          "a": 0.0,
+          "b": 0.12
+        },
+        {
+          "w": "Romlah",
+          "a": 0.12,
+          "b": 0.48
+        },
+        {
+          "w": "selalu",
+          "a": 0.48,
+          "b": 0.82
+        },
+        {
+          "w": "menepuk",
+          "a": 0.82,
+          "b": 1.2
+        },
+        {
+          "w": "tangan",
+          "a": 1.2,
+          "b": 1.44
+        },
+        {
+          "w": "cucunya",
+          "a": 1.44,
+          "b": 1.86
+        },
+        {
+          "w": "tiap",
+          "a": 1.86,
+          "b": 2.22
+        },
+        {
+          "w": "ia",
+          "a": 2.22,
+          "b": 2.4
+        },
+        {
+          "w": "mengucek",
+          "a": 2.4,
+          "b": 2.8
+        },
+        {
+          "w": "mata.",
+          "a": 2.8,
+          "b": 3.02
+        }
+      ]
     },
     {
       "id": "tantang",
       "kind": "normal",
-      "dur": 5.0,
+      "dur": 6.34,
       "narration": "Bima, cucunya yang kelas tiga, cemberut. \"Cuma gatal sedikit, Nek!\"",
       "text": "Bima protes",
       "scene": {
@@ -61,12 +101,64 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Bima,",
+          "a": 0.0,
+          "b": 0.4
+        },
+        {
+          "w": "cucunya",
+          "a": 0.8,
+          "b": 1.06
+        },
+        {
+          "w": "yang",
+          "a": 1.06,
+          "b": 1.2
+        },
+        {
+          "w": "kelas",
+          "a": 1.2,
+          "b": 1.44
+        },
+        {
+          "w": "tiga,",
+          "a": 1.44,
+          "b": 1.74
+        },
+        {
+          "w": "cemberut.",
+          "a": 1.9,
+          "b": 2.28
+        },
+        {
+          "w": "\"Cuma",
+          "a": 2.96,
+          "b": 3.16
+        },
+        {
+          "w": "gatal",
+          "a": 3.16,
+          "b": 3.48
+        },
+        {
+          "w": "sedikit,",
+          "a": 3.48,
+          "b": 4.06
+        },
+        {
+          "w": "Nek!\"",
+          "a": 4.2,
+          "b": 4.42
+        }
+      ]
     },
     {
       "id": "aturan",
       "kind": "normal",
-      "dur": 6.0,
+      "dur": 5.58,
       "narration": "Tiap tangan Bima naik ke mata, plak! Tangan nenek selalu lebih cepat.",
       "text": "Tangan nenek lebih cepat",
       "scene": {
@@ -79,12 +171,74 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Tiap",
+          "a": 0.0,
+          "b": 0.18
+        },
+        {
+          "w": "tangan",
+          "a": 0.18,
+          "b": 0.44
+        },
+        {
+          "w": "Bima",
+          "a": 0.44,
+          "b": 0.68
+        },
+        {
+          "w": "naik",
+          "a": 0.68,
+          "b": 0.88
+        },
+        {
+          "w": "ke",
+          "a": 0.88,
+          "b": 0.98
+        },
+        {
+          "w": "mata,",
+          "a": 0.98,
+          "b": 1.34
+        },
+        {
+          "w": "plak!",
+          "a": 1.82,
+          "b": 2.02
+        },
+        {
+          "w": "Tangan",
+          "a": 2.92,
+          "b": 3.06
+        },
+        {
+          "w": "nenek",
+          "a": 3.06,
+          "b": 3.3
+        },
+        {
+          "w": "selalu",
+          "a": 3.3,
+          "b": 3.68
+        },
+        {
+          "w": "lebih",
+          "a": 3.68,
+          "b": 3.88
+        },
+        {
+          "w": "cepat.",
+          "a": 3.88,
+          "b": 4.24
+        }
+      ]
     },
     {
       "id": "coba",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 7.2,
       "narration": "Minggu, Bima main layangan seharian di lapangan berdebu. Pulangnya, nenek sedang tidur siang.",
       "text": "Main layangan seharian",
       "scene": {
@@ -97,12 +251,79 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Minggu,",
+          "a": 0.0,
+          "b": 0.42
+        },
+        {
+          "w": "Bima",
+          "a": 0.82,
+          "b": 1.04
+        },
+        {
+          "w": "main",
+          "a": 1.04,
+          "b": 1.26
+        },
+        {
+          "w": "layangan",
+          "a": 1.26,
+          "b": 1.6
+        },
+        {
+          "w": "seharian",
+          "a": 1.6,
+          "b": 2.08
+        },
+        {
+          "w": "di",
+          "a": 2.08,
+          "b": 2.18
+        },
+        {
+          "w": "lapangan",
+          "a": 2.18,
+          "b": 2.48
+        },
+        {
+          "w": "berdebu.",
+          "a": 2.48,
+          "b": 2.86
+        },
+        {
+          "w": "Pulangnya,",
+          "a": 3.76,
+          "b": 4.34
+        },
+        {
+          "w": "nenek",
+          "a": 4.68,
+          "b": 4.88
+        },
+        {
+          "w": "sedang",
+          "a": 4.88,
+          "b": 5.1
+        },
+        {
+          "w": "tidur",
+          "a": 5.1,
+          "b": 5.34
+        },
+        {
+          "w": "siang.",
+          "a": 5.34,
+          "b": 5.66
+        }
+      ]
     },
     {
       "id": "kucek",
       "kind": "normal",
-      "dur": 7.0,
+      "dur": 9.48,
       "narration": "Matanya gatal. Ia kucek kuat-kuat. Makin dikucek, makin gatal, jadi ia kucek lagi.",
       "text": "Makin dikucek, makin gatal",
       "scene": {
@@ -115,12 +336,79 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Matanya",
+          "a": 0.0,
+          "b": 0.28
+        },
+        {
+          "w": "gatal.",
+          "a": 0.28,
+          "b": 0.8
+        },
+        {
+          "w": "Ia",
+          "a": 1.42,
+          "b": 1.6
+        },
+        {
+          "w": "kucek",
+          "a": 1.6,
+          "b": 1.94
+        },
+        {
+          "w": "kuat-kuat.",
+          "a": 1.94,
+          "b": 2.38
+        },
+        {
+          "w": "Makin",
+          "a": 3.68,
+          "b": 4.36
+        },
+        {
+          "w": "dikucek,",
+          "a": 4.36,
+          "b": 5.04
+        },
+        {
+          "w": "makin",
+          "a": 5.3,
+          "b": 5.52
+        },
+        {
+          "w": "gatal,",
+          "a": 5.52,
+          "b": 6.02
+        },
+        {
+          "w": "jadi",
+          "a": 6.68,
+          "b": 6.98
+        },
+        {
+          "w": "ia",
+          "a": 6.98,
+          "b": 7.38
+        },
+        {
+          "w": "kucek",
+          "a": 7.38,
+          "b": 7.62
+        },
+        {
+          "w": "lagi.",
+          "a": 7.62,
+          "b": 7.88
+        }
+      ]
     },
     {
       "id": "merah",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 9.24,
       "narration": "Nek Romlah bangun. Mata Bima merah, bengkak, dan berair. \"Lho, kamu habis nangis?\"",
       "text": "Merah dan bengkak",
       "scene": {
@@ -133,12 +421,79 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Nek",
+          "a": 0.0,
+          "b": 0.12
+        },
+        {
+          "w": "Romlah",
+          "a": 0.12,
+          "b": 0.38
+        },
+        {
+          "w": "bangun.",
+          "a": 0.38,
+          "b": 0.74
+        },
+        {
+          "w": "Mata",
+          "a": 2.18,
+          "b": 2.46
+        },
+        {
+          "w": "Bima",
+          "a": 2.46,
+          "b": 2.76
+        },
+        {
+          "w": "merah,",
+          "a": 2.76,
+          "b": 3.34
+        },
+        {
+          "w": "bengkak,",
+          "a": 3.62,
+          "b": 4.1
+        },
+        {
+          "w": "dan",
+          "a": 4.22,
+          "b": 4.3
+        },
+        {
+          "w": "berair.",
+          "a": 4.3,
+          "b": 4.74
+        },
+        {
+          "w": "\"Lho,",
+          "a": 6.04,
+          "b": 6.22
+        },
+        {
+          "w": "kamu",
+          "a": 6.72,
+          "b": 6.94
+        },
+        {
+          "w": "habis",
+          "a": 6.94,
+          "b": 7.16
+        },
+        {
+          "w": "nangis?\"",
+          "a": 7.16,
+          "b": 7.64
+        }
+      ]
     },
     {
       "id": "fakta",
       "kind": "result",
-      "dur": 14.0,
+      "dur": 13.3,
       "narration": "Ternyata, mengucek membuat sel di selaput mata melepas histamin, zat yang bikin gatal dan merah. Makin dikucek, makin banyak histaminnya. Tangan yang kotor juga membawa kuman ke mata.",
       "text": "Kucek melepas histamin",
       "scene": {
@@ -151,12 +506,154 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Ternyata,",
+          "a": 0.0,
+          "b": 0.6
+        },
+        {
+          "w": "mengucek",
+          "a": 1.08,
+          "b": 1.52
+        },
+        {
+          "w": "membuat",
+          "a": 1.52,
+          "b": 1.9
+        },
+        {
+          "w": "sel",
+          "a": 1.9,
+          "b": 2.14
+        },
+        {
+          "w": "di",
+          "a": 2.14,
+          "b": 2.26
+        },
+        {
+          "w": "selaput",
+          "a": 2.26,
+          "b": 2.6
+        },
+        {
+          "w": "mata",
+          "a": 2.6,
+          "b": 2.86
+        },
+        {
+          "w": "melepas",
+          "a": 2.86,
+          "b": 3.18
+        },
+        {
+          "w": "histamin,",
+          "a": 3.18,
+          "b": 3.6
+        },
+        {
+          "w": "zat",
+          "a": 4.16,
+          "b": 4.42
+        },
+        {
+          "w": "yang",
+          "a": 4.42,
+          "b": 4.56
+        },
+        {
+          "w": "bikin",
+          "a": 4.56,
+          "b": 4.84
+        },
+        {
+          "w": "gatal",
+          "a": 4.84,
+          "b": 5.22
+        },
+        {
+          "w": "dan",
+          "a": 5.22,
+          "b": 5.36
+        },
+        {
+          "w": "merah.",
+          "a": 5.36,
+          "b": 5.68
+        },
+        {
+          "w": "Makin",
+          "a": 6.5,
+          "b": 6.72
+        },
+        {
+          "w": "dikucek,",
+          "a": 6.72,
+          "b": 7.26
+        },
+        {
+          "w": "makin",
+          "a": 7.54,
+          "b": 7.7
+        },
+        {
+          "w": "banyak",
+          "a": 7.7,
+          "b": 7.94
+        },
+        {
+          "w": "histaminnya.",
+          "a": 7.94,
+          "b": 8.52
+        },
+        {
+          "w": "Tangan",
+          "a": 9.46,
+          "b": 9.64
+        },
+        {
+          "w": "yang",
+          "a": 9.64,
+          "b": 9.82
+        },
+        {
+          "w": "kotor",
+          "a": 9.82,
+          "b": 10.32
+        },
+        {
+          "w": "juga",
+          "a": 10.32,
+          "b": 10.82
+        },
+        {
+          "w": "membawa",
+          "a": 10.82,
+          "b": 11.16
+        },
+        {
+          "w": "kuman",
+          "a": 11.16,
+          "b": 11.42
+        },
+        {
+          "w": "ke",
+          "a": 11.42,
+          "b": 11.54
+        },
+        {
+          "w": "mata.",
+          "a": 11.54,
+          "b": 11.74
+        }
+      ]
     },
     {
       "id": "besok",
       "kind": "normal",
-      "dur": 12.5,
+      "dur": 10.62,
       "narration": "Nenek menyuruh Bima cuci tangan, lalu menempelkan kain basah yang dingin di matanya. Besoknya, adiknya mengucek mata. Plak! Kali ini tangan Bima yang lebih cepat.",
       "text": "Kini Bima yang menepuk",
       "scene": {
@@ -169,7 +666,134 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Nenek",
+          "a": 0.0,
+          "b": 0.26
+        },
+        {
+          "w": "menyuruh",
+          "a": 0.26,
+          "b": 0.56
+        },
+        {
+          "w": "Bima",
+          "a": 0.56,
+          "b": 0.74
+        },
+        {
+          "w": "cuci",
+          "a": 0.74,
+          "b": 0.96
+        },
+        {
+          "w": "tangan,",
+          "a": 0.96,
+          "b": 1.26
+        },
+        {
+          "w": "lalu",
+          "a": 1.8,
+          "b": 2.04
+        },
+        {
+          "w": "menempelkan",
+          "a": 2.04,
+          "b": 2.56
+        },
+        {
+          "w": "kain",
+          "a": 2.56,
+          "b": 2.76
+        },
+        {
+          "w": "basah",
+          "a": 2.76,
+          "b": 3.14
+        },
+        {
+          "w": "yang",
+          "a": 3.14,
+          "b": 3.32
+        },
+        {
+          "w": "dingin",
+          "a": 3.32,
+          "b": 3.62
+        },
+        {
+          "w": "di",
+          "a": 3.62,
+          "b": 3.7
+        },
+        {
+          "w": "matanya.",
+          "a": 3.7,
+          "b": 4.08
+        },
+        {
+          "w": "Besoknya,",
+          "a": 5.04,
+          "b": 5.64
+        },
+        {
+          "w": "adiknya",
+          "a": 5.98,
+          "b": 6.3
+        },
+        {
+          "w": "mengucek",
+          "a": 6.3,
+          "b": 6.62
+        },
+        {
+          "w": "mata.",
+          "a": 6.62,
+          "b": 6.88
+        },
+        {
+          "w": "Plak!",
+          "a": 7.56,
+          "b": 7.78
+        },
+        {
+          "w": "Kali",
+          "a": 8.62,
+          "b": 9.1
+        },
+        {
+          "w": "ini",
+          "a": 9.1,
+          "b": 9.34
+        },
+        {
+          "w": "tangan",
+          "a": 9.54,
+          "b": 9.8
+        },
+        {
+          "w": "Bima",
+          "a": 9.8,
+          "b": 10.08
+        },
+        {
+          "w": "yang",
+          "a": 10.08,
+          "b": 10.18
+        },
+        {
+          "w": "lebih",
+          "a": 10.18,
+          "b": 10.32
+        },
+        {
+          "w": "cepat.",
+          "a": 10.32,
+          "b": 10.62
+        }
+      ]
     },
     {
       "id": "outro",

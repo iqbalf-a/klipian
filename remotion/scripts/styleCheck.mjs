@@ -306,6 +306,8 @@ add("HUMAN", isRicks3 ? "B58 (ricks3): nobody sways or bounces without an acted 
 add("HUMAN", "at most three new loose supporting pieces (the hero and its own set are not counted, B27.15); say which pieces are new and which were reused");
 if (look === "iso" || look === "2d") add("HUMAN", `B127: nothing passes through anything: ${look === "iso" ? `run node scripts/frames.mjs video-${slug} out/sweep --strip 0:${Math.ceil(total)}:0.25 (isoOrder stops on the first clash); ` : ""}open a 2x crop of every person who sits (hips on the seat, thighs over it), sits on the floor (crossed legs joined to the body), lies (on the mattress, the bed under the body) or stands near another (no face over a face, also mid-walk), and say you did`);
 
+if (look === "2d") add("HUMAN", "B129: people on a skeleton (src/limbs.ts): open a 2x crop of a hand at the face, a raised arm, standing front and side, sitting and cross-legged: elbows out or back, never over the head or across the chest, knees forward, the head on the shoulders with no neck, shorts one piece under the hem, and say you did");
+
 // 10b. the set (B27.15): the video stands in its OWN set, declared in videos/<slug>/set.json. Drawing the set of another video, or naming a kind that another video
 //      already declared, is a FAIL; a video without a set.json is a FLAG (the next video must be able to see that this background is taken).
 const SO = loadSetOwners(path.join(ROOT, "videos"));

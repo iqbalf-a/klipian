@@ -65,3 +65,4 @@ Pilots 1 and 2 are the first checked against these rows: pilot 1 passes every mu
 
 | B88 voice first | every look and every route (repo, -create, zip for Claude, ChatGPT, Gemini) asks for the wav before any picture; `/create-motion` has no Order choice; old projects keep picture first | ian | 2026-12-01 | this commit |
 | B91 the "Intip yuk!" sting is optional | every look: no sting beat is valid (schema, styleCheck must 1, pack_check, brief); a sting beat says "Intip yuk!"; no warning when the option is off | ian | 2026-12-03 | this commit |
+| B129 2d cartoon people on a skeleton | `limb()` elbows out or back, knees forward, reach clamped, the upper arm shorter at the face; cartoon proportions (big head, no neck, hose limbs), one-piece shorts under the hem | ian | 2026-12-07, 2026-12-08 | this commit |
