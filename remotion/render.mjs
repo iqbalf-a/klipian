@@ -178,13 +178,14 @@ async function main() {
   const inputProps = { ...(story ? { story, ...(job.layout === false ? { layout: false } : {}), ...(job.layoutDebug ? { layoutDebug: true } : {}) } : {}), ...(job.props ?? {}) };   // "props": any extra props of the composition (e.g. {"look":"toon"})
   const port = await freePort();                          // never the default 3000: another project (a Studio) may be on it
   const chromiumOptions = { gl: job.gl ?? "angle" };       // the 3D layers need a GL backend; angle is the one that works headless here
+  const browserExecutable = job.browserExecutable ?? process.env.REMOTION_BROWSER ?? null;   // an AI sandbox that cannot download Chrome may already have one
   const t0 = Date.now();
 
   progress("browser", 0);
-  await ensureBrowser({ onBrowserDownload: () => ({ onProgress: ({ percent }) => progress("browser", percent * 100) }) });
+  await ensureBrowser({ browserExecutable, onBrowserDownload: () => ({ onProgress: ({ percent }) => progress("browser", percent * 100) }) });
   const serveUrl = await getBundle();
   if (cancelled) fail("cancelled");
-  const composition = await selectComposition({ serveUrl, id: compId, inputProps, chromiumOptions, port, logLevel: "error" });
+  const composition = await selectComposition({ serveUrl, id: compId, inputProps, chromiumOptions, browserExecutable, port, logLevel: "error" });
 
   if (job.mode === "stills") {                             // one picture per beat of the story, into the folder `out` (named <beat id>.png)
     if (!story) fail("stills need a story");
@@ -196,7 +197,7 @@ async function main() {
       const len = Math.round(b.dur * FPS), frame = start + Math.min(len - 1, Math.round(len * (job.at ?? 0.85)));
       start += len;
       const file = path.join(dir, `${b.id}.png`);
-      await renderStill({ composition, serveUrl, output: file, frame, inputProps, chromiumOptions, port, imageFormat: "png", cancelSignal, logLevel: "error" });
+      await renderStill({ composition, serveUrl, output: file, frame, inputProps, chromiumOptions, browserExecutable, port, imageFormat: "png", cancelSignal, logLevel: "error" });
       outs.push(file);
       progress("render", ((i + 1) / story.beats.length) * 100, { beat: b.id });
     }
@@ -219,7 +220,7 @@ async function main() {
     }
     if (!Number.isInteger(frame) || frame < 0 || frame >= composition.durationInFrames) fail(`frame must be 0..${composition.durationInFrames - 1}`);
     const out = resolveOut(job, "png");
-    await renderStill({ composition, serveUrl, output: out, frame, inputProps, chromiumOptions, port, imageFormat: "png", cancelSignal, logLevel: "error" });
+    await renderStill({ composition, serveUrl, output: out, frame, inputProps, chromiumOptions, browserExecutable, port, imageFormat: "png", cancelSignal, logLevel: "error" });
     pruneOld();
   emit({ type: "done", out, bytes: statSync(out).size, ms: Date.now() - t0, frame });
     return;
@@ -229,7 +230,7 @@ async function main() {
   const withSound = job.sound !== false;                   // the picture is rendered silent; the sound effects are mixed from the story and muxed in after
   const silent = withSound ? out.replace(/\.mp4$/, ".silent.mp4") : out;
   await renderMedia({
-    composition, serveUrl, outputLocation: silent, codec: "h264", inputProps, chromiumOptions, port,
+    composition, serveUrl, outputLocation: silent, codec: "h264", inputProps, chromiumOptions, browserExecutable, port,
     jpegQuality: 95,                                       // Remotion's default is 80: measured 2026-11-27, 95 gives +1.6 to +2 dB PSNR, a smaller file and the same render time (CRF stays 18: 14 adds only 0.3 dB at twice the size)
     muted: true,                                           // the voice-over comes later (P28-C); the sound effects are added below
     concurrency: job.concurrency ?? null,

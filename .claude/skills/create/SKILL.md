@@ -10,7 +10,7 @@ The message is `-create [2.5d|iso|2d|teks|ricks] [30|40|45|60|100|<15-180>] [nol
 <!-- contract:options -->
 | Token | Meaning |
 |---|---|
-| `iso` (or `2.5d`) / `2d` / `teks` (or `text`) / `ricks` | force the look. Missing: you choose iso, 2d or text from the topic (B28); you NEVER choose `ricks` (B46) |
+| `iso` (or `2.5d`) / `2d` / `teks` (or `text`) / `ricks` | force the look. Missing: the channel profile decides (klipian intip: 2d, never iso or text, `profiles/klipian-intip.md` since 2026-12-06); with no profile rule you choose iso, 2d or text from the topic (B28); you NEVER choose `ricks` (B46) |
 | a number: `30` `40` `45` `60` `100`, or any whole number 15 to 180 | the duration in seconds, a plan the voice may miss by a few seconds (missing: 40; look `ricks`: 60 and never under 45; B50, B74) |
 | `noloop` | no loop-back ending (missing: loop) |
 | `nointip` | no "Intip yuk!" sting; the sting is optional, every check passes without it (missing: the voice-only sting). Look `ricks` never has it: not as a beat, not as words in the narration, the text or the title (B46 l) |
@@ -69,7 +69,7 @@ From the repository root (no `workspace/` is needed; the profile settings fall b
 python3 -m klipian.motion_brief_cli "<topic>"   # `python` if python3 is missing
 ```
 
-Read the options off the message as in the table above and pass each as its flag, before the topic. The look (B28) is chosen by you from the topic, as the brief says (iso, else 2d, else text), unless the message forces it with `2.5d`/`iso`, `2d` or `teks`, which become `--look iso`, `--look 2d` or `--look text`:
+Read the options off the message as in the table above and pass each as its flag, before the topic. With no look in the message the look is 2d, so pass `--look 2d` (the klipian intip profile, `remotion/profiles/klipian-intip.md`, since 2026-12-06: never choose iso or text yourself), unless the message forces it with `2.5d`/`iso`, `2d` or `teks`, which become `--look iso`, `--look 2d` or `--look text`:
 
 ```bash
 python3 -m klipian.motion_brief_cli --look text --duration 45 --no-loop "<topic>"

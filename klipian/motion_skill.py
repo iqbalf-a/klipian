@@ -1,10 +1,14 @@
-"""The skills for another AI: python -m klipian.motion_skill [out.zip] [--chatgpt | --gemini]
+"""The skills for another AI: python -m klipian.motion_skill [out.zip] [--chatgpt | --gemini] [--instant]
 Upload one in the AI (Claude: Plugins, Add, Upload plugin; ChatGPT: upload plugin; Gemini: skill / Gem knowledge). After that the person types
 `-create 2d 60 "topic" notes` and the AI works from the skill: a SHORT brief, no pack to attach. Claude and ChatGPT take many files, so their zip holds the
 COMPLETE pack of every look (all the code, the full DESIGN.md, the checker, the sound names, the recent list, the examples, the kit); Gemini takes only PDF,
 CSV, PY, TXT and MD, so its zip is SKILL.md, one `knowledge-<look>.md` per look (brief + small pack inline) and the kit as .py.
 All four skills (these three and the repo's .claude/skills/create/SKILL.md) take what `-create` MEANS from klipian/create_contract.py: one source, checked by
-tests/test_skill_sync.py. The briefs carry a snapshot of the recently used sounds, sets and faces: download the skill again now and then."""
+tests/test_skill_sync.py. The briefs carry a snapshot of the recently used sounds, sets and faces: download the skill again now and then.
+Every zip carries remotion/DESIGN.md whole, read from the repo when it is built, so the rules are the repo's (Gemini too, beside its DESIGN-lite summary).
+--instant (Claude, ChatGPT; ian 2026-12-08): the same skill that ends in the MP4 itself, outside the repo and without klipian: it adds
+`references/engine/`, the Remotion project needed to render (src, render.mjs, the sound generators, fonts), and scripts/instant.mjs renders with the voice.
+Gemini has no instant zip: it cannot run Node or Chrome, so it cannot render."""
 import re
 import sys
 import zipfile
@@ -13,6 +17,12 @@ from pathlib import Path
 from . import create_contract, motion_brief, motion_pack
 
 ROOT = "klipian-create"
+INSTANT_ROOT = "klipian-create-instant"
+# The Remotion project an AI needs to render one video outside the repo (Root.tsx imports the demos, a sample story, the template and one old video).
+ENGINE_FILES = ("package.json", "package-lock.json", "tsconfig.json", "render.mjs", "scripts/cleanCache.mjs", "scripts/instant.mjs", "scripts/ricksRender.mjs",
+                "stories/colokan-panas.json")
+ENGINE_DIRS = ("src", "public", "templates", "videos/kenapa-colokan-panas")
+ENGINE_SFX = {".mjs", ".mts", ".md"}                                    # the sounds are made by sfx/synth.mjs and sfx/music.mjs, not shipped (77 MB)
 LOOKS = motion_pack.EXAMPLES
 GEM_LOOKS = list(LOOKS)                                                 # every look: the wav is attached in the chat, no zip comes back to the AI
 GEM_TEXT = {".md", ".ts", ".tsx", ".json", ".txt"}                      # check.py is left out: Gemini cannot run it (the kit .py files are added by name)
@@ -20,6 +30,11 @@ FILE_MARK = "=== FILE: "
 
 DESCRIPTION = ('Make one klipian short vertical explainer video (looks iso, 2d, text, ricks), voice first: the story and the narration text, then the wav '
                'the person attaches, then the video folder. Use when the person writes `-create` (for example `-create ricks 60 "topic"`) or asks for a klipian video.')
+
+
+INSTANT_DESCRIPTION = ('Make one klipian short vertical explainer video and render the finished MP4 yourself (looks iso, 2d, text, ricks), voice first: '
+                       'the story and the narration text, then the wav the person attaches, then the video rendered to it. Use when the person writes `-create` '
+                       '(for example `-create 2d 40 "topic"`) or asks for a klipian video or MP4.')
 
 
 def _frontmatter() -> str:
@@ -50,7 +65,7 @@ ZIP_PLACE = """
 GEM_PLACE = """
 ## Where things are (this skill, for Gemini)
 
-Gemini takes only PDF, CSV, PY, TXT and MD, so the files are flat. `knowledge-<look>.md` is the klipian brief of that look (where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the notes are the text after the topic) followed by every pack file as a section that starts `=== FILE: pack/<name> ===` (read `pack/HOW-TO.md` first, then `pack/profiles/...`, the channel's own rules, before the story; where the brief says `remotion/X`, read it as `pack/X`). Read ONLY the file of the chosen look. `timewav.py` and `voicelib.py` are the kit (the same text is in the knowledge file as `pack/kit/`).
+Gemini takes only PDF, CSV, PY, TXT and MD, so the files are flat. `knowledge-<look>.md` is the klipian brief of that look (where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the notes are the text after the topic) followed by every pack file as a section that starts `=== FILE: pack/<name> ===` (read `pack/HOW-TO.md` first, then `pack/profiles/...`, the channel's own rules, before the story; where the brief says `remotion/X`, read it as `pack/X`). Read ONLY the file of the chosen look. `timewav.py` and `voicelib.py` are the kit (the same text is in the knowledge file as `pack/kit/`). The section `pack/DESIGN.md` is the repo's full DESIGN.md, the same rules the Claude and ChatGPT skills carry: read all of it (`pack/DESIGN-lite.md` is only its summary; where they differ, DESIGN.md wins).
 
 Stage 2: the person attaches the wav. Time the story to it with the kit when you can run Python (`python timewav.py story.json voice.wav out`, it writes `out/story.voiced.json` and `out/words.json`); when you cannot, spread each beat's words over the wav's length by hand in proportion to the words' lengths and say so under "Not checked". You cannot run npm, a render or the checker: list each skipped check under "Not checked".
 
@@ -58,9 +73,30 @@ You cannot hand back a zip. In stage 2 print the whole video folder as ONE reply
 """
 
 
+INSTANT_PLACE = """
+## Where things are (this skill: it ends in the MP4)
+
+This skill makes the finished MP4 itself: no klipian app, no import. The person sends the topic, then the wav, and gets the video file.
+
+1. Read `references/<look>/brief.md` and follow it exactly, EXCEPT its hand-back (step 7 below replaces "hand back a zip, the person imports it in klipian"). Where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the length is the seconds above, the notes are the text after the topic.
+2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the channel's own rules `profiles/` (read them before the story, stage 1), the code the look imports under `src/`, the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`. Read ONLY the look chosen. Where the brief says `remotion/X`, read it as `X` in that folder.
+3. Stage 2: the person attaches the wav. Time the story to it with the kit: `python references/<look>/pack/kit/timewav.py <story.json> <the wav> <out-folder>` writes `<out-folder>/story.voiced.json` (save it as the video's `story.json`) and `<out-folder>/words.json`.
+4. Build the video folder `<slug>/` as HOW-TO.md says, then RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK.
+5. **Render it.** `references/engine/` is the Remotion project that renders (the same code as the repo). Copy it to a writable folder (e.g. `cp -r references/engine /tmp/engine`), then there:
+   - `npm ci` (it needs the npm registry; Node 22.18 or newer, older Node: `export NODE_OPTIONS=--experimental-strip-types`).
+   - `node scripts/instant.mjs <your-folder> <the wav>`: it copies the folder into `videos/<slug>/`, makes the sound effects, converts the voice, downloads Chrome headless once, renders and mixes the voice, the effects and the music: `out/<slug>.mp4`. It takes minutes: when a command has a time limit, run it in the background (`nohup node scripts/instant.mjs ... > render.log 2>&1 &`) and read `render.log` until it prints `MP4:`.
+   - Chrome cannot be downloaded (no network to it)? Point it at a Chrome or Chromium already there: `export REMOTION_BROWSER=$(which chromium || which chromium-browser || which google-chrome)` (or Playwright's under `~/.cache/ms-playwright/`), then run again. A WebGL or GPU error: add `--gl swangle`. A render error in your code: fix the code, run check.py again, render again.
+6. Look at the MP4 before you hand it back: take at least 4 frames (`npx remotion ffmpeg -ss <s> -i out/<slug>.mp4 -frames:v 1 f<s>.png`, the hook, the middle, the reveal, the last second) and check them against DESIGN.md (layout, text, nothing cut off or overlapping). Fix and render again when one fails.
+7. Hand back the MP4 as a file to download (`<slug>.mp4`), and the folder `<slug>/` as `<slug>.zip` beside it (so the person can still import it in klipian later). Then list what you could not check under "Not checked". If a step of 5 cannot run here (no Node, no network to npm, no Chrome), say exactly which command failed with its last error lines, and hand back `<slug>.zip` alone: never claim an MP4 you did not make.
+"""
+
+
 def skill_text(place: str) -> str:
-    """SKILL.md for "zip" (Claude, ChatGPT) or "gemini"."""
-    return _frontmatter() + _common() + (GEM_PLACE if place == "gemini" else ZIP_PLACE) + "\n## Look ricks\n\n" + RICKS_STEPS + "\n"
+    """SKILL.md for "zip" (Claude, ChatGPT), "instant" (Claude, ChatGPT, ends in the MP4) or "gemini"."""
+    body = _common() + {"gemini": GEM_PLACE, "instant": INSTANT_PLACE}.get(place, ZIP_PLACE) + "\n## Look ricks\n\n" + RICKS_STEPS + "\n"
+    if place == "instant":
+        return f"---\nname: {INSTANT_ROOT}\ndescription: {INSTANT_DESCRIPTION}\n---\n\n" + body.replace("# klipian-create\n", f"# {INSTANT_ROOT}\n", 1)
+    return _frontmatter() + body
 
 
 SKILL = skill_text("zip")
@@ -75,11 +111,25 @@ def _brief(look: str, place: str) -> str:
     return brief.replace(old, f"The pack is {where} (there is NO klipian-motion-pack.zip: never ask for it): read `pack/HOW-TO.md` first")
 
 
-def build(out: Path, chatgpt: bool = False) -> Path:
-    """Claude: klipian-create/SKILL.md. ChatGPT (Codex plugins) only accepts a plugin archive whose content is skills/<name>/SKILL.md. Both hold the complete pack."""
-    root = f"skills/{ROOT}" if chatgpt else ROOT
+def engine_files() -> list[tuple[str, Path]]:
+    """The files of references/engine/: what render.mjs and Root.tsx need, read from remotion/ now (so the engine is always the repo's)."""
+    rem = motion_pack.REMOTION
+    files = [(f, rem / f) for f in ENGINE_FILES]
+    files += [(p.relative_to(rem).as_posix(), p) for d in ENGINE_DIRS for p in sorted((rem / d).rglob("*")) if p.is_file()]
+    files += [(f"sfx/{p.name}", p) for p in sorted((rem / "sfx").iterdir()) if p.is_file() and p.suffix in ENGINE_SFX]
+    return files
+
+
+def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
+    """Claude: klipian-create/SKILL.md. ChatGPT (Codex plugins) only accepts a plugin archive whose content is skills/<name>/SKILL.md. Both hold the complete pack.
+    instant: the skill klipian-create-instant, which also holds references/engine/ and renders the MP4 itself."""
+    name = INSTANT_ROOT if instant else ROOT
+    root = f"skills/{name}" if chatgpt else name
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr(f"{root}/SKILL.md", SKILL)
+        z.writestr(f"{root}/SKILL.md", skill_text("instant") if instant else SKILL)
+        if instant:
+            for n, p in engine_files():
+                z.write(p, f"{root}/references/engine/{n}")
         for look in LOOKS:
             z.writestr(f"{root}/references/{look}/brief.md", _brief(look, "zip"))
             tmp = Path(out).with_suffix(f".{look}.tmp")
@@ -110,6 +160,8 @@ def build_gemini(out: Path) -> Path:
                             parts.append(f"{FILE_MARK}pack/{n} ===\n{pk.read(n).decode('utf-8')}")
             finally:
                 tmp.unlink(missing_ok=True)
+            for d in ("DESIGN.md",) + (("DESIGN-iso.md",) if look == "iso" else ()):          # the full rules, the same file the Claude and ChatGPT zips carry
+                parts.append(f"{FILE_MARK}pack/{d} ===\n{(motion_pack.REMOTION / d).read_text(encoding='utf-8')}")
             z.writestr(f"knowledge-{look}.md", "\n\n".join(parts))
     return out
 
@@ -142,15 +194,17 @@ def main(argv: list[str] | None = None) -> None:
     if a[:1] == ["--unbundle"]:
         print(unbundle(Path(a[1]).read_text(encoding="utf-8"), Path(a[2])))
         return
-    gemini, chatgpt = "--gemini" in a, "--chatgpt" in a
-    a = [x for x in a if x not in ("--gemini", "--chatgpt")]
+    gemini, chatgpt, instant = "--gemini" in a, "--chatgpt" in a, "--instant" in a
+    a = [x for x in a if x not in ("--gemini", "--chatgpt", "--instant")]
     if bad := [x for x in a if x.startswith("-")]:   # a mistyped flag once became the zip's name (a 1 MB file called "--chatgpt")
-        sys.exit(f"unknown option {bad[0]}: use [out.zip] [--chatgpt | --gemini] or --unbundle <file> <dir>")
+        sys.exit(f"unknown option {bad[0]}: use [out.zip] [--chatgpt | --gemini] [--instant] or --unbundle <file> <dir>")
     if gemini:
+        if instant:
+            sys.exit("Gemini has no instant skill: it cannot run Node or Chrome, so it cannot render an MP4")
         print(build_gemini(Path(a[0] if a else "klipian-create-gemini.zip")))
         return
-    out = Path(a[0] if a else "klipian-create-chatgpt.zip" if chatgpt else "klipian-create-claude.zip")
-    print(f"{build(out, chatgpt)}  ({out.stat().st_size // 1024} KB)")
+    out = Path(a[0] if a else f"klipian-create-{'chatgpt' if chatgpt else 'claude'}{'-instant' if instant else ''}.zip")
+    print(f"{build(out, chatgpt, instant)}  ({out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

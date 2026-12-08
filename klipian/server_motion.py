@@ -166,11 +166,11 @@ class MotionRoutes:
     def _get_motion_skill(self):
         """The Claude skill (motion_skill): upload it once in claude.ai, then `-create 2d "topic"` there needs no brief and no pack. Built on each request."""
         who = (parse_qs(urlparse(self.path).query).get("for") or [""])[0]
-        chatgpt = who == "chatgpt"
-        out = _motion.motion_dir() / ".tmp" / f"klipian-create-{who if who in ('chatgpt', 'gemini') else 'claude'}.zip"
+        who = who if who in ("chatgpt", "gemini", "claude-instant", "chatgpt-instant") else "claude"     # -instant: the skill that renders the MP4 itself
+        out = _motion.motion_dir() / ".tmp" / f"klipian-create-{who}.zip"
         try:
             out.parent.mkdir(parents=True, exist_ok=True)
-            return self._send_file(_skill.build_gemini(out) if who == "gemini" else _skill.build(out, chatgpt), "application/zip")
+            return self._send_file(_skill.build_gemini(out) if who == "gemini" else _skill.build(out, who.startswith("chatgpt"), who.endswith("-instant")), "application/zip")
         except (_motion.MotionError, OSError) as exc:
             return self._send_json({"error": f"could not build the skill: {getattr(exc, 'message', exc)}"}, 500)
 

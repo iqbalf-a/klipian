@@ -14,7 +14,7 @@ REPO_SKILL = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "cr
 
 OPTIONS = """| Token | Meaning |
 |---|---|
-| `iso` (or `2.5d`) / `2d` / `teks` (or `text`) / `ricks` | force the look. Missing: you choose iso, 2d or text from the topic (B28); you NEVER choose `ricks` (B46) |
+| `iso` (or `2.5d`) / `2d` / `teks` (or `text`) / `ricks` | force the look. Missing: the channel profile decides (klipian intip: 2d, never iso or text, `profiles/klipian-intip.md` since 2026-12-06); with no profile rule you choose iso, 2d or text from the topic (B28); you NEVER choose `ricks` (B46) |
 | a number: `30` `40` `45` `60` `100`, or any whole number 15 to 180 | the duration in seconds, a plan the voice may miss by a few seconds (missing: 40; look `ricks`: 60 and never under 45; B50, B74) |
 | `noloop` | no loop-back ending (missing: loop) |
 | `nointip` | no "Intip yuk!" sting; the sting is optional, every check passes without it (missing: the voice-only sting). Look `ricks` never has it: not as a beat, not as words in the narration, the text or the title (B46 l) |

@@ -21,6 +21,8 @@ const VIEW = /\/new\/?$/.test(location.pathname) ? "new" : /\/skill\/?$/.test(lo
     byId("rmSkillLink").href = profileUrl("/api/motion/skill");
     byId("rmSkillLinkGem").href = profileUrl("/api/motion/skill?for=gemini");
     byId("rmSkillLinkGpt").href = profileUrl("/api/motion/skill?for=chatgpt");
+    byId("rmSkillLinkInst").href = profileUrl("/api/motion/skill?for=claude-instant");
+    byId("rmSkillLinkGptInst").href = profileUrl("/api/motion/skill?for=chatgpt-instant");
   }
   if (VIEW === "new") byId("rmTopic").focus();
 })();

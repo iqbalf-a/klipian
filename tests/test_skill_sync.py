@@ -29,9 +29,12 @@ class SkillSync(unittest.TestCase):
         cls.claude_zip, cls.claude = zip_texts(motion_skill.build)
         cls.chatgpt_zip, cls.chatgpt = zip_texts(motion_skill.build, True)
         cls.gemini_zip, cls.gemini = zip_texts(motion_skill.build_gemini)
+        cls.instant_zip, cls.instant = zip_texts(motion_skill.build, False, True)
+        cls.gpt_instant_zip, cls.gpt_instant = zip_texts(motion_skill.build, True, True)
 
     def test_every_skill_carries_every_contract_block(self):
-        skills = {"repo": self.repo, "claude": self.claude["klipian-create/SKILL.md"], "chatgpt": self.chatgpt["skills/klipian-create/SKILL.md"], "gemini": self.gemini["SKILL.md"]}
+        skills = {"repo": self.repo, "claude": self.claude["klipian-create/SKILL.md"], "chatgpt": self.chatgpt["skills/klipian-create/SKILL.md"], "gemini": self.gemini["SKILL.md"],
+                  "claude-instant": self.instant["klipian-create-instant/SKILL.md"], "chatgpt-instant": self.gpt_instant["skills/klipian-create-instant/SKILL.md"]}
         for name, text in skills.items():
             self.assertEqual(create_contract.check(text), [], f"{name} skill is out of sync with klipian/create_contract.py (run: python -m klipian.create_contract --write, rebuild the zips)")
 
@@ -91,6 +94,28 @@ class SkillSync(unittest.TestCase):
         self.assertAlmostEqual(dur["hook"], 2.8, delta=0.15)                   # the hook runs to where the second beat's speech starts (after the real pause)
         self.assertAlmostEqual(dur["b"], 3.6, delta=0.15)
         self.assertTrue(json.loads((d / "out" / "words.json").read_text(encoding="utf-8"))[0]["a"] >= 0.25)      # the speech starts after the leading silence
+
+    def test_every_zip_carries_the_repo_design_rules_whole(self):
+        design = (REPO / "remotion" / "DESIGN.md").read_text(encoding="utf-8")
+        for name, texts in (("claude", self.claude), ("chatgpt", self.chatgpt), ("claude-instant", self.instant), ("chatgpt-instant", self.gpt_instant)):
+            packs = [n for n in texts if n.endswith("/pack/DESIGN.md")]
+            self.assertEqual(len(packs), len(motion_skill.LOOKS), name)
+            for n in packs:
+                self.assertEqual(texts[n].replace(chr(13), ""), design, f"{name}: {n}")        # a Windows checkout has CRLF on disk
+        for look in motion_skill.LOOKS:
+            self.assertIn("=== FILE: pack/DESIGN.md ===" + chr(10) + design, self.gemini[f"knowledge-{look}.md"], look)
+
+    def test_instant_zips_render_the_mp4(self):
+        for root, z, texts in (("klipian-create-instant", self.instant_zip, self.instant), ("skills/klipian-create-instant", self.gpt_instant_zip, self.gpt_instant)):
+            names = set(z.namelist())
+            for f in ("render.mjs", "scripts/instant.mjs", "src/Root.tsx", "src/videoRegistry.ts", "sfx/synth.mjs", "sfx/music.mjs", "package-lock.json", "public/fonts/Outfit-Bold.ttf", "templates/video/story.json"):
+                self.assertIn(f"{root}/references/engine/{f}", names, f)
+            self.assertFalse([n for n in names if n.endswith(".wav")], "the sounds are made by sfx/synth.mjs, not shipped")
+            skill = texts[f"{root}/SKILL.md"]
+            self.assertIn("name: klipian-create-instant", skill)
+            self.assertIn("node scripts/instant.mjs", skill)
+            self.assertIn("klipian-create/references/2d/brief.md".replace("klipian-create", root), names)
+        self.assertNotIn("instant.mjs", self.claude["klipian-create/SKILL.md"])
 
 
 if __name__ == "__main__":

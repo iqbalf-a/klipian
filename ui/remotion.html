@@ -48,7 +48,12 @@
             <a class="btn main" id="rmSkillLinkGpt" href="/api/motion/skill?for=chatgpt" download="klipian-create-chatgpt.zip">Download plugin for ChatGPT (zip)</a>
             <a class="btn main" id="rmSkillLinkGem" href="/api/motion/skill?for=gemini" download="klipian-create-gemini.zip">Download skill for Gemini (zip)</a></div>
           <p class="rm-hint">Gemini: upload the zip as a skill (<code>SKILL.md</code> sits at its first level; Gemini takes only PDF, CSV, PY, TXT, MD). As a Gem instead: unzip, paste <code>SKILL.md</code> as the instructions and upload the <code>knowledge-*.md</code> files. Gemini cannot hand back a zip: in step 3 (Story) paste its whole reply into "Paste its reply here" and Klipian builds the zip itself.</p>
-          <p class="rm-hint">Claude: claude.ai, Plugins, Add, Upload plugin. ChatGPT: the plugins page, upload plugin (the zip holds <code>skills/klipian-create/SKILL.md</code>, the layout ChatGPT asks for). Both zips hold the same rules.</p>
+          <p class="rm-hint">Claude: claude.ai, Plugins, Add, Upload plugin. ChatGPT: the plugins page, upload plugin (the zip holds <code>skills/klipian-create/SKILL.md</code>, the layout ChatGPT asks for). All three zips carry the repo's full <code>DESIGN.md</code>.</p>
+          <h2 class="rm-h2">Instant: the AI renders the MP4</h2>
+          <p>Same rules, shorter flow: <code>-create</code> the topic, send the wav, get the <b>MP4</b>. No import in Klipian. The AI copies the bundled Remotion project into its sandbox, runs <code>npm ci</code> and renders, so its sandbox needs Node and network access to npm and Chrome (claude.ai: code execution with network access on). It takes minutes. If a step cannot run there, it says which and hands back the folder zip to import here.</p>
+          <div class="rm-actions"><a class="btn" id="rmSkillLinkInst" href="/api/motion/skill?for=claude-instant" download="klipian-create-claude-instant.zip">Download instant skill for Claude (zip)</a>
+            <a class="btn" id="rmSkillLinkGptInst" href="/api/motion/skill?for=chatgpt-instant" download="klipian-create-chatgpt-instant.zip">Download instant plugin for ChatGPT (zip)</a></div>
+          <p class="rm-hint">Install the normal skill or the instant one, not both: both answer <code>-create</code>. Gemini has no instant skill: it cannot run Node or Chrome.</p>
         </div>
         <div id="rmVideosPane">
         <!-- the new-video form: every choice in view, one section per question, heading on the left (audit 004 follow-up, ian 2026-12-05: no folded "Optional");
