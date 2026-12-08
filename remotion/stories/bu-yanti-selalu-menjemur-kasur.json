@@ -1,0 +1,221 @@
+{
+  "bible": 1,
+  "look": "2d",
+  "question": "Kenapa kasur perlu dijemur padahal tidak kelihatan kotor?",
+  "titles": [
+    "Bu Yanti Selalu Menjemur Kasur Tiap Minggu, Raka Baru Paham Setelah Bersin",
+    "Kasur Nggak Kotor Kok Dijemur? Ternyata Ada Penghuni yang Tak Terlihat",
+    "Kenapa Kasur Perlu Dijemur di Bawah Matahari"
+  ],
+  "thumb": "Kasur bersih, *kok dijemur*?",
+  "duration": 51.7,
+  "theme": "cream",
+  "stage": "slab",
+  "captions": true,
+  "music": {
+    "track": "bed-funk"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Bu Yanti selalu menjemur kasur tiap Minggu pagi.",
+      "text": "Kasur dijemur tiap Minggu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kasur dijemur tiap Minggu",
+            "fs": 77
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sting",
+      "kind": "sting",
+      "dur": 1,
+      "narration": "Intip yuk!",
+      "text": "Intip yuk!",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tantang",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Raka, anaknya yang SMP, menggerutu. \"Kasurnya kan nggak kotor, Bu!\"",
+      "text": "Raka menggerutu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Raka menggerutu",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ritual",
+      "kind": "normal",
+      "dur": 4.5,
+      "narration": "Kasur digotong ke halaman, ditepuk-tepuk, lalu dibalik waktu siang.",
+      "text": "Digotong, ditepuk, dibalik",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Digotong, ditepuk, dibalik",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lupa",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Lalu sebulan penuh hujan terus. Empat Minggu kasur tidak dijemur, dan baunya mulai apak.",
+      "text": "Empat Minggu tidak dijemur",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Empat Minggu tidak dijemur",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bersin",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Tiap bangun tidur, Raka bersin-bersin. \"Bu, kasurnya kenapa sih?\" Padahal sepreinya baru diganti.",
+      "text": "Bangun tidur, bersin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bangun tidur, bersin",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "fakta",
+      "kind": "result",
+      "dur": 16.5,
+      "narration": "Ternyata di dalam kasur tinggal tungau, terlalu kecil untuk dilihat. Mereka makan serpihan kulit kita, dan hidupnya bergantung pada lembap. Dalam satu penelitian, telur tungau yang kena matahari langsung tiga jam tidak menetas.",
+      "text": "Tungau suka kasur lembap",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tungau suka kasur lembap",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "minggu",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Minggu berikutnya cerah. Raka yang menggotong kasur ke halaman duluan.",
+      "text": "Kini Raka yang menggotong",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kini Raka yang menggotong",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Tungau debu rumah memakan serpihan kulit manusia dan menumpuk terutama di kasur dan perlengkapan tidur, tempat serpihan kulit dan lembap terkumpul.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/House_dust_mite",
+        "https://www.harvardhealth.org/allergies/control-dust-mites-control-allergy-symptoms"
+      ]
+    },
+    {
+      "text": "Tungau debu terlalu kecil untuk dilihat dengan mata telanjang.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://www.harvardhealth.org/allergies/control-dust-mites-control-allergy-symptoms"
+      ]
+    },
+    {
+      "text": "Kelembapan udara adalah faktor utama yang menentukan bertahan hidup dan berkembangnya populasi tungau debu rumah.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://europepmc.org/article/MED/10518832"
+      ]
+    },
+    {
+      "text": "Dalam penelitian laboratorium, telur tungau Dermatophagoides pteronyssinus yang terkena sinar matahari langsung selama 3 jam tidak menetas.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://europepmc.org/article/MED/21751035"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dongeng rumah: Bu Yanti selalu menjemur kasur tiap Minggu pagi, dan Raka menganggap itu sia-sia karena kasurnya tidak kotor. Faktanya: di dalam kasur tinggal tungau debu yang terlalu kecil untuk dilihat; mereka makan serpihan kulit dan hidupnya bergantung pada lembap, dan dalam satu penelitian telur tungau yang kena matahari langsung tiga jam tidak menetas. Ceritanya karangan, faktanya bersumber: Harvard Health Publishing, Journal of Allergy and Clinical Immunology, Experimental and Applied Acarology.",
+    "hashtags": [
+      "#tungau",
+      "#kasur",
+      "#faktaseru",
+      "#rumah",
+      "#intipyuk",
+      "#shorts"
+    ]
+  },
+  "needs": []
+}
