@@ -103,7 +103,7 @@ SKILL = skill_text("zip")
 
 
 def _brief(look: str, place: str) -> str:
-    p = {"id": "skill", "topic": "ZZTOPIC", "duration": 40, "options": {"kind": "khusus", "maker": "zip", "look": look, "flow": "voice", "sting": look != "ricks"}}
+    p = {"id": "skill", "topic": "ZZTOPIC", "duration": 40, "options": {"kind": "khusus", "maker": "zip", "look": look, "flow": "voice", "sting": False}}   # opt-in (B132): the contract's `sting="intip yuk"` token adds it
     brief = motion_brief.build_brief(p).replace("zztopic", "<slug>").replace("ZZTOPIC", "<TOPIC>")
     old = "The person gave you `klipian-motion-pack.zip`: unzip it and read `HOW-TO.md` first"
     assert old in brief                                         # in a skill the pack is a folder beside this brief (or the knowledge file): there is no zip to ask for

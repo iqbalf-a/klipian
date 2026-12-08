@@ -149,7 +149,7 @@ KISAH = ("- Story: kisah nyata (B49, the person asked for it). ANY real event (h
 def _options_text(opts: dict) -> str:
     music = f"{_m.MUSIC_USE[opts['music']]} (story music track {_m.MUSIC_TRACKS[opts['music']]})"
     lines = [f"- Loop: {'yes (the ending returns to the scene of the first beat)' if opts['loop'] else 'no (the ending does not return to the first scene)'}",
-             f"- Intip yuk!: {'yes (the voice-only sting right after the hook: nothing is drawn)' if opts['sting'] else 'no (no sting beat)'}",
+             f"- Intip yuk!: {'yes (the voice-only sting right after the hook: nothing is drawn)' if opts['sting'] else 'no (no sting beat: off by default, B132; on only when the -create message gives `sting="intip yuk"`)'}",
              *([f"- Hook: straight into the topic (the person asked for it): the first sentence is a statement naming who did what, no lead-in and no question opener such as 'Kenapa ...', 'Tahukah kamu ...' or 'Pernah gak ...', in the narration, the frame-0 text and the title. Not {EX_BAD} but {EX_OK}"] if opts.get("direct") else []),
              *([DONGENG] if opts.get("story") == "dongeng" else []),
              *([KISAH] if opts.get("story") == "kisah" else []),
@@ -351,7 +351,7 @@ def _for_options(items: list[str], opts: dict) -> list[str]:
     if sting and loop:
         return items
     order = ('The first beat is `hook`; the second is `sting` with the narration exactly "Intip yuk!"; the last is `outro`.' if sting else
-             "The first beat is `hook` and the last is `outro`; there is no `sting` beat (the option turns it off) and the words `Intip yuk` appear nowhere: not in a narration, a text, a title or a label. The style check passes without a sting (it is optional, B91).")
+             "The first beat is `hook` and the last is `outro`; there is no `sting` beat (off by default, B132) and the words `Intip yuk` appear nowhere: not in a narration, a text, a title or a label. The style check passes without a sting (it is optional, B91). Only when the `-create` message gives `sting=\"intip yuk\"` is the second beat a `sting` with the narration exactly \"Intip yuk!\".")
     outro = "The outro has an empty narration and no mascot, label or pill" + ("; its scene repeats the first beat's scene so the video loops." if loop else
                                                                                 "; it does not return to the first beat's scene (the option turns the loop off).")
     mistake = ("The sting's narration is not exactly \"Intip yuk!\", or the" if sting else "A `sting` beat although the option turns it off, or the") + " outro has narration, a mascot, a label or a pill."
@@ -756,7 +756,7 @@ You are an AI. You make one short vertical animated explainer for the channel kl
 
 1. Find the hook: an everyday hook of about 3 seconds (see the channel rules).
 2. Research the facts with web search. Open each source yourself; every claim needs a URL.
-3. Write the beats (see the beat kinds): the sting right after the hook, then two or three beats, one claim each.
+3. Write the beats (see the beat kinds): the sting right after the hook only when the options ask for it (B132), then two or three beats, one claim each.
 4. Choose each beat's scene as the kind above says.
 5. Give three titles, a description, hashtags, `music`, and the optional `theme` and `stage`.
 6. Check the story against the checklist, then answer as the mode says.
@@ -810,7 +810,7 @@ Some claims were **rejected**. Please revise **only the beats listed below**; ev
   make the beat about something that is certain.
 - Keep each beat's `id` and `dur` the same (the video must keep its {p['duration']} seconds), and the same channel rules and catalogue as before.
 - Keep the hook rules (B41): the claim as big text in frame 0, the first word at 0 s, the answer held back to about 70 %.
-- Keep the two musts: the "Intip yuk!" sting (voice only) right after the hook, and the loop-back ending (no mascot, label, pill or voice in the outro).
+- Keep the loop-back ending (no mascot, label, pill or voice in the outro), and the "Intip yuk!" sting (voice only, right after the hook) only when the options have it (B132).
 - Keep the options of this video: loop {'yes' if _m.options_of(p)['loop'] else 'no'}, Intip yuk! {'yes' if _m.options_of(p)['sting'] else 'no'}, music {_m.MUSIC_TRACKS[_m.options_of(p)['music']]}, voice apps {_m.voice_apps_text(_m.options_of(p)['voiceTargets'])}.
 - Give the **complete list of claims** again in `claims` (the checked ones unchanged, the revised ones with sources), with the beats that use them.
 
@@ -854,7 +854,7 @@ LOOK_TOKEN = {"iso": "2.5d", "2d": "2d", "text": "teks", "ricks": "ricks"}
 
 def short_command(p: dict) -> str:
     """The `-create` command for a project (.claude/skills/create/SKILL.md): the duration always, every other token only when it differs from the
-    defaults (loop and sting on, all three voice apps, the default music, no notes, the look left to the agent). A `"` inside the topic or the notes becomes `'`."""
+    defaults (loop on, sting off (B132), all three voice apps, the default music, no notes, the look left to the agent). A `"` inside the topic or the notes becomes `'`."""
     opts = _m.options_of(p)
     quote = lambda s: '"' + " ".join(str(s).replace('"', "'").split()) + '"'
     parts = ["-create"]
@@ -868,8 +868,8 @@ def short_command(p: dict) -> str:
         parts.append(opts["story"])
     if opts.get("direct") and look != "ricks":                       # ricks always goes straight in (B46 l)
         parts.append("langsung")
-    if look != "ricks" and not opts["sting"]:                          # ricks never has the sting, so it has no token (B46 l)
-        parts.append("nointip")
+    if look != "ricks" and opts["sting"]:                              # the sting is opt-in (B132); ricks never has it, so it has no token (B46 l)
+        parts.append('sting="intip yuk"')
     if opts["voiceTargets"] != list(_m.VOICE_TARGETS):
         parts.append("suara=" + ",".join(opts["voiceTargets"]))
     if opts["music"] != _m.suggest_music(p["topic"]):                 # the CLI suggests the same bed from the topic when the token is missing

@@ -49,7 +49,7 @@ def register(slug: str, wav: str | None = None, profile: str | None = None) -> d
             empty = [p for p in motion.list_projects() if not (p.get("composition") or p.get("slug")) and p.get("status") in ("draft", "story") and (_norm(p.get("topic")) in names or slug_of_topic(p.get("topic", ""), slug))]
             seconds = float(story.get("duration") or 0)
             duration = min(motion.DURATIONS, key=lambda d: abs(d - seconds))   # ricks runs 45 to 60 s and need not be exactly a length of the list
-            options = {"kind": "khusus", "look": look if look in motion.LOOK_CHOICES else "auto", "loop": True, "sting": look != "ricks",
+            options = {"kind": "khusus", "look": look if look in motion.LOOK_CHOICES else "auto", "loop": True, "sting": any(b.get("kind") == "sting" for b in story.get("beats") or []),
                        "music": (story.get("music") or {}).get("track") or "auto"}
             try:
                 motion.normalize_options(options)

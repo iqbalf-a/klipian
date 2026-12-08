@@ -5,7 +5,7 @@ description: Runs for a message starting with `-create`. Make one klipian intip 
 
 # -create [options] <topic>
 
-The message is `-create [2.5d|iso|2d|teks|ricks] [30|40|45|60|100|<15-180>] [noloop] [nointip] [langsung] [dongeng|kisah] [suara=voicestudio,googleai,elevenlabs] [musik=<id>] [catatan="..."] [wav="<path>"] "<topic>"`. Every look (iso, 2d, teks, ricks) is voice first (B88): without `wav=` it stops after the story and the voice text, with `wav=` it builds the picture. Every token before the topic is optional and may come in any order; the topic is the quoted text (any text after it is the notes, as `catatan=`), or, when nothing is quoted, all the text after the options (`-create gurita punya tiga jantung`, `-create 2d gurita punya tiga jantung`). One video per run. Nothing is asked of the person.
+The message is `-create [2.5d|iso|2d|teks|ricks] [30|40|45|60|100|<15-180>] [noloop] [sting="intip yuk"] [langsung] [dongeng|kisah] [suara=voicestudio,googleai,elevenlabs] [musik=<id>] [catatan="..."] [wav="<path>"] "<topic>"`. Every look (iso, 2d, teks, ricks) is voice first (B88): without `wav=` it stops after the story and the voice text, with `wav=` it builds the picture. Every token before the topic is optional and may come in any order; the topic is the quoted text (any text after it is the notes, as `catatan=`), or, when nothing is quoted, all the text after the options (`-create gurita punya tiga jantung`, `-create 2d gurita punya tiga jantung`). One video per run. Nothing is asked of the person.
 
 <!-- contract:options -->
 | Token | Meaning |
@@ -13,7 +13,7 @@ The message is `-create [2.5d|iso|2d|teks|ricks] [30|40|45|60|100|<15-180>] [nol
 | `iso` (or `2.5d`) / `2d` / `teks` (or `text`) / `ricks` | force the look. Missing: the channel profile decides (klipian intip: 2d, never iso or text, `profiles/klipian-intip.md` since 2026-12-06); with no profile rule you choose iso, 2d or text from the topic (B28); you NEVER choose `ricks` (B46) |
 | a number: `30` `40` `45` `60` `100`, or any whole number 15 to 180 | the duration in seconds, a plan the voice may miss by a few seconds (missing: 40; look `ricks`: 60 and never under 45; B50, B74) |
 | `noloop` | no loop-back ending (missing: loop) |
-| `nointip` | no "Intip yuk!" sting; the sting is optional, every check passes without it (missing: the voice-only sting). Look `ricks` never has it: not as a beat, not as words in the narration, the text or the title (B46 l) |
+| `sting="intip yuk"` | add the voice-only "Intip yuk!" sting right after the hook (missing: NO sting, in every look and profile, B132; `nointip` is still accepted and changes nothing). Without the token there is no sting beat and the words "Intip yuk" appear nowhere: not in the narration, the text or the title. Look `ricks` never has it (B46 l) |
 | `langsung` | the hook goes straight into the topic: a statement naming who did what, no "Kenapa ..." opener (missing: any hook B41 allows; `ricks` always goes straight in) |
 | `dongeng` | a made-up everyday story carried by one true fact (B47; missing: the fact explained) |
 | `kisah` | a real, sourced story with a twist and one true cause (B49; missing: the fact explained) |
@@ -23,7 +23,7 @@ The message is `-create [2.5d|iso|2d|teks|ricks] [30|40|45|60|100|<15-180>] [nol
 | `wav` | the voice the person made from your stage 1 text (in the repo `wav="<path>"`, in an AI chat the wav file attached to the message): it starts stage 2, the picture |
 <!-- /contract:options -->
 
-The flags the brief CLI takes for them (this repo only): `--look iso|2d|text|ricks`, `--duration N`, `--no-loop`, `--no-sting`, `--direct`, `--dongeng`, `--kisah`, `--voice a,b`, `--music <id>`, `--notes "..."`. `wav` has no flag: it starts stage 2 (section 2b).
+The flags the brief CLI takes for them (this repo only): `--look iso|2d|text|ricks`, `--duration N`, `--no-loop`, `--sting`, `--direct`, `--dongeng`, `--kisah`, `--voice a,b`, `--music <id>`, `--notes "..."`. `wav` has no flag: it starts stage 2 (section 2b).
 
 Work quietly: no progress narration between steps; only the final answer.
 
@@ -75,7 +75,7 @@ Read the options off the message as in the table above and pass each as its flag
 python3 -m klipian.motion_brief_cli --look text --duration 45 --no-loop "<topic>"
 ```
 
-With no option it prints the Khusus brief with the defaults: custom video, 40 s, loop yes, the voice-only "Intip yuk!" sting yes (the narration says it, nothing is drawn), the voice apps elevenlabs + googleai + voicestudio, the default music. A wrong value (an unknown voice app or music) is refused with a message: stop and answer only that message. The slug in it is checked against the folders of `main`, so it is free.
+With no option it prints the Khusus brief with the defaults: custom video, 40 s, loop yes, no "Intip yuk!" sting (B132: only the token `sting="intip yuk"` adds it, as `--sting`), the voice apps elevenlabs + googleai + voicestudio, the default music. A wrong value (an unknown voice app or music) is refused with a message: stop and answer only that message. The slug in it is checked against the folders of `main`, so it is free.
 
 Body and money topics are fine as explanations (why we hiccup, why banknotes do not tear). If the topic asks for medical advice, a diagnosis, a cure, a dose or a treatment, for investment or financial advice (e.g. "obat cegukan paling ampuh", "saham yang pasti naik"), or for anything dangerous: stop, write nothing, say why.
 

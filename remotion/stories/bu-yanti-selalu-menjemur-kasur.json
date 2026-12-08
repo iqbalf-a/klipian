@@ -8,7 +8,7 @@
     "Kenapa Kasur Perlu Dijemur di Bawah Matahari"
   ],
   "thumb": "Kasur bersih, *kok dijemur*?",
-  "duration": 51.7,
+  "duration": 50.7,
   "theme": "cream",
   "stage": "slab",
   "captions": true,
@@ -31,18 +31,6 @@
             "fs": 77
           }
         ]
-      },
-      "sfx": "none"
-    },
-    {
-      "id": "sting",
-      "kind": "sting",
-      "dur": 1,
-      "narration": "Intip yuk!",
-      "text": "Intip yuk!",
-      "scene": {
-        "bg": "brand",
-        "items": []
       },
       "sfx": "none"
     },

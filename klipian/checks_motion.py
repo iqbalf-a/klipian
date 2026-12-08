@@ -987,8 +987,8 @@ def check_motionopts() -> tuple[str, str]:
         problems.append("loop is yes or no")
     except motion.MotionError:
         pass
-    if {**motion.normalize_options(None), "music": "sunny"} != motion.DEFAULT_OPTIONS or motion.DEFAULT_OPTIONS["loop"] is not True or motion.DEFAULT_OPTIONS["sting"] is not True:
-        problems.append("the defaults are loop on and the sting on")
+    if {**motion.normalize_options(None), "music": "sunny"} != motion.DEFAULT_OPTIONS or motion.DEFAULT_OPTIONS["loop"] is not True or motion.DEFAULT_OPTIONS["sting"] is not False:
+        problems.append("the defaults are loop on and the sting off (B132)")
     if motion.option_warnings(motion.DEFAULT_OPTIONS):
         problems.append("the defaults give no warning")
     off = motion.option_warnings({**motion.DEFAULT_OPTIONS, "loop": False, "sting": False})
@@ -1028,7 +1028,7 @@ def check_motionopts() -> tuple[str, str]:
 
     # the fix message keeps the options
     fix = motion.build_fix_message([{"path": "beats.0", "message": "x"}], "main", {**motion.DEFAULT_OPTIONS, "loop": False})
-    if "loop no" not in fix or "Intip yuk! yes" not in fix:
+    if "loop no" not in fix or "Intip yuk! no" not in fix:
         problems.append(f"the fix message carries the options: {fix[-160:]}")
 
     # the narration text: the parts, the headers, the markup per app
@@ -1088,10 +1088,10 @@ def check_motionopts() -> tuple[str, str]:
             problems.append(f"the brief lists {one}")
     # the options of a project: chosen at creation, changed with the warnings
     p = motion.create("contoh pilihan video", 30, "", {"loop": False, "music": "tech"})
-    if motion.options_of(p)["loop"] is not False or motion.options_of(p)["music"] != "tech" or motion.options_of(p)["sting"] is not True:
+    if motion.options_of(p)["loop"] is not False or motion.options_of(p)["music"] != "tech" or motion.options_of(p)["sting"] is not False:
         problems.append(f"the options are kept on the project: {motion.options_of(p)}")
-    changed = motion.set_options(p["id"], {"sting": False})
-    if motion.options_of(motion.load(p["id"]))["sting"] is not False or len(changed["warnings"]) != 1:
+    changed = motion.set_options(p["id"], {"sting": True})
+    if motion.options_of(motion.load(p["id"]))["sting"] is not True or len(changed["warnings"]) != 1:
         problems.append(f"the options change and warn: {changed}")
     if motion.options_of(motion.load(p["id"]))["music"] != "tech":
         problems.append("changing one option keeps the others")

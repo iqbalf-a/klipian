@@ -63,13 +63,21 @@ class SkillSync(unittest.TestCase):
             self.assertNotIn("voice kit", text.replace("There is no voice kit to export from klipian.", "").lower(), name)      # rule B88 itself says so, in DESIGN.md
         self.assertIn("attach", self.claude["klipian-create/references/2d/brief.md"].lower())
 
-    def test_ricks_has_no_sting_everywhere(self):
-        for text in (self.claude["klipian-create/references/ricks/brief.md"], self.gemini["knowledge-ricks.md"]):
-            self.assertIn("Intip yuk!: no (no sting beat)", text)
-        self.assertIn("Intip yuk!: yes", self.claude["klipian-create/references/2d/brief.md"])
+    def test_no_sting_by_default_everywhere(self):
+        # B132: no "Intip yuk!" sting unless the -create message gives sting="intip yuk", every look and every skill
+        for text in (self.claude["klipian-create/references/ricks/brief.md"], self.gemini["knowledge-ricks.md"],
+                     self.claude["klipian-create/references/2d/brief.md"], self.gemini["knowledge-2d.md"]):
+            self.assertIn("Intip yuk!: no (no sting beat", text)
+        for text in (self.repo, self.claude["klipian-create/SKILL.md"]):
+            self.assertIn('| `sting="intip yuk"` |', text)
+        self.assertFalse(motion.DEFAULT_OPTIONS["sting"])
         paths.use_workspace(tempfile.mkdtemp())
         p = motion.create("kenapa langit biru", 60, "", {"kind": "khusus", "maker": "zip", "look": "ricks", "sting": True})
-        self.assertNotIn("intip", motion_brief.short_command(motion.load(p["id"])).split())
+        self.assertNotIn("intip", motion_brief.short_command(motion.load(p["id"])))
+        p = motion.create("kenapa langit biru", 40, "", {"kind": "khusus", "look": "2d", "sting": True})
+        self.assertIn('sting="intip yuk"', motion_brief.short_command(motion.load(p["id"])))
+        p = motion.create("kenapa laut asin", 40, "", {"kind": "khusus", "look": "2d"})
+        self.assertNotIn("sting=", motion_brief.short_command(motion.load(p["id"])))
 
     def test_kit_times_a_wav_from_the_zip_alone(self):
         rate = 24000

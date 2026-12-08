@@ -1,7 +1,7 @@
-"""Print the Khusus brief for one topic (the /create skill, locally or in a cloud checkout). With no flag it is the channel defaults: 40 s, loop, the "Intip yuk!"
-sting, the three voice apps, the music bed suggested for the topic (motion.suggest_music). The flags are the tokens of the -create command (the page writes them too: motion_brief.short_command):
+"""Print the Khusus brief for one topic (the /create skill, locally or in a cloud checkout). With no flag it is the channel defaults: 40 s, loop, no "Intip yuk!"
+sting (B132), the three voice apps, the music bed suggested for the topic (motion.suggest_music). The flags are the tokens of the -create command (the page writes them too: motion_brief.short_command):
 python -m klipian.motion_brief_cli [--look iso|2d|text|ricks] [--duration 30|40|45|60|100|15-180] [--no-loop] [--no-sting | --sting] [--direct] [--dongeng | --kisah] [--voice a,b] [--music id] [--notes text] "gurita punya tiga jantung".
-The sting is on by default, off for --look ricks (a channel of its own, B46 l); --sting turns it on there. Without --look the brief makes the agent choose the look from the topic (B28). A wrong value is refused with the page's own message. The brief is the agent one (no chat fallback, no chat mode, no narration or page steps: the skill's own answer replaces them). It only prints; it writes nothing."""
+The sting is off by default in every look (B132, ian 2026-12-08); --sting (the -create token `sting="intip yuk"`) turns it on. Without --look the brief makes the agent choose the look from the topic (B28). A wrong value is refused with the page's own message. The brief is the agent one (no chat fallback, no chat mode, no narration or page steps: the skill's own answer replaces them). It only prints; it writes nothing."""
 import argparse
 import sys
 
@@ -18,7 +18,7 @@ def brief_for(topic: str, look: str | None = None, duration: int | None = None, 
     if look == "ricks" and duration < 45:
         raise motion.MotionError("duration", "duration: a ricks story is 45 seconds or longer, never 30 or 40 (B50).")
     if sting is None:
-        sting = look != "ricks"                 # ricks runs on its own channel: no "Intip yuk!" unless asked (B46 l)
+        sting = False                           # opt-in in every look (B132); ricks never had it unless asked (B46 l)
     options = {"kind": "khusus", "loop": loop, "sting": sting, "direct": direct, "story": "kisah" if kisah else "dongeng" if dongeng else "fakta", "music": motion.suggest_music(topic) if music in (None, "auto") else music}
     if voice:
         options["voiceTargets"] = voice
@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--duration", type=int, default=None, help="30, 40, 45, 60, 100 or any whole number of seconds from 15 to 180 (missing: 40; 60 for --look ricks, which is never under 45)")
     ap.add_argument("--no-loop", action="store_true")
     ap.add_argument("--no-sting", action="store_true")
-    ap.add_argument("--sting", action="store_true", help="the sting for --look ricks, where it is off by default")
+    ap.add_argument("--sting", action="store_true", help="the \"Intip yuk!\" sting, off by default (B132): the -create token sting=\"intip yuk\"")
     ap.add_argument("--direct", action="store_true", help="the hook goes straight into the topic, no 'Kenapa ...' opener (always so for ricks)")
     ap.add_argument("--dongeng", action="store_true", help="a made-up everyday story carried by one true fact (B47)")
     ap.add_argument("--kisah", action="store_true", help="a real sourced story with a twist (B49)")

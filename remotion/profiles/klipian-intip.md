@@ -16,7 +16,7 @@ Why: YouTube Studio, 37 Shorts (2026-11-09 to 12-04), "Stayed to watch" since pu
 
 1. **Shape:** dongeng (B47), also when the `-create` message has no `dongeng` token; `kisah` still wins when the message gives it.
 2. **First sentence** of the hook narration: a named person and the rule they hold, at most 10 words, with the verb of the rule ("melarang", "menyuruh", "selalu ..."). It never gives the answer, never denies a belief ("Bukan X. Ini Y."), never asks a question most viewers think they can answer. This narrows DESIGN.md B41 (3) for this profile: B41's example "Kakimu bukan tidur. Sarafnya kejepit." is the answer-first shape and is not used here; the rest of B41 holds.
-3. **The beat right after the sting** is the challenge: someone doubts or breaks the rule, in a short quoted line. No explanation sentence before the challenge has happened.
+3. **The beat right after the hook** (after the sting, when the command asks for one: the sting is off by default, DESIGN.md B132) is the challenge: someone doubts or breaks the rule, in a short quoted line. No explanation sentence before the challenge has happened.
 4. **Topic:** something the viewer does or has at home or in their own body. Not gambling or lottery, not a climate or a setting Indonesia does not have.
 
 Re-check these rules against "Stayed to watch" in YouTube Studio after the next 7 videos made with them (target: 60 % or more on average); they rest on 37 videos, of which only two were dongeng.

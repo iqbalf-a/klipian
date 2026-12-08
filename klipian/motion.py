@@ -1269,8 +1269,8 @@ def _catalog() -> dict:
     return _node.json("catalog-export.mjs")
 
 
-# the options of a video (PLAN-ALUR-V2 phase 2): what the person chooses before the brief. loop and the sting are musts of the channel: they default on,
-# and turning one off gives a warning (the channel asks for them). The voice target only chooses the text format of the narration (the voice is made
+# the options of a video (PLAN-ALUR-V2 phase 2): what the person chooses before the brief. The loop is a must of the channel: it defaults on, and
+# turning it off gives a warning. The "Intip yuk!" sting defaults OFF in every look and profile (B132, ian 2026-12-08); the person turns it on. The voice target only chooses the text format of the narration (the voice is made
 # outside klipian, by the person's own voice app); the music is the story's bed.
 VOICE_TARGETS = {"voicestudio": "VoiceStudio", "elevenlabs": "ElevenLabs", "googleai": "Google AI Studio"}
 MUSIC_TRACKS = {"sunny": "bed-sunny", "bounce": "bed-bounce", "glow": "bed-glow", "curious": "bed-curious", "circuit": "bed-circuit", "neon": "bed-neon", "pixel": "bed-pixel", "study": "bed-study", "breeze": "bed-breeze", "lullaby": "bed-lullaby", "dream": "bed-dream", "sleepy": "bed-sleepy", "rainy": "bed-rainy", "minimal": "bed-minimal", "lofi": "bed-lofi", "groove": "bed-groove", "funk": "bed-funk", "disco": "bed-disco", "picnic": "bed-picnic", "island": "bed-island", "march": "bed-march", "sparkle": "bed-sparkle", "campfire": "bed-campfire", "train": "bed-train", "waltz": "bed-waltz", "pulse": "bed-pulse", "orbit": "bed-orbit", "clockwork": "bed-clockwork", "boot": "bed-boot", "wonder": "bed-wonder", "calm": "bed-calm", "tech": "bed-tech", "none": "none"}
@@ -1327,7 +1327,7 @@ FLOW_CHOICES = {"picture": "Picture first (Claude Code builds the story and the 
 # the zip route is voice first for every look (B88): the AI writes the story and the narration, the person makes the voice, then the AI builds the picture to it;
 # only a zip project made before B88 (flow "picture") was one shot
 MAKER_CHOICES = {"claude-code": "Claude Code (in the klipian folder)", "zip": "Another AI (zip import: the AI works outside this repo)"}
-DEFAULT_OPTIONS = {"loop": True, "sting": True, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "auto", "flow": "voice", "maker": "claude-code"}
+DEFAULT_OPTIONS = {"loop": True, "sting": False, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "auto", "flow": "voice", "maker": "claude-code"}
 
 
 # the words that make a topic a technology topic (PLAN P28-R phase 4): its default bed is a technology bed, any other topic gets the cheerful one
@@ -1411,7 +1411,7 @@ def option_warnings(opts: dict, look: str | None = None) -> list[str]:
     out = []
     if not opts["loop"]:
         out.append("this channel requires the loop: the end of the video returns to the first scene. A video without the loop only with ian's approval.")
-    # the "Intip yuk!" sting is optional (B91, ian 2026-12-03): leaving it out needs no approval and no warning
+    # the "Intip yuk!" sting is opt-in (B91, B132): leaving it out needs no approval and no warning
     return out
 
 
