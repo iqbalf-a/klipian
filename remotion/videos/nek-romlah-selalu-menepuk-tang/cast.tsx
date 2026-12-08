@@ -1,19 +1,22 @@
-/* The people of "Nek Romlah menepuk tangan", drawn new for this video (B43, B89, B70): flat, two tones per part (a base and a shade), no outlines, tokens
-   only, light from the top left. Every person is built on a skeleton (B129): named joints (neck, shoulders, elbows, wrists, hips, knees, ankles), bone
-   lengths in head heights from `BODY` (src/limbs.ts), and every arm and leg solved by `limb`, so an elbow points out or back, a knee forward, no upper arm
-   crosses the chest and no limb folds into a V or stretches past its bones. Three ways of drawing:
-   - `Depan`: straight on, standing or sitting cross-legged on the floor (B127 c: the seat on the floor, the knees out, the shins crossed and joined);
+/* The people of "Nek Romlah menepuk tangan", drawn new for this video (B43, B70) in the build of B131 (ian 2026-12-09: "untuk karakter 2d gunakan seperti di
+   topik es bikin lemak"; the reference is `Folk` in videos/minum-air-es-habis-makan-bikin/index.tsx): a big round head on a small rounded body, no neck,
+   short one-stick arms with round hands, short legs with shoes, dot eyes with a glint, blush. Sizes in u (a person's unit; the head is 2u wide, 1.76u tall).
+   The hair, the clothes and the face fit the role (B131 e): the grandmother a grey konde, a kawung kebaya and a batik kain, lines by the eyes; the schoolboy
+   spiky hair, a football jersey and shorts; the little brother a bowl cut and a singlet. Flat, two tones per part, no outlines, tokens only, light from the
+   top left. Three ways of drawing:
+   - `Depan`: straight on, standing or sitting cross-legged on the floor (B127 c: the seat on the floor, the shins crossed in front);
    - `Samping`: side-on, standing or walking, the lower foot always on the floor (B127 c);
-   - `Duduk`: side-on in a chair, the hips on the seat, the thighs over it, the shins down to the floor (B127 c).
-   The people act toward each other (the latest Intip analysis): heads and eyes turn to the one they talk to, a hand taps or points. */
+   - `Duduk`: side-on in a chair, the hips on the seat, the thighs over it, the shins down (B127 c).
+   An arm is one straight stick (B131 c): 0.62u at rest; reaching for something it runs from the shoulder to it, 0.5u to 1.1u long, and only points past that.
+   The people act toward each other: heads and eyes turn to the one they talk to, a hand taps or points. */
 import React from "react";
 import { BLACK, BLUSH, COFFEE, COFFEE_LIGHT, G1, G2, G3, G4, ISO, SKIN_A, SKIN_B, WHITE } from "../../src/design/index.ts";
-import { CARTOON as BODY, back, fwd, limb, out, upperArmShown, type P } from "../../src/limbs.ts";
 import { KawungFill, TAU } from "./bits.tsx";
 
+type P = { x: number; y: number };
 export type Rupa = {
-  kind: keyof typeof BODY;
-  H: number;                                   // head height in px at s = 1
+  H: number;                                   // head height in px at s = 1 (1.76u)
+  wf: number;                                  // the body's width factor (B131 a)
   hair: "konde" | "jabrik" | "batok";
   hairC: [string, string];
   top: "kebaya" | "jersey" | "singlet";
@@ -21,94 +24,50 @@ export type Rupa = {
   bottom: "kain" | "celana";
   bottomC: [string, string];
   foot: [string, string];
-  old?: boolean;                               // wrinkles by the eyes and the mouth, a slower breath
+  old?: boolean;                               // lines by the eyes and the mouth, a slower breath
   dusty?: number;                              // dust specks on the clothes and hair after the field (0..1)
 };
 /** Nek Romlah: grey hair parted in the middle and wound into a konde with a wooden pin, a brown kawung-batik kebaya with a brass brooch, a dark batik kain to
- *  the ankles, flat slippers; wrinkles by the eyes and the mouth. */
-export const ROMLAH: Rupa = { kind: "adult", H: 128, hair: "konde", hairC: [G3, G2], top: "kebaya", topC: [COFFEE_LIGHT, COFFEE], bottom: "kain", bottomC: [COFFEE, G1], foot: [G2, G1], old: true };
+ *  the ankles, flat slippers; lines by the eyes and the mouth. */
+export const ROMLAH: Rupa = { H: 211, wf: 1.1, hair: "konde", hairC: [G3, G2], top: "kebaya", topC: [COFFEE_LIGHT, COFFEE], bottom: "kain", bottomC: [COFFEE, G1], foot: [G2, G1], old: true };
 /** Bima, kelas tiga: short spiky black hair, a green football jersey with a white collar and a white side stripe, navy shorts, blue flip-flops. */
-export const BIMA: Rupa = { kind: "child", H: 130, hair: "jabrik", hairC: [BLACK, G1], top: "jersey", topC: [ISO.grass[0], ISO.grass[1]], bottom: "celana", bottomC: [ISO.water[2], G1], foot: [ISO.water[0], ISO.water[1]] };
+export const BIMA: Rupa = { H: 176, wf: 1, hair: "jabrik", hairC: [BLACK, G1], top: "jersey", topC: [ISO.grass[0], ISO.grass[1]], bottom: "celana", bottomC: [ISO.water[2], G1], foot: [ISO.water[0], ISO.water[1]] };
 /** Bima's little brother, about four: a brown bowl cut, a white singlet, soft red shorts, barefoot. */
-export const ADIK: Rupa = { kind: "small", H: 120, hair: "batok", hairC: [COFFEE, G1], top: "singlet", topC: [WHITE, G4], bottom: "celana", bottomC: [ISO.organ[0], ISO.organ[1]], foot: [SKIN_A, SKIN_B] };
+export const ADIK: Rupa = { H: 141, wf: 0.9, hair: "batok", hairC: [COFFEE, G1], top: "singlet", topC: [WHITE, G4], bottom: "celana", bottomC: [ISO.organ[0], ISO.organ[1]], foot: [SKIN_A, SKIN_B] };
 
 export type Hand = P;
 export type Mulut = "senyum" | "datar" | "o" | "bicara" | "cemberut" | "tawa" | "ngorok";
 export type Wajah = { mulut?: Mulut; buka?: number; alis?: number; mata?: "buka" | "pejam" | "kaget" | "senang" | "sipit"; lirik?: number; tilt?: number; merah?: number };
 
 const blinkAt = (amb: number, seed: number, rate: number) => (amb * 60 * rate + seed * 0.37) % 1 < 0.03;
+/** The person's unit u (B131): the head is 1.76u tall. */
+const unit = (o: Rupa) => o.H / 1.76;
+/** A rounded rectangle as a path (for the kawung fill, which clips to a path). */
+const rr = (x: number, y: number, w: number, h: number, r: number) =>
+  `M ${x + r} ${y} L ${x + w - r} ${y} Q ${x + w} ${y} ${x + w} ${y + r} L ${x + w} ${y + h - r} Q ${x + w} ${y + h} ${x + w - r} ${y + h} L ${x + r} ${y + h} Q ${x} ${y + h} ${x} ${y + h - r} L ${x} ${y + r} Q ${x} ${y} ${x + r} ${y} Z`;
+const sleeveOf = (o: Rupa) => (o.top === "kebaya" ? "long" : o.top === "jersey" ? "short" : "none");
 
-/** One bone of an arm or a leg: a tapered capsule from a (width wa) to b (width wb), round at both joints, so a limb narrows from the shoulder to the
- *  wrist and from the hip to the ankle (no tube of one width). */
-const Ruas: React.FC<{ a: P; b: P; wa: number; wb: number; fill: string }> = ({ a, b, wa, wb, fill }) => {
-  const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+/** One arm (B131 c): a straight stick from the shoulder `sh` toward `t`, as long as the reach (0.5u to 1.1u), the sleeve over it (a kebaya to the wrist, a
+ *  jersey to the elbow, a singlet none) and a round hand. `far` is the arm behind the body, a shade darker; `over` an arm in front of the face, in the
+ *  darker skin tone with a light knuckle so the hand reads on the face. */
+const Tangan: React.FC<{ sh: P; t: P; u: number; sleeve: "long" | "short" | "none"; cloth: string; far?: boolean; over?: boolean }> = ({ sh, t, u, sleeve, cloth, far, over }) => {
+  const dx = t.x - sh.x, dy = t.y - sh.y, d = Math.hypot(dx, dy) || 1, len = Math.min(1.1 * u, Math.max(0.5 * u, d));
+  const h = { x: sh.x + (dx / d) * len, y: sh.y + (dy / d) * len }, m = { x: sh.x + (dx / d) * 0.42 * u, y: sh.y + (dy / d) * 0.42 * u };
+  const skin = far || over ? SKIN_B : SKIN_A;
   return (
-    <g fill={fill}>
-      <path d={`M ${a.x + (nx * wa) / 2} ${a.y + (ny * wa) / 2} L ${b.x + (nx * wb) / 2} ${b.y + (ny * wb) / 2} L ${b.x - (nx * wb) / 2} ${b.y - (ny * wb) / 2} L ${a.x - (nx * wa) / 2} ${a.y - (ny * wa) / 2} Z`} />
-      <circle cx={a.x} cy={a.y} r={wa / 2} /><circle cx={b.x} cy={b.y} r={wb / 2} />
+    <g strokeLinecap="round">
+      <line x1={sh.x} y1={sh.y} x2={h.x} y2={h.y} stroke={sleeve === "long" ? cloth : skin} strokeWidth={0.28 * u} />
+      {sleeve === "short" && <line x1={sh.x} y1={sh.y} x2={m.x} y2={m.y} stroke={cloth} strokeWidth={0.34 * u} />}
+      <circle cx={h.x} cy={h.y} r={0.17 * u} fill={skin} />
+      {over ? <circle cx={h.x - 0.05 * u} cy={h.y - 0.05 * u} r={0.08 * u} fill={SKIN_A} opacity={0.8} /> : !far && <circle cx={h.x + 0.05 * u} cy={h.y + 0.05 * u} r={0.1 * u} fill={SKIN_B} opacity={0.35} />}
     </g>
   );
 };
 
-/** A cartoon "hose" limb (ian 2026-12-08, the Kok Bisa? look): one smooth curve of one width from a through the joint j to b (it passes the joint at its
- *  middle, so the bend keeps B129's side), round ends; `t0`..`t1` draws only that part (a sleeve, the shorts). */
-const Selang: React.FC<{ a: P; j: P; b: P; w: number; fill: string; t0?: number; t1?: number }> = ({ a, j, b, w, fill, t0 = 0, t1 = 1 }) => {
-  const c = { x: 2 * j.x - (a.x + b.x) / 2, y: 2 * j.y - (a.y + b.y) / 2 };
-  const at = (t: number) => ({ x: (1 - t) ** 2 * a.x + 2 * (1 - t) * t * c.x + t * t * b.x, y: (1 - t) ** 2 * a.y + 2 * (1 - t) * t * c.y + t * t * b.y });
-  const p0 = at(t0), p1 = at(t1), k = { x: (1 - t0) * (1 - t1) * a.x + ((1 - t0) * t1 + t0 * (1 - t1)) * c.x + t0 * t1 * b.x, y: (1 - t0) * (1 - t1) * a.y + ((1 - t0) * t1 + t0 * (1 - t1)) * c.y + t0 * t1 * b.y };
-  return <path d={`M ${p0.x} ${p0.y} Q ${k.x} ${k.y} ${p1.x} ${p1.y}`} fill="none" stroke={fill} strokeWidth={w} strokeLinecap="round" />;
-};
-/** The control point of a hose limb, for a hand or a foot that follows the curve's last direction. */
-const ujung = (a: P, j: P, b: P): P => ({ x: 2 * j.x - (a.x + b.x) / 2, y: 2 * j.y - (a.y + b.y) / 2 });
-
-/** A hand at the wrist h, pointing the way the forearm (elbow e to h) points (B56): the palm, the thumb out of its inner side, four fingers of different
- *  lengths (the middle longest) split by fine creases; `kepal` folds the fingers into a fist with three knuckle creases and the thumb across the front.
- *  `inner` 1 puts the thumb on the +y side of the forearm's direction. */
-const Telapak: React.FC<{ e: P; h: P; len: number; skin: [string, string]; inner: 1 | -1; kepal: boolean }> = ({ e, h, len, skin, inner, kepal }) => {
-  const ang = (Math.atan2(h.y - e.y, h.x - e.x) * 180) / Math.PI, pw = len * 0.52, pl = len * 0.5, fw = pw / 4;
-  return (
-    <g transform={`translate(${h.x} ${h.y}) rotate(${ang})`}>
-      <rect x={-len * 0.04} y={-pw / 2} width={pl} height={pw} rx={pw * 0.38} fill={skin[0]} />
-      <rect x={-len * 0.04} y={inner > 0 ? pw * 0.08 : -pw / 2} width={pl} height={pw * 0.42} rx={pw * 0.2} fill={skin[1]} opacity={0.45} />
-      {kepal ? (
-        <g>
-          <rect x={pl * 0.72} y={-pw * 0.52} width={len * 0.3} height={pw * 1.04} rx={pw * 0.3} fill={skin[0]} />
-          {[1, 2, 3].map((i) => <rect key={i} x={pl * 0.78} y={-pw * 0.52 + i * fw * 1.04 - 1} width={len * 0.22} height={2.2} rx={1.1} fill={skin[1]} />)}
-          <rect x={pl * 0.25} y={inner * pw * 0.2 - fw * 0.5} width={len * 0.5} height={fw * 1.05} rx={fw * 0.5} fill={skin[0]} />
-          <rect x={pl * 0.25} y={inner * pw * 0.2 - fw * 0.5 + (inner > 0 ? fw * 0.6 : 0)} width={len * 0.5} height={fw * 0.4} rx={fw * 0.2} fill={skin[1]} opacity={0.5} />
-        </g>
-      ) : (
-        <g>
-          {[0, 1, 2, 3].map((i) => {
-            const y = -pw / 2 + (i + 0.5) * fw * 1.0 * (inner > 0 ? 1 : 1), k = inner > 0 ? 3 - i : i;          // k 0 = the index finger, next to the thumb
-            const fl = len * [0.42, 0.47, 0.44, 0.34][k];
-            return <rect key={i} x={pl * 0.8} y={y - fw * 0.46} width={fl} height={fw * 0.92} rx={fw * 0.46} fill={skin[0]} />;
-          })}
-          {[1, 2, 3].map((i) => <rect key={`c${i}`} x={pl * 0.82} y={-pw / 2 + i * fw - 1} width={len * 0.3} height={2} rx={1} fill={skin[1]} opacity={0.8} />)}
-          <rect x={pl * 0.6} y={-pw * 0.42} width={2.2} height={pw * 0.84} rx={1.1} fill={skin[1]} opacity={0.6} />
-        </g>
-      )}
-      <g transform={`rotate(${inner * 38} ${pl * 0.1} ${inner * pw * 0.42})`}>
-        <rect x={pl * 0.1} y={inner * pw * 0.42 - fw * 0.55} width={len * (kepal ? 0.3 : 0.4)} height={fw * 1.1} rx={fw * 0.55} fill={skin[0]} />
-      </g>
-    </g>
-  );
-};
-
-/** One arm: the upper arm (a sleeve over it when the top has one), the forearm and the hand; tapered bones, the elbow a round joint; `sleeve` is "short",
- *  "long" or "none". A hand raised to the face makes a fist. */
-const Lengan: React.FC<{ sh: P; t: P; l1: number; l2: number; hand: number; toward: P; w: number; sleeve: "short" | "long" | "none"; cloth: string; skin: [string, string]; inner: 1 | -1; far?: boolean; kepal?: boolean }> = ({ sh, t, l1, l2, hand, toward, w, sleeve, cloth, skin, inner, far, kepal }) => {
-  const { joint: e, end: h } = limb(sh, t, l1, l2, toward);
-  const sk: [string, string] = far ? [skin[1], skin[1]] : skin;
-  return (
-    <g>
-      <Selang a={sh} j={e} b={h} w={w} fill={sleeve === "long" ? cloth : sk[0]} />
-      {sleeve === "short" && <Selang a={sh} j={e} b={h} t1={0.3} w={w * 1.45} fill={cloth} />}
-      {sleeve === "long" && <Selang a={sh} j={e} b={h} t0={0.92} w={w * 0.9} fill={sk[0]} />}
-      <Telapak e={ujung(sh, e, h)} h={h} len={hand} skin={sk} inner={inner} kepal={kepal ?? false} />
-    </g>
-  );
-};
+/** A shoe or a bare foot standing at (x, 0) seen from the front, or side-on pointing +x (`side`). */
+const Kaki: React.FC<{ x: number; y: number; u: number; c: string; side?: boolean }> = ({ x, y, u, c, side }) =>
+  side ? <rect x={x - 0.14 * u} y={y - 0.22 * u} width={0.5 * u} height={0.22 * u} rx={0.11 * u} fill={c} />
+    : <rect x={x - 0.24 * u} y={y - 0.24 * u} width={0.48 * u} height={0.24 * u} rx={0.11 * u} fill={c} />;
 
 /** The eyes of one side (front or side view), centre at (0, 0), r the eye's half height. `merah` turns them sore: a white with red veins, swollen pink lids,
  *  a tear. */
@@ -196,22 +155,21 @@ export const KepalaSamping: React.FC<{ o: Rupa; f: Wajah; blink: boolean }> = ({
   );
 };
 
-/** The torso seen straight on, from the shoulder line shY to the hip line hipY; the top's own shape (kebaya: fitted, a hem below the hips and a brooch;
- *  jersey: a collar and a side stripe; singlet: two straps over bare shoulders). */
-const BadanDepan: React.FC<{ o: Rupa; shX: number; shY: number; hipY: number; id: string }> = ({ o, shX, shY, hipY, id }) => {
-  const H = o.H, hem = o.top === "kebaya" ? 0.3 * H : 0.08 * H, hx = o.top === "kebaya" ? shX * 0.95 : shX * 0.86;
-  const d = `M ${-shX - 0.1 * H} ${shY + 0.3 * H} Q ${-shX - 0.1 * H} ${shY} ${-shX + 0.28 * H} ${shY} L ${shX - 0.28 * H} ${shY} Q ${shX + 0.1 * H} ${shY} ${shX + 0.1 * H} ${shY + 0.3 * H} L ${hx} ${hipY + hem} L ${-hx} ${hipY + hem} Z`;
+/** The body seen straight on (B131 a): a rounded block from the shoulder line `top` to the hip, 2·bw wide, with the top's own details (kebaya: kawung batik,
+ *  a V of the neckline, a brass brooch, the hem below the hips; jersey: a white collar and a side stripe; singlet: two straps over the skin). */
+const BadanDepan: React.FC<{ o: Rupa; u: number; bw: number; top: number; hip: number; id: string }> = ({ o, u, bw, top, hip, id }) => {
+  const bottom = hip + (o.top === "kebaya" ? 0.3 : 0.1) * u, d = rr(-bw, top, 2 * bw, bottom - top, 0.34 * u);
   return (
     <g>
-      {o.top === "kebaya" ? <KawungFill id={id} d={d} base={o.topC[0]} mark={o.topC[1]} x0={-shX - 40} y0={shY - 20} w={shX * 2 + 80} h={hipY + hem - shY + 40} size={H * 0.42} /> : <path d={d} fill={o.top === "singlet" ? SKIN_A : o.topC[0]} />}
-      {o.top === "singlet" && <path d={`M ${-shX * 0.62} ${shY + 0.02 * H} L ${-shX * 0.42} ${shY} Q 0 ${shY + 0.55 * H} ${shX * 0.42} ${shY} L ${shX * 0.62} ${shY + 0.02 * H} L ${hx} ${hipY + hem} L ${-hx} ${hipY + hem} Z`} fill={o.topC[0]} />}
-      <path d={`M ${shX * 0.45} ${shY} Q ${shX + 0.1 * H} ${shY} ${shX + 0.1 * H} ${shY + 0.3 * H} L ${hx} ${hipY + hem} L ${hx * 0.55} ${hipY + hem} Z`} fill={o.top === "singlet" ? G4 : o.topC[1]} opacity={o.top === "kebaya" ? 0.45 : 1} />
-      {o.top === "jersey" && <><path d={`M ${-0.32 * H} ${shY} L 0 ${shY + 0.4 * H} L ${0.32 * H} ${shY} L ${0.2 * H} ${shY - 0.04 * H} L 0 ${shY + 0.22 * H} L ${-0.2 * H} ${shY - 0.04 * H} Z`} fill={WHITE} />
-        <rect x={-shX * 0.86} y={shY + 0.55 * H} width={0.14 * H} height={hipY - shY - 0.45 * H} fill={WHITE} opacity={0.9} /></>}
-      {o.top === "kebaya" && <><path d={`M ${-0.26 * H} ${shY} L 0 ${shY + 0.75 * H} L ${0.26 * H} ${shY}`} fill="none" stroke={o.topC[1]} strokeWidth={0.07 * H} />
-        <circle cx={0} cy={shY + 0.82 * H} r={0.1 * H} fill={ISO.brass[1]} /><circle cx={-0.03 * H} cy={shY + 0.79 * H} r={0.04 * H} fill={ISO.brass[0]} />
-        {Array.from({ length: 9 }, (_, i) => <circle key={i} cx={-hx + (i * 2 * hx) / 8} cy={hipY + hem} r={0.06 * H} fill={o.topC[1]} />)}</>}
-      {(o.dusty ?? 0) > 0 && Array.from({ length: 10 }, (_, i) => <circle key={i} cx={-shX * 0.7 + (i * shX * 1.4) / 9} cy={shY + 0.4 * H + ((i * 37) % 5) * 0.25 * H} r={0.05 * H} fill={ISO.sand[1]} opacity={o.dusty} />)}
+      {o.top === "kebaya" ? <KawungFill id={id} d={d} base={o.topC[0]} mark={o.topC[1]} x0={-bw - 20} y0={top - 20} w={2 * bw + 40} h={bottom - top + 40} size={0.5 * u} />
+        : <path d={d} fill={o.top === "singlet" ? SKIN_A : o.topC[0]} />}
+      {o.top === "singlet" && <path d={`M ${-bw * 0.62} ${top + 0.02 * u} L ${-bw * 0.4} ${top} Q 0 ${top + 0.55 * u} ${bw * 0.4} ${top} L ${bw * 0.62} ${top + 0.02 * u} L ${bw * 0.86} ${top + 0.3 * u} L ${bw} ${bottom - 0.3 * u} Q ${bw} ${bottom} ${bw - 0.3 * u} ${bottom} L ${-bw + 0.3 * u} ${bottom} Q ${-bw} ${bottom} ${-bw} ${bottom - 0.3 * u} L ${-bw * 0.86} ${top + 0.3 * u} Z`} fill={o.topC[0]} />}
+      <rect x={0.1 * bw} y={top} width={0.9 * bw} height={bottom - top} rx={0.3 * u} fill={o.top === "singlet" ? G4 : o.topC[1]} opacity={0.3} />
+      {o.top === "jersey" && <><path d={`M ${-0.3 * u} ${top} L 0 ${top + 0.32 * u} L ${0.3 * u} ${top} L ${0.18 * u} ${top} L 0 ${top + 0.17 * u} L ${-0.18 * u} ${top} Z`} fill={WHITE} />
+        <rect x={-bw + 0.08 * u} y={top + 0.35 * u} width={0.1 * u} height={hip - top - 0.4 * u} rx={0.05 * u} fill={WHITE} opacity={0.9} /></>}
+      {o.top === "kebaya" && <><path d={`M ${-0.24 * u} ${top} L 0 ${top + 0.5 * u} L ${0.24 * u} ${top}`} fill="none" stroke={o.topC[1]} strokeWidth={0.07 * u} />
+        <circle cx={0} cy={top + 0.56 * u} r={0.09 * u} fill={ISO.brass[1]} /><circle cx={-0.025 * u} cy={top + 0.535 * u} r={0.035 * u} fill={ISO.brass[0]} /></>}
+      {(o.dusty ?? 0) > 0 && Array.from({ length: 9 }, (_, i) => <circle key={i} cx={-bw * 0.7 + (i * bw * 1.4) / 8} cy={top + 0.25 * u + ((i * 37) % 5) * 0.14 * u} r={0.045 * u} fill={ISO.sand[1]} opacity={o.dusty} />)}
     </g>
   );
 };
@@ -219,83 +177,66 @@ const BadanDepan: React.FC<{ o: Rupa; shX: number; shY: number; hipY: number; id
 /** A person straight on, standing (feet at (x, y)) or `bersila` (the seat on the floor at (x, y)). `kiri`/`kanan` are the hand targets of the arm on the
  *  viewer's left and right (world px); without them the arms hang at the sides. `turn` moves the head toward someone (px), `lean` tips the body. */
 export const Depan: React.FC<{ o: Rupa; x: number; y: number; s?: number; f?: Wajah; kiri?: Hand; kanan?: Hand; amb: number; seed?: number; bersila?: boolean; lean?: number; turn?: number; id: string }> = ({ o, x, y, s = 1, f = {}, kiri, kanan, amb, seed = 0, bersila, lean = 0, turn = 0, id }) => {
-  const B = BODY[o.kind], H = o.H, foot = 0.14 * H;
-  const breath = Math.sin(amb * TAU * (o.old ? 11 : 15) + seed) * 0.025 * H;
-  const hipY = bersila ? -0.32 * H : -(B.thigh + B.shin) * H * 0.98 - foot;
-  const shY = hipY - B.torso * H + breath, shX = B.shoulders * H * 0.5 * 0.9, hipX = B.hips * H * 0.5 * 0.5;
-  const headY = shY - 0.42 * H;                                  // no neck: the head sits on the shoulders (cartoon)
+  const u = unit(o), bw = 0.62 * u * o.wf, sw = 0.52 * u * o.wf;
+  const breath = Math.sin(amb * TAU * (o.old ? 11 : 15) + seed) * 0.02 * u;
+  const hip = bersila ? -0.3 * u : -0.62 * u, top = hip - 0.95 * u + breath, hy = top - 0.8 * u;
   const local = (p: Hand) => ({ x: (p.x - x) / s, y: (p.y - y) / s });
-  const L = { x: -shX, y: shY + 0.14 * H }, R = { x: shX, y: shY + 0.14 * H };
-  const reachLen = (B.upperArm + B.foreArm) * H;
-  const tL = kiri ? local(kiri) : { x: -shX - 0.22 * H, y: L.y + reachLen * 0.95 }, tR = kanan ? local(kanan) : { x: shX + 0.22 * H, y: R.y + reachLen * 0.95 };
-  const sleeve = o.top === "kebaya" ? "long" : o.top === "jersey" ? "short" : "none";
-  // a hand raised to the face: the upper arm points at the camera and draws shorter (B129 b)
-  const arm = (sh: P, t: P, side: -1 | 1) => <Lengan sh={sh} t={t} l1={B.upperArm * H * upperArmShown(sh.y, t.y, H)} l2={B.foreArm * H} hand={B.hand * H} toward={out(sh, side)} w={0.14 * H} sleeve={sleeve} cloth={side < 0 ? o.topC[0] : o.topC[1]} skin={[SKIN_A, SKIN_B]} inner={side < 0 ? 1 : -1} kepal={upperArmShown(sh.y, t.y, H) < 0.8} />;
+  const shL = { x: -sw, y: top + 0.28 * u }, shR = { x: sw, y: top + 0.28 * u };
+  const hang = (sh: P, ang: number): P => ({ x: sh.x + 0.62 * u * Math.cos((ang * Math.PI) / 180), y: sh.y + 0.62 * u * Math.sin((ang * Math.PI) / 180) });
+  const tL = kiri ? local(kiri) : hang(shL, 112), tR = kanan ? local(kanan) : hang(shR, 68);
   const blink = blinkAt(amb, seed, o.old ? 0.21 : 0.27);
-  // legs: standing straight down from the hip joints; bersila: thighs out to the knees, shins crossed in front, the feet tucked at the other knee
+  const arm = (sh: P, t: P, side: -1 | 1, over = false) => <Tangan key={side} sh={sh} t={t} u={u} sleeve={sleeveOf(o)} cloth={side < 0 ? o.topC[0] : o.topC[1]} over={over} />;
+  // a hand raised above the shoulders is drawn over the head (it rubs the eye, covers the mouth), the others over the body
+  const atFace = (t: P) => t.y < top + 0.28 * u;
   const legs = bersila ? (
     <g>
-      {[-1, 1].map((sd) => {
-        const hip = { x: sd * hipX, y: hipY }, knee = { x: sd * B.thigh * H * 0.95, y: -0.2 * H }, ft = { x: -sd * B.shin * H * 0.35, y: -0.12 * H };
-        return (
-          <g key={sd}>
-            <Selang a={hip} j={knee} b={ft} w={0.17 * H} fill={sd < 0 ? SKIN_A : SKIN_B} />
-            <Selang a={hip} j={knee} b={ft} t1={0.5} w={0.28 * H} fill={o.bottomC[0]} />
-            {sd > 0 && <g opacity={0.18}><Selang a={hip} j={knee} b={ft} t1={0.5} w={0.28 * H} fill={G1} /></g>}
-            <ellipse cx={ft.x} cy={ft.y + 0.04 * H} rx={0.24 * H} ry={0.13 * H} fill={sd < 0 ? o.foot[0] : o.foot[1]} />
-          </g>
-        );
-      })}
+      {/* the shins crossed in front, the feet at the ends, the shorts over the thighs */}
+      {[-1, 1].map((sd) => <rect key={sd} x={-0.62 * u} y={-0.2 * u} width={1.24 * u} height={0.3 * u} rx={0.15 * u} fill={sd < 0 ? SKIN_A : SKIN_B} transform={`rotate(${sd * 8} 0 ${-0.05 * u})`} />)}
+      {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.7 * u} cy={-0.06 * u} rx={0.2 * u} ry={0.13 * u} fill={sd < 0 ? o.foot[0] : o.foot[1]} />)}
+      <path d={rr(-bw * 1.15, hip - 0.12 * u, 2.3 * bw, 0.34 * u, 0.17 * u)} fill={o.bottomC[0]} />
+      <path d={rr(0.1 * bw, hip - 0.12 * u, 1.05 * bw, 0.34 * u, 0.17 * u)} fill={G1} opacity={0.18} />
     </g>
   ) : (
     <g>
-      {[-1, 1].map((sd) => {
-        const hx = sd * hipX, fx = sd * (hipX + 0.06 * H);
-        return (
-          <g key={sd}>
-            {o.bottom === "celana" && <Ruas a={{ x: hx, y: hipY }} b={{ x: fx, y: -foot }} wa={0.17 * H} wb={0.17 * H} fill={sd < 0 ? SKIN_A : SKIN_B} />}
-            <path d={`M ${fx - 0.22 * H} ${0} Q ${fx - 0.24 * H} ${-foot} ${fx} ${-foot - 0.02 * H} Q ${fx + 0.24 * H} ${-foot} ${fx + 0.22 * H} 0 Z`} fill={sd < 0 ? o.foot[0] : o.foot[1]} />
-          </g>
-        );
-      })}
-      {o.bottom === "kain" && <KawungFill id={`${id}-kain`} d={`M ${-hipX - 0.42 * H} ${hipY - 0.3 * H} L ${hipX + 0.42 * H} ${hipY - 0.3 * H} L ${hipX + 0.3 * H} ${-foot} L ${-hipX - 0.3 * H} ${-foot} Z`} base={o.bottomC[0]} mark={COFFEE_LIGHT} x0={-H} y0={hipY - 0.4 * H} w={2 * H} h={-hipY + 0.4 * H} size={H * 0.38} />}
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          {o.bottom === "celana" && <rect x={sd * 0.3 * u - 0.17 * u} y={hip} width={0.34 * u} height={-hip - 0.2 * u} rx={0.12 * u} fill={sd < 0 ? SKIN_A : SKIN_B} />}
+          <Kaki x={sd * 0.3 * u} y={0} u={u} c={sd < 0 ? o.foot[0] : o.foot[1]} />
+        </g>
+      ))}
+      {o.bottom === "celana" && <><path d={`M ${-bw * 0.95} ${hip - 0.2 * u} L ${bw * 0.95} ${hip - 0.2 * u} L ${bw * 0.95} ${hip + 0.2 * u} L ${0.04 * u} ${hip + 0.2 * u} L 0 ${hip + 0.06 * u} L ${-0.04 * u} ${hip + 0.2 * u} L ${-bw * 0.95} ${hip + 0.2 * u} Z`} fill={o.bottomC[0]} />
+        <path d={`M ${0.1 * bw} ${hip - 0.2 * u} L ${bw * 0.95} ${hip - 0.2 * u} L ${bw * 0.95} ${hip + 0.2 * u} L ${0.04 * u} ${hip + 0.2 * u} Z`} fill={G1} opacity={0.18} /></>}
+      {o.bottom === "kain" && <KawungFill id={`${id}-kain`} d={`M ${-bw * 0.95} ${hip - 0.1 * u} L ${bw * 0.95} ${hip - 0.1 * u} L ${bw * 0.85} ${-0.2 * u} L ${-bw * 0.85} ${-0.2 * u} Z`} base={o.bottomC[0]} mark={COFFEE_LIGHT} x0={-bw - 10} y0={hip - 0.2 * u} w={2 * bw + 20} h={-hip + 0.2 * u} size={0.45 * u} />}
     </g>
   );
+  const arms: [P, P, -1 | 1][] = [[shL, tL, -1], [shR, tR, 1]];
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx={0} cy={2} rx={(bersila ? 1.6 : 0.9) * H} ry={0.14 * H} fill={BLACK} opacity={0.12} />
-      <g transform={`rotate(${lean} 0 ${hipY})`}>
+      <ellipse cx={0} cy={2} rx={(bersila ? 1.5 : 1.0) * u} ry={0.16 * u} fill={BLACK} opacity={0.14} />
+      <g transform={`rotate(${lean} 0 ${hip})`}>
         {legs}
-        {/* the shorts: one piece from the waist (as wide as the shirt's hem) to two leg openings above the knees, a notch at the crotch; on the floor a seat
-            between the thighs. The shirt's hem lies over the waist. */}
-        {o.bottom === "celana" && !bersila && <g>
-          <path d={`M ${-shX * 0.86} ${hipY - 0.16 * H} L ${shX * 0.86} ${hipY - 0.16 * H} L ${shX * 0.92} ${hipY + 0.36 * H} L ${0.05 * H} ${hipY + 0.36 * H} L 0 ${hipY + 0.14 * H} L ${-0.05 * H} ${hipY + 0.36 * H} L ${-shX * 0.92} ${hipY + 0.36 * H} Z`} fill={o.bottomC[0]} />
-          <path d={`M ${shX * 0.3} ${hipY - 0.16 * H} L ${shX * 0.86} ${hipY - 0.16 * H} L ${shX * 0.92} ${hipY + 0.36 * H} L ${0.05 * H} ${hipY + 0.36 * H} L ${0.03 * H} ${hipY + 0.2 * H} Z`} fill={G1} opacity={0.18} />
-        </g>}
-        {o.bottom === "celana" && bersila && <ellipse cx={0} cy={hipY + 0.02 * H} rx={shX * 0.9} ry={0.2 * H} fill={o.bottomC[0]} />}
-        <BadanDepan o={o} shX={shX} shY={shY} hipY={hipY} id={`${id}-badan`} />
-
-        <rect x={-0.17 * H} y={shY - 0.3 * H} width={0.34 * H} height={0.36 * H} rx={0.1 * H} fill={SKIN_B} />
-        {arm(L, tL, -1)}
-        {arm(R, tR, 1)}
-        <g transform={`translate(${turn} ${headY}) rotate(${(f.tilt ?? 0) - lean * 0.4})`}><KepalaDepan o={o} f={f} blink={blink} /></g>
+        <BadanDepan o={o} u={u} bw={bw} top={top} hip={hip} id={`${id}-badan`} />
+        {arms.filter(([, t]) => !atFace(t)).map(([sh, t, sd]) => arm(sh, t, sd))}
+        <g transform={`translate(${turn} ${hy}) rotate(${(f.tilt ?? 0) - lean * 0.4})`}><KepalaDepan o={o} f={f} blink={blink} /></g>
+        {arms.filter(([, t]) => atFace(t)).map(([sh, t, sd]) => arm(sh, t, sd, true))}
       </g>
     </g>
   );
 };
 
-/** The torso seen side-on facing +x, from the hip (0, hipY) to the shoulder line shY: a rounded body, deeper at the chest, the top's own details. */
-const BadanSamping: React.FC<{ o: Rupa; shY: number; hipY: number; id: string }> = ({ o, shY, hipY, id }) => {
-  const H = o.H, fr = (o.kind === "adult" ? 0.4 : 0.34) * H, bk = (o.kind === "adult" ? 0.38 : 0.32) * H, hem = o.top === "kebaya" ? 0.3 * H : 0.08 * H;
-  const d = `M ${-bk} ${hipY + hem} L ${-bk * 1.05} ${shY + 0.4 * H} Q ${-bk} ${shY} ${-0.05 * H} ${shY} Q ${fr} ${shY} ${fr * 1.05} ${shY + 0.45 * H} L ${fr * 0.95} ${hipY + hem} Z`;
+/** The body seen side-on facing +x (B131 a): the same rounded block, narrower, the shade on the back. */
+const BadanSamping: React.FC<{ o: Rupa; u: number; top: number; hip: number; id: string }> = ({ o, u, top, hip, id }) => {
+  const bw = 0.46 * u * o.wf, bottom = hip + (o.top === "kebaya" ? 0.3 : 0.1) * u, d = rr(-bw, top, 2 * bw, bottom - top, 0.3 * u);
   return (
     <g>
-      {o.top === "kebaya" ? <KawungFill id={id} d={d} base={o.topC[0]} mark={o.topC[1]} x0={-bk - 20} y0={shY - 20} w={bk + fr + 40} h={hipY + hem - shY + 40} size={H * 0.42} /> : <path d={d} fill={o.top === "singlet" ? o.topC[0] : o.topC[0]} />}
-      <path d={`M ${-bk} ${hipY + hem} L ${-bk * 1.05} ${shY + 0.4 * H} Q ${-bk} ${shY} ${-0.25 * H} ${shY + 0.02 * H} L ${-0.3 * H} ${hipY + hem} Z`} fill={o.topC[1]} opacity={o.top === "kebaya" ? 0.45 : 1} />
-      {o.top === "jersey" && <><path d={`M ${-0.12 * H} ${shY - 0.02 * H} Q ${0.2 * H} ${shY + 0.1 * H} ${0.36 * H} ${shY + 0.02 * H} L ${0.3 * H} ${shY + 0.14 * H} Q ${0.1 * H} ${shY + 0.2 * H} ${-0.1 * H} ${shY + 0.1 * H} Z`} fill={WHITE} />
-        <rect x={-0.06 * H} y={shY + 0.5 * H} width={0.12 * H} height={hipY - shY - 0.4 * H} fill={WHITE} opacity={0.9} /></>}
-      {o.top === "kebaya" && <circle cx={fr * 0.85} cy={shY + 0.75 * H} r={0.09 * H} fill={ISO.brass[1]} />}
-      {(o.dusty ?? 0) > 0 && Array.from({ length: 7 }, (_, i) => <circle key={i} cx={-bk * 0.7 + i * (fr + bk) * 0.12} cy={shY + 0.4 * H + ((i * 29) % 5) * 0.25 * H} r={0.05 * H} fill={ISO.sand[1]} opacity={o.dusty} />)}
+      {o.top === "kebaya" ? <KawungFill id={id} d={d} base={o.topC[0]} mark={o.topC[1]} x0={-bw - 20} y0={top - 20} w={2 * bw + 40} h={bottom - top + 40} size={0.5 * u} />
+        : <path d={d} fill={o.top === "singlet" ? SKIN_A : o.topC[0]} />}
+      {o.top === "singlet" && <path d={rr(-bw, top + 0.25 * u, 2 * bw, bottom - top - 0.25 * u, 0.28 * u)} fill={o.topC[0]} />}
+      <path d={rr(-bw, top, 0.8 * bw, bottom - top, 0.28 * u)} fill={o.top === "singlet" ? G4 : o.topC[1]} opacity={0.35} />
+      {o.top === "jersey" && <><path d={`M ${0.02 * u} ${top} Q ${0.25 * u} ${top + 0.14 * u} ${bw} ${top + 0.06 * u} L ${bw} ${top + 0.16 * u} Q ${0.25 * u} ${top + 0.24 * u} ${0.02 * u} ${top + 0.1 * u} Z`} fill={WHITE} />
+        <rect x={-0.05 * u} y={top + 0.32 * u} width={0.1 * u} height={hip - top - 0.36 * u} rx={0.05 * u} fill={WHITE} opacity={0.9} /></>}
+      {o.top === "kebaya" && <circle cx={bw * 0.7} cy={top + 0.56 * u} r={0.08 * u} fill={ISO.brass[1]} />}
+      {(o.dusty ?? 0) > 0 && Array.from({ length: 7 }, (_, i) => <circle key={i} cx={-bw * 0.7 + (i * bw * 1.4) / 6} cy={top + 0.25 * u + ((i * 29) % 5) * 0.14 * u} r={0.045 * u} fill={ISO.sand[1]} opacity={o.dusty} />)}
     </g>
   );
 };
@@ -303,106 +244,91 @@ const BadanSamping: React.FC<{ o: Rupa; shY: number; hipY: number; id: string }>
 /** A person standing or walking side-on, facing d (1 right, -1 left), feet at (x, y). `walk` is the distance walked (px) for the gait, `moving` 0..1 how much
  *  they walk; `dekat`/`jauh` are the near and far hand targets (world px), otherwise the arms hang and swing; `lean` tips the body forward (degrees). */
 export const Samping: React.FC<{ o: Rupa; x: number; y: number; d: 1 | -1; s?: number; f?: Wajah; dekat?: Hand; jauh?: Hand; amb: number; seed?: number; walk?: number; moving?: number; lean?: number; id: string }> = ({ o, x, y, d, s = 1, f = {}, dekat, jauh, amb, seed = 0, walk = 0, moving = 0, lean = 0, id }) => {
-  const B = BODY[o.kind], H = o.H, foot = 0.14 * H, th = B.thigh * H, sh = B.shin * H, stride = 0.5 * th;
-  const ph = (walk / (2 * stride * 1.6)) * TAU;
-  const legLen = (th + sh) * (0.98 - 0.03 * moving);                // standing: the leg nearly straight
-  const fA = { x: stride * Math.sin(ph) * moving, y: -foot - Math.max(0, Math.cos(ph)) * 0.22 * H * moving };
-  const fB = { x: -stride * Math.sin(ph) * moving, y: -foot - Math.max(0, -Math.cos(ph)) * 0.22 * H * moving };
-  const dip = moving * 0.05 * H * Math.abs(Math.sin(ph));
-  const breath = Math.sin(amb * TAU * (o.old ? 11 : 15) + seed) * 0.02 * H;
-  const hip = { x: 0, y: -foot - legLen + dip };
-  const shY = hip.y - B.torso * H + breath;
-  const shoulder = { x: 0.02 * H, y: shY + 0.16 * H };
+  const u = unit(o), ph = (walk / (1.6 * u)) * TAU, legL = 0.42 * u;
+  const breath = Math.sin(amb * TAU * (o.old ? 11 : 15) + seed) * 0.02 * u;
+  const bob = moving * 0.04 * u * Math.abs(Math.sin(ph));
+  const hip = -0.62 * u - bob, top = hip - 0.95 * u + breath, hy = top - 0.8 * u;
+  const sh = { x: 0.05 * u, y: top + 0.28 * u };
   const local = (p: Hand) => ({ x: (p.x - x) / (d * s), y: (p.y - y) / s });
-  const armLen = (B.upperArm + B.foreArm) * H;
-  const swing = 0.35 * Math.sin(ph) * moving;
-  const hang = (sg: number): P => ({ x: shoulder.x + 0.15 * H + armLen * 0.9 * Math.sin(sg * swing), y: shoulder.y + armLen * 0.92 * Math.cos(swing) });
+  const swing = 0.45 * Math.sin(ph) * moving;
+  const hang = (sg: number): P => ({ x: sh.x + 0.62 * u * Math.sin(0.25 + sg * swing), y: sh.y + 0.62 * u * Math.cos(0.25 + sg * swing) });
   const tN = dekat ? local(dekat) : hang(1), tF = jauh ? local(jauh) : hang(-1);
-  const sleeve = o.top === "kebaya" ? "long" : o.top === "jersey" ? "short" : "none";
-  const arm = (t: P, far: boolean) => <Lengan sh={far ? { x: shoulder.x - 0.06 * H, y: shoulder.y + 0.04 * H } : shoulder} t={t} l1={B.upperArm * H} l2={B.foreArm * H} hand={B.hand * H} toward={back(shoulder, 1)} w={0.13 * H} sleeve={sleeve} cloth={far ? o.topC[1] : o.topC[0]} skin={[SKIN_A, SKIN_B]} inner={-1} far={far} />;
-  const leg = (ft: P, far: boolean) => {
-    const { joint: knee, end } = limb(hip, ft, th, sh, fwd(hip, 1));
-    const col = o.bottom === "celana" ? o.bottomC[0] : far ? o.bottomC[1] : o.bottomC[0], skin = far ? SKIN_B : SKIN_A;
+  // a leg is one short pill from the hip swung by the gait, its shoe pointing forward; the lifted foot rises a little
+  const leg = (a: number, far: boolean) => {
+    const lift = Math.max(0, Math.sin(a)) * 0.12 * u * moving, fx = Math.sin(a) * 0.3 * u * moving, fy = -lift;
+    const c = far ? 1 : 0;
     return (
-      <g>
-        {o.bottom === "celana" && <Selang a={hip} j={knee} b={end} w={0.17 * H} fill={skin} />}
-        {o.bottom === "celana" && <Selang a={hip} j={knee} b={end} t1={0.32} w={0.3 * H} fill={col} />}
-        {o.bottom === "celana" && far && <g opacity={0.22}><Selang a={hip} j={knee} b={end} t1={0.32} w={0.3 * H} fill={G1} /></g>}
-        {o.bottom === "kain" && <Selang a={hip} j={knee} b={{ x: end.x, y: end.y - 0.05 * H }} w={0.32 * H} fill={col} />}
-        <path d={`M ${end.x - 0.16 * H} ${end.y + foot} Q ${end.x - 0.18 * H} ${end.y} ${end.x} ${end.y - 0.02 * H} L ${end.x + 0.34 * H} ${end.y + 0.04 * H} Q ${end.x + 0.44 * H} ${end.y + foot * 0.5} ${end.x + 0.4 * H} ${end.y + foot} Z`} fill={far ? o.foot[1] : o.foot[0]} />
+      <g key={far ? "f" : "n"} transform={`translate(${far ? -0.08 * u : 0.04 * u} 0)`}>
+        {o.bottom === "celana" && <line x1={0} y1={hip + 0.1 * u} x2={fx} y2={fy - 0.2 * u} stroke={far ? SKIN_B : SKIN_A} strokeWidth={0.32 * u} strokeLinecap="round" />}
+        <Kaki x={fx} y={fy} u={u} c={o.foot[c]} side />
       </g>
     );
   };
   const blink = blinkAt(amb, seed, o.old ? 0.21 : 0.27);
+  const sleeve = sleeveOf(o);
+  void legL;
   return (
     <g transform={`translate(${x} ${y}) scale(${d * s} ${s})`}>
-      <ellipse cx={0.05 * H} cy={2} rx={0.85 * H} ry={0.13 * H} fill={BLACK} opacity={0.12} />
-      <g transform={`rotate(${lean} 0 ${hip.y})`}>{arm(tF, true)}</g>
-      {leg(fB, true)}
-      {leg(fA, false)}
-      <g transform={`rotate(${lean} 0 ${hip.y})`}>
-        <BadanSamping o={o} shY={shY} hipY={hip.y} id={`${id}-badan`} />
-        {o.bottom === "celana" && <path d={`M ${-0.32 * H} ${hip.y - 0.14 * H} L ${0.33 * H} ${hip.y - 0.14 * H} Q ${0.36 * H} ${hip.y + 0.12 * H} ${0.2 * H} ${hip.y + 0.18 * H} L ${-0.2 * H} ${hip.y + 0.18 * H} Q ${-0.35 * H} ${hip.y + 0.12 * H} ${-0.32 * H} ${hip.y - 0.14 * H} Z`} fill={o.bottomC[0]} />}
-        <rect x={-0.12 * H} y={shY - 0.28 * H} width={0.3 * H} height={0.34 * H} rx={0.1 * H} fill={SKIN_B} />
-        <g transform={`translate(${0.06 * H} ${shY - 0.42 * H}) rotate(${f.tilt ?? 0})`}><KepalaSamping o={o} f={f} blink={blink} /></g>
-        {arm(tN, false)}
+      <ellipse cx={0.05 * u} cy={2} rx={0.85 * u} ry={0.15 * u} fill={BLACK} opacity={0.14} />
+      <g transform={`rotate(${lean} 0 ${hip})`}><Tangan sh={{ x: sh.x - 0.08 * u, y: sh.y + 0.03 * u }} t={tF} u={u} sleeve={sleeve} cloth={o.topC[1]} far /></g>
+      {leg(ph + Math.PI, true)}
+      {leg(ph, false)}
+      {o.bottom === "kain" && <KawungFill id={`${id}-kain`} d={`M ${-0.46 * u * o.wf} ${hip - 0.1 * u} L ${0.46 * u * o.wf} ${hip - 0.1 * u} L ${0.42 * u + 0.1 * u * Math.abs(swing)} ${-0.2 * u} L ${-0.42 * u - 0.1 * u * Math.abs(swing)} ${-0.2 * u} Z`} base={o.bottomC[0]} mark={COFFEE_LIGHT} x0={-u} y0={hip - 0.2 * u} w={2 * u} h={-hip + 0.2 * u} size={0.45 * u} />}
+      <g transform={`rotate(${lean} 0 ${hip})`}>
+        {o.bottom === "celana" && <><path d={rr(-0.46 * u * o.wf, hip - 0.2 * u, 0.92 * u * o.wf, 0.42 * u, 0.16 * u)} fill={o.bottomC[0]} /><path d={rr(-0.46 * u * o.wf, hip - 0.2 * u, 0.36 * u, 0.42 * u, 0.14 * u)} fill={G1} opacity={0.18} /></>}
+        <BadanSamping o={o} u={u} top={top} hip={hip} id={`${id}-badan`} />
+        <g transform={`translate(${0.05 * u} ${hy}) rotate(${f.tilt ?? 0})`}><KepalaSamping o={o} f={f} blink={blink} /></g>
+        <Tangan sh={sh} t={tN} u={u} sleeve={sleeve} cloth={o.topC[0]} over={tN.y < top + 0.28 * u} />
       </g>
     </g>
   );
 };
 
-/** A person sitting side-on facing d: (x, seatY) is the hip on the seat, floorY the floor under the feet. The thighs go forward over the seat, the shins down
- *  to the feet flat on the floor (B127 c); `lean` tips the body (forward positive, back negative), `dekat`/`jauh` the hand targets (world px). */
+/** A person sitting side-on facing d: (x, seatY) is the seat, floorY the floor under the feet. The hips on the seat, the thighs forward over it, the shins
+ *  down to the shoes on the floor (B127 c); `lean` tips the body (forward positive, back negative), `dekat`/`jauh` the hand targets (world px). */
 export const Duduk: React.FC<{ o: Rupa; x: number; seatY: number; floorY: number; d: 1 | -1; s?: number; f?: Wajah; dekat?: Hand; jauh?: Hand; amb: number; seed?: number; lean?: number; nod?: number; id: string }> = ({ o, x, seatY, floorY, d, s = 1, f = {}, dekat, jauh, amb, seed = 0, lean = 0, nod = 0, id }) => {
-  const B = BODY[o.kind], H = o.H, foot = 0.14 * H, th = B.thigh * H, sh = B.shin * H;
-  const hip = { x: 0, y: -0.12 * H };
-  const ft = { x: th * 0.78, y: (floorY - seatY) / s - foot };
-  const { joint: knee, end } = limb(hip, ft, th, sh, fwd(hip, 1));
-  const breath = Math.sin(amb * TAU * (o.old ? 11 : 15) + seed) * 0.025 * H;
-  const shY = hip.y - B.torso * H + breath;
-  const shoulder = { x: 0.02 * H, y: shY + 0.16 * H };
+  const u = unit(o), hip = { x: 0, y: -0.15 * u }, knee = { x: 0.5 * u, y: -0.15 * u }, floor = (floorY - seatY) / s;
+  const breath = Math.sin(amb * TAU * (o.old ? 11 : 15) + seed) * 0.02 * u;
+  const top = hip.y - 0.95 * u + breath, hy = top - 0.8 * u;
+  const sh = { x: 0.05 * u, y: top + 0.28 * u };
   const local = (p: Hand) => ({ x: (p.x - x) / (d * s), y: (p.y - seatY) / s });
-  // the hands rest on the lap unless they reach for something
-  const lap = (k: number): P => ({ x: 0.4 * th + k * 0.15 * H, y: hip.y - 0.25 * H });
-  const tN = dekat ? local(dekat) : lap(1), tF = jauh ? local(jauh) : lap(0);
-  const sleeve = o.top === "kebaya" ? "long" : o.top === "jersey" ? "short" : "none";
+  // the hands rest on the lap unless they reach for something; targets are turned into the leaning body's frame
+  const lap = (k: number): P => ({ x: 0.35 * u + k * 0.1 * u, y: hip.y - 0.1 * u });
   const rot = (p: P): P => { const a = (-lean * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a); return { x: hip.x + (p.x - hip.x) * c - (p.y - hip.y) * sn, y: hip.y + (p.x - hip.x) * sn + (p.y - hip.y) * c }; };
-  const unrot = (p: P): P => { const a = (lean * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a); return { x: hip.x + (p.x - hip.x) * c - (p.y - hip.y) * sn, y: hip.y + (p.x - hip.x) * sn + (p.y - hip.y) * c }; };
-  const arm = (t: P, far: boolean) => <Lengan sh={far ? { x: shoulder.x - 0.06 * H, y: shoulder.y + 0.04 * H } : shoulder} t={rot(t)} l1={B.upperArm * H} l2={B.foreArm * H} hand={B.hand * H} toward={back(shoulder, 1)} w={0.13 * H} sleeve={sleeve} cloth={far ? o.topC[1] : o.topC[0]} skin={[SKIN_A, SKIN_B]} inner={-1} far={far} />;
-  void unrot;
+  const tN = dekat ? rot(local(dekat)) : lap(1), tF = jauh ? rot(local(jauh)) : lap(0);
   const blink = blinkAt(amb, seed, o.old ? 0.21 : 0.27);
-  const legPath = `M ${hip.x - 0.3 * H} ${hip.y - 0.2 * H} L ${knee.x + 0.12 * H} ${knee.y - 0.26 * H} Q ${knee.x + 0.32 * H} ${knee.y - 0.2 * H} ${knee.x + 0.24 * H} ${knee.y + 0.1 * H} L ${end.x + 0.22 * H} ${end.y - 0.04 * H} L ${end.x - 0.24 * H} ${end.y - 0.04 * H} L ${knee.x - 0.2 * H} ${knee.y + 0.2 * H} L ${hip.x - 0.3 * H} ${hip.y + 0.24 * H} Z`;
+  const sleeve = sleeveOf(o);
+  const legs = o.bottom === "kain"
+    ? <KawungFill id={`${id}-kain`} d={`M ${-0.4 * u} ${hip.y - 0.2 * u} L ${knee.x + 0.12 * u} ${hip.y - 0.2 * u} Q ${knee.x + 0.3 * u} ${hip.y - 0.2 * u} ${knee.x + 0.26 * u} ${hip.y + 0.1 * u} L ${knee.x + 0.2 * u} ${floor - 0.22 * u} L ${knee.x - 0.24 * u} ${floor - 0.22 * u} L ${knee.x - 0.2 * u} ${hip.y + 0.2 * u} L ${-0.4 * u} ${hip.y + 0.2 * u} Z`} base={o.bottomC[0]} mark={COFFEE_LIGHT} x0={-u} y0={-u} w={3 * u} h={floor + 2 * u} size={0.45 * u} />
+    : <g strokeLinecap="round"><line x1={knee.x} y1={knee.y} x2={knee.x + 0.04 * u} y2={floor - 0.2 * u} stroke={SKIN_A} strokeWidth={0.32 * u} />
+        <line x1={hip.x} y1={hip.y} x2={knee.x} y2={knee.y} stroke={o.bottomC[0]} strokeWidth={0.4 * u} /></g>;
   return (
     <g transform={`translate(${x} ${seatY}) scale(${d * s} ${s})`}>
-      <g transform={`rotate(${lean} ${hip.x} ${hip.y})`}>{arm(tF, true)}</g>
-      {o.bottom === "kain" ? <KawungFill id={`${id}-kain`} d={legPath} base={o.bottomC[0]} mark={COFFEE_LIGHT} x0={-H} y0={-H} w={th + 2 * H} h={(floorY - seatY) / s + 2 * H} size={H * 0.38} />
-        : <><Selang a={hip} j={knee} b={end} w={0.17 * H} fill={SKIN_A} /><Selang a={hip} j={knee} b={end} t1={0.45} w={0.3 * H} fill={o.bottomC[0]} /></>}
-      <path d={`M ${end.x - 0.16 * H} ${end.y + foot} Q ${end.x - 0.18 * H} ${end.y} ${end.x} ${end.y - 0.02 * H} L ${end.x + 0.34 * H} ${end.y + 0.04 * H} Q ${end.x + 0.44 * H} ${end.y + foot * 0.5} ${end.x + 0.4 * H} ${end.y + foot} Z`} fill={o.foot[0]} />
+      <g transform={`rotate(${lean} ${hip.x} ${hip.y})`}><Tangan sh={{ x: sh.x - 0.08 * u, y: sh.y + 0.03 * u }} t={tF} u={u} sleeve={sleeve} cloth={o.topC[1]} far /></g>
+      {legs}
+      <Kaki x={knee.x + 0.02 * u} y={floor} u={u} c={o.foot[0]} side />
       <g transform={`rotate(${lean} ${hip.x} ${hip.y})`}>
-        <BadanSamping o={o} shY={shY} hipY={hip.y} id={`${id}-badan`} />
-        <rect x={-0.12 * H} y={shY - 0.28 * H} width={0.3 * H} height={0.34 * H} rx={0.1 * H} fill={SKIN_B} />
-        <g transform={`translate(${0.06 * H} ${shY - 0.42 * H}) rotate(${(f.tilt ?? 0) + nod})`}><KepalaSamping o={o} f={f} blink={blink} /></g>
-        {arm(tN, false)}
+        <BadanSamping o={o} u={u} top={top} hip={hip.y} id={`${id}-badan`} />
+        <g transform={`translate(${0.05 * u} ${hy}) rotate(${(f.tilt ?? 0) + nod})`}><KepalaSamping o={o} f={f} blink={blink} /></g>
+        <Tangan sh={sh} t={tN} u={u} sleeve={sleeve} cloth={o.topC[0]} over={tN.y < top + 0.28 * u} />
       </g>
     </g>
   );
 };
 
-/** A person's key points (px, relative to the feet, or to the seat for `duduk`, y up negative), from the same skeleton the drawings use: for hand targets
- *  that land where they should (the eye, the hanging hand, the lap). Side-view x is for facing +x (multiply by d). */
+/** A person's key points (px, relative to the feet, or to the seat for `duduk`, y up negative), from the same build the drawings use, for hand targets that
+ *  land where they should (the eye, the hanging hand, the lap). Side-view x is for facing +x (multiply by d). */
 export const titik = (o: Rupa) => {
-  const B = BODY[o.kind], H = o.H, foot = 0.14 * H, arm = (B.upperArm + B.foreArm) * H;
-  const hipD = -(B.thigh + B.shin) * H * 0.98 - foot, shD = hipD - B.torso * H, headD = shD - 0.42 * H;
-  const hipS = -foot - (B.thigh + B.shin) * H * 0.98, shS = hipS - B.torso * H, headS = shS - 0.42 * H;
-  const hipB = -0.32 * H, shB = hipB - B.torso * H, headB = shB - 0.42 * H;
+  const u = unit(o), H = o.H, top = -1.57 * u, sh = top + 0.28 * u, hy = top - 0.8 * u, R = H / 2;
   return {
-    H, arm, hand: B.hand * H, hipD,
-    depanEye: (side: -1 | 1): P => ({ x: side * 0.21 * H, y: headD + 0.01 * H }),
-    bersilaEye: (side: -1 | 1): P => ({ x: side * 0.21 * H, y: headB + 0.01 * H }),
-    sampingEye: { x: 0.31 * H, y: headS - 0.06 * H } as P,
-    sampingShoulder: { x: 0.02 * H, y: shS + 0.16 * H } as P,
-    sampingRest: { x: 0.17 * H, y: shS + 0.16 * H + arm * 0.92 } as P,
-    dudukLap: { x: 0.4 * B.thigh * H + 0.15 * H, y: -0.37 * H } as P,
-    dudukShoulder: { x: 0.02 * H, y: -0.12 * H - B.torso * H + 0.16 * H } as P,
+    H, u, arm: 1.1 * u, hand: 0.34 * u, hipD: -0.62 * u,
+    depanEye: (side: -1 | 1): P => ({ x: side * 0.42 * R, y: hy + 0.02 * R }),
+    depanRest: (side: -1 | 1): P => ({ x: side * (0.52 * u * o.wf + 0.24 * u), y: sh + 0.57 * u }),
+    bersilaEye: (side: -1 | 1): P => ({ x: side * 0.42 * R, y: hy + 0.32 * u + 0.02 * R }),
+    sampingEye: { x: 0.05 * u + 0.5 * R, y: hy - 0.12 * R } as P,
+    sampingShoulder: { x: 0.05 * u, y: sh } as P,
+    sampingRest: { x: 0.05 * u + 0.15 * u, y: sh + 0.6 * u } as P,
+    dudukLap: { x: 0.45 * u, y: -0.25 * u } as P,
+    dudukShoulder: { x: 0.05 * u, y: -0.15 * u - 0.95 * u + 0.28 * u } as P,
   };
 };

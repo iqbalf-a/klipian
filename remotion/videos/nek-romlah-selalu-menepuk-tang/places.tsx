@@ -5,7 +5,7 @@
    3. the side yard with the clay hand-washing jar: Bima washes his hands, Nek Romlah lays the cold wet cloth on his eyes;
    4. the lens into the lining of the eyelid: the fingertip rubs, the cells burst histamine, the nerves itch, the vessels redden, the dirty fingertip drops
       germs.
-   People are built on their skeleton (B129, cast.tsx): every hand target below is a point the arm can reach, the elbows out or back, the knees forward.
+   People are built in the B131 build (cast.tsx): every hand target below is a point a one-stick arm can reach (0.5u to 1.1u from the shoulder).
    People and things rest on what holds them (B127): the sitter's hips on the seat, the floor-sitters' crossed legs on the floor, the standing feet on the
    floor line; nobody stands in a thing. Flat, two tones per part, no outlines, tokens only. */
 import React from "react";
@@ -31,7 +31,7 @@ export const LapanganPlace: React.FC<PlaceProps> = ({ now, amb }) => {
   const kx = 700 + 40 * Math.sin(now * 1.3) - 60 * gust, ky = 360 + 24 * Math.sin(now * 1.7) + 40 * gust;
   const rub = win(now, 18.75, 19.6, 0.15);
   const up: Hand = { x: LAP.bima + TB.sampingShoulder.x + 0.7 * TB.arm, y: g + TB.sampingShoulder.y - 0.55 * TB.arm + tug };
-  const near: Hand = rub > 0 ? mix(up, { x: LAP.bima + TB.sampingEye.x - 0.1 * TB.H, y: g + TB.sampingEye.y + 0.25 * TB.H }, rub) : up;
+  const near: Hand = rub > 0 ? mix(up, { x: LAP.bima + TB.sampingEye.x, y: g + TB.sampingEye.y + 0.04 * TB.H }, rub) : up;
   const far: Hand = { x: up.x - 0.15 * TB.H, y: up.y + 0.2 * TB.H };
   const face: Wajah = now < W.berdebu ? { mulut: "senyum", mata: "senang", tilt: -6 } : { mulut: "datar", mata: rub > 0.3 ? "pejam" : "sipit", alis: -0.5, tilt: 4 };
   return (
@@ -123,15 +123,15 @@ export const TerasPlace: React.FC<PlaceProps> = ({ now, amb }) => {
   const front = now >= S.kucek && !besok;
   const rubOn = RUB_WIN.reduce((a, [p, q]) => Math.max(a, win(now, p, q, 0.22)), 0);
   const red = redAt(now);
-  // the wrist out and under the eye, so the fist (which runs on past the wrist) lies on the eye
-  const eye = (sd: -1 | 1): Hand => ({ x: TERAS.bimaFront + TB.depanEye(sd).x + sd * 0.3 * TB.H + sd * 8 * Math.cos(now * 14) * rubOn, y: FLOOR_Y + TB.depanEye(sd).y + 0.26 * TB.H + 7 * Math.sin(now * 14) * rubOn });
-  const rest = (sd: -1 | 1): Hand => ({ x: TERAS.bimaFront + sd * 0.75 * TB.H, y: FLOOR_Y + TB.hipD });
+  // the round hand on the eye, circling while he rubs
+  const eye = (sd: -1 | 1): Hand => ({ x: TERAS.bimaFront + TB.depanEye(sd).x + sd * 8 * Math.cos(now * 14) * rubOn, y: FLOOR_Y + TB.depanEye(sd).y + 0.04 * TB.H + 7 * Math.sin(now * 14) * rubOn });
+  const rest = (sd: -1 | 1): Hand => ({ x: TERAS.bimaFront + TB.depanRest(sd).x, y: FLOOR_Y + TB.depanRest(sd).y });
   const fFace: Wajah = rubOn > 0.4 ? { mata: "pejam", mulut: "cemberut", alis: -0.7, merah: red }
     : now > W.lho - 0.2 ? { mata: "buka", mulut: "cemberut", alis: -0.3, lirik: -1, merah: red }
     : now > S.merah ? { mata: "buka", mulut: "datar", alis: -0.2, merah: red } : { mata: "sipit", mulut: "datar", alis: -0.6, merah: red };
   const turnB = now > W.lho - 0.2 ? -10 * ramp(now, W.lho - 0.2, 0.3) : 0;
   // the next day: the brother rubs one eye, Bima's hand gets there first ("Plak!"), the brother pouts, Bima grins
-  const aRub = win(now, W.adiknya + 0.25, W.plak2, 0.2), aHand: Hand = { x: TERAS.adik + TA.bersilaEye(1).x + 0.22 * TA.H, y: FLOOR_Y + TA.bersilaEye(1).y + 0.24 * TA.H };
+  const aRub = win(now, W.adiknya + 0.25, W.plak2, 0.2), aHand: Hand = { x: TERAS.adik + TA.bersilaEye(1).x, y: FLOOR_Y + TA.bersilaEye(1).y + 0.04 * TA.H };
   const bReach = win(now, W.plak2 - 0.22, W.plak2 + 0.35, 0.2);
   const aFace: Wajah = now > W.plak2 && now < W.plak2 + 0.5 ? { mata: "kaget", mulut: "o", lirik: 1 } : now > W.plak2 ? { mulut: "cemberut", alis: -0.5, lirik: 1 } : aRub > 0.3 ? { mata: "pejam", mulut: "datar" } : { mulut: "senyum", lirik: 1 };
   const bbFace: Wajah = now > W.plak2 ? { mulut: now > W.kali ? "tawa" : "senyum", mata: now > W.kali ? "senang" : "buka", lirik: -1 } : { mulut: "senyum", lirik: -1 };
@@ -196,7 +196,7 @@ export const PadasanPlace: React.FC<PlaceProps> = ({ now, amb }) => {
   const flow = win(now, 55.5, W.lalu + 0.1, 0.15);
   const bx = at([[S.besok, 420], [55.7, PAD.bima]], now), washing = now > 55.7 && now < W.lalu;
   const turned = now >= W.lalu;
-  const nx = at([[W.lalu, 300], [57.3, PAD.nenek]], now);
+  const nx = at([[W.lalu, 230], [57.3, PAD.nenek]], now);
   const hold = ramp(now, 57.1, 0.35);
   const eyeB: Hand = { x: PAD.bima - TB.sampingEye.x, y: g + TB.sampingEye.y };
   const nSh: Hand = { x: nx + TR.sampingShoulder.x, y: g + TR.sampingShoulder.y };

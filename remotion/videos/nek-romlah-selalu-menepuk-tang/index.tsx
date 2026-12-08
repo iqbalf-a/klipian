@@ -5,7 +5,7 @@
    Places (B75): the dusty field, the veranda, the side yard with the clay jar, the lens into the eyelid (plan.ts, places.tsx). The hook is Bima's face close
    up on a texture of Nek Romlah's kawung batik (B95), his hand already rising to his eye on frame 0 and her hand tapping it away; it fades into the veranda
    and comes back with the claim over the last 0.5 s for the loop (B41).
-   People are built on a skeleton (B129): limb() solves every arm and leg, the elbows out or back, the knees forward; the close-up hands are whole (B56).
+   People are built like the es video's cast (B131): a big round head, a small body, one-stick arms with round hands; the close-up hands are whole (B56).
    One text at a time besides the caption (the latest Intip analysis): the top text shows at the start of a beat and leaves before a tag or a slap word.
    Objects have no faces (B44). Ambient motion runs on the loop clock (B29). Two tones per part, no outlines. */
 import React from "react";

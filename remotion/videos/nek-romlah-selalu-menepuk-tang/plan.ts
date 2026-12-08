@@ -56,9 +56,9 @@ export const W = {
 export const FLOOR_Y = 1420;
 export const TERAS = { kursi: 300, bima: 520, bimaFront: 660, adik: 600, bimaBesok: 840, kucing: 860 };
 export const LAP = { bima: 360, ground: 1300 };
-export const PAD = { jar: 820, bima: 560, nenek: 370 };
+export const PAD = { jar: 820, bima: 600, nenek: 310 };
 /** The rocking chair's seat height over the floor (px): about 0.4 m at 350 px a metre. */
-export const SEAT_H = 140;
+export const SEAT_H = 95;
 
 /** The camera: (x, y) is the world point at the centre of the frame, z the zoom. A whip is a key pair 0.35 s apart; the wipe jumps under its panel. */
 const c = (p: number, dx = 540) => p + dx;
@@ -68,21 +68,21 @@ export const WIPES = [S.besok];
 /** The breath before the turn (B71 b): the picture holds still from the end of "nangis?" to the lens. */
 export const BREATH = [40.2, S.fakta] as const;
 /** Bima's right eye (the viewer's left) as the camera sees it in the merah two-shot: the lens opens there. */
-export const EYE_LOCAL = { x: 623, y: 1071 };                 // Depan at bimaFront, head turned 10 px to Nek Romlah
-export const TWO_SHOT = { z: 1.6, x: 520, y: 1070 };
+export const EYE_LOCAL = { x: 613, y: 1185 };                 // Depan at bimaFront, head turned 10 px to Nek Romlah
+export const TWO_SHOT = { z: 1.6, x: 520, y: 1150 };
 export const LENS = { at: S.fakta, dur: 0.6, x: 540 + (EYE_LOCAL.x - TWO_SHOT.x) * TWO_SHOT.z, y: 960 + (EYE_LOCAL.y - TWO_SHOT.y) * TWO_SHOT.z };
 // [t, zoom, centre x, centre y]
 const CAM: [number, number, number, number][] = [
-  [0, 1, c(T), 960], [3.9, 1, c(T), 960], [5.3, 1.3, c(T, 600), 1040], [6.6, 1.3, c(T, 600), 1040], [7.4, 1.5, c(T, 470), 1030], [10.0, 1.5, c(T, 470), 1030],
-  [10.9, 1.7, c(T, 440), 1010], [12.9, 1.7, c(T, 440), 1010], [13.6, 1.55, c(T, 430), 1010], [15.47, 1.55, c(T, 430), 1010],
+  [0, 1, c(T), 960], [3.9, 1, c(T), 960], [5.3, 1.3, c(T, 600), 1120], [6.6, 1.3, c(T, 600), 1120], [7.4, 1.5, c(T, 470), 1120], [10.0, 1.5, c(T, 470), 1120],
+  [10.9, 1.7, c(T, 440), 1110], [12.9, 1.7, c(T, 440), 1110], [13.6, 1.55, c(T, 430), 1110], [15.47, 1.55, c(T, 430), 1110],
   [15.82, 1, c(L), 960], [16.6, 1, c(L), 960], [17.5, 1.05, c(L, 600), 720], [18.1, 1.05, c(L, 600), 720], [18.7, 1.3, c(L, 420), 1130], [19.23, 1.3, c(L, 420), 1130],
-  [19.58, 1, c(T), 960], [20.9, 1, c(T), 960], [21.9, 1.35, c(T, 420), 1010], [23.0, 1.35, c(T, 420), 1010],
-  [23.02, 1.75, c(T, 560), 1010], [26.4, 1.75, c(T, 560), 1010], [27.6, 2.3, c(T, 660), 1065], [29.5, 2.3, c(T, 660), 1065], [30.5, 1.4, c(T, 500), 1000],
-  [33.6, 1.4, c(T, 500), 1000], [34.68, 2.9, c(T, 650), 1075], [37.9, 2.9, c(T, 650), 1075], [38.54, TWO_SHOT.z, c(T, TWO_SHOT.x), TWO_SHOT.y],
+  [19.58, 1, c(T), 960], [20.9, 1, c(T), 960], [21.9, 1.35, c(T, 420), 1110], [23.0, 1.35, c(T, 420), 1110],
+  [23.02, 1.75, c(T, 560), 1120], [26.4, 1.75, c(T, 560), 1120], [27.6, 2.3, c(T, 660), 1180], [29.5, 2.3, c(T, 660), 1180], [30.5, 1.4, c(T, 500), 1100],
+  [33.6, 1.4, c(T, 500), 1100], [34.68, 2.9, c(T, 650), 1185], [37.9, 2.9, c(T, 650), 1185], [38.54, TWO_SHOT.z, c(T, TWO_SHOT.x), TWO_SHOT.y],
   [S.fakta, TWO_SHOT.z, c(T, TWO_SHOT.x), TWO_SHOT.y],
   [S.fakta + 0.001, 1, c(M), 960], [43.9, 1, c(M), 960], [44.8, 1.3, c(M, 520), 1080], [50.6, 1.3, c(M, 520), 1080], [51.6, 1, c(M), 930], [S.besok, 1, c(M), 930],
-  [S.besok + 0.001, 1, c(P), 960], [56.6, 1, c(P), 960], [57.4, 1.5, c(P, 480), 1000], [59.73, 1.5, c(P, 480), 1000],
-  [60.08, 1, c(T), 960], [60.9, 1, c(T), 960], [61.6, 1.6, c(T, 680), 1080], [63.3, 1.6, c(T, 680), 1080], [64.2, 1.25, c(T, 560), 1010], [S.end, 1.25, c(T, 560), 1010],
+  [S.besok + 0.001, 1, c(P), 960], [56.6, 1, c(P), 960], [57.4, 1.5, c(P, 460), 1110], [59.73, 1.5, c(P, 460), 1110],
+  [60.08, 1, c(T), 960], [60.9, 1, c(T), 960], [61.6, 1.6, c(T, 680), 1200], [63.3, 1.6, c(T, 680), 1200], [64.2, 1.25, c(T, 560), 1100], [S.end, 1.25, c(T, 560), 1100],
 ];
 export const ZOOM: Key[] = CAM.map(([t, z]) => ({ t, v: z }));
 export const CX: Key[] = CAM.map(([t, , x]) => ({ t, v: x }));

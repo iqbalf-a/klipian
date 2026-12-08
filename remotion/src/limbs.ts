@@ -40,7 +40,8 @@ export const upperArmShown = (shoulderY: number, targetY: number, H: number) => 
 /** Side view facing d: a knee aims forward (and a little up). */
 export const fwd = (hip: P, d: 1 | -1, len = 1000): P => ({ x: hip.x + d * len, y: hip.y - len * 0.2 });
 
-/** Cartoon proportions (ian 2026-12-08: "komposisi kartun, jangan proporsi orang real"): a big head on a short body and short limbs, in head heights.
+/** Used by nek-romlah-selalu-menepuk-tang only: new 2d people follow B131 (the build of minum-air-es-habis-makan-bikin).
+ *  Cartoon proportions (ian 2026-12-08: "komposisi kartun, jangan proporsi orang real"): a big head on a short body and short limbs, in head heights.
  *  The joints follow the same rules (two bones, elbows out or back, knees forward, the reach clamped). */
 export const CARTOON = {
   adult: { upperArm: 0.72, foreArm: 0.66, hand: 0.42, thigh: 0.8, shin: 0.75, torso: 1.3, shoulders: 1.35, hips: 1.15 },
