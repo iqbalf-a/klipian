@@ -1,0 +1,198 @@
+{
+  "bible": 1,
+  "question": "Petani cabai yang menabur abu dapur ke kebunnya",
+  "titles": [
+    "Petani Cabai yang Menabur Abu Dapur ke Kebunnya",
+    "Kebun Cabai Ditaburi Abu Tungku, Tetangga Bilang Kotor",
+    "Segenggam Abu Tungku yang Bikin Cabai Merah Sekeranjang"
+  ],
+  "duration": 58.84,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.34,
+      "narration": "Mas Wawan menabur abu tungku ke kebun cabainya.",
+      "text": "Abu tungku ke kebun cabai",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Abu tungku ke kebun cabai",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 9.26,
+      "narration": "Kebun sebelah punya Kang Ujang, pupuknya mahal, sekarung penuh. Rebutannya: pesanan lima puluh kilo cabai buat hajatan Pak Kades.",
+      "text": "Rebutan lima puluh kilo cabai",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan lima puluh kilo cabai",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ragu",
+      "kind": "normal",
+      "dur": 7.9,
+      "narration": "Kang Ujang ngakak. \"Kebun kok dikasih kotoran tungku?\" Mas Wawan diam, cuma segenggam abu tiap pohon.",
+      "text": "Kebun kok dikasih abu?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kebun kok dikasih abu?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "naik",
+      "kind": "normal",
+      "dur": 8.92,
+      "narration": "Dua minggu lewat, daun cabai Kang Ujang menguning, bunganya rontok. Dia tambah pupuk lagi. \"Kurang makan aja!\" Kebun Mas Wawan tetap hijau.",
+      "text": "Daun menguning, bunga rontok",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Daun menguning, bunga rontok",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "panen",
+      "kind": "normal",
+      "dur": 11.54,
+      "narration": "Hari panen, Pak Kades datang bawa timbangan. Keranjang Mas Wawan penuh cabai merah. Keranjang Kang Ujang? Cuma setengah, buahnya mungil.",
+      "text": "Keranjang penuh lawan setengah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Keranjang penuh lawan setengah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 11.16,
+      "narration": "Rahasianya asam. Tanah kampung itu asam, akar cabai susah menyerap pupuk. Abu kayu itu basa, isinya kalsium dan kalium. Asamnya turun, akarnya makan lagi.",
+      "text": "Abu menurunkan asam tanah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Abu menurunkan asam tanah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 6.02,
+      "narration": "Pesanan jatuh ke Mas Wawan. Besoknya, Kang Ujang datang bawa baskom kosong, minta abu.",
+      "text": "Ujang minta abu tungku",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ujang minta abu tungku",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Abu kayu bersifat basa dan bekerja seperti kapur: menaikkan pH tanah (menurunkan keasaman). Abu kayu mengandung kalsium (sekitar 20 sampai 25 %) dan kalium (sekitar 5 %).",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://hort.extension.wisc.edu/articles/using-wood-ash-in-the-home-garden",
+        "https://extension.unh.edu/resource/guide-using-wood-ash-agricultural-soil-amendment",
+        "https://www.aces.edu/blog/topics/lawn-garden/wood-ashes-for-lime-and-potash/"
+      ]
+    },
+    {
+      "text": "Cabai tumbuh baik pada pH tanah sekitar 6 sampai 7; banyak lahan kering di Indonesia masam (pH di bawah 5) dengan hara yang kurang tersedia bagi tanaman, sehingga pengapuran dipakai untuk menaikkan pH.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://jurnal.fp.unila.ac.id/index.php/JAT/article/view/7931",
+        "https://repository.pertanian.go.id/server/api/core/bitstreams/57efefd9-849d-4ee8-a35f-8b95dbb2dbd1/content",
+        "https://journal.ugm.ac.id/jip/article/download/2534/2268"
+      ]
+    },
+    {
+      "text": "Abu kayu dipakai secukupnya: terlalu banyak membuat tanah terlalu basa; abu dari kayu yang dicat atau diawetkan, plastik dan sampah tidak dipakai.",
+      "beats": [
+        "ragu"
+      ],
+      "sources": [
+        "https://extension.missouri.edu/news/ashes-to-ashes",
+        "https://www.uvm.edu/extension/news/wood-ashes-home-garden"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Petani cabai yang menabur abu tungku ke kebunnya, dan tetangga yang yakin kebunnya cuma jadi kotor. Ceritanya karangan, ilmunya nyata: abu kayu bersifat basa dan berisi kalsium dan kalium, jadi menurunkan keasaman tanah yang asam dan membantu akar menyerap hara. Pakai secukupnya (cek pH tanah dulu, terlalu banyak bikin tanah terlalu basa), dan hanya abu kayu biasa, bukan abu sampah, plastik atau kayu bercat.",
+    "hashtags": [
+      "#cabai",
+      "#berkebun",
+      "#faktaseru",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Kebun cabai ditaburi *abu tungku*?",
+  "needs": [],
+  "look": "ricks",
+  "captions": true
+}

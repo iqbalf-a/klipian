@@ -7,12 +7,12 @@
     "Kebun Cabai Ditaburi Abu Tungku, Tetangga Bilang Kotor",
     "Segenggam Abu Tungku yang Bikin Cabai Merah Sekeranjang"
   ],
-  "duration": 54.49,
+  "duration": 58.84,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.48,
+      "dur": 3.34,
       "narration": "Mas Wawan menabur abu tungku ke kebun cabainya.",
       "text": "Abu tungku ke kebun cabai",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "setup",
       "kind": "normal",
-      "dur": 8.26,
+      "dur": 9.26,
       "narration": "Kebun sebelah punya Kang Ujang, pupuknya mahal, sekarung penuh. Rebutannya: pesanan lima puluh kilo cabai buat hajatan Pak Kades.",
       "text": "Rebutan lima puluh kilo cabai",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "ragu",
       "kind": "normal",
-      "dur": 6.96,
+      "dur": 7.9,
       "narration": "Kang Ujang ngakak. \"Kebun kok dikasih kotoran tungku?\" Mas Wawan diam, cuma segenggam abu tiap pohon.",
       "text": "Kebun kok dikasih abu?",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "naik",
       "kind": "normal",
-      "dur": 9.57,
+      "dur": 8.92,
       "narration": "Dua minggu lewat, daun cabai Kang Ujang menguning, bunganya rontok. Dia tambah pupuk lagi. \"Kurang makan aja!\" Kebun Mas Wawan tetap hijau.",
       "text": "Daun menguning, bunga rontok",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "panen",
       "kind": "normal",
-      "dur": 8.7,
+      "dur": 11.54,
       "narration": "Hari panen, Pak Kades datang bawa timbangan. Keranjang Mas Wawan penuh cabai merah. Keranjang Kang Ujang? Cuma setengah, buahnya mungil.",
       "text": "Keranjang penuh lawan setengah",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "rahasia",
       "kind": "result",
-      "dur": 10.43,
+      "dur": 11.16,
       "narration": "Rahasianya asam. Tanah kampung itu asam, akar cabai susah menyerap pupuk. Abu kayu itu basa, isinya kalsium dan kalium. Asamnya turun, akarnya makan lagi.",
       "text": "Abu menurunkan asam tanah",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 6.09,
+      "dur": 6.02,
       "narration": "Pesanan jatuh ke Mas Wawan. Besoknya, Kang Ujang datang bawa baskom kosong, minta abu.",
       "text": "Ujang minta abu tungku",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1.0,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
