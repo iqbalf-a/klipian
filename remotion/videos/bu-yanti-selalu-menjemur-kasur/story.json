@@ -1,0 +1,723 @@
+{
+  "bible": 1,
+  "question": "Kenapa kasur perlu dijemur padahal tidak kelihatan kotor?",
+  "titles": [
+    "Bu Yanti Selalu Menjemur Kasur Tiap Minggu, Raka Baru Paham Setelah Bersin",
+    "Kasur Nggak Kotor Kok Dijemur? Ternyata Ada Penghuni yang Tak Terlihat",
+    "Kenapa Kasur Perlu Dijemur di Bawah Matahari"
+  ],
+  "duration": 49.42,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.16,
+      "narration": "Bu Yanti selalu menjemur kasur tiap Minggu pagi.",
+      "words": [
+        {
+          "w": "Bu",
+          "a": 0,
+          "b": 0.24
+        },
+        {
+          "w": "Yanti",
+          "a": 0.24,
+          "b": 0.68
+        },
+        {
+          "w": "selalu",
+          "a": 0.68,
+          "b": 1.32
+        },
+        {
+          "w": "menjemur",
+          "a": 1.32,
+          "b": 1.72
+        },
+        {
+          "w": "kasur",
+          "a": 1.72,
+          "b": 2.08
+        },
+        {
+          "w": "tiap",
+          "a": 2.08,
+          "b": 2.58
+        },
+        {
+          "w": "Minggu",
+          "a": 2.58,
+          "b": 2.84
+        },
+        {
+          "w": "pagi.",
+          "a": 2.84,
+          "b": 3.16
+        }
+      ],
+      "text": "Kasur dijemur tiap Minggu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kasur dijemur tiap Minggu",
+            "fs": 77
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tantang",
+      "kind": "normal",
+      "dur": 5.72,
+      "narration": "Raka, anaknya yang SMP, menggerutu. \"Kasurnya kan nggak kotor, Bu!\"",
+      "words": [
+        {
+          "w": "Hah,",
+          "a": 0,
+          "b": 0.2
+        },
+        {
+          "w": "Raka,",
+          "a": 0.52,
+          "b": 1.1
+        },
+        {
+          "w": "anaknya",
+          "a": 1.38,
+          "b": 1.78
+        },
+        {
+          "w": "yang",
+          "a": 1.78,
+          "b": 1.9
+        },
+        {
+          "w": "SMP,",
+          "a": 1.9,
+          "b": 2.38
+        },
+        {
+          "w": "menggerutu.",
+          "a": 2.62,
+          "b": 3.1
+        },
+        {
+          "w": "Kasurnya",
+          "a": 3.38,
+          "b": 4.08
+        },
+        {
+          "w": "kan",
+          "a": 4.08,
+          "b": 4.2
+        },
+        {
+          "w": "nggak",
+          "a": 4.2,
+          "b": 4.36
+        },
+        {
+          "w": "kotor,",
+          "a": 4.36,
+          "b": 4.96
+        },
+        {
+          "w": "Bu.\"",
+          "a": 5.06,
+          "b": 5.72
+        }
+      ],
+      "text": "Raka menggerutu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Raka menggerutu",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ritual",
+      "kind": "normal",
+      "dur": 5.14,
+      "narration": "Kasur digotong ke halaman, ditepuk-tepuk, lalu dibalik waktu siang.",
+      "words": [
+        {
+          "w": "Kasur",
+          "a": 0,
+          "b": 1.32
+        },
+        {
+          "w": "digotong",
+          "a": 1.32,
+          "b": 1.7
+        },
+        {
+          "w": "ke",
+          "a": 1.7,
+          "b": 1.8
+        },
+        {
+          "w": "halaman,",
+          "a": 1.8,
+          "b": 2.3
+        },
+        {
+          "w": "ditepuk",
+          "a": 2.66,
+          "b": 2.92
+        },
+        {
+          "w": "-tepuk,",
+          "a": 2.92,
+          "b": 3.3
+        },
+        {
+          "w": "lalu",
+          "a": 3.56,
+          "b": 3.74
+        },
+        {
+          "w": "dibalik",
+          "a": 3.74,
+          "b": 4.04
+        },
+        {
+          "w": "waktu",
+          "a": 4.04,
+          "b": 4.26
+        },
+        {
+          "w": "siang.",
+          "a": 4.26,
+          "b": 4.56
+        }
+      ],
+      "text": "Digotong, ditepuk, dibalik",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Digotong, ditepuk, dibalik",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lupa",
+      "kind": "normal",
+      "dur": 6.68,
+      "narration": "Lalu sebulan penuh hujan terus. Empat Minggu kasur tidak dijemur, dan baunya mulai apak.",
+      "words": [
+        {
+          "w": "Lalu",
+          "a": 0,
+          "b": 0.6
+        },
+        {
+          "w": "sebulan",
+          "a": 0.6,
+          "b": 1.08
+        },
+        {
+          "w": "penuh",
+          "a": 1.08,
+          "b": 1.42
+        },
+        {
+          "w": "hujan",
+          "a": 1.42,
+          "b": 1.92
+        },
+        {
+          "w": "terus.",
+          "a": 1.92,
+          "b": 2.26
+        },
+        {
+          "w": "Empat",
+          "a": 2.7,
+          "b": 3.04
+        },
+        {
+          "w": "Minggu",
+          "a": 3.04,
+          "b": 3.4
+        },
+        {
+          "w": "kasur",
+          "a": 3.4,
+          "b": 3.8
+        },
+        {
+          "w": "tidak",
+          "a": 3.8,
+          "b": 4
+        },
+        {
+          "w": "dijemur,",
+          "a": 4,
+          "b": 4.4
+        },
+        {
+          "w": "dan",
+          "a": 4.56,
+          "b": 4.86
+        },
+        {
+          "w": "baunya",
+          "a": 4.86,
+          "b": 5.2
+        },
+        {
+          "w": "mulai",
+          "a": 5.2,
+          "b": 5.68
+        },
+        {
+          "w": "apak.",
+          "a": 5.68,
+          "b": 6.04
+        }
+      ],
+      "text": "Empat Minggu tidak dijemur",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Empat Minggu tidak dijemur",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bersin",
+      "kind": "normal",
+      "dur": 7.44,
+      "narration": "Tiap bangun tidur, Raka bersin-bersin. \"Bu, kasurnya kenapa sih?\" Padahal sepreinya baru diganti.",
+      "words": [
+        {
+          "w": "Tiap",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "bangun",
+          "a": 0.68,
+          "b": 0.96
+        },
+        {
+          "w": "tidur,",
+          "a": 0.96,
+          "b": 1.38
+        },
+        {
+          "w": "Raka",
+          "a": 1.58,
+          "b": 1.78
+        },
+        {
+          "w": "bersin",
+          "a": 1.78,
+          "b": 2.02
+        },
+        {
+          "w": "-bersin.",
+          "a": 2.02,
+          "b": 2.36
+        },
+        {
+          "w": "Bu,",
+          "a": 2.74,
+          "b": 3.08
+        },
+        {
+          "w": "kasurnya",
+          "a": 3.18,
+          "b": 3.6
+        },
+        {
+          "w": "kenapa",
+          "a": 3.6,
+          "b": 4.1
+        },
+        {
+          "w": "sih?",
+          "a": 4.1,
+          "b": 4.34
+        },
+        {
+          "w": "Padahal",
+          "a": 4.62,
+          "b": 5.18
+        },
+        {
+          "w": "sepreinya",
+          "a": 5.18,
+          "b": 5.52
+        },
+        {
+          "w": "baru",
+          "a": 5.52,
+          "b": 5.72
+        },
+        {
+          "w": "diganti.",
+          "a": 5.72,
+          "b": 6.22
+        }
+      ],
+      "text": "Bangun tidur, bersin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bangun tidur, bersin",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "fakta",
+      "kind": "result",
+      "dur": 15.16,
+      "narration": "Ternyata di dalam kasur tinggal tungau, terlalu kecil untuk dilihat. Mereka makan serpihan kulit kita, dan hidupnya bergantung pada lembap. Dalam satu penelitian, telur tungau yang kena matahari langsung tiga jam tidak menetas.",
+      "words": [
+        {
+          "w": "Ternyata",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "di",
+          "a": 0.68,
+          "b": 1
+        },
+        {
+          "w": "dalam",
+          "a": 1,
+          "b": 1.26
+        },
+        {
+          "w": "kasur",
+          "a": 1.26,
+          "b": 1.74
+        },
+        {
+          "w": "tinggal",
+          "a": 1.74,
+          "b": 2.26
+        },
+        {
+          "w": "tungau,",
+          "a": 2.26,
+          "b": 2.98
+        },
+        {
+          "w": "terlalu",
+          "a": 3.18,
+          "b": 3.66
+        },
+        {
+          "w": "kecil",
+          "a": 3.66,
+          "b": 4
+        },
+        {
+          "w": "untuk",
+          "a": 4,
+          "b": 4.16
+        },
+        {
+          "w": "dilihat.",
+          "a": 4.16,
+          "b": 4.62
+        },
+        {
+          "w": "Mereka",
+          "a": 4.94,
+          "b": 5.6
+        },
+        {
+          "w": "makan",
+          "a": 5.6,
+          "b": 5.94
+        },
+        {
+          "w": "serpihan",
+          "a": 5.94,
+          "b": 6.3
+        },
+        {
+          "w": "kulit",
+          "a": 6.3,
+          "b": 6.54
+        },
+        {
+          "w": "kita,",
+          "a": 6.54,
+          "b": 6.84
+        },
+        {
+          "w": "dan",
+          "a": 7,
+          "b": 7.26
+        },
+        {
+          "w": "hidupnya",
+          "a": 7.26,
+          "b": 7.68
+        },
+        {
+          "w": "bergantung",
+          "a": 7.68,
+          "b": 8.28
+        },
+        {
+          "w": "pada",
+          "a": 8.28,
+          "b": 8.48
+        },
+        {
+          "w": "lembap.",
+          "a": 8.48,
+          "b": 8.8
+        },
+        {
+          "w": "Dalam",
+          "a": 9.24,
+          "b": 9.7
+        },
+        {
+          "w": "satu",
+          "a": 9.7,
+          "b": 9.88
+        },
+        {
+          "w": "penelitian,",
+          "a": 9.88,
+          "b": 10.46
+        },
+        {
+          "w": "telur",
+          "a": 10.84,
+          "b": 11.1
+        },
+        {
+          "w": "tungau",
+          "a": 11.1,
+          "b": 11.44
+        },
+        {
+          "w": "yang",
+          "a": 11.44,
+          "b": 11.58
+        },
+        {
+          "w": "kena",
+          "a": 11.58,
+          "b": 11.74
+        },
+        {
+          "w": "matahari",
+          "a": 11.74,
+          "b": 12.16
+        },
+        {
+          "w": "langsung",
+          "a": 12.16,
+          "b": 12.42
+        },
+        {
+          "w": "tiga",
+          "a": 12.42,
+          "b": 12.66
+        },
+        {
+          "w": "jam",
+          "a": 12.66,
+          "b": 12.96
+        },
+        {
+          "w": "tidak",
+          "a": 12.96,
+          "b": 13.32
+        },
+        {
+          "w": "menetas.",
+          "a": 13.32,
+          "b": 13.78
+        }
+      ],
+      "text": "Tungau suka kasur lembap",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tungau suka kasur lembap",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "minggu",
+      "kind": "normal",
+      "dur": 4.42,
+      "narration": "Minggu berikutnya cerah. Raka yang menggotong kasur ke halaman duluan.",
+      "words": [
+        {
+          "w": "Minggu",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "berikutnya,",
+          "a": 0.68,
+          "b": 1.24
+        },
+        {
+          "w": "cerah.",
+          "a": 1.46,
+          "b": 1.88
+        },
+        {
+          "w": "Raka",
+          "a": 2.24,
+          "b": 2.8
+        },
+        {
+          "w": "yang",
+          "a": 2.8,
+          "b": 2.96
+        },
+        {
+          "w": "menggotong",
+          "a": 2.96,
+          "b": 3.34
+        },
+        {
+          "w": "kasur",
+          "a": 3.34,
+          "b": 3.62
+        },
+        {
+          "w": "ke",
+          "a": 3.62,
+          "b": 3.72
+        },
+        {
+          "w": "halaman",
+          "a": 3.72,
+          "b": 4.02
+        },
+        {
+          "w": "duluan.",
+          "a": 4.02,
+          "b": 4.42
+        }
+      ],
+      "text": "Kini Raka yang menggotong",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kini Raka yang menggotong",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Tungau debu rumah memakan serpihan kulit manusia dan menumpuk terutama di kasur dan perlengkapan tidur, tempat serpihan kulit dan lembap terkumpul.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/House_dust_mite",
+        "https://www.harvardhealth.org/allergies/control-dust-mites-control-allergy-symptoms"
+      ]
+    },
+    {
+      "text": "Tungau debu terlalu kecil untuk dilihat dengan mata telanjang.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://www.harvardhealth.org/allergies/control-dust-mites-control-allergy-symptoms"
+      ]
+    },
+    {
+      "text": "Kelembapan udara adalah faktor utama yang menentukan bertahan hidup dan berkembangnya populasi tungau debu rumah.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://europepmc.org/article/MED/10518832"
+      ]
+    },
+    {
+      "text": "Dalam penelitian laboratorium, telur tungau Dermatophagoides pteronyssinus yang terkena sinar matahari langsung selama 3 jam tidak menetas.",
+      "beats": [
+        "fakta"
+      ],
+      "sources": [
+        "https://europepmc.org/article/MED/21751035"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dongeng rumah: Bu Yanti selalu menjemur kasur tiap Minggu pagi, dan Raka menganggap itu sia-sia karena kasurnya tidak kotor. Faktanya: di dalam kasur tinggal tungau debu yang terlalu kecil untuk dilihat; mereka makan serpihan kulit dan hidupnya bergantung pada lembap, dan dalam satu penelitian telur tungau yang kena matahari langsung tiga jam tidak menetas. Ceritanya karangan, faktanya bersumber: Harvard Health Publishing, Journal of Allergy and Clinical Immunology, Experimental and Applied Acarology.",
+    "hashtags": [
+      "#tungau",
+      "#kasur",
+      "#faktaseru",
+      "#rumah",
+      "#intipyuk",
+      "#shorts"
+    ]
+  },
+  "thumb": "Kasur bersih, *kok dijemur*?",
+  "needs": [],
+  "stage": "slab",
+  "theme": "cream",
+  "look": "2d",
+  "captions": true,
+  "music": {
+    "track": "bed-funk"
+  }
+}

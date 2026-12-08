@@ -1,0 +1,12 @@
+## Benchmark
+Learn: the everyday-home picture books for children (a mother beating a mattress over a line on a Sunday morning, a boy at a rainy window) for the acting between two people and the warm, clean colour; and the cut-away plates of school biology books (the inside of a cloth or a mattress at a scale where the mites and the skin flakes show, one part named at a time) for the lens. Pace: the hook is quick hits, the bedroom is a calm two-shot with a grumble, the yard is busy work under a climbing sun, the rain slows everything, the sneezes are sudden, the lens is slow and exact, the bright Sunday is a quick warm payoff.
+Do not take: their characters, house designs, drawings or colours; no brand, packaging or logo (the mattress, the sheet, the calendar and the tee print are plain).
+
+## Structures
+1. Opening on the striped mattress over the pole, the rattan beater already swinging, the claim over it; then the bedroom: Bu Yanti pulls the mattress off the bed while Raka grumbles that it is not dirty; the yard: carried out, hung, beaten, turned at noon; the sky greys, a month of rain, four Sundays crossed off the calendar, the mattress smells; Raka wakes, sneezes twice, asks, the sheet is new; a breath; the lens opens on the sheet into the kapok: the mites, the flakes they eat, the damp they need, the eggs, the sun beam that stops them; out into the sunny yard where Raka carries the mattress out first; the loop closes on the same hit.
+2. Opening on Raka's sneeze (the trouble first), back to the rainy month and the dry Sundays before it, the lens, the sun.
+3. A split frame: a mattress that is sunned and one that is not, over one month, the lens as the verdict.
+
+## Choice
+1: the profile's dongeng rule (klipian-intip.md) puts the named person and her habit first and keeps the fact for the last third; 2 gives the trouble away in the first second and 3 turns the story into a comparison chart. From the latest Intip analysis: the hook moves from frame 0 (the beater is coming back up), the people act toward each other (a pull against a grumble, a point, a question face to face, the son carrying first), the story moves through three places, one text at a time on screen. New to the channel's 2d look: a time-lapse of a month told by the sky and a calendar, a sleeper who sits up out of his bed (the B131 build tipped back on the pillow), and a lens where a sun beam dries the damp and the eggs grey.
+signature-moment: fakta | the sun beam stops the eggs
