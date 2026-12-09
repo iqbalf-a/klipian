@@ -52,7 +52,7 @@ class MotionRoutes:
         self.end_headers()
 
     def _get_motion_projects(self):
-        return self._motion_reply(lambda: {"projects": _motion.list_projects(), "status": _motion.status()})
+        return self._motion_reply(lambda: {"projects": _motion.list_all_projects(), "status": _motion.status()})
 
     def _get_motion_project(self):
         q = parse_qs(urlparse(self.path).query)
@@ -232,7 +232,7 @@ class MotionRoutes:
         if action == "preview":
             return self._motion_reply(lambda: {"job": _motion.preview(pid)})
         if action == "render":
-            return self._motion_reply(lambda: {"job": _motion.render(pid)})
+            return self._motion_reply(lambda: {"job": _motion.render(pid, req.get("profile"))})
         if action == "cancel":
             return self._motion_reply(lambda: {"job": _motion.cancel(pid)})
         if action == "delete":

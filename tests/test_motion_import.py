@@ -85,10 +85,9 @@ class ZipRoute(unittest.TestCase):
         with self.assertRaises(motion.MotionError):
             motion.normalize_options({"maker": "nope"})
 
-    def test_zip_route_needs_a_look(self):
+    def test_zip_route_with_no_look_is_2d(self):
         paths.use_workspace(tempfile.mkdtemp())
-        with self.assertRaises(motion.MotionError):
-            motion.create("kenapa langit biru", 40, options={"maker": "zip"})
+        self.assertEqual(motion.create("kenapa langit biru", 40, options={"maker": "zip"})["options"]["look"], "2d")   # B138: no look named = 2d, every route
 
     def test_brief_says_zip_mode(self):
         paths.use_workspace(tempfile.mkdtemp())

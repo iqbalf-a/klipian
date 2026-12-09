@@ -42,8 +42,21 @@ async function loadList(selectId) {
   if (VIEW !== "videos") return;                         // the form and the skill pages show no list
   drawList();
   const want = selectId || (location.hash || "").slice(1) || CUR?.id;
-  if (want && LIST.some((p) => p.id === want)) await choose(want);
+  if (want && LIST.some((p) => p.id === want)) await openRow(want);
   else if (!CUR) showHome();
+}
+
+// The list holds every profile's videos (B138); a project's files stay in its profile, so opening one from another profile moves this tab there first.
+function inProfile(p) {
+  if (!p || !p.profile || p.profile === PROFILE) return true;
+  try { sessionStorage.setItem("klipian:profile", p.profile); sessionStorage.removeItem("klipian:profile-meta"); } catch { /* no storage: the picker asks */ }
+  return false;
+}
+function openRow(id) {
+  const p = LIST.find((x) => x.id === id);
+  if (inProfile(p)) return choose(id);
+  location.href = `/create-motion#${encodeURIComponent(id)}`;
+  location.reload();
 }
 
 // Home (no video chosen): the new-topic form and the table. A chosen video replaces it (choose() in page-detail.js).
@@ -61,7 +74,7 @@ window.addEventListener("hashchange", () => {
   if (VIEW !== "videos") return;
   const id = location.hash.slice(1);
   if (!id) { if (CUR) showHome(); }
-  else if (id !== WANT && LIST.some((p) => p.id === id)) choose(id);
+  else if (id !== WANT && LIST.some((p) => p.id === id)) openRow(id);
 });
 
 // the search, filters and order: kept while the page is open and in localStorage (the page is right without it)
@@ -129,7 +142,8 @@ function syncListBar(shown) {
   const sel = byId("rmLMusic");
   sel.innerHTML = `<option value="">All music</option>${musics.map((m) => `<option value="${esc(m)}">Music: ${esc(m)}</option>`).join("")}`;
   sel.value = TOPIC_UI.music;
-  const looks = [...new Set(LIST.map((p) => p.look).filter(Boolean))].sort();
+  const have = new Set(LIST.map((p) => p.look).filter(Boolean));
+  const looks = [...Object.keys(LOOK_NAMES).filter((l) => have.has(l)), ...[...have].filter((l) => !(l in LOOK_NAMES)).sort()];   // the order of LOOK_NAMES, "Not chosen" last
   if (TOPIC_UI.look && !looks.includes(TOPIC_UI.look)) looks.push(TOPIC_UI.look);
   const lk = byId("rmLLook");
   lk.innerHTML = `<option value="">All looks</option>${looks.map((l) => `<option value="${esc(l)}">Look: ${esc(LOOK_NAMES[l] || l)}</option>`).join("")}`;
@@ -148,7 +162,7 @@ function drawList() {
   buildListBar();
   const rows = filterTopics(LIST, TOPIC_UI);
   syncListBar(rows.length);
-  const sig = JSON.stringify([TOPIC_UI.q, TOPIC_UI.status, TOPIC_UI.need, TOPIC_UI.dur, TOPIC_UI.music, TOPIC_UI.sort]);
+  const sig = JSON.stringify([TOPIC_UI.q, TOPIC_UI.status, TOPIC_UI.need, TOPIC_UI.dur, TOPIC_UI.music, TOPIC_UI.look, TOPIC_UI.sort]);
   if (sig !== topicSig) { topicSig = sig; topicPager.first(); }
   const visible = topicPager.slice(rows);
   if (!LIST.length) { list.innerHTML = `<p class="rm-empty">No video yet. <a class="rm-link" href="/create-motion/new">Start a new motion</a>.</p>`; return; }
@@ -160,14 +174,14 @@ function drawList() {
     const done = (p.chip || {}).key === "done";
     return `
     <div class="rm-item" role="listitem" tabindex="0" data-id="${esc(p.id)}" aria-current="${CUR?.id === p.id}">
-      <b>${esc(p.title || p.topic)}${dup ? ` <small class="rm-dup" title="Another topic has the same title">same title · #${esc(String(p.id).slice(-4))}</small>` : ""}</b>
+      <b>${esc(p.title || p.topic)}${dup ? ` <small class="rm-dup" title="Another topic has the same title">same title · #${esc(String(p.id).slice(-4))}</small>` : ""}<small class="rm-item-meta">${esc(LOOK_NAMES[p.look] || p.look || "")}${p.profile ? ` · <span title="Kept in this profile${p.profile === PROFILE ? "" : "; opening it switches this tab to it"}">${esc(p.profileName || p.profile)}</span>` : ""}</small></b>
       <span class="rm-chip" data-state="${esc((p.chip || {}).state || "")}">${esc((p.chip || {}).label || "")}</span>
       <span>${esc(lengthText({ planned: p.seconds ?? p.duration, voiced: p.voiced ? p.seconds : null }))}</span>
       <span>${esc(dateText(p.updated))}</span>
       <span>${p.hasStory && p.unchecked ? `${p.unchecked} fact${p.unchecked === 1 ? "" : "s"} to check` : ""}</span>
       <span class="rm-item-act">
-        ${done ? `<a class="btn sm" href="/library">Library</a>` : `<button class="btn sm main" type="button" data-id="${esc(p.id)}">Continue</button>`}
-        <a class="btn sm quiet" href="${profileUrl(`/remotion?id=${encodeURIComponent(p.id)}`)}" target="_blank" rel="noopener" title="Remotion Studio is a separate app to edit this video frame by frame. It opens in a new tab; come back here when done.">Studio ↗</a>
+        ${done ? `<a class="btn sm" href="/library" data-profile="${esc(p.renderProfile || p.profile || "")}">Library</a>` : `<button class="btn sm main" type="button" data-id="${esc(p.id)}">Continue</button>`}
+        <a class="btn sm quiet" href="/remotion?id=${encodeURIComponent(p.id)}&profile=${encodeURIComponent(p.profile || PROFILE)}" target="_blank" rel="noopener" title="Remotion Studio is a separate app to edit this video frame by frame. It opens in a new tab; come back here when done.">Studio ↗</a>
       </span>
     </div>`;
   }).join("");
@@ -175,13 +189,18 @@ function drawList() {
 
 byId("rmList").addEventListener("click", (e) => {
   if (e.target.closest("[data-act=topicReset]")) { Object.assign(TOPIC_UI, { ...TOPIC_DEFAULT, sort: TOPIC_UI.sort }); saveTopicUI(); return drawList(); }
-  if (e.target.closest("a")) return;                      // Library / Studio links go where they point
+  const a = e.target.closest("a");
+  if (a) {                                                // Library opens in this tab, in the video's profile; Studio carries its own
+    if (a.dataset.profile && a.dataset.profile !== PROFILE && (e.ctrlKey || e.metaKey || e.shiftKey)) e.preventDefault();   // a new tab could not take this tab's profile: open it here only
+    else if (a.dataset.profile) inProfile({ profile: a.dataset.profile });
+    return;
+  }
   const b = e.target.closest(".rm-item");
-  if (b) choose(b.dataset.id);
+  if (b) openRow(b.dataset.id);
 });
 byId("rmList").addEventListener("keydown", (e) => {
   const b = e.key === "Enter" && e.target.classList.contains("rm-item") ? e.target : null;
-  if (b) choose(b.dataset.id);
+  if (b) openRow(b.dataset.id);
 });
 
 byId("rmNewCancel").addEventListener("click", () => { location.href = "/create-motion"; });
@@ -214,7 +233,7 @@ byId("rmNew").addEventListener("submit", async (e) => {
 function drawNewSummary() {
   const form = byId("rmNew");
   const pick = (sel) => form.querySelector(sel);
-  const short = (s) => s.selectedOptions[0].text.replace(/\s*[(:].*$/, "");   // "2D", "Fact", "Automatic", "Custom"
+  const short = (s) => s.selectedOptions[0].text.replace(/\s*[(:].*$/, "");   // "2D", "Fact", "Cheerful", "Custom"
   const on = (opt, label) => (pick(`[data-opt="${opt}"]`).checked ? [label] : []);
   const apps = [...form.querySelectorAll("[data-opt-app]:checked")].map((x) => x.parentElement.textContent.trim());
   const zip = pick('input[name="rmMaker"]:checked').value === "zip";
@@ -230,10 +249,7 @@ function drawNewSummary() {
   ];
   byId("rmNfSum").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd${v ? "" : ' class="rm-nf-empty"'}>${esc(v || (k === "Topic" ? "not written yet" : "none"))}</dd></div>`).join("");
   const look = pick('[data-opt="look"]').value, video = byId("rmNfVideo");
-  byId("rmNfAuto").hidden = look !== "auto";
-  video.hidden = look === "auto";
-  if (look === "auto") video.pause();
-  else if (!video.src.endsWith(`/${look}.mp4`)) { video.src = `/ui/img/looks/${look}.mp4`; video.play().catch(() => {}); }
+  if (!video.src.endsWith(`/${look}.mp4`)) { video.src = `/ui/img/looks/${look}.mp4`; video.play().catch(() => {}); }
 }
 ["input", "change"].forEach((t) => byId("rmNew").addEventListener(t, () => setTimeout(drawNewSummary)));   // after the document-level look handler (ricks unticks "Intip yuk!")
 byId("rmDur").addEventListener("click", drawNewSummary);   // after the listener above that sets newDuration

@@ -327,7 +327,7 @@ def _render_now(p: dict, story) -> dict | None:
     r = p.get("render")
     if not isinstance(r, dict):
         return None
-    if r.get("rowId") and schedule.get_row(r["rowId"]) is None:      # deleted from the workspace (Clips): it is not rendered any more
+    if r.get("rowId") and _row_in(r.get("profile"), r["rowId"]) is None:      # deleted from that profile's Clips: it is not rendered any more
         return None
     reasons = []
     if story is not None and r.get("storyHash") != _story_hash(story):
@@ -413,8 +413,6 @@ def create(topic: str, duration=DEFAULT_DURATION, notes: str = "", options: dict
     if not valid_duration(duration):
         raise MotionError("duration", duration_error())
     opts = normalize_options({**(options or {}), "music": suggest_music(topic) if (options or {}).get("music") in (None, "auto") else options["music"]})
-    if opts["maker"] == "zip" and opts["look"] == "auto":               # the pack holds the examples and code of ONE look only (small), so the look must be known
-        raise MotionError("options", "The zip route needs a look: open Optional and choose iso, 2d, text or ricks. The pack for the other AI only holds that look.")
     pid = f"{_slug(topic)}-{uuid.uuid4().hex[:4]}"
     now = int(time.time())
     p = {"id": pid, "topic": topic, "duration": duration, "notes": str(notes or "").strip()[:2000], "status": "draft",
@@ -546,8 +544,8 @@ def summary(p: dict) -> dict:
             "status": p.get("status", "draft"), "title": p.get("title", ""), "chip": g["status"]["chip"], "composition": p.get("composition", ""),
             "updated": p.get("updated"), "created": p.get("created"), "hasStory": g["story"] is not None,
             "claims": len(facts), "unchecked": sum(1 for f in facts if f.get("status") != "checked"),
-            "rowId": (p.get("render") or {}).get("rowId"), "music": options_of(p).get("music"),
-            "look": (g["story"] or {}).get("look") or options_of(p).get("look") or "auto"}   # the story's look wins (a -create video sets it there)
+            "rowId": (p.get("render") or {}).get("rowId"), "music": options_of(p).get("music"), "renderProfile": (p.get("render") or {}).get("profile"),
+            "look": (g["story"] or {}).get("look") or (p.get("options") or {}).get("look") or "auto"}   # the story's look wins; the saved option as stored, so an old "auto" stays "Not chosen"
 
 
 def list_projects() -> list[dict]:
@@ -558,6 +556,22 @@ def list_projects() -> list[dict]:
             p = _read(d / "project.json", None) if d.is_dir() else None
             if isinstance(p, dict) and p.get("id") == d.name:
                 out.append(summary(p))
+    return sorted(out, key=lambda x: x.get("updated") or 0, reverse=True)
+
+
+def list_all_projects() -> list[dict]:
+    """Every profile's projects (B138: a video belongs to no channel), each with the profile it is kept in; the current one first when ids tie."""
+    from . import profiles
+    here = paths.current_profile()
+    names = {} if here == paths.GUEST else {m["id"]: m.get("name") or m["id"] for m in profiles.list_profiles()}   # the Guest keeps to its own videos
+    names.setdefault(here, (profiles.read_meta(here) or {}).get("name") or here)
+    out = []
+    for pid, name in names.items():
+        token = paths.set_profile(pid)
+        try:
+            out += [{**p, "profile": pid, "profileName": name} for p in list_projects()]
+        finally:
+            paths._profile.reset(token)
     return sorted(out, key=lambda x: x.get("updated") or 0, reverse=True)
 
 
@@ -1315,8 +1329,8 @@ MUSIC_USE = {
     "none": "no music",
 }
 KINDS = {"otomatis": "Template (klipian's template, the fastest)", "khusus": "Custom (a video built by the agent, the best look)"}
-# the look of a Khusus video (B28): "auto" leaves the choice to the agent, which picks from the topic; the others force it (the story's `look`)
-LOOK_CHOICES = {"auto": "Automatic (chosen from the topic)", "iso": "2.5D isometric", "2d": "2D", "text": "Text", "ricks": "Ricks (3D diorama + stick cast)"}
+# the look of a Khusus video (B28): the person's choice, 2d when none (B138: the agent never chooses); the story's `look`
+LOOK_CHOICES = {"iso": "2.5D isometric", "2d": "2D", "text": "Text", "ricks": "Ricks (3D diorama + stick cast)"}
 # what the video tells (B47, B49): a fact explained, a made-up everyday story carried by one true fact, or a real sourced story with a twist
 STORY_KINDS = {"fakta": "Fact (explain it)", "dongeng": "Story + fact (a made-up story carried by one true fact)",
                "kisah": "True story (a sourced real event with a twist, B49)"}
@@ -1328,7 +1342,7 @@ FLOW_CHOICES = {"picture": "Picture first (Claude Code builds the story and the 
 # the zip route is voice first for every look (B88): the AI writes the story and the narration, the person makes the voice, then the AI builds the picture to it;
 # only a zip project made before B88 (flow "picture") was one shot
 MAKER_CHOICES = {"claude-code": "Claude Code (in the klipian folder)", "zip": "Another AI (zip import: the AI works outside this repo)"}
-DEFAULT_OPTIONS = {"loop": True, "sting": False, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "auto", "flow": "voice", "maker": "claude-code"}
+DEFAULT_OPTIONS = {"loop": True, "sting": False, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "2d", "flow": "voice", "maker": "claude-code"}
 
 
 # the words that make a topic a technology topic (PLAN P28-R phase 4): its default bed is a technology bed, any other topic gets the cheerful one
@@ -1383,8 +1397,8 @@ def normalize_options(raw) -> dict:
         out["music"] = LEGACY_MUSIC                              # a project saved before the choice keeps its bed: calm
     for key, choices in (("music", MUSIC_TRACKS), ("kind", KINDS), ("look", LOOK_CHOICES), ("story", STORY_KINDS), ("flow", FLOW_CHOICES), ("maker", MAKER_CHOICES)):
         if key in raw:
-            if key == "music" and raw[key] == "auto":                     # "sesuai topik" is resolved when the video is made (create); here it is the default
-                out[key] = DEFAULT_OPTIONS["music"]
+            if raw[key] == "auto" and key in ("music", "look"):          # music "sesuai topik" is resolved at create; look "auto" was saved before B138: 2d
+                out[key] = DEFAULT_OPTIONS[key]
                 continue
             if raw[key] not in choices:
                 raise MotionError("options", f"{key}: choose one of {', '.join(choices)}.")
@@ -1501,12 +1515,54 @@ def preview(pid: str) -> dict:
     return _start(pid, "preview", _run_preview)
 
 
-def render(pid: str) -> dict:
-    """The MP4, through the same queue as clip renders. Refused while the fact gate is not passed."""
+def render(pid: str, to: str | None = None) -> dict:
+    """The MP4, through the same queue as clip renders, saved in profile `to` (its out/motion/, Clips and Library; default the tab's). Refused while the fact gate is not passed."""
+    to = render_target(to)
     problems = render_problems(pid)
     if problems:
         raise MotionError("gate", "Cannot be rendered yet: " + " ".join(problems), problems=problems)
-    return _start(pid, "render", _run_render)
+    return _start(pid, "render", lambda p_, key, ev: _run_render(p_, key, ev, to))
+
+
+def render_target(to: str | None) -> str:
+    """Where a render is saved: a named profile, the tab's by default. The Guest renders only into the Guest (an MP4, no Clips row)."""
+    from . import profiles
+    here = paths.current_profile()
+    if not to or to == here:
+        return here
+    if here == paths.GUEST or to in (paths.GUEST, paths.ADMIN) or not paths.valid_profile_id(to) or not profiles.exists(to):
+        raise MotionError("profile", f"Cannot save the render in profile {to!r}: choose one of your profiles.")
+    return to
+
+
+def _row_in(profile: str | None, row_id: str) -> dict | None:
+    """A Clips row of another profile (a render saved there); None when the profile or the row is gone."""
+    token = paths.set_profile(profile or paths.current_profile())
+    try:
+        return schedule.get_row(row_id)
+    except (OSError, ValueError):
+        return None
+    finally:
+        paths._profile.reset(token)
+
+
+def _drop_old_render(old: dict, to: str) -> str:
+    """A render saved again in another profile moves there: the earlier Clips row goes to that profile's trash (Undo in Clips), unless it is
+    scheduled or uploaded on one platform, then it stays and the answer says so (ian 2026-12-09)."""
+    was = old.get("profile") or paths.current_profile()
+    if not old.get("rowId") or was == to:
+        return ""
+    token = paths.set_profile(was)
+    try:
+        row = schedule.get_row(old["rowId"])
+        if row is None:
+            return ""
+        if any(u["state"] != "none" for u in schedule.uploads_of(row).values()):
+            return f"The earlier render stays in {was}: it is scheduled or uploaded there."
+        schedule.delete_rows([old["rowId"]])
+        return ""
+    finally:
+        paths._profile.reset(token)
 
 
 def cancel(pid: str) -> dict:
@@ -1726,7 +1782,7 @@ def shorts_loudness(video: Path, target: float = -14.0) -> None:
     paths.replace_file(tmp, video)
 
 
-def _run_render(pid: str, key, ev: threading.Event) -> None:
+def _run_render(pid: str, key, ev: threading.Event, to: str | None = None) -> None:
     try:
         p = load(pid)
         story = render_story(pid)
@@ -1756,19 +1812,27 @@ def _run_render(pid: str, key, ev: threading.Event) -> None:
         if story.get("look") == "ricks":
             _set(key, percent=99, stage="sound", eta=None, message="Leveling the sound…")
             shorts_loudness(made)
+        to = to or paths.current_profile()
         with _LOCK:
-            name = _free_name(paths.safe_name(p["title"])[:120] or pid)
-            dest = schedule.folder_dir(MOTION_FOLDER) / name
-            shutil.move(str(made), dest)
-            thumbnail.write(dest, thumbnail.text_of(story.get("thumb"), p["title"]))   # <name>.jpg for the YouTube upload
-            row_id, _created = _add_clip_row(p, story, name)
+            token = paths.set_profile(to)                        # the MP4, its thumbnail and its Clips row go to the chosen profile
+            try:
+                name = _free_name(paths.safe_name(p["title"])[:120] or pid)
+                dest = schedule.folder_dir(MOTION_FOLDER) / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(made), dest)
+                thumbnail.write(dest, thumbnail.text_of(story.get("thumb"), p["title"]))   # <name>.jpg for the YouTube upload
+                row_id = None if to == paths.GUEST else _add_clip_row(p, story, name)[0]   # the Guest has no Clips
+            finally:
+                paths._profile.reset(token)
             p = load(pid)
+            note = _drop_old_render(p.get("render") or {}, to)
             p["status"] = "rendered"
-            p["render"] = {"kind": kind_of(p), "composition": p.get("composition") or "", "file": name, "rowId": row_id, "at": int(time.time()), "seconds": round(time.monotonic() - t0, 1),
-                           "duration": story["duration"], "storyHash": _story_hash(story)}
+            p["render"] = {"kind": kind_of(p), "composition": p.get("composition") or "", "file": name, "rowId": row_id, "profile": to, "at": int(time.time()),
+                           "seconds": round(time.monotonic() - t0, 1), "duration": story["duration"], "storyHash": _story_hash(story)}
             save(p)
-        _finish(key, pid, state="done", percent=100, eta=None, stage="", message="Done: the video is in the Library.", rowId=row_id, file=name,
-                seconds=round(time.monotonic() - t0, 1))
+        where = "the Guest's out/motion folder (no Clips row)" if to == paths.GUEST else f"the Library of {to}"
+        _finish(key, pid, state="done", percent=100, eta=None, stage="", message=f"Done: the video is in {where}." + (f" {note}" if note else ""), rowId=row_id, file=name,
+                renderTo=to, seconds=round(time.monotonic() - t0, 1))
     except MotionError as exc:
         _finish(key, pid, state="failed", message=exc.message, code=exc.code, eta=None)
     except BaseException as exc:                              # noqa: BLE001

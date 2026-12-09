@@ -433,8 +433,8 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
             return False
         if pid == _paths.GUEST:
             _profiles.ensure_dirs(pid)             # made on first use (and after "Clear guest data")
-        if pid == _paths.GUEST and (path.startswith("/api/workspace/clips") or path.startswith("/api/youtube") or path.startswith("/api/motion")
-                                      or path.startswith("/api/autopilot")):
+        if pid == _paths.GUEST and (path.startswith("/api/workspace/clips") or path.startswith("/api/youtube")
+                                      or path.startswith("/api/autopilot")):     # Motion is open: a Guest render is an MP4 only, no Clips row (motion._run_render)
             self._send_json({"error": "not available for the Guest profile"}, 403)
             return False
         return True

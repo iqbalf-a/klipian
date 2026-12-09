@@ -22,7 +22,7 @@ def check_motion() -> tuple[str, str]:
     """A motion video from topic to Clips row: the brief (built from the catalogue that remotion/ prints), the answer pasted back
     (repaired, validated by the zod schema, a fix message for what is wrong), editing text, the fact gate the SERVER enforces,
     the revision brief for rejected claims, the storyboard stills, a real render of a 2-second story through the scheduler,
-    Cancel (waiting and running), the Clips row (fileFolder motion) and its upload checks, and the Guest refused.
+    Cancel (waiting and running), the Clips row (fileFolder motion) and its upload checks, and the Guest's own list.
     Needs Node and `npm install` in remotion/: without them this check is SKIPPED."""
     import contextlib
     import http.client
@@ -87,8 +87,9 @@ def check_motion() -> tuple[str, str]:
         st, j = call("GET", "/api/motion/projects")
         if st != 200 or not j["status"]["installed"] or j["projects"] != []:
             problems.append(f"projects: {st} {str(j)[:120]}")
-        if call("GET", "/api/motion/projects", "_guest")[0] != 403:
-            problems.append("the Guest must be refused")
+        st, g = call("GET", "/api/motion/projects", "_guest")
+        if st != 200 or g.get("projects") != []:
+            problems.append(f"the Guest opens Motion and sees only its own videos (ian 2026-12-09): {st} {str(g)[:80]}")
 
         # --- create: refusals first
         for body, what in (({"topic": "ab", "duration": 45}, "a topic that is too short"), ({"topic": "fakta seru tentang colokan", "duration": 200}, "a length that is not offered")):
@@ -101,8 +102,11 @@ def check_motion() -> tuple[str, str]:
         tid = j.get("project", {}).get("id")
         if not p30 or not tid:
             return FAIL, f"create failed: {j}"
-        if call("GET", "/api/motion/projects", "mo2")[1]["projects"] != []:
-            problems.append("another profile must not see these videos")
+        seen = {p["id"]: p.get("profile") for p in call("GET", "/api/motion/projects", "mo2")[1]["projects"]}
+        if seen.get(p30) != "mo1" or seen.get(tid) != "mo1":
+            problems.append("another profile's list shows these videos, tagged with the profile they are kept in (B138)")
+        if call("GET", f"/api/motion/project?id={p30}", "mo2")[0] == 200:
+            problems.append("another profile does not open a video kept in mo1 (the page moves the tab there first)")
 
         # --- the brief: built from the catalogue, in one self-contained file
         st, j = call("GET", f"/api/motion/brief?id={p30}&kind=main")
@@ -354,6 +358,28 @@ def check_motion() -> tuple[str, str]:
         if not {"queued", "running"} & seen:
             problems.append("the page can watch the render")
 
+        # --- rendered again into another profile (ian 2026-12-09): the MP4 and its row go to mo2's out/motion and Clips, the draft row in mo1 to mo1's trash
+        first = j["rowId"]
+        if post("render", {"id": tid, "profile": "nope"})[0] != 400:
+            problems.append("a render into a profile that does not exist is refused")
+        st, j2 = post("render", {"id": tid, "profile": "mo2"})
+        end = time.time() + 150
+        while time.time() < end:
+            j2 = call("GET", f"/api/motion/status?id={tid}")[1]["job"]
+            if j2["state"] in ("failed", "cancelled") or (j2["state"] == "done" and j2.get("renderTo") == "mo2"):
+                break
+            time.sleep(0.2)
+        tok2 = paths.set_profile("mo2")
+        try:
+            row2 = schedule.get_row(j2.get("rowId") or "")
+            file2 = schedule.row_file(row2) if row2 else None
+        finally:
+            paths._profile.reset(tok2)
+        d = call("GET", f"/api/motion/project?id={tid}")[1]["project"]
+        if j2["state"] != "done" or not row2 or not file2 or not file2.is_file() or schedule.get_row(first) is not None \
+                or (d.get("render") or {}).get("profile") != "mo2" or "Library of mo2" not in j2.get("message", ""):
+            problems.append(f"render into mo2: the row and the MP4 are mo2's, mo1's draft row is gone, the video remembers mo2: {str(j2)[:160]}")
+
         # --- a custom composition (remotion/videos/<slug>/): hidden ones are not offered, a missing one is refused, and the stills and the render
         # go the same way as the template's (project -> Node job -> file -> Clips row), reading the same checked story
         st, j = call("GET", "/api/motion/projects")
@@ -406,15 +432,21 @@ def check_motion() -> tuple[str, str]:
             if st != 200 or png[1:4] != b"PNG":
                 problems.append("a still of a custom composition is a PNG")
 
-        # --- rendering again makes a second file and row (never overwriting the first), then delete the video: the Clips row stays
+        # --- rendering again makes a second file (never overwriting the first); the last render was in mo2, so its draft row moves back here
+        # (B138 g: one row, in the profile of the last render); then delete the video: the Clips row stays
         st, j = post("render", {"id": tid})
         job = wait(tid)
         d = call("GET", f"/api/motion/project?id={tid}")[1]["project"]
         names = sorted(p.name for p in schedule.folder_dir("motion").glob("*.mp4"))
-        if job["state"] != "done" or len(names) != 2 or len(schedule.load_clips()) != 2:
-            problems.append(f"a second render keeps the first: {names} {job['state']}")
+        tok2 = paths.set_profile("mo2")
+        try:
+            left_in_mo2 = len(schedule.load_clips())
+        finally:
+            paths._profile.reset(tok2)
+        if job["state"] != "done" or len(names) != 2 or len(schedule.load_clips()) != 1 or left_in_mo2 != 0:
+            problems.append(f"a second render keeps the first file, and the row moves back from mo2: {names} {job['state']} mo2 rows {left_in_mo2}")
         st, j = post("delete", {"id": tid})
-        if st != 200 or call("GET", f"/api/motion/project?id={tid}")[0] != 404 or len(schedule.load_clips()) != 2:
+        if st != 200 or call("GET", f"/api/motion/project?id={tid}")[0] != 404 or len(schedule.load_clips()) != 1:
             problems.append("deleting a video keeps its Clips rows")
         st, j = post("delete", {"id": p30})
         if st != 200:
@@ -429,7 +461,7 @@ def check_motion() -> tuple[str, str]:
     if problems:
         return FAIL, "\n      ".join(problems[:14])
     return PASS, (f"brief from the catalogue, paste (repair, schema errors, fix message), edits, fact gate enforced by the server, revision brief, stills, "
-                  f"a real 2 s render in {spent} (Cancel waiting and running), Clips row in out/motion/ ready for upload, a custom composition (stills and render), Guest refused")
+                  f"a real 2 s render in {spent} (Cancel waiting and running), Clips row in out/motion/ ready for upload, a custom composition (stills and render), the Guest's own list")
 
 
 # --------------------------------------------------------------------------
@@ -699,14 +731,14 @@ def check_motion_brief() -> tuple[str, str]:
     profiles.hashtag_settings = lambda: {"placement": "title", "shorts": True, "titleTags": 3}   # a fixed setting, never the workspace's
     try:
         for d in (30, 45, 60):
-            text = motion.build_brief({"topic": "Kenapa colokan panas", "duration": d, "notes": ""})
+            text = motion.build_brief({"topic": "Kenapa colokan panas", "duration": d, "notes": "", "options": {"look": "iso"}})     # iso: the must list holds the iso rules (no look = 2d, B138)
             for want in must:
                 if want not in text:
                     problems.append(f"the {d} s brief lost {want!r}")
             for old in stale:
                 if old in text:
                     problems.append(f"the {d} s brief still says {old!r}")
-            khusus = motion.build_brief({"topic": "Kenapa colokan panas", "duration": d, "notes": "", "options": {"kind": "khusus"}})
+            khusus = motion.build_brief({"topic": "Kenapa colokan panas", "duration": d, "notes": "", "options": {"kind": "khusus", "look": "iso"}})
             for want in ("Animation recipe", "wide shot", "the root of your checkout", "remotion/videos/cara-kerja-hujan-buatan", "wide.png", "beats.json", "build a set, not a specimen", "npm run fill -- ", "over 35 %", "establishing push", "copy their structure and style, not their set", "sfx.ts by hand", "about 1 event a second"):
                 if want not in khusus:
                     problems.append(f"the {d} s Khusus brief lost {want!r}")
@@ -730,9 +762,8 @@ def check_motion_brief() -> tuple[str, str]:
             one = motion_brief_cli.brief_for("Kenapa colokan panas", look)
             if ("Also read `remotion/DESIGN-iso.md`" in one) != (look == "iso") or ("do not read `remotion/DESIGN-iso.md`" in one) != (look != "iso") or "RULE-LOG.md" not in one:
                 problems.append(f"the {look} brief tells the wrong files to read (DESIGN-iso.md only for iso, never RULE-LOG.md)")
-        for want in ("Choose the look", "1. `iso` when", "2. `2d` when", "3. `text` when", "gaya: iso/2d/teks, karena"):
-            if want not in cli:
-                problems.append(f"the brief that lets the agent choose lost {want!r}")
+        if "**Look 2d (B28):**" not in cli or "**Look iso (B28):**" in cli:
+            problems.append("a brief with no look is a 2d brief (B138: the agent never chooses)")
         if any(len(motion_brief_cli.brief_for("Kenapa colokan panas", lk)) >= 40000 for lk in (None, "iso", "2d", "text", "ricks")):
             problems.append("a brief for a look is 40000 characters or more")
         for want in ("about 40 seconds", "Intip yuk!", "loop-back", "Target voice apps:", "### Step 6"):
@@ -750,23 +781,23 @@ def check_motion_brief() -> tuple[str, str]:
                 problems.append(f"the brief CLI refuses {bad}")
             except motion.MotionError:
                 pass
-        if motion.normalize_options({})["look"] != "auto" or motion.options_of({"topic": "x", "duration": 45, "options": {"music": "sunny"}})["look"] != "auto":
-            problems.append("the look option is auto by default, also for an old project without it")
+        if motion.normalize_options({})["look"] != "2d" or motion.options_of({"topic": "x", "duration": 45, "options": {"music": "sunny"}})["look"] != "2d"                 or motion.normalize_options({"look": "auto"})["look"] != "2d":
+            problems.append("the look option is 2d by default, also for an old project without it or saved as auto (B138)")
         try:
             motion.normalize_options({"look": "3d"})
             problems.append("a wrong look is refused")
         except motion.MotionError as exc:
-            if "auto, iso, 2d, text" not in str(exc):
+            if "iso, 2d, text" not in str(exc):
                 problems.append(f"the wrong-look message lists the choices: {exc}")
         base = {"topic": "Kenapa colokan panas", "duration": 45, "notes": ""}
         forced = motion.build_brief({**base, "options": {"kind": "khusus", "music": "sunny", "look": "2d"}})
         if "**Look 2d (B28):**" not in forced or "**Look iso (B28):**" in forced or "**Look text (B28):**" in forced or "Choose the look" in forced:
             problems.append("a project with look 2d gets only the 2d look rules")
-        if "-create 2d 45" not in motion.short_command({**base, "options": {"music": "sunny", "look": "2d"}}):
-            problems.append("the short command of a look 2d project has the 2d token")
+        if "-create 2.5d 45" not in motion.short_command({**base, "options": {"music": "sunny", "look": "iso"}}) or " 2d " in motion.short_command({**base, "options": {"music": "sunny", "look": "2d"}}):
+            problems.append("the short command has the token of a chosen look, and none for 2d (the default, B138)")
         auto = motion.build_brief({**base, "options": {"kind": "khusus", "music": "sunny", "look": "auto"}})
-        if "Choose the look" not in auto or any(t in motion.short_command({**base, "options": {"music": "sunny", "look": "auto"}}) for t in ("2.5d", " 2d ", "teks")):
-            problems.append("look auto leaves the choice to the agent: the choose text and no look token")
+        if "**Look 2d (B28):**" not in auto or " 2d " in motion.short_command({**base, "options": {"music": "sunny", "look": "auto"}}):
+            problems.append("a project saved with look auto gets the 2d brief and the 2d token (B138)")
         motion.build_brief({**base, "options": {"kind": "otomatis", "music": "sunny", "look": "iso"}})      # the template kind ignores the look: no error
         short = motion.short_command({"topic": "Kenapa colokan panas", "duration": 45, "notes": "", "options": {"music": motion.suggest_music("Kenapa colokan panas")}})
         if short != '-create 45 "Kenapa colokan panas"':

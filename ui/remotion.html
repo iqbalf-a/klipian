@@ -80,11 +80,11 @@
           </section>
           <div class="rm-group rm-nf-opts" id="rmOptsNew">
             <section class="rm-nf-sec">
-              <div class="rm-nf-head"><h2>Look and sound</h2><p class="rm-hint">Automatic lets Claude Code choose from the topic.</p></div>
+              <div class="rm-nf-head"><h2>Look and sound</h2><p class="rm-hint">The look is 2D unless you choose another. Automatic music is chosen from the topic.</p></div>
               <div class="rm-nf-body rm-nf-look">
                 <div class="rm-nf-fields">
                   <label class="ws-field"><span class="rm-nf-label">Look</span>
-                    <select class="ws-input rm-boxed" data-opt="look"><option value="auto" selected>Automatic (chosen from the topic)</option><option value="iso">2.5D isometric</option><option value="2d">2D</option><option value="text">Text</option><option value="ricks">Ricks (3D diorama + stick cast)</option></select>
+                    <select class="ws-input rm-boxed" data-opt="look"><option value="2d" selected>2D</option><option value="iso">2.5D isometric</option><option value="text">Text</option><option value="ricks">Ricks (3D diorama + stick cast)</option></select>
                   </label>
                   <label class="ws-field"><span class="rm-nf-label">Story</span>
                     <select class="ws-input rm-boxed" data-opt="story"><option value="fakta" selected>Fact (explain it)</option><option value="dongeng">Story + fact (a made-up story carried by one true fact)</option><option value="kisah">True story (a sourced real event with a twist)</option></select>
@@ -100,7 +100,7 @@
               <div class="rm-nf-head"><h2>Opening and ending</h2><p class="rm-hint">How the video starts and how it ends.</p></div>
               <div class="rm-nf-body rm-nf-checks">
                 <label class="rm-check"><input type="checkbox" data-opt="loop" checked> Loop: the end returns to the first scene</label>
-                <label class="rm-check"><input type="checkbox" data-opt="sting" checked> "Intip yuk!" after the hook</label>
+                <label class="rm-check"><input type="checkbox" data-opt="sting"> "Intip yuk!" after the hook</label>
                 <label class="rm-check"><input type="checkbox" data-opt="direct"> Hook straight into the topic: a statement, not a "Kenapa ..." question (always on for Ricks)</label>
               </div>
             </section>
@@ -148,8 +148,7 @@
           </div>
           <aside class="ws-panel rm-nf-side" aria-labelledby="rmNfSumH">
             <div class="rm-nf-preview">
-              <video class="rm-nf-video" id="rmNfVideo" muted loop autoplay playsinline hidden></video>
-              <p class="rm-hint rm-nf-auto" id="rmNfAuto">Look: automatic. Claude Code picks it from the topic; choose a look to see a sample.</p>
+              <video class="rm-nf-video" id="rmNfVideo" muted loop autoplay playsinline></video>
             </div>
             <h2 class="rm-nf-sumh" id="rmNfSumH">Summary</h2>
             <dl class="rm-nf-sum" id="rmNfSum"></dl>

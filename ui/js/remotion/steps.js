@@ -100,17 +100,17 @@ const itemLabel = (t) => ITEM_LABEL[t] || t;
 
 // what the video tells (B47): klipian/motion.py STORY_KINDS
 const STORY_LABELS = [["fakta", "Fact (explain it)"], ["dongeng", "Story + fact (a made-up story carried by one true fact)"], ["kisah", "True story (a sourced real event with a twist)"]];
-// the look of a Khusus video (B28): auto leaves the choice to Claude Code; the others force it
+// the look of a Khusus video (B28): 2d unless the person chooses another (B138: never the agent)
 // the order of a Khusus video: klipian/motion.py FLOW_CHOICES
 const FLOW_LABELS = [["picture", "Picture first"], ["voice", "Voice first"]];
 const MAKER_LABELS = [["claude-code", "Claude Code (in the klipian folder)"], ["zip", "Another AI (zip import: Claude web or any AI outside this repo)"]];
-const LOOK_LABELS = [["auto", "Automatic (chosen from the topic)"], ["iso", "2.5D isometric"], ["2d", "2D"], ["text", "Text"], ["ricks", "Ricks (3D diorama + stick cast)"]];
+const LOOK_LABELS = [["2d", "2D"], ["iso", "2.5D isometric"], ["text", "Text"], ["ricks", "Ricks (3D diorama + stick cast)"]];
 
 function optionsSummary(o) {
   if (!o) return "";
   const music = (typeof MUSIC_LABELS !== "undefined" && MUSIC_LABELS[o.music]) || o.music;
   const apps = (o.voiceTargets || []).length;
-  const look = o.look && o.look !== "auto" ? (LOOK_LABELS.find(([v]) => v === o.look) || [])[1] : "";
+  const look = o.look ? (LOOK_LABELS.find(([v]) => v === o.look) || [])[1] : "";
   return [...(o.maker === "zip" ? ["another AI (zip)"] : []), ...(o.flow === "voice" ? ["voice first"] : []), ...(look ? [`look ${look}`] : []), o.loop ? "loop" : "no loop", o.sting ? '"Intip yuk!"' : 'no "Intip yuk!"', ...(o.direct ? ["hook straight in"] : []), ...(o.story === "dongeng" ? ["story + fact"] : []), ...(o.story === "kisah" ? ["true story"] : []), `music ${music}`, `${apps} voice app${apps === 1 ? "" : "s"}`].join(", ");
 }
 

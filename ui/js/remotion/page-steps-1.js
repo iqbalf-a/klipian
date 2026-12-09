@@ -60,8 +60,7 @@ function optionsHTML(opts, id) {
     <label class="rm-check"><input type="checkbox" data-opt="direct" ${opts.direct ? "checked" : ""}> Hook straight into the topic (no "Kenapa ..." opener)</label>
     <span class="rm-hint">Straight into the topic: a statement, not a question. Always on for Ricks.</span>
     <label class="ws-field">Look ${sel("look", LOOK_LABELS)}</label>
-    <video class="rm-look-img" muted loop autoplay playsinline ${opts.look && opts.look !== "auto" ? `src="/ui/img/looks/${opts.look}.mp4"` : "hidden"}></video>
-    <span class="rm-hint">Automatic: Claude Code picks the look from the topic.</span>
+    <video class="rm-look-img" muted loop autoplay playsinline src="/ui/img/looks/${esc(opts.look || "2d")}.mp4"></video>
     <label class="ws-field">Story ${sel("story", STORY_LABELS)}</label>
     <span class="rm-hint">Story + fact: made-up people, one true fact explained near the end.</span>
     <label class="ws-field">Music ${sel("music", Object.entries(MUSIC_LABELS))}</label>
@@ -72,18 +71,17 @@ function optionsHTML(opts, id) {
   </div>`;
 }
 
-// a short silent sample clip of the chosen look (ui/img/looks/<look>.mp4); none for automatic
+// a short silent sample clip of the chosen look (ui/img/looks/<look>.mp4)
 document.addEventListener("change", (e) => {
   if (!e.target.matches || !e.target.matches('select[data-opt="look"]')) return;
   const group = e.target.closest(".rm-group");
   const sting = group?.querySelector('[data-opt="sting"]');
-  if (sting) sting.checked = e.target.value !== "ricks";              // ricks has its own channel: no "Intip yuk!" unless ticked again (B46 l)
+  if (sting && e.target.value === "ricks") sting.checked = false;     // ricks never has "Intip yuk!" (B46 l); the other looks keep the box as it is (opt-in, B132)
   const direct = group?.querySelector('[data-opt="direct"]');
   if (direct && e.target.value === "ricks") direct.checked = true;    // ricks always goes straight into the topic
   const img = group?.querySelector(".rm-look-img");
   if (!img) return;
-  img.hidden = e.target.value === "auto";
-  if (img.hidden) img.pause(); else { img.src = `/ui/img/looks/${e.target.value}.mp4`; img.title = `Sample: ${e.target.selectedOptions[0].text}`; img.play().catch(() => {}); }
+  img.src = `/ui/img/looks/${e.target.value}.mp4`; img.title = `Sample: ${e.target.selectedOptions[0].text}`; img.play().catch(() => {});
 });
 
 // the maker of a new video (its own section of the form, not an option): the zip route shows its steps (every route is voice first, B88)
