@@ -113,7 +113,11 @@ def missing_tokens(src: str) -> list[str]:
 
 
 def import_zip(zip_path: str, wav: str | None = None, replace: bool = False, profile: str | None = None, force: bool = False) -> dict:
-    """The command line: the zip becomes a NEW Motion project. Returns {slug, id, created, voice, warnings}."""
+    """The command line: the zip becomes a NEW Motion project. Returns {slug, id, created, voice, profile, warnings}."""
+    from . import profiles
+    home = profile or motion_register.PROFILE
+    if not profiles.exists(home):                                    # before the folder is written: a refusal after it would leave the folder behind
+        raise motion.MotionError("profile", f'there is no profile "{home}" to put the video in: make it on the Profiles page, or pass --profile')
     slug, warnings = check_zip(zip_path, replace, force)
     return {"slug": slug, **motion_register.register(slug, wav, profile), "warnings": warnings}
 
@@ -181,7 +185,7 @@ def main(argv: list[str] | None = None) -> None:
         r = import_zip(a.zip, a.wav, a.replace, a.profile, a.force)
     except motion.MotionError as e:
         sys.exit(f"motion_import: {e}")
-    print(f'imported {r["slug"]} -> motion project {r["id"]}' + (" (voice imported)" if r["voice"] else ""))
+    print(f'imported {r["slug"]} -> motion project {r["id"]} in profile {r["profile"]}' + (" (voice imported)" if r["voice"] else ""))
     for w in r["warnings"]:
         print(w)
 

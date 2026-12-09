@@ -1,8 +1,11 @@
 """python -m unittest tests.test_motion_register : a -create run finds the project ian made for the topic by the slug, even when the story renamed it."""
+import json
 import tempfile
 import unittest
+from pathlib import Path
 
 from klipian import motion, paths, profiles
+from klipian import motion_register
 from klipian.motion_register import slug_of_topic
 
 TOPIC = "Ibu Kos yang Selalu Memasukkan Sendok Logam ke Panci Sup yang Keasinan"
@@ -36,6 +39,44 @@ class AllProfiles(unittest.TestCase):
             self.assertEqual([p["id"] for p in motion.list_projects()], [made[a]])      # the rest of klipian still sees one profile
         finally:
             paths._profile.reset(token)
+
+
+class RegisterEverywhere(unittest.TestCase):
+    """B138 (audit-005 #7): -create finds the topic in any profile and never makes a second project for it."""
+    def setUp(self):
+        root = Path(tempfile.mkdtemp())
+        paths.use_workspace(str(root / "ws"))
+        self.old_root = motion.VIDEOS_ROOT
+        motion.VIDEOS_ROOT = root / "videos"
+        self.addCleanup(setattr, motion, "VIDEOS_ROOT", self.old_root)
+        (root / "videos" / "uji-slug").mkdir(parents=True)
+        (root / "videos" / "uji-slug" / "story.json").write_text(json.dumps({"titles": ["Uji"], "duration": 40, "look": "2d"}), encoding="utf-8")
+
+    def test_a_project_in_another_profile_is_found_there(self):
+        other = profiles.create("Lain")["id"]
+        profiles.create("klipian intip")
+        token = paths.set_profile(other)
+        try:
+            pid = motion.create("uji topik", 40)["id"]
+            p = motion.load(pid)
+            p["composition"] = "uji-slug"
+            motion.save(p)
+        finally:
+            paths._profile.reset(token)
+        r = motion_register.register("uji-slug")
+        self.assertEqual((r["id"], r["created"], r["profile"]), (pid, False, other))
+        token = paths.set_profile(motion_register.PROFILE)
+        try:
+            self.assertEqual(motion.list_projects(), [])                   # nothing made in klipian-intip
+        finally:
+            paths._profile.reset(token)
+
+    def test_a_missing_home_profile_is_refused(self):
+        with self.assertRaises(motion.MotionError):
+            motion_register.register("uji-slug", profile="tidak-ada")
+        from klipian import motion_import
+        with self.assertRaises(motion.MotionError):                         # refused before the zip is even read: no folder left behind
+            motion_import.import_zip("tidak-ada.zip", profile="tidak-ada")
 
 
 if __name__ == "__main__":

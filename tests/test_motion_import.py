@@ -8,7 +8,7 @@ import unittest.mock
 import zipfile
 from pathlib import Path
 
-from klipian import motion, motion_import, motion_pack, paths
+from klipian import motion, motion_import, motion_pack, paths, profiles
 
 
 def _zip(files: dict[str, bytes]) -> str:
@@ -114,6 +114,7 @@ class RoundTrip(unittest.TestCase):
         if not ok:
             self.skipTest(why)
         paths.use_workspace(tempfile.mkdtemp())
+        profiles.create("klipian intip")                                   # the profile a new -create video goes to must exist (audit-005 #7)
         for look, slugs in motion_pack.EXAMPLES.items():
             slug = slugs[0]
             src = motion.videos_root() / slug

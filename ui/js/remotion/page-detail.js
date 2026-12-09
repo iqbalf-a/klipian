@@ -12,6 +12,7 @@ async function choose(id) {
   byId("rmMain").hidden = false;
   stopPoll();
   NARR = null; NARR_APP = null;
+  renderTo = "";                                  // "Save to profile" starts on this tab's profile for every video (ian 2026-12-09)
   try {
     CUR = (await call(`${API}/project?id=${encodeURIComponent(id)}`)).project;
   } catch (e) {
@@ -30,8 +31,8 @@ async function refresh() {
   CUR = (await call(`${API}/project?id=${encodeURIComponent(CUR.id)}`)).project;
   const i = LIST.findIndex((p) => p.id === CUR.id);
   if (i >= 0) {
-    const { id, topic, duration, seconds, voiced, status, title, chip, claims, unchecked, hasStory, updated, composition } = CUR;
-    LIST[i] = { ...LIST[i], id, topic, duration, seconds, voiced, status, title, chip, claims, unchecked, hasStory, updated, composition };
+    const { id, topic, duration, seconds, voiced, status, title, chip, claims, unchecked, hasStory, updated, composition, look, renderProfile } = CUR;
+    LIST[i] = { ...LIST[i], id, topic, duration, seconds, voiced, status, title, chip, claims, unchecked, hasStory, updated, composition, look, renderProfile };   // the row's look and Library link follow a new story or render
   }
   if (isVoiceFirst(CUR)) { briefCache.delete(`${CUR.id}:main`); prefetchBrief(); }   // the brief is another one once the voice is matched (stage 2)
   const active = activeStepFor(CUR);
