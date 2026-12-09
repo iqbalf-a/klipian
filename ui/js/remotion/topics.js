@@ -3,7 +3,7 @@
 
 const TOPIC_SORTS = { updated: "Last changed", created: "Last created", name: "Name A-Z", stage: "Needs action first" };
 const TOPIC_STATUSES = { all: "All", draft: "Draft", story: "Story", checked: "Checked", rendered: "Rendered" };
-const TOPIC_DEFAULT = { q: "", status: "all", need: false, dur: 0, music: "", sort: "updated" };
+const TOPIC_DEFAULT = { q: "", status: "all", need: false, dur: 0, music: "", look: "", sort: "updated" };
 
 // a topic needs a move from the person when the backend's next step (chip.key) is not "already rendered and current" or "not ready"
 const topicNeedsAction = (p) => !["done", "blocked"].includes((p.chip || {}).key);
@@ -26,10 +26,11 @@ function filterTopics(list, ui) {
     .filter((p) => !u.need || topicNeedsAction(p))
     .filter((p) => !u.dur || p.duration === u.dur)
     .filter((p) => !u.music || p.music === u.music)
+    .filter((p) => !u.look || p.look === u.look)
     .sort(order);
 }
 
 // is anything other than the order narrowing the list (the "Clear filters" button shows then)
-const topicFiltered = (ui) => { const u = { ...TOPIC_DEFAULT, ...ui }; return !!(u.q.trim() || u.status !== "all" || u.need || u.dur || u.music); };
+const topicFiltered = (ui) => { const u = { ...TOPIC_DEFAULT, ...ui }; return !!(u.q.trim() || u.status !== "all" || u.need || u.dur || u.music || u.look); };
 
 if (typeof module !== "undefined" && module.exports) Object.assign(module.exports, { filterTopics, topicFiltered, topicNeedsAction, TOPIC_SORTS, TOPIC_STATUSES, TOPIC_DEFAULT });

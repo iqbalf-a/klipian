@@ -9,8 +9,7 @@ from pathlib import Path
 
 from . import motion, paths
 
-DEFAULT_PROFILES = {"ricks": "sebatang-cerita"}      # a ricks video is its own channel; every other video is an intip one
-FALLBACK_PROFILE = "klipian-intip"
+PROFILE = "klipian-intip"                            # B136: every look lands in one profile; the look never picks a channel
 
 
 def _norm(t) -> str:
@@ -32,7 +31,7 @@ def register(slug: str, wav: str | None = None, profile: str | None = None) -> d
     story_file = motion.folder_story_path(slug)                          # the same checks as "Load the story from the folder"
     story = json.loads(story_file.read_text(encoding="utf-8"))
     look = story.get("look") or "auto"
-    token = paths.set_profile(profile or DEFAULT_PROFILES.get(look, FALLBACK_PROFILE))
+    token = paths.set_profile(profile or PROFILE)
     try:
         found = next((p for p in motion.list_projects() if (p.get("composition") or p.get("slug")) == slug), None)
         if found:
@@ -78,7 +77,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--wav", default=None, help="the voice file (look ricks): imported as the video's narration")
     ap.add_argument("--workspace", default=None, help="the workspace to write into (default: workspace/ of this checkout)")
     ap.add_argument("--videos", default=None, help="the remotion/videos folder that holds the video (default: this checkout's)")
-    ap.add_argument("--profile", default=None, help="the channel (default: sebatang-cerita for ricks, else klipian-intip)")
+    ap.add_argument("--profile", default=None, help="the profile (default: klipian-intip, for every look, B136)")
     a = ap.parse_args(argv)
     if a.workspace:
         paths.use_workspace(a.workspace)

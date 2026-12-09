@@ -546,7 +546,8 @@ def summary(p: dict) -> dict:
             "status": p.get("status", "draft"), "title": p.get("title", ""), "chip": g["status"]["chip"], "composition": p.get("composition", ""),
             "updated": p.get("updated"), "created": p.get("created"), "hasStory": g["story"] is not None,
             "claims": len(facts), "unchecked": sum(1 for f in facts if f.get("status") != "checked"),
-            "rowId": (p.get("render") or {}).get("rowId"), "music": options_of(p).get("music")}
+            "rowId": (p.get("render") or {}).get("rowId"), "music": options_of(p).get("music"),
+            "look": (g["story"] or {}).get("look") or options_of(p).get("look") or "auto"}   # the story's look wins (a -create video sets it there)
 
 
 def list_projects() -> list[dict]:

@@ -66,6 +66,7 @@ window.addEventListener("hashchange", () => {
 
 // the search, filters and order: kept while the page is open and in localStorage (the page is right without it)
 const TOPIC_KEY = "klipian:motion-list";
+const LOOK_NAMES = { "2d": "2D", iso: "2.5D isometric", text: "Text", ricks: "Ricks", auto: "Not chosen" };
 const TOPIC_UI = { ...TOPIC_DEFAULT };
 try { Object.assign(TOPIC_UI, JSON.parse(localStorage.getItem(TOPIC_KEY) || "{}")); } catch { /* none saved */ }
 const ID_PAGER = { of: "of", rows: "Rows", rowsAria: "Rows per page", prev: "Previous", next: "Next" };
@@ -83,6 +84,7 @@ function buildListBar() {
     <div class="rm-fbar">
       <input class="ws-input rm-boxed rm-fq" id="rmLQ" type="search" placeholder="Search topic, title, id or folder" aria-label="Search topics" autocomplete="off">
       <button class="btn sm" type="button" id="rmLClear" aria-label="Clear the search">Clear</button>
+      <select class="ws-input rm-boxed" id="rmLLook" aria-label="Filter by look"></select>
       <select class="ws-input rm-boxed" id="rmLSort" aria-label="Sort topics">${Object.entries(TOPIC_SORTS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select>
     </div>
     <div class="rm-fbar">
@@ -98,6 +100,7 @@ function buildListBar() {
   bar.addEventListener("change", (e) => {
     if (e.target.id === "rmLSort") TOPIC_UI.sort = e.target.value;
     else if (e.target.id === "rmLMusic") TOPIC_UI.music = e.target.value;
+    else if (e.target.id === "rmLLook") TOPIC_UI.look = e.target.value;
     else return;
     saveTopicUI(); drawList();
   });
@@ -126,6 +129,11 @@ function syncListBar(shown) {
   const sel = byId("rmLMusic");
   sel.innerHTML = `<option value="">All music</option>${musics.map((m) => `<option value="${esc(m)}">Music: ${esc(m)}</option>`).join("")}`;
   sel.value = TOPIC_UI.music;
+  const looks = [...new Set(LIST.map((p) => p.look).filter(Boolean))].sort();
+  if (TOPIC_UI.look && !looks.includes(TOPIC_UI.look)) looks.push(TOPIC_UI.look);
+  const lk = byId("rmLLook");
+  lk.innerHTML = `<option value="">All looks</option>${looks.map((l) => `<option value="${esc(l)}">Look: ${esc(LOOK_NAMES[l] || l)}</option>`).join("")}`;
+  lk.value = TOPIC_UI.look;
   bar.querySelectorAll("button[data-f]").forEach((b) => {
     const on = b.dataset.f === "status" ? TOPIC_UI.status === b.dataset.v : b.dataset.f === "need" ? TOPIC_UI.need : TOPIC_UI.dur === Number(b.dataset.v);
     b.setAttribute("aria-pressed", String(on));
