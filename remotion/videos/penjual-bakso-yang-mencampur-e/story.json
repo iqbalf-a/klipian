@@ -1,0 +1,197 @@
+{
+  "bible": 1,
+  "question": "Penjual bakso yang mencampur es batu ke daging gilingnya",
+  "titles": [
+    "Penjual Bakso yang Mencampur Es Batu ke Daging Gilingnya",
+    "Daging Bakso Dikasih Es Batu, Tetangga Gerobak Ketawa",
+    "Segenggam Es Batu yang Bikin Bakso Memantul"
+  ],
+  "duration": 68.7,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.18,
+      "narration": "Bang Udin mencampur es batu ke daging bakso.",
+      "text": "Es batu ke daging bakso",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Es batu ke daging bakso",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 8.96,
+      "narration": "Gerobak sebelah punya Mas Teguh, dagingnya digiling tanpa es. Taruhannya: kantin pabrik, tiga ratus mangkok sehari.",
+      "text": "Rebutan tiga ratus mangkok",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan tiga ratus mangkok",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ragu",
+      "kind": "normal",
+      "dur": 8.72,
+      "narration": "Mas Teguh ngakak. \"Daging kok dikasih es, Bang?\" Bang Udin diam, segenggam es tiap putaran gilingan.",
+      "text": "Daging kok dikasih es?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Daging kok dikasih es?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "naik",
+      "kind": "normal",
+      "dur": 11.6,
+      "narration": "Mesin Mas Teguh menderu lama, adonannya makin hangat, makin berminyak. \"Baksomu nanti rasa air kulkas!\" Adonan Bang Udin tetap dingin dan lengket.",
+      "text": "Hangat lawan dingin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hangat lawan dingin",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 13.88,
+      "narration": "Hari penentuan, juri pabrik datang. Ujiannya kejam: tiap bakso dijatuhkan dari satu meter. Bakso Bang Udin memantul. Bakso Mas Teguh? Retak, berminyak.",
+      "text": "Dijatuhkan dari satu meter",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dijatuhkan dari satu meter",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 12.66,
+      "narration": "Rahasianya dingin. Mesin giling bikin daging panas. Es menjaga adonan dingin, jadi protein daging keluar, mengikat air dan lemak. Itu kenyalnya. Kepanasan, ikatannya pecah.",
+      "text": "Es menjaga protein mengikat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Es menjaga protein mengikat",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Kantin pabrik jatuh ke Bang Udin. Besok paginya, Mas Teguh datang bawa ember kosong. \"Bang, esnya bagi sekantong.\"",
+      "text": "Teguh minta es batu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Teguh minta es batu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Saat bahan dicampur dan digiling, air es (0 sampai 4 °C) atau es serut umum ditambahkan untuk menurunkan suhu adonan daging, supaya protein larut garam keluar sebanyak mungkin dan membentuk emulsi serta tekstur bakso yang kenyal.",
+      "beats": [
+        "rahasia",
+        "hook"
+      ],
+      "sources": [
+        "https://mjfas.utm.my/index.php/mjfas/article/download/2946/1782"
+      ]
+    },
+    {
+      "text": "Penggilingan pada suhu di atas suhu optimal membuat kestabilan emulsi daging pecah sehingga mutu produk turun.",
+      "beats": [
+        "rahasia",
+        "uji"
+      ],
+      "sources": [
+        "https://mjfas.utm.my/index.php/mjfas/article/download/2946/1782"
+      ]
+    },
+    {
+      "text": "Suhu daging dijaga sedingin mungkin selama digiling dan dicampur, juga demi keamanan pangan (menahan pertumbuhan mikroba).",
+      "beats": [
+        "ragu",
+        "naik"
+      ],
+      "sources": [
+        "https://www.ndsu.edu/agriculture/extension/publications/art-and-practice-sausage-making",
+        "https://mjfas.utm.my/index.php/mjfas/article/download/2946/1782"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Penjual bakso yang mencampur es batu ke daging gilingnya, dan tetangga gerobak yang yakin baksonya cuma jadi berair. Ceritanya karangan, ilmunya nyata: mesin giling memanaskan daging, dan es menjaga adonan tetap dingin supaya protein daging keluar dan mengikat air serta lemak, jadi bakso kenyal. Adonan yang kepanasan bisa pecah emulsinya. Dingin juga menahan kuman selama adonan dibuat.",
+    "hashtags": [
+      "#bakso",
+      "#kuliner",
+      "#faktaseru",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Daging bakso dikasih *es batu*?",
+  "needs": [],
+  "look": "ricks",
+  "captions": true
+}
