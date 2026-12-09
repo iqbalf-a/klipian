@@ -30,7 +30,7 @@ const PROFILE = (() => {
     }
     try { id = localStorage.getItem("klipian:last-profile"); } catch { /* none */ }
   }
-  return id || "podcast";
+  return id || "_guest";                // no storage and no last profile: the Guest, which every install has (audit-005 #18)
 })();
 
 document.documentElement.dataset.guest = PROFILE === "_guest" ? "true" : "false";

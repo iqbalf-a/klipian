@@ -744,15 +744,15 @@ def check_voice() -> tuple[str, str]:
                   "narration with a minimum hold, stale after an edit, the voice in a real render, the local TTS hook, clear")
 
 
-# check: the motion brief carries the Style Bible's musts (remotion/DESIGN.md section 0b, B16): the free hook, the small "Intip yuk!"
-# sting, the loop-back outro with no mascot, and no old wording. Builds the brief only: no AI call, no workspace read.
+# check: the motion brief carries the Style Bible's musts (remotion/DESIGN.md section 0b, B16): the free hook, the small optional
+# sting (its words the video's own), the loop-back outro with no mascot, and no old wording. Builds the brief only: no AI call, no workspace read.
 def check_motion_brief() -> tuple[str, str]:
     from . import motion, profiles
     ok, why = motion._node.ready()
     if not ok:
         return SKIP, why
     problems: list[str] = []
-    must = ["an everyday hook", "does not have to start with", "voice-only", "(B41)", "Intip yuk!", "loop-back",
+    must = ["an everyday hook", "does not have to start with", "voice-only", "(B41)", "the sting words", "loop-back",
             "**The outro has no mascot.**", "**One hero:**", "**Kinds of fact:**",
             "build a set, not a specimen", "Animation recipe", "open on a wide shot of the set", "one scale per set", "hero in the centre third",
             "Explaining how the body or money works is allowed", "never investment or financial advice", "Own set per video", "drawn in the kit's 2.5D iso camera", "never a flat side-view SVG", "IsoWallSocket", "The text format is the channel", "`TopText`", "`CaptionLayer`", "no big black banner box"]
@@ -800,7 +800,11 @@ def check_motion_brief() -> tuple[str, str]:
             problems.append("a brief with no look is a 2d brief (B138: the agent never chooses)")
         if any(len(motion_brief_cli.brief_for("Kenapa colokan panas", lk)) >= 40000 for lk in (None, "iso", "2d", "text", "ricks")):
             problems.append("a brief for a look is 40000 characters or more")
-        for want in ("about 40 seconds", "Intip yuk!", "loop-back", "Target voice apps:", "### Step 6"):
+        for lk in (None, "iso", "ricks"):                               # what goes out names no person, PC path or channel (audit-005 #14, #19)
+            got = __import__("re").findall(r"\bian\b|\bian's|[A-Z]:\\|klipian[ -]intip|Intip yuk", motion_brief_cli.brief_for("Kenapa colokan panas", lk))
+            if got:
+                problems.append(f"the {lk or 'default'} brief names a person, a PC path or a channel: {sorted(set(got))}")
+        for want in ("about 40 seconds", "the sting words", "loop-back", "Target voice apps:", "### Step 6"):
             if want not in cli:
                 problems.append(f"the brief CLI's default brief lost {want!r}")
         for gone in ("### Step 7", "If you cannot run commands", "Chat mode"):      # the agent brief: no narration or page steps, no chat fallback
@@ -1076,7 +1080,7 @@ def check_motionopts() -> tuple[str, str]:
                                 opts = {"loop": loop, "sting": sting, "voiceTargets": target, "music": music, "kind": kind}
                                 text = motion.build_brief({"topic": "Kenapa colokan panas", "duration": d, "notes": "", "options": opts})
                                 count += 1
-                                want = [f"- Loop: {'yes' if loop else 'no'}", f"- Intip yuk!: {'yes' if sting else 'no'}", f"- Music: ",
+                                want = [f"- Loop: {'yes' if loop else 'no'}", f"- Sting: {'yes' if sting else 'no'}", f"- Music: ",
                                         f"- Target voice apps: {motion.voice_apps_text(target)}", f"- Kind: {motion.KINDS[kind]}", "## Pilihan video"]
                                 if any(w not in text for w in want):
                                     problems.append(f"the {d} s brief for {opts} lacks {[w for w in want if w not in text]}")
@@ -1093,7 +1097,7 @@ def check_motionopts() -> tuple[str, str]:
 
     # the fix message keeps the options
     fix = motion.build_fix_message([{"path": "beats.0", "message": "x"}], "main", {**motion.DEFAULT_OPTIONS, "loop": False})
-    if "loop no" not in fix or "Intip yuk! no" not in fix:
+    if "loop no" not in fix or "sting no" not in fix:
         problems.append(f"the fix message carries the options: {fix[-160:]}")
 
     # the narration text: the parts, the headers, the markup per app
@@ -1392,7 +1396,7 @@ def check_voicegoogle() -> tuple[str, str]:
         problems.append(f"at most one expression per beat: {per_beat}")
     if "Intip yuk!" not in g["script"] or _re.search(r"<(?!(?:short|long) pause>)[^<>]+>\s*Intip yuk!", g["script"]) or "whisper" in g["script"]:
         problems.append('"Intip yuk!" is read plainly: no expression tag right before it (a pause may be), no whispers anywhere')
-    if "hushed" in g["style"] or "bright and direct on 'Intip yuk!'" not in g["style"]:
+    if "hushed" in g["style"] or "bright and direct on the short sting" not in g["style"]:
         problems.append("the Google style says bright and direct on the sting, never hushed")
     if "<long pause> Jangan" not in g["script"]:
         problems.append("a long pause before the last tips")

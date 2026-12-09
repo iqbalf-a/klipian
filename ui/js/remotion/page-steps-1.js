@@ -14,7 +14,7 @@ function bodyNew(d) {
       ${d.notes ? `<dt>Notes</dt><dd>${esc(d.notes)}</dd>` : ""}
       <dt>Options</dt><dd>${esc(optionsSummary(d.options))}</dd>
     </dl>
-    <p class="rm-hint">The video options (loop, "Intip yuk!", music, voice apps) are changed in step 2, Brief.</p>
+    <p class="rm-hint">The video options (loop, sting, music, voice apps) are changed in step 2, Brief.</p>
     <div class="rm-actions"><button class="btn danger" id="rmDelete" type="button">Delete video</button></div>
     <details class="rm-adv">
       <summary>Advanced settings</summary>
@@ -42,9 +42,24 @@ document.addEventListener("change", async (e) => {
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 // the options of a video: the same controls in the form of a new video and under "Change the video options" in the brief step; they shape the brief
+// the sting's words this profile uses (Profile settings, Motion videos): the field starts with them; the video may say other words
+function profileStingWords() {
+  try { return ((window.PROFILE_META?.defaults) || JSON.parse(sessionStorage.getItem("klipian:profile-meta") || "{}").defaults || {}).stingWords || ""; } catch { return ""; }
+}
+
+// the new-video form starts with the profile's sting words, once they are known (an empty field only: never over what the person typed)
+function fillStingWords() {
+  const f = document.querySelector('#rmOptsNew [data-opt="stingWords"]');
+  if (f && !f.value) f.value = profileStingWords();
+}
+fillStingWords();
+document.addEventListener("klipian:profile-meta", fillStingWords);
+
 function readOptions(root) {
   const o = {};
   root.querySelectorAll("[data-opt]").forEach((x) => { o[x.dataset.opt] = x.type === "checkbox" ? x.checked : x.value; });
+  o.stingWords = (o.stingWords || "").trim();
+  if (o.sting && !o.stingWords) throw new Error("Write the sting's words (what the voice says right after the hook), or untick the sting.");
   const apps = [...root.querySelectorAll("[data-opt-app]:checked")].map((x) => x.dataset.optApp);
   if (!apps.length) throw new Error("Choose at least one voice app.");
   o.voiceTargets = apps;
@@ -56,7 +71,8 @@ function optionsHTML(opts, id) {
   const checked = opts.voiceTargets || VOICE_APP_ORDER;
   return `<div class="rm-group" id="${id}">
     <label class="rm-check"><input type="checkbox" data-opt="loop" ${opts.loop ? "checked" : ""}> Loop (the end returns to the first scene)</label>
-    <label class="rm-check"><input type="checkbox" data-opt="sting" ${opts.sting ? "checked" : ""}> "Intip yuk!" after the hook</label>
+    <label class="rm-check"><input type="checkbox" data-opt="sting" ${opts.sting ? "checked" : ""}> A sting after the hook</label>
+    <label class="ws-field rm-sting-words">Sting words <input class="ws-input rm-boxed" type="text" data-opt="stingWords" maxlength="30" value="${esc(opts.stingWords || (opts.sting ? "Intip yuk!" : "") || profileStingWords())}" placeholder="e.g. Cek yuk!"></label>
     <label class="rm-check"><input type="checkbox" data-opt="direct" ${opts.direct ? "checked" : ""}> Hook straight into the topic (no "Kenapa ..." opener)</label>
     <span class="rm-hint">Straight into the topic: a statement, not a question. Always on for Ricks.</span>
     <label class="ws-field">Look ${sel("look", LOOK_LABELS)}</label>
@@ -76,7 +92,7 @@ document.addEventListener("change", (e) => {
   if (!e.target.matches || !e.target.matches('select[data-opt="look"]')) return;
   const group = e.target.closest(".rm-group");
   const sting = group?.querySelector('[data-opt="sting"]');
-  if (sting && e.target.value === "ricks") sting.checked = false;     // ricks never has "Intip yuk!" (B46 l); the other looks keep the box as it is (opt-in, B132)
+  if (sting && e.target.value === "ricks") sting.checked = false;     // ricks never has a sting (B46 l); the other looks keep the box as it is (opt-in, B132)
   const direct = group?.querySelector('[data-opt="direct"]');
   if (direct && e.target.value === "ricks") {                         // ricks always goes straight into the topic; the person's own tick comes back on leaving it (audit-005 #6)
     if (!("mine" in direct.dataset)) direct.dataset.mine = direct.checked ? "1" : "";

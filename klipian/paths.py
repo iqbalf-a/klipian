@@ -76,7 +76,7 @@ PROFILES_DIR = _Dyn(lambda: workspace_dir() / "profiles")
 
 GUEST = "_guest"
 ADMIN = "_admin"                    # the settings every profile shares; no work folders of its own
-DEFAULT_PROFILE = "podcast"
+DEFAULT_PROFILE = "podcast"         # where the workspace from before profiles was moved (profiles.migrate); not a default for new workspaces
 _PROFILE_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,39}")
 
 _profile: contextvars.ContextVar = contextvars.ContextVar("klipian_profile", default=None)
@@ -95,11 +95,20 @@ def set_profile(pid: str | None):
 
 def current_profile() -> str:
     """The profile of what is running now: the request's or job's; for the CLI and
-    scripts, $KLIPIAN_PROFILE, else "podcast"."""
-    pid = _profile.get() or os.environ.get("KLIPIAN_PROFILE") or DEFAULT_PROFILE
+    scripts, $KLIPIAN_PROFILE, else a profile that exists (_fallback_profile)."""
+    pid = _profile.get() or os.environ.get("KLIPIAN_PROFILE") or _fallback_profile()
     if not valid_profile_id(pid):
         raise ValueError(f"not a profile id: {pid!r}")
     return pid
+
+
+def _fallback_profile() -> str:
+    """With no profile asked for: the migrated old workspace's profile when there is one, else the first profile there is (audit-005 #18:
+    never a profile that does not exist), else that name for a new workspace."""
+    root = workspace_dir() / "profiles"
+    if not root.is_dir() or (root / DEFAULT_PROFILE).is_dir():
+        return DEFAULT_PROFILE
+    return next((d.name for d in sorted(root.iterdir()) if d.is_dir() and d.name not in (GUEST, ADMIN) and _PROFILE_ID.fullmatch(d.name)), DEFAULT_PROFILE)
 
 
 def profile_dir(pid: str | None = None) -> Path:

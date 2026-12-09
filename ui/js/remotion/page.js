@@ -1,7 +1,7 @@
 /* klipian — the /remotion page: a fun-fact motion video from a typed topic, with no API key (klipian/motion.py)
    ==========================================================================
    The flow, top to bottom for the chosen video (Khusus, the main flow; ui/js/remotion/steps.js has the order and the one-line summaries):
-     1 New video            the topic, the length and the options (loop, "Intip yuk!", music, voice apps) are chosen in the form on the home page
+     1 New video            the topic, the length and the options (loop, sting, music, voice apps) are chosen in the form on the home page
      2 Brief                one file to copy into Claude Code; "Change the video options" changes the options and the brief follows
      3 Load the story       the story.json of the folder Claude Code made; the storyboard (texts and timing) is read and edited here
      4 Facts and title      every claim and its sources, checked or rejected by a person; one title

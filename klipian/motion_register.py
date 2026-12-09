@@ -9,7 +9,19 @@ from pathlib import Path
 
 from . import motion, paths
 
-PROFILE = "klipian-intip"                            # B138: every look lands in one profile; the look never picks a channel
+NO_HOME = ("no profile takes new -create videos: tick \"New -create videos go here\" in one profile's settings (Motion videos), "
+           "or pass --profile")                       # B138 d: one profile takes them all; which one is a setting, never a name in the code
+
+
+def home_profile(profile: str | None = None) -> str:
+    """--profile, else the profile marked in its settings, else the only profile; refused when none of these names an existing profile."""
+    from . import profiles
+    home = profile or profiles.motion_home()
+    if not home:
+        raise motion.MotionError("profile", NO_HOME)
+    if not profiles.exists(home) or home in (paths.GUEST, paths.ADMIN):
+        raise motion.MotionError("profile", f'there is no profile "{home}" to put the video in: make it on the Profiles page, or pass --profile')
+    return home
 
 
 def _norm(t) -> str:
@@ -29,12 +41,12 @@ def slug_of_topic(topic: str, slug: str) -> bool:
 def register(slug: str, wav: str | None = None, profile: str | None = None) -> dict:
     """Creates (or finds) the Motion project of remotion/videos/<slug>/ in the current workspace. Returns {id, created, voice, profile}.
     The project is looked for in EVERY profile (B138: one Motion list, so a topic made in another profile is worked in, never made twice);
-    a new one goes to `profile` (default klipian-intip), which must exist."""
+    a new one goes to `profile`, else to the profile marked for new -create videos in its settings, else the only profile (home_profile)."""
     from . import profiles
     story_file = motion.folder_story_path(slug)                          # the same checks as "Load the story from the folder"
     story = json.loads(story_file.read_text(encoding="utf-8"))
     look = story.get("look") or "auto"
-    home = profile or PROFILE
+    home = profile or profiles.motion_home() or ""
     meta = {}
     try:
         meta = json.loads((story_file.parent / "meta.json").read_text(encoding="utf-8"))
@@ -43,7 +55,8 @@ def register(slug: str, wav: str | None = None, profile: str | None = None) -> d
     titles = story.get("titles") or []
     topic = str(meta.get("title") or (titles[0] if titles else "") or slug)
     names = {_norm(x) for x in (topic, story.get("question"), *titles) if x}
-    token = paths.set_profile(home)                                       # read as a named profile, never as the Guest (whose list is its own only)
+    reader = home or next((m["id"] for m in profiles.list_profiles()), None) or home_profile(profile)
+    token = paths.set_profile(reader)                                     # read as a named profile, never as the Guest (whose list is its own only)
     try:
         everywhere = motion.list_all_projects()
     finally:
@@ -53,8 +66,8 @@ def register(slug: str, wav: str | None = None, profile: str | None = None) -> d
     empty = [p for p in everywhere if not (p.get("composition") or p.get("slug")) and p.get("status") in ("draft", "story") and (_norm(p.get("topic")) in names or slug_of_topic(p.get("topic", ""), slug))]
     hand = max(empty, key=lambda p: p.get("created") or 0) if empty and not found else None
     where = (found or hand or {}).get("profile") or home
-    if not (found or hand) and not profiles.exists(home):
-        raise motion.MotionError("profile", f'there is no profile "{home}" to put the video in: make it on the Profiles page, or pass --profile')
+    if not (found or hand):
+        home = home_profile(profile)
     token = paths.set_profile(where)
     try:
         if found:
@@ -90,7 +103,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--wav", default=None, help="the voice file (look ricks): imported as the video's narration")
     ap.add_argument("--workspace", default=None, help="the workspace to write into (default: workspace/ of this checkout)")
     ap.add_argument("--videos", default=None, help="the remotion/videos folder that holds the video (default: this checkout's)")
-    ap.add_argument("--profile", default=None, help="the profile of a NEW project (default: klipian-intip, for every look, B138); a project found in any profile stays there")
+    ap.add_argument("--profile", default=None, help="the profile of a NEW project (default: the profile marked in its settings, B138); a project found in any profile stays there")
     a = ap.parse_args(argv)
     if a.workspace:
         paths.use_workspace(a.workspace)

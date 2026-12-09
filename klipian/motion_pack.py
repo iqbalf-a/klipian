@@ -9,7 +9,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from . import motion_brief, paths
+from . import motion_brief, outgoing, paths
 
 REMOTION = paths.ROOT / "remotion"
 # approved videos per look (ricks: the ricks3 kit since 2026-12-01; since 2026-12-06 the first, berondong, is made to every rule up to B125 and the second, tukang cor, is the newest set made in code (B105, B112); telur and ibu-kos were made before B107 to B125), the FIRST is the main model: they differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
@@ -59,7 +59,7 @@ LITE_HOWTO = HOWTO.split("## What is in this pack")[0] + """## What is in this p
 - `sfx-names.md`: the ONLY sound names that exist (and their families). A name that is not in it fails the import (B15): never invent one.
 - `tokens.ts`: THE colours (BLACK, YELLOW, G1 to G4, WHITE, RED, SKIN_A, WALL, FLOOR, THEMES ...). Every colour comes from it, imported from the design API: a literal `#hex`, `rgb(` or gradient FAILS the import (must 3a), so never write one. Every token or component you use must be IMPORTED from "../../src/design/index.ts" (an unimported name builds fine and dies at render with "X is not defined").
 - `check.py`: RUN `python check.py <your-video-folder>` before you zip, fix every FAIL line, run it again until it prints OK. It runs the same checks as the import (stub, colours, unimported tokens, text format, sound names, reuse, kicker/headline). Cannot run Python? Check those by hand.
-{ricks_rules}- Story rule: the beats are hook (first), an optional sting with the text "Intip yuk!" (second when present, B91; not for ricks), then the explain beats, outro (last): the import refuses a story without the others (B16). A beat's `kicker` needs a `headline` too (the import refuses a kicker alone). Simplest: leave `kicker` and `headline` out of story.json, as the example does: the top text is drawn from the beat's `text`.
+{ricks_rules}- Story rule: the beats are hook (first), an optional sting whose text and narration are the sting words (second when present, B91; not for ricks), then the explain beats, outro (last): the import refuses a story without the others (B16). A beat's `kicker` needs a `headline` too (the import refuses a kicker alone). Simplest: leave `kicker` and `headline` out of story.json, as the example does: the top text is drawn from the beat's `text`.
 - `recent-used.md`: what the 10 most recent videos use (set kinds, music tracks, sound names). You cannot read those videos: use NONE of it (B42, B48, B60), or the import refuses your zip.
 - `templates/video/`: the empty video folder. The item types are in the brief's catalogue.
 - {src_note}
@@ -193,7 +193,7 @@ def build(out: Path, look: str | None = None, lite: bool = False, extras: bool =
         return _build_lite(out, look)
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
     starts = [(REMOTION / "videos" / s / "index.tsx").resolve() for k in looks for s in EXAMPLES[k]] + [(REMOTION / "src" / f).resolve() for f in ALWAYS]
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("HOW-TO.md", _howto(HOWTO.format(looks="/".join(looks), design_iso=_side_designs(looks), **_flow(look)), extras))
         for name, data in _kit_files():
             z.writestr(name, data)
@@ -221,7 +221,7 @@ def build(out: Path, look: str | None = None, lite: bool = False, extras: bool =
 def _build_lite(out: Path, look: str | None) -> Path:
     """The small pack (a free account has few tokens): the rules summary, the API names, catalog.ts, the template and the example of ONE look. No src/ code."""
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("HOW-TO.md", _howto(LITE_HOWTO.format(looks="/".join(looks), design_iso="", ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE, **_flow(look))))
         for name, data in _kit_files():
             z.writestr(name, data)

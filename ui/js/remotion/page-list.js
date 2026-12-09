@@ -252,7 +252,7 @@ function drawNewSummary() {
     ["Look", short(pick('[data-opt="look"]'))],
     ["Story", short(pick('[data-opt="story"]'))],
     ["Music", short(pick('[data-opt="music"]'))],
-    ["Opening", [...on("loop", "Loop"), ...on("sting", "Intip yuk!"), ...on("direct", "Straight hook")].join(", ")],
+    ["Opening", [...on("loop", "Loop"), ...(pick('[data-opt="sting"]').checked ? [`Sting "${pick('[data-opt="stingWords"]').value.trim()}"`] : []), ...on("direct", "Straight hook")].join(", ")],
     ["Voice", apps.join(", ")],
     ["Made by", `${zip ? "Another AI (zip)" : "Claude Code"}, ${short(pick('[data-opt="kind"]')).toLowerCase()}`],
   ];
@@ -260,6 +260,6 @@ function drawNewSummary() {
   const look = pick('[data-opt="look"]').value, video = byId("rmNfVideo");
   if (!video.src.endsWith(`/${look}.mp4`)) { video.src = `/ui/img/looks/${look}.mp4`; video.play().catch(() => {}); }
 }
-["input", "change"].forEach((t) => byId("rmNew").addEventListener(t, () => setTimeout(drawNewSummary)));   // after the document-level look handler (ricks unticks "Intip yuk!")
+["input", "change"].forEach((t) => byId("rmNew").addEventListener(t, () => setTimeout(drawNewSummary)));   // after the document-level look handler (ricks unticks the sting)
 byId("rmDur").addEventListener("click", drawNewSummary);   // after the listener above that sets newDuration
 if (VIEW === "new") drawNewSummary();

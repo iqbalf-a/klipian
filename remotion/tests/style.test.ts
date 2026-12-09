@@ -54,7 +54,7 @@ for (const r of DICTIONARY.filter((k) => k.status === "drawn")) {
 // --- the DESIGN.md section: the contents line, the section 0b with the five locks and the rules, the handover pointer to it
 {
   const design = read("DESIGN.md");
-  yes(design.includes("## 0b. The klipian intip formula (Style Bible v1)"), "DESIGN.md has the section 0b (the Style Bible v1)");
+  yes(design.includes("## 0b. The klipian formula (Style Bible v1)"), "DESIGN.md has the section 0b (the Style Bible v1)");
   yes(design.indexOf("## 0b.") < design.indexOf("## 0. How to start"), "section 0b comes before section 0 (the other sections refer to it)");
   yes(/Contents: \[0b\./.test(design), "DESIGN.md's contents line names section 0b");
   for (const lock of ["Diorama set", "Visual dictionary", "One hero asset", "One beat formula", "checklist"]) yes(design.includes(lock), `section 0b has the lock "${lock}"`);
@@ -110,8 +110,13 @@ for (const r of DICTIONARY.filter((k) => k.status === "drawn")) {
   shifted.beats[1].narration = "Lihat ini";
   delete shifted.bible;                                                  // without the marker the musts are warnings, not errors
   const sv = validateStory(shifted);
-  yes(sv.ok && bibleWarnings(sv.story).some((x) => x.message.includes("Intip yuk!")), "a story without the \"Intip yuk!\" sting gets the must 1 warning");
-  yes(sv.ok && !bibleWarnings({ beats: sv.story.beats, look: "ricks" }).some((x) => x.message.includes("Intip yuk!")), "look ricks needs no \"Intip yuk!\" sting (B46 l)");
+  const stingWarn = (st: typeof sv.story, look?: string) => bibleWarnings({ beats: st.beats, look }).some((x) => x.message.includes("sting words"));
+  yes(sv.ok && !stingWarn(sv.story), "a sting says the video's own words: \"Lihat ini\" passes (audit-005 #15)");
+  const other = JSON.parse(JSON.stringify(shifted)); other.beats[1].narration = "Ayo";
+  const long = JSON.parse(JSON.stringify(shifted)); long.beats[1].text = long.beats[1].narration = "satu dua tiga empat lima";
+  const so = validateStory(other), sl = validateStory(long);
+  yes(so.ok && stingWarn(so.story) && sl.ok && stingWarn(sl.story), "a sting whose voice says other words, or of more than 4 words, gets the must 1 warning");
+  yes(so.ok && !stingWarn(so.story, "ricks"), "look ricks is not held to the sting (B46 l)");
 }
 
 // the motion language is the one of src/motion.ts: the same springs, the same easings, the same ambient periods
@@ -197,7 +202,7 @@ for (const r of DICTIONARY.filter((k) => k.status === "drawn")) {
   const check = spawnSync(process.execPath, [path.join(ROOT, "scripts", "styleCheck.mjs"), "kenapa-colokan-panas"], { encoding: "utf8" });
   const fails = check.stdout.split("\n").filter((l) => l.startsWith("FAIL"));
   yes(fails.length >= 1 && fails.some((l) => l.includes("the outro has no voice")) && fails.every((l) => l.includes("the outro has no voice") || l.includes("REUSED")), `pilot 1's only FAILs are its outro's voice and the sounds and effects the later videos reuse (B48, B61 made reuse a FAIL) (${fails.length} fails)`);
-  yes(check.stdout.includes("PASS   must 1: the \"Intip yuk!\" sting") && check.stdout.includes("PASS   must 3 (a)") && check.stdout.includes("PASS   must 3 (b)"), "pilot 1 passes must 1 (the sting), and must 3 (colours, easings and springs)");
+  yes(check.stdout.includes("PASS   must 1: the sting is optional") && check.stdout.includes("PASS   must 3 (a)") && check.stdout.includes("PASS   must 3 (b)"), "pilot 1 passes must 1 (the sting), and must 3 (colours, easings and springs)");
 }
 
 // the rule log, the bible's musts and the motion language are in DESIGN.md; the report and the scaffold are in the package

@@ -1342,7 +1342,7 @@ FLOW_CHOICES = {"picture": "Picture first (Claude Code builds the story and the 
 # the zip route is voice first for every look (B88): the AI writes the story and the narration, the person makes the voice, then the AI builds the picture to it;
 # only a zip project made before B88 (flow "picture") was one shot
 MAKER_CHOICES = {"claude-code": "Claude Code (in the klipian folder)", "zip": "Another AI (zip import: the AI works outside this repo)"}
-DEFAULT_OPTIONS = {"loop": True, "sting": False, "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "2d", "flow": "voice", "maker": "claude-code"}
+DEFAULT_OPTIONS = {"loop": True, "sting": False, "stingWords": "", "direct": False, "story": "fakta", "voiceTargets": list(VOICE_TARGETS), "voiceTargetFirst": "voicestudio", "music": "sunny", "kind": "khusus", "look": "2d", "flow": "voice", "maker": "claude-code"}
 
 
 # the words that make a topic a technology topic (PLAN P28-R phase 4): its default bed is a technology bed, any other topic gets the cheerful one
@@ -1362,6 +1362,14 @@ def suggest_music(topic: str) -> str:
     return beds[sum(map(ord, words)) % len(beds)]
 
 
+LEGACY_STING = "Intip yuk!"    # the words of a project saved before the sting had its own words (all of them were made for one channel)
+
+
+def sting_words(opts: dict) -> str:
+    """The words the sting says: the video's own; a project saved before they existed keeps the words it was made with."""
+    return (opts.get("stingWords") or "").strip() or LEGACY_STING
+
+
 def normalize_options(raw) -> dict:
     """The options with the defaults filled in. The voice apps are a list of the apps checked (all three by default; an empty list is refused). The
     old single choice ("voiceTarget") is read as: all three apps, with that one first; it is never written again. A value that is not a choice is
@@ -1375,6 +1383,8 @@ def normalize_options(raw) -> dict:
             if not isinstance(raw[key], bool):
                 raise MotionError("options", f"{key}: choose yes or no.")
             out[key] = raw[key]
+    if "stingWords" in raw:                                           # the sting's own words (audit-005 #15): the channel's, never fixed in the tool
+        out["stingWords"] = re.sub(r'[{}<>\\"`\r\n]', " ", str(raw["stingWords"] or "")).strip()[:30]
     if "voiceTarget" in raw and "voiceTargets" not in raw:               # the old single choice: all three, that one first
         if raw["voiceTarget"] not in VOICE_TARGETS:
             raise MotionError("options", f"voiceTarget: choose one of {', '.join(VOICE_TARGETS)}.")
@@ -1607,6 +1617,7 @@ def _run_job(pid: str, key, ev: threading.Event, kind_label: str, job: dict, on_
     pdir = project_dir(pid)
     (pdir / "out").mkdir(parents=True, exist_ok=True)
     job_file = pdir / "out" / "job.json"
+    job.setdefault("props", {}).setdefault("brand", profiles.brand())    # the profile's accent and kicker (audit-005 #17); a render to another profile sets its own
     _write(job_file, job)
     with sched.slot(sched.GROUP_RENDER, "motion", f"motion-{pid}", cancelled=ev.is_set, update=_waiting(key)) as ticket:
         if ticket is None or ev.is_set():
@@ -1789,7 +1800,8 @@ def _run_render(pid: str, key, ev: threading.Event, to: str | None = None) -> No
         eta = Eta(RENDER_RATIO * float(story["duration"]))
         t0 = time.monotonic()
         work = f"{pid}.mp4"
-        job = {"mode": "video", "story": str(story_file(pid)), "out": work, "outRoot": str(project_dir(pid) / "out"), "composition": composition_id(p)}
+        job = {"mode": "video", "story": str(story_file(pid)), "out": work, "outRoot": str(project_dir(pid) / "out"), "composition": composition_id(p),
+               "props": {"brand": profiles.brand(to)}}                   # the look of the profile it is saved to
         if voice_file(pid) and story_file(pid).name != "story.json":
             job["voice"] = str(render_voice(pid))                    # the narration goes under the effects and the bed (render.mjs ducks them)
 
@@ -1820,7 +1832,7 @@ def _run_render(pid: str, key, ev: threading.Event, to: str | None = None) -> No
                 dest = schedule.folder_dir(MOTION_FOLDER) / name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(made), dest)
-                thumbnail.write(dest, thumbnail.text_of(story.get("thumb"), p["title"]))   # <name>.jpg for the YouTube upload
+                thumbnail.write(dest, thumbnail.text_of(story.get("thumb"), p["title"]), kind="motion")   # <name>.jpg for the YouTube upload
                 row_id = None if to == paths.GUEST else _add_clip_row(p, story, name)[0]   # the Guest has no Clips
             finally:
                 paths._profile.reset(token)

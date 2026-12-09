@@ -4,7 +4,7 @@
 // dictionary (src/dictionary.ts): the beat formula, the stings and reactions, the outro, the screen text, the sources, the stage, the marks a video
 // draws, the duration. What needs a render (the hero's share of the width, the loop's first and last frames, the detail budget) is listed as "render"
 // and checked by the tests or by scripts/detailBudget.mjs. The human checklist is printed at the end. Each line starts with PASS, FLAG (a rule the video
-// breaks: fix it or name the exception in the report), FAIL (one of the three musts of B16 is broken: the "Intip yuk!" sting, the loop-back
+// breaks: fix it or name the exception in the report), FAIL (one of the three musts of B16 is broken: the sting (when there is one), the loop-back
 // ending, the consistent object style and animation; it is never a flag), INFO, RENDER (needs a render) or HUMAN (ian's eye).
 // Exit code 1 if anything is FLAG or FAIL. The motion language and the colour rule are in src/motionLanguage.ts.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -45,7 +45,7 @@ const itemsOf = (b) => b.scene?.items ?? [];
 // music track, caption/colour set, icon, texture, font treatment. The 10 most recent videos (the date of the commit that first added each index.tsx; a video not committed yet
 // counts by the file's time) are read for what the machine can read: the set kind, the music track, the effects drawn, the sound names, the theme and the stage. The rest
 // (icon, texture, font treatment, hero and props) stays with the HUMAN line. `node scripts/styleCheck.mjs <slug> --b48` prints only this, before the video is drawn.
-// The fixed channel pieces (the spoken "Intip yuk!", the looping ending) and the approved mix (B15) are the exceptions and are not looked at here.
+// The fixed channel pieces (the spoken sting words, the looping ending) and the approved mix (B15) are the exceptions and are not looked at here.
 const FX_NAMES = ["HeatRise", "SmokePuffs", "Sparks", "Motes", "HeatWaves", "Smoke", "Smoke3D", "PlugHeat", "CollarHeat", "Onomatopoeia", "LoopArrows", "Strike", "Crackle", "SmokeRing", "Debris", "CloudHole", "Segs", "shake"];
 async function b48() {
   const { execFileSync } = await import("node:child_process");
@@ -223,9 +223,11 @@ add(total === story.duration ? "PASS" : "FLAG", `the beats add up to ${total} s,
 
 // 2. the beat formula: hook first, sting second (if there is one), outro last; the kinds are known
 add(kinds[0] === "hook" ? "PASS" : "FLAG", `the first beat is a hook (it is "${kinds[0]}")`);
-// must 1 (B16, B91): the "Intip yuk!" sting is OPTIONAL; when the second beat is a sting it says "Intip yuk!". A broken one is a FAIL, not a flag.
+// must 1 (B16, B91): the sting is OPTIONAL; when the second beat is a sting it says its own words (1 to 4, the voice the same, audit-005 #15). A broken one is a FAIL, not a flag.
 const stingText = beats[1]?.text ?? "";
-add(kinds[1] !== "sting" || /intip yuk/i.test(stingText) ? "PASS" : "FAIL", `must 1: the "Intip yuk!" sting is optional (B91); ${kinds[1] === "sting" ? `it is there, with "${stingText}"` : "this video has none"}`);
+const stingNorm = (t) => String(t ?? "").toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
+const stingOk = (b) => { const w = stingNorm(b?.text); return w.length > 0 && w.split(" ").length <= 4 && stingNorm(b?.narration) === w; };
+add(kinds[1] !== "sting" || stingOk(beats[1]) ? "PASS" : "FAIL", `must 1: the sting is optional (B91); ${kinds[1] === "sting" ? `it is there, with "${stingText}" (its text is 1 to 4 words and the voice says them)` : "this video has none"}`);
 // must 2 (B16): the loop-back ending (the last beat is the outro); its voice and its drawing are checked in section 5
 add(kinds.at(-1) === "outro" ? "PASS" : "FAIL", `must 2: the last beat is the loop-back outro (it is "${kinds.at(-1)}")`);
 const known = new Set(["hook", "sting", "lens", "normal", "loose", "result", "tips", "outro"]);

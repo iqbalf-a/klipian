@@ -635,8 +635,10 @@ def check_upload() -> tuple[str, str]:
             problems.append(f"a reply with a thumb keeps it cleaned, one without (or not text) has none, and the brief asks for it: {[c.get('thumb') for c in _w]}")
         if thumb.lines_of("Gurita punya *3 jantung*?", 14) != [("GURITA PUNYA", False), ("3 JANTUNG?", True)]                 or thumb.text_of("", "Satu dua #tag tiga empat lima enam tujuh delapan sembilan sepuluh") != "Satu dua tiga empat lima enam" or thumb.text_of("", "Colokan panas? Ini yang terjadi di dalamnya") != "Colokan panas? Ini yang terjadi di dalamnya" or thumb.text_of("", "Warung makan enak yang ada di ujung jalan itu buka terus") != "Warung makan enak yang ada" or thumb.cut_hook("Aku tidak tahu harus bilang apa ke dia") != "Aku tidak tahu harus bilang apa" or thumb.text_of("Teks *sendiri*", "x") != "Teks *sendiri*":
             problems.append("the thumbnail text is not split into a white line and an accent line, or the title / thumbText fallback is wrong")
-        if thumb.default_style("klipian-intip")["position"] != "lower" or thumb.default_style("podcast")["position"] != "auto"                 or thumb.default_style("podcast")["outline"] <= 0 or thumb.default_style("klipian-intip")["outline"] != 0:
-            problems.append("the default thumbnail look: plain for the motion channel, sticker (outlined, middle) for the others")
+        if thumb.default_style(kind="motion")["position"] != "lower" or thumb.default_style(kind="clip")["position"] != "auto"                 or thumb.default_style(kind="clip")["outline"] <= 0 or thumb.default_style(kind="motion")["outline"] != 0:
+            problems.append("the default thumbnail look: plain for a Motion video, sticker (outlined, middle) for a clip")
+        if thumb.default_style("klipian-intip") != thumb.default_style("klipian-intip", "clip") or thumb.default_style("x", "motion")["position"] != "lower":
+            problems.append("the thumbnail default follows the video's kind (or what the profile makes), never the profile's name (audit-005 #16)")
         dirty = thumb.clean_style({"size": 99, "outline": -3, "color": "red", "accent": "#abcdef", "font": "comic", "position": "top", "lines": 9, "caps": "yes", "junk": 1})
         if dirty != {"size": 20.0, "outline": 0, "accent": "#ABCDEF", "position": "top", "lines": 4}:
             problems.append(f"thumbStyle cleaning did not fix ranges or drop bad values: {dirty}")
@@ -646,13 +648,13 @@ def check_upload() -> tuple[str, str]:
         profiles.update("up1", {"thumbStyle": None})
         if profiles.read_meta("up1")["thumbStyle"] != {}:
             problems.append("resetting thumbStyle did not clear it")
-        st, pl = thumb.default_style("podcast"), thumb.default_style("klipian-intip")
+        st, pl = thumb.default_style(kind="clip"), thumb.default_style(kind="motion")
         if not (st["outerWidth"] > 0 and st["shadow"] > 0 and st["rotate"] < 0 and st["width"] > 80 and st["color"] == "#FFD60A")                 or (pl["outerWidth"], pl["shadow"], pl["rotate"], pl["width"], pl["outline"]) != (0, 0, 0, 70, 0):
             problems.append(f"the clip default is the loud sticker (outer border, shadow, tilt, wide) and the motion default stays plain: {st} {pl}")
         if thumb.cut_hook("Dia bilang gini, di depan semua orang yang hadir malam itu") != "Dia bilang gini, di depan semua orang" or thumb.cut_hook("Halo") != ""                 or thumb.text_of("", "Judul panjang sekali dari klip ini ya", "Ini kalimat kuat dari klip") != "Ini kalimat kuat dari klip"                 or thumb.text_of("", "Judul panjang sekali dari klip ini ya", "Halo") != "Judul panjang sekali dari klip ini ya"                 or thumb.text_of("Teks saya", "x", "Ini kalimat kuat dari klip") != "Teks saya":
             problems.append("thumbnail text: thumbText first, then the clip's hook cut to 3-7 words, then the title cut to 6 words")
         got_s = {}
-        ts = thumb.write(folder / "clip1.mp4", "Dia bilang gini di depan semua", thumb.default_style("podcast"), out=folder / "sticker-test.jpg", info=got_s)
+        ts = thumb.write(folder / "clip1.mp4", "Dia bilang gini di depan semua", thumb.default_style(kind="clip"), out=folder / "sticker-test.jpg", info=got_s)
         if not ts or not ts.is_file() or ts.stat().st_size == 0:
             problems.append("the tilted sticker look (outer border, shadow, rotation) made no JPG")
         bal = thumb.balanced("NAMA BU TITI PANJANG BANGET JAWABANNYA".split(), 3)
@@ -662,7 +664,7 @@ def check_upload() -> tuple[str, str]:
         if bal != ["NAMA BU TITI", "PANJANG BANGET", "JAWABANNYA"] or len(fl) != 2 or fsz < 200 or len(fl7) != 3 or not 80 < fsz7 < 140 \
                 or not any(a for _, a in ac) or not all(len(t) * 0.66 * fsz7 <= 907 for t, _ in fl7) or len(fl7) * fsz7 * 1.1 > 576:
             problems.append(f"fit_block: balanced lines, 2 big lines for 2 words, 3 lines for 7 words, inside the width and height, accent kept: {bal} {fl} {fsz} {fl7} {fsz7} {ac}")
-        if thumb.default_style("podcast")["lines"] != 3 or not thumb.default_style("podcast")["autoSize"] or thumb.default_style("klipian-intip")["autoSize"]:
+        if thumb.default_style(kind="clip")["lines"] != 3 or not thumb.default_style(kind="clip")["autoSize"] or thumb.default_style(kind="motion")["autoSize"]:
             problems.append("the clip default fills the box on up to 3 lines; the motion default does not auto-size")
         face = (0.38, 0.30, 0.62, 0.52)                                  # a face box in 0..1
         if thumb.score_face([]) != 0 or not thumb.score_face([face]) > thumb.score_face([(0.45, 0.4, 0.55, 0.5)]) > 0                 or not thumb.score_face([(0.0, 0.3, 0.24, 0.52)]) < thumb.score_face([(0.1, 0.3, 0.34, 0.52)]):

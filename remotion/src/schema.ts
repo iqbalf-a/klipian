@@ -123,14 +123,20 @@ export const Claim = z.object({
 }).strict();
 
 /** The Style Bible's warnings (DESIGN.md section 0b): not blocking, so an older story still validates, and shown in the Storyboard. A story with
- *  `bible: 1` turns each one into an error (Story below). The "Intip yuk!" sting and the loop-back outro are the two musts (B16). */
+ *  `bible: 1` turns each one into an error (Story below). The sting and the loop-back outro are the two musts (B16). */
 export const BIBLE_STING_MAX_W = 260;
+/** The sting says its own words (the video's choice, never fixed to one channel, audit-005 #15): 1 to 4 words, and the voice says the same. */
+const stingNorm = (t?: string): string => (t ?? "").toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
+export const stingOk = (b: { text?: string; narration?: string }): boolean => {
+  const words = stingNorm(b.text);
+  return words.length > 0 && words.split(" ").length <= 4 && stingNorm(b.narration) === words;
+};
 export const bibleWarnings = (s: { beats: z.infer<typeof Beat>[]; look?: string }): { path: (string | number)[]; message: string }[] => {
   const out: { path: (string | number)[]; message: string }[] = [];
   const first = s.beats[0], second = s.beats[1], last = s.beats[s.beats.length - 1];
   if (!first || first.kind !== "hook") out.push({ path: ["beats"], message: "the first beat should be the hook (kind hook): an everyday question, a surprising statement or a myth" });
-  if (s.look !== "ricks" && second?.kind === "sting" && !/intip yuk/i.test(second.text)) { // the sting is optional (B91): a story may go straight on; one that has it says "Intip yuk!"
-    out.push({ path: ["beats"], message: 'the sting beat (the second beat, kind sting) must have the text "Intip yuk!"; the sting is optional, a story may leave it out (B91)' });
+  if (s.look !== "ricks" && second?.kind === "sting" && !stingOk(second)) { // the sting is optional (B91): a story may go straight on; one that has it says its words
+    out.push({ path: ["beats"], message: "the sting beat (the second beat, kind sting) has the sting words as its text (1 to 4 words) and its narration says the same words; the sting is optional, a story may leave it out (B91)" });
   }
   if (!last || last.kind !== "outro") out.push({ path: ["beats"], message: "the video needs a loop-back outro as its last beat (B16 must 2)" });
   s.beats.forEach((b, bi) => b.scene.items.forEach((item, ii) => {

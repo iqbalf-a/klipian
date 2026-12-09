@@ -62,7 +62,7 @@ def _google_style(story: dict) -> str:
     if "hook" in kinds:
         parts.append("playful on the hook")
     if "sting" in kinds:
-        parts.append("bright and direct on 'Intip yuk!'")
+        parts.append("bright and direct on the short sting after the hook")
     if kinds & {"lens", "normal", "loose"}:
         parts.append("calm and neutral on the facts")
     if "result" in kinds:

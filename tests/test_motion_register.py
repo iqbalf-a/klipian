@@ -54,7 +54,8 @@ class RegisterEverywhere(unittest.TestCase):
 
     def test_a_project_in_another_profile_is_found_there(self):
         other = profiles.create("Lain")["id"]
-        profiles.create("klipian intip")
+        home = profiles.create("Rumah")["id"]
+        profiles.update(home, {"defaults": {"motionHome": True}})         # new -create videos go to the marked profile (audit-005 #13)
         token = paths.set_profile(other)
         try:
             pid = motion.create("uji topik", 40)["id"]
@@ -65,11 +66,24 @@ class RegisterEverywhere(unittest.TestCase):
             paths._profile.reset(token)
         r = motion_register.register("uji-slug")
         self.assertEqual((r["id"], r["created"], r["profile"]), (pid, False, other))
-        token = paths.set_profile(motion_register.PROFILE)
+        token = paths.set_profile(home)
         try:
-            self.assertEqual(motion.list_projects(), [])                   # nothing made in klipian-intip
+            self.assertEqual(motion.list_projects(), [])                   # nothing made in the home profile
         finally:
             paths._profile.reset(token)
+
+    def test_the_home_is_the_marked_profile_else_the_only_one_else_refused(self):
+        a = profiles.create("Satu")["id"]
+        self.assertEqual(motion_register.home_profile(), a)                 # the only profile
+        b = profiles.create("Dua")["id"]
+        with self.assertRaises(motion.MotionError) as e:                    # two and none marked: say how to choose, never guess a name
+            motion_register.home_profile()
+        self.assertIn("New -create videos go here", str(e.exception))
+        profiles.update(b, {"defaults": {"motionHome": True}})
+        self.assertEqual(motion_register.home_profile(), b)
+        profiles.update(a, {"defaults": {"motionHome": True}})              # one home at a time: the mark leaves b
+        self.assertEqual((motion_register.home_profile(), profiles.defaults(b).get("motionHome")), (a, None))
+        self.assertEqual(motion_register.home_profile(b), b)                # --profile wins
 
     def test_a_missing_home_profile_is_refused(self):
         with self.assertRaises(motion.MotionError):

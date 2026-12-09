@@ -1,7 +1,7 @@
 """The thumbnail card of a video: one function (`write`) makes the real JPG next to the MP4 and the preview in the profile settings,
-so what ian sees there is what is uploaded. The look is a `thumbStyle` (profile.json); a profile with none gets the default of its kind:
-a clip profile the sticker look (heavy capitals, light-yellow fill, thick dark outline, centred in the middle), the motion channel
-(klipian-intip) the plain look (white capitals left aligned in the lower third over a gradient from the bottom).
+so what the person sees there is what is uploaded. The look is a `thumbStyle` (profile.json); a profile with none gets the default of the
+video's kind: a clip the sticker look (heavy capitals, light-yellow fill, thick dark outline, centred in the middle), a Motion video the plain
+look (white capitals left aligned in the lower third over a gradient from the bottom). Never chosen from a profile's name (audit-005 #16).
 
 The card holds the frame and the text and nothing else. The text stays inside the centre 70% of the width, so a 16:9 centre crop still reads."""
 from __future__ import annotations
@@ -28,9 +28,12 @@ STICKER = {"font": "impact", "size": 20.0, "color": "#FFD60A", "outlineColor": "
            "outer": "#FFFFFF", "outerWidth": 9, "shadow": 6, "rotate": -2, "lineHeight": 1.1, "width": 84, "autoSize": True, "maxHeight": 30}
 
 
-def default_style(pid: str | None = None) -> dict:
-    """The default look of a profile: the plain one for the motion channel, the sticker for the others (clip profiles)."""
-    return dict(PLAIN if pid and "intip" in pid else STICKER)
+def default_style(pid: str | None = None, kind: str | None = None) -> dict:
+    """The default look: plain for a Motion video (kind "motion"), the sticker for a clip; with no kind, what the profile mostly makes."""
+    if kind is None and pid:
+        from .profiles import _focus
+        kind = _focus(pid)
+    return dict(PLAIN if kind == "motion" else STICKER)
 
 
 def clean_style(raw, base: dict | None = None) -> dict:
@@ -54,12 +57,12 @@ def clean_style(raw, base: dict | None = None) -> dict:
     return out
 
 
-def style_of(pid: str | None = None) -> dict:
+def style_of(pid: str | None = None, kind: str | None = None) -> dict:
     """The look in force for a profile (the current one when `pid` is None): its default with its saved settings on top."""
     from . import paths, profiles
     pid = pid or paths.current_profile()
     meta = profiles.read_meta(pid) or {}
-    return {**default_style(pid), **clean_style(meta.get("thumbStyle"))}
+    return {**default_style(pid, kind), **clean_style(meta.get("thumbStyle"))}
 
 
 def _runs(text: str, caps: bool) -> list[tuple[str, bool]]:
@@ -281,7 +284,8 @@ def pick_frame(video: Path, duration: float, n: int = 10) -> dict:
         return fixed
 
 
-def write(video: Path, text: str | None = None, style: dict | None = None, at: float | None = None, out: Path | None = None, info: dict | None = None) -> Path | None:
+def write(video: Path, text: str | None = None, style: dict | None = None, at: float | None = None, out: Path | None = None, info: dict | None = None,
+          kind: str | None = None) -> Path | None:
     """The thumbnail JPG (default: next to the video, <name>.jpg), <= 2 MB, at the video's own size. Without `text` it is the plain frame.
     `at` None: the frame is picked (pick_frame); `info`, when given, is filled with what was chosen {t, how, faces, position, overlap}.
     Returns None when it could not be made: a render or an upload never fails because of it."""
@@ -290,7 +294,7 @@ def write(video: Path, text: str | None = None, style: dict | None = None, at: f
     tmp: list[Path] = []
     err = "the picture is over 2 MB even at the coarsest quality"
     try:
-        s = {**default_style(), **(style if style is not None else style_of())}
+        s = {**default_style(kind=kind), **(style if style is not None else style_of(kind=kind))}
         info_v = probe(video)
         W, H = info_v.width, info_v.height
         chosen = ({"t": min(at, info_v.duration / 2), "faces": [], "how": "fixed"} if at is not None
@@ -402,7 +406,8 @@ def sample_text(video: Path | None) -> str:
         if row:
             return text_of(row.get("thumbText"), row.get("title"), row.get("hook"), ai=row.get("thumb"))
         return text_of(None, video.stem.replace("-", " ").replace("_", " "))
-    return "Gurita punya *3 jantung*?" if "intip" in paths.current_profile() else "Dia ngomong gini di depan *semua orang*"
+    from .profiles import _focus
+    return "Gurita punya *3 jantung*?" if _focus(paths.current_profile()) == "motion" else "Dia ngomong gini di depan *semua orang*"
 
 
 def preview(style, text: str, info: dict | None = None) -> bytes | None:

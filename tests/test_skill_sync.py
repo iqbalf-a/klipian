@@ -12,7 +12,7 @@ import wave
 import zipfile
 from pathlib import Path
 
-from klipian import create_contract, motion, motion_brief, motion_skill, paths
+from klipian import create_contract, motion, motion_brief, motion_skill, outgoing, paths
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -64,18 +64,20 @@ class SkillSync(unittest.TestCase):
         self.assertIn("attach", self.claude["klipian-create/references/2d/brief.md"].lower())
 
     def test_no_sting_by_default_everywhere(self):
-        # B132: no "Intip yuk!" sting unless the -create message gives sting="intip yuk", every look and every skill
+        # B132: no sting unless the -create message gives sting="<the words>", every look and every skill
         for text in (self.claude["klipian-create/references/ricks/brief.md"], self.gemini["knowledge-ricks.md"],
                      self.claude["klipian-create/references/2d/brief.md"], self.gemini["knowledge-2d.md"]):
-            self.assertIn("Intip yuk!: no (no sting beat", text)
+            self.assertIn("Sting: no (no sting beat", text)
+            self.assertNotIn("Intip yuk", text.split("=== FILE:")[0])        # the brief itself carries no channel sting (audit-005 #15); DESIGN.md beside it is the rule book
         for text in (self.repo, self.claude["klipian-create/SKILL.md"]):
-            self.assertIn('| `sting="intip yuk"` |', text)
+            self.assertIn('| `sting="<the words>"` |', text)
         self.assertFalse(motion.DEFAULT_OPTIONS["sting"])
         paths.use_workspace(tempfile.mkdtemp())
         p = motion.create("kenapa langit biru", 60, "", {"kind": "khusus", "maker": "zip", "look": "ricks", "sting": True})
         self.assertNotIn("intip", motion_brief.short_command(motion.load(p["id"])))
-        p = motion.create("kenapa langit biru", 40, "", {"kind": "khusus", "look": "2d", "sting": True})
-        self.assertIn('sting="intip yuk"', motion_brief.short_command(motion.load(p["id"])))
+        p = motion.create("kenapa langit biru", 40, "", {"kind": "khusus", "look": "2d", "sting": True, "stingWords": "Cek yuk!"})
+        self.assertIn('sting="Cek yuk!"', motion_brief.short_command(motion.load(p["id"])))
+        self.assertIn('narration exactly "Cek yuk!"', motion_brief.build_brief(motion.load(p["id"])))
         p = motion.create("kenapa laut asin", 40, "", {"kind": "khusus", "look": "2d"})
         self.assertNotIn("sting=", motion_brief.short_command(motion.load(p["id"])))
 
@@ -104,7 +106,8 @@ class SkillSync(unittest.TestCase):
         self.assertTrue(json.loads((d / "out" / "words.json").read_text(encoding="utf-8"))[0]["a"] >= 0.25)      # the speech starts after the leading silence
 
     def test_every_zip_carries_the_repo_design_rules_whole(self):
-        design = (REPO / "remotion" / "DESIGN.md").read_text(encoding="utf-8")
+        design = outgoing.clean((REPO / "remotion" / "DESIGN.md").read_text(encoding="utf-8"))   # whole, with no person or channel named (audit-005 #19)
+        self.assertNotRegex(design, r"\bian\b|klipian intip")
         for name, texts in (("claude", self.claude), ("chatgpt", self.chatgpt), ("claude-instant", self.instant), ("chatgpt-instant", self.gpt_instant)):
             packs = [n for n in texts if n.endswith("/pack/DESIGN.md")]
             self.assertEqual(len(packs), len(motion_skill.LOOKS), name)

@@ -1,11 +1,23 @@
-/* The palette of klipian intip. Every colour of every component comes from here, so every video looks the same.
-   Red is for MEANING only (heat, danger, a cut), never decoration. Values from workspace/channel-art/klipian-intip/. */
+/* The palette of klipian's Motion videos. Every colour of every component comes from here, so every video looks the same.
+   Red is for MEANING only (heat, danger, a cut), never decoration. The accent (YELLOW) and the kicker word are the profile's own
+   (Profile settings, Motion videos; audit-005 #17): the render passes them as the input prop `brand`; without it the defaults below. */
 
 export const rgb = (c: readonly [number, number, number]): string => `rgb(${c[0]},${c[1]},${c[2]})`;
 
+type RGB = [number, number, number];
+const BRAND_IN: { accent?: unknown; kicker?: unknown } = (() => {
+  try {                                       // read straight from the page (no remotion import: node tests load this file too)
+    const raw = typeof window === "undefined" ? "" : (window as unknown as { remotion_inputProps?: string }).remotion_inputProps;
+    const b = raw ? JSON.parse(raw).brand : null;
+    return b && typeof b === "object" ? b : {};
+  } catch { return {}; }
+})();
+const ACCENT: RGB | null = typeof BRAND_IN.accent === "string" && /^#[0-9a-f]{6}$/i.test(BRAND_IN.accent)
+  ? [1, 3, 5].map((i) => parseInt((BRAND_IN.accent as string).slice(i, i + 2), 16)) as RGB : null;
+
 export const BLACK = rgb([20, 20, 20]);
-export const YELLOW = rgb([255, 212, 71]);
-export const YELLOW_D = rgb([214, 168, 20]);          // dark yellow: the lens handle, the current's dots in the cutaway
+export const YELLOW = rgb(ACCENT ?? [255, 212, 71]);   // the accent: the spoken word, the key marks
+export const YELLOW_D = rgb(ACCENT ? ACCENT.map((c) => Math.round(c * 0.8)) as RGB : [214, 168, 20]);   // the dark accent: the lens handle, the current's dots in the cutaway
 export const G1 = rgb([38, 38, 38]);
 export const G2 = rgb([104, 104, 104]);
 export const G3 = rgb([178, 178, 178]);
@@ -52,6 +64,7 @@ export const FRAME = { width: 1080, height: 1920, fps: 30 } as const;
     with a grid and a warm glow, so current and heat light up and a white object never merges with it. */
 export const BRAND = {
   ring: rgb([226, 224, 218]), spot: rgb([250, 232, 170]), spotInner: rgb([252, 238, 190]), floorEdge: rgb([200, 198, 192]),
+  kicker: typeof BRAND_IN.kicker === "string" ? BRAND_IN.kicker.slice(0, 16) : "",   // the profile's kicker word for the top text ("" when it has none)
 } as const;
 export const LAB = {
   slate: rgb([70, 70, 72]), grid: rgb([84, 84, 86]), gridMajor: rgb([96, 96, 98]), glow: rgb([86, 82, 66]), glowInner: rgb([98, 92, 66]),

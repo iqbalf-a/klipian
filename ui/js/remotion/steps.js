@@ -89,7 +89,7 @@ function dateText(t) {
 }
 
 // the names the person reads for the words of the story (the JSON keeps its own words)
-const BEAT_KIND_LABEL = { hook: "Hook", sting: "Intip yuk!", lens: "Look inside", normal: "Explanation", loose: "Loose case", result: "Result", tips: "Tips", outro: "Outro" };
+const BEAT_KIND_LABEL = { hook: "Hook", sting: "Sting", lens: "Look inside", normal: "Explanation", loose: "Loose case", result: "Result", tips: "Tips", outro: "Outro" };
 const ITEM_LABEL = { banner: "Banner", badge: "Badge", pill: "Pill", label: "Label", headline: "Headline", source: "Source", stamp: "Stamp" };
 const kindLabel = (k) => BEAT_KIND_LABEL[k] || k;
 const itemLabel = (t) => ITEM_LABEL[t] || t;
@@ -111,7 +111,7 @@ function optionsSummary(o) {
   const music = (typeof MUSIC_LABELS !== "undefined" && MUSIC_LABELS[o.music]) || o.music;
   const apps = (o.voiceTargets || []).length;
   const look = o.look ? (LOOK_LABELS.find(([v]) => v === o.look) || [])[1] : "";
-  return [...(o.maker === "zip" ? ["another AI (zip)"] : []), ...(o.flow === "voice" ? ["voice first"] : []), ...(look ? [`look ${look}`] : []), o.loop ? "loop" : "no loop", o.sting ? '"Intip yuk!"' : 'no "Intip yuk!"', ...(o.direct ? ["hook straight in"] : []), ...(o.story === "dongeng" ? ["story + fact"] : []), ...(o.story === "kisah" ? ["true story"] : []), `music ${music}`, `${apps} voice app${apps === 1 ? "" : "s"}`].join(", ");
+  return [...(o.maker === "zip" ? ["another AI (zip)"] : []), ...(o.flow === "voice" ? ["voice first"] : []), ...(look ? [`look ${look}`] : []), o.loop ? "loop" : "no loop", o.sting ? `sting "${o.stingWords || "Intip yuk!"}"` : "no sting", ...(o.direct ? ["hook straight in"] : []), ...(o.story === "dongeng" ? ["story + fact"] : []), ...(o.story === "kisah" ? ["true story"] : []), `music ${music}`, `${apps} voice app${apps === 1 ? "" : "s"}`].join(", ");
 }
 
 function stepSummary(id, d) {

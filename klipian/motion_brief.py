@@ -6,7 +6,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from . import hashtags as hashtags_mod
-from . import profiles
+from . import outgoing, profiles
 import json
 
 
@@ -151,7 +151,7 @@ KISAH = ("- Story: kisah nyata (B49, the person asked for it). ANY real event (h
 def _options_text(opts: dict) -> str:
     music = f"{_m.MUSIC_USE[opts['music']]} (story music track {_m.MUSIC_TRACKS[opts['music']]})"
     lines = [f"- Loop: {'yes (the ending returns to the scene of the first beat)' if opts['loop'] else 'no (the ending does not return to the first scene)'}",
-             f"- Intip yuk!: {'yes (the voice-only sting right after the hook: nothing is drawn)' if opts['sting'] else 'no (no sting beat: off by default, B132; on only when the -create message gives `sting="intip yuk"`)'}",
+             f"- Sting: {'yes, the words \"Intip yuk!\" (the voice-only sting right after the hook: nothing is drawn)' if opts['sting'] else 'no (no sting beat: off by default, B132; on only when the -create message gives `sting=\"<the words>\"`)'}",
              *([f"- Hook: straight into the topic (the person asked for it): the first sentence is a statement naming who did what, no lead-in and no question opener such as 'Kenapa ...', 'Tahukah kamu ...' or 'Pernah gak ...', in the narration, the frame-0 text and the title. Not {EX_BAD} but {EX_OK}"] if opts.get("direct") else []),
              *([DONGENG] if opts.get("story") == "dongeng" else []),
              *([KISAH] if opts.get("story") == "kisah" else []),
@@ -172,7 +172,7 @@ LOOKS = ("iso", "2d", "text", "ricks")
 LOOK_RULES = {
     "iso": "**Look iso (B28):** build a set, not a specimen: read `remotion/DESIGN.md` B27 and the Animation recipe first, then `remotion/DESIGN-iso.md` (the iso kit, depth order, nature kit, 3D objects, cables); open on a wide shot of the set, one scale per set, no overlap, hero in the centre third, then the establishing push to the main shot (hero 60 to 70 % of the width); 2 to 4 kinds of dressing at real scale, cut by the frame; the empty background at most 35 %. Every set and hero is drawn in the kit's 2.5D iso camera (`remotion/src/iso.ts`, VIEW [1,1,1], three tones, light from the top left) and reuses `remotion/src/design/index.ts`; a new asset is an iso kit piece (faces from `iso.ts`), never a flat side-view SVG. Copy from `kenapa-colokan-panas` (IsoWallSocket, IsoRoomWall). **B106: 3 to 4 places** (another room, the object cut in half, the object from behind, where the effect lands), listed in `set.json` as `\"places\": [...]`, each its own iso frame on one strip with a 0.4 to 0.6 s whip between them (pattern: `apa-yang-terjadi-di-dalam-kulk`); the hero in its REAL measures and parts (metres as named constants, nothing thinner than the real thing); a door, lid or drawer is a slab with a thickness on its hinge (`IsoTurned`), and an opened thing is a cavity with depth (`IsoCavity`: back wall, inner side wall, floor, the contents standing inside), never contents painted on a front face; furniture stands side by side with a real gap, boxes never intersect, and every object of a place is drawn through `isoOrder(things)` (each `{ id, a, b, node }` with the box that holds all of it), never in an order written by hand (a counter nearer the viewer drawn before the fridge makes the fridge pass through it); a container (bin, tray, shelf, drawer, pot) is its parts, never one solid box over its contents: floor, far walls, the contents standing ON the floor, near walls, a low or clear lip last, so every held thing shows its upper two thirds; a hinge pin sits on the door's OUTER corner (the hinge side stays flush with the body at every angle, shut edges line up), the parts of one object go through `isoOrder` too, and a state the story ends on (a door shut on \"tutup\") is held to the last frame and is the state of frame 0 (the loop seam), changing on the hook's own word; check both moves on a strip of frames. The style check FAILs a video with no iso geometry.",
     "2d": "**Look 2d (B28):** a flat 2D drawing (front or side view, no iso projection, no `iso.ts` helpers for the hero), palette tokens, two tones per part (base and shade), no outlines except the allow-listed marks, the same light direction. The B27 set rules still apply in 2D (own set, bleed, fill at most 35 %, one scale, no overlap, a camera move per beat). **B75: not one still set with one hero:** at least 3 places (another room, a cross section, another side, a zoom into a lens; a push over the same drawing is not a place), listed in `set.json` as `\"places\": [...]`; every beat draws at least 4 moving things, at least 2 of them not the hero (the cause, something alive in the background, the parts that appear on their word); no beat is only the hero and a caption. The style check FAILs iso helpers used for the hero.",
-    "ricks": "**Look ricks (B46, only when the person asks for it; ian made the ricks3 kit THE ricks look on 2026-12-01):** a bright, lit three.js set built in code with flat 2D people "
+    "ricks": "**Look ricks (B46, only when the person asks for it; the ricks3 kit is the ricks look):** a bright, lit three.js set built in code with flat 2D people "
              "(the kit `remotion/src/ricks3/`). The whole look is `remotion/DESIGN-ricks.md`: section 13 and \"The ricks rules of the brief\" (its first paragraph is this look's rule in full).",
     "text": "**Look text (B28):** no objects: kinetic numbers and words in rounded cards like the caption (a counter that rolls, a number that grows, comparison bars, cards that stack or flip, a timeline). Outfit and DM Mono only (B17), palette tokens, the frame filled by type and boxes (empty at most 35 %), a camera move or a new card about every 3 to 4 s (B25). No set rules.",
 }
@@ -196,7 +196,7 @@ HARD_RULES = [
     "The beats' seconds add up to the `duration` you write in the story (the duration of the story is the sum of its beats). The length the person chose is only an estimate: a story that ends up shorter or longer is fine, never pad or cut a good story to hit it.",
     "**The narration fits its beat:** a voice app reads about 2 words a second, pauses included, so aim each beat's narration at about 2 words for each of its seconds (a 7 s beat: 14 words; 80 % to 110 % is fine; the hook may be shorter) and the whole video at about 110 words for 60 s, 80 for 45 s, 70 for 40 s, 50 for 30 s (the sting and the outro are not counted). **Look ricks reads faster, about 2.3 words a second:** 130 words for 60 s, 100 for 45 s (B50). Count the words before you save. The chosen length is an estimate: let the story take the length it needs, and the voice decides the real length of the video.",
     'The first beat is `hook`; the second is `sting` with the narration exactly "Intip yuk!"; the last is `outro`.',
-    "**The hook (B41):** frame 0 already shows the hook claim as big, high-contrast text over the subject (no scene-setting shot, no explanation text in frame 0); the first spoken word starts at 0 s; the hook is a claim or a stake about the viewer's own body or home (\"Kakimu bukan tidur. Sarafnya kejepit.\"), not a bare \"Kenapa X?\"; the main answer stays hidden until about 70 % of the duration and the earlier beats build the question; the YouTube title never starts with \"Intip\"; the looping ending stays, and to make the last frame equal frame 0 the hook text fades back in over the last 0.5 s of the outro (the one text B12 allows there).",
+    "**The hook (B41):** frame 0 already shows the hook claim as big, high-contrast text over the subject (no scene-setting shot, no explanation text in frame 0); the first spoken word starts at 0 s; the hook is a claim or a stake about the viewer's own body or home (\"Kakimu bukan tidur. Sarafnya kejepit.\"), not a bare \"Kenapa X?\"; the main answer stays hidden until about 70 % of the duration and the earlier beats build the question; the YouTube title never starts with the sting words; the looping ending stays, and to make the last frame equal frame 0 the hook text fades back in over the last 0.5 s of the outro (the one text B12 allows there).",
     "The outro has an empty narration and no mascot, label or pill; its scene repeats the first beat's scene so the video loops.",
     "Every screen text (banner, pill, label, text) is at most 6 words.",
     "Every claim has at least one source URL that you opened yourself.",
@@ -204,7 +204,7 @@ HARD_RULES = [
     "The hero is the topic's object. Use `socket` only when the topic is an electrical socket or plug.",
     LOOK_MARK,
     "**No reuse in the short term (B42):** use no backdrop, set, hook hero, supporting object or prop that appears in any of the 10 most recent videos (order `remotion/videos/*` by the commit date that first added each `index.tsx`: `git log --diff-filter=A --format=%ct -- remotion/videos/<slug>/index.tsx`); grep those videos' `index.tsx` and `set.json` first, not even a \"same thing\" piece that B27.15(c) would allow, and draw your own pieces. Say in the answer which pieces you avoided and which video each came from. **B48 widens this to every asset:** also no effect, sound effect choice, music track, colour set, icon, texture or font treatment of those 10 videos; run `node scripts/styleCheck.mjs <slug> --b48` (from `remotion`) before you draw and fix every FLAG (the music and sound lines bind only once the catalog has 30 beds and 100 sounds, until then INFO), and say in the answer what it found.",
-    "**People (B43, ian 2026-11-29):** there is no fixed character in the repo. Each video draws its own people inside its own `index.tsx`, and a new video draws NEW ones (body shape, hair, clothes, face extras differ from the last 10 videos, B70); only the style stays: flat, two tones, no outlines, light from the top left, colours from the tokens. A body part per B36 is fine, but B56: drawn whole, a hand with a palm, a thumb, four fingers with joints and nails and a wrist, in a sensible pose, never one finger alone; check its flat silhouette and a 2x close-up on the stills).",
+    "**People (B43):** there is no fixed character in the repo. Each video draws its own people inside its own `index.tsx`, and a new video draws NEW ones (body shape, hair, clothes, face extras differ from the last 10 videos, B70); only the style stays: flat, two tones, no outlines, light from the top left, colours from the tokens. A body part per B36 is fine, but B56: drawn whole, a hand with a palm, a thumb, four fingers with joints and nails and a wrist, in a sensible pose, never one finger alone; check its flat silhouette and a 2x close-up on the stills).",
     "**The feed look (B44):** frame 0 is the thumbnail: a hook text of 2 to 5 words at about 120 to 150 px (a black box per line, the key words yellow, the rest white, in the top third) on a textured hook background, never plain (B95: the hero's own material as a flat low-contrast texture, crumbs, grain, fibres or cracks, in the hero's own colour family; never YELLOW unless the hero is yellow); the hero fills 70 to 80 % of the width at frame 0 (this overrides 60 to 70 % for the hook beat only); the set comes in only after the hook as the camera pulls back and goes out again at the loop end; objects never get faces (only the mascot and the people you draw have faces); look at a 200 px wide still of frame 0 before you answer.",
     "**Words and picture split the work (B45):** the narration never says what the picture already shows (it says why or how); every number the narration says is on screen as a label or pill, with an everyday comparison when the number is big (a comparison is from a source or plain arithmetic on sourced numbers); an element that illustrates a word comes in 0 to 3 frames before that word (use the beat's `words` timings).",
     "**Own set per video (B27.15; looks iso and 2d, text needs no set):** read `remotion/src/sets.ts` (the set kinds); each `remotion/videos/*/set.json` names the kind a video stands in, and a kind with a set.json is taken (the nature diorama belongs to `cara-kerja-hujan-buatan`). Pick the kind where the topic really happens, not where its weather is (a rainbow: a sky over a horizon). Never reuse another video's scene or set as a background, the far layer included. Reuse a single piece only when it is the same thing (a cloud in a lightning video), adapted in size, colour or state; never bend the topic around an asset. Declare `remotion/videos/<slug>/set.json` (`{\"kind\": \"<id>\"}`, or a new kind with `name` and `fits`); never edit `src/sets.ts`. The style check FAILs a taken set and FLAGs a missing set.json.",
@@ -243,7 +243,7 @@ COMPOSITION = """- Every beat except the sting and the outro shows the top text 
 - **One hero:** one main object for the whole video, big (about 60 to 70 % of the width at the main shot, x about 540). The other things are simple supporting elements: parts, arrows, short labels, numbered badges. Empty space is filled by the object, never by people.
 - **Kinds of fact:** an object is opened up (the lens, only if the narration goes inside); a process follows its flow; a cause is a chain of arrows; a myth check ends with `MITOS`, `FAKTA` or `SEBAGIAN` in the text of the `result` or `tips` beat (the verdict stamp is not drawn yet).
 - **People are optional:** a person only when a person is the point; a custom video draws its own.
-- **The mascot is rare:** the sting is voice-only (B31): the narration "Intip yuk!" and its sound, and no mascot or pill is drawn for it; at most two short reactions. **The outro has no mascot.** In a custom video the sting beat keeps the `StingMark` line (`remotion/src/components/StingMark.tsx`, B31); it draws nothing, so never draw a mascot and a pill for the sting yourself.
+- **The mascot is rare:** the sting is voice-only (B31): the narration (the sting words) and its sound, and no mascot or pill is drawn for it; at most two short reactions. **The outro has no mascot.** In a custom video the sting beat keeps the `StingMark` line (`remotion/src/components/StingMark.tsx`, B31); it draws nothing, so never draw a mascot and a pill for the sting yourself.
 - **Source cards** (`source`): one claim with its source for 2 to 3 seconds, only for a fact that needs to be seen.
 - Optional: a `headline` (2 to 4 bold words, with a small `kicker`), `"captions": true`, and `music` (`{"track": ...}`)."""
 
@@ -264,9 +264,29 @@ def _kind_text(kind: str) -> str:
             "the objects the topic needs in `needs`; expect a plain result.")
 
 
-def _examples_text(cat: dict, d: int, kind: str = "template") -> str:
+def _neutral_example(story: dict, opts: dict | None) -> dict:
+    """The catalogue's example without one channel's words (audit-005 #15): no sting beat when the video has none (its seconds go to the next beat),
+    and no channel hashtag; with a sting, _with_sting puts this video's words in it."""
+    s = json.loads(json.dumps(story))
+    beats = s.get("beats") or []
+    if not (opts or {}).get("sting") and len(beats) > 2 and beats[1].get("kind") == "sting":
+        gone = beats.pop(1)
+        beats[1]["dur"] = round(beats[1]["dur"] + gone["dur"], 3)
+    post = s.get("post") or {}
+    if isinstance(post.get("hashtags"), list):
+        post["hashtags"] = [h for h in post["hashtags"] if "intip" not in h.lower()]
+    return s
+
+
+def _with_sting(text: str, opts: dict) -> str:
+    """The brief as it goes out: this video's sting words where the brief's texts were written with the first channel's (audit-005 #15); "the sting words" when it has none."""
+    words = _m.sting_words(opts) if opts.get("sting") else "the sting words"
+    return outgoing.clean(text.replace("Intip yuk!", words))            # and no person or channel named (audit-005 #14, #19)
+
+
+def _examples_text(cat: dict, d: int, kind: str = "template", opts: dict | None = None) -> str:
     def compact(story: dict) -> str:
-        return json.dumps(story, ensure_ascii=False, separators=(",", ":"))
+        return json.dumps(_neutral_example(story, opts), ensure_ascii=False, separators=(",", ":"))
     if kind == "custom":
         return (f"An example of a valid story, to show the shape (it is 30 seconds; yours is {d} seconds and follows the structure above). "
                 f"Do not copy its content. It passes the validator with zero errors and zero warnings.\n\n```json\n{compact(cat['example'])}\n```")
@@ -321,7 +341,7 @@ The person pastes the story into klipian's `/create-motion` page (step 3, "The a
 MINIMAL_VIDEO = """```tsx
 // remotion/videos/<slug>/index.tsx: the smallest working video (npm run new-video writes a longer one; start from that file)
 import React from "react";
-import { Brand, CaptionLayer, Label, StoryVideo, TopText, type SceneProps, type StoryT } from "../../src/design/index.ts";
+import { BRAND, Brand, CaptionLayer, Label, StoryVideo, TopText, type SceneProps, type StoryT } from "../../src/design/index.ts";
 import storyJson from "./story.json";
 
 export const story = storyJson as unknown as StoryT;
@@ -329,7 +349,7 @@ export const story = storyJson as unknown as StoryT;
 const Scene = ({ beat, t, clock }: SceneProps) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920">
     <Brand clock={clock} />
-    <TopText kicker="INTIP" headline={beat.text} t={t} />
+    <TopText kicker={BRAND.kicker} headline={beat.text} t={t} />
     <CaptionLayer beat={beat} t={t} />
     <Label text={beat.id} x={540} y={1400} fs={64} t={t} start={0.3} />
   </svg>
@@ -347,7 +367,7 @@ def _for_options(items: list[str], opts: dict) -> list[str]:
     if sting and loop:
         return items
     order = ('The first beat is `hook`; the second is `sting` with the narration exactly "Intip yuk!"; the last is `outro`.' if sting else
-             "The first beat is `hook` and the last is `outro`; there is no `sting` beat (off by default, B132) and the words `Intip yuk` appear nowhere: not in a narration, a text, a title or a label. The style check passes without a sting (it is optional, B91). Only when the `-create` message gives `sting=\"intip yuk\"` is the second beat a `sting` with the narration exactly \"Intip yuk!\".")
+             "The first beat is `hook` and the last is `outro`; there is no `sting` beat (off by default, B132): no sting words in a narration, a text, a title or a label. The style check passes without a sting (it is optional, B91). Only when the `-create` message gives `sting=\"<the words>\"` is the second beat a `sting` whose narration is exactly those words.")
     outro = "The outro has an empty narration and no mascot, label or pill" + ("; its scene repeats the first beat's scene so the video loops." if loop else
                                                                                 "; it does not return to the first beat's scene (the option turns the loop off).")
     mistake = ("The sting's narration is not exactly \"Intip yuk!\", or the" if sting else "A `sting` beat although the option turns it off, or the") + " outro has narration, a mascot, a label or a pill."
@@ -359,7 +379,7 @@ def _numbered(items: list[str]) -> str:
     return "\n".join(f"{i}. {item}" for i, item in enumerate(items, 1))
 
 
-REPO_ROOT = "the repository root (on ian's PC `D:\\github-repos\\klipian`; elsewhere the root of your checkout)"
+REPO_ROOT = "the root of your checkout of the klipian repository"
 
 
 def _produce_text(slug: str, stage: int | None = None) -> str:
@@ -450,7 +470,7 @@ Target voice apps: {targets}. For each one run, from the repository root (`<targ
 Expected: the text to copy into that app. Paste it in your reply as it is, one block per app.
 
 {STEP_MARK}8: tell the person
-In plain words: open `/create-motion`, choose the folder `remotion/videos/{slug}` of the repository (on ian's PC `D:\\github-repos\\klipian\\remotion\\videos\\{slug}`), press "Load the story from the folder", make the voice in their own voice app, choose the audio file, press "Match with the narration", look at the preview, then Render.
+In plain words: open `/create-motion`, choose the folder `remotion/videos/{slug}` of the repository, press "Load the story from the folder", make the voice in their own voice app, choose the audio file, press "Match with the narration", look at the preview, then Render.
 Expected: your reply ends with these instructions."""
 
 
@@ -629,7 +649,7 @@ Fields: `question`, `titles` (exactly 3), `duration` ({d}), `beats`, `claims`, `
 {save}
 Plain JSON only: no code, comments or trailing commas.
 
-{_examples_text(cat, d, kind)}
+{_examples_text(cat, d, kind, _m.options_of(p))}
 """
 
 
@@ -692,16 +712,16 @@ def build_brief(p: dict) -> str:
                 if old not in text:
                     raise _m.MotionError("brief", f"the agent brief lost a part it trims: {old[:40]}")
                 text = text.replace(old, new)
-        return text
-    return _template_brief(p, cat, d, opts, kind, notes, rules)
+        return _with_sting(text, opts)
+    return _with_sting(_template_brief(p, cat, d, opts, kind, notes, rules), opts)
 
 
 def _custom_brief(p, cat, d, opts, kind, notes, look, rules, slug, mistakes) -> str:
     stage = brief_stage(p, opts)
     if True:
-        return f"""# klipian intip: one short vertical explainer video (about {d} seconds)
+        return f"""# klipian: one short vertical explainer video (about {d} seconds)
 
-You are an AI that makes one short vertical animated explainer for the channel klipian intip. **Topic:** {p['topic']}{notes}
+You are an AI that makes one short vertical animated explainer. **Topic:** {p['topic']}{notes}
 
 Work in this order: 1 the rules, 2 the files you must produce, 3 the steps, then the fallback, the common mistakes, the options and the reference. With file access and a shell in the repository ({REPO_ROOT}), do all the steps. Without them, use the fallback.
 
@@ -738,11 +758,11 @@ If something is unclear, choose the safest option, write the choice in `needs` o
 
 
 def _template_brief(p, cat, d, opts, kind, notes, rules) -> str:
-    return f"""# klipian intip: one short vertical explainer video (about {d} seconds)
+    return f"""# klipian: one short vertical explainer video (about {d} seconds)
 
 ## Read this first
 
-You are an AI. You make one short vertical animated explainer for the channel klipian intip, from the topic below. The video is made from one JSON story.
+You are an AI. You make one short vertical animated explainer, from the topic below. The video is made from one JSON story.
 
 **Mode.** With file access to the repository ({REPO_ROOT}), do the story and save it as the Answer format says. In chat only, print the JSON in your reply.
 
@@ -773,6 +793,10 @@ If something is unclear, choose the safest option, write the choice in `needs` o
 
 def build_revise_brief(p: dict, beat_ids: list[str], note: str = "") -> str:
     """For rejected claims: only the beats that use them go back to the AI, with what was rejected and why."""
+    return _with_sting(_revise_brief(p, beat_ids, note), _m.options_of(p))
+
+
+def _revise_brief(p: dict, beat_ids: list[str], note: str = "") -> str:
     story = _m.story_of(p["id"])
     if story is None:
         raise _m.MotionError("no_story", "There is no story to revise yet.")
@@ -792,7 +816,7 @@ def build_revise_brief(p: dict, beat_ids: list[str], note: str = "") -> str:
     note_text = f"\n**Note from the person:** {note.strip()}\n" if str(note or "").strip() else ""
     return f"""# Revise some beats: {p['topic']}
 
-Hello. A fun-fact motion video for the channel "klipian intip" was planned from your JSON, and a person checked its facts.
+Hello. A fun-fact motion video was planned from your JSON, and a person checked its facts.
 Some claims were **rejected**. Please revise **only the beats listed below**; every other beat stays as it is.
 {note_text}
 ## What was rejected
@@ -815,8 +839,8 @@ Some claims were **rejected**. Please revise **only the beats listed below**; ev
   make the beat about something that is certain.
 - Keep each beat's `id` and `dur` the same (the video must keep its {p['duration']} seconds), and the same channel rules and catalogue as before.
 - Keep the hook rules (B41): the claim as big text in frame 0, the first word at 0 s, the answer held back to about 70 %.
-- Keep the loop-back ending (no mascot, label, pill or voice in the outro), and the "Intip yuk!" sting (voice only, right after the hook) only when the options have it (B132).
-- Keep the options of this video: loop {'yes' if _m.options_of(p)['loop'] else 'no'}, Intip yuk! {'yes' if _m.options_of(p)['sting'] else 'no'}, music {_m.MUSIC_TRACKS[_m.options_of(p)['music']]}, voice apps {_m.voice_apps_text(_m.options_of(p)['voiceTargets'])}.
+- Keep the loop-back ending (no mascot, label, pill or voice in the outro), and the sting (voice only, right after the hook, saying "Intip yuk!") only when the options have it (B132).
+- Keep the options of this video: loop {'yes' if _m.options_of(p)['loop'] else 'no'}, sting {'yes' if _m.options_of(p)['sting'] else 'no'}, music {_m.MUSIC_TRACKS[_m.options_of(p)['music']]}, voice apps {_m.voice_apps_text(_m.options_of(p)['voiceTargets'])}.
 - Give the **complete list of claims** again in `claims` (the checked ones unchanged, the revised ones with sources), with the beats that use them.
 
 ## Reply format
@@ -842,7 +866,7 @@ def build_fix_message(errors: list[dict], kind: str = "main", options: dict | No
     what = ("only the replaced beats and the full claims list, as before" if kind == "revise" else "the whole JSON story")
     keep = ""
     if options is not None:                                  # the options stay as the person chose them
-        keep = (f"\n\nThe options of this video stay as they are: loop {'yes' if options['loop'] else 'no'}, Intip yuk! {'yes' if options['sting'] else 'no'}, "
+        keep = (f"\n\nThe options of this video stay as they are: loop {'yes' if options['loop'] else 'no'}, sting {'yes' if options['sting'] else 'no'}, "
                 f"music {_m.MUSIC_TRACKS[options['music']]}, voice apps {_m.voice_apps_text(options['voiceTargets'])}.")
     return ("klipian could not accept your answer. These are the problems, with where each one is:\n\n"
             + "\n".join(lines)
@@ -874,7 +898,7 @@ def short_command(p: dict) -> str:
     if opts.get("direct") and look != "ricks":                       # ricks always goes straight in (B46 l)
         parts.append("langsung")
     if look != "ricks" and opts["sting"]:                              # the sting is opt-in (B132); ricks never has it, so it has no token (B46 l)
-        parts.append('sting="intip yuk"')
+        parts.append(f'sting="{_m.sting_words(opts)}"')
     if opts["voiceTargets"] != list(_m.VOICE_TARGETS):
         parts.append("suara=" + ",".join(opts["voiceTargets"]))
     if opts["music"] != _m.suggest_music(p["topic"]):                 # the CLI suggests the same bed from the topic when the token is missing

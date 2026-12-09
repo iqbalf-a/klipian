@@ -182,7 +182,34 @@ def _clean_defaults(d) -> dict:
     preset = d.get("captionPreset")
     if isinstance(preset, dict) and len(json.dumps(preset)) <= 4000:
         out["captionPreset"] = preset
+    # the channel's own look of its Motion videos (audit-005 #13, #15, #17): settings, so the tool names no channel itself
+    if d.get("motionHome"):
+        out["motionHome"] = True                                   # new -create videos go to this profile (one profile at a time)
+    if isinstance(d.get("brandAccent"), str) and re.fullmatch(r"#[0-9a-fA-F]{6}", d["brandAccent"]):
+        out["brandAccent"] = d["brandAccent"].lower()             # replaces the yellow of the palette in its videos
+    for key, n in (("brandKicker", 16), ("stingWords", 30)):
+        v = re.sub(r"[{}<>\\\"`\r\n]", " ", str(d.get(key) or "")).strip()[:n]
+        if v:
+            out[key] = v
     return out
+
+
+BRAND_ACCENT = "#ffd447"                                           # the palette's yellow (remotion/src/tokens.ts): a profile with no accent keeps it
+
+
+def brand(pid: str | None = None) -> dict:
+    """What a Motion video of this profile shows of the channel: {accent, kicker, sting}; the Guest and an unknown profile get the plain defaults."""
+    d = defaults(pid) if exists(pid or paths.current_profile()) else {}
+    return {"accent": d.get("brandAccent") or BRAND_ACCENT, "kicker": d.get("brandKicker") or "", "sting": d.get("stingWords") or ""}
+
+
+def motion_home() -> str | None:
+    """The profile marked "new -create videos go here", else the only profile, else None (the caller says how to choose one)."""
+    mine = list_profiles()
+    marked = [m["id"] for m in mine if (m.get("defaults") or {}).get("motionHome")]
+    if marked:
+        return marked[0]
+    return mine[0]["id"] if len(mine) == 1 else None
 
 
 def defaults(pid: str | None = None) -> dict:
@@ -253,6 +280,13 @@ def update(pid: str, fields: dict) -> dict:
     if "defaults" in fields:
         merged = {**meta.get("defaults", {}), **(fields["defaults"] if isinstance(fields["defaults"], dict) else {})}
         meta["defaults"] = _clean_defaults({k: v for k, v in merged.items() if v not in ("", None)})
+        if meta["defaults"].get("motionHome"):                     # one home for new -create videos: the mark leaves the others
+            for other in list_profiles():
+                od = dict(other.get("defaults") or {})
+                if other["id"] != pid and od.pop("motionHome", None):
+                    om = read_meta(other["id"])
+                    om["defaults"] = od
+                    write_meta(other["id"], om)
     write_meta(pid, meta)
     return read_meta(pid)
 

@@ -14,7 +14,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from . import create_contract, motion_brief, motion_pack
+from . import create_contract, motion_brief, motion_pack, outgoing
 
 ROOT = "klipian-create"
 INSTANT_ROOT = "klipian-create-instant"
@@ -125,7 +125,7 @@ def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
     instant: the skill klipian-create-instant, which also holds references/engine/ and renders the MP4 itself."""
     name = INSTANT_ROOT if instant else ROOT
     root = f"skills/{name}" if chatgpt else name
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(f"{root}/SKILL.md", skill_text("instant") if instant else SKILL)
         if instant:
             for n, p in engine_files():
@@ -145,7 +145,7 @@ def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
 
 def build_gemini(out: Path) -> Path:
     """Gemini: SKILL.md at the first level, one .md per look (brief + small pack inline), the kit as .py. Only PDF, CSV, PY, TXT and MD files."""
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("SKILL.md", skill_text("gemini"))                 # first level of the zip: Gemini refuses a skill without it
         for name, data in motion_pack._kit_files():
             z.writestr(Path(name).name, data)
@@ -183,7 +183,7 @@ def unbundle(text: str, out: Path) -> Path:
             files[cur].append(line)
     if not files:
         raise ValueError(f"no `{FILE_MARK}<path> ===` line found")
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
         for name, lines in files.items():
             z.writestr(name, "\n".join(lines).strip("\n") + "\n")
     return out

@@ -27,7 +27,7 @@ export function catalog() {
     format: { width: FRAME.width, height: FRAME.height, fps: FPS, unit: "video pixels; x to the right, y down; (0,0) is the top-left corner" },
     limits: {
       maxScreenWords: MAX_SCREEN_WORDS, maxTransitions: MAX_TRANSITIONS, maxNonCutTransitions: MAX_NON_CUT_TRANSITIONS,
-      safeArea: { ...SAFE, note: "the YouTube Shorts interface covers the rest; calibrated on ian's phone, B24" },
+      safeArea: { ...SAFE, note: "the YouTube Shorts interface covers the rest; calibrated on one tall phone (about 20:9), B24" },
       beats: { min: 1, max: 16 }, itemsPerBeat: { max: 14 }, narrationMaxChars: 600, beatSeconds: { min: 0.5, max: 30 },
     },
     story: { fields: without(fieldsOf(Story, refs), HIDDEN_STORY_FIELDS), beat: fieldsOf(Beat, refs), claim: fieldsOf(Claim, refs) },
@@ -48,7 +48,7 @@ export function catalog() {
     // what each beat kind means, in plain words (the brief reads this table; a test checks that every kind of the schema has a line)
     beatKindMeaning: {
       hook: "an everyday hook: a question, a surprising statement or a myth, about 3 seconds, no mascot",
-      sting: "the small 'Intip yuk!' beat: the narration is exactly 'Intip yuk!', voice-only (B31): nothing is drawn",
+      sting: "the small sting beat right after the hook: its text and its narration are the sting words (1 to 4 words, the video's own), voice-only (B31): nothing is drawn",
       lens: "a look inside a physical object: only when the cause is inside it; for a habit, a body, a process or an idea use normal",
       normal: "one step of the explanation: the default kind",
       loose: "the bad case of an object whose variant is loose; for any other topic use normal",

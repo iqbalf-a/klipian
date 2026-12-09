@@ -42,6 +42,7 @@
           : `<button type="button" role="menuitem" data-pm="settings">Profile settings…</button>`}
       </div>`;
     try { sessionStorage.setItem("klipian:profile-meta", JSON.stringify(meta || {})); } catch { /* no storage */ }
+    document.dispatchEvent(new CustomEvent("klipian:profile-meta"));       // pages that start a field from a profile setting (the sting words)
   }
 
   async function load() {
@@ -69,7 +70,7 @@
     dlg.className = "profile-settings";
     const d = meta?.defaults || {};
     const canPreset = typeof captionState === "function";
-    const tabs = [["general", "General"], ["clips", "Clips & posts"], ...(isGuest ? [] : [["thumbnail", "Thumbnail"]]), ["youtube", "YouTube"], ...(isGuest ? [] : [["claude", "Claude API"]]), ["computer", "This computer"]];
+    const tabs = [["general", "General"], ["clips", "Clips & posts"], ...(isGuest ? [] : [["thumbnail", "Thumbnail"], ["motion", "Motion videos"]]), ["youtube", "YouTube"], ...(isGuest ? [] : [["claude", "Claude API"]]), ["computer", "This computer"]];
     const first = tabs.some(([k]) => k === (tab || lastTab)) ? (tab || lastTab) : "general";
     const panel = (key, html) => `<div class="ps-panel" role="tabpanel" id="pstp-${key}" aria-labelledby="pst-${key}" tabindex="-1"${key === first ? "" : " hidden"}>
 ${html}      </div>`;
@@ -146,6 +147,15 @@ ${html}      </div>`;
           <p class="note" id="thMsg" role="status">The preview uses this profile's newest rendered video (a plain frame if it has none). Kept with Save.</p>
         </section>
 `)}
+            ${isGuest ? "" : panel("motion", `        <section class="yt-box" aria-label="Motion videos">
+          <h3>Motion videos <small>(what this profile's animated videos show of the channel)</small></h3>
+          <label class="check"><input type="checkbox" name="motionHome" ${d.motionHome ? "checked" : ""}> New -create videos go here (one profile at a time)</label>
+          <label>Accent colour (the spoken word, the key marks) <input type="color" name="brandAccent" value="${esc(d.brandAccent || "#ffd447")}"></label>
+          <label>Kicker word (small text above the headline; empty = none) <input type="text" name="brandKicker" maxlength="16" value="${esc(d.brandKicker || "")}"></label>
+          <label>Sting words (what the voice says right after the hook when a video has a sting) <input type="text" name="stingWords" maxlength="30" value="${esc(d.stingWords || "")}" placeholder="e.g. Cek yuk!"></label>
+          <p class="note">A video keeps the look it was rendered with; render again to show a new accent or kicker.</p>
+        </section>
+`)}
             ${panel("youtube", `        <section class="yt-box" id="ytBox" aria-label="YouTube account">
           <h3>YouTube account</h3>
           <div class="yt-row" id="ytClientRow"><span class="yt-badge" data-light="grey">Client</span><span class="yt-row-text" id="ytClientText">Checking…</span></div>
@@ -183,7 +193,7 @@ ${html}      </div>`;
         <div class="ps-foot">
           <div class="ps-foot-text">
             <p class="note" id="profileSettingsNote" role="status"></p>
-            <p class="note ps-hint">Name, colour, watermark, rubric and hashtags are kept with Save. YouTube, Claude and This computer save at once.</p>
+            <p class="note ps-hint">Name, colour, watermark, rubric, hashtags and the Motion videos settings are kept with Save. YouTube, Claude and This computer save at once.</p>
           </div>
           <div class="row">
             <button class="btn quiet" type="submit" value="cancel">Close</button>
@@ -244,7 +254,8 @@ ${html}      </div>`;
       try {
         const j = await post("/api/profiles/update", { id: PROFILE, name: f.name, color: f.color,
           defaults: { watermark: f.watermark, rubric: f.rubric, hashtagPlacement: f.hashtagPlacement,
-            titleTags: Number(f.titleTags), addShorts: !!f.addShorts, },
+            titleTags: Number(f.titleTags), addShorts: !!f.addShorts,
+            ...(isGuest ? {} : { motionHome: !!f.motionHome, brandAccent: f.brandAccent, brandKicker: f.brandKicker, stingWords: f.stingWords }) },
           ...(isGuest ? {} : { thumbStyle: thumbChanges(dlg) }) });
         meta = j.profile;
         draw();

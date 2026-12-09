@@ -20,7 +20,7 @@ from .paths import CACHE_DIR, GLOSSARY, OUT_ROOT, safe_dirname
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CACHE = CACHE_DIR       # shared by every profile
-DEFAULT_OUT = OUT_ROOT          # the profile of $KLIPIAN_PROFILE (default "podcast")
+DEFAULT_OUT = OUT_ROOT          # the profile of $KLIPIAN_PROFILE (else one that exists: paths.current_profile)
 DEFAULT_GLOSSARY = GLOSSARY
 RUBRICS = roundtrip.RUBRICS
 

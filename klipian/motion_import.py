@@ -115,9 +115,7 @@ def missing_tokens(src: str) -> list[str]:
 def import_zip(zip_path: str, wav: str | None = None, replace: bool = False, profile: str | None = None, force: bool = False) -> dict:
     """The command line: the zip becomes a NEW Motion project. Returns {slug, id, created, voice, profile, warnings}."""
     from . import profiles
-    home = profile or motion_register.PROFILE
-    if not profiles.exists(home):                                    # before the folder is written: a refusal after it would leave the folder behind
-        raise motion.MotionError("profile", f'there is no profile "{home}" to put the video in: make it on the Profiles page, or pass --profile')
+    motion_register.home_profile(profile)                            # before the folder is written: a refusal after it would leave the folder behind
     slug, warnings = check_zip(zip_path, replace, force)
     return {"slug": slug, **motion_register.register(slug, wav, profile), "warnings": warnings}
 

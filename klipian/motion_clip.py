@@ -30,7 +30,7 @@ def add(slug: str, video: Path, title_no: int = 1) -> dict:
         name = motion._free_name(paths.safe_name(title)[:120] or slug)
         dest = schedule.folder_dir(motion.MOTION_FOLDER) / name
         shutil.copy2(video, dest)
-        thumbnail.write(dest, thumbnail.text_of(story.get("thumb"), title))
+        thumbnail.write(dest, thumbnail.text_of(story.get("thumb"), title), kind="motion")
         row_id, created = schedule.add_file_row(title, name, None)
         row = schedule.get_row(row_id) or {}
         fields = {"fileFolder": motion.MOTION_FOLDER, "title": title}

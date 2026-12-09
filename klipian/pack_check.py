@@ -11,6 +11,16 @@ STUB_BYTES = 3000
 COLOUR = re.compile(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|\brgba?\(|\bhsla?\(|linearGradient|radialGradient")
 
 
+def _sting_norm(t) -> str:
+    return " ".join(re.sub(r"[^\w ]+", " ", str(t or "").lower().replace("_", " ")).split())
+
+
+def _sting_ok(beat: dict) -> bool:
+    """The sting says its own words (the video's choice, audit-005 #15): 1 to 4 words, and the voice says the same."""
+    words = _sting_norm(beat.get("text"))
+    return bool(words) and len(words.split()) <= 4 and _sting_norm(beat.get("narration")) == words
+
+
 def section(md: str, title: str) -> set[str]:
     m = re.search(rf"^## {re.escape(title)}[^\n]*\n(.*?)(?=^## |\Z)", md, re.M | re.S)
     return {x.strip() for x in re.sub(r"```.*?```", "", m.group(1) if m else "", flags=re.S).replace("\n", " ").split(",") if x.strip()}
@@ -606,8 +616,8 @@ def check(folder: Path) -> list[str]:
     beats = story.get("beats", [])                                   # B16: the beats the channel always has
     if not beats or beats[0].get("kind") != "hook":
         out.append("FAIL story.json: the first beat must be kind \"hook\"")
-    if len(beats) > 1 and beats[1].get("kind") == "sting" and not re.search(r"intip yuk", beats[1].get("text", ""), re.I):   # the sting is optional (B91)
-        out.append("FAIL story.json: a sting beat must have the text \"Intip yuk!\" (B16 must 1; the sting itself is optional, B91)")
+    if len(beats) > 1 and beats[1].get("kind") == "sting" and not _sting_ok(beats[1]):   # the sting is optional (B91); its words are the video's own (audit-005 #15)
+        out.append("FAIL story.json: a sting beat has the sting words as its text (1 to 4 words) and its narration says the same words (B16 must 1; the sting itself is optional, B91)")
     if look == "ricks":
         out += ricks3_lines(folder) if is_ricks3(folder) else ricks_camera(idx) + ricks_walks(idx)
     if not beats or beats[-1].get("kind") != "outro":

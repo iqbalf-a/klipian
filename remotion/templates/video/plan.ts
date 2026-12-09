@@ -1,4 +1,4 @@
-/* __TITLE__ — the timing of this video (pure: no React here). The formula is DESIGN.md section 0b: the hook, the "Intip yuk!" sting right after it,
+/* __TITLE__ — the timing of this video (pure: no React here). The formula is DESIGN.md section 0b: the hook, the sting right after it,
    the explain beats, the result, the tip and the loop-back outro. Read the beats from the story; do not hard-code the durations.
    Colours come from src/tokens.ts; easings and springs from src/motionLanguage.ts (must 3 of B16). Add `motion-exception: <reason>` here
    only with ian's OK, when a move must leave the registry's ranges.
@@ -9,7 +9,7 @@ import type { StoryT } from "../../src/schema.ts";
 export function makePlan(story: StoryT) {
   const starts = story.beats.map((_, i) => story.beats.slice(0, i).reduce((a, b) => a + b.dur, 0));
   const total = story.beats.reduce((a, b) => a + b.dur, 0);
-  const sting = starts[1] ?? 0;                                   // must 1: the "Intip yuk!" sting is the second beat
+  const sting = starts[1] ?? 0;                                   // must 1: the sting is the second beat
   const outro = starts.at(-1) ?? total;                           // must 2: the loop-back outro is the last beat
   const m = { sting, stingEnd: sting + (story.beats[1]?.dur ?? 1), react: NaN, outro, end: total };
   return {
