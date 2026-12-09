@@ -12,6 +12,10 @@ import { IsoThreeDemo, ISO_THREE_SECONDS } from "./IsoThreeDemo.tsx";
 import { NatureDemo, NATURE_DEMO_SECONDS } from "./NatureDemo.tsx";
 import { DioramaDemo, DIORAMA_DEMO_FRAMES } from "./DioramaDemo.tsx";
 import { RicksFxTest, RICKS_FX_SECONDS } from "./RicksFxTest.tsx";
+import { BlockyTest } from "./BlockyTest.tsx";
+import { BlockyBase } from "./BlockyBase.tsx";
+import { BlockyTown } from "./BlockyTown.tsx";
+import { BlockyGorengan } from "./BlockyGorengan.tsx";
 import { ChoreoTest, CHOREO_SECONDS } from "./ChoreoTest.tsx";
 import { RicksCastSheet } from "./RicksCastSheet.tsx";
 import { FACE_OPTIONS_SIZE, RicksFaceOptions } from "./ricks3/FaceOptions.tsx";
@@ -69,6 +73,10 @@ export const Root: React.FC = () => (
   <Composition id="RigDemo" component={RigDemo} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={RIG_DEMO_SECONDS * FPS} />
   {/* style test: a lit 3D diorama with a flat 2D stick character card (three.js) */}
   <Composition id="DioramaDemo" component={DioramaDemo} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={DIORAMA_DEMO_FRAMES} />
+  <Composition id="BlockyTest" component={BlockyTest} width={1080} height={1920} fps={FPS} durationInFrames={1} />
+  <Composition id="BlockyBase" component={BlockyBase} width={1080} height={1920} fps={FPS} durationInFrames={25} />
+  <Composition id="BlockyTown" component={BlockyTown} width={1080} height={1920} fps={30} durationInFrames={300} />
+  <Composition id="BlockyGorengan" component={BlockyGorengan} width={1080} height={1920} fps={30} durationInFrames={300} />
   <Composition id="RicksFxTest" component={RicksFxTest} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={Math.round(RICKS_FX_SECONDS * FPS)} />
   <Composition id="ChoreoTest" component={ChoreoTest} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={Math.round(CHOREO_SECONDS * FPS)} />
   <Composition id="ChannelAvatar" component={Avatar} width={800} height={800} fps={FPS} durationInFrames={1} />

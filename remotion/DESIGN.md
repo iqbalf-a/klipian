@@ -1,6 +1,6 @@
 # DESIGN.md — klipian intip: the design system every video session reads first
 
-Contents: [0b. The klipian intip formula (Style Bible v1)](#0b-the-klipian-intip-formula-style-bible-v1) · [the three musts (B16)](#the-three-musts-b16) · [the motion language](#the-motion-language) · [Current spec by topic (B71)](#current-spec-by-topic-b71-read-this-first-then-the-b-rules-for-the-detail) · [the rule log](docs/RULE-LOG.md) · [0. How to start](#0-how-to-start-a-new-video-exact-commands) · [12. Before you hand a video back](#12-before-you-hand-a-video-back) · [13. The ricks look (ricks3 kit)](#13-the-ricks-look--the-ricks3-kit-ian-2026-12-01-update-semua-rules-design-tentang-style-ricks-gunakan-sehingga-menghasilkan-video-yang-topik-terakhir)
+Contents: [0b. The klipian intip formula (Style Bible v1)](#0b-the-klipian-intip-formula-style-bible-v1) · [the three musts (B16)](#the-three-musts-b16) · [the motion language](#the-motion-language) · [Current spec by topic (B71)](#current-spec-by-topic-b71-read-this-first-then-the-b-rules-for-the-detail) · [the rule log](docs/RULE-LOG.md) · [0. How to start](#0-how-to-start-a-new-video-exact-commands) · [12. Before you hand a video back](#12-before-you-hand-a-video-back) · [13. The ricks look (ricks3 kit)](#13-the-ricks-look--the-ricks3-kit-ian-2026-12-01-update-semua-rules-design-tentang-style-ricks-gunakan-sehingga-menghasilkan-video-yang-topik-terakhir)  · [14. The blocky look](#14-the-blocky-look)
 
 You are making one Short for the channel **klipian intip** (fun facts, explained with a flat/semi-3D look). klipian has already written the story,
 fact-checked it and kept it as JSON. **Your job is the scenes**: draw each beat from the components below, keep the checked words as the words, make it
@@ -647,3 +647,81 @@ d. `pack_check` FAILs a new ricks3 video with no modelled prop, or with more pla
 **B134 (ian 2026-12-09, on tukang-cor-yang-menyiram-lanta at 0:03: "latar terlihat sepi. buat nuansa yang ramai ntah latar di kota atau desa, buat terlihat animasi lebih hidup").** The aerial over the two slabs showed five people on a wide empty brick yard between houses: B100 (no off-stage) and B98 (three living things) were met, but the place read as a stage, not a kampung or a street. The set is a real busy place, a village or a town, at the hour the story says. a. **People:** every `aerial` frame shows at least 7 people and every `wide` frame at least 3, the cast plus extras (`makeCast` members with no line: a passer-by, a vendor with a cart, kids, a mother with shopping, a rider), at least 3 of them walking in each aerial; extras follow the role, face and clothes rules (B120, B121, B124) and are small, so they never pull the eye from the lead. b. **Life that is not people (at least 2 per video, seen in the aerial and wide shots):** a motorbike, a bicycle, a cart or a car passing on a lane (`Solid` with `t` while it is there, B110), chickens, a cat or birds, laundry, flags or banners in the wind (`Sway`), smoke, a kite. c. **A filled ground:** no empty yard; the open ground between the action and the houses holds the things of the place (stalls, parked motorbikes, sacks, plants in cans, a gutter, a bench, posts and wires), so every aerial and wide frame is busy in its three depths (B46 j). d. **Checked:** `ricks3Frames.mts` counts the people in frame in the middle of every aerial and wide shot and the walkers in every aerial (a FAIL below the numbers); b and c are judged on the stills (the checklist). The videos made before B134 are not checked.
 
 **B135 (ian 2026-12-09, on nek-romlah-selalu-menepuk-tang, the uploaded render: "ada bug tangan dibelakang padahal narasi mengucek mata, tapi tangan malah dibelakang kepala").** Look 2d (and every look that draws people). Found: in the render that was uploaded (built at fa3c8d9, the B129 skeleton, before B131), at "Ia kucek kuat-kuat" and "makin dikucek" (about 0:24 to 0:31) Bima's forearms go up beside his head and his hands disappear BEHIND it: the arms were drawn before the head, so a hand aimed at the eye landed under the face, the eyes stayed uncovered and the action the voice names was not on screen. The video stays as it is (uploaded); the rule is for the next topics. a. *The named action is on screen.* When the narration names an action of a body part (mengucek mata, menutup mulut, menepuk tangan, memencet hidung, menggaruk kepala), at that word the hand is ON that part and IN FRONT of it: fists over the eyes, a palm over the mouth, fingers on the nose; never behind the head or the body, never beside it. b. *Draw order follows the depth.* A hand raised to the face is drawn after the head (B131 does this for the one-stick arm: a hand above the shoulders is drawn over the head, darker skin, light knuckle); a hand reaching behind something is the only one drawn before it. Any new person build keeps this order. c. *Checked on the word.* Before the push, render a still at the time of every action word in `words.json` and open a 2x crop of the hand and the part it acts on; say which words were checked (the B127 and B131 HUMAN lines of styleCheck cover the crop). A hand that is not visibly doing what the voice says is a bug, like a pass-through.
+
+**B136 (ian 2026-12-09, on the blocky caping test: "tambahkan juga ke design membuat latar yang masuk logika ... disitu latar jalan raya tapi terpotong, jalan raya diujung mentok tembok, jadi tetap dibuat latar yang logis walaupun ini temanya absurd").** Every look. The story may be absurd; the place never is. a. *Roads go somewhere.* A road ends only where it visibly joins another (a junction, a roundabout), at a bend, at a gate, or it runs on out of the frame or into the distance (up a hill, toward the horizon); never into the wall of a building, never cut off where the asphalt stops on paving or grass. A square, a yard or a field meets a road along a kerb, with a crossing where people walk. b. *Things stand where they would.* Buildings face a road or a path and have a way to their door; a public building (balai kota, masjid, sekolah) sits on a corner or on the square it fronts, not across the end of a through street; vehicles are on a lane (keeping left) or parked at its edge; stalls on a pavement or a shoulder; fields away from shops. c. *Checked on the widest still of every set,* before the motion is built: follow every road and path to where it goes; one that stops at a wall or in nothing is fixed in the set, not hidden by the camera. Found: the town test's main street began where the plaza paving stopped and ended at the town hall's front wall; it now starts at a cross road along the plaza (zebra crossings), passes a T junction with the hall on its corner and climbs the hill between houses.
+
+**B137 (ian 2026-12-09, on the blocky tests: "karakter terlihat terlalu besar" next to the road and the houses; then on the gorengan video: "ukuran karakter dengan jalan dengan objek lainnya tidak berubah").** Every look with a built set (blocky, 2.5d, ricks3). People are 1.7 m and the set is built to that: a storey about 3 m, a door about 2 m (taller than every person), a village road 3.5 to 5 m (two lanes about 5 m), a town street about 8 m, power poles about 8 m, a motorbike seat at the hip, a stall table at the waist, a stool at the knee, a chicken at the shin. a. *Size the set to the person.* Blocky: a person is about 3.4 studs (the avatar at `PS` 0.6 inside `shrunkFrame`, `BlockyTown.tsx`); what a person holds, sits on or works at keeps the person's scale (it lives in the same frame). b. *The scale shows on screen.* At least one wide (the opening or the closing) is framed on the place, not on the cast, so the people read small against the road and the houses; close shots may still fill the frame with a face. A cut where people are the only thing near the camera hides any scale fix: the first gorengan fix shrank the shots with the cast, so every frame looked the same and ian saw no change. c. *Checked on the wide still:* a door beside a person is clearly taller than them, a house wall is about twice a person, the road is at least three people wide lying end to end.
+
+## 14. The blocky look
+
+(ian 2026-12-09: "simpan dengan style blocky, sesuai semua rules dan revisi di sesi ini dengan referensi 2 vidio terakhir"; "jadi skill klipian punya style baru blocky".)
+
+**What it is.** A bright three.js world in 3D, built in code (B105: no downloaded model, texture or HDRI). The cast are blocky R15 avatars in a cartoon toon finish with an ink outline. They stand in a low-poly set with no outlines, in the colour tone "segar". The look is called `blocky`, never by a game's name. Every choice below was approved piece by piece from option sheets on 2026-12-09, so build from these choices, not from the avatar code the kit was first copied from.
+
+**The worked examples** (copy their structure and craft, never their set, hero, props, people or sounds, B42, B60, B70, B89):
+- `src/BlockyTown.tsx` with `scripts/blockyTownAudio.mjs`, "caping": a town plaza. The rule "every Thursday everyone wears a caping"; a guard kicks a caping onto the one bare head.
+- `src/BlockyGorengan.tsx` with `scripts/blockyGorenganAudio.mjs`, "gorengan terakhir": a village road between paddies and houses. A sleepy grandpa dashes like an anime hero for the last fritter, and the young man turns to stone.
+
+ian called both "sudah bagus" after the revisions in a to f.
+
+**The kit** (`src/blocky/`):
+- `r15.ts`, `Avatar15`:
+  - `setPose` keys: `L./R.shoulderPitch`, `L./R.shoulderRoll`, `L./R.elbow`, `L./R.hipPitch`, `L./R.knee`, `headPitch`, `headYaw`, `headRoll`, `torsoPitch`, `rootY`.
+  - `setExpression`; `handAnchor("L" | "R")` for what a hand holds, read with `getWorldPosition` and then `worldToLocal` into the cast's frame.
+  - `HAIR`, `ACCESSORIES` and `FACES`.
+- `outfits.ts`: the torso, sleeves and legs.
+- `lowpoly.ts`: `TONE` (segar), `box`, `lp`, `canvasTex`, `hash`.
+- `kit.ts`:
+  - The scale: `PS`, `shrinkAt`, `shrunkFrame`.
+  - Set helpers in studs: `M`, `rod`, `label`, `stripes`, `gable`, `WALLS`, `hut`, `tree`, `motorbike`, `parasol`.
+  - The cast: `person` (palettes `SKINS`, `TOPS`, `BOTTOMS`, `HAIRS` picked by k), `caping`.
+  - Poses: `walk`, `STAND`, `face`, `ease`, `seg`, `mix3`, `blend`.
+
+The hyperbole kit is `src/ricks3/hyper.tsx` (B115), which works in metres. Wrap it in `<group scale={3}>` and divide positions by 3.
+
+**a. The person.**
+- Body: the R15 body with the cartoon toon finish and ink outline.
+- Hair: one of the 6 cartoon cuts of design 9: `runcing`, `mangkok`, `jambul`, `cepak`, `belah tengah`, `gondrong`.
+- Accessories (cartoon): `topi`, `kupluk`, `peci`, `caping`, `kacamata`.
+- Faces: one of the 10 classic flat faces: `smile`, `laugh`, `happy`, `shock`, `sad`, `angry`, `confused`, `sleepy`, `wink`, `grimace`.
+- The face changes with the story beat. The hair, clothes and accessories fit the role: a grandpa gets grey hair, a peci, glasses and a koko shirt; a seller gets a cap and an apron colour; a guard gets a dark uniform coat.
+- Faces and clothes differ from the last 10 videos (B70). Women are rare (B124).
+
+**b. The set.**
+- Low poly with flat shading and no outlines, in tone `TONE` "segar": a deep sky, saturated greens, white walls, orange roofs.
+- Busy in three depths, so no empty ground shows: a near layer of stalls, chickens or pigeons; the street with walkers and riders; behind it houses and trees up to the skyline (B134).
+- Logical (B136): roads join roads or run out of the frame; buildings face a road.
+- At the real scale (B137): a person is about 3.4 studs. The cast and what they use live in `shrunkFrame(C)`. Walkers and farmers on the set get `PS` directly, and so do parked motorbikes and becak.
+- Every video has its own place and hero (B42).
+- Living things that are not people: flags or bunting in the wind, kites, birds or chickens that scatter on the big moment.
+
+**c. Hyperbole, only where the scene allows** (ian: "tidak harus ada ... munculkan jika ada adegan yang memungkinkan").
+- Try to give each big moment one effect that fits what happens:
+  - a kick: an impact frame, a burst at the contact, a hit-stop (`held`, 3 to 4 frames), speed lines, a trail and streaks on what flies;
+  - a landing: a burst, a dust cloud, a shockwave ring, a squash and stretch;
+  - a sudden fierce look: a glint on the glasses and a crash zoom with ink focus lines;
+  - powering up: a cel flame aura (ink, orange, a yellow core, redrawn on twos) and a rumble;
+  - a dash: after-images (flat light-blue copies without ink), a smear (the body stretched along the run), motion lines and a dust trail, then a skid;
+  - shock: the anime "turned to stone" (every coloured material goes grey) and chips falling;
+  - a bite: crumbs.
+- No moment gets more than its own set. A calm shot gets none.
+- The next video picks a different set: the town video used the impact frame and burst; the gorengan video used none of them, on purpose.
+
+**d. Beat sync, only on the key action** (ian: "beat sync terlalu dipaksakan ... hanya adegan dan sfx jika diperlukan").
+- One or two key actions land on beats of the bed, with their sound effect. Examples: the kick on a beat where the bed cuts, then the landing on the next downbeat where it slams back; the dash on a beat with the bed cut, then the bite on the next downbeat.
+- Everything else keeps its own time: walks (each person their own stride and phase), the crowd (each person their own rate and start), the camera, the flags and every other sound, which is placed where the picture does it.
+
+**e. Sound.**
+- Each video synthesises its own sound effects and a bed in a node script (like the examples). Names never come from the last 10 videos (B60).
+- Mix:
+  ```
+  loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.79
+  ```
+  The result is about -14 LUFS with a peak below -1.5 dBFS.
+- New sounds stay open, and are not added to `src/catalog.ts`, until ian approves them (B15).
+
+**f. Camera.**
+- The opening and the closing wide frame the place, so the scale reads (B137 b).
+- Close shots follow the cast into its shrunk frame through `shrinkAt(C)`.
+- Crash zooms ease out fast. Shake and rumble are scaled by `PS`.
+- A camera never sits inside a prop. Move a tree or a post that covers a face, rather than accept the frame.
