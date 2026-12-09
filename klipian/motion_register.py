@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import motion, paths
 
-PROFILE = "klipian-intip"                            # B136: every look lands in one profile; the look never picks a channel
+PROFILE = "klipian-intip"                            # B138: every look lands in one profile; the look never picks a channel
 
 
 def _norm(t) -> str:
@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--wav", default=None, help="the voice file (look ricks): imported as the video's narration")
     ap.add_argument("--workspace", default=None, help="the workspace to write into (default: workspace/ of this checkout)")
     ap.add_argument("--videos", default=None, help="the remotion/videos folder that holds the video (default: this checkout's)")
-    ap.add_argument("--profile", default=None, help="the profile (default: klipian-intip, for every look, B136)")
+    ap.add_argument("--profile", default=None, help="the profile (default: klipian-intip, for every look, B138)")
     a = ap.parse_args(argv)
     if a.workspace:
         paths.use_workspace(a.workspace)
