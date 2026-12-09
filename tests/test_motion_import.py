@@ -264,9 +264,8 @@ class RoundTrip(unittest.TestCase):
                 self.assertIn(need, names)
             self.assertFalse([n for n in names if n.startswith("src/") and not (look == "ricks" and n.startswith("src/") )])          # no code: the brief carries the catalogue (look ricks: src/ricks3 and what it imports, to read)
             if look == "ricks":
-                self.assertTrue([n for n in names if n.startswith("src/ricks3/")] and "examples/ricks/penjual-berondong-yang-memangg/cast.ts" in names and "profiles/sebatang-cerita.md" in names)
-            else:
-                self.assertIn("profiles/klipian-intip.md", names)                                           # the channel rules of the look (stage 1)
+                self.assertTrue([n for n in names if n.startswith("src/ricks3/")] and "examples/ricks/penjual-berondong-yang-memangg/cast.ts" in names)
+            self.assertFalse([n for n in names if n.startswith("profiles/")])                         # B136: no channel rules in a pack
             self.assertEqual({n.split("/")[1] for n in names if n.startswith("examples/")}, {look})
             self.assertEqual(len({n.split("/")[2] for n in names if n.startswith("examples/")}), 2, look)      # two samples per look (ricks: berondong for the camera and acting, tukang cor for the modelled set, B105)
             self.assertFalse([n for n in names if n.endswith("TREATMENT.md")])
