@@ -78,7 +78,13 @@ document.addEventListener("change", (e) => {
   const sting = group?.querySelector('[data-opt="sting"]');
   if (sting && e.target.value === "ricks") sting.checked = false;     // ricks never has "Intip yuk!" (B46 l); the other looks keep the box as it is (opt-in, B132)
   const direct = group?.querySelector('[data-opt="direct"]');
-  if (direct && e.target.value === "ricks") direct.checked = true;    // ricks always goes straight into the topic
+  if (direct && e.target.value === "ricks") {                         // ricks always goes straight into the topic; the person's own tick comes back on leaving it (audit-005 #6)
+    if (!("mine" in direct.dataset)) direct.dataset.mine = direct.checked ? "1" : "";
+    direct.checked = true;
+  } else if (direct && "mine" in direct.dataset) {
+    direct.checked = direct.dataset.mine === "1";
+    delete direct.dataset.mine;
+  }
   const img = group?.querySelector(".rm-look-img");
   if (!img) return;
   img.src = `/ui/img/looks/${e.target.value}.mp4`; img.title = `Sample: ${e.target.selectedOptions[0].text}`; img.play().catch(() => {});

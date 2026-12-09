@@ -52,8 +52,9 @@ function inProfile(p) {
   try { sessionStorage.setItem("klipian:profile", p.profile); sessionStorage.removeItem("klipian:profile-meta"); } catch { /* no storage: the picker asks */ }
   return false;
 }
-function openRow(id) {
-  const p = LIST.find((x) => x.id === id);
+function openRow(id, profile) {
+  const want = profile || PROFILE;                       // an id copied by hand into two profiles: this tab's (or the clicked row's) copy, never just the first
+  const p = LIST.find((x) => x.id === id && x.profile === want) || LIST.find((x) => x.id === id);
   if (inProfile(p)) return choose(id);
   location.href = `/create-motion#${encodeURIComponent(id)}`;
   location.reload();
@@ -79,7 +80,7 @@ window.addEventListener("hashchange", () => {
 
 // the search, filters and order: kept while the page is open and in localStorage (the page is right without it)
 const TOPIC_KEY = "klipian:motion-list";
-const LOOK_NAMES = { "2d": "2D", iso: "2.5D isometric", text: "Text", ricks: "Ricks", auto: "Not chosen" };
+const LOOK_NAMES = { "2d": "2D", iso: "2.5D isometric", text: "Text", ricks: "Ricks", auto: "Not saved (older video)" };   // "auto" was saved before B138: the look was never recorded
 const TOPIC_UI = { ...TOPIC_DEFAULT };
 try { Object.assign(TOPIC_UI, JSON.parse(localStorage.getItem(TOPIC_KEY) || "{}")); } catch { /* none saved */ }
 const ID_PAGER = { of: "of", rows: "Rows", rowsAria: "Rows per page", prev: "Previous", next: "Next" };
@@ -97,12 +98,12 @@ function buildListBar() {
     <div class="rm-fbar">
       <input class="ws-input rm-boxed rm-fq" id="rmLQ" type="search" placeholder="Search topic, title, id or folder" aria-label="Search topics" autocomplete="off">
       <button class="btn sm" type="button" id="rmLClear" aria-label="Clear the search">Clear</button>
-      <select class="ws-input rm-boxed" id="rmLLook" aria-label="Filter by look"></select>
       <select class="ws-input rm-boxed" id="rmLSort" aria-label="Sort topics">${Object.entries(TOPIC_SORTS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select>
     </div>
     <div class="rm-fbar">
       ${seg("Status", Object.entries(TOPIC_STATUSES))}
       <button class="btn sm" type="button" data-f="need" aria-pressed="false">Needs action</button>
+      <select class="ws-input rm-boxed" id="rmLLook" aria-label="Filter by look"></select>
     </div>
     <details class="rm-adv rm-morefilters"><summary>More filters (duration, music)</summary>
       <div class="rm-fbar">${seg("Duration", [[30, "30 s"], [40, "40 s"], [45, "45 s"], [60, "60 s"]])}
@@ -143,7 +144,7 @@ function syncListBar(shown) {
   sel.innerHTML = `<option value="">All music</option>${musics.map((m) => `<option value="${esc(m)}">Music: ${esc(m)}</option>`).join("")}`;
   sel.value = TOPIC_UI.music;
   const have = new Set(LIST.map((p) => p.look).filter(Boolean));
-  const looks = [...Object.keys(LOOK_NAMES).filter((l) => have.has(l)), ...[...have].filter((l) => !(l in LOOK_NAMES)).sort()];   // the order of LOOK_NAMES, "Not chosen" last
+  const looks = [...Object.keys(LOOK_NAMES).filter((l) => have.has(l)), ...[...have].filter((l) => !(l in LOOK_NAMES)).sort()];   // the order of LOOK_NAMES, the older videos last
   if (TOPIC_UI.look && !looks.includes(TOPIC_UI.look)) looks.push(TOPIC_UI.look);
   const lk = byId("rmLLook");
   lk.innerHTML = `<option value="">All looks</option>${looks.map((l) => `<option value="${esc(l)}">Look: ${esc(LOOK_NAMES[l] || l)}</option>`).join("")}`;
@@ -155,6 +156,14 @@ function syncListBar(shown) {
   byId("rmLClear").hidden = !TOPIC_UI.q;
   byId("rmLReset").hidden = !topicFiltered(TOPIC_UI);
   byId("rmLCount").textContent = `${shown} of ${LIST.length} topics`;
+}
+
+// A row kept in another profile says so on its button (audit-005 #8): opening it moves this tab, its topbar, Clips and Library, to that profile
+const foreign = (profile) => !!profile && profile !== PROFILE;
+const nameOf = (profile, name) => (LIST.find((x) => x.profile === profile) || {}).profileName || name || profile;
+function libraryLink(p) {
+  const to = p.renderProfile || p.profile || "";
+  return `<a class="btn sm" href="/library" data-profile="${esc(to)}">${foreign(to) ? `Library of ${esc(nameOf(to))}` : "Library"}</a>`;
 }
 
 function drawList() {
@@ -173,14 +182,14 @@ function drawList() {
     const dup = titleCount[(p.title || p.topic || "").trim().toLowerCase()] > 1;
     const done = (p.chip || {}).key === "done";
     return `
-    <div class="rm-item" role="listitem" tabindex="0" data-id="${esc(p.id)}" aria-current="${CUR?.id === p.id}">
+    <div class="rm-item" role="listitem" tabindex="0" data-id="${esc(p.id)}" data-profile="${esc(p.profile || "")}" aria-current="${CUR?.id === p.id && (!p.profile || p.profile === PROFILE)}">
       <b>${esc(p.title || p.topic)}${dup ? ` <small class="rm-dup" title="Another topic has the same title">same title · #${esc(String(p.id).slice(-4))}</small>` : ""}<small class="rm-item-meta">${esc(LOOK_NAMES[p.look] || p.look || "")}${p.profile ? ` · <span title="Kept in this profile${p.profile === PROFILE ? "" : "; opening it switches this tab to it"}">${esc(p.profileName || p.profile)}</span>` : ""}</small></b>
       <span class="rm-chip" data-state="${esc((p.chip || {}).state || "")}">${esc((p.chip || {}).label || "")}</span>
       <span>${esc(lengthText({ planned: p.seconds ?? p.duration, voiced: p.voiced ? p.seconds : null }))}</span>
       <span>${esc(dateText(p.updated))}</span>
       <span>${p.hasStory && p.unchecked ? `${p.unchecked} fact${p.unchecked === 1 ? "" : "s"} to check` : ""}</span>
       <span class="rm-item-act">
-        ${done ? `<a class="btn sm" href="/library" data-profile="${esc(p.renderProfile || p.profile || "")}">Library</a>` : `<button class="btn sm main" type="button" data-id="${esc(p.id)}">Continue</button>`}
+        ${done ? libraryLink(p) : `<button class="btn sm main" type="button" data-id="${esc(p.id)}">${foreign(p.profile) ? `Open in ${esc(nameOf(p.profile, p.profileName))}` : "Continue"}</button>`}
         <a class="btn sm quiet" href="/remotion?id=${encodeURIComponent(p.id)}&profile=${encodeURIComponent(p.profile || PROFILE)}" target="_blank" rel="noopener" title="Remotion Studio is a separate app to edit this video frame by frame. It opens in a new tab; come back here when done.">Studio ↗</a>
       </span>
     </div>`;
@@ -196,11 +205,11 @@ byId("rmList").addEventListener("click", (e) => {
     return;
   }
   const b = e.target.closest(".rm-item");
-  if (b) openRow(b.dataset.id);
+  if (b) openRow(b.dataset.id, b.dataset.profile);
 });
 byId("rmList").addEventListener("keydown", (e) => {
   const b = e.key === "Enter" && e.target.classList.contains("rm-item") ? e.target : null;
-  if (b) openRow(b.dataset.id);
+  if (b) openRow(b.dataset.id, b.dataset.profile);
 });
 
 byId("rmNewCancel").addEventListener("click", () => { location.href = "/create-motion"; });

@@ -81,7 +81,7 @@ ${html}      </div>`;
             `<button type="button" class="ps-tab" role="tab" id="pst-${k}" data-tab="${k}" aria-controls="pstp-${k}" aria-selected="${k === first}" tabindex="${k === first ? 0 : -1}">${name}</button>`).join("")}</div>
           <div class="ps-body">
             ${panel("general", `        <label>Name <input type="text" name="name" maxlength="40" value="${esc(meta?.name || "")}"></label>
-        <label>Colour <input type="color" name="color" value="${esc(meta?.color || "#e8b923")}"></label>
+        <label>Colour <input type="color" name="color" value="${esc(meta?.color || "#4aa8ff")}"></label>
         <label>Watermark text <input type="text" name="watermark" maxlength="40" value="${esc(d.watermark || "")}" placeholder="klipian"></label>
 `)}
             ${panel("clips", `        <section class="yt-box" id="rubricBox" aria-label="Rubric">

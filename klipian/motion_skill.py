@@ -160,7 +160,7 @@ def build_gemini(out: Path) -> Path:
                             parts.append(f"{FILE_MARK}pack/{n} ===\n{pk.read(n).decode('utf-8')}")
             finally:
                 tmp.unlink(missing_ok=True)
-            for d in ("DESIGN.md",) + (("DESIGN-iso.md",) if look == "iso" else ()):          # the full rules, the same file the Claude and ChatGPT zips carry
+            for d in ("DESIGN.md",) + motion_pack.side_files([look]):          # the full rules, the same file the Claude and ChatGPT zips carry
                 parts.append(f"{FILE_MARK}pack/{d} ===\n{(motion_pack.REMOTION / d).read_text(encoding='utf-8')}")
             z.writestr(f"knowledge-{look}.md", "\n\n".join(parts))
     return out

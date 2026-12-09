@@ -77,6 +77,11 @@
   /* done text (autopilot, admin, the Result list): an alias, so it follows the theme like the two above.
      A warning has no colour of its own: plain text with a dashed edge (audit 004 #8). */
   --ok: var(--status-posted);
+  /* timeline layers: categories, so their own hues, kept here so a new one is a decision (audit 004 #11) */
+  --layer-text:  #4dd2ff;
+  --layer-image: #b18cff;
+  --layer-sound: #5fd38d;
+  --on-media: #cfd2d8;   /* text over a dark video frame or overlay: light in both themes */
 
   /* ---- ink & scrim ----
      --ink is the high-contrast fill: progress bars, the scrub handle, the
@@ -90,7 +95,8 @@
   --scrim: oklch(0 0 0);
 }
 
-/* Follows the operating system until the user picks a side. The
+/* Follows the operating system until the user picks a side. The SAME values as :root[data-theme="light"] below
+   (CSS cannot share one block between a media query and a selector): tests/test_tokens.py fails when the two differ. The
    :not([data-theme]) guard is what makes that work: once applyTheme()
    writes data-theme onto <html>, this block stops matching and the
    explicit rule below wins, regardless of what the OS says. */

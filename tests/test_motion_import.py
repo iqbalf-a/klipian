@@ -256,6 +256,7 @@ class RoundTrip(unittest.TestCase):
                 self.assertIn(need, names)
             self.assertEqual({n.split("/")[1] for n in names if n.startswith("examples/")}, {look})      # the other looks are not in it
             self.assertEqual("DESIGN-iso.md" in names, look == "iso")
+            self.assertEqual("DESIGN-ricks.md" in names, look == "ricks")        # the ricks look's own file (audit-003 #4)
         for look in motion_pack.EXAMPLES:                                 # the small pack: no src code, the example of the look, far smaller
             with zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "l.zip", look, lite=True)) as z:
                 names = z.namelist()

@@ -1,5 +1,5 @@
 """The pack to give Claude web: python -m klipian.motion_pack [out.zip] [iso|2d|text|ricks]
-It holds the rules (DESIGN.md, DESIGN-iso.md for iso), ONLY the code the chosen look imports (remotion/src, followed from the example's imports), the video
+It holds the rules (DESIGN.md, DESIGN-iso.md for iso, DESIGN-ricks.md for ricks), ONLY the code the chosen look imports (remotion/src, followed from the example's imports), the video
 template, the approved example of that look, plus HOW-TO.md (the one conversation and the zip to hand back: the format motion_import reads). Without a look
 it holds the four looks (the page always passes one). Upload it with the brief in ONE message."""
 import json
@@ -112,6 +112,15 @@ def _sfx_names() -> str:
             + ", ".join(names) + "\n\n## Families (sounds that do the same job: spread your events over them)\n\n```\n" + fam + "\n};\n```\n")
 
 
+def side_files(looks) -> tuple:
+    """The look-only rule files beside DESIGN.md: DESIGN-iso.md for iso, DESIGN-ricks.md for ricks (audit-003 #4)."""
+    return (("DESIGN-iso.md",) if "iso" in looks else ()) + (("DESIGN-ricks.md",) if "ricks" in looks else ())
+
+
+def _side_designs(looks) -> str:
+    return "".join(f" (and `{f}`, the {f[7:-3]} rules)" for f in side_files(looks))
+
+
 def _lite_design(look: str | None = None) -> str:
     """The rules the AI needs for one look: the spec table, layout, text, the quality bar, the hand-back checklist, and the reuse rules B60 and B61 (the ones
     the import most often refuses). The B51 to B63 rules of section 12 are about the ricks cast, so only a ricks pack keeps them."""
@@ -120,10 +129,9 @@ def _lite_design(look: str | None = None) -> str:
     b = next(i for i, ln in enumerate(t) if ln.startswith("## 8. Layout"))
     e = next(i for i, ln in enumerate(t) if ln.startswith("## 12."))
     checklist = t[b:e + 13]                                              # sections 8 to 11 and the start of 12 (the hand-back checklist)
-    r3 = next((i for i, ln in enumerate(t) if ln.startswith("## 13.")), None)
     extra = [ln for ln in t[e + 13:e + 40] if ln.startswith(("**B60.", "**B61."))]            # the reuse rules; the old-kit ricks rules (B51 to B63) are not part of a ricks3 pack
-    if look == "ricks" and r3 is not None:
-        extra += [""] + t[r3:]                                                                   # section 13: the ricks look
+    if look == "ricks":                                                                      # the ricks look (DESIGN-ricks.md, once section 13): the small pack reads DESIGN-lite.md only
+        extra += [""] + (REMOTION / "DESIGN-ricks.md").read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")[1:]
     if look == "2d":
         extra += [""] + [ln for ln in t if ln.startswith("**B75.")]                  # several places, not one still set (ian, 2026-11-29)
     if look == "iso":
@@ -186,7 +194,7 @@ def build(out: Path, look: str | None = None, lite: bool = False, extras: bool =
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
     starts = [(REMOTION / "videos" / s / "index.tsx").resolve() for k in looks for s in EXAMPLES[k]] + [(REMOTION / "src" / f).resolve() for f in ALWAYS]
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("HOW-TO.md", _howto(HOWTO.format(looks="/".join(looks), design_iso=" (and `DESIGN-iso.md`, the iso rules)" if "iso" in looks else "", **_flow(look)), extras))
+        z.writestr("HOW-TO.md", _howto(HOWTO.format(looks="/".join(looks), design_iso=_side_designs(looks), **_flow(look)), extras))
         for name, data in _kit_files():
             z.writestr(name, data)
         if extras:
@@ -194,7 +202,7 @@ def build(out: Path, look: str | None = None, lite: bool = False, extras: bool =
             z.write(Path(__file__).with_name("pack_check.py"), "check.py")
             z.writestr("sfx-names.md", _sfx_names())
             z.writestr("recent-used.md", _recent_used())
-        for f in ("DESIGN.md", "package.json", "tsconfig.json") + (("DESIGN-iso.md",) if "iso" in looks else ()):
+        for f in ("DESIGN.md", "package.json", "tsconfig.json") + side_files(looks):
             z.write(REMOTION / f, f)
         kit = list((REMOTION / "src" / "ricks3").glob("*.ts*")) if "ricks" in looks else []   # the whole ricks3 kit (shapes, stage, alive...), not only what the example imports
         for f in sorted(src_closure(starts + kit)):

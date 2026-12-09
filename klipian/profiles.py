@@ -30,7 +30,7 @@ from .paths import ADMIN, DEFAULT_PROFILE, GUEST, valid_profile_id, replace_file
 PROFILE_DIRS = ("sources", "projects", "out", "schedule", "assets", "secrets")
 GUEST_DIRS = ("sources", "projects", "out", "assets")          # no schedule/, no secrets/
 LEGACY_DIRS = ("sources", "projects", "out", "schedule", "assets")
-DEFAULT_COLORS = ("#e8b923", "#4aa8ff", "#5bd18b", "#ff7a59", "#b07cff", "#ff6fa8")
+DEFAULT_COLORS = ("#4aa8ff", "#5bd18b", "#ff7a59", "#b07cff", "#ff6fa8")   # no yellow: a channel colour must not read as the accent (audit 004 #12)
 
 
 class ProfileError(ValueError):

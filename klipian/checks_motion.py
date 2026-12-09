@@ -358,6 +358,37 @@ def check_motion() -> tuple[str, str]:
         if not {"queued", "running"} & seen:
             problems.append("the page can watch the render")
 
+        # --- the Guest renders its own copy of the video (ian 2026-12-09): an MP4 in the Guest's out/motion, no Clips row, no other profile touched
+        src = motion.project_dir(tid)
+        gtok = paths.set_profile(profiles.GUEST)
+        try:
+            gdir = motion.project_dir(tid)
+            shutil.copytree(src, gdir, ignore=shutil.ignore_patterns("*.mp4"))
+            gp = motion.load(tid)
+            gp.pop("render", None)
+            motion.save(gp)
+        finally:
+            paths._profile.reset(gtok)
+        st, gj = post("render", {"id": tid, "profile": "mo1"}, "_guest")
+        if st != 400:
+            problems.append(f"the Guest cannot render into another profile: {st}")
+        mo1_rows = len(schedule.load_clips())
+        st, gj = post("render", {"id": tid, "profile": ""}, "_guest")
+        end = time.time() + 150
+        while time.time() < end:
+            gj = call("GET", f"/api/motion/status?id={tid}", "_guest")[1].get("job") or {}
+            if gj.get("state") in ("done", "failed", "cancelled"):
+                break
+            time.sleep(0.3)
+        gtok = paths.set_profile(profiles.GUEST)
+        try:
+            gfiles = sorted(x.name for x in schedule.folder_dir("motion").glob("*.mp4"))
+            grender = motion.load(tid).get("render") or {}
+        finally:
+            paths._profile.reset(gtok)
+        if gj.get("state") != "done" or gj.get("rowId") or len(gfiles) != 1 or grender.get("profile") != profiles.GUEST or grender.get("rowId")                 or "out/motion folder" not in gj.get("message", "") or len(schedule.load_clips()) != mo1_rows:
+            problems.append(f"the Guest's render is an MP4 in its own folder, no Clips row, mo1 untouched: {gj.get('state')} {gfiles} {str(gj.get('message'))[:120]}")
+
         # --- rendered again into another profile (ian 2026-12-09): the MP4 and its row go to mo2's out/motion and Clips, the draft row in mo1 to mo1's trash
         first = j["rowId"]
         if post("render", {"id": tid, "profile": "nope"})[0] != 400:
@@ -762,6 +793,9 @@ def check_motion_brief() -> tuple[str, str]:
             one = motion_brief_cli.brief_for("Kenapa colokan panas", look)
             if ("Also read `remotion/DESIGN-iso.md`" in one) != (look == "iso") or ("do not read `remotion/DESIGN-iso.md`" in one) != (look != "iso") or "RULE-LOG.md" not in one:
                 problems.append(f"the {look} brief tells the wrong files to read (DESIGN-iso.md only for iso, never RULE-LOG.md)")
+            if ("`remotion/DESIGN.md` and `remotion/DESIGN-ricks.md` in full" in one) != (look == "ricks") or ("`remotion/DESIGN-ricks.md` (look ricks only)" in one) != (look == "iso") \
+                    or ("`remotion/DESIGN-ricks.md` or" in one) != (look in ("2d", "text")):
+                problems.append(f"the {look} brief tells the wrong files to read (DESIGN-ricks.md only for ricks, audit-003 #4)")
         if "**Look 2d (B28):**" not in cli or "**Look iso (B28):**" in cli:
             problems.append("a brief with no look is a 2d brief (B138: the agent never chooses)")
         if any(len(motion_brief_cli.brief_for("Kenapa colokan panas", lk)) >= 40000 for lk in (None, "iso", "2d", "text", "ricks")):

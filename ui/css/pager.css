@@ -247,7 +247,7 @@ button.bg-accent:disabled, button.bg-accent:disabled:hover {
 
 .yt-bulk-tag { font-size: var(--t-11); font-style: italic; color: var(--text-faint); margin-left: 2px; }
 .yt-bulk-tag[data-by="you"] { color: var(--text-muted); font-style: normal; }
-.yt-bulk-row[data-state="pending"] .yt-bulk-icon { color: oklch(.75 .16 145); }
+.yt-bulk-row[data-state="pending"] .yt-bulk-icon { color: var(--ok); }
 .yt-bulk-row [hidden] { display: none !important; }
 /* Schedule | Publish now: a segmented switch (not a button), and the warning that goes with "now". */
 .yt-mode { display: inline-flex; gap: 2px; padding: 3px; align-self: flex-start; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--r-pill); }

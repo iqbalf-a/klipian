@@ -45,8 +45,8 @@
             <li>Download the zip Claude hands back and import it here. Download the skill again now and then: the recent-use lists go stale and the import refuses reused sounds (you can still accept them).</li>
           </ol>
           <div class="rm-actions"><a class="btn main" id="rmSkillLink" href="/api/motion/skill" download="klipian-create-claude.zip">Download skill for Claude (zip)</a>
-            <a class="btn main" id="rmSkillLinkGpt" href="/api/motion/skill?for=chatgpt" download="klipian-create-chatgpt.zip">Download plugin for ChatGPT (zip)</a>
-            <a class="btn main" id="rmSkillLinkGem" href="/api/motion/skill?for=gemini" download="klipian-create-gemini.zip">Download skill for Gemini (zip)</a></div>
+            <a class="btn" id="rmSkillLinkGpt" href="/api/motion/skill?for=chatgpt" download="klipian-create-chatgpt.zip">Download plugin for ChatGPT (zip)</a>
+            <a class="btn" id="rmSkillLinkGem" href="/api/motion/skill?for=gemini" download="klipian-create-gemini.zip">Download skill for Gemini (zip)</a></div>
           <p class="rm-hint">Gemini: upload the zip as a skill (<code>SKILL.md</code> sits at its first level; Gemini takes only PDF, CSV, PY, TXT, MD). As a Gem instead: unzip, paste <code>SKILL.md</code> as the instructions and upload the <code>knowledge-*.md</code> files. Gemini cannot hand back a zip: in step 3 (Story) paste its whole reply into "Paste its reply here" and Klipian builds the zip itself.</p>
           <p class="rm-hint">Claude: claude.ai, Plugins, Add, Upload plugin. ChatGPT: the plugins page, upload plugin (the zip holds <code>skills/klipian-create/SKILL.md</code>, the layout ChatGPT asks for). All three zips carry the repo's full <code>DESIGN.md</code>.</p>
           <h2 class="rm-h2">Instant: the AI renders the MP4</h2>
