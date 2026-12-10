@@ -9,7 +9,7 @@
    Blocking from above (x to the screen right, z to the camera):
       Udin's cart: x -2.95 .. -1.45, z -0.3 .. 0.3 (on its top from the left: the soup drum, the ice box, the grinder); Udin behind it at (-1.85, -0.7);
       Teguh's cart: x 1.45 .. 2.95 (the soup drum, the meat tray, the grinder); Teguh behind it at (1.85, -0.7);
-      the drop test in front between them: the plate on a small folding meja (-0.6, 2.0), the board (0.3, 2.0), the metre pole (0.75, 2.0); the judge at (0.15, 1.45);
+      the drop test in front between them: the plate on a small folding meja (-0.6, 2.0), the board (0.3, 2.0), the metre pole (0.75, 2.0); the judge beside them at (-0.1, 1.85);
       the factory fence at z -3.2 with its gate at x 0 (the judge comes out of it), the bowls of the canteen on a meja by the gate (5.2, -2.85);
       the walkers' lanes behind the carts (z -1.5 .. -2.6), the buyers in front of each cart, a boy and the chickens at the left, parked motorbikes in front.
    All times come from the voice (words.json) through `T` below. */
@@ -66,7 +66,7 @@ export const MOVERS: { id: string; at: (t: number) => [number, number] }[] = [
 /** B140 b: the warung tents are the far pavement's filled ground */
 export const FILLED: { x: [number, number]; z: [number, number] }[] = [{ x: [-13.4, -4.6], z: [8.9, 10.7] }, { x: [6.1, 14.9], z: [8.9, 10.7] }];
 export const U_AT: [number, number] = [-1.85, -0.7], T_AT: [number, number] = [1.85, -0.7];
-export const U_TEST: [number, number] = [-1.15, 1.7], T_TEST: [number, number] = [1.3, 1.75], J_AT: [number, number] = [0.0, -2.9], J_TEST: [number, number] = [0.15, 1.45];
+export const U_TEST: [number, number] = [-1.15, 1.7], T_TEST: [number, number] = [1.3, 1.75], J_AT: [number, number] = [0.0, -2.9], J_TEST: [number, number] = [-0.1, 1.85], J_BACK: [number, number] = [-0.25, 1.3];   // B144: beside the board, so the ball he holds out is at his side, not in front of his face
 export const T_ASK: [number, number] = [-0.85, -0.66];
 /** the corners round the carts' inner ends (nobody walks through a cart, B107) */
 export const U_SIDE: [number, number] = [-1.05, -0.75], T_SIDE: [number, number] = [1.05, -0.75];
@@ -120,18 +120,17 @@ export const POURING: [number, number][] = [[0, T.gerobak + 2.0], [T.segenggam -
 export const pouring = (t: number) => POURING.some(([a, b]) => t >= a && t < b);
 export const iceCyc = (t: number) => 0.5 - 0.5 * Math.cos((t * 2 * Math.PI) / 1.0);   // 0 at the box, 1 over the hopper
 export const ICE_HAND = (t: number): Pt => (pouring(t) ? mix(ICE_PICK, ICE_DROP, iceCyc(t)) : ICE_PICK);
-/** the left hand steadies the grinder's hopper */
-const HOPPER_L: Pt = [U_GRIND[0] - 0.12, HOPPER_Y - 0.05, U_GRIND[2] + 0.05];
+/** B141: a carried thing rides the hand only on the way there (the first half of a cycle), drops in, and the hand goes back empty */
+export const carrying = (t: number, cyc: number) => ((t % cyc) + cyc) % cyc < cyc / 2;
 // Udin tests his batter: a pinch pulled up from the basin (sticky)
 export const PINCH = (t: number): Pt => { const u = 0.5 - 0.5 * Math.cos(((t - T.adonan) * 2 * Math.PI) / 1.3); return [U_BASIN[0], CART_TOP + 0.12 + 0.2 * u, U_BASIN[2]]; };
 export const pinching = (t: number) => t >= T.adonan && t < T.lengket + 0.4;
 
 // Teguh feeds warm meat: both hands push chunks from the tray into his hopper (a 1.2 s cycle)
-const MEAT_PICK: Pt = [T_TRAY[0] - 0.02, CART_TOP + 0.12, T_TRAY[2] + 0.02], MEAT_DROP: Pt = [T_GRIND[0] + 0.02, HOPPER_Y + 0.1, T_GRIND[2] + 0.02];
+const MEAT_PICK: Pt = [T_TRAY[0] - 0.02, CART_TOP + 0.12, T_TRAY[2] + 0.02], MEAT_DROP: Pt = [T_GRIND[0] + 0.02, HOPPER_Y + 0.03, T_GRIND[2] + 0.02];
 export const FEEDING: [number, number][] = [[0, T.mas1 - 0.1], [T.mesin - 0.3, T.q2 - 0.3]];
 export const feeding = (t: number) => FEEDING.some(([a, b]) => t >= a && t < b);
 export const MEAT_HAND = (t: number): Pt => (feeding(t) ? mix(MEAT_PICK, MEAT_DROP, 0.5 - 0.5 * Math.cos((t * 2 * Math.PI) / 1.2)) : MEAT_PICK);
-const MEAT_L: Pt = [T_GRIND[0] + 0.12, HOPPER_Y - 0.05, T_GRIND[2] + 0.05];
 /** Teguh's grinder shakes while it roars ("menderu lama") and runs hot */
 export const roar = (t: number) => (t >= T.mesin && t < T.q2 ? 1 : 0);
 /** Teguh's batter heats up and gets oily from "makin hangat"; Udin's stays cold */
@@ -158,8 +157,8 @@ const dropped = (t: number, rel: number, e: number, roll: number): Pt => {
 export const BALL_U = (t: number): Pt => (t < PICK_U ? [PLATE[0] - 0.05, PLATE[1] + BALL_R, PLATE[2]] : t < PICK_U + 0.7 ? mix([PLATE[0] - 0.05, PLATE[1] + BALL_R, PLATE[2]], HOLD, sm((t - PICK_U) / 0.7)) : t < RELEASE_U ? HOLD : dropped(t, RELEASE_U, 0.72, 0.12));
 export const BALL_T = (t: number): Pt => (t < PICK_T ? [PLATE[0] + 0.07, PLATE[1] + BALL_R, PLATE[2]] : t < PICK_T + 0.6 ? mix([PLATE[0] + 0.07, PLATE[1] + BALL_R, PLATE[2]], HOLD, sm((t - PICK_T) / 0.6)) : t < RELEASE_T ? HOLD : dropped(t, RELEASE_T, 0, 0));
 export const testShown = (t: number) => t >= T.hari && t < cutawayAt[0];
-/** the judge's hand: on the ball he is lifting or holding */
-const JHAND = (t: number): Pt => { const b = t < PICK_T - 0.5 ? BALL_U(Math.min(t, RELEASE_U)) : BALL_T(Math.min(t, RELEASE_T)); return [b[0] - 0.02, b[1] + BALL_R + 0.02, b[2]]; };
+/** the judge's right hand: on the ball he is lifting or holding (one ball at a time) */
+const JHAND = (ball: (t: number) => Pt, rel: number) => (t: number): Pt => { const b = ball(Math.min(t, rel)); return [b[0] - 0.02, b[1] + BALL_R + 0.02, b[2]]; };
 
 // ---------- the next morning: Teguh's empty bucket ---------------------------------------------------------------------------------------------------------
 let place: (name: string, t: number) => [number, number] = () => [0, 0];
@@ -191,7 +190,8 @@ const U_HOP: Pt = [U_GRIND[0], HOPPER_Y, U_GRIND[2]], T_HOP: Pt = [T_GRIND[0], H
 
 const tracks: Record<string, Beat[]> = {
   udin: [
-    op(ICE_HAND, 0, T.hari + 0.2, 10, 1.0, () => HOPPER_L), { t: 0, attend: U_HOP, amt: 0.55 }, { t: T.mencampur, face: "focus", dur: 1.4 },
+    ...POURING.slice(0, 2).map(([a, b]) => op(ICE_HAND, a, b - a, 10, 1.0)), { t: 0, attend: U_HOP, amt: 0.55 },
+    { t: POURING[0][1], stance: "chest" }, { t: POURING[1][0], stance: "rest" }, { t: POURING[1][1], stance: "chest" }, { t: T.adonan - 0.2, stance: "rest" }, { t: T.mencampur, face: "focus", dur: 1.4 },
     { t: T.ngakak + 0.1, glance: "teguh", dur: 0.9 }, { t: T.q1e + 0.1, face: "neutral", dur: 1.4 }, { t: T.diem, attend: U_HOP, amt: 0.6 }, { t: T.segenggam, face: "focus", dur: 1.6 },
     { t: T.q2e + 0.1, glance: "teguh", dur: 0.9 },
     op(PINCH, T.adonan - 0.2, T.lengket - T.adonan + 0.6, 14, 0.95), { t: T.adonan, face: "focus", dur: 1.2 }, { t: T.lengket - 0.2, face: "laugh", dur: 0.9 },
@@ -199,15 +199,15 @@ const tracks: Record<string, Beat[]> = {
     { t: BOUNCE + 0.05, hop: 1, dur: 0.6, laugh: true }, { t: BOUNCE + 0.05, face: "laugh", dur: 1.4 },
     { t: T.teguhQ, glance: "teguh", dur: 1.0 },
     { t: T.jatuh - 0.05, hop: 2, dur: 1.1, laugh: true }, { t: T.jatuh - 0.05, face: "laugh", dur: 1.4 }, { t: T.jatuh + 0.1, attend: "juri", amt: 0.5 },
-    { t: BACK_AT - 3.8, walk: U_SIDE, dur: 2.5 }, { t: BACK_AT - 1.2, walk: U_AT, dur: 1.0 }, { t: BACK_AT - 3.8, attend: null }, { t: BACK_AT, attend: U_HOP, amt: 0.55 },
-    op(ICE_HAND, BACK_AT + 1.4, TOTAL - BACK_AT, 10, 1.0, () => HOPPER_L),
+    { t: T.jatuh + 1.2, walk: U_SIDE, dur: 2.3 }, { t: T.jatuh + 3.6, walk: U_AT, dur: 1.0 }, { t: T.jatuh + 1.2, attend: null }, { t: BACK_AT, attend: U_HOP, amt: 0.55 },
+    op(ICE_HAND, BACK_AT + 1.4, TOTAL - BACK_AT, 10, 1.0),
     { t: T.q3 + 0.1, glance: "teguh", dur: 1.2 }, { t: T.q3e - 0.3, face: "laugh", dur: 1.0 },
   ],
   teguh: [
-    op(MEAT_HAND, 0, T.mas1 - 0.1, 12, 1.0, () => MEAT_L), { t: 0, attend: T_HOP, amt: 0.5 }, { t: T.teguh0 - 0.1, glance: "udin", dur: 1.0 }, { t: T.digiling, face: "focus", dur: 1.2 },
+    op(MEAT_HAND, 0, T.mas1 - 0.1, 12, 1.0), { t: 0, attend: T_HOP, amt: 0.5 }, { t: T.teguh0 - 0.1, glance: "udin", dur: 1.0 }, { t: T.digiling, face: "focus", dur: 1.2 },
     { t: T.mas1 - 0.05, hop: 2, dur: 1.1, laugh: true }, { t: T.mas1, face: "laugh", dur: 1.7 }, { t: T.mas1, attend: "udin", amt: 0.6 },
     { t: T.q1 - 0.15, point: U_HOP, dur: T.q1e - T.q1 + 0.4, hand: "r", lean: -8, dip: 0.04 }, ...say(T.q1, T.q1e, 5), { t: T.q1e + 0.1, face: "laugh", dur: 1.0 },
-    op(MEAT_HAND, T.mesin - 0.3, T.q2 - T.mesin, 12, 1.0, () => MEAT_L), { t: T.mesin, attend: T_HOP, amt: 0.6 }, { t: T.menderu, face: "focus", dur: 1.4 },
+    op(MEAT_HAND, T.mesin - 0.3, T.q2 - T.mesin, 12, 1.0), { t: T.mesin, attend: T_HOP, amt: 0.6 }, { t: T.menderu, face: "focus", dur: 1.4 },
     { t: T.q2 - 0.15, point: "udin", dur: T.q2e - T.q2 + 0.4, hand: "r", lean: -8, dip: 0.04 }, ...say(T.q2, T.q2e, 11), { t: T.q2e + 0.1, face: "laugh", dur: 1.0 },
     { t: T.hari + 0.5, walk: T_SIDE, dur: 1.0 }, { t: T.hari + 1.6, walk: T_TEST, dur: 2.5 }, { t: T.hari + 0.5, attend: null }, { t: T.hari + 4.2, attend: BOARD_P, amt: 0.5 },
     { t: BOUNCE + 0.05, face: "surprise", dur: 1.2 },
@@ -219,8 +219,9 @@ const tracks: Record<string, Beat[]> = {
   ],
   juri: [
     { t: 0, attend: [0, 1, -6], amt: 0.2 },
-    { t: T.hari + 0.2, walk: J_TEST, dur: 4.2 }, { t: T.hari + 0.2, attend: null }, { t: T.ujiannya - 0.1, attend: BOARD_P, amt: 0.4 }, { t: T.ujiannya, face: "focus", dur: 1.4 },
-    op(JHAND, PICK_U - 0.3, CRACK - PICK_U + 0.6, 22, 1.0), { t: T.dijatuhkan, face: "focus", dur: 1.2 },
+    { t: T.hari - 0.05, walk: J_TEST, dur: 4.35 }, { t: T.hari - 0.05, attend: null }, { t: T.ujiannya - 0.1, attend: BOARD_P, amt: 0.4 }, { t: T.ujiannya, face: "focus", dur: 1.4 },
+    { t: PICK_U - 0.2, point: JHAND(BALL_U, RELEASE_U), dur: RELEASE_U - PICK_U + 0.4, hand: "l", lean: 0, dip: 0 },
+    { t: PICK_T - 0.3, point: JHAND(BALL_T, RELEASE_T), dur: RELEASE_T - PICK_T + 0.4, hand: "l", lean: 0, dip: 0 }, { t: RELEASE_T + 0.25, walk: J_BACK, dur: 0.8 }, { t: T.dijatuhkan, face: "focus", dur: 1.2 },
     { t: BOUNCE + 0.05, face: "surprise", dur: 1.0 }, { t: CRACK + 0.05, face: "surprise", dur: 1.2 }, { t: T.berminyak2, lean: 8 }, { t: T.berminyak2 + 0.8, lean: 0 },
     { t: T.kantin2 - 0.05, point: "udin", dur: 1.5, hand: "r", lean: -8, dip: 0.04 }, { t: T.kantin2, face: "laugh", dur: 1.4 }, { t: T.kantin2, attend: "udin", amt: 0.6 },
     { t: T.besok + 0.5, attend: "teguh", amt: 0.5 }, { t: T.q3 + 0.4, face: "laugh", dur: 1.0 },
@@ -268,27 +269,27 @@ export const HOOK_CAM = frame(UDIN_P, "medium", "threeq", { side: 22 });
 const C1 = frame({ pos: V(-2.25, 0.95, 0.02), h: 0.5 }, "insert", "high", { w: 0.9, side: 18 });                // es batu ke daging bakso
 const C2 = lens(frame({ pos: V(0, 0, 0.2), h: 1.6 }, "aerial", "high", { side: 8 }), 60);                                          // gerobak sebelah (aerial)
 const C3 = frame({ pos: V(1.85, 0, -0.7), h: 1.6 }, "medium", "threeq", { side: -26 });                                       // Mas Teguh
-const C4 = frame({ pos: V(2.25, 0.95, 0.02), h: 0.5 }, "insert", "eye", { w: 0.9, side: -24 });                    // digiling tanpa es
+const C4 = frame({ pos: V(2.25, 0.95, 0.02), h: 0.5 }, "insert", "high", { w: 0.9, side: -24 });   // from above, so the hand at the hopper is seen below his face, not across it (B141)                    // digiling tanpa es
 const C5 = frame({ pos: V(0, 0, -1.2), h: 2.4 }, "wide", "high", { side: 14 });                                                    // taruhannya: kantin pabrik
 const C6 = frame({ pos: V(5.2, 0.75, -2.85), h: 0.2 }, "insert", "top", { w: 1.0 });                                        // tiga ratus mangkok sehari (top-down)
 const C7 = frame({ pos: V(1.85, 0, -0.7), h: 1.6 }, "close", "eye", { side: -12 });                                           // Mas Teguh ngakak
 const C8 = frame({ pos: V(1.65, 0, -0.7), h: 1.6 }, "medium", "threeq", { side: -34 });                                 // "Daging kok dikasih es, Bang?" (a pan to Udin's hopper)
 const C9 = frame(UDIN_P, "close", "eye", { side: 34 });                                                                             // Bang Udin diem
 const C10 = frame({ pos: V(-2.4, 0.95, 0.02), h: 0.5 }, "insert", "high", { w: 1.0, side: -14 });            // segenggam es tiap putaran gilingan
-const C11 = frame({ pos: V(1.85, 0, -0.7), h: 1.6 }, "medium", "eye", { side: -40 });                                         // mesin Mas Teguh menderu lama
+const C11 = frame({ pos: V(2.0, 0, -0.5), h: 1.6 }, "wide", "high", { side: 10 });   // B141: from above, the feeding hand stays under his face (B86: a medium may not be this steep)                                        // mesin Mas Teguh menderu lama
 const C12 = frame({ pos: V(2.25, 0.95, 0.24), h: 0.25 }, "insert", "high", { w: 0.6, side: -10 });                  // adonannya makin hangat, makin berminyak
 const C13 = frame({ pos: V(1.85, 0, -0.7), h: 1.6 }, "close", "eye", { side: 14 });                                           // "Baksomu nanti rasa air kulkas!"
 const C14 = frame({ pos: V(-2.25, 0.95, 0.24), h: 0.3 }, "insert", "threeq", { w: 0.6, side: 20 });                 // adonan Bang Udin tetap dingin dan lengket
 const C15 = lens(frame({ pos: V(0, 0, 1.0), h: 1.7 }, "aerial", "high", { side: -10 }), 58);                                      // hari penentuan (aerial)
 const C16 = frame({ pos: V(0, 0, -0.4), h: 1.7 }, "medium", "low", { side: 10 });                                                   // juri pabrik datang (low, a track)
 const C16B = frame({ pos: V(0.05, 0, 0.4), h: 1.7 }, "medium", "low", { side: 10 });
-const C17 = frame({ pos: V(0.15, 0, 1.45), h: 1.65 }, "close", "eye", { side: -16 });                                     // ujiannya kejam
-const C18 = frame({ pos: V(0.55, 0, 2.0), h: 1.1 }, "insert", "eye", { w: 1.0, side: 22 });                            // tiap bakso dijatuhkan dari satu meter (a tilt down)
+const C17 = frame({ pos: V(-0.1, 0, 1.85), h: 1.65 }, "close", "eye", { side: -16 });                                     // ujiannya kejam
+const C18 = frame({ pos: V(0.3, 0, 2.0), h: 1.1 }, "insert", "eye", { w: 1.3, side: 22 });   // the judge, the ball and the pole together                            // tiap bakso dijatuhkan dari satu meter (a tilt down)
 const C19 = frame({ pos: V(0.2, 0, 1.9), h: 1.6 }, "wide", "high", { side: 4 });                                                     // bakso Bang Udin memantul (the bounce)
 const C20 = frame({ pos: V(1.3, 0, 1.75), h: 1.6 }, "medium", "threeq", { side: -30 });                                  // bakso Mas Teguh?
-const C21 = frame({ pos: V(0.3, 0.03, 2.0), h: 0.2 }, "insert", "high", { w: 0.8, side: 12 });                           // retak, berminyak
+const C21 = frame({ pos: V(0.3, 0.03, 2.0), h: 0.2 }, "insert", "high", { w: 0.8, side: -12 });   // the judge has stepped back, out of it                           // retak, berminyak
 const C22 = frame({ pos: V(0, 0, 0.6), h: 2.0 }, "wide", "high", { side: -20 });                                                    // (under the cut-away)
-const C23 = frame({ pos: V(0.15, 0, 1.45), h: 1.65 }, "medium", "threeq", { side: 26 });                                  // kantin pabrik jatuh ke Bang Udin (a pan)
+const C23 = lens(dolly(frame({ pos: V(-0.1, 0, 1.85), h: 1.65 }, "medium", "threeq", { side: 26 }), 0.74), 70);   // B142: near and wide, so the camera stays at the kerb, 0.5 m clear of the truck's lane                                  // kantin pabrik jatuh ke Bang Udin (a pan)
 const C24 = frame({ pos: V(1.0, 0, -0.2), h: 2.1 }, "wide", "high", { side: 12 });                                                   // besok paginya, Mas Teguh datang bawa ember kosong (a track)
 const C24B = frame({ pos: V(-0.2, 0, 0.1), h: 2.1 }, "wide", "high", { side: 12 });
 

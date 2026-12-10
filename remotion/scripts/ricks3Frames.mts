@@ -5,6 +5,9 @@
 //   size={[..]} />` written with numbers) and the ground: (a) houses nearer than the shot's target cover at most 10 % of the frame; (b) at most 15 % of the frame is bare
 //   ground (ground more than 1.5 m from any house, solid, person, mover (a vehicle: 2 m round its point) or FILLED area: cast.ts `export const FILLED = [{ x: [x0, x1], z: [z0, z1] }]`, beds, stalls, gardens); (c) every aerial shows at least 2 MOVERS (cast.ts `export const MOVERS = [{ id, at: (t) => [x, z] }]`:
 //   a motorbike, a cart, a bicycle passing) moving in frame; (d) every House sets `tile` and has a window every 3 m of front (windows >= w / 3).
+// B142: every 0.1 s the camera is outside every MOVER's box (2.6 m half length along its heading, 1.1 m half width, 3.2 m high) and, while the mover is
+//   in front of it, 0.5 m clear of it: a passing vehicle never drives through or brushes the lens (the bakso shot at 1:01 went white and blue as the factory
+//   truck passed 25 cm in front of it).
 // The videos made before B133/B134 (B140) are skipped (ian: "jangan perbaiki yang sudah ada"); --all checks them too (the test uses it).
 import { registerHooks } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -17,6 +20,14 @@ export const BEFORE_B133 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-sela
   "petani-cabai-yang-menabur-abu", "telur-baru-dibeli-kok-malah-di", "tukang-bambu-yang-merendam-bam", "tukang-cor-yang-menyiram-lanta", "tukang-tahu-yang-menuang-air-a"];
 export const BEFORE_B140 = [...BEFORE_B133, "bu-yanti-selalu-menjemur-kasur"];
 export const MOVER_R = 2, FORE_MAX = 0.1, BARE_MAX = 0.15, BARE_R = 1.5, AERIAL_MOVERS = 2, WINDOW_EVERY = 3;
+export const MOVER_LEN = 2.6, MOVER_WIDE = 1.1, MOVER_HIGH = 3.2, MOVER_CLEAR = 0.5;
+/** B142: the point is inside the box of a mover at `at(t)` (its heading from where it is 0.1 s before and after), grown by `clear` m */
+export function inMover(p: { x: number; y: number; z: number }, at: (t: number) => [number, number], t: number, clear = 0): boolean {
+  if (p.y > MOVER_HIGH + clear) return false;
+  const [x, z] = at(t), [a, b] = at(t - 0.1), [c, d] = at(t + 0.1), hx = c - a, hz = d - b, n = Math.hypot(hx, hz), dx = p.x - x, dz = p.z - z;
+  if (n < 1e-6) return Math.hypot(dx, dz) < MOVER_WIDE + clear;   // a parked one
+  return Math.abs((dx * hx + dz * hz) / n) < MOVER_LEN + clear && Math.abs((dx * hz - dz * hx) / n) < MOVER_WIDE + clear;
+}
 export const STEEP_DEG = 60, STEEP_MAX = 0.1, AERIAL_MIN = 7, AERIAL_WALK = 3, WIDE_MIN = 3;
 
 export async function frameProblems(slug: string): Promise<string[]> {
@@ -57,6 +68,16 @@ export async function frameProblems(slug: string): Promise<string[]> {
     if (seen.length < need || (size === "aerial" && walk < AERIAL_WALK))
       out.push(`B134 the ${size} at ${s.from.toFixed(1)}s shows ${seen.length} people${size === "aerial" ? `, ${walk} walking` : ""} (at least ${need}${size === "aerial" ? `, ${AERIAL_WALK} walking` : ""}): add extras in the frame (passers-by, a vendor, kids, a rider)`);
   });
+  // B142: one line per mover and run of frames
+  for (const v of (m.MOVERS ?? []) as { id: string; at: (t: number) => [number, number] }[]) {
+    let from = -1;
+    for (let i = 0; i * 0.1 <= TOTAL + 0.05; i++) {
+      const t = i * 0.1, c = camAt(shots, t, TOTAL), [mx, mz] = v.at(t), ahead = (mx - c.pos.x) * (c.look.x - c.pos.x) + (mz - c.pos.z) * (c.look.z - c.pos.z) > 0;
+      const hit = t < TOTAL && (inMover(c.pos, v.at, t) || (ahead && inMover(c.pos, v.at, t, MOVER_CLEAR)));
+      if (hit && from < 0) from = t;
+      if (!hit && from >= 0) { out.push(`B142 the camera at ${from.toFixed(1)}-${(t - 0.1).toFixed(1)}s is inside or within ${MOVER_CLEAR} m of the passing ${v.id}: put the camera on the pavement, out of its lane`); from = -1; }
+    }
+  }
   out.push(...(await b140(slug, m, view)));
   return out;
 }
@@ -123,6 +144,6 @@ if (import.meta.main) {
   if (!slug) { console.error("usage: node scripts/ricks3Frames.mts <slug> [--all]"); process.exit(2); }
   if (!all && BEFORE_B133.includes(slug)) { console.log(`${slug}: made before B133/B134, not checked`); process.exit(0); }
   const p = (await frameProblems(slug)).filter((l) => all || !l.startsWith("B140") || !BEFORE_B140.includes(slug));
-  console.log(p.length ? p.join("\n") : `${slug}: frames ok (B133, B134${!all && BEFORE_B140.includes(slug) ? "; made before B140" : ", B140"})`);
+  console.log(p.length ? p.join("\n") : `${slug}: frames ok (B133, B134, B142${!all && BEFORE_B140.includes(slug) ? "; made before B140" : ", B140"})`);
   process.exit(p.length ? 1 : 0);
 }

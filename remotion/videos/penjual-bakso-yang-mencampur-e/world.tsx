@@ -15,7 +15,7 @@ import { Burst, DustCloud } from "../../src/ricks3/hyper.tsx";
 import { painted, rnd } from "../../src/ricks3/core.ts";
 import {
   BALL_R, BALL_T, BALL_U, BIKES, BOARD, KRAT, PARKED, LANE_A, LANE_T, MOVERS, ROAD, WARUNG_X, WARUNG_Z, BOUNCE, BOWLS, BUCKET, CART_TOP, CRACK, FENCE_Z, GRIND_S, HOPPER_Y, ICE_HAND, MEAT_HAND, MEJA, MEJA_TOP, PINCH, POLE, T,
-  T_BASIN, T_CART, T_DRUM, T_GRIND, T_TRAY, U_BASIN, U_CART, U_DRUM, U_GRIND, U_ICEBOX, bucketShown, cutawayAt, feeding, iceCyc, pinching, pouring, roar, testShown, warm,
+  T_BASIN, T_CART, T_DRUM, T_GRIND, T_TRAY, U_BASIN, U_CART, U_DRUM, U_GRIND, U_ICEBOX, bucketShown, carrying, cutawayAt, feeding, iceCyc, pinching, pouring, roar, testShown, warm,
 } from "./cast.ts";
 
 type P3 = [number, number, number];
@@ -29,7 +29,7 @@ const STEEL: MadeMat = { color: "#cfd5dd", metal: 0.85, rough: 0.25 };
 // parts: the cabinet (a rounded box) with a glass front, the top board, two spoked wheels (tube rings, tube spokes) on an axle, a push bar (tube), two legs at the
 // other end, the bakso shown behind the glass (turned balls on a turned plate)
 const GEROBAK_PARTS = (): MadeParts => ({
-  body: rbox(1.5, 0.66, 0.58, 0.05).translate(0, 0.62, 0),
+  body: rbox(1.5, 0.64, 0.58, 0.05).translate(0, 0.61, 0),   // B143: its roof 2 cm under the top board's, never level with it
   top: rbox(1.58, 0.05, 0.66, 0.02).translate(0, CART_TOP - 0.025, 0),
   glass: rbox(1.1, 0.34, 0.02, 0.01).translate(-0.05, 0.66, 0.295),
   trim: [tube([[-0.62, 0.48, 0.3], [0.52, 0.48, 0.3]], 0.012, false, 8), tube([[-0.62, 0.84, 0.3], [0.52, 0.84, 0.3]], 0.012, false, 8)],
@@ -99,12 +99,18 @@ const IceThrow: React.FC<{ t: number }> = ({ t }) => {
   const h = ICE_HAND(t), k = iceCyc(t), over = k > 0.85;   // the cubes leave the hand over the hopper and drop in
   const drop = ((t % 1.0) + 1.0) % 1.0;
   return <>
-    {!over && [0, 1, 2].map((i) => <Made key={i} id="bakso-cube" parts={CUBE_PARTS} mat={{ cube: ICE }} pos={[h[0] + 0.03 * (i - 1), h[1] - 0.03, h[2] + 0.02 * i]} rot={[i, i * 2, 0]} stands={false} />)}
+    {!over && carrying(t, 1.0) && [0, 1, 2].map((i) => <Made key={i} id="bakso-cube" parts={CUBE_PARTS} mat={{ cube: ICE }} pos={[h[0] + 0.03 * (i - 1), h[1] - 0.03, h[2] + 0.02 * i]} rot={[i, i * 2, 0]} stands={false} />)}
     {over && [0, 1, 2].map((i) => <Made key={`d${i}`} id="bakso-cube" parts={CUBE_PARTS} mat={{ cube: ICE }} pos={[U_GRIND[0] + 0.04 * (i - 1), HOPPER_Y + 0.1 - 0.5 * (drop - 0.45) * (drop - 0.45), U_GRIND[2] + 0.02 * i]} rot={[t * 4 + i, i, 0]} stands={false} />)}
   </>;
 };
 const LUMP_PARTS = (): MadeParts => ({ lump: lathe([[0, 0], [0.035, 0.01], [0.04, 0.035], [0.025, 0.06], [0, 0.065]], 16) });
-const MeatHand: React.FC<{ t: number }> = ({ t }) => !feeding(t) ? null : <Made id="bakso-lump" parts={LUMP_PARTS} mat={{ lump: { color: "#c8474a", rough: 0.6 } }} pos={[MEAT_HAND(t)[0], MEAT_HAND(t)[1] - 0.05, MEAT_HAND(t)[2]]} stands={false} />;
+/** B141: the lump rides the hand up, sinks into the hopper (0.2 s) and the hand goes back empty for the next one */
+const MeatHand: React.FC<{ t: number }> = ({ t }) => {
+  if (!feeding(t)) return null;
+  const h = MEAT_HAND(t), ph = ((t % 1.2) + 1.2) % 1.2, sink = ph - 0.6;
+  const pos: P3 | null = carrying(t, 1.2) ? [h[0], h[1] - 0.05, h[2]] : sink < 0.2 ? [T_GRIND[0], HOPPER_Y - 0.03 - 0.4 * sink, T_GRIND[2]] : null;
+  return pos && <Made id="bakso-lump" parts={LUMP_PARTS} mat={{ lump: { color: "#c8474a", rough: 0.6 } }} pos={pos} stands={false} />;
+};
 /** the sticky strand Udin pulls up from his batter */
 const Strand: React.FC<{ t: number }> = ({ t }) => {
   if (!pinching(t)) return null;
