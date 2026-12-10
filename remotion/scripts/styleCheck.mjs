@@ -161,10 +161,10 @@ async function b48() {
       const line = (r.stdout || r.stderr || "").trim().split(/\r?\n/).pop() ?? "";
       add(r.status === 0 ? "PASS" : "FAIL", `B107 (ricks3 paths, act.ts): nobody stands in or walks through a solid or another person; ${line}`);
     }
-    {   // B133, B134 (ian 2026-12-09): nobody big in a frame steeper than 60 degrees; aerial and wide frames busy with people (videos made before them are skipped)
+    {   // B133, B134 (ian 2026-12-09): nobody big in a frame steeper than 60 degrees; aerial and wide frames busy with people; B140 (2026-12-10): a living background (videos made before them are skipped)
       const r = spawnSync(process.execPath, [path.join(ROOT, "scripts", "ricks3Frames.mts"), path.basename(dir)], { encoding: "utf8" });
       const out = (r.stdout || r.stderr || "").trim().split(/\r?\n/);
-      add(r.status === 0 ? "PASS" : "FAIL", `B133, B134 (ricks3 frames, ricks3Frames.mts): no person big in a frame looking down more than 60 degrees; every aerial shows 7 people (3 walking), every wide 3; ${out.slice(0, 8).join(" | ")}`);
+      add(r.status === 0 ? "PASS" : "FAIL", `B133, B134, B140 (ricks3 frames, ricks3Frames.mts): no person big in a frame looking down more than 60 degrees; every aerial shows 7 people (3 walking), every wide 3; B140: no house in front over 10 % of an aerial or wide, at most 15 % bare ground, 2 movers passing in every aerial, roof tiles to size and a window every 3 m; ${out.slice(0, 8).join(" | ")}`);
     }
     {   // B90: the reference face (a wider flat-topped head, big oval eyes with a thick brow touching them): every Person of a new video sets face: "ricks"
       const cs = existsSync(path.join(dir, "cast.ts")) ? readFileSync(path.join(dir, "cast.ts"), "utf8") : "", decls = [...cs.matchAll(/:\s*Person\s*=\s*\{([^}]*)\}/g)], old = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di"].includes(path.basename(dir)), bad = decls.filter((m) => !/face:\s*"ricks"/.test(m[1]));

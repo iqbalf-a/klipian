@@ -1,15 +1,22 @@
 // B133 and B134 without a render (node scripts/ricks3Frames.mts <slug> [--all]): loads the video's cast.ts, plays its shots and its cast and checks what each frame shows.
 // B133: nobody in frame is seen from more than 60 degrees above and taller than 10 % of the frame (a flat card from above looks squashed, whatever the shot's label).
 // B134: the middle of every aerial frame shows at least 7 people (3 walking), of every wide frame at least 4.
-// The videos made before B133/B134 are skipped (ian: "jangan perbaiki yang sudah ada"); --all checks them too (the test uses it).
+// B140: the start, middle and end of every aerial and wide frame, by rays through a 27 x 48 grid of the frame against the houses of the video's .tsx (`<House p={[..]}
+//   size={[..]} />` written with numbers) and the ground: (a) houses nearer than the shot's target cover at most 10 % of the frame; (b) at most 15 % of the frame is bare
+//   ground (ground more than 1.5 m from any house, solid, person, mover or FILLED area: cast.ts `export const FILLED = [{ x: [x0, x1], z: [z0, z1] }]`, beds, stalls, gardens); (c) every aerial shows at least 2 MOVERS (cast.ts `export const MOVERS = [{ id, at: (t) => [x, z] }]`:
+//   a motorbike, a cart, a bicycle passing) moving in frame; (d) every House sets `tile` and has a window every 3 m of front (windows >= w / 3).
+// The videos made before B133/B134 (B140) are skipped (ian: "jangan perbaiki yang sudah ada"); --all checks them too (the test uses it).
 import { registerHooks } from "node:module";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
+import { readdirSync, readFileSync } from "node:fs";
 import * as THREE from "three";
 registerHooks({ load: (url, ctx, next) => next(url, url.endsWith(".json") ? { ...ctx, importAttributes: { ...ctx.importAttributes, type: "json" } } : ctx) });
 
 export const BEFORE_B133 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-berondong-yang-memangg", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu",
   "petani-cabai-yang-menabur-abu", "telur-baru-dibeli-kok-malah-di", "tukang-bambu-yang-merendam-bam", "tukang-cor-yang-menyiram-lanta", "tukang-tahu-yang-menuang-air-a"];
+export const BEFORE_B140 = [...BEFORE_B133, "bu-yanti-selalu-menjemur-kasur", "penjual-bakso-yang-mencampur-e"];
+export const FORE_MAX = 0.1, BARE_MAX = 0.15, BARE_R = 1.5, AERIAL_MOVERS = 2, WINDOW_EVERY = 3;
 export const STEEP_DEG = 60, STEEP_MAX = 0.1, AERIAL_MIN = 7, AERIAL_WALK = 3, WIDE_MIN = 3;
 
 export async function frameProblems(slug: string): Promise<string[]> {
@@ -50,6 +57,64 @@ export async function frameProblems(slug: string): Promise<string[]> {
     if (seen.length < need || (size === "aerial" && walk < AERIAL_WALK))
       out.push(`B134 the ${size} at ${s.from.toFixed(1)}s shows ${seen.length} people${size === "aerial" ? `, ${walk} walking` : ""} (at least ${need}${size === "aerial" ? `, ${AERIAL_WALK} walking` : ""}): add extras in the frame (passers-by, a vendor, kids, a rider)`);
   });
+  out.push(...(await b140(slug, m, view)));
+  return out;
+}
+
+type HouseBox = { box: THREE.Box3; w: number; src: string };
+/** B140 d: the houses of the video's .tsx files, written with numbers; problems for the ones that cannot be read or break d */
+export function readHouses(slug: string): { houses: HouseBox[]; bad: string[] } {
+  const dir = path.join(import.meta.dirname, "..", "videos", slug), houses: HouseBox[] = [], bad: string[] = [];
+  const code = readdirSync(dir).filter((f) => f.endsWith(".tsx")).map((f) => readFileSync(path.join(dir, f), "utf8")).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
+  const num = (e: string) => (/^[\d\s.+\-*/()]*$/.test(e.replace(/Math\.PI/g, "3.14159")) ? Number(Function(`return (${e.replace(/Math\.PI/g, "Math.PI")})`)()) : NaN);
+  for (const [tag] of code.matchAll(/<House\b[^>]*\/>/g)) {
+    const arr = (k: string) => /{\[([^\]]*)\]}/.exec(tag.split(`${k}=`)[1] ?? "")?.[1].split(",").map((x) => num(x.trim())) ?? [];
+    const one = (k: string) => { const r = new RegExp(`\\b${k}={([^}]*)}`).exec(tag); return r ? num(r[1]) : undefined; };
+    const p = arr("p"), sz = arr("size"), rot = one("rot") ?? 0, pitch = one("pitch") ?? 0.38, tile = one("tile"), win = one("windows") ?? 2, short = tag.slice(0, 70);
+    if (p.length !== 3 || sz.length !== 3 || ![...p, ...sz, rot, pitch].every(Number.isFinite)) { bad.push(`B140 d cannot read \`${short}\`: write p, size, rot and pitch of a House with numbers (Math.PI allowed)`); continue; }
+    const [w, h, d] = sz, turned = Math.abs(Math.sin(rot)) > 0.7, hx = (turned ? d : w) / 2 + 0.35, hz = (turned ? w : d) / 2 + 0.35;
+    houses.push({ box: new THREE.Box3(new THREE.Vector3(p[0] - hx, p[1], p[2] - hz), new THREE.Vector3(p[0] + hx, p[1] + h + Math.min(w, d) * pitch, p[2] + hz)), w, src: short });
+    if (!tile || !Number.isFinite(tile)) bad.push(`B140 d \`${short}\`: set tile={0.45} (roof tiles at their real size, never a few stretched ones)`);
+    if (win < w / WINDOW_EVERY) bad.push(`B140 d \`${short}\`: ${win} windows on a ${w} m front (at least ${Math.ceil(w / WINDOW_EVERY)}, one every ${WINDOW_EVERY} m): a big blank wall reads empty`);
+  }
+  return { houses, bad };
+}
+
+type Cam = { pos: THREE.Vector3; look: THREE.Vector3; fov?: number };
+async function b140(slug: string, m: Record<string, unknown>, view: (t: number) => { cam: Cam }): Promise<string[]> {
+  const { cast, shots, TOTAL, SOLIDS = [], FILLED = [], MOVERS = [] } = m as { cast: { actors: (t: number, c: Cam) => { x: number; z: number }[] }; shots: { from: number; size?: string; a: { size?: string } }[]; TOTAL: number; SOLIDS?: { x: [number, number]; z: [number, number]; t?: [number, number] }[]; FILLED?: { x: [number, number]; z: [number, number] }[]; MOVERS?: { id: string; at: (t: number) => [number, number] }[] };
+  const { houses, bad } = readHouses(slug), out = [...bad];
+  const pc = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.05, 500), rc = new THREE.Raycaster(), hit = new THREE.Vector3(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const rectD = (x: number, z: number, [x0, x1]: [number, number], [z0, z1]: [number, number]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1));
+  const look = (t: number) => {
+    const { cam } = view(t); pc.fov = cam.fov ?? 40; pc.position.copy(cam.pos); pc.lookAt(cam.look); pc.updateProjectionMatrix(); pc.updateMatrixWorld();
+    const fwd = cam.look.clone().sub(cam.pos).normalize(), lookD = cam.look.clone().sub(cam.pos).dot(fwd);
+    const people = cast.actors(t, cam), movers = MOVERS.map((v) => v.at(t)), solids = [...SOLIDS.filter((s) => !s.t || (t >= s.t[0] && t < s.t[1])), ...FILLED];
+    const inside = houses.filter((h) => h.box.containsPoint(cam.pos)), around = houses.filter((h) => !inside.includes(h));
+    let fore = 0, bare = 0, n = 0;
+    for (let j = 0; j < 48; j++) for (let i = 0; i < 27; i++) {
+      n++; rc.setFromCamera(new THREE.Vector2(((i + 0.5) / 27) * 2 - 1, ((j + 0.5) / 48) * 2 - 1), pc);
+      let near = Infinity; for (const h of around) if (rc.ray.intersectBox(h.box, hit)) near = Math.min(near, hit.clone().sub(cam.pos).dot(fwd));
+      if (near < lookD - 1.5) { fore++; continue; }
+      if (!rc.ray.intersectPlane(ground, hit) || hit.clone().sub(cam.pos).dot(fwd) > near) continue;   // sky, or a house behind the target
+      const x = hit.x, z = hit.z, d = Math.min(Infinity, ...houses.map((h) => rectD(x, z, [h.box.min.x, h.box.max.x], [h.box.min.z, h.box.max.z])), ...solids.map((s) => rectD(x, z, s.x, s.z)),
+        ...people.map((a) => Math.hypot(a.x - x, a.z - z)), ...movers.map(([mx, mz]) => Math.hypot(mx - x, mz - z)));
+      if (d > BARE_R) bare++;
+    }
+    const inFrame = ([x, z]: [number, number]) => { const q = new THREE.Vector3(x, 0.5, z), dd = q.clone().sub(cam.pos).dot(fwd), s = q.project(pc); return dd > 0 && Math.abs(s.x) <= 1 && Math.abs(s.y) <= 1; };
+    const moving = MOVERS.filter((v) => inFrame(v.at(t)) && Math.hypot(v.at(t + 0.25)[0] - v.at(t - 0.25)[0], v.at(t + 0.25)[1] - v.at(t - 0.25)[1]) > 0.15).length;
+    return { fore: fore / n, bare: bare / n, moving, inside: inside.map((h) => h.src) };
+  };
+  shots.forEach((s, i) => {
+    const size = s.size ?? s.a.size; if (size !== "aerial" && size !== "wide") return;
+    const to = shots[i + 1]?.from ?? TOTAL, ts = [s.from + 0.1, (s.from + to) / 2, to - 0.1], r = ts.map(look);
+    const fore = Math.max(...r.map((x) => x.fore)), bare = Math.max(...r.map((x) => x.bare)), moving = r[1].moving;
+    const inside = [...new Set(r.flatMap((x) => x.inside))];
+    if (inside.length) out.push(`B140 a the ${size} at ${s.from.toFixed(1)}s: the camera stands inside a house (${inside.join("; ")}): move the camera or the house`);
+    if (fore > FORE_MAX) out.push(`B140 a the ${size} at ${s.from.toFixed(1)}s: houses in front of the target cover ${(fore * 100).toFixed(0)} % of the frame (at most ${FORE_MAX * 100} %): shoot from the open side or move the houses out of the view`);
+    if (bare > BARE_MAX) out.push(`B140 b the ${size} at ${s.from.toFixed(1)}s: ${(bare * 100).toFixed(0)} % of the frame is bare ground (at most ${BARE_MAX * 100} %): a second row of houses behind, a far skyline, stalls, posts and traffic on the open ground`);
+    if (size === "aerial" && moving < AERIAL_MOVERS) out.push(`B140 c the aerial at ${s.from.toFixed(1)}s shows ${moving} moving MOVERS (at least ${AERIAL_MOVERS}): a motorbike, a cart or a bicycle passing (cast.ts MOVERS, drawn in world.tsx at at(t))`);
+  });
   return out;
 }
 
@@ -57,7 +122,7 @@ if (import.meta.main) {
   const slug = process.argv[2], all = process.argv.includes("--all");
   if (!slug) { console.error("usage: node scripts/ricks3Frames.mts <slug> [--all]"); process.exit(2); }
   if (!all && BEFORE_B133.includes(slug)) { console.log(`${slug}: made before B133/B134, not checked`); process.exit(0); }
-  const p = await frameProblems(slug);
-  console.log(p.length ? p.join("\n") : `${slug}: frames ok (B133, B134)`);
+  const p = (await frameProblems(slug)).filter((l) => all || !l.startsWith("B140") || !BEFORE_B140.includes(slug));
+  console.log(p.length ? p.join("\n") : `${slug}: frames ok (B133, B134${!all && BEFORE_B140.includes(slug) ? "; made before B140" : ", B140"})`);
   process.exit(p.length ? 1 : 0);
 }
