@@ -1,0 +1,183 @@
+{
+  "bible": 1,
+  "question": "Apakah HP yang basah bisa kering kalau dimasukkan ke beras?",
+  "titles": [
+    "HP Kecebur Dikubur di Beras? Ternyata Justru Paling Lambat Kering",
+    "Beras Tidak Mengeringkan HP Basah, Ini Kata Uji Coba dan Apple",
+    "Kenapa HP Basah Jangan Dimasukkan ke Beras"
+  ],
+  "duration": 46,
+  "look": "2d",
+  "theme": "sky",
+  "stage": "island",
+  "captions": true,
+  "music": {
+    "track": "bed-circuit"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 5,
+      "narration": "HP kecebur, langsung dikubur di beras. Itu justru resep gagal.",
+      "text": "Beras tidak mengeringkan HP",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Beras tidak mengeringkan HP",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Sebuah toko HP bekas pernah menguji tujuh bahan pengering pada spons basah selama dua puluh empat jam.",
+      "text": "7 bahan, 24 jam",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DIUJI",
+      "headline": "7 bahan, 24 jam"
+    },
+    {
+      "id": "hasil",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Hasilnya, beras mentah paling sedikit menyerap air. Spons yang dibiarkan di udara terbuka malah paling kering.",
+      "text": "Beras paling lambat menyerap",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "HASILNYA",
+      "headline": "Beras paling lambat"
+    },
+    {
+      "id": "dalam",
+      "kind": "lens",
+      "dur": 8,
+      "narration": "Beras tak bisa menarik air dari dalam HP yang rapat, dan air tersisa bikin logam berkarat.",
+      "text": "Air terjebak di dalam",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI DALAM HP",
+      "headline": "Air terjebak, logam berkarat"
+    },
+    {
+      "id": "apple",
+      "kind": "result",
+      "dur": 6,
+      "narration": "Apple sendiri menulis: jangan masukkan iPhone ke beras, butiran kecilnya bisa merusak.",
+      "text": "MITOS: beras keringkan HP",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "KATA APPLE",
+      "headline": "Jangan pakai beras"
+    },
+    {
+      "id": "tips",
+      "kind": "tips",
+      "dur": 10,
+      "narration": "Cabut kabelnya, ketuk pelan dengan lubang cas menghadap bawah, lalu taruh di tempat kering berangin. Tunggu tiga puluh menit sebelum dicas.",
+      "text": "Angin-anginkan, tunggu 30 menit",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "YANG BENAR",
+      "headline": "Angin-anginkan 30 menit"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Dalam uji Gazelle (2014), spons basah diletakkan 24 jam di tujuh bahan pengering; beras mentah biasa menyerap air paling sedikit.",
+      "beats": [
+        "uji",
+        "hasil"
+      ],
+      "sources": [
+        "https://www.gazelle.com/thehorn/2014/05/06/gazelles-guide-water-damage-truth-rice-galaxy-everything/",
+        "https://www.ifixit.com/News/30047/rice-is-for-dinner-not-repair"
+      ]
+    },
+    {
+      "text": "Dalam uji yang sama, spons yang dibiarkan di udara terbuka lebih kering daripada di bahan pengering mana pun.",
+      "beats": [
+        "hasil"
+      ],
+      "sources": [
+        "https://www.gazelle.com/thehorn/2014/05/06/gazelles-guide-water-damage-truth-rice-galaxy-everything/",
+        "https://www.ifixit.com/News/30047/rice-is-for-dinner-not-repair"
+      ]
+    },
+    {
+      "text": "Beras tidak bisa menarik air dari bagian dalam perangkat yang tertutup rapat; air yang tertinggal menyebabkan korosi yang terus menyebar.",
+      "beats": [
+        "hook",
+        "dalam"
+      ],
+      "sources": [
+        "https://www.ifixit.com/News/30047/rice-is-for-dinner-not-repair"
+      ]
+    },
+    {
+      "text": "Apple menulis: jangan masukkan iPhone ke dalam kantong beras, karena partikel kecil beras bisa merusak iPhone.",
+      "beats": [
+        "hook",
+        "apple"
+      ],
+      "sources": [
+        "https://support.apple.com/en-us/102643"
+      ]
+    },
+    {
+      "text": "Apple menyarankan mencabut kabel, mengetuk iPhone pelan dengan konektor menghadap ke bawah, membiarkannya di tempat kering dengan aliran udara, dan menunggu setidaknya 30 menit sebelum mengisi daya lagi.",
+      "beats": [
+        "tips"
+      ],
+      "sources": [
+        "https://support.apple.com/en-us/102643"
+      ]
+    }
+  ],
+  "post": {
+    "description": "HP kecebur lalu dikubur di beras? Uji Gazelle (2014): beras mentah justru paling sedikit menyerap air, kalah dari udara terbuka. Apple juga menulis jangan masukkan iPhone ke beras. Cabut kabel, ketuk pelan dengan lubang cas ke bawah, angin-anginkan di tempat kering, tunggu 30 menit sebelum dicas. Sumber: Apple Support, Gazelle, iFixit.",
+    "hashtags": [
+      "#hpbasah",
+      "#beras",
+      "#mitos",
+      "#faktaseru",
+      "#shorts"
+    ]
+  },
+  "thumb": "HP basah masuk *beras*? Salah",
+  "needs": []
+}
