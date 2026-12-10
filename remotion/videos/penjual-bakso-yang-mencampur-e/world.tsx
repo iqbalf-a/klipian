@@ -14,7 +14,7 @@ import { SU, ell, sculpt, type Sdf } from "../../src/ricks3/sdf.ts";
 import { Burst, DustCloud } from "../../src/ricks3/hyper.tsx";
 import { painted, rnd } from "../../src/ricks3/core.ts";
 import {
-  BALL_R, BALL_T, BALL_U, BIKES, BOARD, BOUNCE, BOWLS, BUCKET, CART_TOP, CRACK, FENCE_Z, GRIND_S, HOPPER_Y, ICE_HAND, MEAT_HAND, MEJA, MEJA_TOP, PINCH, POLE, T,
+  BALL_R, BALL_T, BALL_U, BIKES, BOARD, KRAT, PARKED, LANE_A, LANE_T, MOVERS, ROAD, WARUNG_X, WARUNG_Z, BOUNCE, BOWLS, BUCKET, CART_TOP, CRACK, FENCE_Z, GRIND_S, HOPPER_Y, ICE_HAND, MEAT_HAND, MEJA, MEJA_TOP, PINCH, POLE, T,
   T_BASIN, T_CART, T_DRUM, T_GRIND, T_TRAY, U_BASIN, U_CART, U_DRUM, U_GRIND, U_ICEBOX, bucketShown, cutawayAt, feeding, iceCyc, pinching, pouring, roar, testShown, warm,
 } from "./cast.ts";
 
@@ -196,7 +196,7 @@ const HEN_PARTS = (): MadeParts => ({
   legs: [-1, 1].map((s) => tube([[0.01, 0.12, s * 0.035], [0.02, 0.0, s * 0.04]], 0.007, false, 6)),
 });
 const henMat = (c: string): Record<string, MadeMat> => ({ body: { color: c, rough: 0.8 }, comb: { color: "#e8261c", rough: 0.5 }, beak: { color: "#f6b820", rough: 0.4 }, legs: { color: "#f0a020", rough: 0.6 } });
-const HENS = [{ x: -4.6, z: 2.6, c: "#f6efe2", ph: 0 }, { x: -3.6, z: 3.3, c: "#b8642a", ph: 2.1 }, { x: -5.6, z: 3.0, c: "#3a2a24", ph: 4.0 }];
+const HENS = [{ x: -4.6, z: 2.5, c: "#f6efe2", ph: 0 }, { x: -3.6, z: 3.0, c: "#b8642a", ph: 2.1 }, { x: -5.6, z: 2.8, c: "#3a2a24", ph: 4.0 }];
 const Hens: React.FC<{ t: number }> = ({ t }) => <>{HENS.map((h, i) => {
   const wx = h.x + 0.45 * Math.sin(t * 0.35 + h.ph), wz = h.z + 0.3 * Math.sin(t * 0.27 + h.ph * 1.7), dir = Math.cos(t * 0.35 + h.ph) >= 0 ? 0 : Math.PI;
   const peck = Math.max(0, Math.sin(t * 5.5 + h.ph * 3)) ** 6;   // a quick dip every so often
@@ -205,9 +205,74 @@ const Hens: React.FC<{ t: number }> = ({ t }) => <>{HENS.map((h, i) => {
 
 // ---------- the ground: the road, the kerb and gutter, the tiled pavement -------------------------------------------------------------------------------------------
 const PAVE_PARTS = (): MadeParts => ({ pave: rbox(32, 0.08, 5.6, 0.02).translate(0, 0.04 - 0.08, -0.4) });
-const KERB_PARTS = (): MadeParts => ({ kerb: rbox(32, 0.14, 0.2, 0.02).translate(0, 0.0, 2.38), gutter: rbox(32, 0.02, 0.3, 0.01).translate(0, -0.05, 2.65) });
-const ROADLINE_PARTS = (): MadeParts => ({ dash: Array.from({ length: 12 }, (_, i) => rbox(1.4, 0.01, 0.12, 0.005).translate(-15 + i * 2.8, -0.055, 6.2)) });
+const KERB_PARTS = (): MadeParts => ({
+  kerb: [rbox(64, 0.14, 0.2, 0.02).translate(0, 0.0, ROAD[0] - 0.02), rbox(64, 0.14, 0.2, 0.02).translate(0, 0.0, ROAD[1] + 0.02)],
+  gutter: [rbox(64, 0.02, 0.3, 0.01).translate(0, -0.05, ROAD[0] + 0.25), rbox(64, 0.02, 0.3, 0.01).translate(0, -0.05, ROAD[1] - 0.25)],
+});
+const ROADLINE_PARTS = (): MadeParts => ({ dash: Array.from({ length: 22 }, (_, i) => rbox(1.4, 0.01, 0.12, 0.005).translate(-30 + i * 2.8, -0.055, (LANE_A + LANE_T) / 2)) });
+// the far pavement across the road, its tiles
+const FARPAVE_PARTS = (): MadeParts => ({ pave: rbox(64, 0.08, 4.0, 0.02).translate(0, -0.04, ROAD[1] + 2.0) });
 
+// ---------- B140: the street's life and the town behind it -------------------------------------------------------------------------------------------------------
+// a warung tent: four posts (tubes), a sloping canvas roof (a thin rounded box tilted to the road), a counter (rounded box), jars and a pile of goods on it (turned)
+const WARUNG_PARTS = (): MadeParts => ({
+  posts: [[-1.1, -0.7], [1.1, -0.7], [-1.1, 0.7], [1.1, 0.7]].map(([x, z]) => tube([[x, 0, z], [x, z < 0 ? 2.3 : 2.0, z]], 0.03, false, 8)),
+  canvas: rbox(2.5, 0.04, 1.75, 0.01).rotateX(0.17).translate(0, 2.18, 0),
+  counter: rbox(2.0, 0.85, 0.55, 0.03).translate(0, 0.425, -0.35),
+  jars: [-0.7, -0.35, 0, 0.35].map((x) => lathe([[0, 0], [0.09, 0], [0.11, 0.06], [0.1, 0.22], [0.07, 0.25], [0, 0.25]], 20).translate(x, 0.85, -0.45)),
+  goods: lathe([[0, 0], [0.32, 0], [0.24, 0.12], [0, 0.18]], 24).translate(0.65, 0.85, -0.4),
+});
+const warungMat = (canvas: string, counter: string): Record<string, MadeMat> => ({ posts: STEEL, canvas: { color: canvas, ph: "fabric", rep: [3, 2] }, counter: { color: counter, ph: "planks", rep: [2, 1] }, jars: { color: "#f6f1e4", rough: 0.1, clear: 0.9, opacity: 0.8 }, goods: { color: "#e89a3c", rough: 0.7 } });
+const WARUNG_COLS: [string, string][] = [["#e8453c", "#c98d5a"], ["#2f6fd8", "#d9a35a"], ["#f6b820", "#b8764a"], ["#2f9b4a", "#c98d5a"], ["#7b5cc8", "#d9a35a"], ["#ff8a1f", "#b8764a"]];
+// the angkot: a long rounded body, a dark window band, a roof rack, four wheels (tube rings round turned hubs), two headlights (turned)
+const wheels = (xs: number[], zs: number[], r: number) => xs.flatMap((x) => zs.map((z) => tube(ring(r, 0, 28).map(([a, , b]) => [a, b, 0] as P3), r * 0.32, true, 10).translate(x, r, z)));
+const ANGKOT_PARTS = (): MadeParts => ({
+  body: rbox(3.8, 1.35, 1.6, 0.16).translate(0, 1.05, 0),
+  glass: [rbox(3.0, 0.42, 1.62, 0.05).translate(-0.25, 1.38, 0), rbox(0.04, 0.5, 1.4, 0.02).rotateZ(-0.35).translate(1.82, 1.3, 0)],
+  rack: [tube([[-1.5, 1.82, -0.6], [1.2, 1.82, -0.6]], 0.025, false, 6), tube([[-1.5, 1.82, 0.6], [1.2, 1.82, 0.6]], 0.025, false, 6)],
+  wheels: wheels([-1.25, 1.25], [-0.78, 0.78], 0.34),
+  lamps: [-0.55, 0.55].map((z) => lathe([[0, 0], [0.1, 0], [0.11, 0.05], [0, 0.06]], 16).rotateZ(-Math.PI / 2).translate(1.9, 0.75, z)),
+});
+const ANGKOT_MAT: Record<string, MadeMat> = { body: { color: "#2fb36a", fin: "paint", clear: 0.9, rough: 0.2 }, glass: { color: "#22303f", rough: 0.08, metal: 0.3 }, rack: STEEL, wheels: { color: "#22242b", rough: 0.7 }, lamps: { color: "#fff6d8", emissive: "#fff1b8" } };
+// the factory's box truck: a cab (rounded box) with a dark windscreen, a tall cargo box with the factory's colour, six wheels
+const TRUCK_PARTS = (): MadeParts => ({
+  cab: rbox(1.4, 1.7, 1.8, 0.14).translate(1.75, 1.2, 0),
+  glass: rbox(0.05, 0.6, 1.6, 0.02).rotateZ(-0.2).translate(2.46, 1.6, 0),
+  cargo: rbox(3.4, 2.2, 1.95, 0.06).translate(-0.7, 1.55, 0),
+  chassis: rbox(4.8, 0.2, 1.4, 0.04).translate(0.1, 0.45, 0),
+  wheels: wheels([-1.6, -0.9, 1.75], [-0.82, 0.82], 0.38),
+});
+const TRUCK_MAT: Record<string, MadeMat> = { cab: { color: "#f2f0e8", fin: "paint", clear: 0.9 }, glass: { color: "#22303f", rough: 0.08, metal: 0.3 }, cargo: { color: "#2f6fd8", fin: "paint", clear: 0.6 }, chassis: { color: "#2b2d36", rough: 0.5 }, wheels: { color: "#22242b", rough: 0.7 } };
+const Traffic: React.FC<{ t: number }> = ({ t }) => <>{MOVERS.map((m) => { const [x, z] = m.at(t), a = m.id === "angkot";
+  return <group key={m.id} position={[x, 0, z]} rotation={[0, a ? 0 : Math.PI, 0]}><Made id={`bakso-${m.id}`} parts={a ? ANGKOT_PARTS : TRUCK_PARTS} mat={a ? ANGKOT_MAT : TRUCK_MAT} /></group>; })}</>;
+// plastic drink crates stacked three high: rounded boxes with a darker slot band, the caps of the bottles inside (turned)
+const KRAT_PARTS = (): MadeParts => ({
+  crate: [0, 1, 2].map((k) => rbox(0.5, 0.24, 0.36, 0.03).translate(0, 0.12 + 0.25 * k, 0)),
+  slots: [0, 1, 2].map((k) => rbox(0.52, 0.06, 0.38, 0.01).translate(0, 0.17 + 0.25 * k, 0)),
+  caps: Array.from({ length: 6 }, (_, i) => lathe([[0, 0], [0.035, 0], [0.035, 0.03], [0, 0.03]], 12).translate(-0.16 + 0.16 * (i % 3), 0.74, -0.08 + 0.16 * Math.floor(i / 3))),
+});
+const KRAT_MAT: Record<string, MadeMat> = { crate: { color: "#e8453c", clear: 0.5, rough: 0.4 }, slots: { color: "#22242b", rough: 0.6 }, caps: { color: "#f6c33a", metal: 0.6, rough: 0.3 } };
+// the factory's chimney: a tall turned stack with two rings, on the roof's back
+const CHIMNEY_PARTS = (): MadeParts => ({ stack: lathe([[0, 0], [0.55, 0], [0.42, 7.5], [0.46, 7.6], [0.46, 7.9], [0, 7.9]], 32), rings: [3, 6].map((y) => lathe([[0.5, y], [0.56, y], [0.56, y + 0.25], [0.5, y + 0.25]], 32)) });
+const CHIMNEY_MAT: Record<string, MadeMat> = { stack: { color: "#d9cfc0", ph: "brick", rep: [3, 8] }, rings: { color: "#e8453c", fin: "paint" } };
+// the mosque behind the second row: a square hall, a turned onion dome with a crescent pole, a slim minaret (turned) with its own small dome
+const MASJID_PARTS = (): MadeParts => ({
+  hall: rbox(7, 4.2, 7, 0.08).translate(0, 2.1, 0),
+  dome: lathe([[0, 0], [2.6, 0], [2.9, 1.2], [2.5, 2.6], [1.2, 3.6], [0.2, 4.2], [0, 4.3]], 40).translate(0, 4.2, 0),
+  minaret: [lathe([[0, 0], [0.55, 0], [0.5, 11], [0, 11]], 24).translate(4.6, 0, 2.6), lathe([[0, 0], [0.8, 0], [0.7, 0.8], [0.2, 1.6], [0, 1.7]], 24).translate(4.6, 11, 2.6)],
+  pole: tube([[0, 8.4, 0], [0, 9.3, 0]], 0.05, false, 6),
+});
+const MASJID_MAT: Record<string, MadeMat> = { hall: { color: "#f7f4ec", ph: "plaster", rep: [3, 2] }, dome: { color: "#2fa37a", fin: "paint", clear: 0.9 }, minaret: { color: "#f7f4ec", ph: "plaster", rep: [1, 4] }, pole: { color: "#f6c33a", metal: 0.8, rough: 0.3 } };
+// the water tower: four legs with cross braces (tubes), a turned tank with a conical lid
+const MENARA_PARTS = (): MadeParts => ({
+  legs: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => tube([[a * 1.3, 0, b * 1.3], [a * 0.9, 9, b * 0.9]], 0.09, false, 8)),
+  braces: [3, 6].flatMap((y) => [[-1, 1], [1, -1]].map(([a, b]) => tube([[a * 1.15, y, -1.15], [b * 1.15, y + 2, 1.15]], 0.05, false, 6))),
+  tank: lathe([[0, 0], [1.6, 0], [1.7, 0.2], [1.7, 2.6], [1.5, 2.8], [0, 3.4]], 32).translate(0, 9, 0),
+});
+const MENARA_MAT: Record<string, MadeMat> = { legs: { color: "#8a929c", metal: 0.7, rough: 0.4 }, braces: { color: "#8a929c", metal: 0.7, rough: 0.4 }, tank: { color: "#3f8fd8", fin: "paint", clear: 0.7 } };
+// the far hills on the skyline: low turned mounds, hazy green
+const BUKIT_PARTS = (): MadeParts => ({ mound: lathe([[0, 0], [1, 0], [0.8, 0.35], [0.4, 0.62], [0, 0.7]], 40) });
+const BUKIT: [number, number, number, number][] = [[-48, -62, 26, 13], [-14, -70, 30, 17], [22, -64, 24, 12], [55, -70, 28, 15], [-75, -45, 22, 10], [80, -45, 22, 11]];   // x, z, radius, height
 export const World: React.FC<{ t: number }> = ({ t }) => {
   const cut = t >= cutawayAt[0] && t < cutawayAt[1], w = warm(t), r = roar(t), jitter: P3 = [0.006 * r * Math.sin(t * 90), 0.004 * r * Math.sin(t * 117), 0.005 * r * Math.cos(t * 83)];
   return (
@@ -216,6 +281,17 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
       <Made id="bakso-pave" parts={PAVE_PARTS} mat={{ pave: { color: "#e6ddd0", ph: "tiles", rep: [32, 6] } }} blob={false} stands={false} />
       <Made id="bakso-kerb" parts={KERB_PARTS} mat={{ kerb: { color: "#d8d2c4", ph: "concrete", rep: [30, 1] }, gutter: { color: "#5a5f66", rough: 0.9 } }} blob={false} stands={false} />
       <Made id="bakso-dash" parts={ROADLINE_PARTS} mat={{ dash: { color: "#fbfbf3", rough: 0.6 } }} blob={false} stands={false} />
+      <Made id="bakso-farpave" parts={FARPAVE_PARTS} mat={{ pave: { color: "#ded6ca", ph: "tiles", rep: [64, 4] } }} blob={false} stands={false} />
+      {/* B140: the warung tents across the road, the traffic, the town behind the factory and the skyline */}
+      {WARUNG_X.map((x, i) => <Made key={`w${i}`} id={`bakso-warung${i}`} parts={WARUNG_PARTS} mat={warungMat(...WARUNG_COLS[i])} pos={[x, 0, WARUNG_Z]} rot={[0, Math.PI, 0]} />)}
+      <Traffic t={t} />
+      {PARKED.map(([x, z], i) => <Made key={`p${i}`} id="bakso-angkot" parts={ANGKOT_PARTS} mat={ANGKOT_MAT} tint={{ body: i ? "#f6b820" : "#2f9bd8" }} pos={[x, 0, z]} rot={[0, i ? Math.PI : 0, 0]} />)}
+      {KRAT.map(([x, z], i) => <Made key={`k${i}`} id="bakso-krat" parts={KRAT_PARTS} mat={KRAT_MAT} tint={{ crate: ["#e8453c", "#2f6fd8", "#f6b820"][i] }} pos={[x, 0, z]} rot={[0, 0.3 * i, 0]} />)}
+      <Made id="bakso-chimney" parts={CHIMNEY_PARTS} mat={CHIMNEY_MAT} pos={[4.6, 0, -11.2]} />
+      <Steam p={[4.6, 8.1, -11.2]} t={t} n={7} h={3.2} w={0.9} color="#f4f1ea" />
+      <Made id="bakso-masjid" parts={MASJID_PARTS} mat={MASJID_MAT} pos={[-14, 0, -25]} />
+      <Made id="bakso-menara" parts={MENARA_PARTS} mat={MENARA_MAT} pos={[13, 0, -24]} />
+      {BUKIT.map(([x, z, r, h], i) => <Made key={`b${i}`} id="bakso-bukit" parts={BUKIT_PARTS} mat={{ mound: { color: "#8fc6a0", rough: 1 } }} pos={[x, 0, z]} scale={[r, h, r * 0.6]} blob={false} />)}
       {/* Udin's gerobak: the drum, the ice box, the grinder, the cold pale batter */}
       <group position={U_CART}>
         <Made id="bakso-gerobak-u" parts={GEROBAK_PARTS} mat={gerobakMat("#2f6fd8")} scale={[-1, 1, 1]} />
@@ -265,15 +341,31 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
         <Made id="bakso-rope" parts={ROPE_PARTS} mat={{ rope: { color: "#3a3a3a", rough: 0.6 } }} stands={false} />
         {FLAG_COLS.map((c, k) => <Sway key={k} t={t} amp={6} period={2.4 + 0.3 * k} phase={k} axis="x"><Made id={`bakso-flags${k}`} parts={BUNTING(k)} mat={{ flags: { color: c, rough: 0.6 } }} stands={false} /></Sway>)}
       </group>
-      <House p={[0, 0, -9]} size={[13, 4.6, 6]} wall="#dfe7ef" roof="#b8452f" />
-      <House p={[-10.5, 0, -7]} size={[7, 3.3, 5]} wall="#ffe0a8" roof="#d8553a" />
-      <House p={[10.5, 0, -7]} size={[7, 3.4, 5]} wall="#d4ecd9" roof="#c94a32" />
-      <House p={[-14.5, 0, 1]} size={[6, 3.2, 7]} wall="#f6d0d8" roof="#b8452f" rot={Math.PI / 2} />
-      <House p={[14.5, 0, 1]} size={[6, 3.3, 7]} wall="#fbe0b0" roof="#e0613a" rot={-Math.PI / 2} />
-      <House p={[-6, 0, 12.5]} size={[8, 3.2, 5]} wall="#cfe8f2" roof="#c94a32" rot={Math.PI} />
-      <House p={[5, 0, 12.5]} size={[8, 3.4, 5]} wall="#fff1c4" roof="#d8553a" rot={Math.PI} />
+      <House p={[0, 0, -9]} size={[13, 4.6, 6]} wall="#dfe7ef" roof="#b8452f" tile={0.45} windows={5} pitch={0.22} />
+      <House p={[-10.5, 0, -7]} size={[7, 3.3, 5]} wall="#ffe0a8" roof="#d8553a" tile={0.45} windows={3} />
+      <House p={[10.5, 0, -7]} size={[7, 3.4, 5]} wall="#d4ecd9" roof="#c94a32" tile={0.45} windows={3} />
+      <House p={[-14.5, 0, 1]} size={[6, 3.2, 7]} wall="#f6d0d8" roof="#b8452f" rot={Math.PI / 2} tile={0.45} windows={2} />
+      <House p={[14.5, 0, 1]} size={[6, 3.3, 7]} wall="#fbe0b0" roof="#e0613a" rot={-Math.PI / 2} tile={0.45} windows={2} />
+      <House p={[-6, 0, 21]} size={[8, 3.2, 5]} wall="#cfe8f2" roof="#c94a32" rot={Math.PI} tile={0.45} windows={3} />
+      <House p={[5, 0, 21]} size={[8, 3.4, 5]} wall="#fff1c4" roof="#d8553a" rot={Math.PI} tile={0.45} windows={3} />
+      {/* the second row of the town behind the factory, and a far row on the skyline */}
+      <House p={[-15, 0, -16.5]} size={[8, 6.2, 5]} wall="#fde2c4" roof="#c94a32" tile={0.45} windows={3} />
+      <House p={[4.5, 0, -17]} size={[8, 6.6, 5]} wall="#e4ecf8" roof="#b8452f" tile={0.45} windows={3} />
+      <House p={[14.5, 0, -16.5]} size={[7, 5.4, 5]} wall="#f6d0d8" roof="#d8553a" tile={0.45} windows={3} />
+      <House p={[-5, 0, -16.5]} size={[6, 4.2, 5]} wall="#d4ecd9" roof="#e0613a" tile={0.45} windows={2} />
+      <House p={[-24, 0, -12]} size={[7, 5.0, 5]} wall="#fff1c4" roof="#c94a32" tile={0.45} windows={3} />
+      <House p={[24, 0, -12]} size={[7, 5.6, 5]} wall="#cfe8f2" roof="#d8553a" tile={0.45} windows={3} />
+      <House p={[-40.0, 0, -33.0]} size={[7, 4.0, 6]} wall="#fde2c4" roof="#c94a32" tile={0.45} windows={3} door={false} />
+      <House p={[-28.5, 0, -29.6]} size={[8, 6.5, 6]} wall="#e4ecf8" roof="#b8452f" tile={0.45} windows={3} door={false} />
+      <House p={[-22.0, 0, -27.1]} size={[9, 9.0, 6]} wall="#f6d0d8" roof="#d8553a" tile={0.45} windows={3} door={false} />
+      <House p={[-8.8, 0, -31.1]} size={[7, 4.0, 6]} wall="#d4ecd9" roof="#c94a32" tile={0.45} windows={3} door={false} />
+      <House p={[0.4, 0, -32.6]} size={[8, 6.5, 6]} wall="#fff1c4" roof="#b8452f" tile={0.45} windows={3} door={false} />
+      <House p={[8.2, 0, -28.2]} size={[9, 9.0, 6]} wall="#fde2c4" roof="#d8553a" tile={0.45} windows={3} door={false} />
+      <House p={[21.9, 0, -27.9]} size={[7, 4.0, 6]} wall="#e4ecf8" roof="#c94a32" tile={0.45} windows={3} door={false} />
+      <House p={[29.2, 0, -32.4]} size={[8, 6.5, 6]} wall="#f6d0d8" roof="#b8452f" tile={0.45} windows={3} door={false} />
+      <House p={[39.1, 0, -31.5]} size={[9, 9.0, 6]} wall="#d4ecd9" roof="#d8553a" tile={0.45} windows={3} door={false} />
       {/* the parked motorbikes, the chickens */}
-      {BIKES.map(([x, z, yaw], i) => <Made key={i} id={`bakso-bike${i}`} parts={BIKE_PARTS} mat={bikeMat(BIKE_COLS[i])} pos={[x, 0, z]} rot={[0, yaw, 0]} />)}
+      {BIKES.map(([x, z, yaw], i) => <Made key={i} id={`bakso-bike${i}`} parts={BIKE_PARTS} mat={bikeMat(BIKE_COLS[i % BIKE_COLS.length])} pos={[x, 0, z]} rot={[0, yaw, 0]} />)}
       <Hens t={t} />
       {/* the sunlight on the pavement, the dust in the air */}
       <LightPool p={[-2.2, 0.01, 1.0]} r={1.8} color="#fff1b8" strength={0.16} t={t} stretch={1.6} />

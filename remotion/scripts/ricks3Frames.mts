@@ -3,7 +3,7 @@
 // B134: the middle of every aerial frame shows at least 7 people (3 walking), of every wide frame at least 4.
 // B140: the start, middle and end of every aerial and wide frame, by rays through a 27 x 48 grid of the frame against the houses of the video's .tsx (`<House p={[..]}
 //   size={[..]} />` written with numbers) and the ground: (a) houses nearer than the shot's target cover at most 10 % of the frame; (b) at most 15 % of the frame is bare
-//   ground (ground more than 1.5 m from any house, solid, person, mover or FILLED area: cast.ts `export const FILLED = [{ x: [x0, x1], z: [z0, z1] }]`, beds, stalls, gardens); (c) every aerial shows at least 2 MOVERS (cast.ts `export const MOVERS = [{ id, at: (t) => [x, z] }]`:
+//   ground (ground more than 1.5 m from any house, solid, person, mover (a vehicle: 2 m round its point) or FILLED area: cast.ts `export const FILLED = [{ x: [x0, x1], z: [z0, z1] }]`, beds, stalls, gardens); (c) every aerial shows at least 2 MOVERS (cast.ts `export const MOVERS = [{ id, at: (t) => [x, z] }]`:
 //   a motorbike, a cart, a bicycle passing) moving in frame; (d) every House sets `tile` and has a window every 3 m of front (windows >= w / 3).
 // The videos made before B133/B134 (B140) are skipped (ian: "jangan perbaiki yang sudah ada"); --all checks them too (the test uses it).
 import { registerHooks } from "node:module";
@@ -15,8 +15,8 @@ registerHooks({ load: (url, ctx, next) => next(url, url.endsWith(".json") ? { ..
 
 export const BEFORE_B133 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-berondong-yang-memangg", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu",
   "petani-cabai-yang-menabur-abu", "telur-baru-dibeli-kok-malah-di", "tukang-bambu-yang-merendam-bam", "tukang-cor-yang-menyiram-lanta", "tukang-tahu-yang-menuang-air-a"];
-export const BEFORE_B140 = [...BEFORE_B133, "bu-yanti-selalu-menjemur-kasur", "penjual-bakso-yang-mencampur-e"];
-export const FORE_MAX = 0.1, BARE_MAX = 0.15, BARE_R = 1.5, AERIAL_MOVERS = 2, WINDOW_EVERY = 3;
+export const BEFORE_B140 = [...BEFORE_B133, "bu-yanti-selalu-menjemur-kasur"];
+export const MOVER_R = 2, FORE_MAX = 0.1, BARE_MAX = 0.15, BARE_R = 1.5, AERIAL_MOVERS = 2, WINDOW_EVERY = 3;
 export const STEEP_DEG = 60, STEEP_MAX = 0.1, AERIAL_MIN = 7, AERIAL_WALK = 3, WIDE_MIN = 3;
 
 export async function frameProblems(slug: string): Promise<string[]> {
@@ -98,7 +98,7 @@ async function b140(slug: string, m: Record<string, unknown>, view: (t: number) 
       if (near < lookD - 1.5) { fore++; continue; }
       if (!rc.ray.intersectPlane(ground, hit) || hit.clone().sub(cam.pos).dot(fwd) > near) continue;   // sky, or a house behind the target
       const x = hit.x, z = hit.z, d = Math.min(Infinity, ...houses.map((h) => rectD(x, z, [h.box.min.x, h.box.max.x], [h.box.min.z, h.box.max.z])), ...solids.map((s) => rectD(x, z, s.x, s.z)),
-        ...people.map((a) => Math.hypot(a.x - x, a.z - z)), ...movers.map(([mx, mz]) => Math.hypot(mx - x, mz - z)));
+        ...people.map((a) => Math.hypot(a.x - x, a.z - z)), ...movers.map(([mx, mz]) => Math.max(0, Math.hypot(mx - x, mz - z) - MOVER_R)));
       if (d > BARE_R) bare++;
     }
     const inFrame = ([x, z]: [number, number]) => { const q = new THREE.Vector3(x, 0.5, z), dd = q.clone().sub(cam.pos).dot(fwd), s = q.project(pc); return dd > 0 && Math.abs(s.x) <= 1 && Math.abs(s.y) <= 1; };

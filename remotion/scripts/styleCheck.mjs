@@ -139,8 +139,8 @@ async function b48() {
     } }
   // Props: physical-object words of this video's own source that the recent videos use too (a look-alike counts, B42). Heuristic, so a FLAG: the human line below still stands.
   const KINDS = ["sofa", "couch", "rug", "carpet", "clock", "window", "curtain", "door", "shelf", "plant", "lamp", "vase", "table", "stool", "bench", "cabinet", "calendar", "aquarium", "fish", "radio", "ladder", "kettle", "fridge", "fan", "mirror", "umbrella", "cable", "dispenser", "bulb", "basket", "bed", "pillow", "kitchen", "stove", "pot", "cup", "bottle", "book", "poster", "billboard", "cart", "bicycle", "tree", "cloud", "bird"];
-  // code only: no comments, no sfx.ts or plan.ts, no hyphenated names ("bed-funk", "bird-chirp")
-  const srcOf = (d) => readdirSync(d).filter((f) => /\.tsx?$/.test(f) && !/^(sfx|plan)\.ts$/.test(f)).map((f) => readFileSync(path.join(d, f), "utf8").toLowerCase().replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/.*$/gm, " ").replace(/"[a-z0-9]+(?:-[a-z0-9]+)+"/g, " ")).join("\n");
+  // code only: no comments, no sfx.ts or plan.ts, no hyphenated names ("bed-funk", "bird-chirp"), no House attributes (`windows={n}`, `door={..}`: part of a house, B140 d asks for them)
+  const srcOf = (d) => readdirSync(d).filter((f) => /\.tsx?$/.test(f) && !/^(sfx|plan)\.ts$/.test(f)).map((f) => readFileSync(path.join(d, f), "utf8").toLowerCase().replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/.*$/gm, " ").replace(/"[a-z0-9]+(?:-[a-z0-9]+)+"/g, " ").replace(/\b(?:windows|door)=\{/g, " ")).join("\n");
   const mineS = srcOf(dir);
   const kindHit = KINDS.filter((k) => new RegExp(`\\b${k}s?\\b`).test(mineS)).map((k) => ({ k, v: others.filter((o) => new RegExp(`\\b${k}s?\\b`).test(srcOf(path.join(vroot, o.name)))) })).filter((x) => x.v.length);
   add(kindHit.length ? "FLAG" : "PASS", `B42: prop kinds (word list) ${kindHit.length ? `also in the recent videos: ${kindHit.map((x) => `${x.k} (${x.v.length}: ${x.v.slice(0, 2).map((o) => o.name.slice(0, 12)).join(", ")})`).join("; ")}; drop or replace each, a look-alike counts` : "none is in the recent videos"}`);

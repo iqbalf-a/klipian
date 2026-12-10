@@ -52,7 +52,19 @@ export const HOPPER_Y = CART_TOP + 0.44 * GRIND_S;   // the hopper's mouth over 
 export const MEJA: Pt = [-0.6, 0, 2.0], BOARD: Pt = [0.3, 0, 2.0], POLE: Pt = [0.75, 0, 2.0], MEJA_TOP = 0.72;
 export const BOWLS: Pt = [5.2, 0, -2.85];
 export const FENCE_Z = -3.2;
-export const BIKES: [number, number, number][] = [[-5.2, 4.4, 0.25], [-4.1, 4.6, -0.2], [4.3, 4.5, 0.3], [5.5, 4.3, -0.15]];   // x, z, yaw
+export const BIKES: [number, number, number][] = [[-2.4, 8.0, 0.15], [3.3, 8.0, -0.2], [4.5, 8.05, 0.1], [-9.6, 8.0, 0.2], [-10.8, 8.05, -0.1], [11.4, 8.0, 0.15], [12.6, 8.05, -0.2]];   // x, z, yaw: parked at the far kerb
+/** an angkot waiting for passengers at the far kerb (ngetem), plastic crates of drinks in the warung row's gap */
+export const PARKED: [number, number][] = [[-6.2, 8.0], [8.3, 8.0]], KRAT: [number, number][] = [[-2.9, 9.3], [-1.9, 9.35], [4.3, 9.3]];
+/** B140: the road (z 2.4 .. 7.6) carries traffic both ways; the far pavement (z 8.8 .. 12.8) has a row of warung tents with a gap at x -3.5 .. 5 (the cameras of the wide shots stand there) */
+export const ROAD: [number, number] = [2.4, 8.8], LANE_T = 4.6, LANE_A = 6.4, WARUNG_X = [-12, -9, -6, 7.5, 10.5, 13.5], WARUNG_Z = 9.8;
+const wrap = (v: number) => ((v % 44) + 44) % 44;
+/** B140 c: the movers, 3 m/s (an angkot to +x, the factory's box truck to -x), both in the middle of the frame in the two aerials */
+export const MOVERS: { id: string; at: (t: number) => [number, number] }[] = [
+  { id: "angkot", at: (t) => [-22 + wrap(3 * t + 10.9), LANE_A] },
+  { id: "truk", at: (t) => [22 - wrap(3 * t + 11.9), LANE_T] },
+];
+/** B140 b: the warung tents are the far pavement's filled ground */
+export const FILLED: { x: [number, number]; z: [number, number] }[] = [{ x: [-13.4, -4.6], z: [8.9, 10.7] }, { x: [6.1, 14.9], z: [8.9, 10.7] }];
 export const U_AT: [number, number] = [-1.85, -0.7], T_AT: [number, number] = [1.85, -0.7];
 export const U_TEST: [number, number] = [-1.15, 1.7], T_TEST: [number, number] = [1.3, 1.75], J_AT: [number, number] = [0.0, -2.9], J_TEST: [number, number] = [0.15, 1.45];
 export const T_ASK: [number, number] = [-0.85, -0.66];
@@ -66,7 +78,7 @@ const box = (id: string, x: number, z: number, hw: number, hd: number): Solid =>
 export const SOLIDS: Solid[] = [
   box("Udin's gerobak", U_CART[0], U_CART[2], 0.75, 0.3), box("Teguh's gerobak", T_CART[0], T_CART[2], 0.75, 0.3),
   box("the folding meja", MEJA[0], MEJA[2], 0.25, 0.2), box("the metre pole", POLE[0], POLE[2], 0.06, 0.06), box("the canteen meja", BOWLS[0], BOWLS[2], 0.4, 0.3),
-  ...BIKES.map(([x, z], i) => box(`motorbike ${i + 1}`, x, z, 0.85, 0.3)),
+  ...BIKES.map(([x, z], i) => box(`motorbike ${i + 1}`, x, z, 0.85, 0.3)), ...PARKED.map(([x, z], i) => box(`parked angkot ${i + 1}`, x, z, 1.9, 0.8)), ...KRAT.map(([x, z], i) => box(`crates ${i + 1}`, x, z, 0.3, 0.22)),
   { id: "the factory fence (left)", x: [-12, -0.9], z: [FENCE_Z - 0.15, FENCE_Z + 0.15] }, { id: "the factory fence (right)", x: [0.9, 12], z: [FENCE_Z - 0.15, FENCE_Z + 0.15] },
 ];
 
@@ -231,9 +243,9 @@ const tracks: Record<string, Beat[]> = {
   kakek: pace([4.4, -1.45], [-6.0, -1.45], 0.6, 0.5, TOTAL, 1.5),
   anak: [
     ...pace(A_AT, [-3.9, 1.9], 0.9, 0.3, T.hari + 1.0, 0.6),
-    { t: T.hari + 1.2, walk: [-2.4, 3.5], dur: 3.5 }, { t: T.hari + 4.8, walk: [-0.7, 3.1], dur: 2.0 }, { t: T.hari + 6.8, attend: BOARD_P, amt: 0.5 },
+    { t: T.hari + 1.2, walk: [-2.4, 3.15], dur: 3.5 }, { t: T.hari + 4.8, walk: [-0.7, 3.1], dur: 2.0 }, { t: T.hari + 6.8, attend: BOARD_P, amt: 0.5 },
     { t: BOUNCE + 0.06, hop: 2, dur: 1.0, laugh: true }, { t: CRACK + 0.1, face: "surprise", dur: 1.0 },
-    { t: T.rahasia + 0.4, walk: [-2.4, 3.5], dur: 2.0 }, { t: T.rahasia + 2.5, walk: [-5.4, 1.7], dur: 3.6 }, { t: cutawayAt[0] + 0.5, attend: null },
+    { t: T.rahasia + 0.4, walk: [-2.4, 3.15], dur: 2.0 }, { t: T.rahasia + 2.5, walk: [-5.4, 1.7], dur: 3.6 }, { t: cutawayAt[0] + 0.5, attend: null },
     ...pace(A_AT, [-3.9, 1.9], 0.9, cutawayAt[0] + 6.0, TOTAL, 0.6),
   ],
 };
@@ -272,13 +284,13 @@ const C16 = frame({ pos: V(0, 0, -0.4), h: 1.7 }, "medium", "low", { side: 10 })
 const C16B = frame({ pos: V(0.05, 0, 0.4), h: 1.7 }, "medium", "low", { side: 10 });
 const C17 = frame({ pos: V(0.15, 0, 1.45), h: 1.65 }, "close", "eye", { side: -16 });                                     // ujiannya kejam
 const C18 = frame({ pos: V(0.55, 0, 2.0), h: 1.1 }, "insert", "eye", { w: 1.0, side: 22 });                            // tiap bakso dijatuhkan dari satu meter (a tilt down)
-const C19 = frame({ pos: V(0.2, 0, 1.9), h: 1.6 }, "wide", "eye", { side: 4 });                                                     // bakso Bang Udin memantul (the bounce)
+const C19 = frame({ pos: V(0.2, 0, 1.9), h: 1.6 }, "wide", "high", { side: 4 });                                                     // bakso Bang Udin memantul (the bounce)
 const C20 = frame({ pos: V(1.3, 0, 1.75), h: 1.6 }, "medium", "threeq", { side: -30 });                                  // bakso Mas Teguh?
 const C21 = frame({ pos: V(0.3, 0.03, 2.0), h: 0.2 }, "insert", "high", { w: 0.8, side: 12 });                           // retak, berminyak
 const C22 = frame({ pos: V(0, 0, 0.6), h: 2.0 }, "wide", "high", { side: -20 });                                                    // (under the cut-away)
 const C23 = frame({ pos: V(0.15, 0, 1.45), h: 1.65 }, "medium", "threeq", { side: 26 });                                  // kantin pabrik jatuh ke Bang Udin (a pan)
-const C24 = frame({ pos: V(1.0, 0, -0.2), h: 2.1 }, "wide", "eye", { side: 12 });                                                   // besok paginya, Mas Teguh datang bawa ember kosong (a track)
-const C24B = frame({ pos: V(-0.2, 0, 0.1), h: 2.1 }, "wide", "eye", { side: 12 });
+const C24 = frame({ pos: V(1.0, 0, -0.2), h: 2.1 }, "wide", "high", { side: 12 });                                                   // besok paginya, Mas Teguh datang bawa ember kosong (a track)
+const C24B = frame({ pos: V(-0.2, 0, 0.1), h: 2.1 }, "wide", "high", { side: 12 });
 
 export const shots: Shot[] = [
   // PUSH-IN: a slow push onto Udin throwing ice into his grinder
