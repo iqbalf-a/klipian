@@ -6,7 +6,7 @@
     "Beras Tidak Mengeringkan HP Basah, Ini Kata Uji Coba dan Apple",
     "Kenapa HP Basah Jangan Dimasukkan ke Beras"
   ],
-  "duration": 46,
+  "duration": 36.14,
   "look": "2d",
   "theme": "sky",
   "stage": "island",
@@ -18,11 +18,11 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 5,
+      "dur": 4.88,
       "narration": "HP kecebur, langsung dikubur di beras. Itu justru resep gagal.",
       "text": "Beras tidak mengeringkan HP",
       "scene": {
-        "bg": "room",
+        "bg": "brand",
         "items": [
           {
             "type": "banner",
@@ -31,12 +31,64 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "HP",
+          "a": 0.0,
+          "b": 0.74
+        },
+        {
+          "w": "kecebur,",
+          "a": 0.74,
+          "b": 1.34
+        },
+        {
+          "w": "langsung",
+          "a": 1.62,
+          "b": 1.82
+        },
+        {
+          "w": "dikubur",
+          "a": 1.82,
+          "b": 2.1
+        },
+        {
+          "w": "di",
+          "a": 2.1,
+          "b": 2.2
+        },
+        {
+          "w": "beras,",
+          "a": 2.2,
+          "b": 2.56
+        },
+        {
+          "w": "itu",
+          "a": 2.7,
+          "b": 3.02
+        },
+        {
+          "w": "justru",
+          "a": 3.02,
+          "b": 3.36
+        },
+        {
+          "w": "resep",
+          "a": 3.36,
+          "b": 3.66
+        },
+        {
+          "w": "gagal.",
+          "a": 3.66,
+          "b": 4.32
+        }
+      ]
     },
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 8,
+      "dur": 6.12,
       "narration": "Sebuah toko HP bekas pernah menguji tujuh bahan pengering pada spons basah selama dua puluh empat jam.",
       "text": "7 bahan, 24 jam",
       "scene": {
@@ -45,12 +97,99 @@
       },
       "sfx": "none",
       "kicker": "DIUJI",
-      "headline": "7 bahan, 24 jam"
+      "headline": "7 bahan, 24 jam",
+      "words": [
+        {
+          "w": "Sebuah",
+          "a": 0.0,
+          "b": 0.64
+        },
+        {
+          "w": "toko",
+          "a": 0.64,
+          "b": 0.84
+        },
+        {
+          "w": "HP",
+          "a": 0.84,
+          "b": 1.0
+        },
+        {
+          "w": "bekas",
+          "a": 1.0,
+          "b": 1.44
+        },
+        {
+          "w": "pernah",
+          "a": 1.44,
+          "b": 1.76
+        },
+        {
+          "w": "menguji",
+          "a": 1.76,
+          "b": 2.18
+        },
+        {
+          "w": "tujuh",
+          "a": 2.18,
+          "b": 2.6
+        },
+        {
+          "w": "bahan",
+          "a": 2.6,
+          "b": 2.88
+        },
+        {
+          "w": "pengering",
+          "a": 2.88,
+          "b": 3.26
+        },
+        {
+          "w": "pada",
+          "a": 3.26,
+          "b": 3.46
+        },
+        {
+          "w": "spons",
+          "a": 3.46,
+          "b": 3.72
+        },
+        {
+          "w": "basah",
+          "a": 3.72,
+          "b": 4.22
+        },
+        {
+          "w": "selama",
+          "a": 4.22,
+          "b": 4.82
+        },
+        {
+          "w": "dua",
+          "a": 4.82,
+          "b": 5.06
+        },
+        {
+          "w": "puluh",
+          "a": 5.06,
+          "b": 5.34
+        },
+        {
+          "w": "empat",
+          "a": 5.34,
+          "b": 5.46
+        },
+        {
+          "w": "jam.",
+          "a": 5.46,
+          "b": 5.66
+        }
+      ]
     },
     {
       "id": "hasil",
       "kind": "normal",
-      "dur": 8,
+      "dur": 7.0,
       "narration": "Hasilnya, beras mentah paling sedikit menyerap air. Spons yang dibiarkan di udara terbuka malah paling kering.",
       "text": "Beras paling lambat menyerap",
       "scene": {
@@ -59,12 +198,94 @@
       },
       "sfx": "none",
       "kicker": "HASILNYA",
-      "headline": "Beras paling lambat"
+      "headline": "Beras paling lambat",
+      "words": [
+        {
+          "w": "Hasilnya,",
+          "a": 0.0,
+          "b": 0.6
+        },
+        {
+          "w": "beras",
+          "a": 1.02,
+          "b": 1.28
+        },
+        {
+          "w": "mentah",
+          "a": 1.28,
+          "b": 1.64
+        },
+        {
+          "w": "paling",
+          "a": 1.64,
+          "b": 2.02
+        },
+        {
+          "w": "sedikit",
+          "a": 2.02,
+          "b": 2.5
+        },
+        {
+          "w": "menyerap",
+          "a": 2.5,
+          "b": 2.82
+        },
+        {
+          "w": "air.",
+          "a": 2.82,
+          "b": 3.1
+        },
+        {
+          "w": "Spons",
+          "a": 3.6,
+          "b": 4.14
+        },
+        {
+          "w": "yang",
+          "a": 4.14,
+          "b": 4.28
+        },
+        {
+          "w": "dibiarkan",
+          "a": 4.28,
+          "b": 4.6
+        },
+        {
+          "w": "di",
+          "a": 4.6,
+          "b": 4.76
+        },
+        {
+          "w": "udara",
+          "a": 4.76,
+          "b": 4.92
+        },
+        {
+          "w": "terbuka",
+          "a": 4.92,
+          "b": 5.36
+        },
+        {
+          "w": "malah",
+          "a": 5.36,
+          "b": 5.8
+        },
+        {
+          "w": "paling",
+          "a": 5.8,
+          "b": 6.02
+        },
+        {
+          "w": "kering.",
+          "a": 6.02,
+          "b": 6.38
+        }
+      ]
     },
     {
       "id": "dalam",
       "kind": "lens",
-      "dur": 8,
+      "dur": 5.62,
       "narration": "Beras tak bisa menarik air dari dalam HP yang rapat, dan air tersisa bikin logam berkarat.",
       "text": "Air terjebak di dalam",
       "scene": {
@@ -73,12 +294,94 @@
       },
       "sfx": "none",
       "kicker": "DI DALAM HP",
-      "headline": "Air terjebak, logam berkarat"
+      "headline": "Air terjebak, logam berkarat",
+      "words": [
+        {
+          "w": "Beras",
+          "a": 0.0,
+          "b": 0.64
+        },
+        {
+          "w": "tak",
+          "a": 0.64,
+          "b": 0.8
+        },
+        {
+          "w": "bisa",
+          "a": 0.8,
+          "b": 0.98
+        },
+        {
+          "w": "menarik",
+          "a": 0.98,
+          "b": 1.3
+        },
+        {
+          "w": "air",
+          "a": 1.3,
+          "b": 1.54
+        },
+        {
+          "w": "dari",
+          "a": 1.54,
+          "b": 1.72
+        },
+        {
+          "w": "dalam",
+          "a": 1.72,
+          "b": 1.94
+        },
+        {
+          "w": "HP",
+          "a": 1.94,
+          "b": 2.2
+        },
+        {
+          "w": "yang",
+          "a": 2.2,
+          "b": 2.34
+        },
+        {
+          "w": "rapat,",
+          "a": 2.34,
+          "b": 2.86
+        },
+        {
+          "w": "dan",
+          "a": 2.98,
+          "b": 3.22
+        },
+        {
+          "w": "air",
+          "a": 3.22,
+          "b": 3.46
+        },
+        {
+          "w": "tersisa",
+          "a": 3.46,
+          "b": 4.0
+        },
+        {
+          "w": "bikin",
+          "a": 4.0,
+          "b": 4.34
+        },
+        {
+          "w": "logam",
+          "a": 4.34,
+          "b": 4.58
+        },
+        {
+          "w": "berkarat.",
+          "a": 4.58,
+          "b": 5.12
+        }
+      ]
     },
     {
       "id": "apple",
       "kind": "result",
-      "dur": 6,
+      "dur": 5.38,
       "narration": "Apple sendiri menulis: jangan masukkan iPhone ke beras, butiran kecilnya bisa merusak.",
       "text": "MITOS: beras keringkan HP",
       "scene": {
@@ -87,12 +390,74 @@
       },
       "sfx": "none",
       "kicker": "KATA APPLE",
-      "headline": "Jangan pakai beras"
+      "headline": "Jangan pakai beras",
+      "words": [
+        {
+          "w": "Apple",
+          "a": 0.0,
+          "b": 0.42
+        },
+        {
+          "w": "sendiri",
+          "a": 0.42,
+          "b": 0.68
+        },
+        {
+          "w": "menulis,",
+          "a": 0.68,
+          "b": 1.06
+        },
+        {
+          "w": "jangan",
+          "a": 1.38,
+          "b": 1.68
+        },
+        {
+          "w": "masukkan",
+          "a": 1.68,
+          "b": 2.14
+        },
+        {
+          "w": "iPhone",
+          "a": 2.14,
+          "b": 2.48
+        },
+        {
+          "w": "ke",
+          "a": 2.48,
+          "b": 2.62
+        },
+        {
+          "w": "beras,",
+          "a": 2.62,
+          "b": 2.94
+        },
+        {
+          "w": "butiran",
+          "a": 3.28,
+          "b": 3.56
+        },
+        {
+          "w": "kecilnya",
+          "a": 3.56,
+          "b": 4.06
+        },
+        {
+          "w": "bisa",
+          "a": 4.06,
+          "b": 4.32
+        },
+        {
+          "w": "merusak.",
+          "a": 4.32,
+          "b": 4.74
+        }
+      ]
     },
     {
       "id": "tips",
       "kind": "tips",
-      "dur": 10,
+      "dur": 6.44,
       "narration": "Cabut kabelnya, ketuk pelan dengan lubang cas menghadap bawah, lalu taruh di tempat kering berangin. Tunggu tiga puluh menit sebelum dicas.",
       "text": "Angin-anginkan, tunggu 30 menit",
       "scene": {
@@ -101,12 +466,119 @@
       },
       "sfx": "none",
       "kicker": "YANG BENAR",
-      "headline": "Angin-anginkan 30 menit"
+      "headline": "Angin-anginkan 30 menit",
+      "words": [
+        {
+          "w": "Cabut",
+          "a": 0.0,
+          "b": 0.4
+        },
+        {
+          "w": "kabelnya,",
+          "a": 0.4,
+          "b": 0.9
+        },
+        {
+          "w": "ketuk",
+          "a": 1.14,
+          "b": 1.38
+        },
+        {
+          "w": "pelan",
+          "a": 1.38,
+          "b": 1.64
+        },
+        {
+          "w": "dengan",
+          "a": 1.64,
+          "b": 1.74
+        },
+        {
+          "w": "lubang",
+          "a": 1.74,
+          "b": 2.04
+        },
+        {
+          "w": "cas",
+          "a": 2.04,
+          "b": 2.2
+        },
+        {
+          "w": "menghadap",
+          "a": 2.2,
+          "b": 2.56
+        },
+        {
+          "w": "bawah,",
+          "a": 2.56,
+          "b": 2.96
+        },
+        {
+          "w": "lalu",
+          "a": 3.04,
+          "b": 3.38
+        },
+        {
+          "w": "taruh",
+          "a": 3.38,
+          "b": 3.62
+        },
+        {
+          "w": "di",
+          "a": 3.62,
+          "b": 3.7
+        },
+        {
+          "w": "tempat",
+          "a": 3.7,
+          "b": 3.94
+        },
+        {
+          "w": "kering",
+          "a": 3.94,
+          "b": 4.14
+        },
+        {
+          "w": "berangin.",
+          "a": 4.14,
+          "b": 4.56
+        },
+        {
+          "w": "Tunggu",
+          "a": 4.78,
+          "b": 5.24
+        },
+        {
+          "w": "tiga",
+          "a": 5.24,
+          "b": 5.44
+        },
+        {
+          "w": "puluh",
+          "a": 5.44,
+          "b": 5.6
+        },
+        {
+          "w": "menit",
+          "a": 5.6,
+          "b": 5.82
+        },
+        {
+          "w": "sebelum",
+          "a": 5.82,
+          "b": 6.24
+        },
+        {
+          "w": "dicas.",
+          "a": 6.24,
+          "b": 6.44
+        }
+      ]
     },
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
