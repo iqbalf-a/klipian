@@ -1,0 +1,187 @@
+{
+  "bible": 1,
+  "question": "Petani semangka yang membuang buah mudanya",
+  "titles": [
+    "Petani Semangka yang Membuang Buah Mudanya",
+    "Buah Semangka Dibuang, Tetangga Kebun Ketawa",
+    "Satu Buah per Batang yang Menang Lomba"
+  ],
+  "duration": 57.08,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.74,
+      "narration": "Pak Wiryo membuang buah semangka mudanya.",
+      "text": "Buah semangka dibuang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Buah semangka dibuang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 10.5,
+      "narration": "Kebun sebelah punya Bang Feri, semua buahnya dibiarkan. Taruhannya: lomba semangka terberat sekampung, hadiahnya seekor kambing.",
+      "text": "Rebutan seekor kambing",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan seekor kambing",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ragu",
+      "kind": "normal",
+      "dur": 7.28,
+      "narration": "Bang Feri ngakak. \"Buahnya kok dibuang, Pak?\" Pak Wiryo diam, tiap batang cuma disisakan satu buah.",
+      "text": "Buahnya kok dibuang?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Buahnya kok dibuang?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "naik",
+      "kind": "normal",
+      "dur": 8.38,
+      "narration": "Batang Bang Feri penuh, tujuh buah kecil berderet. \"Tujuh lawan satu, Pak!\" Tapi buah tunggal Pak Wiryo membengkak tiap pagi.",
+      "text": "Tujuh lawan satu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tujuh lawan satu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 9.2,
+      "narration": "Hari lomba, timbangan dipasang di balai desa. Semangka Bang Feri: tiga kilo. Semangka Pak Wiryo: enam kilo.",
+      "text": "Tiga kilo lawan enam",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga kilo lawan enam",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 10.5,
+      "narration": "Rahasianya di daun. Daun membuat makanan untuk buah. Tujuh buah berebut jatah yang sama, semuanya kecil. Satu buah menerima semuanya, jadi raksasa.",
+      "text": "Satu buah, semua jatah daun",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu buah, semua jatah daun",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 6.78,
+      "narration": "Kambingnya dibawa pulang Pak Wiryo. Besoknya, Bang Feri jongkok di kebunnya. \"Pak, buang yang mana dulu?\"",
+      "text": "Feri ikut membuang buah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Feri ikut membuang buah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Penjarangan buah semangka (menyisakan satu atau dua buah per tanaman) menghasilkan bobot segar per buah yang nyata lebih tinggi daripada tanaman yang buahnya tidak dijarangkan: rata-rata 3,70 kg (sisa 1 buah) dan 4,05 kg (sisa 2 buah) lawan 2,67 kg (kontrol).",
+      "beats": [
+        "uji",
+        "hook",
+        "ragu"
+      ],
+      "sources": [
+        "https://ejournal2.undip.ac.id/index.php/joac/article/download/2475/pdf"
+      ]
+    },
+    {
+      "text": "Bobot satuan buah naik karena fotosintat yang dihasilkan daun terkonsentrasi ke buah yang tidak terlalu banyak; buah yang banyak saling bersaing memperebutkan fotosintat.",
+      "beats": [
+        "rahasia",
+        "naik"
+      ],
+      "sources": [
+        "https://ejournal2.undip.ac.id/index.php/joac/article/download/2475/pdf"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Petani semangka yang membuang buah mudanya, dan tetangga kebun yang yakin tujuh buah pasti menang lawan satu. Ceritanya karangan, ilmunya nyata: daun membuat makanan (fotosintat) untuk buah, dan buah yang banyak saling berebut. Penelitian penjarangan semangka di Undip: buah yang dijarangkan rata-rata 3,7 kg, yang dibiarkan semua 2,7 kg.",
+    "hashtags": [
+      "#semangka",
+      "#berkebun",
+      "#faktaseru",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Buah semangka *dibuang*?",
+  "needs": [],
+  "look": "ricks",
+  "captions": true
+}

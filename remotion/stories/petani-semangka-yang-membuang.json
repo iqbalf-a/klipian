@@ -7,12 +7,12 @@
   "Buah Semangka Dibuang, Tetangga Kebun Ketawa",
   "Satu Buah per Batang yang Menang Lomba"
  ],
- "duration": 54.7,
+ "duration": 57.08,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 3.0,
+   "dur": 3.74,
    "narration": "Pak Wiryo membuang buah semangka mudanya.",
    "text": "Buah semangka dibuang",
    "scene": {
@@ -30,7 +30,7 @@
   {
    "id": "setup",
    "kind": "normal",
-   "dur": 8.0,
+   "dur": 10.5,
    "narration": "Kebun sebelah punya Bang Feri, semua buahnya dibiarkan. Taruhannya: lomba semangka terberat sekampung, hadiahnya seekor kambing.",
    "text": "Rebutan seekor kambing",
    "scene": {
@@ -48,7 +48,7 @@
   {
    "id": "ragu",
    "kind": "normal",
-   "dur": 8.0,
+   "dur": 7.28,
    "narration": "Bang Feri ngakak. \"Buahnya kok dibuang, Pak?\" Pak Wiryo diam, tiap batang cuma disisakan satu buah.",
    "text": "Buahnya kok dibuang?",
    "scene": {
@@ -66,7 +66,7 @@
   {
    "id": "naik",
    "kind": "normal",
-   "dur": 9.5,
+   "dur": 8.38,
    "narration": "Batang Bang Feri penuh, tujuh buah kecil berderet. \"Tujuh lawan satu, Pak!\" Tapi buah tunggal Pak Wiryo membengkak tiap pagi.",
    "text": "Tujuh lawan satu",
    "scene": {
@@ -84,7 +84,7 @@
   {
    "id": "uji",
    "kind": "normal",
-   "dur": 8.0,
+   "dur": 9.2,
    "narration": "Hari lomba, timbangan dipasang di balai desa. Semangka Bang Feri: tiga kilo. Semangka Pak Wiryo: enam kilo.",
    "text": "Tiga kilo lawan enam",
    "scene": {
@@ -102,7 +102,7 @@
   {
    "id": "rahasia",
    "kind": "result",
-   "dur": 10.0,
+   "dur": 10.5,
    "narration": "Rahasianya di daun. Daun membuat makanan untuk buah. Tujuh buah berebut jatah yang sama, semuanya kecil. Satu buah menerima semuanya, jadi raksasa.",
    "text": "Satu buah, semua jatah daun",
    "scene": {
@@ -120,7 +120,7 @@
   {
    "id": "balik",
    "kind": "normal",
-   "dur": 7.5,
+   "dur": 6.78,
    "narration": "Kambingnya dibawa pulang Pak Wiryo. Besoknya, Bang Feri jongkok di kebunnya. \"Pak, buang yang mana dulu?\"",
    "text": "Feri ikut membuang buah",
    "scene": {
