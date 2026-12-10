@@ -1,0 +1,172 @@
+{
+  "bible": 1,
+  "question": "Apakah mencabut satu uban membuat tujuh uban baru tumbuh?",
+  "titles": [
+    "Cabut Satu Uban Tumbuh Tujuh? Ternyata Cuma Mitos",
+    "Uban Dicabut Tidak Bertambah, Ini Penjelasan Folikel Rambut",
+    "Kenapa Uban Terasa Makin Banyak Padahal Bukan Karena Dicabut"
+  ],
+  "duration": 45.7,
+  "look": "2d",
+  "theme": "mint",
+  "stage": "round",
+  "captions": true,
+  "music": {
+    "track": "bed-sparkle"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.0,
+      "narration": "Cabut satu uban, tumbuh tujuh. Itu cuma mitos.",
+      "text": "Cabut 1 uban, tumbuh 7? Mitos",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Cabut 1 uban, tumbuh 7? Mitos",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "folikel",
+      "kind": "normal",
+      "dur": 8.0,
+      "narration": "Tiap helai rambut tumbuh dari satu folikel, kantong kecil di kulit kepala. Satu folikel, satu helai.",
+      "text": "1 folikel, 1 helai",
+      "kicker": "AKAR RAMBUT",
+      "headline": "1 folikel, 1 helai",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pigmen",
+      "kind": "lens",
+      "dur": 7.5,
+      "narration": "Di dalam folikel ada sel pigmen. Begitu sel itu berhenti membuat melanin, rambutnya tumbuh putih.",
+      "text": "Melanin berhenti, rambut putih",
+      "kicker": "DI DALAM FOLIKEL",
+      "headline": "Melanin berhenti, rambut putih",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "umur",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Seiring umur, makin banyak folikel ikut berhenti membuat pigmen. Itu sebabnya uban terasa terus bertambah.",
+      "text": "Umur menambah uban",
+      "kicker": "SEIRING UMUR",
+      "headline": "Makin banyak folikel berhenti",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 8.0,
+      "narration": "Mencabut satu helai tidak mengusik folikel di sebelahnya. Yang tumbuh lagi cuma satu, dan tetap putih.",
+      "text": "MITOS: tumbuh tujuh",
+      "kicker": "MITOS",
+      "headline": "Tumbuh lagi cuma satu",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tips",
+      "kind": "tips",
+      "dur": 10.0,
+      "narration": "Tapi jangan keseringan: folikel yang sering dicabut bisa rusak, rambutnya menipis atau tak tumbuh lagi. Jadi cabut satu uban, tumbuhnya satu.",
+      "text": "Jangan keseringan dicabut",
+      "kicker": "TAPI INGAT",
+      "headline": "Jangan keseringan dicabut",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Satu folikel rambut hanya bisa menumbuhkan satu helai rambut.",
+      "beats": ["folikel", "hasil"],
+      "sources": [
+        "https://uamshealth.com/medical-myths/does-pulling-one-gray-hair-cause-more-to-grow-in-its-place/"
+      ]
+    },
+    {
+      "text": "Mencabut satu uban tidak memengaruhi folikel di sekitarnya dan tidak membuat uban lain tumbuh.",
+      "beats": ["hook", "hasil"],
+      "sources": [
+        "https://uamshealth.com/medical-myths/does-pulling-one-gray-hair-cause-more-to-grow-in-its-place/",
+        "https://sites.utexas.edu/think-twice/2022/11/19/does-plucking-gray-hairs-cause-more-to-grow-in-its-place/"
+      ]
+    },
+    {
+      "text": "Rambut yang tumbuh lagi dari folikel uban yang dicabut juga berwarna putih.",
+      "beats": ["hasil"],
+      "sources": [
+        "https://uamshealth.com/medical-myths/does-pulling-one-gray-hair-cause-more-to-grow-in-its-place/"
+      ]
+    },
+    {
+      "text": "Rambut beruban karena sel pigmen (melanosit) di folikel membuat lebih sedikit atau berhenti membuat melanin.",
+      "beats": ["pigmen"],
+      "sources": [
+        "https://my.clevelandclinic.org/health/diseases/gray-hair",
+        "https://sites.utexas.edu/think-twice/2022/11/19/does-plucking-gray-hairs-cause-more-to-grow-in-its-place/"
+      ]
+    },
+    {
+      "text": "Seiring bertambahnya umur, makin banyak folikel yang membuat lebih sedikit melanin, sehingga uban bertambah.",
+      "beats": ["umur"],
+      "sources": [
+        "https://my.clevelandclinic.org/health/diseases/gray-hair"
+      ]
+    },
+    {
+      "text": "Mencabut berulang kali bisa merusak folikel, sehingga rambutnya tumbuh lebih tipis atau tidak tumbuh lagi.",
+      "beats": ["tips"],
+      "sources": [
+        "https://sites.utexas.edu/think-twice/2022/11/19/does-plucking-gray-hairs-cause-more-to-grow-in-its-place/",
+        "https://uamshealth.com/medical-myths/does-pulling-one-gray-hair-cause-more-to-grow-in-its-place/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Cabut satu uban, tumbuh tujuh? Mitos. Satu folikel hanya menumbuhkan satu helai, dan mencabutnya tidak mengusik folikel di sebelahnya. Yang tumbuh lagi tetap satu helai putih, karena sel pigmennya sudah berhenti membuat melanin. Uban bertambah karena umur, bukan karena dicabut. Tapi jangan keseringan: folikel yang sering dicabut bisa rusak. Sumber: UAMS Health, UT Austin Think Twice, Cleveland Clinic.",
+    "hashtags": ["#uban", "#rambut", "#mitos", "#faktaseru", "#shorts"]
+  },
+  "thumb": "Cabut 1 uban, *tumbuh 7*?",
+  "needs": []
+}
