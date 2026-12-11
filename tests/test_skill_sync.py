@@ -63,6 +63,13 @@ class SkillSync(unittest.TestCase):
             self.assertNotIn("voice kit", text.replace("There is no voice kit to export from klipian.", "").lower(), name)      # rule B88 itself says so, in DESIGN.md
         self.assertIn("attach", self.claude["klipian-create/references/2d/brief.md"].lower())
 
+    def test_iso_and_25d_are_one_look(self):
+        # B145: `-create iso` and `-create 2.5d` both force the iso look, in CLAUDE.md as in every skill
+        self.assertIn("`-create [iso|2.5d|2d|teks|ricks] ", (REPO / "CLAUDE.md").read_text(encoding="utf-8"))
+        for text in (self.repo, self.claude["klipian-create/SKILL.md"]):
+            self.assertIn("| `iso` (or `2.5d`) /", text)
+        self.assertEqual(motion_brief.LOOK_TOKEN["iso"], "2.5d")
+
     def test_no_sting_by_default_everywhere(self):
         # B132: no sting unless the -create message gives sting="<the words>", every look and every skill
         for text in (self.claude["klipian-create/references/ricks/brief.md"], self.gemini["knowledge-ricks.md"],

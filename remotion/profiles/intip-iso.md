@@ -6,7 +6,7 @@ Where findings go (ian 2026-12-12): a finding about the drawing or the iso look 
 
 ## Look
 
-The channel's look is iso (2.5D isometric). Since the profile is never read, **every `-create` for this channel names it**: `-create 2.5d "<topic>"`. A `-create` with no look is 2d (B138 a) and is not an intip Iso video.
+The channel's look is iso (2.5D isometric). Since the profile is never read, **every `-create` for this channel names it**: `-create iso "<topic>"` or `-create 2.5d "<topic>"` (the same look, DESIGN.md B145). A `-create` with no look is 2d (B138 a) and is not an intip Iso video.
 
 ## Niche (ian 2026-12-12, a trial: judge after the first 5 videos)
 
