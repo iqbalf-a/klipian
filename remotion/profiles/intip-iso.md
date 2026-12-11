@@ -21,7 +21,22 @@ Why: iso is strongest at showing a whole place or system from above: cutaways, a
 
 1. **Macet tanpa sebab di tol**: why a toll road jams with no accident ahead and then suddenly flows again (the phantom jam: one driver brakes and the wave runs backwards through the queue).
 2. **Perjalanan paket COD**: a cash-on-delivery parcel from the warehouse to the door, and the money's way back.
+   Made first, as "from the shop to the door" (ian 2026-12-12, after Studio's draft): story `perjalanan-paket-dari-toko-sam` (iso, 50 s, stage 1 on main d74dc17, waiting for the voice). The hook is the last mile as the costliest part (up to 53 % of the shipping cost); the COD money route is left for a later video.
+
+## Length and pacing (YouTube Studio's suggestion, saved by ian 2026-12-12; a trial, not yet this channel's numbers)
+
+Shorts first. A long video (3 to 5 min: hook and promise in 15 s, the whole model by 45 s, 3 to 4 chapters each opened by a clear camera move or a peeled layer, a 30 s summary ending on a question for the comments) is kept for later.
+
+3. **Length:** plan 50 s (`-create iso 50 "<topic>"`), within 45 to 55 s.
+4. **0 to 3 s, the hook:** no intro, greeting or logo. The first frame is the iso object already moving or cut open, with one surprising fact or one question in a single sentence.
+5. **3 to 15 s:** the problem or the everyday situation, shown.
+6. **15 to 45 s:** the explanation in 2 or 3 short points, with a visible change (a part appears, a colour changes, a zoom) every 3 to 5 s (as DESIGN.md B25).
+7. **45 to 55 s:** the most interesting conclusion last, its sentence leading back into the first sentence so the loop replays smoothly (the loop-back ending, B12).
+8. **No still screen:** while a longer point is said, the camera drifts (pan or zoom) or something small lives (a lamp blinks, a person walks).
+9. **Layout and text** (Studio, 2026-12-12): the main iso object sits in the middle third; nothing important at the very bottom (title and description) or the right edge (Like and Comment buttons), as DESIGN.md B24 `SAFE` already keeps. Screen text 2 to 4 words at a time, big and high contrast.
+10. **One highlight per point:** each of the 2 or 3 points gets a highlight colour or an arrow on the part being said, so the eye goes there first. In a journey topic, the viewer's own thing (their parcel) keeps one colour from start to end among the grey others (focus + context).
+11. Studio also advised saving modular assets (trees, cars, people, building boxes) to reuse in later videos. That conflicts with DESIGN.md B42/B48 (nothing from the last 10 videos), so it is not a rule here: B42/B48 win.
 
 ## Not decided yet
 
-Hook shape, length (DESIGN.md B74's default 40 s holds until then), title pattern and the YouTube Studio targets. They are added here from this channel's own numbers, after the first 5 videos, in the same way as `klipian-intip.md` and `sebatang-cerita.md`.
+The title pattern and the YouTube Studio targets. They are added here from this channel's own numbers after the first 5 videos, in the same way as in `klipian-intip.md` and `sebatang-cerita.md`. Rules 3 to 8 are judged then too.
