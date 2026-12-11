@@ -10,11 +10,9 @@ Where findings go (ian 2026-12-12):
 
 The channel's look is **blocky** (DESIGN.md §14). The kit is `src/blocky/`, and the worked examples are `BlockyTown` and `BlockyGorengan`.
 
-`-create blocky` is **not wired yet**. That work was paused 2026-12-09, so a Blok Town video cannot be made by `-create` until it is. What is already decided for it:
-- per-word captions like ricks (ian 2026-12-09);
-- voice first, as in every look (B88).
+`-create blocky` is wired (B146, 2026-12-12). How the video is built is DESIGN.md §14 g: voice first, the hook lines and one-word captions, sounds from the catalogue.
 
-Once it is wired, every `-create` for this channel names the look. A `-create` with no look is 2d (B138 a).
+Every `-create` for this channel names the look: `-create blocky 30 "<topic>"`. A `-create` with no look is 2d (B138 a).
 
 ## Niche (ian 2026-12-12, a trial: judge after the first 5 videos)
 
@@ -43,7 +41,7 @@ Once it is wired, every `-create` for this channel names the look. A `-create` w
 
    Studio offered four other weak powers that were not picked: a rubber duck, turning things into white bread, a plastic spoon, a loud clap.
 
-   Not made yet: it waits for `-create blocky`.
+   Not made yet. Its command: `-create blocky 30 "<topic>"`.
 
 ## Not decided yet
 
