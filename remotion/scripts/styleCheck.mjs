@@ -330,6 +330,7 @@ if (look === "iso" && /const (Door|Lid|Drawer|Pintu|Tutup)\b/.test(sources) && !
   add("FLAG", "B106: a door, lid or drawer is drawn without IsoTurned / IsoCavity: a door is a slab with a thickness and an opened thing shows a cavity with depth");
 if (look === "iso" && !/^selftest/.test(slug)) add(/isoOrder\(/.test(sources) ? "PASS" : "FLAG", "B106 g: the objects of each place are drawn through isoOrder(things), never in an order written by hand");
 if (look === "text") add("INFO", "B27.15: look text has no set, so no set.json is needed");
+else if (look === "blocky") add("INFO", "B27.15: look blocky builds its set in three.js in the video's own files (no iso set kind, no set.json); B42 still applies");
 else if (look === "ricks") add("INFO", "B27.15: look ricks builds its set in three.js in the video's own files (no iso set kind, no set.json); B42 still applies");
 else if (!/^selftest/.test(slug)) {
   const mine = declaredKind(slug, SO.owners);
@@ -361,7 +362,7 @@ for (const { f, src } of sourceFiles) {
   const hits = [...new Set(rest.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|\brgba?\(|\bhsla?\(|linearGradient|radialGradient/g) ?? [])];
   if (hits.length) literals.push(`${f} (${hits.join(", ")})`);
 }
-add(literals.length === 0 || story.look === "ricks" ? "PASS" : "FAIL", `${story.look === "ricks" ? "[look ricks: the diorama has its own colours, B46] " : ""}must 3 (a): every colour comes from the tokens (${literals.length ? `literal colours: ${literals.join("; ")}` : `none${exceptions.length ? `, except ${exceptions.length} registered exception(s)` : ""}`})`);
+add(literals.length === 0 || story.look === "ricks" || story.look === "blocky" ? "PASS" : "FAIL", `${story.look === "ricks" ? "[look ricks: the diorama has its own colours, B46] " : story.look === "blocky" ? "[look blocky: the 3D world has its own colours, B146] " : ""}must 3 (a): every colour comes from the tokens (${literals.length ? `literal colours: ${literals.join("; ")}` : `none${exceptions.length ? `, except ${exceptions.length} registered exception(s)` : ""}`})`);
 if (exceptions.length) add("INFO", `registered colour exceptions: ${exceptions.map((e) => `${e.match}: ${e.reason}`).join(" | ")}`);
 
 // B17 (the text style is locked, DESIGN.md section 0b): the fonts are the tokens' (Outfit bold for the text, DM Mono for the labels); a literal font
@@ -380,20 +381,21 @@ const isoCalls = /\b(block|extrudeXZ|extrudeAnyXZ|cylinder|planeXZ|planeYZ)\s*\(
 const isoOk = isoKit.length >= 2 || isoCalls;
 if (look === "2d") add(isoKit.length === 0 && !isoCalls ? "PASS" : "FAIL", `must 3 (e): look "2d" is a flat drawing, no iso projection (${isoKit.length || isoCalls ? `iso helpers used: ${isoKit.join(", ")}${isoCalls ? " iso.ts geometry" : ""}` : "no iso helpers"})`);
 else if (look === "text") add("INFO", 'must 3 (e): look "text": kinetic numbers and words in boxes, no iso geometry needed');
+else if (look === "blocky") add(/from\s+"[^"]*src\/blocky\//.test(sources) && /\bThreeCanvas\b/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "blocky" builds its people and set on the blocky kit (src/blocky/, in a ThreeCanvas, B146)');
 else if (look === "ricks" && isRicks3) add(/ricks3\/Scene/.test(sources) && /\bRicksScene\b/.test(sources) && /\bmakeCast\b/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "ricks" (ricks3) uses the ricks3 kit (RicksScene for the set, the camera and the post pass; makeCast for the cast, B46)');
 else if (look === "ricks") add(/ricks\/kit/.test(sources) && /\bRicksPost\b/.test(sources) && /\bStickHero\b/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "ricks" uses the ricks kit (RicksPost for DOF + bloom + the sharp cast, StickHero for the cast, B46)');
 else add(isoOk ? "PASS" : "FAIL", `must 3 (e): the set and the hero are drawn in the iso kit (${isoOk ? `${isoKit.length} Iso* component(s)${isoCalls ? ", iso.ts geometry" : ""}` : `${isoKit.length} Iso* component(s) and no iso.ts geometry: a flat side view is not the kit; build the asset from src/iso.ts block/extrude/cylinder and reuse src/design components`})`);
 if (look === "ricks" && isRicks3) { const alive = ["LightPool", "Glow", "Dust", "Steam", "Sway"].filter((k) => new RegExp(`<${k}\\b`).test(sources)); add(alive.length >= 3 ? "PASS" : "WARN", `B98 (ricks3 living set, src/ricks3/alive.tsx): at least 3 of LightPool, Glow, Dust, Steam, Sway at fixed world spots (a light pool under every lamp or window, something besides the cast moving in every shot); used: ${alive.join(", ") || "none"}`); }
 
 // must 3 (f): the channel's text format: kicker + headline at the top (TopText), the bottom caption with the spoken word yellow (CaptionLayer), no black top banner box.
-const textMiss = look === "ricks" && isRicks3
-  ? [!/\bCaptions\b/.test(allSrc) && "Captions (ricks3: 1 word at a time, B46)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean)
+const textMiss = (look === "ricks" && isRicks3) || look === "blocky"      // B146 g: blocky shows its words as ricks3 does
+  ? [!/\bCaptions\b/.test(allSrc) && `Captions (${look}: 1 word at a time, ${look === "blocky" ? "B146" : "B46"})`, /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean)
   : look === "ricks"      // B46: the ricks look has its own text: one word at a time (WordCaption) and number pills, no TopText
   ? [!/\bWordCaption\b/.test(allSrc) && "WordCaption (one word at a time, B46)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean)
   : [!/\bTopText\b/.test(allSrc) && "TopText (kicker + headline)", !/\bCaptionLayer\b/.test(allSrc) && "CaptionLayer (bottom caption, spoken word yellow)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean);
 add(textMiss.length === 0 ? "PASS" : "FAIL", `must 3 (f): the channel's text format (${textMiss.length ? `missing or wrong: ${textMiss.join("; ")}` : "TopText + CaptionLayer, no banner box"})`);
 
-add(fontLits.length === 0 || story.look === "ricks" ? "PASS" : "FAIL", `${look === "ricks" ? "[look ricks: its own caption font, B46] " : ""}B17: every font is the locked text style's (${fontLits.length ? `literal font names in ${fontLits.join(", ")}` : "the tokens' fonts, or the registered exceptions only"})`);
+add(fontLits.length === 0 || story.look === "ricks" || story.look === "blocky" ? "PASS" : "FAIL", `${look === "ricks" || look === "blocky" ? `[look ${look}: its own caption font, ${look === "blocky" ? "B146" : "B46"}] ` : ""}B17: every font is the locked text style's (${fontLits.length ? `literal font names in ${fontLits.join(", ")}` : "the tokens' fonts, or the registered exceptions only"})`);
 
 const planSrc = existsSync(planFile) ? readFileSync(planFile, "utf8") : "";
 const planExceptions = [...planSrc.matchAll(/motion-exception:\s*([^\n*]+)/g)].map((m) => m[1].trim());

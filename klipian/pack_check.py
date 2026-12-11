@@ -595,8 +595,8 @@ def check(folder: Path) -> list[str]:
         look = json.loads((folder / "story.json").read_text(encoding="utf-8")).get("look")
     except ValueError:
         look = None
-    for f, s in src.items():                                         # must 3a: every colour is a token (look ricks paints its own diorama colours, B46: no check)
-        hits = sorted(set(COLOUR.findall(s))) if look != "ricks" else []
+    for f, s in src.items():                                         # must 3a: every colour is a token (looks ricks and blocky paint their own 3D colours, B46, B146: no check)
+        hits = sorted(set(COLOUR.findall(s))) if look not in ("ricks", "blocky") else []
         if hits:
             out.append(f"FAIL {f}: literal colour(s) {', '.join(hits[:6])}{' ...' if len(hits) > 6 else ''}: use the tokens of tokens.ts only, imported from the design API")
     toks = set(re.findall(r"^export const ([A-Z][A-Z0-9_]+) =", (HERE / "tokens.ts").read_text(encoding="utf-8"), re.M)) if (HERE / "tokens.ts").exists() else set()
@@ -609,7 +609,12 @@ def check(folder: Path) -> list[str]:
         story = json.loads((folder / "story.json").read_text(encoding="utf-8"))
     except ValueError:
         return out + ["FAIL story.json is not valid JSON"]
-    if story.get("look") != "ricks":                                 # the channel's text format
+    if story.get("look") == "blocky":                                # B146 g: the hook lines and one word at a time, as ricks3
+        if "Captions" not in idx or "<Banner" in idx:
+            out.append("FAIL text format (B146 g): look blocky shows the narration one word at a time with `Captions` (src/ricks3/Captions.tsx), never a <Banner>")
+        if "src/blocky/" not in "\n".join(src.values()):
+            out.append("FAIL look blocky (B146 g): the people and the set are built on the blocky kit (import from ../../src/blocky/)")
+    elif story.get("look") != "ricks":                               # the channel's text format
         for what, bad in (("TopText", "TopText" not in idx), ("CaptionLayer", "CaptionLayer" not in idx), ("a <Banner> box (forbidden)", "<Banner" in idx)):
             if bad:
                 out.append(f"FAIL text format: {what}: the top text is TopText, the bottom caption is CaptionLayer, never a Banner")

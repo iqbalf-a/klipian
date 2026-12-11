@@ -168,12 +168,15 @@ def _options_text(opts: dict) -> str:
 # the lists come from the catalogue (cat), and the examples are real stories that pass the validator.
 LOOK_MARK = "{LOOK}"            # replaced in build_brief by the rules of the look (2d when none is named, B138)
 READ_MARK = "[[READ]]"          # replaced in build_brief by what to read per look (the design files)
-LOOKS = ("iso", "2d", "text", "ricks")
+LOOKS = ("iso", "2d", "text", "ricks", "blocky")
 LOOK_RULES = {
     "iso": "**Look iso (B28):** build a set, not a specimen: read `remotion/DESIGN.md` B27 and the Animation recipe first, then `remotion/DESIGN-iso.md` (the iso kit, depth order, nature kit, 3D objects, cables); open on a wide shot of the set, one scale per set, no overlap, hero in the centre third, then the establishing push to the main shot (hero 60 to 70 % of the width); 2 to 4 kinds of dressing at real scale, cut by the frame; the empty background at most 35 %. Every set and hero is drawn in the kit's 2.5D iso camera (`remotion/src/iso.ts`, VIEW [1,1,1], three tones, light from the top left) and reuses `remotion/src/design/index.ts`; a new asset is an iso kit piece (faces from `iso.ts`), never a flat side-view SVG. Copy from `kenapa-colokan-panas` (IsoWallSocket, IsoRoomWall). **B106: 3 to 4 places** (another room, the object cut in half, the object from behind, where the effect lands), listed in `set.json` as `\"places\": [...]`, each its own iso frame on one strip with a 0.4 to 0.6 s whip between them (pattern: `apa-yang-terjadi-di-dalam-kulk`); the hero in its REAL measures and parts (metres as named constants, nothing thinner than the real thing); a door, lid or drawer is a slab with a thickness on its hinge (`IsoTurned`), and an opened thing is a cavity with depth (`IsoCavity`: back wall, inner side wall, floor, the contents standing inside), never contents painted on a front face; furniture stands side by side with a real gap, boxes never intersect, and every object of a place is drawn through `isoOrder(things)` (each `{ id, a, b, node }` with the box that holds all of it), never in an order written by hand (a counter nearer the viewer drawn before the fridge makes the fridge pass through it); a container (bin, tray, shelf, drawer, pot) is its parts, never one solid box over its contents: floor, far walls, the contents standing ON the floor, near walls, a low or clear lip last, so every held thing shows its upper two thirds; a hinge pin sits on the door's OUTER corner (the hinge side stays flush with the body at every angle, shut edges line up), the parts of one object go through `isoOrder` too, and a state the story ends on (a door shut on \"tutup\") is held to the last frame and is the state of frame 0 (the loop seam), changing on the hook's own word; check both moves on a strip of frames. The style check FAILs a video with no iso geometry.",
     "2d": "**Look 2d (B28):** a flat 2D drawing (front or side view, no iso projection, no `iso.ts` helpers for the hero), palette tokens, two tones per part (base and shade), no outlines except the allow-listed marks, the same light direction. The B27 set rules still apply in 2D (own set, bleed, fill at most 35 %, one scale, no overlap, a camera move per beat). **B75: not one still set with one hero:** at least 3 places (another room, a cross section, another side, a zoom into a lens; a push over the same drawing is not a place), listed in `set.json` as `\"places\": [...]`; every beat draws at least 4 moving things, at least 2 of them not the hero (the cause, something alive in the background, the parts that appear on their word); no beat is only the hero and a caption. The style check FAILs iso helpers used for the hero.",
     "ricks": "**Look ricks (B46, only when the person asks for it; the ricks3 kit is the ricks look):** a bright, lit three.js set built in code with flat 2D people "
              "(the kit `remotion/src/ricks3/`). The whole look is `remotion/DESIGN-ricks.md`: section 13 and \"The ricks rules of the brief\" (its first paragraph is this look's rule in full).",
+    "blocky": "**Look blocky (B146, only when the person asks for it):** a bright three.js world in 3D built in code, blocky R15 people in a cartoon toon finish with an ink "
+              "outline, a low-poly set in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN.md` section 14, and its part g is how a "
+              "`-create` video is built in it (the folder, the text, the sound, the render): read it in full before you write the story and build to it.",
     "text": "**Look text (B28):** no objects: kinetic numbers and words in rounded cards like the caption (a counter that rolls, a number that grows, comparison bars, cards that stack or flip, a timeline). Outfit and DM Mono only (B17), palette tokens, the frame filled by type and boxes (empty at most 35 %), a camera move or a new card about every 3 to 4 s (B25). No set rules.",
 }
 
@@ -184,6 +187,8 @@ def read_text(look: str | None) -> str:
         return " Also read `remotion/DESIGN-iso.md` (the 2.5D iso look: kit, depth order, nature kit, 3D objects, cables) and the kit `remotion/src/components/Iso*.tsx`. Do not read `remotion/DESIGN-ricks.md` (look ricks only) or `remotion/docs/RULE-LOG.md` (history, not needed)."
     if look == "ricks":
         return " Read `remotion/DESIGN.md` and `remotion/DESIGN-ricks.md` in full (the ricks look: its section 13 and the brief's ricks rules), the kit `remotion/src/ricks3/` and its worked examples `remotion/videos/penjual-berondong-yang-memangg/` (camera, acting, words, structure) and `remotion/videos/tukang-cor-yang-menyiram-lanta/` (the set: modelled props and materials made in code, B105, B112; learn HOW its hose gun, crowbar, tap and calendar are modelled, never reuse them, B42/B89); do not read `remotion/DESIGN-iso.md` or `remotion/docs/RULE-LOG.md`."
+    if look == "blocky":
+        return " Read `remotion/DESIGN.md` in full, section 14 (the blocky look) most closely, the kit `remotion/src/blocky/`, its worked examples `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), and `remotion/videos/penjual-berondong-yang-memangg/index.tsx` for its hook lines and `Captions` only; do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
     return " `remotion/DESIGN.md` is all there is to read for this look: do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
 
 
@@ -681,14 +686,17 @@ RICKS_LOOK, RICKS_FEED, RICKS_CHECKS, RICKS_CAST, RICKS_MOVE, RICKS_WALKS, RICKS
 RICKS_POINTER = ("**The ricks rules (DESIGN-ricks.md):** the feed look of frame 0, the checks klipian refuses the zip on (no sting unless asked, the camera, "
                  "the walks), the cast, the acting and the set and text are the last section of `remotion/DESIGN-ricks.md`, \"The ricks rules of the brief\": "
                  "read them before you write the story and build to every check.")
+BLOCKY_POINTER = ("**The blocky rules (DESIGN.md section 14):** the person, the set, the hyperbole, the beat sync, the sound and the camera are "
+                  "section 14 a to f, and part g says how a `-create` video is built in the look (the folder, the hook lines and one-word captions, `sfx.ts` from the "
+                  "catalogue, the render): build to every line of it.")
 RICKS_TEXTS = (RICKS_CHECKS, RICKS_CAST, RICKS_MOVE, RICKS_WALKS, RICKS_FRAMING)         # the one source: motion_pack and motion_skill import this
 
 
 def _rules_for_look(rules: list[str], look: str | None) -> list[str]:
     """The hard rules for a look: ricks (B46) has its own cast, text and set, so the B43, B44, B27.15 set-kind and TopText rules are swapped for its own."""
-    if look != "ricks":
-        return rules
-    return [r for r in rules if not r.startswith(RICKS_DROP)] + [RICKS_POINTER]       # the ricks rules themselves are in DESIGN-ricks.md, read in full
+    if look not in ("ricks", "blocky"):
+        return rules                                                                # blocky (B146) also has its own cast, text and set: the same rules go
+    return [r for r in rules if not r.startswith(RICKS_DROP)] + [RICKS_POINTER if look == "ricks" else BLOCKY_POINTER]       # the ricks rules themselves are in DESIGN-ricks.md, read in full
 
 
 def build_brief(p: dict) -> str:
@@ -878,7 +886,7 @@ def build_fix_message(errors: list[dict], kind: str = "main", options: dict | No
 # the short command (-create) the page offers next to the full brief
 # --------------------------------------------------------------------------
 
-LOOK_TOKEN = {"iso": "2.5d", "2d": "2d", "text": "teks", "ricks": "ricks"}
+LOOK_TOKEN = {"iso": "2.5d", "2d": "2d", "text": "teks", "ricks": "ricks", "blocky": "blocky"}
 
 
 def short_command(p: dict) -> str:

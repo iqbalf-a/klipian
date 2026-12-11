@@ -1330,7 +1330,7 @@ MUSIC_USE = {
 }
 KINDS = {"otomatis": "Template (klipian's template, the fastest)", "khusus": "Custom (a video built by the agent, the best look)"}
 # the look of a Khusus video (B28): the person's choice, 2d when none (B138: the agent never chooses); the story's `look`
-LOOK_CHOICES = {"iso": "2.5D isometric", "2d": "2D", "text": "Text", "ricks": "Ricks (3D diorama + stick cast)"}
+LOOK_CHOICES = {"iso": "2.5D isometric", "2d": "2D", "text": "Text", "ricks": "Ricks (3D diorama + stick cast)", "blocky": "Blocky (3D block people)"}
 # what the video tells (B47, B49): a fact explained, a made-up everyday story carried by one true fact, or a real sourced story with a twist
 STORY_KINDS = {"fakta": "Fact (explain it)", "dongeng": "Story + fact (a made-up story carried by one true fact)",
                "kisah": "True story (a sourced real event with a twist, B49)"}
@@ -1821,7 +1821,7 @@ def _run_render(pid: str, key, ev: threading.Event, to: str | None = None) -> No
         made = Path(done.get("out") or (project_dir(pid) / "out" / work))
         if not made.is_file():
             raise MotionError("render", "The render finished but the video file is missing.")
-        if story.get("look") == "ricks":
+        if story.get("look") in ("ricks", "blocky"):                    # both mix their sfx.ts and bed in the 3D render (B146)
             _set(key, percent=99, stage="sound", eta=None, message="Leveling the sound…")
             shorts_loudness(made)
         to = to or paths.current_profile()

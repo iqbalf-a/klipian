@@ -1,6 +1,6 @@
 """Print the Khusus brief for one topic (the /create skill, locally or in a cloud checkout). With no flag it is the defaults: 40 s, loop, no
 sting (B132), the three voice apps, the music bed suggested for the topic (motion.suggest_music). The flags are the tokens of the -create command (the page writes them too: motion_brief.short_command):
-python -m klipian.motion_brief_cli [--look iso|2d|text|ricks] [--duration 30|40|45|60|100|15-180] [--no-loop] [--no-sting | --sting WORDS] [--direct] [--dongeng | --kisah] [--voice a,b] [--music id] [--notes text] "gurita punya tiga jantung".
+python -m klipian.motion_brief_cli [--look iso|2d|text|ricks|blocky] [--duration 30|40|45|60|100|15-180] [--no-loop] [--no-sting | --sting WORDS] [--direct] [--dongeng | --kisah] [--voice a,b] [--music id] [--notes text] "gurita punya tiga jantung".
 The sting is off by default in every look (B132); --sting WORDS (the -create token `sting="<the words>"`) turns it on with those words. Without --look the look is 2d (B138: the agent never chooses it). A wrong value is refused with the page's own message. The brief is the agent one (no chat fallback, no chat mode, no narration or page steps: the skill's own answer replaces them). It only prints; it writes nothing."""
 import argparse
 import os

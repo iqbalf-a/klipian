@@ -104,7 +104,7 @@ const STORY_LABELS = [["fakta", "Fact (explain it)"], ["dongeng", "Story + fact 
 // the order of a Khusus video: klipian/motion.py FLOW_CHOICES
 const FLOW_LABELS = [["picture", "Picture first"], ["voice", "Voice first"]];
 const MAKER_LABELS = [["claude-code", "Claude Code (in the klipian folder)"], ["zip", "Another AI (zip import: Claude web or any AI outside this repo)"]];
-const LOOK_LABELS = [["2d", "2D"], ["iso", "2.5D isometric"], ["text", "Text"], ["ricks", "Ricks (3D diorama + stick cast)"]];
+const LOOK_LABELS = [["2d", "2D"], ["iso", "2.5D isometric"], ["text", "Text"], ["ricks", "Ricks (3D diorama + stick cast)"], ["blocky", "Blocky (3D block people)"]];
 
 function optionsSummary(o) {
   if (!o) return "";
