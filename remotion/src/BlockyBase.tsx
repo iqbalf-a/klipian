@@ -8,14 +8,14 @@ import { Avatar15, FACES, HAIR } from "./blocky/r15.ts";
 import type { CharacterDef } from "./blocky/types.ts";
 
 const BROWN = "#6b3a1f";
-const BASE: CharacterDef = {
+export const BASE: CharacterDef = {   // the first blocky character (ian 2026-12-09); the Blok Town mascot
   skin: "#e8b48c",
   hair: { style: "jambul", color: BROWN },
   outfit: { torso: { kind: "plain", color: "#8f8c88" }, sleeves: { color: "#8f8c88" }, legs: { color: "#dcdcdc", shoes: "#2c2c31" } },
   hoodie: { strings: "#e8e6e2" },
   pantsStripe: "#3a3a40",
 };
-const RUN = { "R.shoulderPitch": 55, "R.elbow": 75, "L.shoulderPitch": -50, "L.elbow": 45, "L.hipPitch": 60, "L.knee": 75, "R.hipPitch": -35, "R.knee": 85, torsoPitch: 12, headPitch: -6, rootY: 0.45 };
+export const RUN = { "R.shoulderPitch": 55, "R.elbow": 75, "L.shoulderPitch": -50, "L.elbow": 45, "L.hipPitch": 60, "L.knee": 75, "R.hipPitch": -35, "R.knee": 85, torsoPitch: 12, headPitch: -6, rootY: 0.45 };
 const STAND = { "L.shoulderRoll": 8, "R.shoulderRoll": 8 };
 
 type Look = { hair: string; acc?: [string, string][]; face?: string };

@@ -271,7 +271,7 @@ const outlineAll = (root: THREE.Object3D) => {
  * curls in (`edge`). Extras: part = a parting line at the front centre; scallop = the lower edge cut into n clumps
  * (pow 0.5 = round clumps, ~3 = pointed spikes).
  */
-type HairCut = { line: (phi: number) => number; thick: number; lift: number; edge: number; segs?: number; part?: boolean; scallop?: { n: number; amp: number; pow?: number } };
+type HairCut = { line: (phi: number) => number; thick: number; lift: number; edge: number; segs?: number; part?: boolean; scallop?: { n: number; amp: number; pow?: number }; under?: HairCut; fade?: number; spikes?: boolean };   // fade: the under shell's colour mixed this far towards skin grey (a faded side)
 const smoothK = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** a hairline through front / temple / side / back heights at |angle| 0, 0.9, 1.6 and 2.6 rad */
 const ring = (front: number, temple: number, side: number, back: number) => (phi: number) => {
@@ -311,10 +311,35 @@ export const HAIR: Record<string, HairCut> = {
   cepak: { line: ring(0.9, 0.8, 0.64, 0.36), thick: 0.05, lift: 0, edge: 0.06 },
   "belah tengah": { line: (p) => ring(0.9, 0.74, 0.58, 0.3)(p) - 0.07 * Math.exp(-(((Math.abs(p) - 0.5) / 0.3) ** 2)), thick: 0.08, lift: 0.05, edge: 0.12, part: true },
   gondrong: { line: ring(0.9, 0.74, 0.34, 0.12), thick: 0.1, lift: 0.05, edge: 0.1, segs: 180, scallop: { n: 11, amp: 0.07 } },
+  // the modern cut (ian 2026-12-11, "modern dan gaul"): a full textured top with a fringe swept to one side, over close-cropped sides (the under shell)
+  "two block": { line: ring(0.95, 0.88, 0.74, 0.56), thick: 0.06, lift: 0, edge: 0.05,
+    under: { line: ring(0.9, 0.8, 0.6, 0.34), thick: 0.02, lift: 0, edge: 0.04 }, fade: 0.45, spikes: true },
+};
+/** textured spikes over the crown, swept up and forward, the front row leaning over the forehead as a fringe (the modern cut) */
+const hairSpikes = (color: string) => {
+  const g = new THREE.Group(), top = HEAD_H + 0.05, rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const rows: [number, number, number][] = [];   // [x, z, size]
+  for (let i = 0; i < 5; i++) rows.push([-0.4 + i * 0.2, 0.42, 1.15]);
+  for (let i = 0; i < 4; i++) rows.push([-0.3 + i * 0.2, 0.18, 1.1]);
+  for (let i = 0; i < 4; i++) rows.push([-0.3 + i * 0.2, -0.08, 1]);
+  for (let i = 0; i < 3; i++) rows.push([-0.2 + i * 0.2, -0.32, 0.85]);
+  rows.forEach(([x, z, s], i) => {
+    const h = (0.3 + 0.12 * rnd(i, 1)) * s, geo = new THREE.ConeGeometry(0.15 * s, h, 4);
+    geo.translate(0, h / 2 - 0.05, 0);
+    const m = toonMesh(geo, color, 0.02);
+    m.position.set(x, top - 0.02 - (z > 0.4 ? 0.06 : 0), z);
+    m.rotation.set(0.55 + 0.25 * (z > 0.3 ? 1 : 0) + 0.2 * (rnd(i, 2) - 0.5), rnd(i, 3) * 0.8, -0.35 + 0.3 * (rnd(i, 4) - 0.5) - x * 0.6);
+    g.add(m);
+  });
+  return g;
 };
 /** under a hat the hair loses its volume, so it stays inside the hat */
-const toonHair = (style: string, color: string, underHat: boolean) =>
-  toonMesh(shellGeo(underHat ? { ...HAIR[style], lift: 0 } : HAIR[style]), color, 0.025, true);
+const toonHair = (style: string, color: string, underHat: boolean) => {
+  const cut = HAIR[style], g = toonMesh(shellGeo(underHat ? { ...cut, lift: 0 } : cut), color, 0.025, true);
+  if (cut.spikes && !underHat) g.add(hairSpikes(color));
+  if (cut.under) g.add(toonMesh(shellGeo(cut.under), "#" + new THREE.Color(color).lerp(new THREE.Color("#b8a898"), cut.fade ?? 0).getHexString(), 0.02, true));
+  return g;
+};
 
 // ---- Accessories, in head units (the head group: bottom at y 0, front +Z). Eyes sit at y 0.864, x +-0.118; anything worn over
 // the forehead stays above y 0.98 so the eyes stay clear.

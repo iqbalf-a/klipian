@@ -25,6 +25,8 @@ import { TURN_SHEET_SIZE, RicksTurnSheet } from "./ricks3/TurnSheet.tsx";
 import { WOMEN_SHEET_SIZE, RicksWomenSheet } from "./ricks3/WomenSheet.tsx";
 import { BROW_SHEET_SIZE, RicksBrowSheet } from "./ricks3/BrowSheet.tsx";
 import { Avatar, Banner, Watermark } from "./ChannelAssets.tsx";
+import { BlokTownAvatar, BlokTownBanner } from "./BlokTownArt.tsx";
+import { IntipIsoAvatar, IntipIsoBanner } from "./IntipIsoArt.tsx";
 import { StageDemo, HeroStageFixture } from "./StageDemo.tsx";
 import templateStory from "../templates/video/story.json";
 import { ThemeCtx } from "./components/Backgrounds.tsx";
@@ -83,6 +85,10 @@ export const Root: React.FC = () => (
   <Composition id="RicksBrowSheet" component={RicksBrowSheet} width={BROW_SHEET_SIZE.width} height={BROW_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="ChannelBanner" component={Banner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
   <Composition id="ChannelWatermark" component={Watermark} width={300} height={300} fps={FPS} durationInFrames={1} />
+  <Composition id="BlokTownAvatar" component={BlokTownAvatar} width={800} height={800} fps={FPS} durationInFrames={1} />
+  <Composition id="BlokTownBanner" component={BlokTownBanner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
+  <Composition id="IntipIsoAvatar" component={IntipIsoAvatar} width={800} height={800} fps={FPS} durationInFrames={1} />
+  <Composition id="IntipIsoBanner" component={IntipIsoBanner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
   <Composition id="RicksHairSheet" component={RicksHairSheet} width={HAIR_SHEET_SIZE.width} height={HAIR_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksRoleSheet" component={RicksRoleSheet} width={ROLE_SHEET_SIZE.width} height={ROLE_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksTurnSheet" component={RicksTurnSheet} width={TURN_SHEET_SIZE.width} height={TURN_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />

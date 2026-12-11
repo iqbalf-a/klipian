@@ -518,6 +518,7 @@ The hyperbole kit is `src/ricks3/hyper.tsx` (B115), which works in metres. Wrap 
 **a. The person.**
 - Body: the R15 body with the cartoon toon finish and ink outline.
 - Hair: one of the 6 cartoon cuts of design 9: `runcing`, `mangkok`, `jambul`, `cepak`, `belah tengah`, `gondrong`.
+  - Plus `two block` (ian 2026-12-11, "modern dan gaul"): crown spikes swept up and forward over faded short sides. It is the Blok Town mascot's hair (the channel art, `src/BlokTownArt.tsx`), so use it in a video only for that mascot. It is named only, never in the `HAIRS` pick, so the saved videos keep their cast.
 - Accessories (cartoon): `topi`, `kupluk`, `peci`, `caping`, `kacamata`.
 - Faces: one of the 10 classic flat faces: `smile`, `laugh`, `happy`, `shock`, `sad`, `angry`, `confused`, `sleepy`, `wink`, `grimace`.
 - The face changes with the story beat. The hair, clothes and accessories fit the role: a grandpa gets grey hair, a peci, glasses and a koko shirt; a seller gets a cap and an apron colour; a guard gets a dark uniform coat.

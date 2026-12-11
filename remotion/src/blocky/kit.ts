@@ -74,7 +74,7 @@ export const parasol = (g: THREE.Group, p: V3, a: string, b: string) => {
 export const SKINS = ["#e8b48c", "#c98f68", "#b9805a", "#f0c8a0", "#a86f4c", "#d9a07a"];
 export const TOPS = ["#e8322a", "#1d78d8", "#26a944", "#f2c230", "#ffffff", "#ff8fb1", "#7a5cc8", "#f6a623", "#2bb5a8", "#8a8f98"];
 export const BOTTOMS = ["#2b3a67", "#3a3a40", "#6b4a2b", "#2f6b4f", "#5b5f68", "#c8b08a"];
-export const HAIRS = ["runcing", "mangkok", "jambul", "cepak", "belah tengah", "gondrong"];
+export const HAIRS = ["runcing", "mangkok", "jambul", "cepak", "belah tengah", "gondrong"];   // "two block" is left out: adding it would change the cast of the saved videos
 /** a walk cycle at phase ph (one stride a half turn); a foot lands when |sin| peaks, so ph = 2 pi t + pi/2 lands steps on t = 0, 0.5, 1 ... (the beats) */
 export const walk = (ph: number, amp = 1) => {
   const s = Math.sin(ph), c = Math.cos(ph);
