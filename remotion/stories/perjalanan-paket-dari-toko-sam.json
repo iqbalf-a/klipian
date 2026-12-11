@@ -1,0 +1,204 @@
+{
+  "bible": 1,
+  "look": "iso",
+  "question": "Bagian mana yang paling mahal dari perjalanan sebuah paket?",
+  "titles": [
+    "Bagian termahal perjalanan paketmu ada di kilometer terakhir",
+    "Dari toko ke pintu rumah: perjalanan satu paket",
+    "Paket ke rumahmu lewat gudang sortir, truk, lalu kurir"
+  ],
+  "duration": 50,
+  "theme": "cream",
+  "stage": "strip",
+  "captions": true,
+  "music": {
+    "track": "bed-study"
+  },
+  "thumb": "Bagian *termahal* perjalanan paketmu?",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Biaya termahal paketmu ada di kilometer terakhir.",
+      "text": "Termahal di kilometer terakhir",
+      "headline": "Termahal di kilometer terakhir",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "toko",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Semua mulai di toko. Resi ditempel, dan tiap dipindai, status di aplikasimu berubah.",
+      "text": "Resi dipindai, status berubah",
+      "kicker": "DI TOKO",
+      "headline": "Resi dipindai, status berubah",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sortir",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Di satu pusat sortir, empat puluh robot bisa memilah tiga ribu paket per jam menurut tujuan.",
+      "text": "3.000 paket per jam",
+      "kicker": "PUSAT SORTIR",
+      "headline": "3.000 paket per jam",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "truk",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Paket searah naik truk besar, dari gudang besar ke gudang besar lain.",
+      "text": "Truk antar gudang besar",
+      "kicker": "JALUR TENGAH",
+      "headline": "Truk antar gudang besar",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kurir",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Di gudang kotamu, paket dibagi ke kurir, rutenya menurut lokasi, bukan siapa pesan duluan.",
+      "text": "Rute menurut lokasi",
+      "kicker": "GUDANG TRANSIT",
+      "headline": "Rute menurut lokasi",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "result",
+      "dur": 9,
+      "narration": "Di kilometer terakhir, paket diantar ke tiap pintu. Biayanya bisa sampai lima puluh tiga persen ongkir.",
+      "text": "Sampai 53% ongkir",
+      "kicker": "KILOMETER TERAKHIR",
+      "headline": "Sampai 53% ongkir",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pintu",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Jadi saat paket sampai, bagian termahalnya baru saja selesai.",
+      "text": "Termahal baru selesai",
+      "kicker": "DI PINTUMU",
+      "headline": "Termahal baru selesai",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 3,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Data pelacakan paket diperbarui setiap kali paket melewati titik proses logistik, saat resinya dipindai.",
+      "beats": [
+        "toko"
+      ],
+      "sources": [
+        "https://www.jurnal.id/id/blog/apa-itu-shipment-tracking/"
+      ]
+    },
+    {
+      "text": "Paket biasanya dikumpulkan dulu di satu pusat distribusi, disortir, lalu dikirim lagi; pengiriman reguler melewati pusat sortir di antara hub awal dan hub akhir.",
+      "beats": [
+        "sortir"
+      ],
+      "sources": [
+        "https://ceritakawan.goodnewsfromindonesia.id/teknologi/rahasia-di-balik-perbedaan-waktu-pengiriman-paket",
+        "https://finance.detik.com/berita-ekonomi-bisnis/d-7885853/upaya-spx-express-untuk-percepat-pengiriman-lewat-skema-hub-spoke"
+      ]
+    },
+    {
+      "text": "Di satu sentral pengolahan di Jakarta Timur, 40 robot sortir otomatis memindai dan memilah kiriman dengan kapasitas 3.000 kiriman per jam.",
+      "beats": [
+        "sortir"
+      ],
+      "sources": [
+        "https://www.cnbcindonesia.com/tech/20260316135701-38-719428/robot-pekerja-sudah-muncul-di-indonesia-begini-potretnya"
+      ]
+    },
+    {
+      "text": "Line haul adalah pengangkutan barang antara dua hub atau pusat distribusi besar, jalur tengah sebelum pengantaran ke pelanggan.",
+      "beats": [
+        "truk"
+      ],
+      "sources": [
+        "https://www.shipbob.com/blog/line-haul-shipping/"
+      ]
+    },
+    {
+      "text": "Kurir mendapat rute berdasarkan lokasi, bukan berdasarkan waktu pesanan dibuat.",
+      "beats": [
+        "kurir"
+      ],
+      "sources": [
+        "https://ceritakawan.goodnewsfromindonesia.id/teknologi/rahasia-di-balik-perbedaan-waktu-pengiriman-paket"
+      ]
+    },
+    {
+      "text": "Last-mile delivery adalah perjalanan terakhir dari gudang transit ke tangan pembeli, dan biayanya bisa mencapai 53% dari total biaya pengiriman.",
+      "beats": [
+        "hook",
+        "akhir",
+        "pintu"
+      ],
+      "sources": [
+        "https://ceritakawan.goodnewsfromindonesia.id/teknologi/rahasia-di-balik-perbedaan-waktu-pengiriman-paket"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dari toko, paket lewat pusat sortir, truk antar gudang besar, lalu gudang transit kotamu. Tapi bagian paling mahal justru kilometer terakhir, saat kurir mengantar ke tiap pintu. Menurut kamu, paket di rumahmu biasanya datang jam berapa?",
+    "hashtags": [
+      "#paket",
+      "#kurir",
+      "#logistik",
+      "#ongkir",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "toko kecil dengan rak dan meja kemas, paket berwarna penanda milik penonton, label resi dan pemindai",
+    "pusat sortir dengan atap terbuka: robot sortir kecil, jalur tujuan",
+    "truk boks besar di jalan antar dua gudang besar",
+    "gudang transit kota, motor kurir, deretan pintu rumah"
+  ]
+}
