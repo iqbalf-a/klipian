@@ -7,7 +7,7 @@
     "Dari toko ke pintu rumah: perjalanan satu paket",
     "Paket ke rumahmu lewat gudang sortir, truk, lalu kurir"
   ],
-  "duration": 50,
+  "duration": 37.58,
   "theme": "cream",
   "stage": "strip",
   "captions": true,
@@ -19,7 +19,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 4,
+      "dur": 3.06,
       "narration": "Biaya termahal paketmu ada di kilometer terakhir.",
       "text": "Termahal di kilometer terakhir",
       "headline": "Termahal di kilometer terakhir",
@@ -27,12 +27,49 @@
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Biaya",
+          "a": 0.0,
+          "b": 0.38
+        },
+        {
+          "w": "termahal",
+          "a": 0.38,
+          "b": 0.88
+        },
+        {
+          "w": "paketmu",
+          "a": 0.88,
+          "b": 1.4
+        },
+        {
+          "w": "ada",
+          "a": 1.4,
+          "b": 1.86
+        },
+        {
+          "w": "di",
+          "a": 1.86,
+          "b": 2.0
+        },
+        {
+          "w": "kilometer",
+          "a": 2.0,
+          "b": 2.4
+        },
+        {
+          "w": "terakhir.",
+          "a": 2.4,
+          "b": 2.9
+        }
+      ]
     },
     {
       "id": "toko",
       "kind": "normal",
-      "dur": 7,
+      "dur": 5.98,
       "narration": "Semua mulai di toko. Resi ditempel, dan tiap dipindai, status di aplikasimu berubah.",
       "text": "Resi dipindai, status berubah",
       "kicker": "DI TOKO",
@@ -41,12 +78,79 @@
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Semua",
+          "a": 0.0,
+          "b": 0.6
+        },
+        {
+          "w": "mulai",
+          "a": 0.6,
+          "b": 0.9
+        },
+        {
+          "w": "di",
+          "a": 0.9,
+          "b": 1.0
+        },
+        {
+          "w": "toko,",
+          "a": 1.0,
+          "b": 1.28
+        },
+        {
+          "w": "resi",
+          "a": 1.62,
+          "b": 1.96
+        },
+        {
+          "w": "ditempel,",
+          "a": 1.96,
+          "b": 2.44
+        },
+        {
+          "w": "dan",
+          "a": 2.54,
+          "b": 2.84
+        },
+        {
+          "w": "tiap",
+          "a": 2.84,
+          "b": 3.12
+        },
+        {
+          "w": "dipindai,",
+          "a": 3.12,
+          "b": 3.64
+        },
+        {
+          "w": "status",
+          "a": 3.96,
+          "b": 4.26
+        },
+        {
+          "w": "di",
+          "a": 4.26,
+          "b": 4.4
+        },
+        {
+          "w": "aplikasimu",
+          "a": 4.4,
+          "b": 4.96
+        },
+        {
+          "w": "berubah.",
+          "a": 4.96,
+          "b": 5.34
+        }
+      ]
     },
     {
       "id": "sortir",
       "kind": "normal",
-      "dur": 8,
+      "dur": 5.98,
       "narration": "Di satu pusat sortir, empat puluh robot bisa memilah tiga ribu paket per jam menurut tujuan.",
       "text": "3.000 paket per jam",
       "kicker": "PUSAT SORTIR",
@@ -55,12 +159,94 @@
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.6
+        },
+        {
+          "w": "satu",
+          "a": 0.6,
+          "b": 0.9
+        },
+        {
+          "w": "pusat",
+          "a": 0.9,
+          "b": 1.22
+        },
+        {
+          "w": "sortir,",
+          "a": 1.22,
+          "b": 1.56
+        },
+        {
+          "w": "empat",
+          "a": 1.92,
+          "b": 2.18
+        },
+        {
+          "w": "puluh",
+          "a": 2.18,
+          "b": 2.4
+        },
+        {
+          "w": "robot",
+          "a": 2.4,
+          "b": 2.78
+        },
+        {
+          "w": "bisa",
+          "a": 2.78,
+          "b": 3.06
+        },
+        {
+          "w": "memilah",
+          "a": 3.06,
+          "b": 3.4
+        },
+        {
+          "w": "tiga",
+          "a": 3.4,
+          "b": 3.86
+        },
+        {
+          "w": "ribu",
+          "a": 3.86,
+          "b": 4.12
+        },
+        {
+          "w": "paket",
+          "a": 4.12,
+          "b": 4.44
+        },
+        {
+          "w": "per",
+          "a": 4.44,
+          "b": 4.6
+        },
+        {
+          "w": "jam",
+          "a": 4.6,
+          "b": 4.84
+        },
+        {
+          "w": "menurut",
+          "a": 4.84,
+          "b": 5.18
+        },
+        {
+          "w": "tujuan.",
+          "a": 5.18,
+          "b": 5.5
+        }
+      ]
     },
     {
       "id": "truk",
       "kind": "normal",
-      "dur": 7,
+      "dur": 4.26,
       "narration": "Paket searah naik truk besar, dari gudang besar ke gudang besar lain.",
       "text": "Truk antar gudang besar",
       "kicker": "JALUR TENGAH",
@@ -69,12 +255,74 @@
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Paket",
+          "a": 0.0,
+          "b": 0.3
+        },
+        {
+          "w": "searah,",
+          "a": 0.3,
+          "b": 0.66
+        },
+        {
+          "w": "naik",
+          "a": 0.88,
+          "b": 1.06
+        },
+        {
+          "w": "truk",
+          "a": 1.06,
+          "b": 1.24
+        },
+        {
+          "w": "besar,",
+          "a": 1.24,
+          "b": 1.52
+        },
+        {
+          "w": "dari",
+          "a": 1.84,
+          "b": 2.08
+        },
+        {
+          "w": "gudang",
+          "a": 2.08,
+          "b": 2.36
+        },
+        {
+          "w": "besar",
+          "a": 2.36,
+          "b": 2.68
+        },
+        {
+          "w": "ke",
+          "a": 2.68,
+          "b": 2.94
+        },
+        {
+          "w": "gudang",
+          "a": 2.94,
+          "b": 3.32
+        },
+        {
+          "w": "besar",
+          "a": 3.32,
+          "b": 3.54
+        },
+        {
+          "w": "lain.",
+          "a": 3.54,
+          "b": 3.78
+        }
+      ]
     },
     {
       "id": "kurir",
       "kind": "normal",
-      "dur": 7,
+      "dur": 5.44,
       "narration": "Di gudang kotamu, paket dibagi ke kurir, rutenya menurut lokasi, bukan siapa pesan duluan.",
       "text": "Rute menurut lokasi",
       "kicker": "GUDANG TRANSIT",
@@ -83,12 +331,84 @@
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.48
+        },
+        {
+          "w": "gudang",
+          "a": 0.48,
+          "b": 0.68
+        },
+        {
+          "w": "kotamu,",
+          "a": 0.68,
+          "b": 1.12
+        },
+        {
+          "w": "paket",
+          "a": 1.38,
+          "b": 1.66
+        },
+        {
+          "w": "dibagi",
+          "a": 1.66,
+          "b": 1.98
+        },
+        {
+          "w": "ke",
+          "a": 1.98,
+          "b": 2.1
+        },
+        {
+          "w": "kurir,",
+          "a": 2.1,
+          "b": 2.46
+        },
+        {
+          "w": "rutenya",
+          "a": 2.76,
+          "b": 3.22
+        },
+        {
+          "w": "menurut",
+          "a": 3.22,
+          "b": 3.6
+        },
+        {
+          "w": "lokasi,",
+          "a": 3.6,
+          "b": 4.0
+        },
+        {
+          "w": "bukan",
+          "a": 4.3,
+          "b": 4.6
+        },
+        {
+          "w": "siapa",
+          "a": 4.6,
+          "b": 4.88
+        },
+        {
+          "w": "pesan",
+          "a": 4.88,
+          "b": 5.1
+        },
+        {
+          "w": "duluan.",
+          "a": 5.1,
+          "b": 5.44
+        }
+      ]
     },
     {
       "id": "akhir",
       "kind": "result",
-      "dur": 9,
+      "dur": 7.8,
       "narration": "Di kilometer terakhir, paket diantar ke tiap pintu. Biayanya bisa sampai lima puluh tiga persen ongkir.",
       "text": "Sampai 53% ongkir",
       "kicker": "KILOMETER TERAKHIR",
@@ -97,12 +417,94 @@
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.86
+        },
+        {
+          "w": "kilometer",
+          "a": 0.86,
+          "b": 1.24
+        },
+        {
+          "w": "terakhir,",
+          "a": 1.24,
+          "b": 1.82
+        },
+        {
+          "w": "paket",
+          "a": 2.16,
+          "b": 2.52
+        },
+        {
+          "w": "diantar",
+          "a": 2.52,
+          "b": 3.02
+        },
+        {
+          "w": "ke",
+          "a": 3.02,
+          "b": 3.18
+        },
+        {
+          "w": "tiap",
+          "a": 3.18,
+          "b": 3.46
+        },
+        {
+          "w": "pintu.",
+          "a": 3.46,
+          "b": 3.94
+        },
+        {
+          "w": "Biayanya",
+          "a": 4.08,
+          "b": 4.72
+        },
+        {
+          "w": "bisa",
+          "a": 4.72,
+          "b": 5.2
+        },
+        {
+          "w": "sampai",
+          "a": 5.2,
+          "b": 5.48
+        },
+        {
+          "w": "lima",
+          "a": 5.48,
+          "b": 5.86
+        },
+        {
+          "w": "puluh",
+          "a": 5.86,
+          "b": 6.04
+        },
+        {
+          "w": "tiga",
+          "a": 6.04,
+          "b": 6.16
+        },
+        {
+          "w": "persen",
+          "a": 6.16,
+          "b": 6.66
+        },
+        {
+          "w": "ongkir.",
+          "a": 6.66,
+          "b": 7.08
+        }
+      ]
     },
     {
       "id": "pintu",
       "kind": "normal",
-      "dur": 5,
+      "dur": 4.36,
       "narration": "Jadi saat paket sampai, bagian termahalnya baru saja selesai.",
       "text": "Termahal baru selesai",
       "kicker": "DI PINTUMU",
@@ -111,12 +513,59 @@
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Jadi,",
+          "a": 0.0,
+          "b": 0.72
+        },
+        {
+          "w": "saat",
+          "a": 0.88,
+          "b": 1.18
+        },
+        {
+          "w": "paket",
+          "a": 1.18,
+          "b": 1.48
+        },
+        {
+          "w": "sampai,",
+          "a": 1.48,
+          "b": 1.9
+        },
+        {
+          "w": "bagian",
+          "a": 2.26,
+          "b": 2.58
+        },
+        {
+          "w": "termahalnya",
+          "a": 2.58,
+          "b": 3.14
+        },
+        {
+          "w": "baru",
+          "a": 3.14,
+          "b": 3.6
+        },
+        {
+          "w": "saja",
+          "a": 3.6,
+          "b": 3.82
+        },
+        {
+          "w": "selesai.",
+          "a": 3.82,
+          "b": 4.36
+        }
+      ]
     },
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 3,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
