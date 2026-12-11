@@ -60,3 +60,24 @@ Before the rules the best was es puter (13.2k) and most videos 1.4k to 3.3k. Wha
 10. **The topic decides, not the hook or the pace:** all five have the same 7 to 8 word first sentence (the action on the object), 2.2 to 2.4 words a second and 46 to 63 s, yet tahu stayed at 2.6k. Every winner's action looks like it ruins the thing; tahu's is the normal way tofu is made. Hence rule 1's sharper test.
 11. **48 hours is not the end:** juragan sup went from 1.7k (2026-12-05) to 8.9k and 36 telur from 7.1k to 9.5k. Judge a video against the others at the same age, not as final.
 12. **Still weak:** comments 0 to 11 per video, likes about 1 % of views. Not fixed by asking (rule 8); watch it at the next re-check.
+
+## The middle and the voice's length (ian 2026-12-11, after the bakso video stalled)
+
+*Penjual Bakso yang Mencampur Es Batu ke Daging Gilingnya* (published 2026-12-11 18:30) had **17 views after 5 hours** against the channel's usual 1,300 to 2,200 at that age (YouTube Studio's own analysis). Its opening worked (Stayed to watch 66.7 %, above the channel's 62 to 65 %), but the first viewers watched only **21 s of 1:10 (31 %)** against the usual 56 to 69 %, so the feed stopped showing it. The cause is in the story's timing, not the look:
+
+| Video | Views | Words | Voice length | Words/s | Two sides + prize end at | What the eye sees at 20 to 30 s |
+|---|---:|---:|---:|---:|---:|---|
+| Tukang cor | 42.8k | 134 | 57.4 s | 2.33 | 8.6 s | hairline cracks in Rusdi's floor |
+| Tukang bambu | 30.1k | 126 | 56.6 s | 2.22 | 10.0 s | yellow dust under Ipul's bamboo |
+| Kelapa + karung | 29.2k | 136 | 62.2 s | 2.19 | 9.6 s | the sack dries, Gilang wets it again |
+| Cabai + abu | 18.4k | 123 | 58.8 s | 2.09 | 12.6 s | Ujang's leaves turn yellow, flowers drop |
+| **Bakso + es** | **17 (5 h)** | **126** | **68.7 s** | **1.83** | **12.1 s** | **nothing: "the dough gets warmer, oilier" (heat inside the dough)** |
+
+Bakso had the same 126 words as bambu, yet ran 12 s longer: the voice read it slowly (1.83 words a second), so the test came at 0:32 and the answer at 0:46. And at 21 to 32 s, where every winner shows a change on the object, bakso showed a change no eye can see.
+
+13. **The voice is at most 60 s and at least 2.0 words a second.** In stage 2, before building anything, read `words.json`: if the last word ends after 60 s, or the words divided by the last word's end are under 2.0, do not build. Answer only: the length and the pace, and "buat ulang suaranya (teks sama), minta lebih cepat". The narration stays final; only the take changes. In stage 1 the Google AI Studio style instruction for this profile asks for "lively and brisk, about two words a second, no long pauses" (it replaces rule 4's "unhurried", which produced the slow bakso and semangka takes).
+14. **The two sides and the prize are told by 10 s, and the mockery starts by 10 s.** The setup beat holds at most two short sentences (at most 18 words); the bet's details (how much, for whom) are one phrase, never a sentence of their own. The winners mock at 8.6 to 10 s; bakso at 12.1 s and semangka at 14.2 s.
+15. **Between 20 and 30 s the eye sees the difference grow on the object** (cracks, dust, curds, yellow leaves, one fruit swelling while seven stay small): a sentence the picture can show without the voice. A change no eye can see (heat, taste, smell, strength, what happens inside) is never the middle beat; if the story's change is invisible, the middle shows its visible sign instead (steam, an oil sheen, a drip, a thermometer, a sagging shape), and the invisible cause waits for "Rahasianya".
+16. **Check at 24 hours** in Studio (Advanced mode, the video, "Average percentage viewed" and the retention graph): under 50 % with Stayed to watch above 62 % means the middle failed (rules 13 to 15), not the opening (rule 6).
+
+Semangka (published 2026-12-12) was built before these rules: 57.1 s and 1.98 words a second (rule 13 passes on length, misses the pace floor by a hair), the mockery at 14.2 s (fails 14), a visible middle (passes 15). Read it at 24 hours against bakso.
