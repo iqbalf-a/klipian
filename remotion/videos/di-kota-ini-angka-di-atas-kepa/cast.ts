@@ -1,0 +1,323 @@
+/* Di kota ini angka di atas kepala menentukan kejujuran, tapi punyaku terus berputar: the moments, the blocking, the number tags and the shot list, all pure
+   (no React, no three.js), in world studs (a person 3.4 tall, DESIGN.md section 14, B137). The story (profiles/blok-town.md rules 10 and 13): in this town a
+   number over each head says how honest you are; the hero's spins. The bank guard cannot decide, Mas Joni (99) laughs. Running after an angkot, the hero's
+   number spins into a rotor and he flies; the wind blows every number off every head and they land on the wrong ones (the liar gets 100, the honest
+   greengrocer 3, a goat 99 and becomes the RT treasurer, Joni gets the football scoreboard's 0); the clock, the prices and the house numbers mix up; the rotor
+   dies and he falls in front of the kelurahan office; Joni begs for a spin; now everyone has to talk first. The last words lead back into the hook (the loop).
+   Blocking from above (x to the right of the opening shot, z toward its camera):
+      the town square (alun-alun) |x|,|z| < 22 with the clock tower at its centre; a ring road 22..30 round it, sidewalks 30..33, buildings beyond:
+      the bank north (its door at z -34), the kelurahan office west (its front at x -34), the hero's house east, the football field south (its scoreboard at z 36);
+      Pak Darto's vegetable stall and the sandal stall on the square's south edge; the RT post (where the goat ends up) on its west edge.
+   Every time comes from the voice (words.json) through `T` (B111). */
+import WORDS from "./words.json";
+
+export type V3 = [number, number, number];
+type W = { w: string; a: number; b: number };
+const X = WORDS as W[];
+const pick = (tok: string, n: number) => { const m = X.filter((w) => w.w === tok); if (!m[n]) throw new Error(`word ${tok} #${n} not in words.json`); return m[n]; };
+const wa = (tok: string, n = 0) => pick(tok, n).a;
+const wb = (tok: string, n = 0) => pick(tok, n).b;
+
+/** the moments of the story, read from the voice */
+export const T = {
+  // hook
+  angka0: wa("angka"), jujur: wa("jujur"), punya: wa("Punya"), nggak: wa("nggak"), hookEnd: wb("berhenti."),
+  // the town
+  pak: wa("Pak"), seratus: wa("seratus."), dagangannya: wa("Dagangannya"), bang: wa("Bang"), tiga: wa("tiga."), baru: wa("Baru"), tutup: wa("tutup"), dompet: wa("dompet."),
+  satpam: wa("Satpam"), bukain: wa("bukain"), angka1: wa("angka", 1), sembilan: wa("sembilan"),
+  // the bank: the guard cannot decide, Joni laughs
+  kalau: wa("Kalau"), pak1: wa("Pak", 1), masuk: wa("Masuk?"), jangan: wa("jangan..."), masuk2: wa("masuk!"), mas: wa("Mas"), ketawa: wa("ketawa"), kepalamu: wa("Kepalamu"),
+  // the run
+  siang: wa("Siang"), aku1: wa("aku", 1), makin: wa("Makin"), angkaku: wa("angkaku"), wuung: wa("Wuung..."), wuung2: wa("Wuung...", 1), sampai: wa("Sampai"), napak: wa("napak"),
+  angkaku2: wa("Angkaku"), baling: wa("baling"),
+  // the flight, the numbers blow off
+  aku: wa("Aku"), anginnya: wa("Anginnya"), semua: wa("Semua"), copot: wa("copot."), beterbangan: wa("Beterbangan"),
+  // the numbers land on the wrong heads
+  angka2: wa("Angka"), jatuh0: wa("jatuh"), bang1: wa("Bang", 1), kejatuhan: wa("kejatuhan"), pintu: wa("Pintu"), terbuka: wa("terbuka"),
+  pak2: wa("Pak", 2), kejatuhan1: wa("kejatuhan", 1), pembelinya: wa("Pembelinya"), kabur: wa("kabur"),
+  // the goat, Joni's 0
+  angka3: wa("Angka", 1), mendarat: wa("mendarat"), kambing: wa("kambing."), sekarang: wa("Sekarang"), bendahara: wa("bendahara"), mas2: wa("Mas", 2),
+  kejatuhan2: wa("kejatuhan", 2), nol: wa("nol"), papan: wa("papan"),
+  // the town mixed up
+  angin: wa("Angin"), jam: wa("Jam"), kehilangan: wa("kehilangan"), harga: wa("Harga"), ketuker: wa("ketuker"), cabai: wa("Cabai"), seribu: wa("seribu"),
+  sendal: wa("Sendal"), sejuta: wa("sejuta."), nomor: wa("Nomor"), nomor2: wa("nomor"),
+  // the fall
+  lalu: wa("Lalu"), pelan: wa("pelan"), berhenti: wa("berhenti.", 1), baling2: wa("Baling"), mati: wa("mati."), dan: wa("Dan"), aku3: wa("aku", 3), jatuh: wa("jatuh."), bruk: wa("BRUKKK!"),
+  tepat: wa("Tepat"), kantor: wa("kantor"),
+  // now
+  satu: wa("Satu"), mas3: wa("Mas", 3), lari1: wa("lari", 1), tolong: wa("Tolong"), sekarang1: wa("Sekarang", 1), semua1: wa("Semua", 1), dan1: wa("Dan", 1), mulai: wa("mulai"),
+  muter1: wa("muter", 1),
+};
+export const LOOP_AT = wb("lagi.");             // the voice ends here; from here the picture is the first moment again (the loop, B12)
+export const TOTAL = LOOP_AT + 0.7;             // the outro beat (story.json) is 0.7 s
+export const HOLDS = [{ t: T.bruk, dur: 0.15 }];   // hit-stop on the landing: the picture freezes, the voice runs on
+export const held = (t: number) => { for (const h of HOLDS) if (t >= h.t && t < h.t + h.dur) return h.t; return t; };
+
+// ---------- the places ---------------------------------------------------------------------------------------------------------------
+export const PL = 0.06, SW = 0.2;                         // the square's paving, the sidewalks
+export const HERO: V3 = [5, PL, 6];                        // where the hero stands on the square at the start
+export const DOOR = { x: 0, z: -34, w: 1.6 };              // the bank's sliding door: two panels, each w wide, on the bank's front face
+export const AT_DOOR: V3 = [0.4, SW, -31.6];               // the hero in front of it
+export const STALL: V3 = [8, 0, 17];                       // Pak Darto's vegetable stall (its counter), facing the square (-z)
+export const SANDAL: V3 = [15.5, 0, 17];                   // the sandal stall beside it
+export const BOARD: V3 = [-6, 0, 36];                      // the football scoreboard across the south road, facing the square
+export const CLOCK = { h: 15.5, top: 22 };                 // the clock tower at the centre: its faces at h
+export const POS_RT: V3 = [-17, 0, -12];                   // the RT post (a small gazebo with a table) on the square's west edge
+export const HOUSE: V3 = [36.5, 0, 10];                    // the front of the hero's house, east, facing the square (-x)
+export const LAND: V3 = [-28.5, 0.02, 0];                  // where he falls: the road in front of the kelurahan office
+export const GOAT: V3 = [-12, PL, -8];
+export const STOP: V3 = [10, 0.02, -26];                   // the angkot stop on the north road
+
+const cl = (u: number) => Math.min(1, Math.max(0, u));
+const ez = (u: number) => { const v = cl(u); return v * v * (3 - 2 * v); };
+const bez = (a: V3, b: V3, c: V3, u: number): V3 => [0, 1, 2].map((k) => (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * b[k] + u * u * c[k]) as V3;
+const lerp = (a: V3, b: V3, u: number): V3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+export const rotTo = (dx: number, dz: number) => Math.atan2(dx, dz);   // rotation.y that faces (dx, dz); 0 faces +z
+const face = (from: V3, to: V3) => rotTo(to[0] - from[0], to[2] - from[2]);
+
+// ---------- the hero: on the square, at the bank, the run, the flight, the fall, lying in front of the kelurahan ----------
+export const runX = (t: number) => { const d = Math.max(0, t - 35); return 2 + 4.5 * d + 0.35 * d * d; };
+const LIFT: V3 = [runX(T.napak), 0.02, -24.6];
+const UP: V3 = [runX(T.napak) + 4, 5, -24.6];
+const ORBIT = { r: 7, y: 27, from: T.aku + 1.9, w: 0.55 };
+const orbitAt = (t: number): V3 => { const a = Math.PI / 2 + ORBIT.w * (t - ORBIT.from); return [ORBIT.r * Math.cos(a), ORBIT.y + 0.4 * Math.sin(t * 2.3), ORBIT.r * Math.sin(a)]; };
+const OVER: V3 = [LAND[0], ORBIT.y, LAND[2]];
+export const heroAt = (t: number): { p: V3; ry: number; state: "stand" | "walk" | "door" | "run" | "lift" | "fly" | "hang" | "fall" | "lie" } => {
+  if (t < T.kalau) return { p: HERO, ry: rotTo(-0.5, 1), state: "stand" };
+  if (t < T.pak1) { const u = cl((t - T.kalau) / (T.pak1 - 0.1 - T.kalau)); return { p: lerp([1, SW, -25.5], AT_DOOR, u), ry: Math.PI, state: u < 1 ? "walk" : "door" }; }
+  if (t < T.aku1) {
+    const step = t >= T.masuk + 0.15 && t < T.jangan + 0.1 ? 0.7 : t >= T.masuk2 + 0.1 && t < T.masuk2 + 0.6 ? 0.7 : 0;   // he steps in when it opens, back when it shuts
+    return { p: [AT_DOOR[0], SW, AT_DOOR[2] - step], ry: t >= T.siang ? rotTo(1, 0.4) : Math.PI, state: "door" };
+  }
+  if (t < 35) { const u = cl((t - T.aku1) / (35 - T.aku1)); return { p: lerp(AT_DOOR, [2, 0.02, -24.6], u), ry: rotTo(0.6, 1), state: "run" }; }
+  if (t < T.napak) return { p: [runX(t), 0.02, -24.6], ry: rotTo(1, 0), state: "run" };
+  if (t < T.aku) { const u = ez((t - T.napak) / (T.baling + 0.3 - T.napak)); return { p: lerp(LIFT, UP, u), ry: rotTo(1, 0), state: "lift" }; }
+  if (t < ORBIT.from) { const u = ez((t - T.aku) / (ORBIT.from - T.aku)); return { p: bez(UP, [44, 34, -18], orbitAt(ORBIT.from), u), ry: rotTo(-1, 0.6), state: "fly" }; }
+  if (t < T.lalu) { const p = orbitAt(t), a = Math.PI / 2 + ORBIT.w * (t - ORBIT.from); return { p, ry: rotTo(-Math.sin(a), Math.cos(a)), state: "fly" }; }
+  if (t < T.mati) { const u = ez((t - T.lalu) / (T.mati - 0.4 - T.lalu)); return { p: lerp(orbitAt(T.lalu), OVER, u), ry: rotTo(-1, 0), state: "fly" }; }
+  if (t < T.aku3) return { p: [OVER[0], OVER[1] + 0.15 * Math.sin(t * 9), OVER[2]], ry: rotTo(1, 0.3), state: "hang" };
+  if (t < T.bruk) { const u = cl((t - T.aku3) / (T.bruk - T.aku3)); return { p: [OVER[0], OVER[1] * (1 - u * u) + LAND[1] * u * u, OVER[2]], ry: rotTo(1, 0.3), state: "fall" }; }
+  return { p: LAND, ry: rotTo(1, 0), state: "lie" };
+};
+
+/** the hero's number sign: its turn (radians) and how flat it lies (0 upright, 1 a rotor), from the spin rate over time (integrated at 120 Hz) */
+const rate = (t: number) => {
+  if (t < T.makin) return 4;
+  if (t < T.wuung) return 4 + 26 * ez((t - T.makin) / (T.wuung - T.makin));
+  if (t < T.pelan) return 30 + 45 * ez((t - T.wuung) / 1.2);
+  if (t < T.mati) return 75 * (1 - ez((t - T.pelan) / (T.mati - T.pelan)));
+  if (t < T.mulai) return 0;
+  return 4 * ez((t - T.mulai) / 0.6);
+};
+const SPIN = (() => { const n = Math.ceil(TOTAL * 120) + 2, a = new Float64Array(n); for (let i = 1; i < n; i++) a[i] = a[i - 1] + rate(i / 120) / 120; return a; })();
+export const spinAngle = (t: number) => SPIN[Math.max(0, Math.min(SPIN.length - 1, Math.round(t * 120)))];
+export const spinRate = rate;
+export const rotorFlat = (t: number) => (t < T.wuung ? 0 : t < T.mati + 0.3 ? ez((t - T.wuung) / 0.4) : 1 - ez((t - T.mati - 0.3) / 0.3));
+export const rotorOn = (t: number) => t >= T.wuung && t < T.mati;
+/** the number the spinning sign shows: a new one every 0.12 s while it turns; "?" when it has stopped */
+export const heroNumber = (t: number) => (t >= T.mati + 0.2 && t < T.mulai ? "?" : String(((Math.floor(t / 0.12) * 37) % 99) + 1));
+
+// ---------- the townsfolk: where each stands, scene by scene ----------
+export type Who = "darto" | "tigor" | "engkos" | "joni" | "c1" | "c2" | "c3" | "w1" | "w2" | "b1" | "b2" | "goat";
+export const PEOPLE: Exclude<Who, "goat">[] = ["darto", "tigor", "engkos", "joni", "c1", "c2", "c3", "w1", "w2", "b1", "b2"];
+const LOOKUP: Record<Who, V3> = {                          // from the flight to the fall: everyone stays where they were and looks up
+  darto: [8, PL, 18.8], tigor: [3, SW, -30.2], engkos: [2.8, SW, -32.4], joni: [-8.5, SW, -30.6], c1: [5.0, PL, 15.0], c2: [3.6, PL, 13.6], c3: [2.2, PL, 12.2],
+  w1: [-6, PL, 4], w2: [-3.4, PL, 1.6], b1: [0, SW, -36], b2: [5, PL, -7], goat: GOAT,
+};
+/** the crowd round him at the end, from the square's side, facing him */
+const CROWD: Partial<Record<Who, [number, number]>> = { darto: [-60, 7], c1: [-38, 8.4], tigor: [-15, 7.6], engkos: [5, 8.6], w1: [24, 7.4], w2: [45, 8.2], c2: [64, 7], c3: [-75, 9.4], b2: [80, 9], goat: [33, 5.6] };
+const crowdAt = (w: Who): V3 => { const [deg, r] = CROWD[w] ?? [0, 8], a = (deg * Math.PI) / 180; return [LAND[0] + r * Math.cos(a), w === "goat" || ["darto", "c1", "c2", "c3", "w1", "w2", "b2"].includes(w) ? 0.02 : 0.02, LAND[2] + r * Math.sin(a)]; };
+export const JONI_RUN: [V3, V3] = [[-14, PL, 7], [LAND[0] + 3.2, 0.02, LAND[2] + 1.3]];
+
+export type Place = { p: V3; ry: number; visible: boolean; walk?: number };   // walk: the stride phase when walking
+export const placeOf = (w: Who, t: number): Place => {
+  if (t >= T.satu) {                                       // the end: around him in front of the kelurahan
+    if (w === "b1") return { p: [0, SW, -36], ry: 0, visible: false };
+    if (w === "joni") {
+      if (t < T.lari1) return { p: JONI_RUN[0], ry: face(JONI_RUN[0], LAND), visible: true };
+      const u = cl((t - T.lari1) / (T.tolong - 0.15 - T.lari1));
+      return { p: lerp(JONI_RUN[0], JONI_RUN[1], u), ry: face(JONI_RUN[0], LAND), visible: true, walk: u < 1 ? t * 9 : undefined };
+    }
+    const p = crowdAt(w), talk = t >= T.sekarang1 + 0.3;
+    const partner: Partial<Record<Who, Who>> = { darto: "c1", c1: "darto", tigor: "engkos", engkos: "tigor", w1: "w2", w2: "w1", c2: "b2", b2: "c2", c3: "darto", goat: "w1" };
+    return { p, ry: talk && partner[w] ? face(p, crowdAt(partner[w]!)) : face(p, LAND), visible: true };
+  }
+  if (t >= T.aku) {                                        // the flight to the fall
+    if (w === "tigor" && t >= T.terbuka) { const u = cl((t - T.terbuka) / 0.8); return { p: lerp(LOOKUP.tigor, [0, SW, -35.5], u), ry: Math.PI, visible: u < 1, walk: t * 8 }; }
+    if (w === "b1") return { p: LOOKUP.b1, ry: 0, visible: false };
+    if (["c1", "c2", "c3"].includes(w) && t >= T.kabur) {
+      const k = Number(w[1]) - 1, d = t - T.kabur, p0 = LOOKUP[w];
+      return { p: [p0[0] + (k - 1) * 3.2 * d, PL, p0[2] - 7 * d], ry: rotTo((k - 1) * 0.4, -1), visible: d < 3.5, walk: d * 14 };
+    }
+    if (w === "goat" && t >= T.sekarang) return { p: [POS_RT[0], PL, POS_RT[2] - 1.3], ry: 0, visible: true };
+    return { p: LOOKUP[w], ry: w === "darto" ? Math.PI : w === "engkos" ? rotTo(-1, 0.2) : w === "joni" ? rotTo(0.5, 1) : w === "tigor" ? rotTo(-0.4, 1) : rotTo(0.3, -0.4), visible: true };
+  }
+  // the town before the flight
+  switch (w) {
+    case "darto": return { p: LOOKUP.darto, ry: Math.PI, visible: true };
+    case "c1": case "c2": case "c3": return { p: LOOKUP[w], ry: rotTo(0.7, 1), visible: true };
+    case "tigor": return { p: [-4, PL, 9.4], ry: Math.PI, visible: true };
+    case "w1": case "w2": {
+      const p0: V3 = w === "w1" ? [-5.6, PL, 6.6] : [-2.5, PL, 6.8];
+      if (t < T.dompet + 0.1) return { p: p0, ry: face(p0, [-4, PL, 9.4]), visible: true };
+      const d = t - T.dompet - 0.1, dir = w === "w1" ? -1 : 1;
+      return { p: [p0[0] + dir * 1.9 * d, PL, p0[2] - 1.1 * d], ry: rotTo(dir, -0.6), visible: true, walk: d * 8 };
+    }
+    case "engkos": return { p: LOOKUP.engkos, ry: rotTo(-1, 0.2), visible: true };
+    case "joni": return { p: LOOKUP.joni, ry: rotTo(1, 0.15), visible: true };
+    case "b1": {                                           // 95: walks up to the door, it opens for him, he goes in
+      const a: V3 = [-4, SW, -28], b: V3 = [0, SW, -32.2], c: V3 = [0, SW, -36];
+      if (t < T.satpam) return { p: a, ry: face(a, b), visible: true };
+      if (t < T.bukain) { const u = cl((t - T.satpam) / (T.bukain - T.satpam)); return { p: lerp(a, b, u), ry: face(a, b), visible: true, walk: t * 8 }; }
+      const u = cl((t - T.bukain - 0.25) / 0.7); return { p: lerp(b, c, u), ry: Math.PI, visible: u < 1, walk: t * 8 };
+    }
+    case "b2": {                                           // 40: walks up too, the door stays shut, he bumps into it and sits down; later he rubs his nose
+      const a: V3 = [8.5, SW, -30.6], b: V3 = [0.5, SW, -33.0];
+      if (t < T.angka1) return { p: a, ry: face(a, b), visible: true };
+      if (t < BUMP_AT) { const u = cl((t - T.angka1) / (BUMP_AT - T.angka1)); return { p: lerp(a, b, u), ry: face(a, b), visible: true, walk: t * 8 }; }
+      const u = ez((t - BUMP_AT) / 0.3); return { p: lerp(b, [4.4, SW, -30.0], u), ry: face(a, b), visible: true };
+    }
+    case "goat": return { p: GOAT, ry: rotTo(0.4, 1), visible: true };
+  }
+};
+export const BUMP_AT = wa("puluh.") + 0.05;
+
+/** the bank's door: how far open (0 shut, 1 open), from who it lets in */
+export const doorOpen = (t: number) => {
+  const win = (a: number, b: number) => (t < a || t > b + 0.3 ? 0 : t < a + 0.3 ? ez((t - a) / 0.3) : t < b ? 1 : 1 - ez((t - b) / 0.3));
+  return Math.max(win(T.bukain, T.bukain + 0.9), win(T.masuk, T.jangan - 0.05), win(T.masuk2, T.masuk2 + 0.35), win(T.terbuka - 0.15, T.terbuka + 1.1) * 1.3);
+};
+export const BONK_AT = T.masuk2 + 0.65;                   // the door shuts on his nose
+
+// ---------- the number tags: who wears which number, and the ones that fly ----------
+export const START: Partial<Record<Who, string>> = { darto: "100", tigor: "3", engkos: "92", joni: "99", c1: "87", c2: "64", c3: "95", w1: "70", w2: "81", b1: "95", b2: "40" };
+/** the swaps: each number blows off its owner on "copot" and lands on its new owner at `land` (Tigor gets 100 on "kejatuhan", Darto 3 on the second,
+    the goat Joni's 99 on "kambing"); the scoreboard's 0 flies to Joni on "nol" */
+export const FLIGHTS: { n: string; from: Who | "board"; to: Who; pop: number; land: number }[] = [
+  { n: "100", from: "darto", to: "tigor", pop: T.copot, land: T.kejatuhan + 0.2 },
+  { n: "3", from: "tigor", to: "darto", pop: T.copot + 0.05, land: T.kejatuhan1 + 0.2 },
+  { n: "99", from: "joni", to: "goat", pop: T.copot + 0.1, land: T.kambing },
+  { n: "92", from: "engkos", to: "w2", pop: T.copot + 0.15, land: T.jatuh0 + 0.2 },
+  { n: "87", from: "c1", to: "engkos", pop: T.copot + 0.2, land: T.jatuh0 + 0.05 },
+  { n: "64", from: "c2", to: "c1", pop: T.copot + 0.25, land: T.jatuh0 + 0.35 },
+  { n: "95", from: "c3", to: "b2", pop: T.copot + 0.3, land: T.jatuh0 + 0.5 },
+  { n: "70", from: "w1", to: "c3", pop: T.copot + 0.35, land: T.jatuh0 + 0.65 },
+  { n: "81", from: "w2", to: "w1", pop: T.copot + 0.4, land: T.jatuh0 + 0.8 },
+  { n: "40", from: "b2", to: "c2", pop: T.copot + 0.45, land: T.jatuh0 + 0.95 },
+  { n: "0", from: "board", to: "joni", pop: T.kejatuhan2 + 0.45, land: T.nol },
+];
+export const TAG_Y = 4.4;                                  // a tag floats this high over the feet (the goat's lower)
+export const headOf = (w: Who | "board", t: number): V3 => {
+  if (w === "board") return [BOARD[0] - 2.4, 5.9, BOARD[2] - 0.5];   // the away side's 0
+  const p = placeOf(w, t).p; return [p[0], p[1] + (w === "goat" ? 3.0 : TAG_Y), p[2]];
+};
+/** the number on a person's head at t (null: none) */
+export const tagOf = (w: Who, t: number): string | null => {
+  for (const f of FLIGHTS) if (f.to === w && t >= f.land) return f.n;
+  const lost = FLIGHTS.find((f) => f.from === w);
+  if (lost && t >= lost.pop) return null;
+  return START[w] ?? null;
+};
+/** a flying number: up off the head, round the town in the wind (tumbling like a leaf), then down onto its new owner */
+export const flightAt = (k: number, t: number): { p: V3; spin: V3 } | null => {
+  const f = FLIGHTS[k]; if (t < f.pop || t >= f.land) return null;
+  const a = headOf(f.from, f.pop), b = headOf(f.to, f.land), s = t - f.pop;
+  if (f.from === "board") { const u = cl(s / (f.land - f.pop)); return { p: bez(a, [(a[0] + b[0]) / 2, 22, (a[2] + b[2]) / 2], b, u), spin: [s * 9, s * 6, 0] }; }
+  const ang = 0.9 * s + k * 0.63, r = 9 + (k % 4) * 3, swirl: V3 = [r * Math.cos(ang), 13 + (k % 3) * 3 + 1.5 * Math.sin(s * 2 + k), r * Math.sin(ang)];
+  const rise = ez(s / 1.2), down = ez((t - (f.land - 0.9)) / 0.9);
+  const air = lerp(a, swirl, rise);
+  return { p: lerp(air, b, down), spin: [s * (2 + (k % 3)), s * (3 + (k % 2)), s * 1.3] };
+};
+
+/** the clock's 12 numerals fly off its face on "kehilangan", one after another */
+export const clockNumeral = (k: number, t: number): { p: V3; spin: number } => {
+  const a = (k / 12) * Math.PI * 2, home: V3 = [Math.sin(a) * 1.55, CLOCK.h + Math.cos(a) * 1.55, 2.12];
+  const s = t - (T.kehilangan + k * 0.04); if (s < 0) return { p: home, spin: 0 };
+  return { p: [home[0] + Math.sin(a) * 6 * s + 4 * s, home[1] + 5 * s - 2 * s * s, home[2] + 7 * s], spin: s * 8 };
+};
+/** the price boards flip on "ketuker" (half a turn); the house plate on "Nomor" */
+export const flip = (t: number, at: number) => Math.PI * ez((t - at) / 0.35);
+/** the angkot: waits at the stop, leaves on "Siang" ahead of him; on "Nomor" one passes the hero's house */
+export const angkotX = (t: number) => STOP[0] + 0.8 * Math.max(0, t - T.siang) ** 2;
+export const angkot2Z = (t: number) => -40 + 11 * (t - T.nomor + 1);
+
+// ---------- the shots: a camera at time t, cut hard on its word, about every 2 s (profiles/blok-town.md rule 11); close shots frame what the voice names ----------
+export type Cam = { pos: V3; look: V3; fov?: number };
+const out = (u: number) => 1 - (1 - cl(u)) ** 3;
+const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const WIDE_A: Cam = { pos: [10, 6.2, 16], look: [2, 4.4, -2] }, WIDE_B: Cam = { pos: [9.4, 5.8, 15], look: [2, 4.4, -2] };
+const wide = (t: number): Cam => ({ pos: lerp(WIDE_A.pos, WIDE_B.pos, ez(t / 1.3)), look: lerp(WIDE_A.look, WIDE_B.look, ez(t / 1.3)), fov: 50 });
+const drift = (a: V3, b: V3, t: number, t0: number, d = 2) => lerp(a, b, ez((t - t0) / d));
+const DARTO_HEAD = add(LOOKUP.darto, [0, 3, 0]);
+export const shots: { from: number; cam: (t: number) => Cam; what: string }[] = [
+  // the hook
+  { from: 0, what: "wide: the town square, a number floating over every head, the clock tower (the scale, B137 b)", cam: (t) => wide(t) },
+  { from: T.angka0, what: "close on heads in the queue: their numbers float over them", cam: (t) => ({ pos: drift([10.4, 4.4, 9.4], [10.8, 4.5, 9.0], t, T.angka0), look: [4.6, 3.8, 14.4], fov: 46 }) },
+  { from: T.jujur, what: "Darto's 100 shines", cam: () => ({ pos: [9.4, 4.4, 13.4], look: [8, 3.6, 18.8], fov: 40 }) },
+  { from: T.punya, what: "crash zoom on the hero: his number spins", cam: (t) => { const u = out((t - T.punya) / 0.22); return { pos: lerp([10, 8, 22], [3.6, 3.8, 12.4], u), look: lerp([5, 3, 6], [5, 3.6, 6], u), fov: 44 }; } },
+  { from: T.nggak, what: "close on the spinning sign over his head", cam: (t) => ({ pos: drift([3.0, 4.2, 10.8], [3.3, 4.3, 10.4], t, T.nggak), look: [5, 4.4, 6], fov: 40 }) },
+  // the town
+  { from: T.pak, what: "Pak Darto at his vegetable stall, 100 over his head, a queue", cam: (t) => ({ pos: drift([12.6, 3.6, 9.4], [12.2, 3.7, 9.0], t, T.pak), look: [7.6, 3.2, 17], fov: 54 }) },
+  { from: T.dagangannya, what: "over the queue: he hands over the vegetables, money changes hands", cam: () => ({ pos: [9.6, 6.0, 22.4], look: [5, 2.6, 14.5], fov: 54 }) },
+  { from: T.bang, what: "Bang Tigor, his 3 over his head, two people in front of him", cam: (t) => ({ pos: drift([-4, 3.6, 2.0], [-4, 3.7, 2.6], t, T.bang), look: [-4, 3.2, 9.4], fov: 44 }) },
+  { from: T.baru, what: "side-on: he opens his mouth, they shut their wallets and walk off", cam: () => ({ pos: [4.4, 3.0, 8.0], look: [-4, 2.4, 8.0], fov: 48 }) },
+  { from: T.satpam, what: "the bank: the guard at the sliding door", cam: (t) => ({ pos: drift([6, 5.5, -20], [5.6, 5.4, -20.8], t, T.satpam), look: [1, 2.6, -33], fov: 50 }) },
+  { from: T.bukain, what: "the door opens for the 95", cam: () => ({ pos: [-3.6, 3.0, -25.4], look: [0, 2.6, -33], fov: 48 }) },
+  { from: T.angka1, what: "the 40 walks up, the door stays shut, he bumps into it", cam: () => ({ pos: [5.5, 3.0, -26.0], look: [0.5, 2.2, -33], fov: 50 }) },
+  // the bank: the guard cannot decide, Joni laughs
+  { from: T.kalau, what: "the hero walks up to the bank door, his number spinning", cam: (t) => ({ pos: drift([-5.6, 3.8, -27.0], [-5.6, 3.9, -27.6], t, T.kalau), look: [0.6, 3.2, -29.4], fov: 54 }) },
+  { from: T.pak1, what: "close: Pak Engkos stares at the spinning number, confused", cam: () => ({ pos: [-0.6, 3.6, -28.2], look: [2.4, 3.6, -32.4], fov: 40 }) },
+  { from: T.masuk, what: "side-on: the door opens, shuts, opens", cam: () => ({ pos: [-4.5, 3.4, -26.0], look: [1.0, 2.4, -33.4], fov: 46 }) },
+  { from: T.mas, what: "Mas Joni, 99, by the bank, starts to laugh", cam: (t) => ({ pos: drift([-4.9, 3.4, -24.8], [-5.3, 3.5, -25.2], t, T.mas), look: [-8.5, 3.4, -30.6], fov: 44 }) },
+  { from: T.ketawa, what: "wide at the bank: Joni bent over laughing, the hero at the door", cam: () => ({ pos: [-4, 5.0, -15.4], look: [-4, 2.6, -31], fov: 56 }) },
+  { from: T.kepalamu, what: "close: Joni points at his head, laughing", cam: () => ({ pos: [-5.4, 3.6, -26.8], look: [-8.5, 3.4, -30.6], fov: 42 }) },
+  // the run
+  { from: T.siang, what: "the north road: the angkot pulls away from the stop, he runs after it", cam: (t) => ({ pos: drift([-4, 4.2, -17], [-3.6, 4.3, -17.6], t, T.siang), look: [5, 2, -28], fov: 54 }) },
+  { from: T.makin, what: "tracking beside him: running, the number spins faster", cam: (t) => { const x = runX(t); return { pos: [x - 1, 3.4, -18.4], look: [x + 1.4, 3.2, -24.6], fov: 50 }; } },
+  { from: T.angkaku, what: "close tracking on the sign: a blur", cam: (t) => { const x = runX(t); return { pos: [x + 3.4, 4.4, -20.6], look: [x, 4.0, -24.6], fov: 44 }; } },
+  { from: T.wuung, what: "wide tracking: the sign tips flat into a rotor, dust round his feet", cam: (t) => { const x = runX(t); return { pos: [x - 5, 2.8, -25.8], look: [x + 1, 3.2, -24.6], fov: 54 }; } },
+  { from: T.sampai, what: "low at his feet: they leave the road", cam: (t) => { const x = runX(Math.min(t, T.napak)); return { pos: [x + 3, 0.6, -20.4], look: [x + 0.6, 1.6, -24.6], fov: 54 }; } },
+  { from: T.angkaku2, what: "low angle: he rises under the spinning rotor", cam: () => ({ pos: [UP[0] - 2, 0.8, -18], look: [UP[0], 6.4, -24.6], fov: 56 }) },
+  // the flight
+  { from: T.aku, what: "aerial: he flies over the town square and the clock tower", cam: (t) => ({ pos: drift([26, 30, 30], [24, 31, 28], t, T.aku, 2.4), look: heroAt(t).p, fov: 50 }) },
+  { from: T.anginnya, what: "the square in the wind: the trees bend, the bunting flaps, people hold on", cam: (t) => ({ pos: drift([-14, 6, 14], [-13.4, 6.2, 13.4], t, T.anginnya), look: [2, 7, -4], fov: 56 }) },
+  { from: T.semua, what: "close: Darto's 100 pops off his head", cam: () => ({ pos: [7.0, 4.4, 14.2], look: [8, 4.6, 18.8], fov: 46 }) },
+  { from: T.beterbangan, what: "looking up from the square: numbers tumble in the sky like leaves", cam: (t) => ({ pos: drift([6, 3, 14], [6.4, 3, 13.6], t, T.beterbangan), look: [0, 13, 0], fov: 62 }) },
+  // the numbers land on the wrong heads
+  { from: T.angka2, what: "high: the numbers rain down over the square", cam: (t) => ({ pos: drift([18, 22, 30], [17.4, 21.4, 29], t, T.angka2), look: [2, 4, 0], fov: 52 }) },
+  { from: T.bang1, what: "close at the bank: 100 lands on Tigor's head", cam: () => ({ pos: [6.2, 4.6, -25.6], look: [3, 4.4, -30.2], fov: 42 }) },
+  { from: T.pintu, what: "the bank door opens wide for Tigor, the guard bows", cam: () => ({ pos: [6.8, 3.6, -24.4], look: [1.4, 3.0, -32.6], fov: 50 }) },
+  { from: T.pak2, what: "Darto at his stall: 3 lands on his head", cam: () => ({ pos: [6.2, 4.4, 13.2], look: add(DARTO_HEAD, [0, 0.7, 0]), fov: 46 }) },
+  { from: T.pembelinya, what: "over the stall: the customers run off across the square", cam: () => ({ pos: [10.5, 8.0, 25.0], look: [6.6, 1.6, 9], fov: 58 }) },
+  // the goat, Joni's 0
+  { from: T.angka3, what: "tracking down with Joni's 99 as it falls", cam: (t) => { const p = flightAt(2, t)?.p ?? headOf("goat", T.kambing); return { pos: [p[0] + 4, p[1] + 1, p[2] + 6], look: p, fov: 46 }; } },
+  { from: T.mendarat, what: "the goat by its tree: 99 lands on its head", cam: () => ({ pos: [-14.5, 3.0, -3.4], look: [-12, 2.4, -8], fov: 48 }) },
+  { from: T.sekarang, what: "the RT post: the goat behind the cash box, BENDAHARA RT", cam: (t) => ({ pos: drift([-14.2, 3.0, -5.8], [-14.5, 3.0, -6.3], t, T.sekarang), look: [POS_RT[0], 2.2, POS_RT[2] - 1], fov: 46 }) },
+  { from: T.mas2, what: "Joni by the bank, no number, looking up", cam: () => ({ pos: [-6.2, 2.6, -26.8], look: [-8.5, 4, -30.6], fov: 44 }) },
+  { from: T.kejatuhan2, what: "the football scoreboard: its 0 flies off", cam: () => ({ pos: [-4, 5, 24], look: [BOARD[0], 6, BOARD[2]], fov: 48 }) },
+  { from: T.nol, what: "close: the 0 lands on Joni's head, he is shocked", cam: () => ({ pos: [-6.0, 4.2, -26.8], look: [-8.5, 4.2, -30.6], fov: 40 }) },
+  // the town mixed up
+  { from: T.angin, what: "the hero still spinning over the square, wind", cam: (t) => ({ pos: drift([10, 22, 20], [9.4, 22.6, 19], t, T.angin), look: heroAt(t).p, fov: 46 }) },
+  { from: T.jam, what: "the clock tower: its numerals fly off the face", cam: (t) => ({ pos: drift([2, 13, 12], [2.4, 13.2, 11.4], t, T.jam), look: [0, CLOCK.h, 0], fov: 44 }) },
+  { from: T.harga, what: "the market's price boards flip", cam: () => ({ pos: [7.4, 3.6, 8.6], look: [7.4, 1.8, 16.4], fov: 56 }) },
+  { from: T.cabai, what: "close: CABAI Rp1.000/KG", cam: () => ({ pos: [2.6, 2.6, 12.6], look: [3.6, 1.8, 16.4], fov: 40 }) },
+  { from: T.sendal, what: "close: SENDAL Rp1.000.000", cam: () => ({ pos: [10.1, 2.6, 12.6], look: [11.1, 1.8, 16.4], fov: 40 }) },
+  { from: T.nomor, what: "his house: the number plate flips to an angkot route, an angkot passes", cam: () => ({ pos: [31, 3.4, 7.6], look: [HOUSE[0], 3.3, HOUSE[2] - 0.2], fov: 44 }) },
+  // the fall (the signature moment)
+  { from: T.lalu, what: "the hero over the kelurahan office, the rotor slowing", cam: (t) => ({ pos: drift([-14, 24, 12], [-14.6, 24.4, 11.4], t, T.lalu), look: heroAt(t).p, fov: 46 }) },
+  { from: T.pelan, what: "close on the rotor: slower, slower, stops", cam: (t) => { const p = heroAt(t).p; return { pos: add(p, [3.4, 8.0, 4.4]), look: add(p, [0, 4.0, 0]), fov: 50 }; } },
+  { from: T.baling2, what: "cartoon hang: he looks down, the sign dead, then stops", cam: () => ({ pos: [OVER[0] + 6, OVER[1] + 1.2, OVER[2] + 7], look: [OVER[0], OVER[1] + 2.4, OVER[2]], fov: 44 }) },
+  { from: T.dan, what: "looking down past him: the long way down to the road", cam: () => ({ pos: [OVER[0] + 1.6, OVER[1] + 8, OVER[2] + 2], look: [LAND[0], 0, LAND[2]], fov: 60 }) },
+  { from: T.bruk, what: "low at the kelurahan: BRUKKK, the dust, the shockwave", cam: (t) => ({ pos: drift([-14, 2.2, 7], [-14.4, 2.4, 7.4], t, T.bruk), look: [LAND[0], 2, LAND[2]], fov: 56 }) },
+  { from: T.tepat, what: "wide: he lies in a dent right in front of KANTOR KELURAHAN", cam: (t) => ({ pos: drift([-12, 7, 10], [-12.5, 7.2, 10.5], t, T.tepat), look: [-36, 4, 0], fov: 52 }) },
+  // now
+  { from: T.satu, what: "high: the whole town round him, staring", cam: (t) => ({ pos: drift([-14, 15, 14], [-14.5, 15.5, 14.5], t, T.satu), look: [LAND[0] + 2, 0, LAND[2]], fov: 52 }) },
+  { from: T.mas3, what: "Joni runs to the front, a 0 over his head", cam: (t) => ({ pos: drift([-18.5, 6.5, 10], [-18.9, 6.6, 9.6], t, T.mas3), look: add(placeOf("joni", t).p, [0, 2, 0]), fov: 54 }) },
+  { from: T.tolong, what: "close: Joni on his knees, begging", cam: () => ({ pos: [LAND[0] - 2.0, 3.0, LAND[2] + 3.6], look: [JONI_RUN[1][0], 2.0, JONI_RUN[1][2]], fov: 46 }) },
+  { from: T.sekarang1, what: "the crowd turns to each other, the numbers all wrong", cam: (t) => ({ pos: drift([-16, 6.4, 16], [-16.4, 6.6, 15.4], t, T.sekarang1), look: [-24, 2.6, 0], fov: 54 }) },
+  { from: T.semua1, what: "two by two they talk: Darto and his customer", cam: () => ({ pos: [-17.6, 3.8, -1.0], look: [-23.6, 3.0, -5.8], fov: 48 }) },
+  { from: T.dan1, what: "close: the hero sits up, his number starts to spin again", cam: () => ({ pos: [LAND[0] + 3.4, 3.0, LAND[2] + 3.6], look: [LAND[0], 2.8, LAND[2]], fov: 42 }) },
+  { from: LOOP_AT, what: "the outro: the first shot again (the loop)", cam: (t) => wide(t - LOOP_AT) },
+];
+export const camAt = (t: number): Cam => { let i = 0; while (i < shots.length - 1 && t >= shots[i + 1].from) i++; return shots[i].cam(t); };
+export const CUTS = shots.slice(1).map((s) => s.from);
