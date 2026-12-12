@@ -611,7 +611,7 @@ def check(folder: Path) -> list[str]:
         return out + ["FAIL story.json is not valid JSON"]
     if story.get("look") == "blocky":                                # B147: its own text (bricks) and its own sound, not the other channels'
         if "BlockCaptions" not in idx or "ricks3/Captions" in idx or "<Banner" in idx:
-            out.append("FAIL text format (B147): look blocky shows the narration on bricks with `BlockCaptions` (src/blocky/BlockText.tsx), never the ricks3 `Captions` or a <Banner>")
+            out.append("FAIL text format (B147): look blocky shows the narration as plain-text subtitles with `BlockCaptions` (src/blocky/BlockText.tsx), never the ricks3 `Captions` or a <Banner>")
         if "export function own" not in src.get("sfx.ts", ""):
             out.append("FAIL sound (B147): look blocky makes its own sound: sfx.ts exports `own(story, seconds)` built with src/blocky/synth.ts, no catalogue bed")
         if "src/blocky/" not in "\n".join(src.values()):

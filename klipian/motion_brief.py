@@ -177,7 +177,7 @@ LOOK_RULES = {
     "blocky": "**Look blocky (B146, only when the person asks for it):** a bright three.js world in 3D built in code, blocky R15 people in a cartoon toon finish with an ink "
               "outline, a low-poly set in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN.md` section 14, and its part g is how a "
               "`-create` video is built in it (the folder, the text, the sound, the render) and part h (B147) is its own pace, text and sound: a fast voice (about 2.9 words a "
-              "second), a new scene about every second, words on toy bricks (`BlockCaptions`), its own synthesised effects and music (`own` in `sfx.ts`), never the other "
+              "second), a new scene about every second, the hook and tags on toy bricks, the subtitles plain text (`BlockCaptions`), its own synthesised effects and music (`own` in `sfx.ts`), never the other "
               "channels' hook boxes, one-word captions, pills or catalogue sounds: read it in full before you write the story and build to it.",
     "text": "**Look text (B28):** no objects: kinetic numbers and words in rounded cards like the caption (a counter that rolls, a number that grows, comparison bars, cards that stack or flip, a timeline). Outfit and DM Mono only (B17), palette tokens, the frame filled by type and boxes (empty at most 35 %), a camera move or a new card about every 3 to 4 s (B25). No set rules.",
 }

@@ -51,10 +51,10 @@ const MUSIC_RMS = 0.035, FX_PEAK = 0.55;
 /** the video's own sound: [left, right] at 48 kHz (render.mjs mixes it under the voice, B147) */
 export function own(_story: StoryT, seconds: number): [Buf, Buf] {
   const tr = track(seconds), mus = track(seconds);
-  const hush = (t: number) => t > T.kes3 + 0.25 && t < T.bum + 0.9;             // the music holds its breath before the giant lands, then the BUM alone
+  const hush = (t: number) => (t > T.kes3 + 0.25 && t < T.bum + 0.9) || (t > T.terakhir - 0.55 && t < T.terakhir);   // the music holds its breath before the giant lands (and before his beat, B71), then the BUM alone
   music(mus, 0, seconds, hush);
   const at = (b: Buf, t: number, vol: number, pan = 0) => place(tr, b, t, vol, pan);
-  CUTS.forEach((t, i) => { if (!hush(t)) at(whoosh(0.22, 700 + (i % 4) * 300, 2600, 50 + i), t - 0.08, 0.18, i % 2 ? 0.5 : -0.5); });
+  CUTS.forEach((t, i) => { if (!hush(t - 0.08) && !hush(t)) at(whoosh(0.22, 700 + (i % 4) * 300, 2600, 50 + i), t - 0.08, 0.18, i % 2 ? 0.5 : -0.5); });
   // the hook
   at(whoosh(0.35, 400, 3200, 1), T.kekuatanku - 0.1, 0.35);
   at(slideDown(1400, 300, 0.45), T.kes1 - 0.1, 0.32, 0.4); at(thud(110, 0.3, 2), T.kes1 + 0.33, 0.45, 0.4);

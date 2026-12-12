@@ -3,7 +3,7 @@
    the cilok fly up into Kang Asep's face, Asep falls through the roof of Pak Bewok's steel shop, the awning falls on Bewok (the man of steel), a beam bounces
    him into the water tower, the tower falls and floods the town, Geng Kilat slip, the giant slips too: BUM. Like dominoes, the small one topples the one
    about 1.5 times bigger (Whitehead 1983, Smithsonian). Now the whole town holds on when he walks by. About one shot a second, cut on the words (cast.ts);
-   the words on bricks (BlockTitle, BlockCaptions, BlockTag: the combo counter of the chain and "1,5 KALI"); its own sound in sfx.ts (B147). The hyperbole
+   the hook and the tags on bricks (BlockTitle, BlockTag: the combo counter of the chain and "1,5 KALI"), the subtitles plain text (BlockCaptions); its own sound in sfx.ts (B147). The hyperbole
    (B115, section 14 c): the flick's twinkle, impact frames and hit-stops on the hits, the flight trail, the splash and the wave, the giant's shockwave and
    dust; the outro is the first shot again (the loop). */
 import React, { useLayoutEffect, useMemo } from "react";
@@ -412,7 +412,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
       <BlockTitle rows={HOOK} t={t} alpha={hookAlpha(t)} />
       <Combo t={t} />
       <BlockTag text="1,5 KALI" t={t} a={T.satu} b={T.pak2} top={430} size={110} />
-      <BlockCaptions words={READ} t={t >= LOOP_AT ? t - LOOP_AT : t} size={84} keys={["JENTIK", "BUM", "DOMINO"]} />
+      <BlockCaptions words={READ} t={t >= LOOP_AT ? t - LOOP_AT : t} />
     </AbsoluteFill>
   );
 };

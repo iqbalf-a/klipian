@@ -90,7 +90,8 @@ async function b48() {
   // B60 (ian, 2026-11-24): every sound name is one that none of the recent videos uses; only the fixed channel jingles may repeat.
   const JINGLES = new Set(["jingle-sting", "jingle-outro"]);
   const nameHit = [...me.names].filter((n) => !JINGLES.has(n)).map((n) => ({ n, v: others.filter((o) => o.names.has(n)) })).filter((x) => x.v.length);
-  add(!me.names.size ? "INFO" : nameHit.length ? "FAIL" : "PASS", `B48/B60: the sound names (${me.names.size} distinct): ${!me.names.size ? "sfx.ts not written yet" : nameHit.length ? `REUSED from the recent videos: ${nameHit.map((x) => `${x.n} (${x.v.length}: ${x.v.slice(0, 2).map((o) => o.name).join(", ")}${x.v.length > 2 ? ", ..." : ""})`).join("; ")}` : "none is used by the recent videos (only the fixed jingles repeat)"}`);
+  if (!me.names.size && /export function own\b/.test(existsSync(path.join(dir, "sfx.ts")) ? readFileSync(path.join(dir, "sfx.ts"), "utf8") : "")) add("INFO", "B48/B60: no catalogue sound: this video synthesises its own (sfx.ts own, B147)");
+  else add(!me.names.size ? "INFO" : nameHit.length ? "FAIL" : "PASS", `B48/B60: the sound names (${me.names.size} distinct): ${!me.names.size ? "sfx.ts not written yet" : nameHit.length ? `REUSED from the recent videos: ${nameHit.map((x) => `${x.n} (${x.v.length}: ${x.v.slice(0, 2).map((o) => o.name).join(", ")}${x.v.length > 2 ? ", ..." : ""})`).join("; ")}` : "none is used by the recent videos (only the fixed jingles repeat)"}`);
   // ian, 2026-11-25 (B42, B46 i and k): the people and the props are checked by machine too, a hit is a FAIL (people) or a FLAG (props, a word list that grows).
   // People: a name ("Pak Darto") that an earlier story already gave to a person, and an Outfit that is not different from every earlier one in at least three of its parts.
   const narr = (d) => { try { return (JSON.parse(readFileSync(path.join(d, "story.json"), "utf8")).beats ?? []).map((b) => b.narration ?? "").join(" "); } catch { return ""; } };
@@ -469,9 +470,17 @@ const sfxFile = path.join(dir, "sfx.ts");
 if (existsSync(sfxFile)) {
   const sfxSrc = readFileSync(sfxFile, "utf8");
   const total = beats.reduce((a, b) => a + (b.dur ?? 0), 0);
-  let events = null;
-  try { events = (await import(pathToFileURL(sfxFile).href)).sfx(story); } catch (e) { add("FAIL", `B13: sfx.ts does not run (${String(e.message).slice(0, 100)})`); }
-  if (events) {
+  let events = null, mod = null;
+  try { mod = await import(pathToFileURL(sfxFile).href); events = mod.sfx(story); } catch (e) { add("FAIL", `B13: sfx.ts does not run (${String(e.message).slice(0, 100)})`); }
+  if (events && story.look === "blocky" && typeof mod?.own === "function") {      // B147: blocky synthesises its own sound; the track itself is checked, the per-object sounds are heard in the quick look
+    let tr = null; try { tr = mod.own(story, total); } catch (e) { add("FAIL", `B13/B147: own() in sfx.ts does not run (${String(e.message).slice(0, 100)})`); }
+    if (tr) {
+      const L = tr[0] ?? [], secs = L.length / 48000; let pk = 0, q = 0; for (const c of tr) for (const v of c) { pk = Math.max(pk, Math.abs(v)); q += v * v; }
+      const rms = Math.sqrt(q / Math.max(1, L.length * tr.length)), ok = tr.length === 2 && secs >= total - 0.05 && rms > 1e-3 && pk <= 1;
+      add(ok ? "PASS" : "FAIL", `B13/B147: its own sound: own() gives ${tr.length} channels, ${secs.toFixed(2)} s for a ${total.toFixed(2)} s video, peak ${pk.toFixed(2)}, rms ${rms.toFixed(3)}${ok ? "" : " (needs [left, right] at 48 kHz, the whole video, not silent, peak at most 1)"}; ${events.length} catalogue events (none expected)`);
+      add("HUMAN", "B13/B147: listen to the quick look: a sound on every object and hit, the music well under the voice");
+    }
+  } else if (events) {
     const { SFX_NAMES } = await import("../src/catalog.ts");
     const unknown = [...new Set(events.map((e) => e.name).filter((n) => !SFX_NAMES.includes(n)))];
     add(unknown.length === 0 ? "PASS" : "FAIL", `B15: every sound is from the locked set (${unknown.length ? `not in src/catalog.ts SFX: ${unknown.join(", ")}` : `${events.length} events`})`);
@@ -492,9 +501,16 @@ if (existsSync(sfxFile)) {
   const sfxF = path.join(dir, "sfx.ts");
   if (turnId && existsSync(sfxF)) {
     try {
-      const ev = (await import(pathToFileURL(sfxF).href)).sfx(story), t0 = starts[turnId];
-      const inGap = ev.filter((e) => e.t > t0 - 0.5 - 1e-9 && e.t < t0 - 1e-9), onBeat = ev.filter((e) => e.t >= t0 - 1e-9 && e.t <= t0 + 0.25);
-      add(!inGap.length && onBeat.length ? "PASS" : "FLAG", `B71 silence before the turn: beat ${turnId} starts at ${t0.toFixed(1)} s; ${inGap.length ? `${inGap.length} sound(s) in the 0.5 s before it (${inGap.map((e) => e.name).join(", ")}): clear the gap` : "the 0.5 s before it is silent"}${onBeat.length ? "" : "; no sound within 0.25 s after it: the first sound after the silence is the loudest of the video"}`);
+      const mod = await import(pathToFileURL(sfxF).href), t0 = starts[turnId];
+      if (story.look === "blocky" && typeof mod.own === "function") {        // B147: the silence is measured in the own track: the 0.5 s before the beat against its first 0.25 s
+        const tr = mod.own(story, beats.reduce((a, b) => a + (b.dur ?? 0), 0)), rmsOf = (a, b) => { const i0 = Math.max(0, Math.round(a * 48000)), i1 = Math.round(b * 48000); let q = 0, n = 0; for (const c of tr) for (let i = i0; i < Math.min(i1, c.length); i++) { q += c[i] * c[i]; n++; } return Math.sqrt(q / Math.max(1, n)); };
+        const gap = rmsOf(t0 - 0.5, t0), hit = rmsOf(t0, t0 + 0.25), quiet = gap < 0.003 || gap < hit / 6;
+        add(quiet && hit > 0.003 ? "PASS" : "FLAG", `B71 silence before the turn (own sound, B147): beat ${turnId} starts at ${t0.toFixed(1)} s; the 0.5 s before it ${quiet ? "is quiet" : "is not quiet"} (rms ${gap.toFixed(3)}), its first 0.25 s rms ${hit.toFixed(3)}${quiet ? "" : ": hush the music and effects there"}${hit > 0.003 ? "" : "; no sound on the beat"}`);
+      } else {
+        const ev = mod.sfx(story);
+        const inGap = ev.filter((e) => e.t > t0 - 0.5 - 1e-9 && e.t < t0 - 1e-9), onBeat = ev.filter((e) => e.t >= t0 - 1e-9 && e.t <= t0 + 0.25);
+        add(!inGap.length && onBeat.length ? "PASS" : "FLAG", `B71 silence before the turn: beat ${turnId} starts at ${t0.toFixed(1)} s; ${inGap.length ? `${inGap.length} sound(s) in the 0.5 s before it (${inGap.map((e) => e.name).join(", ")}): clear the gap` : "the 0.5 s before it is silent"}${onBeat.length ? "" : "; no sound within 0.25 s after it: the first sound after the silence is the loudest of the video"}`);
+      }
     } catch { /* the sfx.ts failure is already a FAIL above */ }
   }
   // the treatment: a benchmark and three structures before the story (TREATMENT.md next to the video)
