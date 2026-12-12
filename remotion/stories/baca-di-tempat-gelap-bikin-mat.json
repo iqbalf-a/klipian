@@ -1,0 +1,193 @@
+{
+  "bible": 1,
+  "question": "Apakah membaca di tempat gelap bikin mata minus?",
+  "titles": [
+    "Baca di Tempat Gelap Bikin Mata Minus? Ternyata Cuma Bikin Lelah",
+    "Mata Minus Bukan Karena Baca di Tempat Gelap, Ini Penyebabnya",
+    "Kenapa Mata Capek Saat Baca di Tempat Redup, dan Kenapa Tidak Rusak"
+  ],
+  "duration": 41.0,
+  "look": "2d",
+  "theme": "sky",
+  "stage": "steps",
+  "captions": true,
+  "music": {
+    "track": "bed-dream"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.5,
+      "narration": "Baca di tempat gelap, bikin mata minus. Kata siapa?",
+      "text": "Baca gelap, mata minus?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Baca gelap, mata minus?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "otot",
+      "kind": "lens",
+      "dur": 9,
+      "narration": "Di tempat redup, huruf susah dibaca. Otot kecil di dalam mata harus menegang terus supaya hurufnya tetap tajam.",
+      "text": "Otot mata menegang",
+      "kicker": "DI DALAM MATA",
+      "headline": "Otot mata menegang",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lelah",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Lama-lama mata jadi capek. Matanya bisa merah, dan kepala ikut pusing.",
+      "text": "Mata capek, merah, pusing",
+      "kicker": "LAMA-LAMA",
+      "headline": "Mata capek",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 7.5,
+      "narration": "Tapi itu cuma lelah. Begitu mata dipejamkan dan istirahat, ototnya kendur lagi. Matanya tidak rusak.",
+      "text": "MITOS: gelap bikin minus",
+      "kicker": "MITOS",
+      "headline": "Cuma lelah, tidak rusak",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "minus",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Mata minus terjadi karena bola mata tumbuh terlalu panjang, jadi cahaya jatuh di depan retina.",
+      "text": "Bola mata terlalu panjang",
+      "kicker": "MATA MINUS",
+      "headline": "Bola mata terlalu panjang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "luar",
+      "kind": "tips",
+      "dur": 5.5,
+      "narration": "Anak yang lebih sering main di luar ruangan, lebih jarang minus.",
+      "text": "Main di luar, jarang minus",
+      "kicker": "YANG MEMBANTU",
+      "headline": "Sering main di luar",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Membaca di tempat redup tidak merusak mata; belum ada bukti bahwa cahaya redup merusak mata.",
+      "beats": [
+        "hook",
+        "hasil"
+      ],
+      "sources": [
+        "https://www.zeiss.com/vision-care/int/better-vision/health-prevention/does-reading-in-poor-light-damage-your-eyes-.html",
+        "https://healthcare.utah.edu/healthfeed/2021/11/can-reading-low-light-harm-your-eyes-top-10-eye-health-myths-debunked",
+        "https://www.harvardhealth.org/healthbeat/safeguarding-your-sight"
+      ]
+    },
+    {
+      "text": "Membaca di cahaya redup membuat mata bekerja lebih keras: otot siliaris harus menegangkan lensa mata agar huruf terbaca.",
+      "beats": [
+        "otot"
+      ],
+      "sources": [
+        "https://www.zeiss.com/vision-care/int/better-vision/health-prevention/does-reading-in-poor-light-damage-your-eyes-.html"
+      ]
+    },
+    {
+      "text": "Membaca di cahaya redup membuat mata lebih cepat lelah, bisa sampai mata merah dan sakit kepala.",
+      "beats": [
+        "lelah"
+      ],
+      "sources": [
+        "https://www.zeiss.com/vision-care/int/better-vision/health-prevention/does-reading-in-poor-light-damage-your-eyes-.html",
+        "https://www.harvardhealth.org/healthbeat/safeguarding-your-sight"
+      ]
+    },
+    {
+      "text": "Mata yang lelah karena membaca di cahaya redup pulih begitu dipejamkan dan diistirahatkan.",
+      "beats": [
+        "hasil"
+      ],
+      "sources": [
+        "https://www.zeiss.com/vision-care/int/better-vision/health-prevention/does-reading-in-poor-light-damage-your-eyes-.html"
+      ]
+    },
+    {
+      "text": "Mata minus terjadi ketika bola mata tumbuh terlalu panjang dari depan ke belakang, sehingga cahaya terfokus di depan retina.",
+      "beats": [
+        "minus"
+      ],
+      "sources": [
+        "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/nearsightedness-myopia",
+        "https://www.harvardhealth.org/blog/curbing-nearsightedness-in-children-can-outdoor-time-help-202212152868"
+      ]
+    },
+    {
+      "text": "Anak yang lebih banyak menghabiskan waktu di luar ruangan lebih kecil kemungkinannya menjadi rabun jauh.",
+      "beats": [
+        "luar"
+      ],
+      "sources": [
+        "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/nearsightedness-myopia",
+        "https://www.harvardhealth.org/blog/curbing-nearsightedness-in-children-can-outdoor-time-help-202212152868"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Baca di tempat gelap bikin mata minus? Tidak ada bukti cahaya redup merusak mata. Di tempat redup, otot kecil di dalam mata bekerja lebih keras supaya huruf tetap tajam, jadi mata cepat lelah, bisa merah dan bikin pusing. Begitu dipejamkan dan istirahat, mata pulih lagi. Mata minus terjadi karena bola mata tumbuh terlalu panjang, dan anak yang sering main di luar ruangan lebih jarang minus. Sumber: ZEISS Vision Care, University of Utah Health, Harvard Health, National Eye Institute.",
+    "hashtags": [
+      "#matalelah",
+      "#mataminus",
+      "#mitos",
+      "#faktaseru",
+      "#shorts"
+    ]
+  },
+  "thumb": "Baca gelap, *mata minus*?",
+  "needs": []
+}
