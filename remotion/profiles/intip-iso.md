@@ -37,6 +37,11 @@ Shorts first. A long video (3 to 5 min: hook and promise in 15 s, the whole mode
 10. **One highlight per point:** each of the 2 or 3 points gets a highlight colour or an arrow on the part being said, so the eye goes there first. In a journey topic, the viewer's own thing (their parcel) keeps one colour from start to end among the grey others (focus + context).
 11. Studio also advised saving modular assets (trees, cars, people, building boxes) to reuse in later videos. That conflicts with DESIGN.md B42/B48 (nothing from the last 10 videos), so it is not a rule here: B42/B48 win.
 
+## Story clarity (ian 2026-12-12, after the first video: "jujur topik ini membingungkan, maksudnya biaya termahal gmna?")
+
+12. **A number says its why:** a claim with a number or a "most/biggest/cheapest" (a cost share, a speed, a record) gets one sentence in the narration that says WHY, in everyday words, before or with the number. The first parcel video said "the last kilometre is the most expensive" without the why and confused ian; the rewrite added it (a truck spreads its cost over many parcels; a courier stops at every door for one or two).
+13. **The source's own term:** use the exact term the source uses, never a near word the viewer reads differently. The source said 53 % of the courier's *biaya pengiriman* (the company's cost); the first script said *ongkir* (what the buyer pays), which turned the claim wrong.
+
 ## Not decided yet
 
 The title pattern and the YouTube Studio targets. They are added here from this channel's own numbers after the first 5 videos, in the same way as in `klipian-intip.md` and `sebatang-cerita.md`. Rules 3 to 8 are judged then too.
