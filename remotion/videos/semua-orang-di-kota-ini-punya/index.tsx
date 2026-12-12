@@ -1,11 +1,12 @@
-/* Semua orang di kota ini punya kekuatan super, kekuatanku cuma bikin orang kesandung (look blocky, B146, remade fast to B147 and Blok Town's own story shape):
-   in Blok Town everyone has a power; the hero's only power makes people trip. One flick sets off a chain across the town: Bang Jaka trips into his cilok cart,
-   the cilok fly up into Kang Asep's face, Asep falls through the roof of Pak Bewok's steel shop, the awning falls on Bewok (the man of steel), a beam bounces
-   him into the water tower, the tower falls and floods the town, Geng Kilat slip, the giant slips too: BUM. Like dominoes, the small one topples the one
-   about 1.5 times bigger (Whitehead 1983, Smithsonian). Now the whole town holds on when he walks by. About one shot a second, cut on the words (cast.ts);
-   the hook and the tags on bricks (BlockTitle, BlockTag: the combo counter of the chain and "1,5 KALI"), the subtitles plain text (BlockCaptions); its own sound in sfx.ts (B147). The hyperbole
-   (B115, section 14 c): the flick's twinkle, impact frames and hit-stops on the hits, the flight trail, the splash and the wave, the giant's shockwave and
-   dust; the outro is the first shot again (the loop). */
+/* Semua orang di kota ini punya kekuatan super, kekuatanku cuma bikin orang kesandung (look blocky, B146; remade at 100 s with the channel's calmer pace,
+   profiles/blok-town.md rule 11): in this town everyone has a power (Kang Asep flies, Pak Bewok is made of steel, Geng Kilat outrun a motorbike, the giant
+   walks over the roofs); the hero's only power makes people trip, and Geng Kilat laugh at him. One flick sets off a chain across the town: Bang Jaka trips
+   into his cilok cart, a cilok hits Kang Asep's face in the sky, he falls through the roof of Pak Bewok's steel shop, the roof falls on Bewok, a beam
+   bounces him over the town like a rubber ball; a stray cilok topples the domino contest (each domino can topple one about 1.5 times bigger, Whitehead
+   1983, Smithsonian); Bewok drops into the water tower, it falls and floods the town, Geng Kilat slip; the giant comes to help and slips too: BOOM. Now
+   nobody laughs, and the whole town holds on when he walks by. A shot about every 2 s, cut on the words (cast.ts); the hook and the tags on bricks
+   (BlockTitle, BlockTag: the combo counter and "1,5 KALI"), the subtitles plain text (BlockCaptions); its own sound in sfx.ts (B147). The outro is the
+   first shot again (the loop). */
 import React, { useLayoutEffect, useMemo } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
@@ -24,18 +25,22 @@ import storyJson from "./story.json";
 import WORDS from "./words.json";
 import { buildTown } from "./world.ts";
 import {
-  ASEP_HIT, BEWOK, CART_X, COMBO, DOM, DOMINOES, GIANT_S, HERO, KIOS, LANES, LOOP_AT, POT, ROOF, SPLASH, SPLASH_AT, SW, T, TANK_H, TANK_HIT, TOTAL, TOWER, TOWER_DIR,
-  asepAt, bewokAt, camAt, cartZ, cilokAt, domAngle, flooded, floodFront, gangZ, giantFall, giantX, held, jakaZ, slipAt, strollZ, towerFall,
+  ASEP_HIT, BEWOK, BOUNCE, BOUNCE_AT, CART_X, COMBO, DOM, DOMINOES, GANG_SIT, GIANT_S, GONE_AT, GONE_P, HERO, KIOS, LANES, LOOP_AT, POT, ROOF, SPLASH, SPLASH_AT, SW, T, TANK_H,
+  TANK_HIT, TOTAL, TOWER, TOWER_DIR, asepAt, bewokAt, camAt, cartZ, cilokAt, domAngle, flooded, floodFront, gangZ, giantFall, giantWalking, giantX, held, jakaZ, later,
+  RACE, rollX, slipAt, strollZ, towerFall, tripB,
 } from "./cast.ts";
 
 export const story = storyJson as unknown as StoryT;
 const FPS = 30, W = 1080, H = 1920, P = TONE;
-const READ = WORDS as CapWord[];
+/** the subtitles: the voice's words, a split "guling -guling" joined, two words spelled as the story spells them */
+const READ = (WORDS as CapWord[]).reduce<CapWord[]>((acc, w) => {
+  if (w.w.startsWith("-") && acc.length) { const p = acc[acc.length - 1]; acc[acc.length - 1] = { ...p, w: p.w + w.w, b: w.b }; return acc; }
+  acc.push({ ...w, w: ({ "ngerobokan": "ngerobohkan", "BOOM!": "BUMMM!" } as Record<string, string>)[w.w] ?? w.w }); return acc;
+}, []);
 const rotTo = (dx: number, dz: number) => Math.atan2(dx, dz);   // rotation.y that faces (dx, dz); 0 faces +z
 const FACE_CAM = rotTo(-0.75, 1), FACE_ROAD = rotTo(-1, 0.2);
-const later = (t: number) => t >= T.sekarang;
 
-// ---------- the cast (all drawn for this video; the hero is the Blok Town mascot, the only one with the "two block" hair, section 14 a) ----------
+// ---------- the cast (all drawn for this video; the hero is the channel's mascot, the only one with the "two block" hair, section 14 a) ----------
 const HERO_DEF: Partial<CharacterDef> = { ...BASE, hair: { style: "two block", color: BASE.hair.color } };
 const JAKA: Partial<CharacterDef> = { skin: "#c98f68", hair: { style: "belah tengah", color: "#1d1a1c" }, accessories: [{ kind: "topi", color: "#ff8fb1" }],
   outfit: { torso: { kind: "stripes", color: "#f6a623", color2: "#ffffff", bands: 4 }, sleeves: { color: "#f6a623", length: 0.35 }, legs: { color: "#2f6b4f", shoes: "#2c2c31" } } };
@@ -92,51 +97,74 @@ const LIE = (t: number, i = 0) => ({ "L.shoulderRoll": 80, "R.shoulderRoll": 80,
 /** "satu kota langsung pegangan": arms round a pole, knees bent, shaking */
 const CLING = (t: number, i: number) => ({ "L.shoulderPitch": 85, "R.shoulderPitch": 85, "L.elbow": 80, "R.elbow": 80, "L.shoulderRoll": -28, "R.shoulderRoll": -28,
   "L.hipPitch": 18, "R.hipPitch": 18, "L.knee": 28, "R.knee": 28, rootY: -0.15 + 0.04 * Math.sin(t * 47 + i), headYaw: 25 * Math.sin(i) });
+/** Geng Kilat laughing: bent over, a hand on the belly, the other pointing; rolling on the ground from "guling" */
+const LAUGH = (t: number, i: number) => ({ torsoPitch: 20 + 8 * Math.sin(t * 14 + i), "L.shoulderPitch": 30, "L.elbow": 100, "L.shoulderRoll": 20, "R.shoulderPitch": 85, "R.elbow": 5,
+  headPitch: -10, rootY: 0.05 * Math.abs(Math.sin(t * 14 + i)) });
+const FLEX = { "L.shoulderRoll": 80, "R.shoulderRoll": 80, "L.elbow": 120, "R.elbow": 120, "L.shoulderPitch": 10, "R.shoulderPitch": 10, torsoPitch: -4, headPitch: -4 };
+const THUMB = { "R.shoulderPitch": 80, "R.elbow": 85, "R.shoulderRoll": -10, "L.shoulderRoll": 30, "L.elbow": 100, headPitch: 6 };
 const v3 = new THREE.Vector3();
 const handAt = (a: Avatar15, s: "L" | "R"): V3 => { a.handAnchor(s).getWorldPosition(v3); return [v3.x, v3.y, v3.z]; };
 /** where each one holds on at the end, when the hero walks by (a pole, a tree, each other) */
 const HOLD_ON = { jaka: [9.0, 0, rotTo(1, 0)], asep: [10.2, 0, rotTo(-1, 0)], bewok: [9.4, -9, rotTo(1, 0)], gang: [[8.6, -5, rotTo(1, 0)], [9.4, -4.4, rotTo(-0.3, -1)], [9.4, -5.6, rotTo(-0.3, 1)]] } as const;
 const holdOn = (a: Avatar15, at: readonly number[], t: number, i: number) => {
   a.root.visible = true; a.root.position.set(at[0], SW, at[1]); a.root.rotation.set(0, at[2], 0);
-  a.setPose(t < T.satu2 ? { ...STAND, headYaw: -30, "L.shoulderPitch": 20, "R.shoulderPitch": 20 } : blend(STAND, CLING(t, i), seg(t, T.satu2, T.satu2 + 0.15)));
-  face(a, t < T.satu2 ? "grimace" : "shock");
+  a.setPose(t < T.satu3 ? { ...STAND, headYaw: -30, "L.shoulderPitch": 20, "R.shoulderPitch": 20 } : blend(STAND, CLING(t, i), seg(t, T.satu3, T.satu3 + 0.15)));
+  face(a, t < T.satu3 ? "grimace" : "shock");
 };
 
 const animate = (c: Cast, t: number) => {
-  // the hero: the shrug, the point, the mischief, the flick; he watches the chain; the ground shakes; the smug shrug; later he strolls by
+  // the hero: the shrug, the point; looks around at the town's powers; teased: the shrug, the flick, flat; the cross morning, the flick; he watches the chain;
+  // the ground shakes; the smug shrug; later he strolls by
   const h = c.hero;
   if (later(t)) {
+    const go = t >= T.sekarang;
     h.root.position.set(7.4, SW, strollZ(t)); h.root.rotation.set(0, 0, 0);
-    h.setPose({ ...walk(2 * Math.PI * 1.0 * (t - T.sekarang), 0.6), "L.shoulderPitch": -20, "R.shoulderPitch": -20, "L.elbow": 20, "R.elbow": 20, headYaw: 15 * Math.sin(t * 2) });
-    face(h, t < T.satu2 ? "happy" : "wink");
+    h.setPose(go ? { ...walk(2 * Math.PI * 1.0 * (t - T.sekarang), 0.6), "L.shoulderPitch": -20, "R.shoulderPitch": -20, "L.elbow": 20, "R.elbow": 20, headYaw: 15 * Math.sin(t * 2) } : { ...STAND, headYaw: -20 });
+    face(h, t < T.satu3 ? "happy" : "wink");
   } else {
     h.root.position.set(...HERO);
-    h.root.rotation.set(0, t >= T.pagi && t < T.kena ? FACE_ROAD : FACE_CAM, 0);
-    const rub = 8 * Math.sin(t * 18), up = t >= T.terakhir && t < T.bum + 0.9;
+    const atTripper = t >= T.aku0 && t < T.udah, atRoad = t >= T.pagi && t < T.kena;
+    h.root.rotation.set(0, atTripper ? rotTo(0.3, 1) : atRoad ? FACE_ROAD : FACE_CAM, 0);
+    const rub = 8 * Math.sin(t * 18), up = t >= T.terakhir && t < T.bum + 0.9, flickAt = t < T.pagi ? T.jentik0 : T.jentik;
+    const FLICK = { ...STAND, "R.shoulderPitch": 85, "R.elbow": 10, "R.shoulderRoll": -10, headPitch: -4 };
     h.setPose(t < T.kekuatanku ? { ...STAND, headYaw: 10 * Math.sin(t * 1.3) }
       : t < T.cuma ? blend(STAND, SHRUG, seg(t, T.kekuatanku, T.kekuatanku + 0.2))
       : t < T.kes1 + 0.3 ? { ...STAND, "R.shoulderPitch": 80, "R.shoulderRoll": -20, "R.elbow": 10, headYaw: -15 }
-      : t < T.pagi ? blend(STAND, SHRUG, seg(t, T.kes1 + 0.3, T.kes1 + 0.5))
+      : t < T.kalau ? { ...STAND, headYaw: 30 * Math.sin(t * 0.8), headPitch: t >= T.hah && t < T.pak ? -25 : 0 }
+      : t < T.aku0 ? blend(STAND, SHRUG, seg(t, T.kalau, T.kalau + 0.2))
+      : t < T.jentik0 ? { ...STAND, "R.shoulderPitch": 60, "R.elbow": 40 }
+      : t < T.udah ? FLICK
+      : t < T.geng1 ? blend(STAND, SHRUG, seg(t, T.udah, T.udah + 0.2))
+      : t < T.pagi ? { ...STAND, "L.shoulderRoll": 10, "R.shoulderRoll": 10, headYaw: -35, headPitch: 4 }
       : t < T.jentik ? { "L.shoulderPitch": 45 + rub, "R.shoulderPitch": 45 - rub, "L.elbow": 100, "R.elbow": 100, "L.shoulderRoll": -15, "R.shoulderRoll": -15, torsoPitch: 8, headPitch: 6 }
-      : t < T.jentik + 0.6 ? { ...STAND, "R.shoulderPitch": 85, "R.elbow": 10, "R.shoulderRoll": -10, headPitch: -4 }
+      : t < T.jentik + 0.6 ? FLICK
       : up ? { "L.shoulderRoll": 55, "R.shoulderRoll": 55, "L.elbow": 20, "R.elbow": 20, headPitch: -32, rootY: 0.05 * Math.sin(t * 40), "L.knee": 15, "R.knee": 15 }
       : t >= T.bum + 0.9 ? blend(STAND, SHRUG, seg(t, T.bum + 0.9, T.bum + 1.1))
       : { "L.shoulderPitch": 35, "R.shoulderPitch": 40, "L.elbow": 115, "R.elbow": 110, "L.shoulderRoll": 12, "R.shoulderRoll": 12, headPitch: -6, headYaw: -15 });
-    face(h, t < T.kekuatanku ? "smile" : t < T.cuma ? "confused" : t < T.kes1 + 0.3 ? "wink" : t < T.pagi ? "grimace" : t < T.jentik + 0.6 ? "wink"
+    face(h, t < T.kekuatanku ? "smile" : t < T.cuma ? "confused" : t < T.kes1 + 0.3 ? "wink" : t < T.kalau ? "happy" : t < T.aku0 ? "confused"
+      : t < T.udah ? (t >= flickAt ? "wink" : "smile") : t < T.geng1 ? "confused" : t < T.pagi ? "angry" : t < T.jentik + 0.6 ? "wink"
       : t < T.kena ? "laugh" : t < T.terakhir ? "grimace" : up ? "shock" : "wink");
   }
 
-  // the passer-by in the hook: walks away up the sidewalk and trips flat on "kesandung"
-  const tr = c.tripper, fall = seg(t, T.kes1, T.kes1 + 0.35);
-  tr.root.visible = t < T.pagi;
-  tr.root.position.set(9.2, SW, 20 - 2.7 * Math.min(t, T.kes1) - 1.6 * fall); tr.root.rotation.set(fall * Math.PI / 2, Math.PI, 0);
-  tr.setPose(t < T.kes1 ? walk(2 * Math.PI * 1.1 * t + Math.PI / 2) : blend({ "L.shoulderPitch": 120, "R.shoulderPitch": 120, "L.hipPitch": -20 }, { "L.shoulderPitch": 170, "R.shoulderPitch": 170 }, fall));
-  face(tr, t < T.kes1 ? "happy" : "shock");
+  // the passer-by: walks away up the sidewalk and trips flat on the first "kesandung"; comes back toward the hero and trips on the second
+  const tr = c.tripper;
+  if (t < T.hah) {
+    const fall = seg(t, T.kes1, T.kes1 + 0.35);
+    tr.root.visible = true; tr.root.position.set(9.2, SW, 20 - 2.7 * Math.min(t, T.kes1) - 1.6 * fall); tr.root.rotation.set(fall * Math.PI / 2, Math.PI, 0);
+    tr.setPose(t < T.kes1 ? walk(2 * Math.PI * 1.1 * t + Math.PI / 2) : blend({ "L.shoulderPitch": 120, "R.shoulderPitch": 120, "L.hipPitch": -20 }, { "L.shoulderPitch": 170, "R.shoulderPitch": 170 }, fall));
+    face(tr, t < T.kes1 ? "happy" : "shock");
+  } else if (t >= T.aku0 - 0.6 && t < T.pagi) {
+    const fall = seg(t, T.kesB, T.kesB + 0.35);
+    tr.root.visible = true; tr.root.position.set(8.2, SW, tripB(t) - 1.6 * fall); tr.root.rotation.set(fall * Math.PI / 2, Math.PI, 0);
+    tr.setPose(t < T.kesB ? walk(2 * Math.PI * 1.1 * t) : t < T.kesB + 1 ? blend({ "L.shoulderPitch": 120, "R.shoulderPitch": 120, "L.hipPitch": -20 }, { "L.shoulderPitch": 170, "R.shoulderPitch": 170 }, fall) : LIE(t, 5));
+    face(tr, t < T.kesB ? "happy" : "shock");
+  } else tr.root.visible = false;
 
-  // Bang Jaka: pushes his cart, trips on "kesandung", slides into it on "nabrak", lies there; later he hugs a pole
+  // Bang Jaka: from "Pagi" pushes his cart, trips on "kesandung", slides into it on "nabrak", lies there; later he hugs a pole
   const j = c.jaka;
   if (later(t)) holdOn(j, HOLD_ON.jaka, t, 0);
   else {
+    j.root.visible = t >= T.pagi - 0.1;
     const trip = seg(t, T.kes2, T.kes2 + 0.3);
     j.root.position.set(CART_X, 0.35 * trip, jakaZ(t)); j.root.rotation.set(trip * Math.PI / 2, 0, 0);
     j.setPose(t < T.kes2 ? { ...walk(2 * Math.PI * 1.0 * t), "L.shoulderPitch": 70, "R.shoulderPitch": 70, "L.elbow": 20, "R.elbow": 20, torsoPitch: 10 }
@@ -144,74 +172,92 @@ const animate = (c: Cast, t: number) => {
     face(j, t < T.jentik ? "happy" : t < T.kes2 ? "confused" : t < T.nabrak + 0.3 ? "shock" : "sleepy");
   }
   // the cart: with him, a jolt on "nabrak", it tips onto its front; later it is gone
-  const w = c.wagon; w.visible = !later(t);
+  const w = c.wagon; w.visible = t >= T.pagi - 0.1 && !later(t);
   w.position.set(CART_X, 0, cartZ(t) + 1.2); w.rotation.set((Math.PI / 2) * 0.86 * seg(t, T.nabrak, T.nabrak + 0.4), 0, 0);
 
-  // Kang Asep: circles in the sky, is hit, spins down onto the roof and through it; later he hugs the far pole
+  // Kang Asep: circles over the town, is hit, spins in the air shouting, falls through the roof; later he hugs the far pole
   const a = c.asep, ap = asepAt(t);
   if (later(t)) holdOn(a, HOLD_ON.asep, t, 1);
   else {
-    a.root.visible = t < T.atapnya + 0.35;
+    a.root.visible = t < T.menjebol + 0.35;
     a.root.position.set(...ap.p);
-    if (t < T.ciloknya) { const fa = t * 0.75; a.root.rotation.set(1.3, rotTo(-Math.sin(fa), Math.cos(fa)), -0.3); a.setPose(FLY); face(a, "laugh"); }
+    if (t < T.satu0) { const fa = t * 0.75; a.root.rotation.set(1.3, rotTo(-Math.sin(fa), Math.cos(fa)), -0.3); a.setPose(FLY); face(a, "laugh"); }
     else if (t < T.kena) { a.root.rotation.set(1.3, rotTo(1, -0.6), 0); a.setPose(FLY); face(a, "happy"); }
+    else if (t < T.lalu0) { a.root.rotation.set(0.5 + 0.3 * Math.sin(t * 5), ap.spin, 0.3 * Math.sin(t * 7)); a.setPose(FLAIL(t)); face(a, t >= T.dia0 ? "angry" : "shock"); }
     else { a.root.rotation.set(1.0 + ap.spin * 0.4, ap.spin, 0.6 * Math.sin(ap.spin)); a.setPose(FLAIL(t)); face(a, "shock"); }
   }
 
-  // Pak Bewok: stands proud under the awning (the pieces bounce off him), a beam drops on him and he bounces off into the tower, drops at its foot; later he hugs a tree
+  // Pak Bewok: flexes for "badannya sekeras baja", stands proud under the awning (the pieces bounce off him), a beam drops on him and he bounces over the
+  // town and away, drops out of the sky into the tower, lies at its foot; later he hugs a tree
   const b = c.bewok;
   if (later(t)) holdOn(b, HOLD_ON.bewok, t, 2);
   else {
-    const bp = bewokAt(t), flying = t >= T.mental && t < T.air + 0.5, down = t >= T.air + 0.5;
-    b.root.position.set(...bp);
+    const bp = bewokAt(t), down = t >= T.air1 + 0.5, flying = !!bp && t >= T.mental && !down;
+    b.root.visible = !!bp;
+    if (bp) b.root.position.set(...bp);
     b.root.rotation.set(flying ? (t - T.mental) * 9 : down ? -Math.PI / 2 : 0, flying || down ? rotTo(TOWER[0] - BEWOK[0], TOWER[2] - BEWOK[2]) : rotTo(-1, 0.35), 0);
     b.setPose(flying ? FLAIL(t, 2) : down ? LIE(t, 2)
+      : t >= T.pak && t < T.geng ? blend(STAND, FLEX, seg(t, T.pak, T.pak + 0.3))
       : t >= T.menimpa ? { "L.shoulderRoll": 40, "R.shoulderRoll": 40, "L.elbow": 95, "R.elbow": 95, "L.shoulderPitch": -15, "R.shoulderPitch": -15, torsoPitch: -6, headPitch: -6 }
       : { ...STAND, "R.shoulderPitch": 25 + 10 * Math.sin(t * 3), "R.elbow": 70 });
-    face(b, flying ? "shock" : down ? "sleepy" : t >= T.pak2 ? "confused" : t >= T.menimpa ? "smile" : "happy");
+    face(b, flying ? "shock" : down ? "sleepy" : t >= T.tapi ? "confused" : t >= T.menimpa ? "smile" : t >= T.pak && t < T.geng ? "wink" : "happy");
   }
 
-  // Geng Kilat: sprint up the flooded street, slip one after another, slide on their backs; later they hug a tree together
+  // Geng Kilat: race up the dry street (the town's powers); laugh at him and roll on the sidewalk; sprint up the flooded street, slip, slide; later they hug a tree
   c.gang.forEach((g, i) => {
     if (later(t)) { holdOn(g, HOLD_ON.gang[i], t, 3 + i); return; }
-    g.root.visible = t >= T.geng - 0.2;
+    if (t >= T.geng - 0.2 && t < T.dan + 0.3) {
+      const z = RACE(i, t); g.root.visible = true; g.root.position.set(LANES[i], SW, z); g.root.rotation.set(0, 0, 0); g.setPose(sprint(z * 0.9 + i * 1.7, 1.2)); face(g, "laugh"); return;
+    }
+    if (t >= T.geng1 - 0.4 && t < T.pagi) {
+      const [x, z] = GANG_SIT[i], roll = t >= T.guling + i * 0.12;
+      g.root.visible = true; g.root.position.set(x, SW + (roll ? 0.45 : 0), z);
+      g.root.rotation.set(roll ? -Math.PI / 2 : 0, roll ? 0 : rotTo(1, 0.2), roll ? 0.35 * Math.sin(t * 9 + i) : 0);
+      g.setPose(roll ? { ...LIE(t, i), "L.knee": 70, "R.knee": 70, "L.hipPitch": 60, "R.hipPitch": 60 } : LAUGH(t, i)); face(g, "laugh"); return;
+    }
+    g.root.visible = t >= T.geng2 - 0.2;
+    if (!g.root.visible) return;
     const s = slipAt(i), z = gangZ(i, t);
-    if (t < s) { g.root.position.set(LANES[i], 0.75, z); g.root.rotation.set(0, 0, 0); g.setPose(sprint(z * 0.9 + i * 1.7)); face(g, "angry"); return; }
-    const u = seg(t, s, s + 0.25), slide = Math.min(t - s, 1.2);
+    if (t < s) { g.root.position.set(LANES[i], 0.75, z); g.root.rotation.set(0, 0, 0); g.setPose(sprint(z * 0.9 + i * 1.7)); face(g, "laugh"); return; }
+    const u = seg(t, s, s + 0.25), slide = Math.min(t - s, 1.9);
     g.root.position.set(LANES[i] + 0.4 * Math.sin(slide * 3 + i), 0.75 + 1.2 * Math.sin(Math.PI * Math.min(1, (t - s) / 0.35)) * (t - s < 0.35 ? 1 : 0), z);
     g.root.rotation.set(-u * Math.PI / 2, slide * (4 - slide * 1.6) * (i % 2 ? -1 : 1), 0);
-    g.setPose(t - s < 0.6 ? { ...FLAIL(t, i), "L.hipPitch": 70, "R.hipPitch": 55 } : LIE(t, i)); face(g, t - s < 1.2 ? "shock" : "sleepy");
+    g.setPose(t - s < 0.6 ? { ...FLAIL(t, i), "L.hipPitch": 70, "R.hipPitch": 55 } : LIE(t, i)); face(g, t - s < 1.9 ? "shock" : "sleepy");
   });
 
-  // the giant: walks in along the cross street, slips in the flooded junction, falls flat: BUM
-  const gi = c.giant, fallA = giantFall(t);
-  gi.root.visible = t >= T.terakhir - 0.1 && !later(t);
-  gi.root.position.set(giantX(t), 0, -51); gi.root.rotation.set(fallA, Math.PI / 2, 0);
-  gi.setPose(t < T.ikut ? { ...walk(giantX(t) * 0.3), rootY: 0 } : t < T.bum ? { ...FLAIL(t * 0.5, 1), "R.hipPitch": -70, "R.knee": 5, "L.knee": 30 } : { ...LIE(t * 0.3, 1), "L.shoulderPitch": 160, "R.shoulderPitch": 160 });
-  face(gi, t < T.ikut ? "happy" : t < T.bum ? "shock" : "sleepy");
+  // the giant: strolls along the cross street behind the shop-houses (the town's powers); at the end walks in, stops, thumb up ("tenang, serahkan padaku"),
+  // two big steps into the flooded junction, slips, falls flat: BOOM
+  const gi = c.giant, fallA = giantFall(t), hookPart = t < T.kalau;
+  gi.root.visible = (t >= T.dan - 0.3 && t < T.kalau) || (t >= T.terakhir - 0.1 && !later(t));
+  gi.root.position.set(giantX(t), 0, -51); gi.root.rotation.set(hookPart ? 0 : fallA, Math.PI / 2, 0);
+  gi.setPose(t >= T.bum ? { ...LIE(t * 0.3, 1), "L.shoulderPitch": 160, "R.shoulderPitch": 160 }
+    : t >= T.ikut ? { ...FLAIL(t * 0.5, 1), "R.hipPitch": -70, "R.knee": 5, "L.knee": 30 }
+    : giantWalking(t) ? { ...walk(giantX(t) * 0.3), rootY: 0 }
+    : t >= T.dia1 && t < T.step1 ? blend(STAND, THUMB, seg(t, T.dia1, T.dia1 + 0.3)) : STAND);
+  face(gi, t >= T.bum ? "sleepy" : t >= T.ikut ? "shock" : t >= T.dia1 && t < T.step1 ? "wink" : "happy");
 
   // the town's other powers (the hook): a man holds a motorbike over his head, a kid floats cross-legged over the street
-  const lf = c.lifter, bob = 0.15 * Math.sin(t * 3.1), shake = later(t) && t >= T.satu2;
+  const lf = c.lifter, bob = 0.15 * Math.sin(t * 3.1), shake = later(t) && t >= T.satu3;
   lf.root.position.set(-7.6, SW, 3); lf.root.rotation.y = rotTo(0.6, 1);
   lf.setPose({ "L.shoulderPitch": 172, "R.shoulderPitch": 172, "L.elbow": 12, "R.elbow": 12, "L.knee": shake ? 30 : 12, "R.knee": shake ? 30 : 12, rootY: bob * 0.4 + (shake ? 0.05 * Math.sin(t * 47) : 0) });
   c.lifted.position.set(-7.6, 4.25 + bob * 0.4, 3); c.lifted.rotation.set(0, Math.PI / 2 + 0.6, 0.1 * Math.sin(t * 2));
   face(lf, shake ? "shock" : t >= T.banjir && !later(t) ? "shock" : "laugh");
   const fl = c.floater; fl.root.visible = !later(t);
   fl.root.position.set(-2.5, 6 + 0.3 * Math.sin(t * 1.7), -16); fl.root.rotation.y = rotTo(0.3, 1); fl.setPose({ ...SIT, headYaw: 15 * Math.sin(t * 0.9) }); face(fl, t >= T.banjir ? "shock" : "happy");
-  // two walkers on the sidewalks; later they hold on to each other
+  // two walkers on the sidewalks, up and down the street (a 60-stud loop); later they hold on to each other
   c.walkers.forEach((wk, i) => {
     if (later(t)) {
       wk.root.position.set(6.0, SW, -12 - i * 1.1); wk.root.rotation.set(0, i ? Math.PI : 0, 0);
-      wk.setPose(t < T.satu2 ? { ...STAND, headYaw: -40 } : blend(STAND, CLING(t, 7 + i), seg(t, T.satu2, T.satu2 + 0.15))); face(wk, t < T.satu2 ? "grimace" : "shock"); return;
+      wk.setPose(t < T.satu3 ? { ...STAND, headYaw: -40 } : blend(STAND, CLING(t, 7 + i), seg(t, T.satu3, T.satu3 + 0.15))); face(wk, t < T.satu3 ? "grimace" : "shock"); return;
     }
-    const z = i ? 8 + 1.8 * t : 30 - 2.2 * t;
-    wk.root.position.set(i ? -6.4 : 8.2, SW, z); wk.root.rotation.set(0, i ? 0 : Math.PI, 0); wk.setPose(walk(2 * Math.PI * (0.9 + i * 0.05) * t + i)); face(wk, "smile");
+    const d = (t * (i ? 1.8 : 2.2)) % 60, z = i ? -30 + d : 30 - d;
+    wk.root.position.set(i ? -9.2 : 8.2, SW, z); wk.root.rotation.set(0, i ? 0 : Math.PI, 0); wk.setPose(walk(2 * Math.PI * (0.9 + i * 0.05) * t + i)); face(wk, "smile");
   });
 };
 
 // ---------- the moving set pieces ----------
-/** Pak Bewok's steel shop: a one-storey shop with a gable roof (6 slabs that cave in on "atapnya"), an awning over the sidewalk (3 pieces that fall on him on
-    "menimpa"; the middle one bounces off his steel head), and a roof beam that drops on him on "Pak" and bounces him off into the town */
+/** Pak Bewok's steel shop: a one-storey shop with a gable roof (Asep breaks through on "menjebol", its 6 slabs cave in on "Atapnya"), an awning over the
+    sidewalk (3 pieces that fall on him on "menimpa"; the middle one bounces off his steel head), and a roof beam that drops on him on "Tapi" and bounces him off */
 const Kios: React.FC<{ t: number }> = ({ t }) => {
   const k = useMemo(() => {
     const root = new THREE.Group(), shop = new THREE.Group(); shop.position.set(KIOS.x, 0, KIOS.z); shop.rotation.y = -Math.PI / 2; root.add(shop);
@@ -246,8 +292,8 @@ const Kios: React.FC<{ t: number }> = ({ t }) => {
     if (s < 0) { p.position.set(x, 4.2 - 0.5 * g * u * u, z); p.rotation.set(0, 0, 0); return; }
     p.position.set(x - 4 * Math.min(s, 1.1), Math.max(SW + 0.1, 3.85 + 7 * s - 0.5 * g * s * s), z); p.rotation.set(0, 0, Math.min(s, 1.1) * 6);
   });
-  const bu = t - (T.pak2 + 0.05), hitAt = T.mental - (T.pak2 + 0.05), beam = k.beam;
-  beam.visible = bu >= 0 && t < T.sekarang;
+  const bu = t - (T.tapi + 0.05), hitAt = T.mental - (T.tapi + 0.05), beam = k.beam;
+  beam.visible = bu >= 0 && !later(t);
   if (bu < hitAt) beam.position.set(BEWOK[0], 9.5 - (9.5 - 3.9) * Math.max(0, bu / hitAt) ** 2, BEWOK[2]);
   else { const s = bu - hitAt; beam.position.set(BEWOK[0] - 1.6 * Math.min(s, 0.5), Math.max(0.45, 3.9 + 4 * s - 0.5 * g * s * s), BEWOK[2]); beam.rotation.set(0, 0, Math.min(s, 0.6) * 4); }
   return <primitive object={k.root} />;
@@ -262,12 +308,12 @@ const Cilok: React.FC<{ t: number }> = ({ t }) => {
   }, []);
   g.children.forEach((b, k) => {
     if (b.userData.lid) { const s = t - T.cilok; b.visible = s >= 0 && s < 1.6; b.position.set(POT[0] + 1.5 * s, POT[1] + 0.4 + 11 * s - 6 * s * s, POT[2] + 0.8 * s); b.rotation.set(s * 9, 0, s * 5); return; }
-    if (k === 0 && t >= T.kena) { const p = asepAt(t).p; b.visible = t < T.atapnya; b.position.set(p[0], p[1] + 0.3, p[2] + 0.6); return; }
-    const p = cilokAt(k, t, (a, c) => hash(a, c, 7)); b.visible = !!p && t < T.kayak; if (p) b.position.set(...p); b.rotation.set(t * 7 + k, t * 5, 0);
+    if (k === 0 && t >= T.kena) { const p = asepAt(t).p; b.visible = t < T.menjebol; b.position.set(p[0], p[1] + 0.3, p[2] + 0.6); return; }
+    const p = cilokAt(k, t, (a, c) => hash(a, c, 7)); b.visible = !!p && t < T.satu0 + 2; if (p) b.position.set(...p); b.rotation.set(t * 7 + k, t * 5, 0);
   });
   return <primitive object={g} />;
 };
-/** the domino row on the plaza: each 1.5 times the one before, toppled from the smallest by a stray rolling cilok; a sign behind */
+/** the domino contest on the plaza: ten dominoes, each 1.5 times the one before, toppled from the smallest by a stray rolling cilok; a sign behind */
 const Dominoes: React.FC<{ t: number }> = ({ t }) => {
   const g = useMemo(() => {
     const root = new THREE.Group(), pivots: THREE.Group[] = [];
@@ -277,18 +323,18 @@ const Dominoes: React.FC<{ t: number }> = ({ t }) => {
       box(pv, [d.th * 1.04, d.h * 0.03, w * 0.9], [-d.th / 2, d.h / 2, 0], M("#1a1410"));
       for (const [py, pz] of [[0.25, -0.15], [0.25, 0.15], [0.75, 0], [0.62, -0.15], [0.88, 0.15]]) box(pv, [d.th * 1.06, d.h * 0.07, d.h * 0.07], [-d.th / 2, d.h * py, w * pz * 1.6], M("#1a1410"));
     });
-    for (const x of [-30, -20]) rod(root, [x, 0, DOM.z - 3], [x, 6.5, DOM.z - 3], 0.15, "#8a8f98");
-    box(root, [10.5, 1.8, 0.2], [-25, 5.6, DOM.z - 3], label("LOMBA DOMINO", "#7a5cc8", "#ffffff", 1024, 160));
+    for (const x of [DOM.x0 + 3, DOM.x0 + 13]) rod(root, [x, 0, DOM.z - 4], [x, 6.5, DOM.z - 4], 0.15, "#8a8f98");
+    box(root, [10.5, 1.8, 0.2], [DOM.x0 + 8, 5.6, DOM.z - 4], label("LOMBA DOMINO", "#7a5cc8", "#ffffff", 1024, 160));
     const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 1), M("#e9dcc0")); ball.userData.ball = true; root.add(ball);
     return { root, pivots, ball };
   }, []);
-  g.root.visible = t >= T.kayak - 0.5 && t < T.sekarang;
+  g.root.visible = t >= T.di - 0.5 && !later(t);
   g.pivots.forEach((pv, k) => { pv.rotation.z = -domAngle(k, t); });
-  const d0 = DOMINOES[0], u = Math.min(1, Math.max(0, (t - (d0.s - 0.8)) / 0.8)), x = d0.x - d0.th / 2 - 0.16 - 3 * (1 - u);
+  const x = rollX(t);
   g.ball.position.set(x, 0.28, DOM.z); g.ball.rotation.z = -x * 6;
   return <primitive object={g.root} />;
 };
-/** the water tower: four legs, braces, a tank with its sign; it tips over on its leg toward the junction on "menaranya" and lands in a splash */
+/** the water tower: four legs, braces, a tank with its sign; it leans on "miring" and tips over on its leg toward the junction on "lalu roboh", landing in a splash */
 const Tower: React.FC<{ t: number }> = ({ t }) => {
   const g = useMemo(() => {
     const root = new THREE.Group(); root.position.set(TOWER[0], 0, TOWER[2]); root.rotation.y = Math.atan2(-TOWER_DIR[1], TOWER_DIR[0]);
@@ -299,14 +345,14 @@ const Tower: React.FC<{ t: number }> = ({ t }) => {
     const tank = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.6, 5, 16), M("#e8e2d4")); tank.position.y = TANK_H; tank.castShadow = true; t0.add(tank);
     const band = new THREE.Mesh(new THREE.CylinderGeometry(3.65, 3.65, 1.1, 16), M("#1d78d8")); band.position.y = TANK_H - 0.4; t0.add(band);
     const cap = new THREE.Mesh(new THREE.ConeGeometry(3.9, 1.8, 16), M("#c8402f")); cap.position.y = TANK_H + 3.4; t0.add(cap);
-    box(t0, [0.2, 1.6, 4.4], [-3.75, TANK_H + 0.9, 0], label("AIR BLOK", "#ffffff", "#1d78d8", 512, 160));
+    box(t0, [0.2, 1.6, 4.4], [-3.75, TANK_H + 0.9, 0], label("AIR KOTA", "#ffffff", "#1d78d8", 512, 160));
     for (let y = 0.6; y < 16; y += 0.8) box(t0, [0.08, 0.08, 1.0], [2.25, y, 0], M("#3a3a40"));
     return { root, tilt };
   }, []);
   g.tilt.rotation.z = -towerFall(t);
   return <primitive object={g.root} />;
 };
-/** the flood: the junction and the plaza fill from the splash; on "banjir" the wave runs down the main street toward the camera, foam on its front */
+/** the flood: the junction and the plaza fill from the splash; on "Banjir" the wave runs down the main street toward the camera, foam on its front */
 const Flood: React.FC<{ t: number }> = ({ t }) => {
   const g = useMemo(() => {
     const water = new THREE.MeshStandardMaterial({ color: "#3c9be0", roughness: 0.25, metalness: 0.05, transparent: true, opacity: 0.86 });
@@ -337,13 +383,13 @@ const Stage: React.FC<{ t: number }> = ({ t }) => {
   world.g.updateMatrixWorld(true);
   const hand = handAt(world.cast.hero, "R");
   const kick = (at: number, k: number, d = 0.15) => (t >= at && t < at + 0.6 ? k * Math.exp(-(t - at) / d) : 0);
-  const steps = t >= T.terakhir && t < T.ikut ? 0.08 * Math.abs(Math.sin((t - T.terakhir) * 6)) : 0;
-  const shake = steps + kick(T.atapnya, 0.15) + kick(T.air, 0.2) + kick(SPLASH_AT, 0.3) + kick(T.bum, 0.7, 0.2) + kick(T.nabrak, 0.08);
+  const steps = giantWalking(t) && t >= T.si ? 0.08 * Math.abs(Math.sin((t - T.si) * 6)) : 0;
+  const shake = steps + kick(T.menjebol, 0.15) + kick(T.air1, 0.2) + kick(SPLASH_AT, 0.3) + kick(T.bum, 0.7, 0.2) + kick(T.nabrak, 0.08) + kick(T.step1 + 0.45, 0.25) + kick(T.step2 + 0.45, 0.3);
   const cam = camAt(t);
   camera.position.set(cam.pos[0] + shake * Math.sin(t * 83), cam.pos[1] + shake * Math.sin(t * 101), cam.pos[2]); camera.lookAt(...cam.look);
   (camera as THREE.PerspectiveCamera).fov = cam.fov ?? 44; camera.updateProjectionMatrix();
   useLayoutEffect(() => { scene.fog = new THREE.Fog(P.fog, 140, 460); }, [scene]);
-  const bodyAt = giantX(T.bum) + 11, kesZ = jakaZ(T.kes2);
+  const bodyAt = giantX(T.bum) + 11, kesZ = jakaZ(T.kes2), trail = (s: number) => fx(bewokAt(s) ?? GONE_P);
   return (
     <>
       <color attach="background" args={[P.sky]} />
@@ -358,26 +404,32 @@ const Stage: React.FC<{ t: number }> = ({ t }) => {
       <Flood t={t} />
       <group scale={2}>
         <DustCloud p={fx([9.2, 0.6, 20 - 2.7 * T.kes1 - 2.4])} t={t} at={T.kes1 + 0.33} size={0.3} spread={0.8} />
+        <Twinkle p={fx([BEWOK[0] - 0.4, 3.3, BEWOK[2] + 0.3])} t={t} at={T.baja} size={0.5} />
+        <Twinkle p={fx(hand)} t={t} at={T.jentik0} size={0.6} />
+        <DustCloud p={fx([8.2, 0.6, tripB(T.kesB) - 2.4])} t={t} at={T.kesB + 0.33} size={0.3} spread={0.8} />
         <Twinkle p={fx(hand)} t={t} at={T.jentik} size={0.6} />
         <Burst p={fx([CART_X, 0.6, kesZ + 0.3])} t={t} at={T.kes2} size={0.4} />
         <Burst p={fx([CART_X, 1.5, cartZ(T.nabrak)])} t={t} at={T.nabrak} size={0.8} />
         <DustCloud p={fx([CART_X, 0.6, cartZ(T.nabrak) + 1.5])} t={t} at={T.nabrak + 0.38} size={0.25} spread={0.8} {...DUST} />
         <Burst p={fx(POT)} t={t} at={T.cilok} size={0.7} />
         <Burst p={fx(ASEP_HIT)} t={t} at={T.kena} size={0.7} />
-        <Burst p={fx(ROOF)} t={t} at={T.atap} size={1.0} />
+        <Burst p={fx(ROOF)} t={t} at={T.menjebol} size={1.0} />
         <DustCloud p={fx([KIOS.x, 3, KIOS.z])} t={t} at={T.atapnya + 0.2} size={0.6} n={8} spread={2} {...DUST} life={1.2} />
         <Burst p={fx([BEWOK[0], 3.8, BEWOK[2]])} t={t} at={T.menimpa + 0.18} size={0.5} />
-        <Twinkle p={fx([BEWOK[0] - 0.4, 3.3, BEWOK[2] + 0.3])} t={t} at={T.manusia} size={0.5} />
-        <Burst p={fx([DOMINOES[0].x - 0.3, 0.5, DOM.z])} t={t} at={DOMINOES[0].s} size={0.25} />
-        <DustCloud p={fx([DOMINOES[7].x + 5, 0.4, DOM.z])} t={t} at={DOMINOES[7].s + DOMINOES[7].d} size={0.4} spread={2} {...DUST} />
+        <Twinkle p={fx([BEWOK[0] - 0.4, 3.3, BEWOK[2] + 0.3])} t={t} at={T.badannya + 0.3} size={0.5} />
         <Burst p={fx([BEWOK[0], 3.9, BEWOK[2]])} t={t} at={T.mental} size={0.7} />
-        <Trail path={(s) => fx(bewokAt(s))} t={t} from={T.mental} to={T.air} size={0.4} />
-        <Streaks path={(s) => fx(bewokAt(s))} t={t} from={T.mental} to={T.air} len={2.2} r={0.8} />
-        <Burst p={fx(TANK_HIT)} t={t} at={T.air} size={1.4} />
+        <Burst p={fx(BOUNCE)} t={t} at={BOUNCE_AT} size={0.6} />
+        <Trail path={trail} t={t} from={T.mental} to={GONE_AT - 0.05} size={0.4} />
+        <Streaks path={trail} t={t} from={T.mental} to={GONE_AT - 0.05} len={2.2} r={0.8} />
+        <Burst p={fx([DOMINOES[0].x - 0.3, 0.5, DOM.z])} t={t} at={DOMINOES[0].s} size={0.25} />
+        <DustCloud p={fx([DOMINOES[9].x + 8, 0.4, DOM.z])} t={t} at={DOMINOES[9].s + DOMINOES[9].d} size={0.6} spread={3} {...DUST} />
+        <Trail path={trail} t={t} from={T.lalu1} to={T.air1} size={0.4} />
+        <Burst p={fx(TANK_HIT)} t={t} at={T.air1} size={1.4} />
         <Burst p={fx(SPLASH)} t={t} at={SPLASH_AT} size={2.2} />
         <Shockwave p={fx([SPLASH[0], 0.8, SPLASH[2]])} t={t} at={SPLASH_AT} r={6} shards={14} color={SPRAY.color} shard={SPRAY.shade} />
         <DustCloud p={fx(SPLASH)} t={t} at={SPLASH_AT + 0.05} size={2} n={14} spread={6} {...SPRAY} life={1.4} />
         {[0, 1, 2].map((i) => <DustCloud key={i} p={fx([LANES[i], 0.9, gangZ(i, slipAt(i))])} t={t} at={slipAt(i)} size={0.5} spread={1.2} {...SPRAY} />)}
+        {[T.step1, T.step2].map((s, i) => <DustCloud key={`s${i}`} p={fx([giantX(s + 0.5) + 2, 0.9, -51])} t={t} at={s + 0.45} size={1.0} spread={3} {...SPRAY} />)}
         <DustCloud p={fx([giantX(T.ikut) + 2, 0.9, -51])} t={t} at={T.ikut} size={1.2} spread={3} {...SPRAY} />
         <Burst p={fx([bodyAt, 2, -51])} t={t} at={T.bum} size={3} />
         <Shockwave p={fx([bodyAt, 0.8, -51])} t={t} at={T.bum} r={16} shards={22} color={SPRAY.color} shard={SPRAY.shade} />
@@ -399,19 +451,21 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
   const t = useCurrentFrame() / FPS, pt = t >= LOOP_AT ? t - LOOP_AT : held(t);
   return (
     <AbsoluteFill style={{ backgroundColor: P.sky }}>
-      <ImpactFrame t={t} at={[T.nabrak, T.kena, T.atap, T.air, T.bum]}>
+      <ImpactFrame t={t} at={[T.nabrak, T.kena, T.menjebol, T.air1, T.bum]}>
         <ThreeCanvas width={W} height={H} shadows camera={{ fov: 44, near: 0.1, far: 900 }} gl={{ antialias: true }}>
           <Stage t={pt} />
         </ThreeCanvas>
       </ImpactFrame>
       <SpeedLines t={t} from={T.kekuatanku} to={T.kekuatanku + 0.3} cx={0.6} cy={0.45} />
+      <SpeedLines t={t} from={T.jentik0} to={T.jentik0 + 0.45} cx={0.5} cy={0.45} />
+      <SpeedLines t={t} from={T.geng} to={T.geng + 0.6} cx={0.5} cy={0.5} ink={false} />
       <SpeedLines t={t} from={T.jentik} to={T.jentik + 0.45} cx={0.45} cy={0.45} />
       <SpeedLines t={t} from={T.mental} to={T.mental + 0.5} cx={0.5} cy={0.45} />
-      <SpeedLines t={t} from={T.geng} to={T.geng + 0.5} cx={0.5} cy={0.5} ink={false} />
+      <SpeedLines t={t} from={T.geng2} to={T.geng2 + 0.5} cx={0.5} cy={0.5} ink={false} />
       <SpeedLines t={t} from={T.bum + 0.15} to={T.bum + 0.8} cx={0.5} cy={0.5} />
       <BlockTitle rows={HOOK} t={t} alpha={hookAlpha(t)} />
       <Combo t={t} />
-      <BlockTag text="1,5 KALI" t={t} a={T.satu} b={T.pak2} top={430} size={110} />
+      <BlockTag text="1,5 KALI" t={t} a={T.satu} b={T.lalu1} top={430} size={110} />
       <BlockCaptions words={READ} t={t >= LOOP_AT ? t - LOOP_AT : t} />
     </AbsoluteFill>
   );

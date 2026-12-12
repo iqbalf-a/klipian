@@ -1,13 +1,13 @@
 /* The sound of "Semua orang di kota ini punya kekuatan super" (B147: Blok Town's own sound, nothing from the catalogue): every effect and the music are
-   synthesised here with src/blocky/synth.ts and placed on the voice's words (through cast.ts, B111). The music: a toy chiptune at 150 bpm in G major
+   synthesised here with src/blocky/synth.ts and placed on the voice's words (through cast.ts, B111). The music: a toy chiptune at 124 bpm (the channel's calmer pace) in G major
    pentatonic (kick, snare, hats, a square bass and a plucked lead), its own tune; it drops out for the hush before the giant's fall and comes back after.
    The effects, each made for this video: a whoosh on every cut, the flick, a slide whistle down for each trip, the cart's wooden crash, a popcorn of
-   cilok, a boing for the hit, the roof's crash, steel clangs, the dominoes ticking lower as they grow, the tower's creak, the splash and the wave, squeaks
-   for the slips, the giant's footsteps and the BUM (the strongest), a rising toy bell for each combo step. */
+   cilok, a boing for the hit and for the rubber-ball bounce, the roof's crash, steel clangs, the dominoes ticking lower as they grow, the tower's creak,
+   the splash and the wave, squeaks for the slips, the giant's footsteps and the BOOM (the strongest), a rising toy bell for each combo step. */
 import type { SfxEvent } from "../../src/sfx.ts";
 import type { StoryT } from "../../src/schema.ts";
 import { bp, env, hat, hp1, kick, lp1, make, noiseOf, norm, place, pluck, snare, SR, TAU, tone, track, type Buf } from "../../src/blocky/synth.ts";
-import { COMBO, CUTS, DOMINOES, LOOP_AT, SPLASH_AT, T, slipAt } from "./cast.ts";
+import { BOUNCE_AT, COMBO, CUTS, DOMINOES, LOOP_AT, SPLASH_AT, T, giantWalking, slipAt } from "./cast.ts";
 
 /** no catalogue effects: the whole sound is `own` (B147) */
 export function sfx(_story: StoryT): SfxEvent[] { return []; }
@@ -29,8 +29,8 @@ const squeak = (f: number) => { let ph = 0; return norm(make(0.22, (t) => { ph +
 const boom = () => { const n = noiseOf(41), l = lp1(380); let ph = 0; return norm(make(2.2, (t) => { ph += (TAU * (32 + 60 * Math.exp(-t / 0.08))) / SR; return Math.sin(ph) * Math.exp(-t / 0.7) + 0.7 * l(n()) * Math.exp(-t / 0.9); }), 0.95); };
 const bell = (midi: number) => tone(midi, 0.45, 0.6);
 
-// ---- this video's music: 150 bpm toy chiptune, G major pentatonic, its own tune ----
-const BEAT = 60 / 150;
+// ---- this video's music: 124 bpm toy chiptune, G major pentatonic, its own tune ----
+const BEAT = 60 / 124;
 const LEAD = [79, 76, 74, 76, 79, 81, 79, -1, 74, 76, 79, 76, 74, 71, 74, -1, 79, 81, 83, 81, 79, 76, 79, -1, 76, 74, 71, 74, 76, 74, 67, -1];   // eighths, -1 a rest
 const BASS = [43, 43, 47, 47, 40, 40, 38, 38];   // a root per half bar: G, B, E, D
 function music(tr: [Buf, Buf], from: number, to: number, mute: (t: number) => boolean) {
@@ -51,13 +51,22 @@ const MUSIC_RMS = 0.035, FX_PEAK = 0.55;
 /** the video's own sound: [left, right] at 48 kHz (render.mjs mixes it under the voice, B147) */
 export function own(_story: StoryT, seconds: number): [Buf, Buf] {
   const tr = track(seconds), mus = track(seconds);
-  const hush = (t: number) => (t > T.kes3 + 0.25 && t < T.bum + 0.9) || (t > T.terakhir - 0.55 && t < T.terakhir);   // the music holds its breath before the giant lands (and before his beat, B71), then the BUM alone
+  const hush = (t: number) => (t > T.ikut + 0.45 && t < T.bum + 0.9) || (t > T.terakhir - 0.55 && t < T.terakhir);   // the music holds its breath before the giant lands (and before his beat, B71), then the BOOM alone
   music(mus, 0, seconds, hush);
   const at = (b: Buf, t: number, vol: number, pan = 0) => place(tr, b, t, vol, pan);
-  CUTS.forEach((t, i) => { if (!hush(t - 0.08) && !hush(t)) at(whoosh(0.22, 700 + (i % 4) * 300, 2600, 50 + i), t - 0.08, 0.18, i % 2 ? 0.5 : -0.5); });
+  CUTS.forEach((t, i) => { if (!hush(t - 0.08) && !hush(t)) at(whoosh(0.22, 700 + (i % 4) * 300, 2600, 50 + i), t - 0.08, 0.15, i % 2 ? 0.5 : -0.5); });
   // the hook
   at(whoosh(0.35, 400, 3200, 1), T.kekuatanku - 0.1, 0.35);
   at(slideDown(1400, 300, 0.45), T.kes1 - 0.1, 0.32, 0.4); at(thud(110, 0.3, 2), T.kes1 + 0.33, 0.45, 0.4);
+  // the town's powers: Asep's swoop, Bewok's steel, Geng Kilat's rush past, the giant's steps
+  at(whoosh(0.8, 600, 2600, 60), T.kang, 0.3, -0.3);
+  at(clang(1.4), T.baja, 0.35, 0.3);
+  at(whoosh(0.5, 300, 4200, 61), T.geng + 0.2, 0.45); at(whoosh(0.5, 4200, 300, 62), T.geng + 0.75, 0.3);
+  for (let s = T.dan; s < T.kalau - 0.3; s += 0.55) at(thud(45, 0.5, 70 + Math.round(s * 10), 0.15), s, 0.25);
+  // the teasing: the first flick, a passer-by trips; Geng Kilat roll about
+  at(flick(), T.jentik0, 0.45);
+  at(slideDown(1500, 320, 0.45), T.kesB - 0.1, 0.32, 0.3); at(thud(110, 0.3, 63), T.kesB + 0.33, 0.4, 0.3);
+  [0, 1, 2].forEach((i) => at(squeak(700 + i * 160), T.guling + i * 0.12, 0.18, -0.5));
   // the flick and Jaka's trip into his cart
   at(flick(), T.jentik, 0.55);
   at(slideDown(1600, 260, 0.55), T.kes2 - 0.05, 0.35, -0.2);
@@ -65,23 +74,26 @@ export function own(_story: StoryT, seconds: number): [Buf, Buf] {
   at(thud(90, 0.4, 3), T.nabrak + 0.4, 0.4);
   at(popcorn(16, 0.8, 4), T.cilok, 0.4); at(whoosh(0.5, 300, 2200, 5), T.cilok, 0.25);
   // Asep, the roof, Bewok
-  at(boing(280), T.kena, 0.55); at(whoosh(0.9, 2400, 300, 6), T.kena + 0.15, 0.3, 0.3);
-  at(thud(80, 0.5, 7, 0.5), T.atap, 0.5); at(crash(1.3, 8), T.atapnya, 0.55);
-  at(clang(1), T.menimpa + 0.18, 0.45, 0.3); at(clang(1.26), T.menimpa + 0.5, 0.25, -0.3); at(clang(0.84), T.manusia + 0.1, 0.25, 0.2);
-  // the dominoes: a tick each, lower as they grow; the biggest lands with a thud
-  DOMINOES.forEach((d, k) => at(tick(2600 / 1.5 ** (k / 2)), d.s + 0.64 * d.d, 0.35 - k * 0.02));
-  at(thud(60, 0.6, 9), DOMINOES[7].s + DOMINOES[7].d, 0.5);
-  // Bewok into the tower, the fall, the splash, the wave, the slips
-  at(clang(0.7), T.mental - 0.02, 0.45); at(whoosh(0.7, 500, 3000, 10), T.mental, 0.35);
-  at(clang(0.55), T.air, 0.6); at(creak(), T.menaranya, 0.5);
+  at(boing(280), T.kena, 0.55); at(whoosh(0.9, 2400, 300, 6), T.lalu0 + 0.1, 0.3, 0.3);
+  at(thud(80, 0.5, 7, 0.5), T.menjebol, 0.5); at(crash(1.3, 8), T.atapnya, 0.55);
+  at(clang(1), T.menimpa + 0.18, 0.45, 0.3); at(clang(1.26), T.menimpa + 0.5, 0.25, -0.3); at(clang(0.84), T.badannya + 0.3, 0.25, 0.2);
+  at(clang(0.7), T.mental - 0.02, 0.45); at(boing(190), BOUNCE_AT, 0.5); at(whoosh(0.9, 500, 3000, 10), BOUNCE_AT + 0.05, 0.35);
+  // the dominoes: the cilok rolls, a tick each, lower as they grow; the biggest lands with a thud
+  at(popcorn(5, 1.2, 64), T.di + 0.3, 0.15);
+  DOMINOES.forEach((d, k) => at(tick(2600 / 1.5 ** (k / 2)), d.s + 0.64 * d.d, 0.35 - k * 0.015));
+  at(thud(55, 0.7, 9), DOMINOES[9].s + DOMINOES[9].d, 0.5);
+  // Bewok drops into the tower, it leans, falls, the splash, the wave, the slips
+  at(whoosh(1.2, 3000, 400, 65), T.lalu1 + 0.4, 0.35);
+  at(clang(0.55), T.air1, 0.6); at(creak(), T.miring - 0.1, 0.45); at(creak(), T.lalu, 0.55);
   at(splash(1.6, 12), SPLASH_AT, 0.7); at(splash(2.2, 13), T.banjir, 0.45, -0.3);
   [0, 1, 2].forEach((i) => { at(squeak(900 + i * 220), slipAt(i), 0.35, (i - 1) * 0.6); at(splash(0.5, 14 + i), slipAt(i) + 0.15, 0.25, (i - 1) * 0.6); });
-  // the giant: steps, the slip, the hush, BUM
-  for (let s = T.terakhir; s < T.ikut; s += 0.55) at(thud(45, 0.5, 20 + Math.round(s * 10), 0.15), s, 0.45);
+  // the giant: steps, two big steps into the water, the slip, the hush, BOOM
+  for (let s = T.si; s < T.dia1; s += 0.55) if (giantWalking(s)) at(thud(45, 0.5, 20 + Math.round(s * 10), 0.15), s, 0.45);
+  [T.step1, T.step2].forEach((s, i) => { at(thud(38, 0.7, 80 + i, 0.2), s + 0.45, 0.6); at(splash(0.9, 82 + i), s + 0.47, 0.35); });
   at(squeak(500), T.ikut + 0.05, 0.4); at(slideDown(900, 120, 0.8), T.ikut + 0.12, 0.3);
   at(boom(), T.bum, 1.0); at(splash(2.4, 30), T.bum + 0.05, 0.4);
   // the combo steps: a toy bell, one note higher each time
-  COMBO.forEach((c, k) => at(bell(72 + [0, 2, 4, 7, 9, 12, 14, 16, 19][k]), c + 0.04, 0.22, 0.6));
+  COMBO.forEach((c, k) => at(bell(72 + [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][k]), c + 0.04, 0.22, 0.6));
   at(whoosh(0.4, 3000, 500, 40), LOOP_AT - 0.1, 0.25);
   // levels against the voice (levelled to a 0.7 peak, about 0.11 rms): the music about 13 dB under it, the effects' loudest hit at 0.55 (the BUM)
   const rms = (a: Buf) => { let q = 0; for (const v of a) q += v * v; return Math.sqrt(q / a.length) || 1; };

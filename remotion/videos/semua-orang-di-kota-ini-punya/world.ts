@@ -46,7 +46,7 @@ const market = (g: THREE.Group) => {
   box(hall, [64, 8, 22], [0, 4, 0], M("#fff4d8"));
   const r1 = new THREE.Mesh(gable(68, 26, 6), M("#e8532a")); r1.position.y = 8; r1.castShadow = true; hall.add(r1);
   const r2 = new THREE.Mesh(gable(30, 12, 3.4), M("#c8402f")); r2.position.y = 12.4; hall.add(r2);
-  box(hall, [26, 3.4, 0.4], [0, 6.4, 11.2], label("PASAR BLOK", "#1d78d8", "#ffffff", 1024, 140));
+  box(hall, [26, 3.4, 0.4], [0, 6.4, 11.2], label("PASAR RAYA", "#1d78d8", "#ffffff", 1024, 140));
   for (let k = 0; k < 8; k++) box(hall, [5, 5.4, 0.3], [-28 + k * 8, 2.7, 11.05], M(k % 2 ? "#3b3530" : "#4a423b"));
   const fruit = ["#f2a623", "#e8322a", "#26a944", "#f2c230", "#7a5cc8"];
   for (let k = 0; k < 5; k++) {                                                              // the right of the plaza is the water tower's
