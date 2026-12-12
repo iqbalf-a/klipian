@@ -1,10 +1,11 @@
-/* Semua orang di kota ini punya kekuatan super, kekuatanku cuma bikin orang kesandung (look blocky, B146, DESIGN.md section 14 g): Blok Town's main street, where
-   everyone has a power: a man flies to the market, a stall keeper lights his stove with his breath, a kid floats, a man lifts a motorbike. Geng Kilat charges
-   down the street as fast as a motorbike; the hero's aura blazes to the sky in an anime build-up and gives out one small pebble. The leader's foot finds it:
-   running twice as fast, the three come down with four times the energy of motion (Ek = 1/2 m v^2, Wikipedia Energi kinetik) and leave a crater. Now they
-   tiptoe past him. Every time comes from the voice (words.json via cast.ts); the hook lines and the one-word Captions are the ricks example's; the hyperbole
-   (B115, section 14 c): the dash with streaks and a trail, a light-column aura (not the flame aura of the earlier test), the trip as an impact frame with a
-   hit-stop, the slow-motion tumble, the crash as a burst, a shockwave, a dust cloud and a crater, dizzy stars; the outro is the first shot again (the loop). */
+/* Semua orang di kota ini punya kekuatan super, kekuatanku cuma bikin orang kesandung (look blocky, B146, remade fast to B147 and Blok Town's own story shape):
+   in Blok Town everyone has a power; the hero's only power makes people trip. One flick sets off a chain across the town: Bang Jaka trips into his cilok cart,
+   the cilok fly up into Kang Asep's face, Asep falls through the roof of Pak Bewok's steel shop, the awning falls on Bewok (the man of steel), a beam bounces
+   him into the water tower, the tower falls and floods the town, Geng Kilat slip, the giant slips too: BUM. Like dominoes, the small one topples the one
+   about 1.5 times bigger (Whitehead 1983, Smithsonian). Now the whole town holds on when he walks by. About one shot a second, cut on the words (cast.ts);
+   the words on bricks (BlockTitle, BlockCaptions, BlockTag: the combo counter of the chain and "1,5 KALI"); its own sound in sfx.ts (B147). The hyperbole
+   (B115, section 14 c): the flick's twinkle, impact frames and hit-stops on the hits, the flight trail, the splash and the wave, the giant's shockwave and
+   dust; the outro is the first shot again (the loop). */
 import React, { useLayoutEffect, useMemo } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
@@ -13,48 +14,67 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Avatar15 } from "../../src/blocky/r15.ts";
 import { box, hash, TONE } from "../../src/blocky/lowpoly.ts";
 import type { CharacterDef } from "../../src/blocky/types.ts";
-import { blend, face, M, motorbike, person, PS, seg, STAND, walk, type V3 } from "../../src/blocky/kit.ts";
+import { blend, face, label, M, motorbike, person, PS, rod, seg, STAND, walk, type V3 } from "../../src/blocky/kit.ts";
 import { BASE } from "../../src/BlockyBase.tsx";
 import { Burst, DustCloud, ImpactFrame, Shockwave, SpeedLines, Streaks, Trail, Twinkle } from "../../src/ricks3/hyper.tsx";
-import { Captions, type CapWord } from "../../src/ricks3/Captions.tsx";
+import type { CapWord } from "../../src/ricks3/captionLogic.ts";
+import { BlockCaptions, BlockTag, BlockTitle } from "../../src/blocky/BlockText.tsx";
 import type { StoryT } from "../../src/schema.ts";
 import storyJson from "./story.json";
 import WORDS from "./words.json";
 import { buildTown } from "./world.ts";
-import { BURNER, CRATER, HERO, LAG, LANES, LAND_AT, LOOP_AT, MARKET_LAND, OCID, PEBBLE, RIDER_X, SW, T, TOTAL, camAt, darmaAt, darmaU, flightAt, held, leaderZ, riderZ, sneakAt, tripAt } from "./cast.ts";
+import {
+  ASEP_HIT, BEWOK, CART_X, COMBO, DOM, DOMINOES, GIANT_S, HERO, KIOS, LANES, LOOP_AT, POT, ROOF, SPLASH, SPLASH_AT, SW, T, TANK_H, TANK_HIT, TOTAL, TOWER, TOWER_DIR,
+  asepAt, bewokAt, camAt, cartZ, cilokAt, domAngle, flooded, floodFront, gangZ, giantFall, giantX, held, jakaZ, slipAt, strollZ, towerFall,
+} from "./cast.ts";
 
 export const story = storyJson as unknown as StoryT;
 const FPS = 30, W = 1080, H = 1920, P = TONE;
 const READ = WORDS as CapWord[];
 const rotTo = (dx: number, dz: number) => Math.atan2(dx, dz);   // rotation.y that faces (dx, dz); 0 faces +z
-const lerpA = (a: number, b: number, u: number) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * u;
-const FACE_CAM = rotTo(-0.75, 1), FACE_GANG = rotTo(-0.6, -1);
+const FACE_CAM = rotTo(-0.75, 1), FACE_ROAD = rotTo(-1, 0.2);
+const later = (t: number) => t >= T.sekarang;
 
 // ---------- the cast (all drawn for this video; the hero is the Blok Town mascot, the only one with the "two block" hair, section 14 a) ----------
 const HERO_DEF: Partial<CharacterDef> = { ...BASE, hair: { style: "two block", color: BASE.hair.color } };
-const DARMA: Partial<CharacterDef> = { skin: "#c98f68", hair: { style: "jambul", color: "#1d1a1c" }, accessories: [],
-  outfit: { torso: { kind: "plain", color: "#c8402f" }, sleeves: { color: "#c8402f" }, legs: { color: "#2b3a67", shoes: "#f2f0ee" } } };
-const OCID_DEF: Partial<CharacterDef> = { skin: "#b9805a", hair: { style: "cepak", color: "#1d1a1c" }, accessories: [{ kind: "kupluk", color: "#26a944" }],
-  outfit: { torso: { kind: "plain", color: "#ffffff" }, sleeves: { color: "#ffffff", length: 0.35 }, legs: { color: "#6b4a2b", shoes: "#2c2c31" } } };
+const JAKA: Partial<CharacterDef> = { skin: "#c98f68", hair: { style: "belah tengah", color: "#1d1a1c" }, accessories: [{ kind: "topi", color: "#ff8fb1" }],
+  outfit: { torso: { kind: "stripes", color: "#f6a623", color2: "#ffffff", bands: 4 }, sleeves: { color: "#f6a623", length: 0.35 }, legs: { color: "#2f6b4f", shoes: "#2c2c31" } } };
+const ASEP: Partial<CharacterDef> = { skin: "#e8b48c", hair: { style: "jambul", color: "#1d1a1c" }, accessories: [{ kind: "kacamata", color: "#1d1a1c" }],
+  outfit: { torso: { kind: "plain", color: "#7a5cc8" }, sleeves: { color: "#7a5cc8" }, legs: { color: "#c8b08a", shoes: "#2c2c31" } } };
+const BEWOK_DEF: Partial<CharacterDef> = { skin: "#aab3bf", hair: { style: "cepak", color: "#2c2c31" }, accessories: [],          // the man of steel: steel-grey skin, a white singlet
+  outfit: { torso: { kind: "plain", color: "#ffffff" }, sleeves: { color: "#aab3bf", length: 0 }, legs: { color: "#3a3a40", shoes: "#2c2c31" } } };
 const KILAT = (hair: string, skin: string, acc: CharacterDef["accessories"]): Partial<CharacterDef> => ({ skin, hair: { style: hair, color: "#1d1a1c" }, accessories: acc, pantsStripe: "#f2c230",
   outfit: { torso: { kind: "stripes", color: "#1d1a1c", color2: "#f2c230", bands: 3 }, sleeves: { color: "#1d1a1c" }, legs: { color: "#1d1a1c", shoes: "#f2c230" } } });
 const GANG_DEFS = [KILAT("runcing", "#e8b48c", []), KILAT("gondrong", "#a86f4c", [{ kind: "kacamata", color: "#1d1a1c" }]), KILAT("mangkok", "#d9a07a", [{ kind: "topi", color: "#f2c230" }])];
+const GIANT: Partial<CharacterDef> = { skin: "#d9a07a", hair: { style: "gondrong", color: "#5a321c" }, accessories: [{ kind: "caping", color: "#e6cf8f" }],
+  outfit: { torso: { kind: "stripes", color: "#26a944", color2: "#f2c230", bands: 5 }, sleeves: { color: "#26a944", length: 0.35 }, legs: { color: "#2b3a67", length: 0.45, shoes: "#6b4a2b" } } };
+
+/** Jaka's cilok cart: a wooden box on two wheels, a glass case, the steaming pot, the handles back toward him, its sign; pivots on its front bottom edge */
+const cart = () => {
+  const pivot = new THREE.Group(), g = new THREE.Group(); g.position.z = -1.2; pivot.add(g);
+  box(g, [1.6, 1.0, 2.4], [0, 0.95, 0], M("#c98a4a")); box(g, [1.7, 0.12, 2.5], [0, 1.5, 0], M("#8a5a30"));
+  box(g, [1.3, 0.7, 1.0], [0, 1.9, -0.5], M("#cfe8f5"));
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.8, 12), M("#b9bcc2")); pot.position.set(0, 1.95, 0.6); g.add(pot);
+  for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.15, 14), M("#2c2c31")); w.rotation.z = Math.PI / 2; w.position.set(s * 0.9, 0.45, 0.3); g.add(w); }
+  for (const s of [-1, 1]) rod(g, [s * 0.6, 1.2, -1.2], [s * 0.6, 1.5, -2.4], 0.05, "#6b4a2b");
+  box(g, [0.15, 0.45, 0.15], [0, 0.22, -1.0], M("#6b4a2b"));
+  box(g, [0.05, 0.5, 2.0], [0.83, 0.95, 0], label("CILOK JAKA", "#e8322a", "#ffffff", 512, 128)); box(g, [0.05, 0.5, 2.0], [-0.83, 0.95, 0], label("CILOK JAKA", "#e8322a", "#ffffff", 512, 128));
+  return pivot;
+};
 
 const castTown = () => {
   const g = new THREE.Group();
   const add = (a: Avatar15, s = PS) => { a.root.scale.setScalar(s); a.root.rotation.order = "YXZ"; g.add(a.root); return a; };
-  const hero = add(person(2, "smile", HERO_DEF)), darma = add(person(5, "happy", DARMA)), ocid = add(person(7, "happy", OCID_DEF));
+  const hero = add(person(2, "smile", HERO_DEF)), jaka = add(person(8, "happy", JAKA)), asep = add(person(13, "laugh", ASEP)), bewok = add(person(19, "smile", BEWOK_DEF));
   const gang = GANG_DEFS.map((d, i) => add(person(20 + i, "angry", d)));
+  const giant = add(person(30, "happy", GIANT), GIANT_S);
   const tripper = add(person(9, "happy", { accessories: [{ kind: "topi", color: "#1d78d8" }] }));
   const lifter = add(person(11, "laugh", { outfit: { torso: { kind: "plain", color: "#26a944" }, sleeves: { color: "#26a944", length: 0.35 }, legs: { color: "#3a3a40", shoes: "#2c2c31" } } }));
   const floater = add(person(4, "happy", { accessories: [{ kind: "kupluk", color: "#ff8fb1" }] }), PS * 0.8);
-  const flier = add(person(13, "laugh", { outfit: { torso: { kind: "plain", color: "#7a5cc8" }, sleeves: { color: "#7a5cc8" }, legs: { color: "#c8b08a", shoes: "#2c2c31" } } }));
-  const rider = add(person(6, "smile", { accessories: [{ kind: "topi", color: "#f2c230" }] }));
   const walkers = [add(person(14, "smile")), add(person(15, "smile"))];
-  const folk = [16, 17, 18].map((k) => add(person(k, "smile")));
   const lifted = new THREE.Group(); motorbike(lifted, [0, 0, 0], 0, "#2bb5a8", PS); g.add(lifted);
-  const bike = new THREE.Group(); motorbike(bike, [0, 0, 0], 0, "#e8322a", PS); g.add(bike);
-  return { g, hero, darma, ocid, gang, tripper, lifter, floater, flier, rider, walkers, folk, lifted, bike };
+  const wagon = cart(); g.add(wagon);
+  return { g, hero, jaka, asep, bewok, gang, giant, tripper, lifter, floater, walkers, lifted, wagon };
 };
 type Cast = ReturnType<typeof castTown>;
 
@@ -64,192 +84,251 @@ const sprint = (ph: number, k = 1) => {
     "L.hipPitch": -60 * s * k + 10, "R.hipPitch": 60 * s * k + 10, "L.knee": 15 + Math.max(0, -c) * 90 * k, "R.knee": 15 + Math.max(0, c) * 90 * k, rootY: Math.abs(c) * 0.35 * k };
 };
 const FLY = { "R.shoulderPitch": 170, "R.elbow": 5, "L.shoulderPitch": 10, "L.elbow": 20, "L.hipPitch": 5, "R.hipPitch": -5, "R.knee": 25 };
+const FLAIL = (t: number, i = 0) => ({ "L.shoulderPitch": 150 + 30 * Math.sin(t * 13 + i), "R.shoulderPitch": 120 - 30 * Math.sin(t * 11 + i), "L.elbow": 30, "R.elbow": 30,
+  "L.hipPitch": 40 * Math.sin(t * 9 + i), "R.hipPitch": -40 * Math.sin(t * 9 + i), "L.knee": 40, "R.knee": 60 });
 const SIT = { "L.hipPitch": 85, "R.hipPitch": 85, "L.knee": 95, "R.knee": 95, "L.shoulderPitch": 35, "R.shoulderPitch": 35, "L.elbow": 45, "R.elbow": 45 };
-const RIDE = { "L.hipPitch": 75, "R.hipPitch": 75, "L.knee": 75, "R.knee": 75, "L.shoulderPitch": 60, "R.shoulderPitch": 60, "L.elbow": 20, "R.elbow": 20 };
+const SHRUG = { "L.shoulderRoll": 45, "R.shoulderRoll": 45, "L.elbow": 90, "R.elbow": 90, headRoll: 12 };
+const LIE = (t: number, i = 0) => ({ "L.shoulderRoll": 80, "R.shoulderRoll": 80, "L.hipPitch": -8, "R.hipPitch": 8, "L.knee": 10 + 15 * Math.max(0, Math.sin(t * 9 + i)), headRoll: 10 * Math.sin(t * 3 + i) });
+/** "satu kota langsung pegangan": arms round a pole, knees bent, shaking */
+const CLING = (t: number, i: number) => ({ "L.shoulderPitch": 85, "R.shoulderPitch": 85, "L.elbow": 80, "R.elbow": 80, "L.shoulderRoll": -28, "R.shoulderRoll": -28,
+  "L.hipPitch": 18, "R.hipPitch": 18, "L.knee": 28, "R.knee": 28, rootY: -0.15 + 0.04 * Math.sin(t * 47 + i), headYaw: 25 * Math.sin(i) });
 const v3 = new THREE.Vector3();
 const handAt = (a: Avatar15, s: "L" | "R"): V3 => { a.handAnchor(s).getWorldPosition(v3); return [v3.x, v3.y, v3.z]; };
-const panic = (t: number) => t >= T.menyerbu && t < T.tapi, cheer = (t: number) => t >= T.tenaga && t < T.sekarang;
+/** where each one holds on at the end, when the hero walks by (a pole, a tree, each other) */
+const HOLD_ON = { jaka: [9.0, 0, rotTo(1, 0)], asep: [10.2, 0, rotTo(-1, 0)], bewok: [9.4, -9, rotTo(1, 0)], gang: [[8.6, -5, rotTo(1, 0)], [9.4, -4.4, rotTo(-0.3, -1)], [9.4, -5.6, rotTo(-0.3, 1)]] } as const;
+const holdOn = (a: Avatar15, at: readonly number[], t: number, i: number) => {
+  a.root.visible = true; a.root.position.set(at[0], SW, at[1]); a.root.rotation.set(0, at[2], 0);
+  a.setPose(t < T.satu2 ? { ...STAND, headYaw: -30, "L.shoulderPitch": 20, "R.shoulderPitch": 20 } : blend(STAND, CLING(t, i), seg(t, T.satu2, T.satu2 + 0.15)));
+  face(a, t < T.satu2 ? "grimace" : "shock");
+};
 
 const animate = (c: Cast, t: number) => {
-  // the hero: smiling; "Kekuatanku" he points, the passer-by trips, he shrugs; he braces at the shout, powers up, thrusts his hand, a pebble; shock; the laugh; arms folded
-  const h = c.hero; h.root.position.set(...HERO);
-  h.root.rotation.y = lerpA(FACE_CAM, FACE_GANG, seg(t, T.teriak - 0.3, T.teriak) * (1 - seg(t, T.hehe - 0.25, T.hehe)));
-  const rumble = t >= T.auraku && t < T.keluar ? 0.05 * Math.sin(t * 70) : 0;
-  const POWER = { "L.hipPitch": 30, "R.hipPitch": 30, "L.knee": 55, "R.knee": 55, rootY: -0.45 + rumble, torsoPitch: 10, "L.shoulderPitch": -25, "R.shoulderPitch": -25, "L.elbow": 100, "R.elbow": 100, "L.shoulderRoll": 20, "R.shoulderRoll": 20, headPitch: -8 };
-  const SHRUG = { "L.shoulderRoll": 45, "R.shoulderRoll": 45, "L.elbow": 90, "R.elbow": 90, headRoll: 12 };
-  h.setPose(t < T.kekuatanku ? { ...STAND, headYaw: 10 * Math.sin(t * 1.3) }
-    : t < T.kesandung + 0.2 ? { ...STAND, "R.shoulderPitch": 80, "R.shoulderRoll": -20, "R.elbow": 10, headYaw: -15 }
-    : t < T.teriak - 0.3 ? blend(STAND, SHRUG, seg(t, T.kesandung + 0.2, T.kesandung + 0.45))
-    : t < T.auraku ? { "L.shoulderRoll": 30, "R.shoulderRoll": 30, "L.elbow": 40, "R.elbow": 40, rootY: -0.1 }
-    : t < T.keluar ? blend(STAND, POWER, seg(t, T.auraku, T.auraku + 0.4))
-    : t < T.satu ? { ...POWER, "R.shoulderPitch": 90, "R.elbow": 0, "R.shoulderRoll": 0, rootY: -0.3 }
-    : t < T.tapi ? blend({ ...POWER, "R.shoulderPitch": 90, "R.elbow": 0, "R.shoulderRoll": 0, rootY: -0.3 }, SHRUG, seg(t, T.kecil, T.kecil + 0.4))
-    : t < T.hehe ? { "L.shoulderRoll": 35, "R.shoulderRoll": 35, "L.elbow": 30, "R.elbow": 30, headPitch: -4 }
-    : t < T.sekarang ? { "L.shoulderRoll": 40, "R.shoulderRoll": 40, "L.shoulderPitch": -10, "R.shoulderPitch": -10, "L.elbow": 105, "R.elbow": 105, torsoPitch: -8, headPitch: -10, rootY: 0.08 * Math.abs(Math.sin((t - T.hehe) * 12)) }
-    : { "L.shoulderPitch": 35, "R.shoulderPitch": 40, "L.elbow": 115, "R.elbow": 110, "L.shoulderRoll": 12, "R.shoulderRoll": 12, headPitch: -6, headYaw: -20 });
-  face(h, t < T.kekuatanku ? "smile" : t < T.kesandung + 0.3 ? "wink" : t < T.teriak - 0.3 ? "grimace" : t < T.auraku ? "shock" : t < T.satu ? "angry" : t < T.kecil ? "confused"
-    : t < T.tapi ? "grimace" : t < T.hehe ? "shock" : t < T.sekarang ? "laugh" : t < T.pelan ? "smile" : "wink");
+  // the hero: the shrug, the point, the mischief, the flick; he watches the chain; the ground shakes; the smug shrug; later he strolls by
+  const h = c.hero;
+  if (later(t)) {
+    h.root.position.set(7.4, SW, strollZ(t)); h.root.rotation.set(0, 0, 0);
+    h.setPose({ ...walk(2 * Math.PI * 1.0 * (t - T.sekarang), 0.6), "L.shoulderPitch": -20, "R.shoulderPitch": -20, "L.elbow": 20, "R.elbow": 20, headYaw: 15 * Math.sin(t * 2) });
+    face(h, t < T.satu2 ? "happy" : "wink");
+  } else {
+    h.root.position.set(...HERO);
+    h.root.rotation.set(0, t >= T.pagi && t < T.kena ? FACE_ROAD : FACE_CAM, 0);
+    const rub = 8 * Math.sin(t * 18), up = t >= T.terakhir && t < T.bum + 0.9;
+    h.setPose(t < T.kekuatanku ? { ...STAND, headYaw: 10 * Math.sin(t * 1.3) }
+      : t < T.cuma ? blend(STAND, SHRUG, seg(t, T.kekuatanku, T.kekuatanku + 0.2))
+      : t < T.kes1 + 0.3 ? { ...STAND, "R.shoulderPitch": 80, "R.shoulderRoll": -20, "R.elbow": 10, headYaw: -15 }
+      : t < T.pagi ? blend(STAND, SHRUG, seg(t, T.kes1 + 0.3, T.kes1 + 0.5))
+      : t < T.jentik ? { "L.shoulderPitch": 45 + rub, "R.shoulderPitch": 45 - rub, "L.elbow": 100, "R.elbow": 100, "L.shoulderRoll": -15, "R.shoulderRoll": -15, torsoPitch: 8, headPitch: 6 }
+      : t < T.jentik + 0.6 ? { ...STAND, "R.shoulderPitch": 85, "R.elbow": 10, "R.shoulderRoll": -10, headPitch: -4 }
+      : up ? { "L.shoulderRoll": 55, "R.shoulderRoll": 55, "L.elbow": 20, "R.elbow": 20, headPitch: -32, rootY: 0.05 * Math.sin(t * 40), "L.knee": 15, "R.knee": 15 }
+      : t >= T.bum + 0.9 ? blend(STAND, SHRUG, seg(t, T.bum + 0.9, T.bum + 1.1))
+      : { "L.shoulderPitch": 35, "R.shoulderPitch": 40, "L.elbow": 115, "R.elbow": 110, "L.shoulderRoll": 12, "R.shoulderRoll": 12, headPitch: -6, headYaw: -15 });
+    face(h, t < T.kekuatanku ? "smile" : t < T.cuma ? "confused" : t < T.kes1 + 0.3 ? "wink" : t < T.pagi ? "grimace" : t < T.jentik + 0.6 ? "wink"
+      : t < T.kena ? "laugh" : t < T.terakhir ? "grimace" : up ? "shock" : "wink");
+  }
 
-  // the passer-by in the hook: walks past the hero and trips flat on "kesandung"
-  const tr = c.tripper, fall = seg(t, T.kesandung, T.kesandung + 0.35);
-  tr.root.visible = t < T.bang;
-  tr.root.position.set(9.2, SW, 20 - 2.7 * Math.min(t, T.kesandung) - 1.6 * fall); tr.root.rotation.set(fall * Math.PI / 2, Math.PI, 0);   // walks away from the camera, falls flat ahead
-  tr.setPose(t < T.kesandung ? walk(2 * Math.PI * 1.1 * t + Math.PI / 2) : blend({ "L.shoulderPitch": 120, "R.shoulderPitch": 120, "L.hipPitch": -20 }, { "L.shoulderPitch": 170, "R.shoulderPitch": 170 }, fall));
-  face(tr, t < T.kesandung ? "happy" : "shock");
+  // the passer-by in the hook: walks away up the sidewalk and trips flat on "kesandung"
+  const tr = c.tripper, fall = seg(t, T.kes1, T.kes1 + 0.35);
+  tr.root.visible = t < T.pagi;
+  tr.root.position.set(9.2, SW, 20 - 2.7 * Math.min(t, T.kes1) - 1.6 * fall); tr.root.rotation.set(fall * Math.PI / 2, Math.PI, 0);
+  tr.setPose(t < T.kes1 ? walk(2 * Math.PI * 1.1 * t + Math.PI / 2) : blend({ "L.shoulderPitch": 120, "R.shoulderPitch": 120, "L.hipPitch": -20 }, { "L.shoulderPitch": 170, "R.shoulderPitch": 170 }, fall));
+  face(tr, t < T.kes1 ? "happy" : "shock");
 
-  // Bang Darma flies over the street to the market and lands, turns, waves
-  const d = c.darma, du = darmaU(t), landed = t >= T.pasar + 0.3;
-  d.root.visible = t >= T.bang - 0.05;
-  d.root.position.set(...(landed ? MARKET_LAND : darmaAt(t)));
-  d.root.rotation.set(landed ? 0 : 1.35 * (1 - seg(du, 0.85, 1)), landed ? lerpA(Math.PI, 0.3, seg(t, T.pasar + 0.35, T.pasar + 0.65)) : Math.PI, 0);
-  d.setPose(landed ? { ...STAND, "R.shoulderPitch": 160, "R.elbow": 20 + 20 * Math.sin(t * 14) } : FLY); face(d, landed ? "laugh" : "happy");
+  // Bang Jaka: pushes his cart, trips on "kesandung", slides into it on "nabrak", lies there; later he hugs a pole
+  const j = c.jaka;
+  if (later(t)) holdOn(j, HOLD_ON.jaka, t, 0);
+  else {
+    const trip = seg(t, T.kes2, T.kes2 + 0.3);
+    j.root.position.set(CART_X, 0.35 * trip, jakaZ(t)); j.root.rotation.set(trip * Math.PI / 2, 0, 0);
+    j.setPose(t < T.kes2 ? { ...walk(2 * Math.PI * 1.0 * t), "L.shoulderPitch": 70, "R.shoulderPitch": 70, "L.elbow": 20, "R.elbow": 20, torsoPitch: 10 }
+      : t < T.nabrak + 0.3 ? { "L.shoulderPitch": 165, "R.shoulderPitch": 165, "L.elbow": 10, "R.elbow": 10, "L.hipPitch": -25, "R.hipPitch": 10, "R.knee": 40 } : LIE(t));
+    face(j, t < T.jentik ? "happy" : t < T.kes2 ? "confused" : t < T.nabrak + 0.3 ? "shock" : "sleepy");
+  }
+  // the cart: with him, a jolt on "nabrak", it tips onto its front; later it is gone
+  const w = c.wagon; w.visible = !later(t);
+  w.position.set(CART_X, 0, cartZ(t) + 1.2); w.rotation.set((Math.PI / 2) * 0.86 * seg(t, T.nabrak, T.nabrak + 0.4), 0, 0);
 
-  // Mang Ocid: stirs; breathes in; blows fire onto the stove on "napas"; laughs
-  const o = c.ocid; o.root.position.set(...OCID); o.root.rotation.y = Math.PI / 2;
-  const inhale = seg(t, T.napas - 0.35, T.napas - 0.05), blow = seg(t, T.napas, T.napas + 0.08) * (1 - seg(t, T.napas + 0.6, T.napas + 0.8));
-  o.setPose(blend(blend({ ...STAND, "R.shoulderPitch": 50 + 10 * Math.sin(t * 6), "R.elbow": 60, "L.shoulderPitch": 20, "L.elbow": 40 }, { torsoPitch: -12, headPitch: -15, rootY: 0.1, "L.shoulderRoll": 30, "R.shoulderRoll": 30 }, inhale * (1 - blow)), { torsoPitch: 28, headPitch: 8, "L.shoulderRoll": 40, "R.shoulderRoll": 40, "L.elbow": 60, "R.elbow": 60 }, blow));
-  face(o, t < T.napas - 0.35 ? "happy" : t < T.napas + 0.7 ? "angry" : "laugh");
+  // Kang Asep: circles in the sky, is hit, spins down onto the roof and through it; later he hugs the far pole
+  const a = c.asep, ap = asepAt(t);
+  if (later(t)) holdOn(a, HOLD_ON.asep, t, 1);
+  else {
+    a.root.visible = t < T.atapnya + 0.35;
+    a.root.position.set(...ap.p);
+    if (t < T.ciloknya) { const fa = t * 0.75; a.root.rotation.set(1.3, rotTo(-Math.sin(fa), Math.cos(fa)), -0.3); a.setPose(FLY); face(a, "laugh"); }
+    else if (t < T.kena) { a.root.rotation.set(1.3, rotTo(1, -0.6), 0); a.setPose(FLY); face(a, "happy"); }
+    else { a.root.rotation.set(1.0 + ap.spin * 0.4, ap.spin, 0.6 * Math.sin(ap.spin)); a.setPose(FLAIL(t)); face(a, "shock"); }
+  }
 
-  // Geng Kilat: out of the junction, past the motorbike, the shout, the anime crawl, the pebble, the slow-motion tumble, the crater, the tiptoe
-  c.gang.forEach((a, i) => {
-    a.root.visible = t >= T.geng - 0.05;
-    const t0 = tripAt(i);
-    if (t >= T.sekarang) {
-      const p = sneakAt(i, t); a.root.position.set(...p); a.root.rotation.set(0, 0, 0);
-      a.setPose({ ...walk(2 * Math.PI * 0.8 * (t - T.sekarang) + i, 0.45), torsoPitch: 14, headPitch: 26, "L.shoulderPitch": 40, "R.shoulderPitch": 40, "L.elbow": 75, "R.elbow": 75, rootY: 0.1 });
-      face(a, i === 1 ? "sad" : "shock"); return;
-    }
-    if (t >= T.tenaga) {
-      const p = LAND_AT(i), yaw = [0.4, 2.3, -2.0][i]; a.root.position.set(p[0], 0.35, p[2]); a.root.rotation.set(-Math.PI / 2, yaw, 0);
-      a.setPose({ "L.shoulderRoll": 80, "R.shoulderRoll": 80, "L.hipPitch": -8, "R.hipPitch": 8, "L.knee": 10 + 15 * Math.max(0, Math.sin(t * 9 + i)), headRoll: 10 * Math.sin(t * 3 + i) });
-      face(a, "sleepy"); return;
-    }
-    if (t >= t0) {
-      const { p, u } = flightAt(i, t); a.root.position.set(...p); a.root.rotation.set(u * (3.5 + i * 0.6) * Math.PI, 0.3 * (i - 1), 0.4 * Math.sin(u * 5 + i));
-      a.setPose({ "L.shoulderPitch": 150 + 30 * Math.sin(t * 7 + i), "R.shoulderPitch": 120 - 30 * Math.sin(t * 6 + i), "L.elbow": 30, "R.elbow": 30, "L.hipPitch": 40 * Math.sin(t * 5 + i), "R.hipPitch": -40 * Math.sin(t * 5 + i), "L.knee": 40, "R.knee": 60 });
-      face(a, "shock"); return;
-    }
-    const z = t < T.tapi ? leaderZ(t) + LAG[i] : PEBBLE[2] + LAG[i] + 10 * (t - T.tapi);
-    a.root.position.set(LANES[i], 0, z); a.root.rotation.set(0, 0, 0);
-    const point = i === 0 && t >= T.minggir - 0.2 && t < T.auraku;
-    a.setPose({ ...sprint(z * 0.9 + i * 1.7), ...(point ? { "R.shoulderPitch": 95, "R.elbow": 0, headPitch: 0 } : {}) });
-    face(a, t >= T.kecil ? "laugh" : "angry");
+  // Pak Bewok: stands proud under the awning (the pieces bounce off him), a beam drops on him and he bounces off into the tower, drops at its foot; later he hugs a tree
+  const b = c.bewok;
+  if (later(t)) holdOn(b, HOLD_ON.bewok, t, 2);
+  else {
+    const bp = bewokAt(t), flying = t >= T.mental && t < T.air + 0.5, down = t >= T.air + 0.5;
+    b.root.position.set(...bp);
+    b.root.rotation.set(flying ? (t - T.mental) * 9 : down ? -Math.PI / 2 : 0, flying || down ? rotTo(TOWER[0] - BEWOK[0], TOWER[2] - BEWOK[2]) : rotTo(-1, 0.35), 0);
+    b.setPose(flying ? FLAIL(t, 2) : down ? LIE(t, 2)
+      : t >= T.menimpa ? { "L.shoulderRoll": 40, "R.shoulderRoll": 40, "L.elbow": 95, "R.elbow": 95, "L.shoulderPitch": -15, "R.shoulderPitch": -15, torsoPitch: -6, headPitch: -6 }
+      : { ...STAND, "R.shoulderPitch": 25 + 10 * Math.sin(t * 3), "R.elbow": 70 });
+    face(b, flying ? "shock" : down ? "sleepy" : t >= T.pak2 ? "confused" : t >= T.menimpa ? "smile" : "happy");
+  }
+
+  // Geng Kilat: sprint up the flooded street, slip one after another, slide on their backs; later they hug a tree together
+  c.gang.forEach((g, i) => {
+    if (later(t)) { holdOn(g, HOLD_ON.gang[i], t, 3 + i); return; }
+    g.root.visible = t >= T.geng - 0.2;
+    const s = slipAt(i), z = gangZ(i, t);
+    if (t < s) { g.root.position.set(LANES[i], 0.75, z); g.root.rotation.set(0, 0, 0); g.setPose(sprint(z * 0.9 + i * 1.7)); face(g, "angry"); return; }
+    const u = seg(t, s, s + 0.25), slide = Math.min(t - s, 1.2);
+    g.root.position.set(LANES[i] + 0.4 * Math.sin(slide * 3 + i), 0.75 + 1.2 * Math.sin(Math.PI * Math.min(1, (t - s) / 0.35)) * (t - s < 0.35 ? 1 : 0), z);
+    g.root.rotation.set(-u * Math.PI / 2, slide * (4 - slide * 1.6) * (i % 2 ? -1 : 1), 0);
+    g.setPose(t - s < 0.6 ? { ...FLAIL(t, i), "L.hipPitch": 70, "R.hipPitch": 55 } : LIE(t, i)); face(g, t - s < 1.2 ? "shock" : "sleepy");
   });
 
-  // the motorbike rider overtaken by the gang
-  const rz = riderZ(t); c.bike.visible = c.rider.root.visible = rz > -50;
-  c.bike.position.set(RIDER_X, 0, rz); c.rider.root.position.set(RIDER_X, 0.45, rz + 0.18);
-  const passed = t > T.secepat + 0.8; c.bike.rotation.z = c.rider.root.rotation.z = passed ? 0.08 * Math.sin(t * 9) : 0;
-  c.rider.setPose(passed ? { ...RIDE, headYaw: 25, "L.shoulderRoll": 25 } : RIDE); face(c.rider, passed ? "shock" : "smile");
+  // the giant: walks in along the cross street, slips in the flooded junction, falls flat: BUM
+  const gi = c.giant, fallA = giantFall(t);
+  gi.root.visible = t >= T.terakhir - 0.1 && !later(t);
+  gi.root.position.set(giantX(t), 0, -51); gi.root.rotation.set(fallA, Math.PI / 2, 0);
+  gi.setPose(t < T.ikut ? { ...walk(giantX(t) * 0.3), rootY: 0 } : t < T.bum ? { ...FLAIL(t * 0.5, 1), "R.hipPitch": -70, "R.knee": 5, "L.knee": 30 } : { ...LIE(t * 0.3, 1), "L.shoulderPitch": 160, "R.shoulderPitch": 160 });
+  face(gi, t < T.ikut ? "happy" : t < T.bum ? "shock" : "sleepy");
 
-  // the town's other powers: a man holds a motorbike over his head, a kid floats cross-legged over the street, a man circles in the sky
-  const lf = c.lifter, bob = 0.15 * Math.sin(t * 3.1);
+  // the town's other powers (the hook): a man holds a motorbike over his head, a kid floats cross-legged over the street
+  const lf = c.lifter, bob = 0.15 * Math.sin(t * 3.1), shake = later(t) && t >= T.satu2;
   lf.root.position.set(-7.6, SW, 3); lf.root.rotation.y = rotTo(0.6, 1);
-  lf.setPose({ "L.shoulderPitch": 172, "R.shoulderPitch": 172, "L.elbow": 12, "R.elbow": 12, "L.knee": 12, "R.knee": 12, rootY: bob * 0.4 });
+  lf.setPose({ "L.shoulderPitch": 172, "R.shoulderPitch": 172, "L.elbow": 12, "R.elbow": 12, "L.knee": shake ? 30 : 12, "R.knee": shake ? 30 : 12, rootY: bob * 0.4 + (shake ? 0.05 * Math.sin(t * 47) : 0) });
   c.lifted.position.set(-7.6, 4.25 + bob * 0.4, 3); c.lifted.rotation.set(0, Math.PI / 2 + 0.6, 0.1 * Math.sin(t * 2));
-  face(lf, panic(t) ? "shock" : "laugh");
-  const fl = c.floater; fl.root.position.set(-2.5, 6 + 0.3 * Math.sin(t * 1.7), -16); fl.root.rotation.y = rotTo(0.3, 1); fl.setPose({ ...SIT, headYaw: 15 * Math.sin(t * 0.9) });
-  face(fl, panic(t) ? "shock" : cheer(t) ? "laugh" : "happy");
-  const fa = t * 0.75, fr = c.flier; fr.root.position.set(-4 + 10 * Math.cos(fa), 17 + Math.sin(t * 1.4), -14 + 10 * Math.sin(fa));
-  fr.root.rotation.set(1.3, rotTo(-Math.sin(fa), Math.cos(fa)), -0.3); fr.setPose(FLY);
-  // two walkers on the sidewalks, the market folk; they gape at the charge and laugh at the crash
-  const [w1, w2] = c.walkers;
-  w1.root.position.set(8.2, SW, 30 - 2.2 * t); w1.root.rotation.y = Math.PI; w1.setPose(walk(2 * Math.PI * 0.95 * t)); face(w1, panic(t) ? "shock" : cheer(t) ? "laugh" : "smile");
-  w2.root.position.set(-6.4, SW, 8 + 1.8 * t); w2.root.rotation.y = 0; w2.setPose(walk(2 * Math.PI * 0.85 * t + 1)); face(w2, panic(t) ? "shock" : cheer(t) ? "laugh" : "smile");
-  c.folk.forEach((a, i) => {
-    const p: V3 = [[-9, 0, -58.5], [7, 0, -59.5], [15, 0, -60.5]][i] as V3; a.root.position.set(...p);
-    const look = t >= T.pasar + 0.2 ? rotTo(MARKET_LAND[0] - p[0], MARKET_LAND[2] - p[2]) : [0.8, -0.6, 3.0][i];
-    a.root.rotation.y = lerpA([0.8, -0.6, 3.0][i], look, seg(t, T.pasar + 0.2, T.pasar + 0.5));
-    a.setPose({ ...STAND, "R.shoulderPitch": 30 + 20 * Math.sin(t * (2 + i)), "R.elbow": 60, headYaw: 10 * Math.sin(t + i) }); face(a, t >= T.pasar + 0.3 ? "shock" : "smile");
+  face(lf, shake ? "shock" : t >= T.banjir && !later(t) ? "shock" : "laugh");
+  const fl = c.floater; fl.root.visible = !later(t);
+  fl.root.position.set(-2.5, 6 + 0.3 * Math.sin(t * 1.7), -16); fl.root.rotation.y = rotTo(0.3, 1); fl.setPose({ ...SIT, headYaw: 15 * Math.sin(t * 0.9) }); face(fl, t >= T.banjir ? "shock" : "happy");
+  // two walkers on the sidewalks; later they hold on to each other
+  c.walkers.forEach((wk, i) => {
+    if (later(t)) {
+      wk.root.position.set(6.0, SW, -12 - i * 1.1); wk.root.rotation.set(0, i ? Math.PI : 0, 0);
+      wk.setPose(t < T.satu2 ? { ...STAND, headYaw: -40 } : blend(STAND, CLING(t, 7 + i), seg(t, T.satu2, T.satu2 + 0.15))); face(wk, t < T.satu2 ? "grimace" : "shock"); return;
+    }
+    const z = i ? 8 + 1.8 * t : 30 - 2.2 * t;
+    wk.root.position.set(i ? -6.4 : 8.2, SW, z); wk.root.rotation.set(0, i ? 0 : Math.PI, 0); wk.setPose(walk(2 * Math.PI * (0.9 + i * 0.05) * t + i)); face(wk, "smile");
   });
 };
 
-// ---------- the effects in the set ----------
-const inked = (geo: THREE.BufferGeometry, color: string, core: string) => {
-  const g = new THREE.Group(), ink = new THREE.MeshBasicMaterial({ color: "#1a1410", side: THREE.BackSide });
-  const a = new THREE.Mesh(geo, ink), b = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color })), c = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: core }));
-  a.scale.setScalar(1.12); c.scale.set(0.55, 0.7, 0.55); g.add(a, b, c); return g;
+// ---------- the moving set pieces ----------
+/** Pak Bewok's steel shop: a one-storey shop with a gable roof (6 slabs that cave in on "atapnya"), an awning over the sidewalk (3 pieces that fall on him on
+    "menimpa"; the middle one bounces off his steel head), and a roof beam that drops on him on "Pak" and bounces him off into the town */
+const Kios: React.FC<{ t: number }> = ({ t }) => {
+  const k = useMemo(() => {
+    const root = new THREE.Group(), shop = new THREE.Group(); shop.position.set(KIOS.x, 0, KIOS.z); shop.rotation.y = -Math.PI / 2; root.add(shop);
+    box(shop, [8, 5, 0.3], [0, 2.5, -4.35], M("#8fd6c8")); for (const s of [-1, 1]) box(shop, [0.3, 5, 9], [s * 3.85, 2.5, 0], M("#8fd6c8"));
+    box(shop, [8, 0.1, 9], [0, 0.05, 0], M("#5b5f68"));
+    for (const s of [-1, 1]) box(shop, [0.5, 5, 0.5], [s * 3.7, 2.5, 4.3], M("#5b5f68"));
+    box(shop, [8, 1, 0.3], [0, 4.5, 4.4], label("BESI BEWOK", "#3a3a40", "#ffd23f", 512, 112));
+    for (let n = 0; n < 3; n++) box(shop, [6.4, 0.12, 0.8], [0, 0.8 + n * 1.1, -3.7], M("#8a5a30"));
+    for (let n = 0; n < 12; n++) rod(shop, [-3 + n * 0.5, 0.95 + (n % 3) * 1.1, -3.6], [-3 + n * 0.5, 1.6 + (n % 3) * 1.1, -3.6], 0.08, "#b9bcc2");
+    box(shop, [1.4, 0.6, 0.7], [1.5, 1.2, 0], M("#3a3a40")); box(shop, [0.6, 0.9, 0.5], [1.5, 0.45, 0], M("#3a3a40"));          // the anvil
+    const slabs: THREE.Mesh[] = [], ang = Math.atan2(2.6, 4.8), len = Math.hypot(2.6, 4.8);
+    for (const side of [-1, 1]) for (let n = 0; n < 3; n++) {
+      const s = new THREE.Mesh(new THREE.BoxGeometry(2.86, 0.25, len), M(n % 2 ? "#c8402f" : "#e8532a")); s.castShadow = true;
+      s.position.set(-2.87 + n * 2.87, 5 + 1.3, side * 2.4); s.rotation.x = side * ang; s.userData.home = s.position.clone(); s.userData.rot = s.rotation.x; s.userData.k = slabs.length; shop.add(s); slabs.push(s);
+    }
+    const awning = [-2.67, 0, 2.67].map((dz, n) => { const p = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.2, 2.6), M(n % 2 ? "#ffffff" : "#26a944")); p.castShadow = true; p.userData.dz = dz; root.add(p); return p; });
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 5.5), M("#6b4a2b")); beam.castShadow = true; root.add(beam);
+    return { root, slabs, awning, beam };
+  }, []);
+  const g = 20, rest = 0.6;
+  k.slabs.forEach((s) => {
+    const t0 = T.atapnya + s.userData.k * 0.04, u = t - t0, home = s.userData.home as THREE.Vector3;
+    if (u < 0) { s.position.copy(home); s.rotation.set(s.userData.rot, 0, 0); return; }
+    s.position.set(home.x + (hash(s.userData.k, 1, 1) - 0.5) * 1.5 * Math.min(u, 0.4), Math.max(rest + 0.25 * (s.userData.k % 3), home.y - 0.5 * g * u * u), home.z * (1 - 0.5 * Math.min(1, u / 0.5)));
+    s.rotation.set(s.userData.rot * (1 - Math.min(1, u / 0.5)) + 0.3 * (hash(s.userData.k, 2, 2) - 0.5), 0, 0.4 * (hash(s.userData.k, 3, 3) - 0.5) * Math.min(1, u / 0.5));
+  });
+  k.awning.forEach((p, n) => {
+    const u = t - T.menimpa, z = KIOS.z + p.userData.dz, x = 9.05;
+    if (u < 0) { p.position.set(x, 4.2, z); p.rotation.set(0, 0, 0); return; }
+    if (n !== 1) { const y = Math.max(SW + 0.1, 4.2 - 0.5 * g * u * u); p.position.set(x, y, z); p.rotation.set(0, 0, (n ? -1 : 1) * 0.25 * Math.min(1, u / 0.6)); return; }
+    const hit = 0.18, s = u - hit;                                                                // the middle piece hits his head and bounces off toward the street
+    if (s < 0) { p.position.set(x, 4.2 - 0.5 * g * u * u, z); p.rotation.set(0, 0, 0); return; }
+    p.position.set(x - 4 * Math.min(s, 1.1), Math.max(SW + 0.1, 3.85 + 7 * s - 0.5 * g * s * s), z); p.rotation.set(0, 0, Math.min(s, 1.1) * 6);
+  });
+  const bu = t - (T.pak2 + 0.05), hitAt = T.mental - (T.pak2 + 0.05), beam = k.beam;
+  beam.visible = bu >= 0 && t < T.sekarang;
+  if (bu < hitAt) beam.position.set(BEWOK[0], 9.5 - (9.5 - 3.9) * Math.max(0, bu / hitAt) ** 2, BEWOK[2]);
+  else { const s = bu - hitAt; beam.position.set(BEWOK[0] - 1.6 * Math.min(s, 0.5), Math.max(0.45, 3.9 + 4 * s - 0.5 * g * s * s), BEWOK[2]); beam.rotation.set(0, 0, Math.min(s, 0.6) * 4); }
+  return <primitive object={k.root} />;
 };
-/** the aura: a column of light up to the sky with inked rings rising through it and blue-white spikes round the feet, redrawn on twos; s = strength (0..1, 1 = full) */
-const Aura: React.FC<{ t: number; s: number }> = ({ t, s }) => {
+/** the cilok: out of the tipped cart's pot on "Cilok", one to Asep's face (and stuck there until he lands), the rest up and back down; the pot lid flies off */
+const Cilok: React.FC<{ t: number }> = ({ t }) => {
   const g = useMemo(() => {
     const root = new THREE.Group();
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 2.1, 1, 14, 1, true), new THREE.MeshBasicMaterial({ color: "#8fe8ff", transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false }));
-    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.1, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
-    col.geometry.translate(0, 0.5, 0); core.geometry.translate(0, 0.5, 0); col.userData.col = core.userData.col = true; root.add(col, core);
-    for (let k = 0; k < 4; k++) { const r = inked(new THREE.TorusGeometry(2.0, 0.13, 6, 24), "#5fd8ff", "#ffffff"); r.rotation.x = Math.PI / 2; r.userData.ring = k; root.add(r); }
-    const spike = new THREE.ConeGeometry(0.35, 1, 4); spike.translate(0, 0.5, 0);
-    for (let k = 0; k < 12; k++) { const sp = inked(spike, "#5fd8ff", "#ffffff"); sp.userData.spike = k; root.add(sp); }
+    for (let k = 0; k < 18; k++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), M(k % 4 ? "#e9dcc0" : "#d8c49e")); b.castShadow = true; root.add(b); }
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.08, 12), M("#b9bcc2")); lid.userData.lid = true; root.add(lid);
     return root;
   }, []);
-  const dd = Math.floor(t * 15), tall = 3 + 40 * s * s;
-  g.position.set(HERO[0], SW, HERO[2]); g.visible = s > 0.01;
-  g.children.forEach((c) => {
-    if (c.userData.col) { c.scale.set(s, tall, s); return; }
-    if (c.userData.ring !== undefined) { const u = (t * 0.9 + c.userData.ring / 4) % 1; c.position.y = u * tall * 0.6; c.scale.setScalar(s * (1 + 0.6 * u)); return; }
-    const k = c.userData.spike, a = (k / 12) * Math.PI * 2, r = 1.5 + 0.3 * hash(k, dd, 2);
-    c.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); c.rotation.set(Math.sin(a) * 0.3, 0, -Math.cos(a) * 0.3);
-    c.scale.set(s * 0.8, s * (1.5 + 3 * hash(k, dd, 1)), s * 0.8);
+  g.children.forEach((b, k) => {
+    if (b.userData.lid) { const s = t - T.cilok; b.visible = s >= 0 && s < 1.6; b.position.set(POT[0] + 1.5 * s, POT[1] + 0.4 + 11 * s - 6 * s * s, POT[2] + 0.8 * s); b.rotation.set(s * 9, 0, s * 5); return; }
+    if (k === 0 && t >= T.kena) { const p = asepAt(t).p; b.visible = t < T.atapnya; b.position.set(p[0], p[1] + 0.3, p[2] + 0.6); return; }
+    const p = cilokAt(k, t, (a, c) => hash(a, c, 7)); b.visible = !!p && t < T.kayak; if (p) b.position.set(...p); b.rotation.set(t * 7 + k, t * 5, 0);
   });
   return <primitive object={g} />;
 };
-/** Mang Ocid's breath of fire: inked flame cones from his mouth to the stove (on twos), then the burner stays lit with a small blue ring */
-const Fire: React.FC<{ t: number }> = ({ t }) => {
+/** the domino row on the plaza: each 1.5 times the one before, toppled from the smallest by a stray rolling cilok; a sign behind */
+const Dominoes: React.FC<{ t: number }> = ({ t }) => {
   const g = useMemo(() => {
-    const root = new THREE.Group(), cone = new THREE.ConeGeometry(0.3, 1, 6); cone.translate(0, 0.5, 0);
-    for (let k = 0; k < 9; k++) { const f = inked(cone, "#ff8a1a", "#fff07a"); f.userData.breath = k; root.add(f); }
-    for (let k = 0; k < 10; k++) { const f = inked(cone, "#3a8cff", "#cfe8ff"); f.userData.burner = k; root.add(f); }
+    const root = new THREE.Group(), pivots: THREE.Group[] = [];
+    DOMINOES.forEach((d) => {
+      const pv = new THREE.Group(); pv.position.set(d.x + d.th / 2, 0.12, DOM.z); root.add(pv); pivots.push(pv);
+      const w = 0.5 * d.h, body = new THREE.Mesh(new THREE.BoxGeometry(d.th, d.h, w), M("#f4f1ea")); body.position.set(-d.th / 2, d.h / 2, 0); body.castShadow = true; pv.add(body);
+      box(pv, [d.th * 1.04, d.h * 0.03, w * 0.9], [-d.th / 2, d.h / 2, 0], M("#1a1410"));
+      for (const [py, pz] of [[0.25, -0.15], [0.25, 0.15], [0.75, 0], [0.62, -0.15], [0.88, 0.15]]) box(pv, [d.th * 1.06, d.h * 0.07, d.h * 0.07], [-d.th / 2, d.h * py, w * pz * 1.6], M("#1a1410"));
+    });
+    for (const x of [-30, -20]) rod(root, [x, 0, DOM.z - 3], [x, 6.5, DOM.z - 3], 0.15, "#8a8f98");
+    box(root, [10.5, 1.8, 0.2], [-25, 5.6, DOM.z - 3], label("LOMBA DOMINO", "#7a5cc8", "#ffffff", 1024, 160));
+    const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 1), M("#e9dcc0")); ball.userData.ball = true; root.add(ball);
+    return { root, pivots, ball };
+  }, []);
+  g.root.visible = t >= T.kayak - 0.5 && t < T.sekarang;
+  g.pivots.forEach((pv, k) => { pv.rotation.z = -domAngle(k, t); });
+  const d0 = DOMINOES[0], u = Math.min(1, Math.max(0, (t - (d0.s - 0.8)) / 0.8)), x = d0.x - d0.th / 2 - 0.16 - 3 * (1 - u);
+  g.ball.position.set(x, 0.28, DOM.z); g.ball.rotation.z = -x * 6;
+  return <primitive object={g.root} />;
+};
+/** the water tower: four legs, braces, a tank with its sign; it tips over on its leg toward the junction on "menaranya" and lands in a splash */
+const Tower: React.FC<{ t: number }> = ({ t }) => {
+  const g = useMemo(() => {
+    const root = new THREE.Group(); root.position.set(TOWER[0], 0, TOWER[2]); root.rotation.y = Math.atan2(-TOWER_DIR[1], TOWER_DIR[0]);
+    const tilt = new THREE.Group(); tilt.position.x = 2.6; root.add(tilt);
+    const t0 = new THREE.Group(); t0.position.x = -2.6; tilt.add(t0);
+    for (const [x, z] of [[-2.6, -2.6], [2.6, -2.6], [-2.6, 2.6], [2.6, 2.6]]) rod(t0, [x, 0, z], [x * 0.78, 16, z * 0.78], 0.22, "#8a8f98");
+    for (let y = 4; y < 16; y += 4) { const r = 2.6 - (y / 16) * 0.57; for (const [a, b] of [[[-r, -r], [r, -r]], [[r, -r], [r, r]], [[r, r], [-r, r]], [[-r, r], [-r, -r]]]) rod(t0, [a[0], y, a[1]], [b[0], y, b[1]], 0.1, "#8a8f98"); }
+    const tank = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.6, 5, 16), M("#e8e2d4")); tank.position.y = TANK_H; tank.castShadow = true; t0.add(tank);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(3.65, 3.65, 1.1, 16), M("#1d78d8")); band.position.y = TANK_H - 0.4; t0.add(band);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(3.9, 1.8, 16), M("#c8402f")); cap.position.y = TANK_H + 3.4; t0.add(cap);
+    box(t0, [0.2, 1.6, 4.4], [-3.75, TANK_H + 0.9, 0], label("AIR BLOK", "#ffffff", "#1d78d8", 512, 160));
+    for (let y = 0.6; y < 16; y += 0.8) box(t0, [0.08, 0.08, 1.0], [2.25, y, 0], M("#3a3a40"));
+    return { root, tilt };
+  }, []);
+  g.tilt.rotation.z = -towerFall(t);
+  return <primitive object={g.root} />;
+};
+/** the flood: the junction and the plaza fill from the splash; on "banjir" the wave runs down the main street toward the camera, foam on its front */
+const Flood: React.FC<{ t: number }> = ({ t }) => {
+  const g = useMemo(() => {
+    const water = new THREE.MeshStandardMaterial({ color: "#3c9be0", roughness: 0.25, metalness: 0.05, transparent: true, opacity: 0.86 });
+    const root = new THREE.Group(), unit = new THREE.BoxGeometry(1, 1, 1);
+    const pool = new THREE.Mesh(unit, water); pool.userData.pool = true; root.add(pool);
+    const street = new THREE.Mesh(unit, water); street.userData.street = true; root.add(street);
+    const wave = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 20, 10, 1, false, 0, Math.PI), water); wave.rotation.z = Math.PI / 2; wave.userData.wave = true; root.add(wave);
+    const foam = new THREE.Mesh(new THREE.BoxGeometry(20.4, 0.35, 1.2), M("#e8f6ff")); foam.userData.foam = true; root.add(foam);
     return root;
   }, []);
-  const M0: V3 = [OCID[0] + 1.15, 2.75, OCID[2] + 0.02], dir = new THREE.Vector3(BURNER[0] - M0[0], BURNER[1] - M0[1], BURNER[2] - M0[2]), len = dir.length();
-  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize()), dd = Math.floor(t * 15);
-  const on = t >= T.napas && t < T.napas + 0.65, lit = t >= T.napas + 0.15;
+  g.visible = flooded(t);
+  const rise = Math.min(1, (t - SPLASH_AT) / 0.5), lvl = 0.75 * rise, front = Math.min(95, floodFront(t));
   g.children.forEach((c) => {
-    if (c.userData.breath !== undefined) {
-      const k = c.userData.breath, u = k / 9; c.visible = on;
-      c.position.set(M0[0] + dir.x * u, M0[1] + dir.y * u + (hash(k, dd, 3) - 0.5) * 0.15, M0[2] + dir.z * u + (hash(k, dd, 4) - 0.5) * 0.15);
-      c.quaternion.copy(q); const s = 0.5 + 1.8 * u; c.scale.set(s, len * 0.35 * (0.8 + 0.4 * hash(k, dd, 5)), s); return;
-    }
-    const k = c.userData.burner, a = (k / 10) * Math.PI * 2; c.visible = lit;
-    c.position.set(BURNER[0] + Math.cos(a) * 0.26, BURNER[1], BURNER[2] + Math.sin(a) * 0.26); c.rotation.set(0, 0, 0);
-    c.scale.set(0.35, 0.35 + 0.25 * hash(k, dd, 6) + (t < T.napas + 0.6 ? 0.6 : 0), 0.35);
-  });
-  return <primitive object={g} />;
-};
-/** the pebble: out of the hero's palm on "satu", onto the road on "kerikil", bouncing still by "kecil", kicked away on "Tapi" */
-const Pebble: React.FC<{ t: number; from: V3 }> = ({ t, from }) => {
-  const mesh = useMemo(() => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), M("#9a958e")); m.castShadow = true; return m; }, []);
-  mesh.visible = t >= T.satu && t < T.sekarang;
-  if (t < T.kerikil) { const u = Math.min(1, Math.max(0, (t - T.satu) / (T.kerikil - T.satu))); mesh.position.set(from[0] + (PEBBLE[0] - from[0]) * u, from[1] + (PEBBLE[1] - from[1]) * u + 1.2 * Math.sin(Math.PI * u), from[2] + (PEBBLE[2] - from[2]) * u); }
-  else if (t < T.tapi) { const u = t - T.kerikil; mesh.position.set(PEBBLE[0], PEBBLE[1] + 0.35 * Math.abs(Math.sin(u * 14)) * Math.exp(-u * 7), PEBBLE[2]); }
-  else { const u = t - T.tapi; mesh.position.set(PEBBLE[0] + 2 * u, PEBBLE[1] + 3 * u - 4.9 * u * u, PEBBLE[2] + 26 * u); }
-  mesh.rotation.set(t * 9, t * 7, 0);
-  return <primitive object={mesh} />;
-};
-/** the crater the three leave on "tenaga": a dark scorched dip and broken road slabs tipped up round it */
-const Crater: React.FC<{ t: number }> = ({ t }) => {
-  const g = useMemo(() => {
-    const root = new THREE.Group(); root.position.set(CRATER[0], 0, CRATER[2]);
-    const pit = new THREE.Mesh(new THREE.CircleGeometry(5.2, 16), M("#4a443e")); pit.rotation.x = -Math.PI / 2; pit.position.y = 0.07; root.add(pit);
-    const scorch = new THREE.Mesh(new THREE.RingGeometry(5.2, 7, 16), M("#5d5850")); scorch.rotation.x = -Math.PI / 2; scorch.position.y = 0.065; root.add(scorch);
-    for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2 + hash(k, 1, 1) * 0.3; box(root, [1.6 + hash(k, 2, 2), 0.3, 1.2], [Math.cos(a) * 5.6, 0.35, Math.sin(a) * 5.6], M(k % 3 ? "#6f737b" : "#8a8a86"), [Math.sin(a) * 0.5, -a, Math.cos(a) * 0.5]); }
-    return root;
-  }, []);
-  g.visible = t >= T.tenaga && t < T.sekarang; g.scale.setScalar(Math.min(1, 0.4 + (t - T.tenaga) / 0.15));
-  return <primitive object={g} />;
-};
-/** dizzy stars circling the three heads in the crater */
-const Stars: React.FC<{ t: number }> = ({ t }) => {
-  const g = useMemo(() => { const r = new THREE.Group(); for (let k = 0; k < 9; k++) r.add(inked(new THREE.OctahedronGeometry(0.25), "#f2c230", "#fff7c0")); return r; }, []);
-  g.visible = t >= T.tenaga + 0.5 && t < T.sekarang;
-  g.children.forEach((c, k) => {
-    const i = Math.floor(k / 3), yaw = [0.4, 2.3, -2.0][i], p = LAND_AT(i), hx = p[0] - Math.sin(yaw) * 2.9, hz = p[2] - Math.cos(yaw) * 2.9, a = t * 5 + (k % 3) * 2.1;
-    c.position.set(hx + Math.cos(a) * 0.9, 1.4 + 0.15 * Math.sin(a * 2), hz + Math.sin(a) * 0.9); c.rotation.y = a;
+    if (c.userData.pool) { c.scale.set(150, lvl, 32); c.position.set(-15, lvl / 2, -60); }
+    if (c.userData.street) { const len = Math.max(0.01, front + 44); c.visible = front > -44; c.scale.set(20, 0.75, len); c.position.set(0, 0.375, -44 + len / 2); }
+    if (c.userData.wave || c.userData.foam) { c.visible = t >= T.banjir && front < 95; c.position.set(0, c.userData.foam ? 1.6 : 0.7, front + (c.userData.foam ? 0.1 : 0)); }
   });
   return <primitive object={g} />;
 };
 
 const fx = (p: V3): V3 => [p[0] / 2, p[1] / 2, p[2] / 2];   // the hyperbole kit is in metres; a metre is 2 studs here (a person 1.7 m, 3.4 studs)
+const SPRAY = { color: "#e8f6ff", shade: "#5aa8e0" }, DUST = { color: "#f4e6cc", shade: "#c9a27a" };
 
 const Stage: React.FC<{ t: number }> = ({ t }) => {
   const { camera, scene } = useThree();
@@ -257,83 +336,83 @@ const Stage: React.FC<{ t: number }> = ({ t }) => {
   animate(world.cast, t);
   world.g.updateMatrixWorld(true);
   const hand = handAt(world.cast.hero, "R");
-  const cam = camAt(t), shake = (t >= T.auraku && t < T.keluar ? 0.06 : 0) + (t >= T.tenaga && t < T.tenaga + 0.5 ? 0.5 * Math.exp(-(t - T.tenaga) / 0.15) : 0);
+  const kick = (at: number, k: number, d = 0.15) => (t >= at && t < at + 0.6 ? k * Math.exp(-(t - at) / d) : 0);
+  const steps = t >= T.terakhir && t < T.ikut ? 0.08 * Math.abs(Math.sin((t - T.terakhir) * 6)) : 0;
+  const shake = steps + kick(T.atapnya, 0.15) + kick(T.air, 0.2) + kick(SPLASH_AT, 0.3) + kick(T.bum, 0.7, 0.2) + kick(T.nabrak, 0.08);
+  const cam = camAt(t);
   camera.position.set(cam.pos[0] + shake * Math.sin(t * 83), cam.pos[1] + shake * Math.sin(t * 101), cam.pos[2]); camera.lookAt(...cam.look);
   (camera as THREE.PerspectiveCamera).fov = cam.fov ?? 44; camera.updateProjectionMatrix();
   useLayoutEffect(() => { scene.fog = new THREE.Fog(P.fog, 140, 460); }, [scene]);
-  const aura = seg(t, T.auraku, T.menyala) * 0.55 + seg(t, T.menyala, T.menyala + 0.3) * 0.45, auraS = t < T.keluar ? aura : t < T.cuma ? 1 - seg(t, T.keluar, T.cuma) : 0;
-  const lead = (s: number): V3 => fx([LANES[0], 2.4, leaderZ(s)]);
+  const bodyAt = giantX(T.bum) + 11, kesZ = jakaZ(T.kes2);
   return (
     <>
       <color attach="background" args={[P.sky]} />
       <hemisphereLight args={[P.hemiSky, P.hemiGround, P.hemi]} />
       <directionalLight position={[-40, 60, 50]} color={P.sun} intensity={P.sunI} castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-0.0005}
-        shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={60} shadow-camera-bottom={-60} shadow-camera-far={260} />
+        shadow-camera-left={-70} shadow-camera-right={70} shadow-camera-top={70} shadow-camera-bottom={-70} shadow-camera-far={280} />
       <primitive object={world.g} />
-      <Aura t={t} s={auraS} />
-      <Fire t={t} />
-      <Pebble t={t} from={hand} />
-      <Crater t={t} />
-      <Stars t={t} />
+      <Kios t={t} />
+      <Cilok t={t} />
+      <Dominoes t={t} />
+      <Tower t={t} />
+      <Flood t={t} />
       <group scale={2}>
-        <DustCloud p={fx([0.5, 1, -48])} t={t} at={T.lalu} size={1.3} n={10} spread={3} color="#f4e6cc" shade="#c9a27a" />
-        <Streaks path={lead} t={t} from={T.geng} to={T.auraku} len={2.4} r={0.8} />
-        <Trail path={(s) => fx([LANES[0], 0.4, leaderZ(s)])} t={t} from={T.geng} to={T.tapi} size={0.35} color="#f4e6cc" shade="#c9a27a" />
-        <Streaks path={lead} t={t} from={T.kecil} to={T.tapi} len={2.0} r={0.7} />
-        <DustCloud p={fx([MARKET_LAND[0], 0.4, MARKET_LAND[2]])} t={t} at={T.pasar + 0.3} size={0.5} spread={1.2} color="#f4e6cc" shade="#c9a27a" />
-        <Burst p={fx([BURNER[0], BURNER[1] + 0.3, BURNER[2]])} t={t} at={T.napas + 0.15} size={0.5} />
-        <DustCloud p={fx([9.2, 0.6, 20 - 2.7 * T.kesandung - 2.4])} t={t} at={T.kesandung + 0.33} size={0.3} spread={0.8} />
-        <Twinkle p={fx(hand)} t={t} at={T.satu} size={0.5} />
-        <Burst p={fx([PEBBLE[0], 0.8, PEBBLE[2]])} t={t} at={T.tapi} size={0.55} />
-        <Burst p={fx([CRATER[0], 1.5, CRATER[2]])} t={t} at={T.tenaga} size={3.2} />
-        <Shockwave p={fx([CRATER[0], 0.1, CRATER[2]])} t={t} at={T.tenaga} r={5} shards={12} />
-        <DustCloud p={fx([CRATER[0], 1, CRATER[2]])} t={t} at={T.tenaga + 0.05} size={1.6} n={12} spread={3.5} color="#f4e6cc" shade="#c9a27a" life={1.4} />
+        <DustCloud p={fx([9.2, 0.6, 20 - 2.7 * T.kes1 - 2.4])} t={t} at={T.kes1 + 0.33} size={0.3} spread={0.8} />
+        <Twinkle p={fx(hand)} t={t} at={T.jentik} size={0.6} />
+        <Burst p={fx([CART_X, 0.6, kesZ + 0.3])} t={t} at={T.kes2} size={0.4} />
+        <Burst p={fx([CART_X, 1.5, cartZ(T.nabrak)])} t={t} at={T.nabrak} size={0.8} />
+        <DustCloud p={fx([CART_X, 0.6, cartZ(T.nabrak) + 1.5])} t={t} at={T.nabrak + 0.38} size={0.25} spread={0.8} {...DUST} />
+        <Burst p={fx(POT)} t={t} at={T.cilok} size={0.7} />
+        <Burst p={fx(ASEP_HIT)} t={t} at={T.kena} size={0.7} />
+        <Burst p={fx(ROOF)} t={t} at={T.atap} size={1.0} />
+        <DustCloud p={fx([KIOS.x, 3, KIOS.z])} t={t} at={T.atapnya + 0.2} size={0.6} n={8} spread={2} {...DUST} life={1.2} />
+        <Burst p={fx([BEWOK[0], 3.8, BEWOK[2]])} t={t} at={T.menimpa + 0.18} size={0.5} />
+        <Twinkle p={fx([BEWOK[0] - 0.4, 3.3, BEWOK[2] + 0.3])} t={t} at={T.manusia} size={0.5} />
+        <Burst p={fx([DOMINOES[0].x - 0.3, 0.5, DOM.z])} t={t} at={DOMINOES[0].s} size={0.25} />
+        <DustCloud p={fx([DOMINOES[7].x + 5, 0.4, DOM.z])} t={t} at={DOMINOES[7].s + DOMINOES[7].d} size={0.4} spread={2} {...DUST} />
+        <Burst p={fx([BEWOK[0], 3.9, BEWOK[2]])} t={t} at={T.mental} size={0.7} />
+        <Trail path={(s) => fx(bewokAt(s))} t={t} from={T.mental} to={T.air} size={0.4} />
+        <Streaks path={(s) => fx(bewokAt(s))} t={t} from={T.mental} to={T.air} len={2.2} r={0.8} />
+        <Burst p={fx(TANK_HIT)} t={t} at={T.air} size={1.4} />
+        <Burst p={fx(SPLASH)} t={t} at={SPLASH_AT} size={2.2} />
+        <Shockwave p={fx([SPLASH[0], 0.8, SPLASH[2]])} t={t} at={SPLASH_AT} r={6} shards={14} color={SPRAY.color} shard={SPRAY.shade} />
+        <DustCloud p={fx(SPLASH)} t={t} at={SPLASH_AT + 0.05} size={2} n={14} spread={6} {...SPRAY} life={1.4} />
+        {[0, 1, 2].map((i) => <DustCloud key={i} p={fx([LANES[i], 0.9, gangZ(i, slipAt(i))])} t={t} at={slipAt(i)} size={0.5} spread={1.2} {...SPRAY} />)}
+        <DustCloud p={fx([giantX(T.ikut) + 2, 0.9, -51])} t={t} at={T.ikut} size={1.2} spread={3} {...SPRAY} />
+        <Burst p={fx([bodyAt, 2, -51])} t={t} at={T.bum} size={3} />
+        <Shockwave p={fx([bodyAt, 0.8, -51])} t={t} at={T.bum} r={16} shards={22} color={SPRAY.color} shard={SPRAY.shade} />
+        <DustCloud p={fx([bodyAt, 2, -51])} t={t} at={T.bum + 0.05} size={1.6} n={12} spread={8} {...SPRAY} life={1.8} />
       </group>
     </>
   );
 };
 
-// ---------- the hook claim at frame 0 (B41): the ricks example's black boxes, the key word yellow, in the top third; it fades when the claim has been said and comes back over the last 0.5 s (the loop) ----------
-const HOOK_LINES = [{ text: "KEKUATANKU", key: "" }, { text: "CUMA BIKIN", key: "" }, { text: "", key: "KESANDUNG" }];
-const hookAlpha = (t: number) => (t < T.hookEnd - 0.4 ? 1 : t < T.hookEnd ? 1 - (t - (T.hookEnd - 0.4)) / 0.4 : t >= TOTAL - 0.5 ? Math.min(1, (t - (TOTAL - 0.5)) / 0.5) : 0);
-// ---------- the number pills on their words (B45) ----------
-const PILLS = [{ text: "2X CEPAT", a: T.dua, b: T.tenaga }, { text: "4X TENAGA", a: T.empat, b: T.hehe }];
-const Pills: React.FC<{ t: number }> = ({ t }) => (
-  <>
-    {PILLS.filter((p) => t >= p.a - 0.1 && t < p.b).map((p) => {
-      const k = Math.min(1, (t - (p.a - 0.1)) / 0.18), s = 0.6 + 0.4 * (1 - (1 - k) ** 3) + 0.05 * Math.sin(k * Math.PI);
-      return <div key={p.text} style={{ position: "absolute", left: 0, right: 0, top: 430, display: "flex", justifyContent: "center", transform: `scale(${s})`, opacity: k }}>
-        <div style={{ background: "#ffd447", border: "8px solid #000", borderRadius: 34, padding: "6px 36px", fontFamily: "Outfit, Arial Black, sans-serif", fontWeight: 900, fontSize: 96, color: "#000", lineHeight: 1.1 }}>{p.text}</div>
-      </div>;
-    })}
-  </>
-);
+// ---------- the words (B147): the hook claim on bricks at frame 0 (it leaves when said, back over the last 0.5 s: the loop), the chain's combo counter, the fact's number ----------
+const HOOK: [string, boolean?][][] = [[["KEKUATANKU"]], [["CUMA"], ["BIKIN"]], [["KESANDUNG", true]]];
+const hookAlpha = (t: number) => (t < T.hookEnd - 0.3 ? 1 : t < T.hookEnd ? 1 - (t - (T.hookEnd - 0.3)) / 0.3 : t >= TOTAL - 0.5 ? Math.min(1, (t - (TOTAL - 0.5)) / 0.5) : 0);
+const Combo: React.FC<{ t: number }> = ({ t }) => {
+  const n = COMBO.filter((c) => t >= c).length;
+  return n && t < TOTAL - 0.5 ? <BlockTag text={`KOMBO ${n}`} t={t} a={COMBO[n - 1]} b={TOTAL} top={260} size={72} color="#e8322a" /> : null;
+};
 
 export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
-  const t = useCurrentFrame() / FPS, pt = t >= LOOP_AT ? t - LOOP_AT : held(t), ha = hookAlpha(t);
+  const t = useCurrentFrame() / FPS, pt = t >= LOOP_AT ? t - LOOP_AT : held(t);
   return (
     <AbsoluteFill style={{ backgroundColor: P.sky }}>
-      <ImpactFrame t={t} at={[T.tapi, T.tenaga]}>
+      <ImpactFrame t={t} at={[T.nabrak, T.kena, T.atap, T.air, T.bum]}>
         <ThreeCanvas width={W} height={H} shadows camera={{ fov: 44, near: 0.1, far: 900 }} gl={{ antialias: true }}>
           <Stage t={pt} />
         </ThreeCanvas>
       </ImpactFrame>
-      <SpeedLines t={t} from={T.geng} to={T.geng + 0.7} cx={0.5} cy={0.42} />
-      <SpeedLines t={t} from={T.auraku} to={T.auraku + 0.6} cx={0.55} cy={0.4} />
-      <SpeedLines t={t} from={T.menyala} to={T.menyala + 0.8} cx={0.62} cy={0.45} ink={false} />
-      <SpeedLines t={t} from={T.tapi + 0.05} to={T.tapi + 0.8} cx={0.5} cy={0.5} />
-      <SpeedLines t={t} from={T.tenaga + 0.05} to={T.tenaga + 0.6} cx={0.5} cy={0.5} />
-      {ha > 0 && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 200, display: "flex", flexDirection: "column", alignItems: "center", gap: 12, opacity: ha }}>
-          {HOOK_LINES.map((l) => (
-            <div key={l.text + l.key} style={{ background: "#000", padding: "8px 34px", fontFamily: "Outfit, Arial Black, sans-serif", fontWeight: 900, fontSize: 112, color: "#fff", lineHeight: 1.05, whiteSpace: "nowrap" }}>
-              {l.text}<span style={{ color: "#ffd447" }}>{l.key}</span>
-            </div>
-          ))}
-        </div>
-      )}
-      <Pills t={t} />
-      <Captions words={READ} t={t >= LOOP_AT ? t - LOOP_AT : t} size={96} />
+      <SpeedLines t={t} from={T.kekuatanku} to={T.kekuatanku + 0.3} cx={0.6} cy={0.45} />
+      <SpeedLines t={t} from={T.jentik} to={T.jentik + 0.45} cx={0.45} cy={0.45} />
+      <SpeedLines t={t} from={T.mental} to={T.mental + 0.5} cx={0.5} cy={0.45} />
+      <SpeedLines t={t} from={T.geng} to={T.geng + 0.5} cx={0.5} cy={0.5} ink={false} />
+      <SpeedLines t={t} from={T.bum + 0.15} to={T.bum + 0.8} cx={0.5} cy={0.5} />
+      <BlockTitle rows={HOOK} t={t} alpha={hookAlpha(t)} />
+      <Combo t={t} />
+      <BlockTag text="1,5 KALI" t={t} a={T.satu} b={T.pak2} top={430} size={110} />
+      <BlockCaptions words={READ} t={t >= LOOP_AT ? t - LOOP_AT : t} size={84} keys={["JENTIK", "BUM", "DOMINO"]} />
     </AbsoluteFill>
   );
 };

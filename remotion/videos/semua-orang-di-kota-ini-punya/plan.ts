@@ -1,8 +1,8 @@
-/* Semua Punya Kekuatan Super, Kekuatanku Cuma Bikin Orang Kesandung — the timing of this video (pure: no React here). The beats come from story.json (retimed to the voice);
+/* Kekuatanku Cuma Bikin Orang Kesandung, Tapi Satu Kota Jadi Korban — the timing of this video (pure: no React here). The beats come from story.json (retimed to the voice);
    nothing is hard-coded here. No sting (B132), the outro is the loop-back. */
 import type { StoryT } from "../../src/schema.ts";
 
-// signature-moment: fakta | pebble launches speed gang
+// signature-moment: raksasa | the giant slips too, BUM
 
 export function makePlan(story: StoryT) {
   const starts = story.beats.map((_, i) => story.beats.slice(0, i).reduce((a, b) => a + b.dur, 0));
