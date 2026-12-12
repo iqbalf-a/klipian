@@ -91,9 +91,12 @@ export const asepAt = (t: number): { p: V3; spin: number } => {
 /** the dominoes: ten, each 1.5 times the one before (Whitehead 1983); start times so each tips the next when its top reaches it; a stray cilok rolls into the first */
 export const DOMINOES = (() => {
   const out: { h: number; x: number; th: number; s: number; d: number }[] = [];
+  // the row falls from "kecil" and its biggest lands on the line's last word, the second "besar." (DESIGN.md 14 j): the falls are stretched to fit
+  const base = Array.from({ length: 10 }, (_, k) => 0.3 * 1.5 ** (k / 4)), span = base.slice(0, 9).reduce((a, d) => a + 0.64 * d, 0) + base[9];
+  const f = (wa("besar.", 1) + 0.15 - (T.kecil + 0.15)) / span;
   let x = DOM.x0, s = T.kecil + 0.15;
   for (let k = 0; k < 10; k++) {
-    const h = 0.25 * 1.5 ** k, th = 0.18 * h, d = 0.3 * (h / 0.25) ** 0.25;
+    const h = 0.25 * 1.5 ** k, th = 0.18 * h, d = f * base[k];
     if (k) { const p = out[k - 1]; x = p.x + p.th / 2 + 0.6 * p.h + th / 2; s = p.s + 0.64 * p.d; }
     out.push({ h, x, th, s, d });
   }
@@ -160,15 +163,15 @@ export const shots: { from: number; cam: (t: number) => Cam; what: string }[] = 
   { from: T.hah, what: "looking up from the street: Kang Asep flies over the town", cam: (t) => ({ pos: drift([-1, 2.2, 10], [-0.6, 2.4, 9.4], t, T.hah), look: asepAt(t).p, fov: 34 }) },
   { from: T.pak, what: "Pak Bewok flexes under his awning, steel skin shining", cam: (t) => ({ pos: drift([4.6, 3.0, 4.4], [4.9, 3.1, 3.9], t, T.pak), look: [9, 3.0, -0.4] }) },
   { from: T.geng, what: "tracking low: Geng Kilat race up the street, faster than the motorbike", cam: (t) => { const z = RACE(0, t); return { pos: [-4.2, 1.4, z + 5], look: [1, 1.6, z - 2], fov: 50 }; } },
-  { from: T.dan, what: "long lens: the giant strolls past behind the shop-houses, his head over the roofs", cam: (t) => ({ pos: [3, 4, 30], look: [giantX(t) + 3, 13, -51], fov: 30 }) },
-  { from: T.raksasa + 0.9, what: "low at the junction: the giant's legs pass", cam: (t) => ({ pos: drift([-14, 1.6, -38], [-14.5, 1.6, -38.5], t, T.raksasa + 0.9), look: [giantX(t), 8, -51], fov: 56 }) },
+  { from: T.dan, what: "down the main street: the giant's head and shoulders walk past over the left shop-house roofs", cam: (t) => ({ pos: drift([4, 3, 0], [4, 3.2, -1], t, T.dan), look: [giantX(t) + 2, 12, -51], fov: 38 }) },
+  { from: T.raksasa + 0.9, what: "high down the main street: both rows of roofs, the giant taller than all of them at the far end", cam: (t) => ({ pos: drift([0, 7, 2], [0, 7.4, 1], t, T.raksasa + 0.9), look: [giantX(t) * 0.8, 14, -51], fov: 46 }) },
   // the teasing
   { from: T.kalau, what: "front: the hero shrugs", cam: (t) => ({ pos: drift([4.6, 3.0, 11], [4.8, 3.0, 10.4], t, T.kalau), look: [6.6, 2.6, 6] }) },
   { from: T.aku0, what: "close: the flick at a passer-by", cam: () => ({ pos: add(HERO, [-1.8, 2.6, 4.4]), look: add(HERO, [0.2, 2.3, 0.4]), fov: 40 }) },
-  { from: T.orang2, what: "a passer-by trips in front of him", cam: () => ({ pos: [3.0, 2.2, 2.6], look: [8.2, 1.2, tripB(T.kesB) - 0.6], fov: 50 }) },
+  { from: T.orang2, what: "from across the road, side-on: the hero on the right, the passer-by tripping on the left", cam: () => ({ pos: [-8, 3, 8.4], look: [7.4, 1.4, 8.4], fov: 50 }) },
   { from: T.udah, what: "the hero, flat: that's all", cam: () => ({ pos: add(HERO, [-2.6, 2.4, 3.2]), look: add(HERO, [0, 2.6, 0]), fov: 38 }) },
   { from: T.geng1, what: "across the street: Geng Kilat laugh and roll on the sidewalk", cam: (t) => ({ pos: drift([0.5, 2.6, 17], [0.2, 2.5, 16.2], t, T.geng1), look: [-7.4, 1.0, 10] }) },
-  { from: T.kekuatan, what: "closer: they roll about laughing", cam: () => ({ pos: [-2.6, 3.4, 15], look: [-7.4, 0.6, 10.2], fov: 46 }) },
+  { from: T.kekuatan, what: "close: they get up, point at him and laugh", cam: () => ({ pos: [-3.0, 2.6, 13.2], look: [-7.4, 2.2, 10.4], fov: 46 }) },
   // the flick
   { from: T.pagi, what: "morning: the hero is cross, Jaka pushes his cart toward him", cam: (t) => ({ pos: drift([2.8, 3.2, 15], [3.2, 3.0, 14], t, T.pagi), look: [5.8, 2.4, 4] }) },
   { from: T.aku1, what: "close from behind his hand: the flick", cam: () => ({ pos: add(HERO, [-3.4, 2.8, 3.4]), look: add(HERO, [-1.0, 2.2, 0.2]), fov: 40 }) },
@@ -191,7 +194,7 @@ export const shots: { from: number; cam: (t: number) => Cam; what: string }[] = 
   { from: T.kayak2, what: "close: the cilok rolls into the smallest one", cam: () => ({ pos: [DOM.x0 - 0.9, 0.9, DOM.z + 1.8], look: [DOM.x0 + 0.5, 0.2, DOM.z] }) },
   { from: T.yang, what: "low: the small ones topple the bigger ones", cam: () => ({ pos: [DOM.x0 + 0.4, 1.1, DOM.z + 4], look: [DOM.x0 + 3, 0.6, DOM.z], fov: 50 }) },
   { from: T.satu, what: "tracking along the falling row (1,5 kali)", cam: (t) => { const x = -30 + 6 * ez((t - T.satu) / (T.barisannya - T.satu)); return { pos: [x, 4, DOM.z + 13], look: [x + 0.5, 1.8, DOM.z], fov: 58 }; } },
-  { from: T.barisannya, what: "low at the end: the biggest ones come down", cam: () => ({ pos: [-4, 2, DOM.z + 9], look: [-15, 4, DOM.z], fov: 54 }) },
+  { from: T.barisannya, what: "the end of the row: the biggest ones come down", cam: () => ({ pos: [-6, 3, DOM.z + 14], look: [-20, 4, DOM.z], fov: 56 }) },
   // the tower, the flood, the slips
   { from: T.lalu1, what: "the water tower: Pak Bewok drops out of the sky into the tank", cam: (t) => ({ pos: drift([2, 8, -34], [2, 8.4, -34.5], t, T.lalu1), look: [17, 16, -61] }) },
   { from: T.menaranya, what: "wide: the tower leans, then falls", cam: (t) => ({ pos: drift([-22, 14, -14], [-22.5, 14.5, -15], t, T.menaranya, 2.5), look: [10, 8, -58] }) },
@@ -201,15 +204,15 @@ export const shots: { from: number; cam: (t: number) => Cam; what: string }[] = 
   { from: T.meluncur, what: "front, low: they slide down to the end of the street", cam: () => ({ pos: [0.4, 1.2, gangZ(0, 999) + 6], look: [0.4, 0.8, gangZ(0, 999) - 6] }) },
   // the giant
   { from: T.terakhir, what: "low on the hero: the ground shakes, he looks up", cam: () => ({ pos: [4.6, 1.3, 10], look: [6.6, 3.8, 6] }) },
-  { from: T.si + 0.4, what: "long lens: the giant walks in over the rooftops", cam: (t) => ({ pos: [3, 4, 30], look: [giantX(t) + 4, 12, -51], fov: 30 }) },
+  { from: T.si + 0.4, what: "long lens from above the street: the giant walks in, head and shoulders over the rooftops", cam: (t) => ({ pos: [3, 14, 24], look: [giantX(t) + 4, 12, -51], fov: 32 }) },
   { from: T.dia1, what: "the giant stops, thumb up: leave it to me", cam: () => ({ pos: [giantX(T.dia1) + 26, 20, -30], look: [giantX(T.dia1), 17, -51], fov: 46 }) },
   { from: T.step1, what: "low: one big step into the water", cam: () => ({ pos: [giantX(T.step2) + 10, 2, -38], look: [giantX(T.step2), 4, -51], fov: 58 }) },
   { from: T.step2, what: "two steps: the water flies", cam: () => ({ pos: [giantX(T.step2) - 4, 3, -30], look: [giantX(T.step2) + 3, 3, -51], fov: 56 }) },
   { from: T.ikut, what: "his foot slips in the flooded junction", cam: () => ({ pos: [4, 16, -14], look: [-14, 8, -51], fov: 60 }) },
   { from: T.bum, what: "aerial: BOOM, the shockwave across the town in a mess", cam: (t) => ({ pos: drift([16, 46, -14], [16, 50, -10], t, T.bum, 1.6), look: [-6, 0, -51] }) },
-  { from: T.bum + 0.95, what: "the hero, smug, the spray settling", cam: () => ({ pos: [3.4, 3.2, 12.8], look: [6.6, 2.6, 6] }) },
+  { from: T.satu2, what: "aerial over the junction: the town in a mess (the tower down, the flood, the giant flat, the domino row down)", cam: (t) => ({ pos: drift([-34, 34, -18], [-35, 35, -17], t, T.satu2), look: [-6, 0, -54], fov: 50 }) },
   // now
-  { from: T.dan2, what: "everyone on the sidewalk stares at him", cam: () => ({ pos: [4.4, 2.6, 6], look: [8.8, 2.4, -6], fov: 50 }) },
+  { from: T.dan2, what: "the hero, smug, and everyone on the sidewalk staring at him", cam: () => ({ pos: [4.4, 2.6, 8.4], look: [8.0, 2.4, -4], fov: 54 }) },
   { from: T.sekarang, what: "later: he strolls up the sidewalk, smug", cam: (t) => { const z = strollZ(t); return { pos: [3.4, 3.4, z + 9], look: [7.4, 2.4, z] }; } },
   { from: T.satu3, what: "wide: the whole street holds on to the poles and trees", cam: (t) => ({ pos: drift([6.2, 4.6, 16], [6.2, 4.4, 15], t, T.satu3), look: [7.4, 2.2, -3] }) },
   { from: LOOP_AT, what: "the outro: the first shot again (the loop)", cam: (t) => wide(t - LOOP_AT) },

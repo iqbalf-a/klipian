@@ -210,7 +210,7 @@ const animate = (c: Cast, t: number) => {
       const z = RACE(i, t); g.root.visible = true; g.root.position.set(LANES[i], SW, z); g.root.rotation.set(0, 0, 0); g.setPose(sprint(z * 0.9 + i * 1.7, 1.2)); face(g, "laugh"); return;
     }
     if (t >= T.geng1 - 0.4 && t < T.pagi) {
-      const [x, z] = GANG_SIT[i], roll = t >= T.guling + i * 0.12;
+      const [x, z] = GANG_SIT[i], roll = t >= T.guling + i * 0.12 && t < T.kekuatan - 0.1;   // they roll, then get up to point at him
       g.root.visible = true; g.root.position.set(x, SW + (roll ? 0.45 : 0), z);
       g.root.rotation.set(roll ? -Math.PI / 2 : 0, roll ? 0 : rotTo(1, 0.2), roll ? 0.35 * Math.sin(t * 9 + i) : 0);
       g.setPose(roll ? { ...LIE(t, i), "L.knee": 70, "R.knee": 70, "L.hipPitch": 60, "R.hipPitch": 60 } : LAUGH(t, i)); face(g, "laugh"); return;

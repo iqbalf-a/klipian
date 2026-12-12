@@ -1,6 +1,7 @@
 /* The sound of "Semua orang di kota ini punya kekuatan super" (B147: Blok Town's own sound, nothing from the catalogue): every effect and the music are
    synthesised here with src/blocky/synth.ts and placed on the voice's words (through cast.ts, B111). The music: a toy chiptune at 124 bpm (the channel's calmer pace) in G major
-   pentatonic (kick, snare, hats, a square bass and a plucked lead), its own tune; it drops out for the hush before the giant's fall and comes back after.
+   pentatonic (kick, snare, hats, a square bass and a plucked lead) in sections: tune A for the hook and the powers, tune B from the flick, B a tone up from
+   the flood; it drops out for the hush before the giant's fall and comes back (A) after.
    The effects, each made for this video: a whoosh on every cut, the flick, a slide whistle down for each trip, the cart's wooden crash, a popcorn of
    cilok, a boing for the hit and for the rubber-ball bounce, the roof's crash, steel clangs, the dominoes ticking lower as they grow, the tower's creak,
    the splash and the wave, squeaks for the slips, the giant's footsteps and the BOOM (the strongest), a rising toy bell for each combo step. */
@@ -32,7 +33,11 @@ const bell = (midi: number) => tone(midi, 0.45, 0.6);
 // ---- this video's music: 124 bpm toy chiptune, G major pentatonic, its own tune ----
 const BEAT = 60 / 124;
 const LEAD = [79, 76, 74, 76, 79, 81, 79, -1, 74, 76, 79, 76, 74, 71, 74, -1, 79, 81, 83, 81, 79, 76, 79, -1, 76, 74, 71, 74, 76, 74, 67, -1];   // eighths, -1 a rest
+const LEAD_B = [74, -1, 74, 76, 79, -1, 76, 74, 71, -1, 71, 74, 76, 79, 81, -1, 83, 81, 79, 81, 83, 86, 83, -1, 81, 79, 76, 79, 74, 71, 74, -1];   // the chain's tune: busier, climbing
 const BASS = [43, 43, 47, 47, 40, 40, 38, 38];   // a root per half bar: G, B, E, D
+/** the sections (DESIGN.md 14 j: never one loop for the whole video): A for the hook, the powers and the teasing; B from the flick that starts the chain;
+    B a whole tone up from the flood; the hush before the BOOM; A again after it */
+const section = (t: number) => (t >= T.jentik - 0.1 && t < T.banjir ? { lead: LEAD_B, up: 0 } : t >= T.banjir && t < T.bum ? { lead: LEAD_B, up: 2 } : { lead: LEAD, up: 0 });
 function music(tr: [Buf, Buf], from: number, to: number, mute: (t: number) => boolean) {
   const K = kick(5), S = snare(6), Hh = hat(7), Ho = hat(8, 0.16), notes = new Map<string, Buf>();
   const note = (m: number, len: number, b: number) => { const key = `${m}:${len}:${b}`; let x = notes.get(key); if (!x) { x = pluck(m, len, b); notes.set(key, x); } return x; };
@@ -42,12 +47,13 @@ function music(tr: [Buf, Buf], from: number, to: number, mute: (t: number) => bo
     if (step % 4 === 0 || step === 7) place(tr, K, t, 0.3);
     if (step === 2 || step === 6) place(tr, S, t, 0.17, 0.1);
     place(tr, step % 2 ? Ho : Hh, t, 0.07, step % 2 ? 0.4 : -0.4);
-    if (step % 2 === 0) place(tr, note(BASS[(bar * 2 + Math.floor(step / 4)) % 8], BEAT * 0.9, 0.2), t, 0.17);
-    const m = LEAD[i % LEAD.length]; if (m > 0 && bar % 4 !== 3) place(tr, note(m, BEAT * 0.45, 0.6), t, 0.09, -0.2);
+    const sec = section(t);
+    if (step % 2 === 0) place(tr, note(BASS[(bar * 2 + Math.floor(step / 4)) % 8] + sec.up, BEAT * 0.9, 0.2), t, 0.17);
+    const m = sec.lead[i % sec.lead.length]; if (m > 0 && bar % 4 !== 3) place(tr, note(m + sec.up, BEAT * 0.45, 0.6), t, 0.09, -0.2);
   }
 }
 
-const MUSIC_RMS = 0.035, FX_PEAK = 0.55;
+const MUSIC_RMS = 0.035, FX_PEAK = 0.48;   // 0.55 left the encode at -0.9 dBTP over the BOOM; 0.48 keeps it under -1 (DESIGN.md 14 j)
 /** the video's own sound: [left, right] at 48 kHz (render.mjs mixes it under the voice, B147) */
 export function own(_story: StoryT, seconds: number): [Buf, Buf] {
   const tr = track(seconds), mus = track(seconds);
