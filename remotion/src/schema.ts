@@ -269,12 +269,14 @@ export const NARRATION_WPS = 2.0;
 const DEFAULT_WPS = NARRATION_WPS;
 /** Look ricks (B50): the energetic storyteller voice (Google AI Studio, Puck) reads faster: 69 words came out as about 30 s (2.3 words a second). */
 export const RICKS_WPS = 2.3;
+/** Look blocky (B147, ian 2026-12-12: "tempo vidio cepat, bicara cepat, scene juga cepat"): the voice is asked to talk fast, about 2.9 words a second. */
+export const BLOCKY_WPS = 2.9;
 /** The pace warnings: a narration too long for its beat makes the voice, and so the video, longer than planned (a length is only an estimate and never blocks a render). Advice only, never an error, so the older stories still validate; the brief tells the agent to fix them. The sting is not counted
  *  (its two words are fixed). Per beat: more than 10 % over the beat. In all: the speech over the voiced beats by more than 5 %. A narration too SHORT is just as
  *  wrong (the voice, and so the video, ends early): a beat with a narration (the hook excepted) under
  *  80 % of its floor(dur x WPS) words, and a total under 90 % of the voiced seconds x WPS (the hook counts in the total). */
 export const paceWarnings = (s: { look?: string; beats: { kind: string; dur: number; narration: string }[] }): { path: (string | number)[]; message: string }[] => {
-  const NARRATION_WPS = s.look === "ricks" ? RICKS_WPS : DEFAULT_WPS;
+  const NARRATION_WPS = s.look === "ricks" ? RICKS_WPS : s.look === "blocky" ? BLOCKY_WPS : DEFAULT_WPS;
   const out: { path: (string | number)[]; message: string }[] = [];
   let words = 0, seconds = 0;
   s.beats.forEach((b, bi) => {

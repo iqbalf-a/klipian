@@ -210,6 +210,11 @@ for (const track of ["bed-calm", "bed-tech"] as const) {
   yes(full.channels.every((c) => c.every(Number.isFinite)), `${track}: no NaN`);
 }
 yes(mixTrack([], 8, { voice, music: { name: "none" } }).peak <= VOICE_PEAK + 1e-3, "no bed: the voice alone, untouched");
+// a video's own sound (look blocky, B147): mixed in, ducked while the voice speaks, never past the ceiling
+{ const tone = Float32Array.from({ length: 8 * SR }, (_, i) => 0.2 * Math.sin(i / 20)), own = mixTrack([], 8, { voice: null, own: [tone, tone] }), under = mixTrack([], 8, { voice, own: [tone, tone] });
+  const at = (m: ReturnType<typeof mixTrack>, a: number, b: number) => maxAbs(m.channels[1].slice(Math.round(a * SR), Math.round(b * SR)));
+  yes(at(own, 1.2, 2.8) > 0.15, "own sound: heard alone");
+  yes(at(under, 6.5, 7.5) > 0.15 && under.peak <= FINAL_CEILING + 1e-6, "own sound: under the voice, the mix under the ceiling"); }
 
 // the closing jingle rings out before the end: too late moves it earlier, never cut off
 { const j = planSfx([{ t: 59.4, name: "jingle-outro", vol: 1, why: "loop" }], 60).events[0];

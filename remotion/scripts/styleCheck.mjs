@@ -388,8 +388,11 @@ else add(isoOk ? "PASS" : "FAIL", `must 3 (e): the set and the hero are drawn in
 if (look === "ricks" && isRicks3) { const alive = ["LightPool", "Glow", "Dust", "Steam", "Sway"].filter((k) => new RegExp(`<${k}\\b`).test(sources)); add(alive.length >= 3 ? "PASS" : "WARN", `B98 (ricks3 living set, src/ricks3/alive.tsx): at least 3 of LightPool, Glow, Dust, Steam, Sway at fixed world spots (a light pool under every lamp or window, something besides the cast moving in every shot); used: ${alive.join(", ") || "none"}`); }
 
 // must 3 (f): the channel's text format: kicker + headline at the top (TopText), the bottom caption with the spoken word yellow (CaptionLayer), no black top banner box.
-const textMiss = (look === "ricks" && isRicks3) || look === "blocky"      // B146 g: blocky shows its words as ricks3 does
-  ? [!/\bCaptions\b/.test(allSrc) && `Captions (${look}: 1 word at a time, ${look === "blocky" ? "B146" : "B46"})`, /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean)
+const textMiss = look === "blocky"      // B147: blocky has its own text (bricks), not the ricks3 hook boxes, one-word captions or pills
+  ? [!/\bBlockCaptions\b/.test(allSrc) && "BlockCaptions (src/blocky/BlockText.tsx, B147)", /ricks3\/Captions/.test(allSrc) && "the ricks3 Captions (the other channels' text, B147)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top",
+     !/export function own\b/.test(allSrc) && "its own sound: sfx.ts exports own(story, seconds) from src/blocky/synth.ts (B147)"].filter(Boolean)
+  : (look === "ricks" && isRicks3)
+  ? [!/\bCaptions\b/.test(allSrc) && "Captions (ricks: 1 word at a time, B46)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean)
   : look === "ricks"      // B46: the ricks look has its own text: one word at a time (WordCaption) and number pills, no TopText
   ? [!/\bWordCaption\b/.test(allSrc) && "WordCaption (one word at a time, B46)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean)
   : [!/\bTopText\b/.test(allSrc) && "TopText (kicker + headline)", !/\bCaptionLayer\b/.test(allSrc) && "CaptionLayer (bottom caption, spoken word yellow)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean);

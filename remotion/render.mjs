@@ -131,7 +131,8 @@ async function soundPlan(compId, story) {
   const mod = await videoSfx(compId);
   return planSfx(mod?.sfx ? mod.sfx(story) : defaultBeatSfx(story), totalFrames(story) / FPS);
 }
-/** A custom video's sfx.ts module, or null. It may also export `music` ({ track, level }): the bed used when the story names none. */
+/** A custom video's sfx.ts module, or null. It may also export `music` ({ track, level }): the bed used when the story names none, and `own(story, seconds)`:
+    the video's own synthesised sound as [left, right] Float32Arrays at 48 kHz (look blocky, B147), mixed under the voice like a bed. */
 async function videoSfx(compId) {
   const file = path.join(ROOT, "videos", compId.replace(/^video-/, ""), "sfx.ts");
   return compId.startsWith("video-") && existsSync(file) ? import(pathToFileURL(file).href) : null;
@@ -141,7 +142,7 @@ async function videoSfx(compId) {
 async function addSoundEffects(silent, out, plan, seconds, extras = {}) {
   const t0 = Date.now();
   const voice = extras.voice ? loadVoice(extras.voice, seconds) : null;       // the narration (a 48 kHz WAV klipian made on import), music bed and effects go under it
-  const mixed = mixTrack(plan.events, seconds, { voice, music: extras.music ?? null });
+  const mixed = mixTrack(plan.events, seconds, { voice, music: extras.music ?? null, own: extras.own ?? null });
   const wav = out.replace(/\.mp4$/, ".sfx.wav");
   writeWav(wav, mixed.channels, mixed.rate);
   writeFileSync(out.replace(/\.mp4$/, ".sfx.txt"), `${formatTimeline(plan)}
@@ -241,7 +242,8 @@ async function main() {
   });
   progress("render", 100, { total: composition.durationInFrames });
   const bed = story?.music ?? (await videoSfx(compId))?.music ?? null;     // the story's bed wins; else the video's own choice
-  if (withSound) await addSoundEffects(silent, out, await soundPlan(compId, story), composition.durationInFrames / composition.fps, { voice: job.voice, music: bed && bed.track !== "none" ? { name: bed.track, level: bed.level } : null });
+  const secs = composition.durationInFrames / composition.fps, ownOf = (await videoSfx(compId))?.own;
+  if (withSound) await addSoundEffects(silent, out, await soundPlan(compId, story), secs, { voice: job.voice, music: bed && bed.track !== "none" ? { name: bed.track, level: bed.level } : null, own: ownOf ? ownOf(story, secs) : null });
   pruneOld();
   emit({ type: "done", out, bytes: statSync(out).size, ms: Date.now() - t0, frames: composition.durationInFrames });
 }

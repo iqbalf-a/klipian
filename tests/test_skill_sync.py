@@ -83,6 +83,9 @@ class SkillSync(unittest.TestCase):
         brief = motion_brief.build_brief({"topic": "kekuatan bikin orang kesandung", "duration": 30, "notes": "", "options": {"kind": "khusus"}, "look": "blocky", "agent": True})
         self.assertIn("**Look blocky (B146", brief)
         self.assertIn("section 14", brief)
+        self.assertIn("BlockCaptions", brief)                                   # B147: its own text and sound, not the ricks captions or the catalogue
+        self.assertNotIn("for its hook lines and `Captions` only", brief)
+        self.assertIn("BlockCaptions", self.repo)
         for gone in ("**Look ricks (B46", "**The text format is the channel's:**", "**The feed look (B44):**"):
             self.assertNotIn(gone, brief)
         self.assertIn("-create blocky 30", motion_brief.short_command({"topic": "x", "duration": 30, "look": "blocky", "options": {"kind": "khusus"}}))

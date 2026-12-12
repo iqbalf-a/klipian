@@ -41,7 +41,14 @@ Every `-create` for this channel names the look: `-create blocky 30 "<topic>"`. 
 
    Studio offered four other weak powers that were not picked: a rubber duck, turning things into white bread, a plastic spoon, a loud clap.
 
-   Not made yet. Its command: `-create blocky 30 "<topic>"`.
+   Made 2026-12-12 (`semua-orang-di-kota-ini-punya`), then remade after ian's review below.
+
+## Review of the first video (ian 2026-12-12)
+
+ian: "ada beberapa yang konsepnya seperti profile profile lainnya" (the music, effects and sound assets, the text on screen, the story's shape), and "buat tempo vidionya lebih cepat ... lebih banyak adegan ... bicara cepat, scene juga cepat", after watching blocky-world references. The look's part (pace, text, sound) is now `remotion/DESIGN.md` section 14 h (B147). The channel's part:
+
+10. **The story's shape is Blok Town's own, not Sebatang Cerita's or intip's.** Not the underdog who is laughed at and pays the rival back (Sebatang Cerita's stories), and not "a made-up story, the science is real" with a fact explained in its own beat (intip). A Blok Town story is a fast run of superpower gags that builds on itself: a chain reaction across the town, a list that escalates, one power used in more and more absurd ways. Each line of the voice is a new situation with its own picture. If a true fact is in it, it is said inside the action in one line, never as a lesson, and the description does not say "ilmunya nyata".
+11. **Fast.** About 85 words in 30 s, a new scene about every second (section 14 h). The voice prompt asks for fast, hyped, breathless delivery.
 
 ## Not decided yet
 

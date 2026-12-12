@@ -130,6 +130,10 @@ export function mixTrack(events, totalSeconds, opts = {}) {
       left[i] += v; right[i] += v;
     }
   }
+  if (opts.own) {                                       // a video's own synthesised sound (look blocky, B147): [left, right] at SR, ducked under the voice like the bed
+    const [L, R] = opts.own, env = duckEnvelope(n, segments, { db: -4, attack: 0.1, release: 0.5 });
+    for (let i = 0; i < Math.min(n, L.length); i++) { left[i] += L[i] * env[i]; right[i] += (R ?? L)[i] * env[i]; }
+  }
   if (voice) for (let i = 0; i < voice.length; i++) { left[i] += voice[i]; right[i] += voice[i]; }
   let peak = 0, sum = 0;
   for (let i = 0; i < n; i++) {

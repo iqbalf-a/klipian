@@ -14,5 +14,5 @@ export function loadVoice(file: string, total: number): Float32Array;
 export function mixTrack(
   events: readonly { t: number; name: string; vol: number; why: string; dur?: number; pan?: number }[],
   totalSeconds: number,
-  opts?: { voice?: Float32Array | null; music?: { name: string; level?: number } | null; duckDb?: number },
+  opts?: { voice?: Float32Array | null; music?: { name: string; level?: number } | null; own?: Float32Array[] | null; duckDb?: number },
 ): { channels: [Float32Array, Float32Array]; peak: number; rms: number; rate: number; segments: [number, number][] };

@@ -176,7 +176,9 @@ LOOK_RULES = {
              "(the kit `remotion/src/ricks3/`). The whole look is `remotion/DESIGN-ricks.md`: section 13 and \"The ricks rules of the brief\" (its first paragraph is this look's rule in full).",
     "blocky": "**Look blocky (B146, only when the person asks for it):** a bright three.js world in 3D built in code, blocky R15 people in a cartoon toon finish with an ink "
               "outline, a low-poly set in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN.md` section 14, and its part g is how a "
-              "`-create` video is built in it (the folder, the text, the sound, the render): read it in full before you write the story and build to it.",
+              "`-create` video is built in it (the folder, the text, the sound, the render) and part h (B147) is its own pace, text and sound: a fast voice (about 2.9 words a "
+              "second), a new scene about every second, words on toy bricks (`BlockCaptions`), its own synthesised effects and music (`own` in `sfx.ts`), never the other "
+              "channels' hook boxes, one-word captions, pills or catalogue sounds: read it in full before you write the story and build to it.",
     "text": "**Look text (B28):** no objects: kinetic numbers and words in rounded cards like the caption (a counter that rolls, a number that grows, comparison bars, cards that stack or flip, a timeline). Outfit and DM Mono only (B17), palette tokens, the frame filled by type and boxes (empty at most 35 %), a camera move or a new card about every 3 to 4 s (B25). No set rules.",
 }
 
@@ -188,7 +190,7 @@ def read_text(look: str | None) -> str:
     if look == "ricks":
         return " Read `remotion/DESIGN.md` and `remotion/DESIGN-ricks.md` in full (the ricks look: its section 13 and the brief's ricks rules), the kit `remotion/src/ricks3/` and its worked examples `remotion/videos/penjual-berondong-yang-memangg/` (camera, acting, words, structure) and `remotion/videos/tukang-cor-yang-menyiram-lanta/` (the set: modelled props and materials made in code, B105, B112; learn HOW its hose gun, crowbar, tap and calendar are modelled, never reuse them, B42/B89); do not read `remotion/DESIGN-iso.md` or `remotion/docs/RULE-LOG.md`."
     if look == "blocky":
-        return " Read `remotion/DESIGN.md` in full, section 14 (the blocky look) most closely, the kit `remotion/src/blocky/`, its worked examples `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), and `remotion/videos/penjual-berondong-yang-memangg/index.tsx` for its hook lines and `Captions` only; do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
+        return " Read `remotion/DESIGN.md` in full, section 14 (the blocky look) most closely, the kit `remotion/src/blocky/`, its worked examples `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), the text kit `remotion/src/blocky/BlockText.tsx` and the sound kit `remotion/src/blocky/synth.ts` (B147); do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
     return " `remotion/DESIGN.md` is all there is to read for this look: do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
 
 
@@ -199,7 +201,7 @@ def look_text(look: str | None) -> str:
 
 HARD_RULES = [
     "The beats' seconds add up to the `duration` you write in the story (the duration of the story is the sum of its beats). The length the person chose is only an estimate: a story that ends up shorter or longer is fine, never pad or cut a good story to hit it.",
-    "**The narration fits its beat:** a voice app reads about 2 words a second, pauses included, so aim each beat's narration at about 2 words for each of its seconds (a 7 s beat: 14 words; 80 % to 110 % is fine; the hook may be shorter) and the whole video at about 110 words for 60 s, 80 for 45 s, 70 for 40 s, 50 for 30 s (the sting and the outro are not counted). **Look ricks reads faster, about 2.3 words a second:** 130 words for 60 s, 100 for 45 s (B50). Count the words before you save. The chosen length is an estimate: let the story take the length it needs, and the voice decides the real length of the video.",
+    "**The narration fits its beat:** a voice app reads about 2 words a second, pauses included, so aim each beat's narration at about 2 words for each of its seconds (a 7 s beat: 14 words; 80 % to 110 % is fine; the hook may be shorter) and the whole video at about 110 words for 60 s, 80 for 45 s, 70 for 40 s, 50 for 30 s (the sting and the outro are not counted). **Look ricks reads faster, about 2.3 words a second:** 130 words for 60 s, 100 for 45 s (B50). **Look blocky talks fast, about 2.9 words a second:** about 85 words for 30 s, 115 for 40 s (B147). Count the words before you save. The chosen length is an estimate: let the story take the length it needs, and the voice decides the real length of the video.",
     'The first beat is `hook`; the second is `sting` with the narration exactly "Intip yuk!"; the last is `outro`.',
     "**The hook (B41):** frame 0 already shows the hook claim as big, high-contrast text over the subject (no scene-setting shot, no explanation text in frame 0); the first spoken word starts at 0 s; the hook is a claim or a stake about the viewer's own body or home (\"Kakimu bukan tidur. Sarafnya kejepit.\"), not a bare \"Kenapa X?\"; the main answer stays hidden until about 70 % of the duration and the earlier beats build the question; the YouTube title never starts with the sting words; the looping ending stays, and to make the last frame equal frame 0 the hook text fades back in over the last 0.5 s of the outro (the one text B12 allows there).",
     "The outro has an empty narration and no mascot, label or pill; its scene repeats the first beat's scene so the video loops.",
@@ -687,8 +689,8 @@ RICKS_POINTER = ("**The ricks rules (DESIGN-ricks.md):** the feed look of frame 
                  "the walks), the cast, the acting and the set and text are the last section of `remotion/DESIGN-ricks.md`, \"The ricks rules of the brief\": "
                  "read them before you write the story and build to every check.")
 BLOCKY_POINTER = ("**The blocky rules (DESIGN.md section 14):** the person, the set, the hyperbole, the beat sync, the sound and the camera are "
-                  "section 14 a to f, and part g says how a `-create` video is built in the look (the folder, the hook lines and one-word captions, `sfx.ts` from the "
-                  "catalogue, the render): build to every line of it.")
+                  "section 14 a to f, part g says how a `-create` video is built in the look (the folder, the timing, the loop, the render) and part h (B147) its own "
+                  "pace, text (`BlockTitle`, `BlockCaptions`, `BlockTag`) and sound (`own` in `sfx.ts`, no catalogue): build to every line of it.")
 RICKS_TEXTS = (RICKS_CHECKS, RICKS_CAST, RICKS_MOVE, RICKS_WALKS, RICKS_FRAMING)         # the one source: motion_pack and motion_skill import this
 
 
