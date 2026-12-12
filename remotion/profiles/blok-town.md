@@ -52,6 +52,8 @@ ian: "ada beberapa yang konsepnya seperti profile profile lainnya" (the music, e
 12. **The town has no name on air.** The narration, the on-screen text, the titles and the description say "di kota ini" or "kota ini", never the channel's name "Blok Town" (ian 2026-12-12: "jangan pakai blok town, pakai di kota ini saja").
 13. **The long shape (the trip video at 88 s, 2026-12-12).** The town's powers one by one (about 10 s), the hero teased for his small power (about 8 s), the chain (about 55 s), the payoff where the teasers are now the scared ones (about 7 s); the teasing is what makes the payoff land. Judge it with the first 5 videos' retention.
 
+14. **The narrator's voice is cempreng** (ian 2026-12-12: "saya lihat suara untuk style roblox cerita absurd suaranya narasinya cempreng"): high, a little nasal and squeaky, a cheeky young voice telling an absurd story to friends, never a deep or announcer voice. In Google AI Studio try `Leda` (Youthful) first, then `Zephyr` or `Autonoe` (Bright), with `Puck` as the male fallback; the style instructions open with `a high-pitched, slightly nasal, squeaky cartoon voice, like a cheeky teenage boy telling an absurd story to his friends` and keep rule 11's pace. Compare the voices on the hook only before voicing the whole story. Which voice stays is decided after ian hears it.
+
 ## Not decided yet
 
 - One-shot stories or a series (Studio asked; not answered yet).
