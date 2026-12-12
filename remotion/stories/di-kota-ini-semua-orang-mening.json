@@ -7,7 +7,7 @@
     "Jejak Kakiku Nggak Ada Warnanya, Tapi Malah Nangkap Maling",
     "Satu Kota Mati Lampu, Cuma Jejak Kaki yang Menyala"
   ],
-  "duration": 100.8,
+  "duration": 113.74,
   "thumb": "Jejak kakiku *bening*",
   "claims": [],
   "post": {
@@ -39,7 +39,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 9.2,
+      "dur": 11.3,
       "narration": "Di kota ini, setiap langkah ninggalin jejak kaki yang menyala. Warnanya ikut perasaanmu. Dan jejakku? Bening. Nggak ada warnanya sama sekali.",
       "text": "Jejak kakiku bening",
       "scene": {
@@ -56,7 +56,7 @@
     {
       "id": "warga",
       "kind": "normal",
-      "dur": 12.8,
+      "dur": 12.82,
       "narration": "Bang Jefri lagi jatuh cinta. Jejaknya pink, bentuk hati, lurus ke rumah Neng Ayu. Satu kota langsung tahu. Mang Dadang ngomel terus. Jejaknya merah, berasap, sampai rumput di belakangnya gosong.",
       "text": "Pink cinta, merah marah",
       "scene": {
@@ -73,7 +73,7 @@
     {
       "id": "hansip",
       "kind": "normal",
-      "dur": 9.2,
+      "dur": 11.42,
       "narration": "Pak Kosim, hansip kampung, tenangnya kebangetan. Jejaknya biru, rapi, lurus kayak garis zebra. Tiap malam dia ronda tinggal ngikutin jejak orang.",
       "text": "Biru tenang",
       "scene": {
@@ -90,7 +90,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 12.0,
+      "dur": 12.16,
       "narration": "Kalau aku lewat? Nggak ada apa-apa. Kucing aja jejaknya oranye. Bang Rendi ketawa, \"Kamu nggak punya perasaan, ya?\" Anak-anak ngikutin jejakku buat main petak umpet, dan semuanya nyasar.",
       "text": "Nggak punya perasaan?",
       "scene": {
@@ -107,7 +107,7 @@
     {
       "id": "padam",
       "kind": "normal",
-      "dur": 10.8,
+      "dur": 12.06,
       "narration": "Malam itu, listrik satu kota padam. Gelap total. Nggak ada lampu, nggak ada bulan. Cuma jejak kaki yang nyala. Terus ada yang teriak, \"Maling! Maling!\"",
       "text": "Mati lampu",
       "scene": {
@@ -124,7 +124,7 @@
     {
       "id": "ungu",
       "kind": "normal",
-      "dur": 13.3,
+      "dur": 11.4,
       "narration": "Semua orang panik dan lari. Takut bikin jejak mereka berubah ungu. Ribuan jejak ungu numpuk di jalan. Satu kota jadi lautan ungu, sampai nggak ada yang tahu jejak mana punya malingnya.",
       "text": "Lautan ungu",
       "scene": {
@@ -141,7 +141,7 @@
     {
       "id": "bening",
       "kind": "normal",
-      "dur": 10.4,
+      "dur": 12.74,
       "narration": "Cuma aku yang jejaknya nggak kelihatan. Jadi aku jalan pelan-pelan, nyelip di antara mereka, ngikutin suara napasnya, sampai berdiri tepat di belakang maling itu.",
       "text": "Nggak kelihatan",
       "scene": {
@@ -158,7 +158,7 @@
     {
       "id": "nyala",
       "kind": "normal",
-      "dur": 12.4,
+      "dur": 16.56,
       "narration": "Dia noleh. Kaget. Dan untuk pertama kalinya, aku ngerasa sesuatu: kesel. Jejakku langsung meledak. Merah, kuning, hijau, biru, semua warna sekaligus, terangnya kayak matahari! Satu kota langsung terang benderang.",
       "text": "Semua warna sekaligus",
       "scene": {
@@ -175,7 +175,7 @@
     {
       "id": "akhir",
       "kind": "result",
-      "dur": 10.0,
+      "dur": 12.58,
       "narration": "Malingnya silau, kesandung, dan ketangkap Pak Kosim. Bang Rendi melongo. \"Kamu... punya perasaan?\" Aku nggak jawab. Aku cuma jalan pulang. Jejakku? Bening lagi.",
       "text": "Bening lagi",
       "scene": {

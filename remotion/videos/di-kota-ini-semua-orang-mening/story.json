@@ -1,0 +1,205 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di kota ini semua orang meninggalkan jejak kaki berwarna, tapi punyaku bening",
+  "titles": [
+    "Di Kota Ini Jejak Kaki Semua Orang Menyala Sesuai Perasaannya, Punyaku Bening",
+    "Jejak Kakiku Nggak Ada Warnanya, Tapi Malah Nangkap Maling",
+    "Satu Kota Mati Lampu, Cuma Jejak Kaki yang Menyala"
+  ],
+  "duration": 113.74,
+  "thumb": "Jejak kakiku *bening*",
+  "claims": [],
+  "post": {
+    "description": "Di kota ini setiap langkah ninggalin jejak kaki yang menyala, warnanya ikut perasaanmu. Jejakku bening. Waktu satu kota mati lampu dan ada maling, semua jejak jadi ungu, cuma aku yang nggak kelihatan.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "jalan kampung kota di malam hari, mati lampu",
+    "jejak kaki menyala berwarna di tanah",
+    "maskot dengan jejak kaki bening",
+    "Bang Jefri (jejak pink bentuk hati)",
+    "rumah Neng Ayu",
+    "Mang Dadang (jejak merah, rumput gosong)",
+    "Pak Kosim hansip (jejak biru rapi)",
+    "Bang Rendi",
+    "anak-anak main petak umpet",
+    "maling",
+    "lautan jejak ungu",
+    "ledakan jejak semua warna, terang seperti matahari"
+  ],
+  "music": {
+    "track": "none"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 11.3,
+      "narration": "Di kota ini, setiap langkah ninggalin jejak kaki yang menyala. Warnanya ikut perasaanmu. Dan jejakku? Bening. Nggak ada warnanya sama sekali.",
+      "text": "Jejak kakiku bening",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jejak kakiku bening"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "warga",
+      "kind": "normal",
+      "dur": 12.82,
+      "narration": "Bang Jefri lagi jatuh cinta. Jejaknya pink, bentuk hati, lurus ke rumah Neng Ayu. Satu kota langsung tahu. Mang Dadang ngomel terus. Jejaknya merah, berasap, sampai rumput di belakangnya gosong.",
+      "text": "Pink cinta, merah marah",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pink cinta, merah marah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hansip",
+      "kind": "normal",
+      "dur": 11.42,
+      "narration": "Pak Kosim, hansip kampung, tenangnya kebangetan. Jejaknya biru, rapi, lurus kayak garis zebra. Tiap malam dia ronda tinggal ngikutin jejak orang.",
+      "text": "Biru tenang",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Biru tenang"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 12.16,
+      "narration": "Kalau aku lewat? Nggak ada apa-apa. Kucing aja jejaknya oranye. Bang Rendi ketawa, \"Kamu nggak punya perasaan, ya?\" Anak-anak ngikutin jejakku buat main petak umpet, dan semuanya nyasar.",
+      "text": "Nggak punya perasaan?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Nggak punya perasaan?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "padam",
+      "kind": "normal",
+      "dur": 12.06,
+      "narration": "Malam itu, listrik satu kota padam. Gelap total. Nggak ada lampu, nggak ada bulan. Cuma jejak kaki yang nyala. Terus ada yang teriak, \"Maling! Maling!\"",
+      "text": "Mati lampu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mati lampu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ungu",
+      "kind": "normal",
+      "dur": 11.4,
+      "narration": "Semua orang panik dan lari. Takut bikin jejak mereka berubah ungu. Ribuan jejak ungu numpuk di jalan. Satu kota jadi lautan ungu, sampai nggak ada yang tahu jejak mana punya malingnya.",
+      "text": "Lautan ungu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lautan ungu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bening",
+      "kind": "normal",
+      "dur": 12.74,
+      "narration": "Cuma aku yang jejaknya nggak kelihatan. Jadi aku jalan pelan-pelan, nyelip di antara mereka, ngikutin suara napasnya, sampai berdiri tepat di belakang maling itu.",
+      "text": "Nggak kelihatan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Nggak kelihatan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "nyala",
+      "kind": "normal",
+      "dur": 16.56,
+      "narration": "Dia noleh. Kaget. Dan untuk pertama kalinya, aku ngerasa sesuatu: kesel. Jejakku langsung meledak. Merah, kuning, hijau, biru, semua warna sekaligus, terangnya kayak matahari! Satu kota langsung terang benderang.",
+      "text": "Semua warna sekaligus",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Semua warna sekaligus"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "result",
+      "dur": 12.58,
+      "narration": "Malingnya silau, kesandung, dan ketangkap Pak Kosim. Bang Rendi melongo. \"Kamu... punya perasaan?\" Aku nggak jawab. Aku cuma jalan pulang. Jejakku? Bening lagi.",
+      "text": "Bening lagi",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bening lagi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ]
+}
