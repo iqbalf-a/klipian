@@ -7,12 +7,12 @@
   "Bata Dibakar Tiga Hari, Tetangga Cuma Menjemur",
   "Hujan Semalam yang Menentukan Tembok Masjid"
  ],
- "duration": 77.39,
+ "duration": 75.4,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 3.81,
+   "dur": 3.34,
    "narration": "Pak Mardi membakar batanya tiga hari tanpa henti.",
    "text": "Bata dibakar tiga hari",
    "scene": {
@@ -30,7 +30,7 @@
   {
    "id": "setup",
    "kind": "normal",
-   "dur": 5.54,
+   "dur": 6.86,
    "narration": "Tetangganya, Bang Somad, cuma menjemur. Rebutannya: delapan ribu bata tembok masjid.",
    "text": "Rebutan delapan ribu bata",
    "scene": {
@@ -48,7 +48,7 @@
   {
    "id": "ragu",
    "kind": "normal",
-   "dur": 8.87,
+   "dur": 8.5,
    "narration": "Bang Somad ngakak. \"Kayu satu truk habis cuma buat bata?\" Pak Mardi diam, terus menyorong kayu ke tungku.",
    "text": "Kayu satu truk habis?",
    "scene": {
@@ -66,7 +66,7 @@
   {
    "id": "naik",
    "kind": "normal",
-   "dur": 9.35,
+   "dur": 8.26,
    "narration": "Hari ketiga, bata jemuran Somad sudah keras, ditumpuk setinggi pagar. \"Punyaku sudah siap kirim!\" Gunungan Pak Mardi masih berasap.",
    "text": "Somad siap kirim duluan",
    "scene": {
@@ -84,7 +84,7 @@
   {
    "id": "petunjuk",
    "kind": "normal",
-   "dur": 9.35,
+   "dur": 9.86,
    "narration": "Tapi tiap Somad mengangkat bata, jarinya cokelat kena debu tanah. Bata Pak Mardi keluar dari api, merah dan berdenting.",
    "text": "Merah dan berdenting",
    "scene": {
@@ -102,7 +102,7 @@
   {
    "id": "uji",
    "kind": "normal",
-   "dur": 9.35,
+   "dur": 11.32,
    "narration": "Malamnya hujan deras turun. Pagi harinya, tumpukan Somad meleleh jadi lumpur cokelat. Bata merah Pak Mardi? Utuh, cuma basah.",
    "text": "Hujan semalam",
    "scene": {
@@ -120,7 +120,7 @@
   {
    "id": "rahasia",
    "kind": "result",
-   "dur": 16.01,
+   "dur": 14.9,
    "narration": "Rahasianya api. Di atas lima ratus lima puluh derajat, air di dalam kristal tanah liat terusir habis. Di sekitar delapan ratus derajat, butirannya melebur di permukaan dan menyatu, seperti dilas. Tanah jadi batu.",
    "text": "Tanah jadi batu",
    "scene": {
@@ -138,7 +138,7 @@
   {
    "id": "segaran",
    "kind": "normal",
-   "dur": 6.49,
+   "dur": 5.78,
    "narration": "Dinding Kolam Segaran peninggalan Majapahit, dari bata tanpa semen, masih berdiri sampai sekarang.",
    "text": "Bata Majapahit masih berdiri",
    "scene": {
@@ -156,7 +156,7 @@
   {
    "id": "balik",
    "kind": "normal",
-   "dur": 7.92,
+   "dur": 5.88,
    "narration": "Tembok masjid jatuh ke Pak Mardi. Besoknya, Bang Somad ikut menyusun gunungan bata dan menyalakan api.",
    "text": "Somad ikut membakar bata",
    "scene": {

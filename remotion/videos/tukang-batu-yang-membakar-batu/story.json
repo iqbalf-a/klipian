@@ -1,0 +1,252 @@
+{
+  "bible": 1,
+  "question": "Tukang batu yang membakar batu bata merah berhari-hari tanpa henti",
+  "titles": [
+    "Tukang Batu yang Membakar Batu Bata Berhari-hari Tanpa Henti",
+    "Bata Dibakar Tiga Hari, Tetangga Cuma Menjemur",
+    "Hujan Semalam yang Menentukan Tembok Masjid"
+  ],
+  "duration": 75.4,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.34,
+      "narration": "Pak Mardi membakar batanya tiga hari tanpa henti.",
+      "text": "Bata dibakar tiga hari",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bata dibakar tiga hari",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 6.86,
+      "narration": "Tetangganya, Bang Somad, cuma menjemur. Rebutannya: delapan ribu bata tembok masjid.",
+      "text": "Rebutan delapan ribu bata",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan delapan ribu bata",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ragu",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Bang Somad ngakak. \"Kayu satu truk habis cuma buat bata?\" Pak Mardi diam, terus menyorong kayu ke tungku.",
+      "text": "Kayu satu truk habis?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kayu satu truk habis?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "naik",
+      "kind": "normal",
+      "dur": 8.26,
+      "narration": "Hari ketiga, bata jemuran Somad sudah keras, ditumpuk setinggi pagar. \"Punyaku sudah siap kirim!\" Gunungan Pak Mardi masih berasap.",
+      "text": "Somad siap kirim duluan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Somad siap kirim duluan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "petunjuk",
+      "kind": "normal",
+      "dur": 9.86,
+      "narration": "Tapi tiap Somad mengangkat bata, jarinya cokelat kena debu tanah. Bata Pak Mardi keluar dari api, merah dan berdenting.",
+      "text": "Merah dan berdenting",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Merah dan berdenting",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 11.32,
+      "narration": "Malamnya hujan deras turun. Pagi harinya, tumpukan Somad meleleh jadi lumpur cokelat. Bata merah Pak Mardi? Utuh, cuma basah.",
+      "text": "Hujan semalam",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hujan semalam",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 14.9,
+      "narration": "Rahasianya api. Di atas lima ratus lima puluh derajat, air di dalam kristal tanah liat terusir habis. Di sekitar delapan ratus derajat, butirannya melebur di permukaan dan menyatu, seperti dilas. Tanah jadi batu.",
+      "text": "Tanah jadi batu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tanah jadi batu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "segaran",
+      "kind": "normal",
+      "dur": 5.78,
+      "narration": "Dinding Kolam Segaran peninggalan Majapahit, dari bata tanpa semen, masih berdiri sampai sekarang.",
+      "text": "Bata Majapahit masih berdiri",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bata Majapahit masih berdiri",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 5.88,
+      "narration": "Tembok masjid jatuh ke Pak Mardi. Besoknya, Bang Somad ikut menyusun gunungan bata dan menyalakan api.",
+      "text": "Somad ikut membakar bata",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Somad ikut membakar bata",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pembakaran batu bata tradisional di tobong berlangsung berhari-hari (penelitian di Konawe: sampai 800 derajat Celsius selama 4 sampai 5 hari; di Mertoyudan sekitar 800 derajat).",
+      "beats": [
+        "hook",
+        "rahasia"
+      ],
+      "sources": [
+        "https://eng.unhas.ac.id/tepat/index.php/Jurnal_Tepat/article/download/219/277",
+        "https://journal.uny.ac.id/index.php/inotek/article/download/44192/pdf/202621"
+      ]
+    },
+    {
+      "text": "Tanah liat yang belum dibakar bisa kembali lunak bila terkena air; setelah dibakar tidak lagi.",
+      "beats": [
+        "uji",
+        "petunjuk"
+      ],
+      "sources": [
+        "https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/techno-file-from-clay-to-ceramic"
+      ]
+    },
+    {
+      "text": "Sekitar 550 derajat Celsius tanah liat melepas air yang terikat secara kimia di dalam kisi kristalnya; pada pembakaran butiran tanah liat menyatu (sintering) menjadi padatan yang kuat.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/techno-file-from-clay-to-ceramic",
+        "https://nvlpubs.nist.gov/nistpubs/nbstechnologic/nbstechnologicpaperT279.pdf"
+      ]
+    },
+    {
+      "text": "Bata yang matang dengan baik berbunyi nyaring bila dua bata dibenturkan, dan tidak pecah.",
+      "beats": [
+        "petunjuk",
+        "uji"
+      ],
+      "sources": [
+        "https://cec.nic.in/webpath/curriculum/Module/Arch/Paper07/3/downloads/faq.pdf"
+      ]
+    },
+    {
+      "text": "Dinding Kolam Segaran di Trowulan, peninggalan Majapahit, disusun dari bata tanpa perekat, saling menempel dengan teknik gosok.",
+      "beats": [
+        "segaran"
+      ],
+      "sources": [
+        "https://www.detik.com/jatim/budaya/d-8038359/5-situs-bersejarah-trowulan-bukti-kejayaan-majapahit"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Tukang batu yang membakar gunungan batanya tiga hari tanpa henti, dan tetangga yang cuma menjemur batanya. Ceritanya karangan, ilmunya nyata: tanah liat yang cuma dijemur kembali lunak kena air, sedangkan api mengusir air di dalam kristalnya (sekitar 550 derajat) dan menyatukan butirannya (sintering, tobong tradisional sekitar 800 derajat). Dinding Kolam Segaran peninggalan Majapahit pun disusun dari bata tanpa perekat.\n\nSumber:\nhttps://eng.unhas.ac.id/tepat/index.php/Jurnal_Tepat/article/download/219/277\nhttps://journal.uny.ac.id/index.php/inotek/article/download/44192/pdf/202621\nhttps://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/techno-file-from-clay-to-ceramic\nhttps://nvlpubs.nist.gov/nistpubs/nbstechnologic/nbstechnologicpaperT279.pdf\nhttps://cec.nic.in/webpath/curriculum/Module/Arch/Paper07/3/downloads/faq.pdf\nhttps://www.detik.com/jatim/budaya/d-8038359/5-situs-bersejarah-trowulan-bukti-kejayaan-majapahit",
+    "hashtags": [
+      "#batubata",
+      "#tukangbatu",
+      "#faktaseru",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Bata *dibakar* tiga hari?",
+  "needs": [],
+  "look": "ricks",
+  "captions": true
+}
