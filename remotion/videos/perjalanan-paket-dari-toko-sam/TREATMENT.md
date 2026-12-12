@@ -7,5 +7,5 @@ Do not take: courier brands, their colours or uniforms, map screenshots, stock w
 3. A split screen: the parcel's day on the left as a clock, the money on the right as stacked coins per stage; the turn is the last stack towering over the rest; the ending empties both.
 ## Choice
 1: the fact is about places the viewer passes but never sees from above (a sorting floor, a hub), so the iso places carry it, and the viewer's own parcel gives one thing to follow from frame 0 to the loop. Structure 2 is the cliché of every logistics video (a glowing map route), and 3 loses the parcel.
-signature-moment: akhir | the last-kilometre share of the cost bar grows to 53 %
+signature-moment: bukti | the last-stretch share of the delivery-cost bar grows to 53 %
 B42: the topic needs a truck and a courier motorbike (penjual-bakso-yang-mencampur-e and bang-ucok-tukang-gorengan-meng drew a truck and passing motorbikes); here both are new iso drawings: a box truck with its roof cut off to show the load, and a motorbike with a delivery box and a parked courier, nothing taken from those files.

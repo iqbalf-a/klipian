@@ -1,6 +1,6 @@
 /* Bagian termahal perjalanan paketmu ada di kilometer terakhir: the timing and the world of this video (pure: no React here). Voice first (B88): every beat,
    move and number lands on the words of the voice (words.json -> story.json). B25: something moves about every second, something new every 3 to 4 seconds.
-   signature-moment: akhir | the last-kilometre share of the cost bar grows to 53 %
+   signature-moment: bukti | the last-stretch share of the delivery-cost bar grows to 53 %
    motion-exception: the hook's pull-back, the wide route view and the last push into the parcel are 1.2 to 2.5 s moves across a long distance (re-framings,
    not beat pushes); the truck and the motorbike are followed by camera keys eased exactly like their own moves, so they stay still in the frame */
 import type { StoryT } from "../../src/schema.ts";
@@ -73,13 +73,14 @@ export function makePlan(story: StoryT) {
   const outro = total - story.beats[story.beats.length - 1].dur;
   const m = {
     sting: starts[1] ?? 0,                          // no sting beat: the generated test still reads where the hook ends
-    toko: beat("toko").a, sortir: beat("sortir").a, truk: beat("truk").a, kurir: beat("kurir").a, akhir: beat("akhir").a, pintu: beat("pintu").a, outro, end: total,
-    hop: wordAt("hook", "paketmu"), reveal: wordAt("hook", "kilometer"),
+    toko: beat("toko").a, sortir: beat("sortir").a, truk: beat("truk").a, kurir: beat("kurir").a, akhir: beat("akhir").a, bukti: beat("bukti").a, pintu: beat("pintu").a, outro, end: total,
+    hop: wordAt("hook", "paketmu"), reveal: wordAt("hook", "jarak"),
     tokoW: wordAt("toko", "toko"), resi: wordAt("toko", "resi"), tempel: wordAt("toko", "ditempel"), pindai: wordAt("toko", "dipindai"), status: wordAt("toko", "status"), ubah: wordAt("toko", "berubah"),
-    pusat: wordAt("sortir", "pusat"), empat: wordAt("sortir", "empat"), robot: wordAt("sortir", "robot"), ribu: wordAt("sortir", "tiga"), tujuan: wordAt("sortir", "tujuan"),
-    trukW: wordAt("truk", "truk"), gudangA: wordAt("truk", "gudang", 0), gudangB: wordAt("truk", "gudang", 1), lain: wordAt("truk", "lain"),
-    kota: wordAt("kurir", "kotamu"), dibagi: wordAt("kurir", "dibagi"), kurirW: wordAt("kurir", "kurir"), rute: wordAt("kurir", "rutenya"), lokasi: wordAt("kurir", "lokasi"), bukan: wordAt("kurir", "bukan"),
-    km: wordAt("akhir", "kilometer"), diantar: wordAt("akhir", "diantar"), bar: wordAt("akhir", "biayanya"), lima: wordAt("akhir", "lima"), persen: wordAt("akhir", "persen"), ongkir: wordAt("akhir", "ongkir"),
+    pusat: wordAt("sortir", "pusat"), empat: wordAt("sortir", "empat"), robot: wordAt("sortir", "robot"), ribu: wordAt("sortir", "tiga"), tujuan: wordAt("sortir", "jam"),
+    trukW: wordAt("truk", "truk"), banyak: wordAt("truk", "banyak"), ongkos: wordAt("truk", "ongkosnya"), murah: wordAt("truk", "murah"),
+    kota: wordAt("kurir", "kotamu"), dibagi: wordAt("kurir", "dibagi"), kurirW: wordAt("kurir", "kurir"), rute: wordAt("kurir", "rutenya"), lokasi: wordAt("kurir", "lokasi"),
+    berhenti: wordAt("akhir", "berhenti"), pintuW: wordAt("akhir", "pintu"), satu: wordAt("akhir", "satu"),
+    bar: wordAt("bukti", "makanya"), lima: wordAt("bukti", "lima"), persen: wordAt("bukti", "persen"), kirim: wordAt("bukti", "kirim"),
     sampai: wordAt("pintu", "sampai"), mahal: wordAt("pintu", "termahalnya"), selesai: wordAt("pintu", "selesai"),
   };
   const revealEnd = m.reveal + 1.4;
@@ -162,7 +163,7 @@ export function makePlan(story: StoryT) {
 
   const tops = [
     { id: "hook", kicker: "", headline: story.beats[idx("hook")].text },
-    ...["toko", "sortir", "truk", "kurir", "akhir", "pintu"].map((id) => ({ id, kicker: story.beats[idx(id)].kicker ?? "", headline: story.beats[idx(id)].text })),
+    ...["toko", "sortir", "truk", "kurir", "akhir", "bukti", "pintu"].map((id) => ({ id, kicker: story.beats[idx(id)].kicker ?? "", headline: story.beats[idx(id)].text })),
   ].map((x) => ({ ...x, ...beat(x.id) }));
   // the status card under the scene: what the viewer's app says at each place (hidden while the cost bar is up)
   const statuses = [

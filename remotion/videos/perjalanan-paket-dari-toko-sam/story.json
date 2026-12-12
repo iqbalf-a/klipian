@@ -1,570 +1,634 @@
 {
   "bible": 1,
-  "question": "Bagian mana yang paling mahal dari perjalanan sebuah paket?",
+  "look": "iso",
+  "question": "Kenapa bagian terpendek dari perjalanan paket justru paling mahal?",
   "titles": [
-    "Bagian termahal perjalanan paketmu ada di kilometer terakhir",
-    "Dari toko ke pintu rumah: perjalanan satu paket",
-    "Paket ke rumahmu lewat gudang sortir, truk, lalu kurir"
+    "Biaya kirim paketmu paling banyak habis di jarak terpendek",
+    "Kenapa jarak terakhir paketmu paling mahal",
+    "Dari toko ke pintu rumah: ke mana biaya kirim paketmu habis"
   ],
-  "duration": 37.58,
+  "duration": 40.18,
+  "theme": "cream",
+  "stage": "strip",
+  "captions": true,
+  "music": {
+    "track": "bed-study"
+  },
+  "thumb": "Biaya *terbesar* paketmu?",
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.06,
-      "narration": "Biaya termahal paketmu ada di kilometer terakhir.",
-      "headline": "Termahal di kilometer terakhir",
-      "words": [
-        {
-          "w": "Biaya",
-          "a": 0,
-          "b": 0.38
-        },
-        {
-          "w": "termahal",
-          "a": 0.38,
-          "b": 0.88
-        },
-        {
-          "w": "paketmu",
-          "a": 0.88,
-          "b": 1.4
-        },
-        {
-          "w": "ada",
-          "a": 1.4,
-          "b": 1.86
-        },
-        {
-          "w": "di",
-          "a": 1.86,
-          "b": 2
-        },
-        {
-          "w": "kilometer",
-          "a": 2,
-          "b": 2.4
-        },
-        {
-          "w": "terakhir.",
-          "a": 2.4,
-          "b": 2.9
-        }
-      ],
-      "text": "Termahal di kilometer terakhir",
+      "dur": 4.14,
+      "narration": "Biaya kirim paketmu paling banyak habis di jarak terpendek.",
+      "text": "Termahal di jarak terpendek",
+      "headline": "Termahal di jarak terpendek",
       "scene": {
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Biaya",
+          "a": 0.0,
+          "b": 0.28
+        },
+        {
+          "w": "kirim",
+          "a": 0.28,
+          "b": 0.54
+        },
+        {
+          "w": "paketmu",
+          "a": 0.54,
+          "b": 1.06
+        },
+        {
+          "w": "paling",
+          "a": 1.06,
+          "b": 1.66
+        },
+        {
+          "w": "banyak",
+          "a": 1.66,
+          "b": 2.12
+        },
+        {
+          "w": "habis",
+          "a": 2.12,
+          "b": 2.64
+        },
+        {
+          "w": "di",
+          "a": 2.64,
+          "b": 2.82
+        },
+        {
+          "w": "jarak",
+          "a": 2.82,
+          "b": 3.2
+        },
+        {
+          "w": "terpendek.",
+          "a": 3.2,
+          "b": 3.64
+        }
+      ]
     },
     {
       "id": "toko",
       "kind": "normal",
-      "dur": 5.98,
-      "narration": "Semua mulai di toko. Resi ditempel, dan tiap dipindai, status di aplikasimu berubah.",
-      "kicker": "DI TOKO",
-      "headline": "Resi dipindai, status berubah",
-      "words": [
-        {
-          "w": "Semua",
-          "a": 0,
-          "b": 0.6
-        },
-        {
-          "w": "mulai",
-          "a": 0.6,
-          "b": 0.9
-        },
-        {
-          "w": "di",
-          "a": 0.9,
-          "b": 1
-        },
-        {
-          "w": "toko,",
-          "a": 1,
-          "b": 1.28
-        },
-        {
-          "w": "resi",
-          "a": 1.62,
-          "b": 1.96
-        },
-        {
-          "w": "ditempel,",
-          "a": 1.96,
-          "b": 2.44
-        },
-        {
-          "w": "dan",
-          "a": 2.54,
-          "b": 2.84
-        },
-        {
-          "w": "tiap",
-          "a": 2.84,
-          "b": 3.12
-        },
-        {
-          "w": "dipindai,",
-          "a": 3.12,
-          "b": 3.64
-        },
-        {
-          "w": "status",
-          "a": 3.96,
-          "b": 4.26
-        },
-        {
-          "w": "di",
-          "a": 4.26,
-          "b": 4.4
-        },
-        {
-          "w": "aplikasimu",
-          "a": 4.4,
-          "b": 4.96
-        },
-        {
-          "w": "berubah.",
-          "a": 4.96,
-          "b": 5.34
-        }
-      ],
+      "dur": 5.82,
+      "narration": "Semua mulai di toko. Resi ditempel, dipindai, dan status di aplikasimu berubah.",
       "text": "Resi dipindai, status berubah",
+      "headline": "Resi dipindai, status berubah",
       "scene": {
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "kicker": "DI TOKO",
+      "words": [
+        {
+          "w": "Semua",
+          "a": 0.0,
+          "b": 0.56
+        },
+        {
+          "w": "mulai",
+          "a": 0.56,
+          "b": 0.8
+        },
+        {
+          "w": "di",
+          "a": 0.8,
+          "b": 0.9
+        },
+        {
+          "w": "toko.",
+          "a": 0.9,
+          "b": 1.12
+        },
+        {
+          "w": "Resi",
+          "a": 1.52,
+          "b": 1.86
+        },
+        {
+          "w": "ditempel,",
+          "a": 1.86,
+          "b": 2.32
+        },
+        {
+          "w": "dipindai,",
+          "a": 2.58,
+          "b": 3.12
+        },
+        {
+          "w": "dan",
+          "a": 3.36,
+          "b": 3.5
+        },
+        {
+          "w": "status",
+          "a": 3.5,
+          "b": 3.9
+        },
+        {
+          "w": "di",
+          "a": 3.9,
+          "b": 4.04
+        },
+        {
+          "w": "aplikasimu",
+          "a": 4.04,
+          "b": 4.64
+        },
+        {
+          "w": "berubah.",
+          "a": 4.64,
+          "b": 5.0
+        }
+      ]
     },
     {
       "id": "sortir",
       "kind": "normal",
-      "dur": 5.98,
-      "narration": "Di satu pusat sortir, empat puluh robot bisa memilah tiga ribu paket per jam menurut tujuan.",
-      "kicker": "PUSAT SORTIR",
+      "dur": 5.12,
+      "narration": "Di pusat sortir, empat puluh robot bisa memilah tiga ribu paket per jam.",
+      "text": "3.000 paket per jam",
       "headline": "3.000 paket per jam",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PUSAT SORTIR",
       "words": [
         {
           "w": "Di",
-          "a": 0,
-          "b": 0.6
-        },
-        {
-          "w": "satu",
-          "a": 0.6,
-          "b": 0.9
+          "a": 0.0,
+          "b": 0.56
         },
         {
           "w": "pusat",
-          "a": 0.9,
-          "b": 1.22
+          "a": 0.56,
+          "b": 0.84
         },
         {
           "w": "sortir,",
-          "a": 1.22,
-          "b": 1.56
+          "a": 0.84,
+          "b": 1.12
         },
         {
           "w": "empat",
-          "a": 1.92,
-          "b": 2.18
+          "a": 1.52,
+          "b": 1.78
         },
         {
           "w": "puluh",
-          "a": 2.18,
-          "b": 2.4
+          "a": 1.78,
+          "b": 1.92
         },
         {
           "w": "robot",
-          "a": 2.4,
-          "b": 2.78
+          "a": 1.92,
+          "b": 2.2
         },
         {
           "w": "bisa",
-          "a": 2.78,
-          "b": 3.06
+          "a": 2.2,
+          "b": 2.48
         },
         {
           "w": "memilah",
-          "a": 3.06,
-          "b": 3.4
+          "a": 2.48,
+          "b": 2.86
         },
         {
           "w": "tiga",
-          "a": 3.4,
-          "b": 3.86
+          "a": 2.86,
+          "b": 3.36
         },
         {
           "w": "ribu",
-          "a": 3.86,
-          "b": 4.12
+          "a": 3.36,
+          "b": 3.64
         },
         {
           "w": "paket",
-          "a": 4.12,
+          "a": 3.64,
+          "b": 4.06
+        },
+        {
+          "w": "per",
+          "a": 4.06,
+          "b": 4.22
+        },
+        {
+          "w": "jam.",
+          "a": 4.22,
+          "b": 4.36
+        }
+      ]
+    },
+    {
+      "id": "truk",
+      "kind": "normal",
+      "dur": 5.32,
+      "narration": "Lalu satu truk membawa banyak paket sekaligus. Ongkosnya dibagi rata, jadi murah per paket.",
+      "text": "Banyak paket, ongkos murah",
+      "headline": "Banyak paket, ongkos murah",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "JALUR TENGAH",
+      "words": [
+        {
+          "w": "Lalu",
+          "a": 0.0,
+          "b": 0.56
+        },
+        {
+          "w": "satu",
+          "a": 0.56,
+          "b": 0.9
+        },
+        {
+          "w": "truk",
+          "a": 0.9,
+          "b": 1.04
+        },
+        {
+          "w": "membawa",
+          "a": 1.04,
+          "b": 1.34
+        },
+        {
+          "w": "banyak",
+          "a": 1.34,
+          "b": 1.56
+        },
+        {
+          "w": "paket",
+          "a": 1.56,
+          "b": 1.76
+        },
+        {
+          "w": "sekaligus.",
+          "a": 1.76,
+          "b": 2.2
+        },
+        {
+          "w": "Ongkosnya",
+          "a": 2.5,
+          "b": 2.88
+        },
+        {
+          "w": "dibagi",
+          "a": 2.88,
+          "b": 3.14
+        },
+        {
+          "w": "rata,",
+          "a": 3.14,
+          "b": 3.48
+        },
+        {
+          "w": "jadi",
+          "a": 3.74,
+          "b": 4.0
+        },
+        {
+          "w": "murah",
+          "a": 4.0,
           "b": 4.44
         },
         {
           "w": "per",
           "a": 4.44,
-          "b": 4.6
+          "b": 4.56
         },
         {
-          "w": "jam",
-          "a": 4.6,
-          "b": 4.84
-        },
-        {
-          "w": "menurut",
-          "a": 4.84,
-          "b": 5.18
-        },
-        {
-          "w": "tujuan.",
-          "a": 5.18,
-          "b": 5.5
+          "w": "paket.",
+          "a": 4.56,
+          "b": 4.86
         }
-      ],
-      "text": "3.000 paket per jam",
-      "scene": {
-        "bg": "brand",
-        "items": []
-      },
-      "sfx": "none"
-    },
-    {
-      "id": "truk",
-      "kind": "normal",
-      "dur": 4.26,
-      "narration": "Paket searah naik truk besar, dari gudang besar ke gudang besar lain.",
-      "kicker": "JALUR TENGAH",
-      "headline": "Truk antar gudang besar",
-      "words": [
-        {
-          "w": "Paket",
-          "a": 0,
-          "b": 0.3
-        },
-        {
-          "w": "searah,",
-          "a": 0.3,
-          "b": 0.66
-        },
-        {
-          "w": "naik",
-          "a": 0.88,
-          "b": 1.06
-        },
-        {
-          "w": "truk",
-          "a": 1.06,
-          "b": 1.24
-        },
-        {
-          "w": "besar,",
-          "a": 1.24,
-          "b": 1.52
-        },
-        {
-          "w": "dari",
-          "a": 1.84,
-          "b": 2.08
-        },
-        {
-          "w": "gudang",
-          "a": 2.08,
-          "b": 2.36
-        },
-        {
-          "w": "besar",
-          "a": 2.36,
-          "b": 2.68
-        },
-        {
-          "w": "ke",
-          "a": 2.68,
-          "b": 2.94
-        },
-        {
-          "w": "gudang",
-          "a": 2.94,
-          "b": 3.32
-        },
-        {
-          "w": "besar",
-          "a": 3.32,
-          "b": 3.54
-        },
-        {
-          "w": "lain.",
-          "a": 3.54,
-          "b": 3.78
-        }
-      ],
-      "text": "Truk antar gudang besar",
-      "scene": {
-        "bg": "brand",
-        "items": []
-      },
-      "sfx": "none"
+      ]
     },
     {
       "id": "kurir",
       "kind": "normal",
-      "dur": 5.44,
-      "narration": "Di gudang kotamu, paket dibagi ke kurir, rutenya menurut lokasi, bukan siapa pesan duluan.",
-      "kicker": "GUDANG TRANSIT",
+      "dur": 5.4,
+      "narration": "Di gudang kotamu, paket dibagi ke kurir, rutenya menurut lokasi.",
+      "text": "Rute menurut lokasi",
       "headline": "Rute menurut lokasi",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "GUDANG TRANSIT",
       "words": [
         {
           "w": "Di",
-          "a": 0,
+          "a": 0.0,
           "b": 0.48
         },
         {
           "w": "gudang",
           "a": 0.48,
-          "b": 0.68
+          "b": 0.7
         },
         {
           "w": "kotamu,",
-          "a": 0.68,
-          "b": 1.12
-        },
-        {
-          "w": "paket",
-          "a": 1.38,
-          "b": 1.66
-        },
-        {
-          "w": "dibagi",
-          "a": 1.66,
-          "b": 1.98
-        },
-        {
-          "w": "ke",
-          "a": 1.98,
-          "b": 2.1
-        },
-        {
-          "w": "kurir,",
-          "a": 2.1,
-          "b": 2.46
-        },
-        {
-          "w": "rutenya",
-          "a": 2.76,
-          "b": 3.22
-        },
-        {
-          "w": "menurut",
-          "a": 3.22,
-          "b": 3.6
-        },
-        {
-          "w": "lokasi,",
-          "a": 3.6,
-          "b": 4
-        },
-        {
-          "w": "bukan",
-          "a": 4.3,
-          "b": 4.6
-        },
-        {
-          "w": "siapa",
-          "a": 4.6,
-          "b": 4.88
-        },
-        {
-          "w": "pesan",
-          "a": 4.88,
-          "b": 5.1
-        },
-        {
-          "w": "duluan.",
-          "a": 5.1,
-          "b": 5.44
-        }
-      ],
-      "text": "Rute menurut lokasi",
-      "scene": {
-        "bg": "brand",
-        "items": []
-      },
-      "sfx": "none"
-    },
-    {
-      "id": "akhir",
-      "kind": "result",
-      "dur": 7.8,
-      "narration": "Di kilometer terakhir, paket diantar ke tiap pintu. Biayanya bisa sampai lima puluh tiga persen ongkir.",
-      "kicker": "KILOMETER TERAKHIR",
-      "headline": "Sampai 53% ongkir",
-      "words": [
-        {
-          "w": "Di",
-          "a": 0,
-          "b": 0.86
-        },
-        {
-          "w": "kilometer",
-          "a": 0.86,
-          "b": 1.24
-        },
-        {
-          "w": "terakhir,",
-          "a": 1.24,
-          "b": 1.82
-        },
-        {
-          "w": "paket",
-          "a": 2.16,
-          "b": 2.52
-        },
-        {
-          "w": "diantar",
-          "a": 2.52,
-          "b": 3.02
-        },
-        {
-          "w": "ke",
-          "a": 3.02,
-          "b": 3.18
-        },
-        {
-          "w": "tiap",
-          "a": 3.18,
-          "b": 3.46
-        },
-        {
-          "w": "pintu.",
-          "a": 3.46,
-          "b": 3.94
-        },
-        {
-          "w": "Biayanya",
-          "a": 4.08,
-          "b": 4.72
-        },
-        {
-          "w": "bisa",
-          "a": 4.72,
-          "b": 5.2
-        },
-        {
-          "w": "sampai",
-          "a": 5.2,
-          "b": 5.48
-        },
-        {
-          "w": "lima",
-          "a": 5.48,
-          "b": 5.86
-        },
-        {
-          "w": "puluh",
-          "a": 5.86,
-          "b": 6.04
-        },
-        {
-          "w": "tiga",
-          "a": 6.04,
-          "b": 6.16
-        },
-        {
-          "w": "persen",
-          "a": 6.16,
-          "b": 6.66
-        },
-        {
-          "w": "ongkir.",
-          "a": 6.66,
-          "b": 7.08
-        }
-      ],
-      "text": "Sampai 53% ongkir",
-      "scene": {
-        "bg": "brand",
-        "items": []
-      },
-      "sfx": "none"
-    },
-    {
-      "id": "pintu",
-      "kind": "normal",
-      "dur": 4.36,
-      "narration": "Jadi saat paket sampai, bagian termahalnya baru saja selesai.",
-      "kicker": "DI PINTUMU",
-      "headline": "Termahal baru selesai",
-      "words": [
-        {
-          "w": "Jadi,",
-          "a": 0,
-          "b": 0.72
-        },
-        {
-          "w": "saat",
-          "a": 0.88,
+          "a": 0.7,
           "b": 1.18
         },
         {
           "w": "paket",
-          "a": 1.18,
-          "b": 1.48
+          "a": 1.44,
+          "b": 1.68
         },
         {
-          "w": "sampai,",
-          "a": 1.48,
-          "b": 1.9
+          "w": "dibagi",
+          "a": 1.68,
+          "b": 1.92
         },
         {
-          "w": "bagian",
-          "a": 2.26,
-          "b": 2.58
+          "w": "ke",
+          "a": 1.92,
+          "b": 2.04
         },
         {
-          "w": "termahalnya",
-          "a": 2.58,
+          "w": "kurir,",
+          "a": 2.04,
+          "b": 2.32
+        },
+        {
+          "w": "rutenya",
+          "a": 2.68,
           "b": 3.14
         },
         {
-          "w": "baru",
+          "w": "menurut",
           "a": 3.14,
-          "b": 3.6
+          "b": 3.5
         },
         {
-          "w": "saja",
-          "a": 3.6,
-          "b": 3.82
-        },
-        {
-          "w": "selesai.",
-          "a": 3.82,
-          "b": 4.36
+          "w": "lokasi.",
+          "a": 3.5,
+          "b": 3.9
         }
-      ],
-      "text": "Termahal baru selesai",
+      ]
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 3.72,
+      "narration": "Tapi kurir harus berhenti di tiap pintu, cuma satu atau dua paket tiap berhenti.",
+      "text": "1-2 paket tiap berhenti",
+      "headline": "1-2 paket tiap berhenti",
       "scene": {
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "kicker": "KILOMETER TERAKHIR",
+      "words": [
+        {
+          "w": "Tapi",
+          "a": 0.0,
+          "b": 0.2
+        },
+        {
+          "w": "kurir",
+          "a": 0.2,
+          "b": 0.54
+        },
+        {
+          "w": "harus",
+          "a": 0.54,
+          "b": 0.74
+        },
+        {
+          "w": "berhenti",
+          "a": 0.74,
+          "b": 1.02
+        },
+        {
+          "w": "di",
+          "a": 1.02,
+          "b": 1.14
+        },
+        {
+          "w": "tiap",
+          "a": 1.14,
+          "b": 1.34
+        },
+        {
+          "w": "pintu,",
+          "a": 1.34,
+          "b": 1.66
+        },
+        {
+          "w": "cuma",
+          "a": 1.88,
+          "b": 2.22
+        },
+        {
+          "w": "satu",
+          "a": 2.22,
+          "b": 2.6
+        },
+        {
+          "w": "atau",
+          "a": 2.6,
+          "b": 2.78
+        },
+        {
+          "w": "dua",
+          "a": 2.78,
+          "b": 2.94
+        },
+        {
+          "w": "paket",
+          "a": 2.94,
+          "b": 3.26
+        },
+        {
+          "w": "tiap",
+          "a": 3.26,
+          "b": 3.38
+        },
+        {
+          "w": "berhenti.",
+          "a": 3.38,
+          "b": 3.72
+        }
+      ]
+    },
+    {
+      "id": "bukti",
+      "kind": "result",
+      "dur": 4.92,
+      "narration": "Makanya jarak terakhir ini bisa makan lima puluh tiga persen biaya kirim.",
+      "text": "Sampai 53% biaya kirim",
+      "headline": "Sampai 53% biaya kirim",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "BIAYA KIRIM",
+      "words": [
+        {
+          "w": "Makanya",
+          "a": 0.0,
+          "b": 1.4
+        },
+        {
+          "w": "jarak",
+          "a": 1.4,
+          "b": 1.84
+        },
+        {
+          "w": "terakhir",
+          "a": 1.84,
+          "b": 2.16
+        },
+        {
+          "w": "ini",
+          "a": 2.16,
+          "b": 2.32
+        },
+        {
+          "w": "bisa",
+          "a": 2.32,
+          "b": 2.54
+        },
+        {
+          "w": "makan",
+          "a": 2.54,
+          "b": 2.8
+        },
+        {
+          "w": "lima",
+          "a": 2.8,
+          "b": 3.03
+        },
+        {
+          "w": "puluh",
+          "a": 3.03,
+          "b": 3.26
+        },
+        {
+          "w": "tiga",
+          "a": 3.26,
+          "b": 3.48
+        },
+        {
+          "w": "persen",
+          "a": 3.48,
+          "b": 4.22
+        },
+        {
+          "w": "biaya",
+          "a": 4.22,
+          "b": 4.52
+        },
+        {
+          "w": "kirim.",
+          "a": 4.52,
+          "b": 4.92
+        }
+      ]
+    },
+    {
+      "id": "pintu",
+      "kind": "normal",
+      "dur": 5.04,
+      "narration": "Jadi saat paket sampai di pintumu, bagian termahalnya baru saja selesai.",
+      "text": "Termahal baru selesai",
+      "headline": "Termahal baru selesai",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI PINTUMU",
+      "words": [
+        {
+          "w": "Jadi",
+          "a": 0.0,
+          "b": 1.24
+        },
+        {
+          "w": "saat",
+          "a": 1.24,
+          "b": 1.8
+        },
+        {
+          "w": "paket",
+          "a": 1.8,
+          "b": 2.1
+        },
+        {
+          "w": "sampai",
+          "a": 2.1,
+          "b": 2.44
+        },
+        {
+          "w": "di",
+          "a": 2.44,
+          "b": 2.6
+        },
+        {
+          "w": "pintumu,",
+          "a": 2.6,
+          "b": 2.94
+        },
+        {
+          "w": "bagian",
+          "a": 3.14,
+          "b": 3.52
+        },
+        {
+          "w": "termahalnya",
+          "a": 3.52,
+          "b": 4.0
+        },
+        {
+          "w": "baru",
+          "a": 4.0,
+          "b": 4.44
+        },
+        {
+          "w": "saja",
+          "a": 4.44,
+          "b": 4.66
+        },
+        {
+          "w": "selesai.",
+          "a": 4.66,
+          "b": 5.04
+        }
+      ]
     },
     {
       "id": "outro",
       "kind": "outro",
       "dur": 0.7,
       "narration": "",
-      "text": "",
       "scene": {
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "text": ""
     }
   ],
   "claims": [
@@ -588,21 +652,21 @@
       ]
     },
     {
+      "text": "Line haul menggabungkan banyak kiriman ke dalam satu truk antara dua hub besar, sehingga biaya pengiriman per unit turun.",
+      "beats": [
+        "truk"
+      ],
+      "sources": [
+        "https://www.shipbob.com/blog/line-haul-shipping/"
+      ]
+    },
+    {
       "text": "Di satu sentral pengolahan di Jakarta Timur, 40 robot sortir otomatis memindai dan memilah kiriman dengan kapasitas 3.000 kiriman per jam.",
       "beats": [
         "sortir"
       ],
       "sources": [
         "https://www.cnbcindonesia.com/tech/20260316135701-38-719428/robot-pekerja-sudah-muncul-di-indonesia-begini-potretnya"
-      ]
-    },
-    {
-      "text": "Line haul adalah pengangkutan barang antara dua hub atau pusat distribusi besar, jalur tengah sebelum pengantaran ke pelanggan.",
-      "beats": [
-        "truk"
-      ],
-      "sources": [
-        "https://www.shipbob.com/blog/line-haul-shipping/"
       ]
     },
     {
@@ -615,10 +679,19 @@
       ]
     },
     {
+      "text": "Kurir di rute perumahan kini melayani hanya satu sampai dua paket per pemberhentian, dan itu menjadikan last mile pendorong biaya terbesar.",
+      "beats": [
+        "akhir"
+      ],
+      "sources": [
+        "https://www.bcg.com/publications/2026/how-cost-intelligence-is-reshaping-parcel-logistics"
+      ]
+    },
+    {
       "text": "Last-mile delivery adalah perjalanan terakhir dari gudang transit ke tangan pembeli, dan biayanya bisa mencapai 53% dari total biaya pengiriman.",
       "beats": [
         "hook",
-        "akhir",
+        "bukti",
         "pintu"
       ],
       "sources": [
@@ -627,7 +700,7 @@
     }
   ],
   "post": {
-    "description": "Dari toko, paket lewat pusat sortir, truk antar gudang besar, lalu gudang transit kotamu. Tapi bagian paling mahal justru kilometer terakhir, saat kurir mengantar ke tiap pintu. Menurut kamu, paket di rumahmu biasanya datang jam berapa?",
+    "description": "Paket naik truk bareng banyak paket lain, jadi ongkosnya murah per paket. Tapi di jarak terakhir, kurir berhenti di tiap pintu cuma untuk satu atau dua paket, dan bagian ini bisa makan sampai 53% biaya kirim. Paket di rumahmu biasanya datang jam berapa?",
     "hashtags": [
       "#paket",
       "#kurir",
@@ -636,18 +709,10 @@
       "#shorts"
     ]
   },
-  "thumb": "Bagian *termahal* perjalanan paketmu?",
   "needs": [
     "toko kecil dengan rak dan meja kemas, paket berwarna penanda milik penonton, label resi dan pemindai",
     "pusat sortir dengan atap terbuka: robot sortir kecil, jalur tujuan",
     "truk boks besar di jalan antar dua gudang besar",
     "gudang transit kota, motor kurir, deretan pintu rumah"
-  ],
-  "stage": "strip",
-  "theme": "cream",
-  "look": "iso",
-  "captions": true,
-  "music": {
-    "track": "bed-study"
-  }
+  ]
 }

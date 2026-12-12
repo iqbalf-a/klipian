@@ -451,7 +451,7 @@ const Kota: React.FC<{ t: number; Pl: Plan; sw: number; zoom: number }> = ({ t, 
 /** The hook text (B41, B44): three lines in black boxes, the key words yellow; on the hook and fading back in over the last 0.5 s (the loop). */
 const HookText: React.FC<{ op: number }> = ({ op }) => {
   if (op <= 0) return null;
-  const lines: [string, string][] = [["", "Termahal"], ["di ", "kilometer"], ["", "terakhir"]], fs = 130;
+  const lines: [string, string][] = [["", "Termahal"], ["di jarak", ""], ["", "terpendek"]], fs = 130;
   return (
     <g opacity={op}>
       {lines.map(([a, k2], i) => {
@@ -490,11 +490,12 @@ const CostBar: React.FC<{ op: number; share: number }> = ({ op, share }) => {
   const x0 = 110, x1 = 970, y0 = 1260, h = 110, xs = x1 - ((x1 - x0) * share) / 100;
   return (
     <g opacity={op} transform={`translate(0 ${(1 - op) * 30})`}>
-      <text x={x0} y={y0 - 24} fontSize={34} fill={BLACK} letterSpacing={3} style={{ fontFamily: `"${FONT_MONO}", monospace` }}>ONGKIR</text>
+      <rect x={x0 - 40} y={y0 - 80} width={x1 - x0 + 80} height={h + 160} rx={36} fill={WHITE} stroke={G3} strokeWidth={3} />
+      <text x={x0} y={y0 - 24} fontSize={34} fill={BLACK} letterSpacing={3} style={{ fontFamily: `"${FONT_MONO}", monospace` }}>BIAYA KIRIM</text>
       <rect x={x0} y={y0} width={x1 - x0} height={h} rx={22} fill={G3} />
       <text x={x0 + 30} y={y0 + 72} fontSize={44} fill={BLACK} style={bold}>{share > 0 ? `${100 - share}%` : ""}</text>
       {share > 0 && <g><rect x={xs} y={y0} width={x1 - xs} height={h} rx={22} fill={YELLOW} /><rect x={xs} y={y0} width={Math.min(22, x1 - xs)} height={h} fill={YELLOW} /><text x={x1 - 30} y={y0 + 76} fontSize={62} textAnchor="end" fill={BLACK} style={bold}>{share}%</text></g>}
-      <text x={x1} y={y0 + h + 52} fontSize={36} textAnchor="end" fill={BLACK} style={bold}>{share > 0 ? "km terakhir" : ""}</text>
+      <text x={x1} y={y0 + h + 52} fontSize={36} textAnchor="end" fill={BLACK} style={bold}>{share > 0 ? "jarak terakhir" : ""}</text>
     </g>
   );
 };
@@ -522,8 +523,8 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = ({ stor
   const st = Pl.statusAt(t);
   const tagAt = (pl: PlaceId, p: P3): P2 => toScreen(cam, stripAt(pl, p));
   const tags: { text: string; at: P2; from: number; to: number }[] = [
-    { text: "Gudang besar", at: tagAt("jalan", [3, 0, 7.3]), from: m.gudangA, to: m.gudangB - 0.1 },
-    { text: "Gudang lain", at: tagAt("jalan", [31, 0, 7.3]), from: m.gudangB, to: m.kurir - 0.2 },
+    { text: "Banyak paket", at: tagAt("jalan", [Pl.truckL(t) - 4.6, 6.2, 2.4]), from: m.banyak, to: m.ongkos - 0.1 },
+    { text: "Murah per paket", at: tagAt("jalan", [Pl.truckL(t) - 4.6, 6.2, 2.4]), from: m.ongkos, to: m.kurir - 0.2 },
     { text: "Resi", at: tagAt("toko", [HERO_TOKO[0] + 0.16, HERO_TOKO[1] + 0.2, HERO_TOKO[2] + PARCEL.h]), from: m.resi, to: m.status - 0.1 },
   ];
   return (
@@ -541,7 +542,6 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = ({ stor
         {cam.zoom < 1.5 && <g opacity={sw * 0.5}><Motes t={tt} color={WHITE} opacity={0.5} n={12} /></g>}
         {tags.filter((g) => t >= g.from && t < g.to).map((g) => <NumberLabel key={g.text} text={g.text} x={Math.min(760, Math.max(320, g.at[0]))} y={Math.max(560, g.at[1] - 160)} ax={g.at[0]} ay={g.at[1]} fs={44} t={t} start={g.from} end={g.to} />)}
         {t >= m.empat && t < m.ribu - 0.1 && <Pill text="40 robot" x={540} y={1250} fs={64} t={t} start={m.empat} />}
-        {t >= m.bukan && t < m.akhir - 0.1 && <Pill text="Bukan urutan pesan" x={540} y={1250} fs={56} t={t} start={m.bukan} />}
         {st && <StatusCard key={st.text} text={st.text} op={clamp01(Pl.statusOn(t))} since={t - st.from} />}
         <CostBar op={Pl.barOn(t)} share={Pl.share(t)} />
         {top && <TopText key={top.id} kicker={top.kicker || undefined} headline={top.headline} t={t - top.a} />}
