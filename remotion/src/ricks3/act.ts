@@ -79,7 +79,7 @@ export function screenTurn(g: Ground, dx: number, dz: number) {
 /** B118: a leg [knee x, y, foot x, y] (W from the hip centre) of a body beat, drawn SIDE-ON like RicksClips3000 (a front view of a bent knee reads as a short
     straight leg): both knees point to `side` (the screen side the person faces, +1 right), the feet on the ground (hip height hh); s = -1 left leg, +1 right */
 export function bodyLeg(kind: BodyKind | "ground", side: number, s: number, hh: number): Leg {
-  if (kind === "crouch") return [side * 0.46 + s * 0.05, 0.14, side * 0.12 + s * 0.07, hh];    // a squat: the thighs forward, the shins back down to the heels
+  if (kind === "crouch") return [side * 0.5 + s * 0.05, -0.02, side * 0.1 + s * 0.08, hh];     // jongkok (a deep squat, heels flat): the hips just above the heels, the knees forward and level with the hips, the shins slanting down back to the feet under the seat
   if (kind === "stoop") return [side * 0.2 + s * 0.05, 0.5, side * 0.02 + s * 0.1, hh];        // bent over, the knees a little forward
   if (kind === "sit") return [side * 0.5 + s * 0.04, 0.06, side * 0.56 + s * 0.06, hh];        // on a chair: the thighs level forward, the shins down
   return [side * 0.5 + s * 0.04, hh - 0.3, side * 0.92 + s * 0.05, hh];                        // on the ground (and after a fall): the knees up, the feet out in front
@@ -194,8 +194,8 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
       const fall = bd.body === "fall", land = bd.t + 0.3, end = bd.t + bd.dur;
       ground = fall || (bd.body === "sit" && (bd.seat ?? 0.45) < 0.12);
       bodyW = kf1([[bd.t, 0], [fall ? land : bd.t + 0.25 * tp, 1, bd.body === "sit" || fall ? "io" : "back"], [end, 1], [end + 0.35, 0, "io"]], t);
-      bodyH = ground ? 0.13 : bd.body === "crouch" ? 0.62 : bd.body === "stoop" ? 1.0 : (bd.seat ?? 0.45) / W;
-      bodyLean = side * (bd.lean ?? (bd.body === "crouch" ? 22 : bd.body === "stoop" ? 40 : ground ? -8 : -4));
+      bodyH = ground ? 0.13 : bd.body === "crouch" ? 0.42 : bd.body === "stoop" ? 1.0 : (bd.seat ?? 0.45) / W;   // crouch: a deep squat, the hips a third of the leg above the ground
+      bodyLean = side * (bd.lean ?? (bd.body === "crouch" ? 6 : bd.body === "stoop" ? 40 : ground ? -8 : -4));
       if (fall) {
         if (t < land) { const u = (t - bd.t) / 0.3; hy = Math.max(hy, 0.18 * Math.sin(Math.PI * u)); bodyLean = -side * 25 * Math.sin((Math.PI / 2) * Math.min(1, u * 1.6)); }
         else { hd = Math.max(hd, 0.05 * Math.sin(Math.PI * clamp((t - land) / 0.25))); bodyLean = lerp(-side * 25, -side * 8, clamp((t - land) / 0.3)); }
@@ -211,7 +211,10 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const ptLean = ptBeat ? toward * (ptBeat.lean ?? 22) * pt : 0, ptDip = ptBeat ? (ptBeat.dip ?? 0.12) * pt : 0;
     const handLean = (tk ? 3 * acc : 0) * (toward || sgn(head.turn));
     const opLean = op ? op.lean(t) * opW : 0;
-    const lean = baseLean + (walking ? w!.bobLean : stopLean * (P.lastEnd > -9 ? 1 : 0)) + ptLean + handLean + opLean + id.lean * 0.5 * quiet * (1 - bodyW) + bodyLean * (bd?.body === "fall" ? 1 : bodyW);
+    const rawLean = baseLean + (walking ? w!.bobLean : stopLean * (P.lastEnd > -9 ? 1 : 0)) + ptLean + handLean + opLean + id.lean * 0.5 * quiet * (1 - bodyW) + bodyLean * (bd?.body === "fall" ? 1 : bodyW);
+    // B153 balance: the leans of a crouch, a job, a point and a laugh ADD UP (Somad laying bricks crouched was 40 degrees) and the card tilts sideways about the hips,
+    // so the head swings off the feet: a softly capped sum keeps the neck over the base (8 degrees; a stoop 24; a fall is a fall)
+    const lim = bd?.body === "fall" && bodyW > 0 ? 90 : bd?.body === "stoop" && bodyW > 0 ? 24 : 8, lean = lim * Math.tanh(rawLean / lim);
     // ---- body height in W: a walk sets it, standing is slightly bent (1.14), a job sets it, a point dips the knees, a hop squashes
     const standH = w ? 1.2 - w.drop : 1.14;
     const hh = lerp(lerp(standH, op ? op.height(t) : standH, opW), bodyH, bodyW) - ptDip / W - hd;

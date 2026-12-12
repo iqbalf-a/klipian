@@ -290,7 +290,7 @@ export function drawPerson(c: CanvasRenderingContext2D, x: number, y: number, W:
   const { bot } = bodyGeom(y, W, p), hy = bot - 0.1 * W, a = ((pose.lean ?? 0) * Math.PI) / 180, dx = x - x, dy = y - hy;   // head centre relative to the hips
   const hx = x + dx * Math.cos(a) - dy * Math.sin(a), hyy = hy + dx * Math.sin(a) + dy * Math.cos(a) + 0 * W;
   if (armsOnly) { drawBody(c, x, y, W, p, pose, light, true); return; }
-  drawHairBack(c, hx, hyy, W, p, f.turn ?? 0); drawBody(c, x, y, W, p, pose, light); drawHead(c, hx, hyy, W, p, { ...f, tilt: (f.tilt ?? 0) + (pose.lean ?? 0) }, light);
+  drawHairBack(c, hx, hyy, W, p, f.turn ?? 0); drawBody(c, x, y, W, p, pose, light); drawHead(c, hx, hyy, W, p, { ...f, tilt: (f.tilt ?? 0) + 0.35 * (pose.lean ?? 0) }, light);   // B153 righting: the head keeps the eyes near level while the body leans
 }
 
 /** Eight asymmetric poses as data: arms [elbow x, y, hand x, y] and legs [knee x, y, foot x, y] in W, a lean (degrees, hips), a head tilt (degrees, neck), a head turn and a body turn. face = a FACES key. */

@@ -30,11 +30,21 @@ const WOOD = (c = "#9a6a42", rep: [number, number] = [1, 2]): MadeMat => ({ colo
 const RED_C = "#c4492c", RAW_C = "#cfa77c", MUD_C = "#a8805a";
 
 // ---------- a brick: a rounded box (the raw one sandy, the fired one red); a course of bricks: a long rounded box with the brick finish ----------------------
-const BRICK_PARTS = (): MadeParts => ({ brick: rbox(0.22, 0.065, 0.11, 0.008) });
-const RAW_MAT: Record<string, MadeMat> = { brick: { color: RAW_C, rough: 0.95, nrm: 1.3 } };
-const REDB_MAT: Record<string, MadeMat> = { brick: { color: RED_C, rough: 0.7, nrm: 1.1 } };
-const course = (hw: number, hd: number) => (): MadeParts => ({ course: rbox(hw * 2, LAYER_H - 0.008, hd * 2, 0.01).translate(0, (LAYER_H - 0.008) / 2, 0) });
-const COURSE_MAT = (c: string, wet = 0): Record<string, MadeMat> => ({ course: c === RED_C ? { color: c, ph: "brick", rep: [2, 0.5], rough: 0.85 - 0.5 * wet, clear: wet } : { color: c, rough: 0.95, nrm: 1.3 } });
+// B153 one brick everywhere: the loose bricks drying in the rows, the one in a hand and every brick of every stack are the SAME brick (22 x 9 x 11 cm, the same
+// colour and finish); a stack is laid brick by brick, each course crosswise to the one below, never a smooth slab
+const BL = 0.22, BH = LAYER_H - 0.01, BD = 0.11, GAP = 0.012;
+const BRICK_PARTS = (): MadeParts => ({ brick: rbox(BL, BH, BD, 0.008) });
+const brickMat = (c: string, wet = 0): MadeMat => c === RED_C ? { color: c, rough: 0.7 - 0.4 * wet, nrm: 1.1, clear: wet } : { color: c, rough: 0.95, nrm: 1.3 };
+const RAW_MAT: Record<string, MadeMat> = { brick: brickMat(RAW_C) };
+const REDB_MAT: Record<string, MadeMat> = { brick: brickMat(RED_C) };
+/** a course of bricks filling hw x hd (metres, half sizes): odd courses turned 90 degrees, so the joints cross like a real stack */
+const course = (hw: number, hd: number, odd = false) => (): MadeParts => {
+  const lx = odd ? BD : BL, lz = odd ? BL : BD, nx = Math.max(1, Math.floor((2 * hw + GAP) / (lx + GAP))), nz = Math.max(1, Math.floor((2 * hd + GAP) / (lz + GAP)));
+  const ox = -((nx - 1) * (lx + GAP)) / 2, oz = -((nz - 1) * (lz + GAP)) / 2, out: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) out.push(rbox(lx, BH, lz, 0.008).translate(ox + i * (lx + GAP), BH / 2, oz + k * (lz + GAP)));
+  return { course: out };
+};
+const COURSE_MAT = (c: string, wet = 0): Record<string, MadeMat> => ({ course: brickMat(c, wet) });
 
 // ---------- the clamp: four tiers of raw bricks plastered with mud, a mud cap, two arched mouths in the front, each framed with fired bricks (an arch outline
 // with a hole, extruded), a dark throat; the soot over each mouth ----------------------------------------------------------------------------------------------
@@ -111,7 +121,8 @@ const Sign: React.FC<{ p: P3; w: number; h: number; lines: [string, number, stri
     const W = Math.round(220 * w), H = Math.round(220 * h);
     c.fillStyle = bg; c.fillRect(0, 0, W, H); c.fillStyle = "#ffffff"; c.fillRect(0, 10, W, 8); c.fillRect(0, H - 18, W, 8);
     c.textAlign = "center"; c.textBaseline = "middle";
-    lines.forEach(([s, size, col], i) => { c.fillStyle = col; c.font = `900 ${size}px Arial Black, sans-serif`; c.fillText(s, W / 2, (H * (i + 1)) / (lines.length + 1) + 4); });
+    // B153 text fits its board: the font shrinks until the line is 88 % of the board's width (60 px of PEMBANGUNAN MASJID ran off a 3.2 m banner)
+    lines.forEach(([s, size, col], i) => { let fs = size; c.font = `900 ${fs}px Arial Black, sans-serif`; while (c.measureText(s).width > W * 0.88 && fs > 8) { fs -= 1; c.font = `900 ${fs}px Arial Black, sans-serif`; } c.fillStyle = col; c.fillText(s, W / 2, (H * (i + 1)) / (lines.length + 1) + 4); });
   }), [w, h, bg]);
   return <group position={p} rotation={[0, rot, 0]}><mesh><planeGeometry args={[w, h]} /><meshStandardMaterial map={tex} roughness={0.7} side={THREE.DoubleSide} /></mesh></group>;
 };
@@ -254,7 +265,7 @@ const Segaran: React.FC<{ t: number }> = ({ t }) => (
     {BLOOMS.map(([x, z, r], i) => <Made key={`b${i}`} id="bata-segaran-bloom" parts={BLOOM_PARTS} mat={BLOOM_MAT} pos={[x, 0, z]} rot={[0, r, 0]} />)}
     {HEDGES.map(([x, z, r], i) => <Made key={`h${i}`} id="bata-segaran-hedge" parts={HEDGE_PARTS} mat={HEDGE_MAT} pos={[x, 0, z]} rot={[0, r, 0]} />)}
     {WARUS.map(([x, z, s], i) => <Made key={i} id="bata-segaran-waru" parts={WARU_PARTS} mat={WARU_MAT} pos={[x, 0, z]} scale={s} rot={[0, i * 1.3, 0]} />)}
-    <group position={[-4.6, 0, -1.6]}>
+    <group position={[-3.0, 0, -1.9]}>
       {[-0.6, 0.6].map((x) => <Made key={x} id="bata-segaran-post" parts={() => ({ post: tube([[0, 0, 0], [0, 1.5, 0]], 0.04, false, 8) })} mat={{ post: STEEL }} pos={[x, 0, 0]} />)}
       <Sign p={[0, 1.4, 0.02]} w={1.6} h={0.5} bg="#6b3a22" lines={[["KOLAM SEGARAN", 54, "#ffe6b0"]]} />
     </group>
@@ -283,7 +294,7 @@ export const World: React.FC<{ t: number; night?: boolean }> = ({ t, night }) =>
       <Made id="bata-road" parts={ROAD_PARTS} mat={ROAD_MAT} blob={false} stands={false} />
       <Made id="bata-paddywater" parts={PADDY_PARTS} mat={{ water: { color: "#7fb7a8", rough: 0.1, clear: 1 } }} blob={false} stands={false} />
       <Rice />
-      {RAWS.map((r, i) => Array.from({ length: 7 }, (_, k) => <Made key={`${i}${k}`} id="bata-waitcourse" parts={course(0.4, 0.25)} mat={COURSE_MAT(RAW_C)} pos={[r[0], k * LAYER_H, r[2]]} stands={k === 0} blob={k === 0} />))}
+      {RAWS.map((r, i) => Array.from({ length: 7 }, (_, k) => <Made key={`${i}${k}`} id={`bata-waitcourse-${k % 2}`} parts={course(0.4, 0.25, k % 2 === 1)} mat={COURSE_MAT(RAW_C)} pos={[r[0], k * LAYER_H, r[2]]} stands={k === 0} blob={k === 0} />))}
       <Made id="bata-clay" parts={CLAY_PARTS} mat={CLAY_MAT} pos={CLAY} />
       <Made id="bata-barrow" parts={BARROW_PARTS} mat={BARROW_MAT} pos={BARROW} rot={[0, 0.5, 0]} />
       {/* Mardi's clamp, its fire and its smoke */}
@@ -300,14 +311,14 @@ export const World: React.FC<{ t: number; night?: boolean }> = ({ t, night }) =>
       <Made id="bata-woodpile" parts={PILE_PARTS} mat={PILE_MAT} pos={[-4.9, 0, -0.9]} />
       {log && <Made id="bata-log" parts={LOG_PARTS} mat={LOG_MAT} pos={log.p} rot={[0, log.yaw, 0]} stands={false} blob={false} />}
       {/* Mardi's red stack and the two bricks he knocks */}
-      {Array.from({ length: reds }, (_, i) => <Made key={i} id="bata-redcourse" parts={course(RED_HW, RED_HD)} mat={COURSE_MAT(RED_C, wet * 0.8)} pos={[RED[0], i * LAYER_H, RED[2]]} stands={i === 0} blob={i === 0} />)}
+      {Array.from({ length: reds }, (_, i) => <Made key={i} id={`bata-redcourse-${i % 2}`} parts={course(RED_HW, RED_HD, i % 2 === 1)} mat={COURSE_MAT(RED_C, wet * 0.8)} pos={[RED[0], i * LAYER_H, RED[2]]} stands={i === 0} blob={i === 0} />)}
       {RED_BRICKS(t).map((p, i) => <Made key={i} id="bata-redbrick" parts={BRICK_PARTS} mat={REDB_MAT} pos={p} rot={[0, 0.2, Math.PI / 2]} stands={false} blob={false} />)}
       {!cut && KNOCKS.map((a, i) => <Twinkle key={i} p={[-1.1, 1.08, -0.46]} t={t} at={a} size={0.45} />)}
       {/* Somad's rows, his stack, the slump, the mud */}
       {Array.from({ length: rows }, (_, i) => { const ix = i % ROWS.nx, iz = Math.floor(i / ROWS.nx);
-        return <Made key={i} id="bata-rawbrick" parts={BRICK_PARTS} mat={RAW_MAT} pos={[ROWS.x[0] + ((ROWS.x[1] - ROWS.x[0]) * ix) / (ROWS.nx - 1), 0.033, ROWS.z[0] + ((ROWS.z[1] - ROWS.z[0]) * iz) / (ROWS.nz - 1)]} rot={[0, 0.06 * (rnd(i) - 0.5), 0]} stands={false} blob={false} />; })}
+        return <Made key={i} id="bata-rawbrick" parts={BRICK_PARTS} mat={RAW_MAT} pos={[ROWS.x[0] + ((ROWS.x[1] - ROWS.x[0]) * ix) / (ROWS.nx - 1), BH / 2, ROWS.z[0] + ((ROWS.z[1] - ROWS.z[0]) * iz) / (ROWS.nz - 1)]} rot={[0, 0.06 * (rnd(i) - 0.5), 0]} stands={false} blob={false} />; })}
       {s < 1 && <group position={[STACK[0], 0, STACK[2]]} scale={[1 + 0.45 * s, 1 - 0.88 * s, 1 + 0.35 * s]} rotation={[0, 0, 0.12 * s]}>
-        {Array.from({ length: stack }, (_, i) => <Made key={i} id="bata-rawcourse" parts={course(STACK_HW, STACK_HD)} mat={COURSE_MAT(s > 0 ? "#a8784e" : RAW_C)} pos={[0.04 * s * i, i * LAYER_H, 0]} stands={i === 0} blob={i === 0} />)}
+        {Array.from({ length: stack }, (_, i) => <Made key={i} id={`bata-rawcourse-${i % 2}`} parts={course(STACK_HW, STACK_HD, i % 2 === 1)} mat={COURSE_MAT(s > 0 ? "#a8784e" : RAW_C)} pos={[0.04 * s * i, i * LAYER_H, 0]} stands={i === 0} blob={i === 0} />)}
       </group>}
       {s > 0 && <Made id="bata-mud" parts={MUD_PARTS} mat={MUD_MAT} pos={[STACK[0], 0, STACK[2] + 0.1]} scale={[0.3 + 0.9 * s, 0.4 + 0.8 * s, 0.3 + 0.9 * s]} stands={false} />}
       {!cut && <DustCloud p={[STACK[0], 0.4, STACK[2] + 0.2]} t={t} at={SLUMP} size={0.3} n={9} spread={1.0} color="#9a6a42" shade="#6b4a30" />}
@@ -315,7 +326,7 @@ export const World: React.FC<{ t: number; night?: boolean }> = ({ t, night }) =>
       {!cut && raw && DUST_AT.map((a, i) => <DustCloud key={i} p={raw} t={t} at={a} size={0.06} n={6} spread={0.25} color="#cfa77c" shade="#9a7a52" life={0.8} />)}
       <Made id="bata-fence" parts={FENCE_PARTS} mat={FENCE_MAT} pos={[(FENCE_X[0] + FENCE_X[1]) / 2, 0, FENCE_Z]} />
       {/* Somad's little clamp and its first fire */}
-      {Array.from({ length: mini }, (_, i) => <Made key={i} id={`bata-minicourse-${i}`} parts={course(0.5 - 0.035 * i, 0.42 - 0.03 * i)} mat={COURSE_MAT(RAW_C)} pos={[MINI[0], i * LAYER_H, MINI[2]]} stands={i === 0} blob={i === 0} />)}
+      {Array.from({ length: mini }, (_, i) => <Made key={i} id={`bata-minicourse-${i}`} parts={course(0.5 - 0.035 * i, 0.42 - 0.03 * i, i % 2 === 1)} mat={COURSE_MAT(RAW_C)} pos={[MINI[0], i * LAYER_H, MINI[2]]} stands={i === 0} blob={i === 0} />)}
       {t >= LIGHT_AT && <>
         <Flames p={[MINI[0] - 0.42, 0.16, MINI[2] + 0.3]} t={t} k={Math.min(1, (t - LIGHT_AT) / 0.4) * 0.8} />
         <Glow p={[MINI[0] - 0.42, 0.2, MINI[2] + 0.42]} r={0.35} color="#ff9a3a" t={t} flicker strength={0.7} />
@@ -327,8 +338,8 @@ export const World: React.FC<{ t: number; night?: boolean }> = ({ t, night }) =>
       {[-1, 1].map((side) => Array.from({ length: courses }, (_, i) => <Made key={`${side}${i}`} id="bata-wallcourse" parts={() => ({ course: rbox(1.62, 0.24, 0.22, 0.01).translate(0, 0.12, 0) })} mat={{ course: { color: RED_C, ph: "brick", rep: [3, 1] } }}
         pos={[side * 1.42, 0.18 + i * 0.25, MAS_FRONT - 0.11]} stands={false} blob={false} />))}
       <Made id="bata-scaffold" parts={SCAF_PARTS} mat={SCAF_MAT} pos={[0, 0.18, MAS_FRONT + 0.28]} />
-      <Sway t={t} amp={2} period={2.6} axis="x" p={[0, 2.62, MAS_FRONT + 0.33]}>
-        <Sign p={[0, -0.32, 0]} w={3.2} h={0.55} bg="#2f6b4a" lines={[["PEMBANGUNAN MASJID", 60, "#ffffff"]]} />
+      <Sway t={t} amp={2} period={2.6} axis="x" p={[0.4, 2.25, MAS_FRONT + 0.33]}>
+        <Sign p={[0, -0.3, 0]} w={1.0} h={0.46} bg="#2f6b4a" lines={[["PEMBANGUNAN", 62, "#ffffff"], ["MASJID", 62, "#ffffff"]]} />
       </Sway>
       <Made id="bata-lamp" parts={LAMP_PARTS} mat={LAMP_MAT} pos={[MAS_HW - 0.17, 2.3, MAS_FRONT + 0.17]} stands={false} />
       <Glow p={[MAS_HW - 0.17, 2.3, MAS_FRONT + 0.4]} r={0.3} color="#ffe9a8" t={t} strength={night ? 0.9 : 0.25} />

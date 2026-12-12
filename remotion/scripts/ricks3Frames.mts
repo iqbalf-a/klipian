@@ -28,6 +28,7 @@ export function inMover(p: { x: number; y: number; z: number }, at: (t: number) 
   if (n < 1e-6) return Math.hypot(dx, dz) < MOVER_WIDE + clear;   // a parked one
   return Math.abs((dx * hx + dz * hz) / n) < MOVER_LEN + clear && Math.abs((dx * hz - dz * hx) / n) < MOVER_WIDE + clear;
 }
+export const SIGN_MIN = 0.06, SIGN_EDGE = 0.95;   // B153: a sign narrower than 6 % of the frame is too small to read and is not checked
 export const STEEP_DEG = 60, STEEP_MAX = 0.1, AERIAL_MIN = 7, AERIAL_WALK = 3, WIDE_MIN = 3;
 
 export async function frameProblems(slug: string): Promise<string[]> {
@@ -76,6 +77,20 @@ export async function frameProblems(slug: string): Promise<string[]> {
       const hit = t < TOTAL && (inMover(c.pos, v.at, t) || (ahead && inMover(c.pos, v.at, t, MOVER_CLEAR)));
       if (hit && from < 0) from = t;
       if (!hit && from >= 0) { out.push(`B142 the camera at ${from.toFixed(1)}-${(t - 0.1).toFixed(1)}s is inside or within ${MOVER_CLEAR} m of the passing ${v.id}: put the camera on the pavement, out of its lane`); from = -1; }
+    }
+  }
+  // B153: a sign (cast.ts `export const SIGNS = [{ id, corners: [[x, y, z], ...] }]`, its four world corners) is whole in the frame or out of it: every 0.1 s a sign
+  // wider than SIGN_MIN of the frame that has a corner inside the frame and a corner outside it is cut (PEMBANGUNAN MASJ at 0:08 and 0:16 of the brick video)
+  for (const sg of (m.SIGNS ?? []) as { id: string; corners: [number, number, number][] }[]) {
+    let from = -1;
+    for (let i = 0; i * 0.1 <= TOTAL + 0.05; i++) {
+      const t = i * 0.1, c = camAt(shots, t, TOTAL); pc.fov = c.fov ?? 40; pc.position.copy(c.pos); pc.lookAt(c.look); pc.updateProjectionMatrix(); pc.updateMatrixWorld();
+      const f = c.look.clone().sub(c.pos).normalize(), pts = sg.corners.map((q) => new THREE.Vector3(...q)), front = pts.every((q) => q.clone().sub(c.pos).dot(f) > 0.05);
+      const n = pts.map((q) => q.clone().project(pc)), inside = n.map((q) => Math.abs(q.x) <= SIGN_EDGE && Math.abs(q.y) <= SIGN_EDGE);   // a margin: a banner sways, and words touching the edge read as cut
+      const xs = n.map((q) => q.x), ys = n.map((q) => q.y), wide = (Math.max(...xs) - Math.min(...xs)) / 2, overlaps = Math.max(...xs) > -1 && Math.min(...xs) < 1 && Math.max(...ys) > -1 && Math.min(...ys) < 1;
+      const cut = t < TOTAL && front && overlaps && wide >= SIGN_MIN && !inside.every(Boolean);
+      if (cut && from < 0) from = t;
+      if (!cut && from >= 0) { out.push(`B153 the sign ${sg.id} is cut by the frame edge at ${from.toFixed(1)}-${(t - 0.1).toFixed(1)}s: turn or move the shot so the whole sign is in frame, or keep it out`); from = -1; }
     }
   }
   out.push(...(await b140(slug, m, view)));

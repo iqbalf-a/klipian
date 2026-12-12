@@ -252,11 +252,11 @@ const members: Member[] = [
   { name: "warga2", person: WARGA2, at: [-7.5, -3.75], W: 0.48, seed: 103, tempo: 0.9 },
   { name: "warga3", person: WARGA3, at: [6.0, -13.05], W: 0.48, seed: 109 },
   { name: "mahasiswa", person: MAHASISWA, at: [-1.0, 98.2], W: 0.47, seed: 127 },
-  { name: "pelajar", person: PELAJAR, at: [-2.6, 98.25], W: 0.44, seed: 107 },
+  { name: "pelajar", person: PELAJAR, at: [-1.9, 98.25], W: 0.44, seed: 107 },
   { name: "pengunjung", person: PENGUNJUNG, at: [1.2, 98.2], W: 0.48, seed: 113, tempo: 0.9 },
 ];
 
-const op = (grip: (t: number) => Pt, t0: number, dur: number, lean = 8, height = 1.0, gripL?: (t: number) => Pt): Beat => ({ t: t0, dur, operate: { grip, gripL, lean: () => lean, height: () => height, stance: 0.3 } });
+const op = (grip: (t: number) => Pt, t0: number, dur: number, lean = 3, height = 1.0, gripL?: (t: number) => Pt): Beat => ({ t: t0, dur, operate: { grip, gripL, lean: () => lean, height: () => height, stance: 0.3 } });
 const say = (a: number, b: number, seed: number): Beat[] => [{ t: a - 0.1, face: "talk", dur: b - a + 0.2 }, { t: a - 0.1, talk: win(a, b + 0.05), accents: accents(a, b), seed }];
 /** a walker pacing a lane: from its start to `b` and back, again and again, at `v` m/s with a short stop at each end */
 const pace = (a: [number, number], b: [number, number], v: number, t0: number, until: number, stop = 0.8): Beat[] => {
@@ -269,11 +269,11 @@ const WALL_P: Pt = [0, 1.2, MAS_FRONT], MINI_P: Pt = [MINI[0], 0.4, MINI[2]], MU
 
 const tracks: Record<string, Beat[]> = {
   mardi: [
-    { t: 0, body: "crouch", dur: STAND, lean: 16 }, op(M_FEED, 0, FEED_END1, 14, 0.6), { t: 0, attend: MOUTH_P, amt: 0.6 }, { t: T.membakar, face: "focus", dur: 1.6 },
+    { t: 0, body: "crouch", dur: STAND, lean: 4 }, op(M_FEED, 0, FEED_END1, 3, 0.6), { t: 0, attend: MOUTH_P, amt: 0.6 }, { t: T.membakar, face: "focus", dur: 1.6 },
     { t: T.ngakak + 0.1, glance: "somad", dur: 1.0 }, { t: T.q1e + 0.1, face: "neutral", dur: 1.4 }, { t: T.diem + 0.1, attend: MOUTH_P, amt: 0.7 }, { t: T.menyorong, face: "focus", dur: 1.6 },
     { t: T.q2e, glance: "somad", dur: 0.9 },
     // the red brick out of the mouth, up, the step to his stack, the second brick, the knock
-    op(M_RHAND, PULL, NIGHT[0] - PULL, 6, 1.0, M_LHAND), { t: T.keluar, face: "focus", dur: 1.2 },
+    op(M_RHAND, PULL, NIGHT[0] - PULL, 2, 1.0, M_LHAND), { t: T.keluar, face: "focus", dur: 1.2 },
     { t: T.keluar + 0.45, walk: [-1.1, -0.2], dur: 0.45 }, { t: T.keluar + 0.95, walk: [-1.1, -0.55], dur: 0.35 }, { t: T.keluar + 0.45, attend: RED_TOP, amt: 0.5 }, { t: T.berdenting - 0.1, face: "laugh", dur: 1.4 },
     // the night, the morning: he sees the mud, then shows his own stack
     { t: NIGHT[0] + 0.2, attend: RED_TOP, amt: 0.5 }, { t: SLUMP + 0.1, glance: "somad", dur: 1.4 }, { t: SLUMP + 0.1, face: "surprise", dur: 1.0 },
@@ -281,29 +281,29 @@ const tracks: Record<string, Beat[]> = {
     // the takmir comes to him during the cut-away; the handshake on "jatuh ke Pak Mardi"
     { t: T.rahasia - 0.1 + 8.0, attend: "takmir", amt: 0.5 }, { t: T.jatuh, face: "laugh", dur: 1.6 }, { t: T.jatuh + 0.05, hop: 1, dur: 0.6, laugh: true },
     { t: T.besoknya + 0.05, walk: [-1.1, -0.2], dur: 0.35 }, { t: T.besoknya + 0.45, walk: [-1.55, -0.2], dur: 0.42 }, { t: T.besoknya + 0.05, attend: null },
-    { t: BACK_M - 0.1, body: "crouch", dur: TOTAL - BACK_M + 0.3, lean: 16 }, op(M_FEED, BACK_M, TOTAL - BACK_M + 0.3, 14, 0.6), { t: BACK_M, attend: MOUTH_P, amt: 0.6 },
+    { t: BACK_M - 0.1, body: "crouch", dur: TOTAL - BACK_M + 0.3, lean: 4 }, op(M_FEED, BACK_M, TOTAL - BACK_M + 0.3, 3, 0.6), { t: BACK_M, attend: MOUTH_P, amt: 0.6 },
     { t: T.menyalakan, glance: "somad", dur: 0.6 },
   ],
   somad: [
-    { t: 0, body: "crouch", dur: T.bang1 - 0.3, lean: 14 }, op(S_LAY, 0, T.bang1 - 0.35, 12, 0.6), { t: 0, attend: [2.3, 0.1, -0.2], amt: 0.5 }, { t: T.bang0, face: "focus", dur: 1.2 },
+    { t: 0, body: "crouch", dur: T.bang1 - 0.3, lean: 4 }, op(S_LAY, 0, T.bang1 - 0.35, 3, 0.6), { t: 0, attend: [2.3, 0.1, -0.2], amt: 0.5 }, { t: T.bang0, face: "focus", dur: 1.2 },
     { t: T.batanya, glance: "mardi", dur: 0.9 },
     { t: T.bang1 - 0.05, hop: 2, dur: 1.1, laugh: true }, { t: T.bang1, face: "laugh", dur: 1.8 }, { t: T.bang1, attend: "mardi", amt: 0.6 },
     { t: T.q1 - 0.15, point: WOOD_P, dur: T.q1e - T.q1 + 0.4, hand: "r", lean: -8, dip: 0.04 }, ...say(T.q1, T.q1e, 7), { t: T.q1e + 0.1, face: "laugh", dur: 1.2 },
     { t: T.pak1 + 0.4, attend: [3.0, 0.1, -0.2], amt: 0.4 },
     // the third day: to the fence, the stack rises
     { t: T.hari + 0.05, walk: [1.68, -1.6], dur: 1.4 }, { t: T.hari + 0.05, attend: null }, { t: T.hari + 1.5, attend: STACK_TOP, amt: 0.4 },
-    op(S_STACKING, STACK_UP[0], STACK_UP[1] - STACK_UP[0], 6, 1.0), { t: T.ditumpuk, face: "focus", dur: 1.0 },
+    op(S_STACKING, STACK_UP[0], STACK_UP[1] - STACK_UP[0], 2, 1.0), { t: T.ditumpuk, face: "focus", dur: 1.0 },
     { t: T.q2 - 0.15, point: STACK_TOP, dur: T.q2e - T.q2 + 0.4, hand: "l", lean: 4, dip: 0.03 }, ...say(T.q2, T.q2e, 13), { t: T.q2e + 0.1, face: "laugh", dur: 1.0 },
     { t: T.gunungan, glance: "mardi", dur: 1.2 },
     // the lift and the brown fingers
-    op(S_LIFT, LIFT[0], T.malam - 0.3 - LIFT[0], 6, 1.0), { t: T.jarinya, face: "neutral", dur: 1.4 }, { t: T.bata3 + 0.2, glance: "mardi", dur: 1.0 }, { t: T.berdenting, face: "surprise", dur: 0.8 },
+    op(S_LIFT, LIFT[0], T.malam - 0.3 - LIFT[0], 2, 1.0), { t: T.jarinya, face: "neutral", dur: 1.4 }, { t: T.bata3 + 0.2, glance: "mardi", dur: 1.0 }, { t: T.berdenting, face: "surprise", dur: 0.8 },
     // the morning: the slump
     { t: NIGHT[1] + 0.2, attend: MUD_P, amt: 0.6 }, { t: SLUMP + 0.02, face: "surprise", dur: 2.6 }, { t: SLUMP + 0.02, lean: -14 }, { t: SLUMP + 0.6, lean: 0 }, { t: SLUMP + 0.04, hop: 1, dur: 0.5 },
     { t: T.bataM, glance: "mardi", dur: 1.4 }, { t: T.utuh + 0.2, face: "neutral", dur: 1.6 },
     // the cut-away: back to his yard, crouched where the rows were
     { t: T.rahasia - 0.1 + 1.0, walk: [1.5, -0.9], dur: 1.0 }, { t: T.rahasia - 0.1 + 2.1, walk: [2.55, -0.05], dur: 1.6 }, { t: T.rahasia - 0.1 + 1.0, attend: null }, { t: T.rahasia - 0.1 + 4.0, attend: MINI_P, amt: 0.5 },
     { t: T.jatuh, glance: "mardi", dur: 1.0 },
-    { t: T.besoknya - 0.2, body: "crouch", dur: TOTAL - T.besoknya + 0.4, lean: 14 }, op(S_MINI_HAND, MINI_UP[0], TOTAL - MINI_UP[0] + 0.3, 12, 0.6), { t: T.menyusun, face: "focus", dur: 1.6 },
+    { t: T.besoknya - 0.2, body: "crouch", dur: TOTAL - T.besoknya + 0.4, lean: 4 }, op(S_MINI_HAND, MINI_UP[0], TOTAL - MINI_UP[0] + 0.3, 3, 0.6), { t: T.menyusun, face: "focus", dur: 1.6 },
     { t: LIGHT_AT, face: "laugh", dur: 1.0 },
   ],
   takmir: [
@@ -317,14 +317,14 @@ const tracks: Record<string, Beat[]> = {
     { t: T.besoknya + 0.3, attend: MINI_P, amt: 0.5 },
   ],
   tukang3: [
-    { t: 0, attend: WALL_P, amt: 0.5 }, op(B_HAND, 0, TOTAL + 1, 6, 1.0), { t: SLUMP + 0.1, face: "surprise", dur: 1.4 }, { t: T.jatuh + 0.2, face: "laugh", dur: 1.4 },
+    { t: 0, attend: WALL_P, amt: 0.5 }, op(B_HAND, 0, TOTAL + 1, 2, 1.0), { t: SLUMP + 0.1, face: "surprise", dur: 1.4 }, { t: T.jatuh + 0.2, face: "laugh", dur: 1.4 },
   ],
   anak: [...pace([0.6, -3.75], [3.9, -3.75], 0.6, 0.4, TOTAL, 1.4), { t: SLUMP + 0.06, face: "surprise", dur: 1.2 }],
   warga1: pace([-7.0, -10.45], [7.0, -10.45], 0.9, 0.0, TOTAL, 1.2),
   warga2: pace([-7.5, -3.75], [-3.0, -3.75], 0.8, 0.2, TOTAL, 1.2),
   warga3: pace([6.0, -13.05], [-6.0, -13.05], 0.9, 0.5, TOTAL, 1.0),
   mahasiswa: [...pace([-1.0, 98.2], [0.2, 98.2], 0.4, 0.8, TOTAL, 2.0), { t: T.semen, face: "laugh", dur: 1.2 }],
-  pelajar: [...pace([-2.6, 98.25], [-1.8, 98.25], 0.4, 0.3, TOTAL, 1.6)],
+  pelajar: [...pace([-1.9, 98.25], [-1.45, 98.25], 0.3, 0.3, TOTAL, 1.6)],
   pengunjung: [{ t: 0, attend: [1.0, -0.6, 97.6], amt: 0.6 }, { t: T.majapahit - 0.1, point: [1.6, -0.6, 97.6], dur: 1.8, hand: "l", lean: 4, dip: 0.03 }, { t: T.berdiri, face: "laugh", dur: 1.4 }],
 };
 export const cast = makeCast(members, tracks, SOLIDS);
@@ -347,9 +347,9 @@ const C1 = frame({ pos: V(-2.7, 0, -1.4), h: 1.5 }, "medium", "low", { side: 16 
 const C2 = lens(frame({ pos: V(0, 0, -1.6), h: 1.8 }, "aerial", "high", { side: -8 }), 60);                                   // tetangganya (aerial)
 const C3 = frame({ pos: V(1.8, 0, -0.35), h: 1.15 }, "medium", "threeq", { side: 22 });                                        // Bang Somad cuma menjemur
 const C4 = frame({ pos: V(0, 0, -5.6), h: 2.8 }, "wide", "high", { side: 12 });                                               // rebutannya: delapan ribu bata, the mosque
-const C5 = frame({ pos: V(0.75, 0.3, -5.6), h: 1.0 }, "insert", "low", { w: 1.7, side: -10 });                             // tembok masjid (the unbuilt wall)
+const C5 = frame({ pos: V(0.75, 0.2, -5.6), h: 1.0 }, "insert", "low", { w: 1.7, side: -10 });                             // tembok masjid (the unbuilt wall)
 const C6 = frame({ pos: V(1.55, 0, -0.35), h: 1.6 }, "close", "eye", { side: 14 });                                           // Bang Somad ngakak
-const C7 = frame({ pos: V(1.2, 0, -0.35), h: 1.6 }, "medium", "threeq", { side: 32 });                                        // "kayu satu truk habis..." (a pan to the wood pile)
+const C7 = frame({ pos: V(1.2, 0, -0.35), h: 1.6 }, "medium", "threeq", { side: 40 });                                        // "kayu satu truk habis..." (a pan to the wood pile)
 const C8 = frame({ pos: V(-1.55, 0, -0.2), h: 1.15 }, "close", "eye", { side: -26 });                                        // Pak Mardi diem
 const C9 = frame({ pos: V(-2.05, 0.25, -0.5), h: 0.5 }, "insert", "threeq", { w: 1.2, side: -24 });                          // terus menyorong kayu ke tungku
 const C10 = lens(frame({ pos: V(0, 0, -2.4), h: 2.0 }, "aerial", "high", { side: 14 }), 58);                                  // hari ketiga (aerial)
@@ -368,7 +368,7 @@ const C22 = frame({ pos: V(0.6, 0, -1.4), h: 1.7 }, "wide", "threeq", { side: 10
 const C23 = lens(frame({ pos: V(0, 0, 95.4), h: 3.2 }, "wide", "high", { side: 10 }), 58);                               // dinding Kolam Segaran (wide high)
 const C24 = frame({ pos: V(-1, -0.8, 90.4), h: 0.8 }, "insert", "threeq", { w: 2.0, side: 18 });          // bata tanpa semen
 const C25 = frame({ pos: V(1.2, 0, 98.2), h: 1.6 }, "medium", "low", { side: -16 });                                  // masih berdiri sampai sekarang
-const C26 = frame({ pos: V(-0.9, 0, -0.6), h: 1.9 }, "wide", "threeq", { side: 14 });                                        // tembok masjid jatuh ke Pak Mardi
+const C26 = frame({ pos: V(-0.9, 0, -0.6), h: 1.9 }, "wide", "threeq", { side: 8 });                                        // tembok masjid jatuh ke Pak Mardi
 const C27 = frame({ pos: V(2.8, 0, -0.1), h: 1.15 }, "medium", "threeq", { side: -26 });                                        // besoknya Bang Somad ikut menyusun gunungan bata
 
 export const shots: Shot[] = [
@@ -383,7 +383,7 @@ export const shots: Shot[] = [
   // ORBIT: high over the mosque and its unbuilt front, the prize
   { from: T.rebutan - 0.1, target: "rebutannya: delapan ribu bata (wide, high)", a: C4, b: orbit(C4, -7), ease: "lin" },
   // PUSH-IN: low along the unbuilt wall
-  { from: T.tembok0 - 0.1, target: "tembok masjid (insert, low)", a: C5, b: dolly(C5, 0.06), ease: "in" },
+  { from: T.tembok0 - 0.1, target: "tembok masjid (insert, low)", a: C5, b: dolly(C5, 0.03), ease: "in" },
   // PUSH-IN: close on the laugh
   { from: T.bang1 - 0.1, target: "Bang Somad ngakak", a: C6, b: dolly(C6, 0.05), ease: "out" },
   // PAN: from Somad to the wood pile he points at
@@ -403,7 +403,7 @@ export const shots: Shot[] = [
   // TILT: up the clamp with its smoke
   { from: T.gunungan - 0.1, target: "gunungan Pak Mardi masih berasap (wide, low)", a: C14, b: tiltTo(C14, V(-2.7, 2.2, -1.6)), ease: "out" },
   // ORBIT: Somad lifts a brick off his stack
-  { from: T.tapi - 0.1, target: "tiap Somad mengangkat bata", a: C15, b: orbit(C15, 8), ease: "io" },
+  { from: T.tapi - 0.1, target: "tiap Somad mengangkat bata", a: C15, b: orbit(C15, 5), ease: "io" },
   // PUSH-IN: his hand, the brown dust
   { from: T.jarinya - 0.12, target: "jarinya cokelat kena debu tanah (insert)", a: C16, b: dolly(C16, 0.07), ease: "out" },
   // ORBIT: Mardi pulls a red brick out of the fire
@@ -429,6 +429,10 @@ export const shots: Shot[] = [
   // ORBIT: Somad crouched at his own little clamp
   { from: T.besoknya - 0.1, target: "besoknya Bang Somad ikut menyusun gunungan bata", a: C27, b: orbit(C27, 8), ease: "io" },
   // ARC: swinging round onto the hook framing as Somad lights his fire: the loop
-  { from: T.menyalakan - 0.15, target: "menyalakan api (the hook framing)", a: frame(MARDI_P, "medium", "threeq", { side: -36 }), b: HOOK_CAM, ease: "io" },
+  { from: T.menyalakan - 0.15, target: "menyalakan api (the hook framing)", a: frame(MARDI_P, "medium", "threeq", { side: -28 }), b: HOOK_CAM, ease: "io" },
 ];
 export const outroShots: Shot[] = [{ from: 0, target: "Pak Mardi membakar batanya", a: HOOK_CAM }];
+
+/** B153: the signs with words on them, as their four world corners (world.tsx draws them there): each is whole in the frame or out of it */
+const board = (id: string, x: number, y: number, z: number, w: number, h: number) => ({ id, corners: [[x - w / 2, y - h / 2, z], [x + w / 2, y - h / 2, z], [x + w / 2, y + h / 2, z], [x - w / 2, y + h / 2, z]] as [number, number, number][] });
+export const SIGNS = [board("PEMBANGUNAN MASJID", 0.4, 2.25 - 0.3, MAS_FRONT + 0.33, 1.0, 0.46), board("KOLAM SEGARAN", SEG[0] - 3.0, 1.4, SEG[2] - 1.9 + 0.02, 1.6, 0.5)];
