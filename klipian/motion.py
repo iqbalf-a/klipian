@@ -1788,7 +1788,7 @@ def shorts_loudness(video: Path, target: float = -14.0) -> None:
     if not hits:
         return
     tmp = video.with_name(video.stem + ".loud.mp4")
-    run([ff, "-y", "-v", "error", "-i", str(video), "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy", "-af", f"volume={target - float(hits[-1]):.2f}dB,alimiter=limit=0.832:level=false",
+    run([ff, "-y", "-v", "error", "-i", str(video), "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy", "-af", f"volume={target - float(hits[-1]):.2f}dB,aresample=192000,alimiter=limit=0.832:level=false,aresample=48000",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(tmp)], "levelling the sound")
     paths.replace_file(tmp, video)
 
