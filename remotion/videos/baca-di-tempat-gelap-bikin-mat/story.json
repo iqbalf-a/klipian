@@ -1,0 +1,600 @@
+{
+  "bible": 1,
+  "question": "Apakah membaca di tempat gelap bikin mata minus?",
+  "titles": [
+    "Baca di Tempat Gelap Bikin Mata Minus? Ternyata Cuma Bikin Lelah",
+    "Mata Minus Bukan Karena Baca di Tempat Gelap, Ini Penyebabnya",
+    "Kenapa Mata Capek Saat Baca di Tempat Redup, dan Kenapa Tidak Rusak"
+  ],
+  "duration": 31.64,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.22,
+      "narration": "Baca di tempat gelap, bikin mata minus. Kata siapa?",
+      "words": [
+        {
+          "w": "Baca",
+          "a": 0,
+          "b": 0.26
+        },
+        {
+          "w": "di",
+          "a": 0.26,
+          "b": 0.36
+        },
+        {
+          "w": "tempat",
+          "a": 0.36,
+          "b": 0.6
+        },
+        {
+          "w": "gelap,",
+          "a": 0.6,
+          "b": 0.96
+        },
+        {
+          "w": "bikin",
+          "a": 1.04,
+          "b": 1.34
+        },
+        {
+          "w": "mata",
+          "a": 1.34,
+          "b": 1.52
+        },
+        {
+          "w": "minus.",
+          "a": 1.52,
+          "b": 1.8
+        },
+        {
+          "w": "Kata",
+          "a": 2.56,
+          "b": 3.18
+        },
+        {
+          "w": "siapa?",
+          "a": 3.18,
+          "b": 3.8
+        }
+      ],
+      "text": "Baca gelap, mata minus?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Baca gelap, mata minus?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "otot",
+      "kind": "lens",
+      "dur": 6.86,
+      "narration": "Di tempat redup, huruf susah dibaca. Otot kecil di dalam mata harus menegang terus supaya hurufnya tetap tajam.",
+      "kicker": "DI DALAM MATA",
+      "headline": "Otot mata menegang",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0,
+          "b": 0.34
+        },
+        {
+          "w": "tempat",
+          "a": 0.34,
+          "b": 0.62
+        },
+        {
+          "w": "redup,",
+          "a": 0.62,
+          "b": 1.16
+        },
+        {
+          "w": "huruf",
+          "a": 1.32,
+          "b": 1.54
+        },
+        {
+          "w": "susah",
+          "a": 1.54,
+          "b": 1.8
+        },
+        {
+          "w": "dibaca.",
+          "a": 1.8,
+          "b": 2.3
+        },
+        {
+          "w": "Otot",
+          "a": 2.74,
+          "b": 2.96
+        },
+        {
+          "w": "kecil",
+          "a": 2.96,
+          "b": 3.22
+        },
+        {
+          "w": "di",
+          "a": 3.22,
+          "b": 3.32
+        },
+        {
+          "w": "dalam",
+          "a": 3.32,
+          "b": 3.5
+        },
+        {
+          "w": "mata",
+          "a": 3.5,
+          "b": 3.74
+        },
+        {
+          "w": "harus",
+          "a": 3.74,
+          "b": 3.94
+        },
+        {
+          "w": "menegang",
+          "a": 3.94,
+          "b": 4.28
+        },
+        {
+          "w": "terus",
+          "a": 4.28,
+          "b": 4.58
+        },
+        {
+          "w": "supaya",
+          "a": 4.58,
+          "b": 5.02
+        },
+        {
+          "w": "hurufnya",
+          "a": 5.02,
+          "b": 5.42
+        },
+        {
+          "w": "tetap",
+          "a": 5.42,
+          "b": 5.7
+        },
+        {
+          "w": "tajam.",
+          "a": 5.7,
+          "b": 6.1
+        }
+      ],
+      "text": "Otot mata menegang",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lelah",
+      "kind": "normal",
+      "dur": 4.7,
+      "narration": "Lama-lama mata jadi capek. Matanya bisa merah, dan kepala ikut pusing.",
+      "kicker": "LAMA-LAMA",
+      "headline": "Mata capek",
+      "words": [
+        {
+          "w": "Lama-lama",
+          "a": 0,
+          "b": 0.82
+        },
+        {
+          "w": "mata",
+          "a": 0.82,
+          "b": 1.04
+        },
+        {
+          "w": "jadi",
+          "a": 1.04,
+          "b": 1.24
+        },
+        {
+          "w": "capek.",
+          "a": 1.24,
+          "b": 1.82
+        },
+        {
+          "w": "Matanya",
+          "a": 2.16,
+          "b": 2.4
+        },
+        {
+          "w": "bisa",
+          "a": 2.4,
+          "b": 2.58
+        },
+        {
+          "w": "merah,",
+          "a": 2.58,
+          "b": 2.96
+        },
+        {
+          "w": "dan",
+          "a": 3.04,
+          "b": 3.24
+        },
+        {
+          "w": "kepala",
+          "a": 3.24,
+          "b": 3.58
+        },
+        {
+          "w": "ikut",
+          "a": 3.58,
+          "b": 3.76
+        },
+        {
+          "w": "pusing.",
+          "a": 3.76,
+          "b": 4.1
+        }
+      ],
+      "text": "Mata capek, merah, pusing",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 7.54,
+      "narration": "Tapi itu cuma lelah. Begitu mata dipejamkan dan istirahat, ototnya kendur lagi. Matanya tidak rusak.",
+      "kicker": "MITOS",
+      "headline": "Cuma lelah, tidak rusak",
+      "words": [
+        {
+          "w": "Tapi",
+          "a": 0,
+          "b": 0.54
+        },
+        {
+          "w": "itu",
+          "a": 0.54,
+          "b": 1.08
+        },
+        {
+          "w": "cuma",
+          "a": 1.08,
+          "b": 1.44
+        },
+        {
+          "w": "lelah.",
+          "a": 1.44,
+          "b": 2.24
+        },
+        {
+          "w": "Begitu",
+          "a": 2.46,
+          "b": 2.78
+        },
+        {
+          "w": "mata",
+          "a": 2.78,
+          "b": 2.96
+        },
+        {
+          "w": "dipejamkan",
+          "a": 2.96,
+          "b": 3.48
+        },
+        {
+          "w": "dan",
+          "a": 3.48,
+          "b": 3.58
+        },
+        {
+          "w": "istirahat,",
+          "a": 3.58,
+          "b": 4.14
+        },
+        {
+          "w": "ototnya",
+          "a": 4.32,
+          "b": 4.7
+        },
+        {
+          "w": "kendur",
+          "a": 4.7,
+          "b": 4.98
+        },
+        {
+          "w": "lagi.",
+          "a": 4.98,
+          "b": 5.4
+        },
+        {
+          "w": "Matanya",
+          "a": 5.8,
+          "b": 6.1
+        },
+        {
+          "w": "tidak",
+          "a": 6.1,
+          "b": 6.28
+        },
+        {
+          "w": "rusak.",
+          "a": 6.28,
+          "b": 6.86
+        }
+      ],
+      "text": "MITOS: gelap bikin minus",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "minus",
+      "kind": "normal",
+      "dur": 5.04,
+      "narration": "Mata minus terjadi karena bola mata tumbuh terlalu panjang, jadi cahaya jatuh di depan retina.",
+      "kicker": "MATA MINUS",
+      "headline": "Bola mata terlalu panjang",
+      "words": [
+        {
+          "w": "Mata",
+          "a": 0,
+          "b": 0.48
+        },
+        {
+          "w": "minus",
+          "a": 0.48,
+          "b": 0.68
+        },
+        {
+          "w": "terjadi",
+          "a": 0.68,
+          "b": 1.02
+        },
+        {
+          "w": "karena",
+          "a": 1.02,
+          "b": 1.22
+        },
+        {
+          "w": "bola",
+          "a": 1.22,
+          "b": 1.44
+        },
+        {
+          "w": "mata",
+          "a": 1.44,
+          "b": 1.74
+        },
+        {
+          "w": "tumbuh",
+          "a": 1.74,
+          "b": 2.12
+        },
+        {
+          "w": "terlalu",
+          "a": 2.12,
+          "b": 2.42
+        },
+        {
+          "w": "panjang,",
+          "a": 2.42,
+          "b": 2.8
+        },
+        {
+          "w": "jadi",
+          "a": 2.96,
+          "b": 3.28
+        },
+        {
+          "w": "cahaya",
+          "a": 3.28,
+          "b": 3.6
+        },
+        {
+          "w": "jatuh",
+          "a": 3.6,
+          "b": 3.96
+        },
+        {
+          "w": "di",
+          "a": 3.96,
+          "b": 4.04
+        },
+        {
+          "w": "depan",
+          "a": 4.04,
+          "b": 4.24
+        },
+        {
+          "w": "retina.",
+          "a": 4.24,
+          "b": 4.58
+        }
+      ],
+      "text": "Bola mata terlalu panjang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "luar",
+      "kind": "tips",
+      "dur": 2.58,
+      "narration": "Anak yang lebih sering main di luar ruangan, lebih jarang minus.",
+      "kicker": "YANG MEMBANTU",
+      "headline": "Sering main di luar",
+      "words": [
+        {
+          "w": "Anak",
+          "a": 0,
+          "b": 0.44
+        },
+        {
+          "w": "yang",
+          "a": 0.44,
+          "b": 0.52
+        },
+        {
+          "w": "lebih",
+          "a": 0.52,
+          "b": 0.68
+        },
+        {
+          "w": "sering",
+          "a": 0.68,
+          "b": 0.92
+        },
+        {
+          "w": "main",
+          "a": 0.92,
+          "b": 1.06
+        },
+        {
+          "w": "di",
+          "a": 1.06,
+          "b": 1.18
+        },
+        {
+          "w": "luar",
+          "a": 1.18,
+          "b": 1.36
+        },
+        {
+          "w": "ruangan,",
+          "a": 1.36,
+          "b": 1.74
+        },
+        {
+          "w": "lebih",
+          "a": 1.88,
+          "b": 2.1
+        },
+        {
+          "w": "jarang",
+          "a": 2.1,
+          "b": 2.36
+        },
+        {
+          "w": "minus.",
+          "a": 2.36,
+          "b": 2.58
+        }
+      ],
+      "text": "Main di luar, jarang minus",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Membaca di tempat redup tidak merusak mata; belum ada bukti bahwa cahaya redup merusak mata.",
+      "beats": [
+        "hook",
+        "hasil"
+      ],
+      "sources": [
+        "https://www.zeiss.com/vision-care/int/better-vision/health-prevention/does-reading-in-poor-light-damage-your-eyes-.html",
+        "https://healthcare.utah.edu/healthfeed/2021/11/can-reading-low-light-harm-your-eyes-top-10-eye-health-myths-debunked",
+        "https://www.harvardhealth.org/healthbeat/safeguarding-your-sight"
+      ]
+    },
+    {
+      "text": "Membaca di cahaya redup membuat mata bekerja lebih keras: otot siliaris harus menegangkan lensa mata agar huruf terbaca.",
+      "beats": [
+        "otot"
+      ],
+      "sources": [
+        "https://www.zeiss.com/vision-care/int/better-vision/health-prevention/does-reading-in-poor-light-damage-your-eyes-.html"
+      ]
+    },
+    {
+      "text": "Membaca di cahaya redup membuat mata lebih cepat lelah, bisa sampai mata merah dan sakit kepala.",
+      "beats": [
+        "lelah"
+      ],
+      "sources": [
+        "https://www.zeiss.com/vision-care/int/better-vision/health-prevention/does-reading-in-poor-light-damage-your-eyes-.html",
+        "https://www.harvardhealth.org/healthbeat/safeguarding-your-sight"
+      ]
+    },
+    {
+      "text": "Mata yang lelah karena membaca di cahaya redup pulih begitu dipejamkan dan diistirahatkan.",
+      "beats": [
+        "hasil"
+      ],
+      "sources": [
+        "https://www.zeiss.com/vision-care/int/better-vision/health-prevention/does-reading-in-poor-light-damage-your-eyes-.html"
+      ]
+    },
+    {
+      "text": "Mata minus terjadi ketika bola mata tumbuh terlalu panjang dari depan ke belakang, sehingga cahaya terfokus di depan retina.",
+      "beats": [
+        "minus"
+      ],
+      "sources": [
+        "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/nearsightedness-myopia",
+        "https://www.harvardhealth.org/blog/curbing-nearsightedness-in-children-can-outdoor-time-help-202212152868"
+      ]
+    },
+    {
+      "text": "Anak yang lebih banyak menghabiskan waktu di luar ruangan lebih kecil kemungkinannya menjadi rabun jauh.",
+      "beats": [
+        "luar"
+      ],
+      "sources": [
+        "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/nearsightedness-myopia",
+        "https://www.harvardhealth.org/blog/curbing-nearsightedness-in-children-can-outdoor-time-help-202212152868"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Baca di tempat gelap bikin mata minus? Tidak ada bukti cahaya redup merusak mata. Di tempat redup, otot kecil di dalam mata bekerja lebih keras supaya huruf tetap tajam, jadi mata cepat lelah, bisa merah dan bikin pusing. Begitu dipejamkan dan istirahat, mata pulih lagi. Mata minus terjadi karena bola mata tumbuh terlalu panjang, dan anak yang sering main di luar ruangan lebih jarang minus. Sumber: ZEISS Vision Care, University of Utah Health, Harvard Health, National Eye Institute.",
+    "hashtags": [
+      "#matalelah",
+      "#mataminus",
+      "#mitos",
+      "#faktaseru",
+      "#shorts"
+    ]
+  },
+  "thumb": "Baca gelap, *mata minus*?",
+  "needs": [],
+  "stage": "steps",
+  "theme": "sky",
+  "look": "2d",
+  "captions": true,
+  "music": {
+    "track": "bed-dream"
+  }
+}

@@ -6,7 +6,7 @@
     "Mata Minus Bukan Karena Baca di Tempat Gelap, Ini Penyebabnya",
     "Kenapa Mata Capek Saat Baca di Tempat Redup, dan Kenapa Tidak Rusak"
   ],
-  "duration": 41.0,
+  "duration": 31.64,
   "look": "2d",
   "theme": "sky",
   "stage": "steps",
@@ -18,7 +18,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 4.5,
+      "dur": 4.22,
       "narration": "Baca di tempat gelap, bikin mata minus. Kata siapa?",
       "text": "Baca gelap, mata minus?",
       "scene": {
@@ -31,12 +31,59 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Baca",
+          "a": 0.0,
+          "b": 0.26
+        },
+        {
+          "w": "di",
+          "a": 0.26,
+          "b": 0.36
+        },
+        {
+          "w": "tempat",
+          "a": 0.36,
+          "b": 0.6
+        },
+        {
+          "w": "gelap,",
+          "a": 0.6,
+          "b": 0.96
+        },
+        {
+          "w": "bikin",
+          "a": 1.04,
+          "b": 1.34
+        },
+        {
+          "w": "mata",
+          "a": 1.34,
+          "b": 1.52
+        },
+        {
+          "w": "minus.",
+          "a": 1.52,
+          "b": 1.8
+        },
+        {
+          "w": "Kata",
+          "a": 2.56,
+          "b": 3.18
+        },
+        {
+          "w": "siapa?",
+          "a": 3.18,
+          "b": 3.8
+        }
+      ]
     },
     {
       "id": "otot",
       "kind": "lens",
-      "dur": 9,
+      "dur": 6.86,
       "narration": "Di tempat redup, huruf susah dibaca. Otot kecil di dalam mata harus menegang terus supaya hurufnya tetap tajam.",
       "text": "Otot mata menegang",
       "kicker": "DI DALAM MATA",
@@ -45,12 +92,104 @@
         "bg": "lab",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.34
+        },
+        {
+          "w": "tempat",
+          "a": 0.34,
+          "b": 0.62
+        },
+        {
+          "w": "redup,",
+          "a": 0.62,
+          "b": 1.16
+        },
+        {
+          "w": "huruf",
+          "a": 1.32,
+          "b": 1.54
+        },
+        {
+          "w": "susah",
+          "a": 1.54,
+          "b": 1.8
+        },
+        {
+          "w": "dibaca.",
+          "a": 1.8,
+          "b": 2.3
+        },
+        {
+          "w": "Otot",
+          "a": 2.74,
+          "b": 2.96
+        },
+        {
+          "w": "kecil",
+          "a": 2.96,
+          "b": 3.22
+        },
+        {
+          "w": "di",
+          "a": 3.22,
+          "b": 3.32
+        },
+        {
+          "w": "dalam",
+          "a": 3.32,
+          "b": 3.5
+        },
+        {
+          "w": "mata",
+          "a": 3.5,
+          "b": 3.74
+        },
+        {
+          "w": "harus",
+          "a": 3.74,
+          "b": 3.94
+        },
+        {
+          "w": "menegang",
+          "a": 3.94,
+          "b": 4.28
+        },
+        {
+          "w": "terus",
+          "a": 4.28,
+          "b": 4.58
+        },
+        {
+          "w": "supaya",
+          "a": 4.58,
+          "b": 5.02
+        },
+        {
+          "w": "hurufnya",
+          "a": 5.02,
+          "b": 5.42
+        },
+        {
+          "w": "tetap",
+          "a": 5.42,
+          "b": 5.7
+        },
+        {
+          "w": "tajam.",
+          "a": 5.7,
+          "b": 6.1
+        }
+      ]
     },
     {
       "id": "lelah",
       "kind": "normal",
-      "dur": 6,
+      "dur": 4.7,
       "narration": "Lama-lama mata jadi capek. Matanya bisa merah, dan kepala ikut pusing.",
       "text": "Mata capek, merah, pusing",
       "kicker": "LAMA-LAMA",
@@ -59,12 +198,69 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lama-lama",
+          "a": 0.0,
+          "b": 0.82
+        },
+        {
+          "w": "mata",
+          "a": 0.82,
+          "b": 1.04
+        },
+        {
+          "w": "jadi",
+          "a": 1.04,
+          "b": 1.24
+        },
+        {
+          "w": "capek.",
+          "a": 1.24,
+          "b": 1.82
+        },
+        {
+          "w": "Matanya",
+          "a": 2.16,
+          "b": 2.4
+        },
+        {
+          "w": "bisa",
+          "a": 2.4,
+          "b": 2.58
+        },
+        {
+          "w": "merah,",
+          "a": 2.58,
+          "b": 2.96
+        },
+        {
+          "w": "dan",
+          "a": 3.04,
+          "b": 3.24
+        },
+        {
+          "w": "kepala",
+          "a": 3.24,
+          "b": 3.58
+        },
+        {
+          "w": "ikut",
+          "a": 3.58,
+          "b": 3.76
+        },
+        {
+          "w": "pusing.",
+          "a": 3.76,
+          "b": 4.1
+        }
+      ]
     },
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 7.5,
+      "dur": 7.54,
       "narration": "Tapi itu cuma lelah. Begitu mata dipejamkan dan istirahat, ototnya kendur lagi. Matanya tidak rusak.",
       "text": "MITOS: gelap bikin minus",
       "kicker": "MITOS",
@@ -73,12 +269,89 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Tapi",
+          "a": 0.0,
+          "b": 0.54
+        },
+        {
+          "w": "itu",
+          "a": 0.54,
+          "b": 1.08
+        },
+        {
+          "w": "cuma",
+          "a": 1.08,
+          "b": 1.44
+        },
+        {
+          "w": "lelah.",
+          "a": 1.44,
+          "b": 2.24
+        },
+        {
+          "w": "Begitu",
+          "a": 2.46,
+          "b": 2.78
+        },
+        {
+          "w": "mata",
+          "a": 2.78,
+          "b": 2.96
+        },
+        {
+          "w": "dipejamkan",
+          "a": 2.96,
+          "b": 3.48
+        },
+        {
+          "w": "dan",
+          "a": 3.48,
+          "b": 3.58
+        },
+        {
+          "w": "istirahat,",
+          "a": 3.58,
+          "b": 4.14
+        },
+        {
+          "w": "ototnya",
+          "a": 4.32,
+          "b": 4.7
+        },
+        {
+          "w": "kendur",
+          "a": 4.7,
+          "b": 4.98
+        },
+        {
+          "w": "lagi.",
+          "a": 4.98,
+          "b": 5.4
+        },
+        {
+          "w": "Matanya",
+          "a": 5.8,
+          "b": 6.1
+        },
+        {
+          "w": "tidak",
+          "a": 6.1,
+          "b": 6.28
+        },
+        {
+          "w": "rusak.",
+          "a": 6.28,
+          "b": 6.86
+        }
+      ]
     },
     {
       "id": "minus",
       "kind": "normal",
-      "dur": 7.5,
+      "dur": 5.04,
       "narration": "Mata minus terjadi karena bola mata tumbuh terlalu panjang, jadi cahaya jatuh di depan retina.",
       "text": "Bola mata terlalu panjang",
       "kicker": "MATA MINUS",
@@ -87,12 +360,89 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Mata",
+          "a": 0.0,
+          "b": 0.48
+        },
+        {
+          "w": "minus",
+          "a": 0.48,
+          "b": 0.68
+        },
+        {
+          "w": "terjadi",
+          "a": 0.68,
+          "b": 1.02
+        },
+        {
+          "w": "karena",
+          "a": 1.02,
+          "b": 1.22
+        },
+        {
+          "w": "bola",
+          "a": 1.22,
+          "b": 1.44
+        },
+        {
+          "w": "mata",
+          "a": 1.44,
+          "b": 1.74
+        },
+        {
+          "w": "tumbuh",
+          "a": 1.74,
+          "b": 2.12
+        },
+        {
+          "w": "terlalu",
+          "a": 2.12,
+          "b": 2.42
+        },
+        {
+          "w": "panjang,",
+          "a": 2.42,
+          "b": 2.8
+        },
+        {
+          "w": "jadi",
+          "a": 2.96,
+          "b": 3.28
+        },
+        {
+          "w": "cahaya",
+          "a": 3.28,
+          "b": 3.6
+        },
+        {
+          "w": "jatuh",
+          "a": 3.6,
+          "b": 3.96
+        },
+        {
+          "w": "di",
+          "a": 3.96,
+          "b": 4.04
+        },
+        {
+          "w": "depan",
+          "a": 4.04,
+          "b": 4.24
+        },
+        {
+          "w": "retina.",
+          "a": 4.24,
+          "b": 4.58
+        }
+      ]
     },
     {
       "id": "luar",
       "kind": "tips",
-      "dur": 5.5,
+      "dur": 2.58,
       "narration": "Anak yang lebih sering main di luar ruangan, lebih jarang minus.",
       "text": "Main di luar, jarang minus",
       "kicker": "YANG MEMBANTU",
@@ -101,12 +451,69 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Anak",
+          "a": 0.0,
+          "b": 0.44
+        },
+        {
+          "w": "yang",
+          "a": 0.44,
+          "b": 0.52
+        },
+        {
+          "w": "lebih",
+          "a": 0.52,
+          "b": 0.68
+        },
+        {
+          "w": "sering",
+          "a": 0.68,
+          "b": 0.92
+        },
+        {
+          "w": "main",
+          "a": 0.92,
+          "b": 1.06
+        },
+        {
+          "w": "di",
+          "a": 1.06,
+          "b": 1.18
+        },
+        {
+          "w": "luar",
+          "a": 1.18,
+          "b": 1.36
+        },
+        {
+          "w": "ruangan,",
+          "a": 1.36,
+          "b": 1.74
+        },
+        {
+          "w": "lebih",
+          "a": 1.88,
+          "b": 2.1
+        },
+        {
+          "w": "jarang",
+          "a": 2.1,
+          "b": 2.36
+        },
+        {
+          "w": "minus.",
+          "a": 2.36,
+          "b": 2.58
+        }
+      ]
     },
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
