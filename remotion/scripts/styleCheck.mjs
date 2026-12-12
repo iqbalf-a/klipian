@@ -286,7 +286,8 @@ add(longText.length === 0 ? "PASS" : "FLAG", `every screen text is at most six w
 // 7. the sources: every claim has a source; a source card names a real claim
 const claims = story.claims ?? [];
 const unsourced = claims.filter((c) => !c.sources || c.sources.length === 0);
-add(claims.length > 0 && unsourced.length === 0 ? "PASS" : "FLAG", `every claim has at least one source (${claims.length} claims, ${unsourced.length} without)`);
+if (story.look === "blocky") add(claims.length === 0 ? "PASS" : "FLAG", `B148: blocky is fiction, no claims or sources (${claims.length ? `${claims.length} claim(s): drop them` : "none"})`);
+else add(claims.length > 0 && unsourced.length === 0 ? "PASS" : "FLAG", `every claim has at least one source (${claims.length} claims, ${unsourced.length} without)`);
 const cards = beats.flatMap((b) => itemsOf(b).filter((i) => i.type === "source"));
 add(cards.every((c) => Number.isInteger(c.claim) && c.claim >= 1 && c.claim <= claims.length) ? "PASS" : "FLAG", "every source card shows one of the story's claims");
 

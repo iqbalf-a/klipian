@@ -85,6 +85,12 @@ class SkillSync(unittest.TestCase):
         self.assertIn("section 14", brief)
         self.assertIn("BlockCaptions", brief)                                   # B147: its own text and sound, not the ricks captions or the catalogue
         self.assertNotIn("for its hook lines and `Captions` only", brief)
+        self.assertIn("Blocky is fiction, no facts (B148)", brief)                # B148: no research, no sources, claims []
+        for gone in ("Search the web; do not rely on memory", "research the topic with web search", "Every claim has at least one source URL"):
+            self.assertNotIn(gone, brief)
+        other = motion_brief.build_brief({"topic": "kenapa colokan panas", "duration": 30, "notes": "", "options": {"kind": "khusus"}, "look": "2d", "agent": True})
+        self.assertIn("Search the web; do not rely on memory", other)               # the other looks keep their facts
+        self.assertNotIn("B148", other)
         self.assertIn("BlockCaptions", self.repo)
         for gone in ("**Look ricks (B46", "**The text format is the channel's:**", "**The feed look (B44):**"):
             self.assertNotIn(gone, brief)

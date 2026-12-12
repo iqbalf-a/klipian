@@ -691,6 +691,24 @@ RICKS_POINTER = ("**The ricks rules (DESIGN-ricks.md):** the feed look of frame 
 BLOCKY_POINTER = ("**The blocky rules (DESIGN.md section 14):** the person, the set, the hyperbole, the beat sync, the sound and the camera are "
                   "section 14 a to f, part g says how a `-create` video is built in the look (the folder, the timing, the loop, the render) and part h (B147) its own "
                   "pace, text (`BlockTitle`, `BlockCaptions`, `BlockTag`) and sound (`own` in `sfx.ts`, no catalogue): build to every line of it.")
+BLOCKY_FICTION = ("**Blocky is fiction, no facts (B148):** the story is absurd and made up, carried by its own logic (each step follows from the one before and "
+                  "grows bigger). Do no research and no web search, open no source, write `claims` as `[]`, and present no number or fact as true.")
+_BLOCKY_SWAPS = ((FACT_RULES, "- " + BLOCKY_FICTION),
+                 ("Every claim lists existing beat ids and has at least one URL you opened.", "`claims` is `[]`: blocky is fiction (B148)."),
+                 ("Do: research the topic with web search and open every source. Write the story", "Do: write the story (no research: blocky is fiction, B148)"),
+                 ("A claim without a source URL.", "A claim or a source in a blocky story (it is fiction, B148)."),
+                 ("Research, write the story JSON", "Write the story JSON (no research: blocky is fiction, B148)"))
+
+
+def _fiction(text: str, look: str | None) -> str:
+    """Look blocky (B148, ian 2026-12-12: "tidak perlu riset fakta ... kan absurd dan fiksi"): every research, source and claim line becomes the fiction rule."""
+    if look != "blocky":
+        return text
+    for old, new in _BLOCKY_SWAPS:
+        text = text.replace(old, new)
+    return text
+
+
 RICKS_TEXTS = (RICKS_CHECKS, RICKS_CAST, RICKS_MOVE, RICKS_WALKS, RICKS_FRAMING)         # the one source: motion_pack and motion_skill import this
 
 
@@ -698,7 +716,9 @@ def _rules_for_look(rules: list[str], look: str | None) -> list[str]:
     """The hard rules for a look: ricks (B46) has its own cast, text and set, so the B43, B44, B27.15 set-kind and TopText rules are swapped for its own."""
     if look not in ("ricks", "blocky"):
         return rules                                                                # blocky (B146) also has its own cast, text and set: the same rules go
-    return [r for r in rules if not r.startswith(RICKS_DROP)] + [RICKS_POINTER if look == "ricks" else BLOCKY_POINTER]       # the ricks rules themselves are in DESIGN-ricks.md, read in full
+    if look == "blocky":                                                            # and it is fiction: no sources (B148)
+        return [r for r in rules if not r.startswith(RICKS_DROP) and not r.startswith("Every claim has at least one source URL")] + [BLOCKY_POINTER, BLOCKY_FICTION]
+    return [r for r in rules if not r.startswith(RICKS_DROP)] + [RICKS_POINTER]       # the ricks rules themselves are in DESIGN-ricks.md, read in full
 
 
 def build_brief(p: dict) -> str:
@@ -722,8 +742,8 @@ def build_brief(p: dict) -> str:
                 if old not in text:
                     raise _m.MotionError("brief", f"the agent brief lost a part it trims: {old[:40]}")
                 text = text.replace(old, new)
-        return _with_sting(text, opts)
-    return _with_sting(_template_brief(p, cat, d, opts, kind, notes, rules), opts)
+        return _with_sting(_fiction(text, look), opts)
+    return _with_sting(_fiction(_template_brief(p, cat, d, opts, kind, notes, rules), look), opts)
 
 
 def _custom_brief(p, cat, d, opts, kind, notes, look, rules, slug, mistakes) -> str:

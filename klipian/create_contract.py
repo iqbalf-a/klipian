@@ -27,7 +27,7 @@ OPTIONS = """| Token | Meaning |
 | `wav` | the voice the person made from your stage 1 text (in the repo `wav="<path>"`, in an AI chat the wav file attached to the message): it starts stage 2, the picture |"""
 
 VOICE_FIRST = """Every look and every route is VOICE FIRST (B88): the picture is built to the voice, never before it, so every shot, face, move and caption word lands on a word. A TTS voice's pace cannot be guessed. So one video is two stages, with the same topic and slug in both:
-- **Stage 1 (no wav): the story and the text for the voice.** Research, write the story JSON, validate it. Do NOT make the video folder, a still, any code or a picture.
+- **Stage 1 (no wav): the story and the text for the voice.** Research (look blocky: none, it is fiction with `claims` `[]`, B148), write the story JSON, validate it. Do NOT make the video folder, a still, any code or a picture.
 - **Stage 2 (a wav): the picture to the voice.** Time the story to the wav, then build."""
 
 STAGE1_ANSWER = """Stage 1 ends with these, in this order. The narration is the story's own narration, word for word; only the tags, the pauses and the settings differ per voice app:
