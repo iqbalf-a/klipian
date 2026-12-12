@@ -693,7 +693,10 @@ BLOCKY_POINTER = ("**The blocky rules (DESIGN.md section 14):** the person, the 
                   "pace, text (`BlockTitle`, `BlockCaptions`, `BlockTag`) and sound (`own` in `sfx.ts`, no catalogue): build to every line of it.")
 BLOCKY_FICTION = ("**Blocky is fiction, no facts (B148):** the story is absurd and made up, carried by its own logic (each step follows from the one before and "
                   "grows bigger). Do no research and no web search, open no source, write `claims` as `[]`, and present no number or fact as true.")
+BLOCKY_DROP = ("Every claim has at least one source URL", "**A shape with a real form is drawn in that form (B27.16)", "**The sound is written by hand:**",
+               "`sfx.ts` exports `music` and the function")    # B150: a source check and the catalogue sound rules clash with B148 and the own sound of 14 h
 _BLOCKY_SWAPS = ((FACT_RULES, "- " + BLOCKY_FICTION),
+                 ("(a comparison is from a source or plain arithmetic on sourced numbers)", "(a comparison is the story's own made-up one: blocky is fiction, B148)"),
                  ("Every claim lists existing beat ids and has at least one URL you opened.", "`claims` is `[]`: blocky is fiction (B148)."),
                  ("Do: research the topic with web search and open every source. Write the story", "Do: write the story (no research: blocky is fiction, B148)"),
                  ("A claim without a source URL.", "A claim or a source in a blocky story (it is fiction, B148)."),
@@ -717,7 +720,7 @@ def _rules_for_look(rules: list[str], look: str | None) -> list[str]:
     if look not in ("ricks", "blocky"):
         return rules                                                                # blocky (B146) also has its own cast, text and set: the same rules go
     if look == "blocky":                                                            # and it is fiction: no sources (B148)
-        return [r for r in rules if not r.startswith(RICKS_DROP) and not r.startswith("Every claim has at least one source URL")] + [BLOCKY_POINTER, BLOCKY_FICTION]
+        return [r for r in rules if not r.startswith(RICKS_DROP + BLOCKY_DROP)] + [BLOCKY_POINTER, BLOCKY_FICTION]
     return [r for r in rules if not r.startswith(RICKS_DROP)] + [RICKS_POINTER]       # the ricks rules themselves are in DESIGN-ricks.md, read in full
 
 
