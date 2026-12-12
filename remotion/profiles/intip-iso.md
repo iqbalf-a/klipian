@@ -41,6 +41,10 @@ Shorts first. A long video (3 to 5 min: hook and promise in 15 s, the whole mode
 
 12. **A number says its why:** a claim with a number or a "most/biggest/cheapest" (a cost share, a speed, a record) gets one sentence in the narration that says WHY, in everyday words, before or with the number. The first parcel video said "the last kilometre is the most expensive" without the why and confused ian; the rewrite added it (a truck spreads its cost over many parcels; a courier stops at every door for one or two).
 13. **The source's own term:** use the exact term the source uses, never a near word the viewer reads differently. The source said 53 % of the courier's *biaya pengiriman* (the company's cost); the first script said *ongkir* (what the buyer pays), which turned the claim wrong.
+14. **Numbers you can picture** (ian: "ada angka fix walaupun hanya perkiraan. sekarang hanya persen dan kata lebih mahal saja"): a cost or size claim gives a plain amount per unit for both sides of the comparison (Rp1.500 a parcel by truck, Rp2.500 a parcel by courier), not only a percent or "lebih mahal".
+15. **An estimate is said as one:** "sekitar" in the narration, "±" in the screen text and a small "PERKIRAAN" on the card; the story's claim writes the sum and its inputs (rent Rp8 juta / about 5.000 parcels) with the sources of each input.
+16. **Hook, title and thumbnail tell the same fact,** and when the video turns on a comparison of numbers the hook carries the numbers. The parcel video's hook stayed abstract ("paling banyak habis di jarak terpendek") while its title and thumbnail said 800 km Rp1.500.
+17. **The comparison lands by about 70 % of the length:** the setup places before it take at most two short sentences together, and the video has at most four explain beats. The parcel video had seven, and the courier's number came at 78 %.
 
 ## Not decided yet
 

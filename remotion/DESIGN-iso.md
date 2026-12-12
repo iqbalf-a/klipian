@@ -82,3 +82,11 @@ A cable is a **smooth curve**: `cablePath(route)` rounds every corner (a cubic b
 **The world's down axis** (round 5, rule 5.1). In the 2.5D scenes z is up, the wall is the plane y = 0.3 (the plate front, the plug sticks out along +y) and the floor is the plane z = -2.05. Gravity pulls a cable **down the z axis**; the floor is a height in z; the wall and the plug's body are **obstacles** (a cable never passes into them); the cable hangs from the plug toward the floor and lies on it. `simulateCable` takes these as `floorZ`, `wall` and `body(t)`.
 
 **How to check a cable** (round 5): with the plug in the socket, the cable never rises above the plug's top; with the plug pulled out, it follows the plug and falls back to the floor in a soft curve, with no hook and no loop over the plug. Check it on a contact sheet of frames every 3 frames across the pull-out, not on single frames.
+
+## 6. Overlays and the camera over a big place (intip Iso, the parcel video, 2026-12-12)
+
+**An info card sits on its own panel.** A bar, a price card or any number box is drawn on a white panel with a G3 outline, never straight over the scene; an empty bar track is light (G4), never G1. The parcel video's first cost bar was grey on a grey pavement and could not be read. Check: the still at the card's middle, the card's numbers read at a glance.
+
+**A card never covers the moving subject.** When the subject (the courier's motorbike, the truck) rides in the lower half, the card goes to the upper half, under the top text; the card may change place between beats. The price card first sat at y 1150 and hid the motorbike; it moved to y 500. Check: every still over the card's time shows the subject whole.
+
+**A big floor is filmed close and along the hero's move.** A wide floor (a sorting hall, a warehouse) is shown at zoom 0.8 or more, and the camera rides along with the viewer's own thing (keys from its start to its end), instead of a still wide frame the hero crosses and leaves. At zoom 0.5 the sorting floor read as an empty grey floor with holes and the yellow parcel left the frame. Check: the viewer's thing is in frame on every still of the beat.

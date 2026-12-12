@@ -144,7 +144,7 @@ export function makePlan(story: StoryT) {
   const bikeFocus = (bx: number, zoom = 0.62) => f("kota", [bx - 0.6, 0.6, 1.0], zoom);
   const FOCUS = {
     hook: f("toko", centreOf(HERO_TOKO), ZH, HOOK_Y - 960), wide: f("toko", [1.6, 1.4, 0.8], 1.0), bench: f("toko", [1.8, 1.72, 1.0], 2.3),
-    sortWide: f("sortir", [5, 4.4, 0.3], 0.5), sortClose: f("sortir", [5.6, 3.8, 0.3], 1.25),
+    sortWide: f("sortir", [-1.0, MY_ROW, 0.3], 0.85), sortPan: f("sortir", [4.6, 3.8, 0.3], 0.85), sortClose: f("sortir", [5.6, 3.8, 0.3], 1.25),
     gudang: f("kota", [6.5, -2.2, 0.8], 0.55), route: f("kota", [41, 0, 1], 0.125),
     pintu: f("kota", [HOUSES[4] - 0.3, -0.2, 0.7], 1.5), end: f("kota", centreOf(stepParcel(4)), ZH, HOOK_Y - 960),
   } as const;
@@ -154,7 +154,7 @@ export function makePlan(story: StoryT) {
   const keys: Key2[] = [
     k(0, FOCUS.hook), k(m.reveal, FOCUS.hook), k(revealEnd, FOCUS.wide),
     k(m.resi - 0.3, FOCUS.wide), k(m.resi + 0.7, FOCUS.bench), k(m.sortir, FOCUS.bench),
-    k(m.sortir + WHIP, FOCUS.sortWide), k(m.ribu - 0.1, FOCUS.sortWide), k(m.ribu + 1.0, FOCUS.sortClose), k(m.truk, FOCUS.sortClose),
+    k(m.sortir + WHIP, FOCUS.sortWide), k(m.ribu - 0.1, FOCUS.sortPan),   // the camera rides along with the viewer's robot k(m.ribu + 1.0, FOCUS.sortClose), k(m.truk, FOCUS.sortClose),
     k(m.truk + WHIP, truckFocus(truckL(truckA))), k(truckA, truckFocus(truckL(truckA))), k(truckB, truckFocus(truckL(truckB))), k(m.kurir, truckFocus(truckL(truckB))),
     k(m.kurir + WHIP, FOCUS.gudang), k(m.rute - 0.1, FOCUS.gudang), k(m.rute + 1.1, FOCUS.route), k(m.akhir - 0.2, FOCUS.route), k(arrive[0], bikeFocus(stopX[0])),
   ];

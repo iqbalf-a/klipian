@@ -489,12 +489,13 @@ const rp = (v: number) => `Rp${v >= 1000 ? `${Math.floor(v / 1000)}.${String(v %
 const CostBar: React.FC<{ op: number; truck: number; kurir: number }> = ({ op, truck, kurir }) => {
   if (op <= 0.01) return null;
   // under the truck while it drives; high in the frame once the courier rides, so the motorbike below stays seen
-  const y1 = kurir >= 0 ? 500 : 1150, x0 = 110, x1 = 970, h = 84, rows: [string, number, string, number][] = [["TRUK · 800 KM", truck, G3, y1]];
+  const y1 = kurir >= 0 ? 500 : 1240, x0 = 110, x1 = 970, h = 84, rows: [string, number, string, number][] = [["TRUK · 800 KM", truck, G3, y1]];
   if (kurir >= 0) rows.push(["KURIR · BEBERAPA KM", kurir, YELLOW, y1 + 180]);
   const top = y1 - 80, bottom = y1 + (kurir >= 0 ? 180 : 0) + h + 34;
   return (
     <g opacity={op} transform={`translate(0 ${(1 - op) * 30})`}>
       <rect x={x0 - 40} y={top} width={x1 - x0 + 80} height={bottom - top} rx={36} fill={WHITE} stroke={G3} strokeWidth={3} />
+      <text x={x1} y={y1 - 22} fontSize={30} textAnchor="end" fill={G2} letterSpacing={2} style={{ fontFamily: `"${FONT_MONO}", monospace` }}>PERKIRAAN</text>
       {rows.map(([label, v, fill, y0]) => (
         <g key={label}>
           <text x={x0} y={y0 - 22} fontSize={34} fill={BLACK} letterSpacing={3} style={{ fontFamily: `"${FONT_MONO}", monospace` }}>{label}</text>
