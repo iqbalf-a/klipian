@@ -23,7 +23,7 @@ Every `-create` for this channel names the look: `-create blocky 30 "<topic>"`. 
 
 ## Formula (YouTube Studio's suggestion for the first Short, saved by ian 2026-12-12; a trial, not yet this channel's numbers)
 
-3. **Length:** 25 to 35 s, never over 40. Plan 30.
+3. **Length:** 25 to 35 s, never over 40. Plan 30. (ian 2026-12-12, on the fast cut of the trip video: "bagaimana kalau dibuat 100 detik?": the trip video is remade at 100 s, a trial; judge the length with the first 5 videos.)
 4. **0 to 3 s, the hook:** no intro, greeting or logo. Two townsfolk show off cool powers (flying, fire), then a quick cut to the hero, who looks ordinary. The first sentence states the contrast.
 5. **4 to 12 s, the build-up:** a threat appears (villains or a monster charging). The hero takes the serious anime pose: face shadowed, aura on, the music climbing.
 6. **13 to 18 s, the anticlimax:** the power comes out small. The music stops dead (a record-scratch cut).
@@ -48,7 +48,8 @@ Every `-create` for this channel names the look: `-create blocky 30 "<topic>"`. 
 ian: "ada beberapa yang konsepnya seperti profile profile lainnya" (the music, effects and sound assets, the text on screen, the story's shape), and "buat tempo vidionya lebih cepat ... lebih banyak adegan ... bicara cepat, scene juga cepat", after watching blocky-world references. The look's part (pace, text, sound) is now `remotion/DESIGN.md` section 14 h (B147). The channel's part:
 
 10. **The story's shape is Blok Town's own, not Sebatang Cerita's or intip's.** Not the underdog who is laughed at and pays the rival back (Sebatang Cerita's stories), and not "a made-up story, the science is real" with a fact explained in its own beat (intip). A Blok Town story is a fast run of superpower gags that builds on itself: a chain reaction across the town, a list that escalates, one power used in more and more absurd ways. Each line of the voice is a new situation with its own picture. If a true fact is in it, it is said inside the action in one line, never as a lesson, and the description does not say "ilmunya nyata".
-11. **Fast.** About 85 words in 30 s, a new scene about every second (section 14 h). The voice prompt asks for fast, hyped, breathless delivery.
+11. **Lively, not rushed (this channel's pace, not the look's).** The fast cut (about 2.6 words a second, a shot a second, the look's pace in DESIGN.md 14 h) was too fast for ian ("hmm terlalu cepat, bagaimana kalau dibuat 100 detik?", 2026-12-12; "commit aturan itu untuk profile bukan untuk style"). For Blok Town: about 2.3 words a second (100 s is about 215 words), a shot about every 2 s (1 to 3 s), a new situation about every 5 s. In the AI Studio style instructions write `lively and clear, never rushed, a short breath after each gag` in place of `fast`.
+12. **The town has no name on air.** The narration, the on-screen text, the titles and the description say "di kota ini" or "kota ini", never the channel's name "Blok Town" (ian 2026-12-12: "jangan pakai blok town, pakai di kota ini saja").
 
 ## Not decided yet
 
