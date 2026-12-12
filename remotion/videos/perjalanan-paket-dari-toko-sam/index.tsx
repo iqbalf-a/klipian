@@ -484,18 +484,25 @@ const StatusCard: React.FC<{ text: string; op: number; since: number }> = ({ tex
     </g>
   );
 };
-/** The turn: the cost bar. The whole bar is the shipping fee; the yellow share is the last kilometre, counting up to 53 %. */
-const CostBar: React.FC<{ op: number; share: number }> = ({ op, share }) => {
+const rp = (v: number) => `Rp${v >= 1000 ? `${Math.floor(v / 1000)}.${String(v % 1000).padStart(3, "0")}` : v}`;
+/** The turn: the price card, rupiah per parcel. Row 1 the truck (800 km, grey bar), row 2 the courier (a few km, yellow bar); bar lengths are to scale (Rp2.500 = full). */
+const CostBar: React.FC<{ op: number; truck: number; kurir: number }> = ({ op, truck, kurir }) => {
   if (op <= 0.01) return null;
-  const x0 = 110, x1 = 970, y0 = 1260, h = 110, xs = x1 - ((x1 - x0) * share) / 100;
+  // under the truck while it drives; high in the frame once the courier rides, so the motorbike below stays seen
+  const y1 = kurir >= 0 ? 500 : 1150, x0 = 110, x1 = 970, h = 84, rows: [string, number, string, number][] = [["TRUK · 800 KM", truck, G3, y1]];
+  if (kurir >= 0) rows.push(["KURIR · BEBERAPA KM", kurir, YELLOW, y1 + 180]);
+  const top = y1 - 80, bottom = y1 + (kurir >= 0 ? 180 : 0) + h + 34;
   return (
     <g opacity={op} transform={`translate(0 ${(1 - op) * 30})`}>
-      <rect x={x0 - 40} y={y0 - 80} width={x1 - x0 + 80} height={h + 160} rx={36} fill={WHITE} stroke={G3} strokeWidth={3} />
-      <text x={x0} y={y0 - 24} fontSize={34} fill={BLACK} letterSpacing={3} style={{ fontFamily: `"${FONT_MONO}", monospace` }}>BIAYA KIRIM</text>
-      <rect x={x0} y={y0} width={x1 - x0} height={h} rx={22} fill={G3} />
-      <text x={x0 + 30} y={y0 + 72} fontSize={44} fill={BLACK} style={bold}>{share > 0 ? `${100 - share}%` : ""}</text>
-      {share > 0 && <g><rect x={xs} y={y0} width={x1 - xs} height={h} rx={22} fill={YELLOW} /><rect x={xs} y={y0} width={Math.min(22, x1 - xs)} height={h} fill={YELLOW} /><text x={x1 - 30} y={y0 + 76} fontSize={62} textAnchor="end" fill={BLACK} style={bold}>{share}%</text></g>}
-      <text x={x1} y={y0 + h + 52} fontSize={36} textAnchor="end" fill={BLACK} style={bold}>{share > 0 ? "jarak terakhir" : ""}</text>
+      <rect x={x0 - 40} y={top} width={x1 - x0 + 80} height={bottom - top} rx={36} fill={WHITE} stroke={G3} strokeWidth={3} />
+      {rows.map(([label, v, fill, y0]) => (
+        <g key={label}>
+          <text x={x0} y={y0 - 22} fontSize={34} fill={BLACK} letterSpacing={3} style={{ fontFamily: `"${FONT_MONO}", monospace` }}>{label}</text>
+          <rect x={x0} y={y0} width={x1 - x0} height={h} rx={20} fill={G4} />
+          {v > 0 && <rect x={x0} y={y0} width={((x1 - x0) * v) / 2500} height={h} rx={20} fill={fill} />}
+          <text x={x0 + 26} y={y0 + 60} fontSize={50} fill={BLACK} style={bold}>{v > 0 ? `${rp(v)} / paket` : ""}</text>
+        </g>
+      ))}
     </g>
   );
 };
@@ -523,8 +530,8 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = ({ stor
   const st = Pl.statusAt(t);
   const tagAt = (pl: PlaceId, p: P3): P2 => toScreen(cam, stripAt(pl, p));
   const tags: { text: string; at: P2; from: number; to: number }[] = [
-    { text: "Banyak paket", at: tagAt("jalan", [Pl.truckL(t) - 4.6, 6.2, 2.4]), from: m.banyak, to: m.ongkos - 0.1 },
-    { text: "Murah per paket", at: tagAt("jalan", [Pl.truckL(t) - 4.6, 6.2, 2.4]), from: m.ongkos, to: m.kurir - 0.2 },
+    { text: "Ribuan paket", at: tagAt("jalan", [Pl.truckL(t) - 4.6, 6.2, 2.4]), from: m.banyak, to: m.ongkos - 0.1 },
+    { text: "Sewa ± Rp8 juta", at: tagAt("jalan", [Pl.truckL(t) - 4.6, 6.2, 2.4]), from: m.ongkos, to: m.kurir - 0.2 },
     { text: "Resi", at: tagAt("toko", [HERO_TOKO[0] + 0.16, HERO_TOKO[1] + 0.2, HERO_TOKO[2] + PARCEL.h]), from: m.resi, to: m.status - 0.1 },
   ];
   return (
@@ -543,7 +550,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = ({ stor
         {tags.filter((g) => t >= g.from && t < g.to).map((g) => <NumberLabel key={g.text} text={g.text} x={Math.min(760, Math.max(320, g.at[0]))} y={Math.max(560, g.at[1] - 160)} ax={g.at[0]} ay={g.at[1]} fs={44} t={t} start={g.from} end={g.to} />)}
         {t >= m.empat && t < m.ribu - 0.1 && <Pill text="40 robot" x={540} y={1250} fs={64} t={t} start={m.empat} />}
         {st && <StatusCard key={st.text} text={st.text} op={clamp01(Pl.statusOn(t))} since={t - st.from} />}
-        <CostBar op={Pl.barOn(t)} share={Pl.share(t)} />
+        <CostBar op={Pl.barOn(t)} truck={Pl.truckRp(t)} kurir={Pl.kurirRp(t)} />
         {top && <TopText key={top.id} kicker={top.kicker || undefined} headline={top.headline} t={t - top.a} />}
         <HookText op={clamp01(hookOp)} />
         {beat.kind !== "outro" && beat.kind !== "hook" && <CaptionLayer beat={beat} t={bt} />}

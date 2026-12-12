@@ -7,7 +7,7 @@
     "Biaya kirim paketmu paling banyak habis di jarak terpendek",
     "Rp1.500 untuk 800 km, Rp2.500 untuk beberapa km terakhir"
   ],
-  "duration": 60.3,
+  "duration": 46.74,
   "theme": "cream",
   "stage": "strip",
   "captions": true,
@@ -19,7 +19,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 4.9,
+      "dur": 3.68,
       "narration": "Biaya kirim paketmu paling banyak habis di jarak terpendek.",
       "text": "Termahal di jarak terpendek",
       "headline": "Termahal di jarak terpendek",
@@ -27,12 +27,59 @@
         "bg": "brand",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Biaya",
+          "a": 1.08,
+          "b": 1.26
+        },
+        {
+          "w": "kirim",
+          "a": 1.26,
+          "b": 1.44
+        },
+        {
+          "w": "paketmu",
+          "a": 1.44,
+          "b": 1.62
+        },
+        {
+          "w": "paling",
+          "a": 1.62,
+          "b": 1.8
+        },
+        {
+          "w": "banyak",
+          "a": 1.8,
+          "b": 1.98
+        },
+        {
+          "w": "habis",
+          "a": 1.98,
+          "b": 2.42
+        },
+        {
+          "w": "di",
+          "a": 2.42,
+          "b": 2.56
+        },
+        {
+          "w": "jarak",
+          "a": 2.56,
+          "b": 2.84
+        },
+        {
+          "w": "terpendek.",
+          "a": 2.84,
+          "b": 3.32
+        }
+      ]
     },
     {
       "id": "toko",
       "kind": "normal",
-      "dur": 6.3,
+      "dur": 5.32,
       "narration": "Semua mulai di toko. Resi ditempel, dipindai, dan status di aplikasimu berubah.",
       "text": "Resi dipindai, status berubah",
       "headline": "Resi dipindai, status berubah",
@@ -41,12 +88,74 @@
         "items": []
       },
       "sfx": "none",
-      "kicker": "DI TOKO"
+      "kicker": "DI TOKO",
+      "words": [
+        {
+          "w": "Semua",
+          "a": 0.0,
+          "b": 0.54
+        },
+        {
+          "w": "mulai",
+          "a": 0.54,
+          "b": 0.8
+        },
+        {
+          "w": "di",
+          "a": 0.8,
+          "b": 0.9
+        },
+        {
+          "w": "toko.",
+          "a": 0.9,
+          "b": 1.2
+        },
+        {
+          "w": "Resi",
+          "a": 1.52,
+          "b": 1.82
+        },
+        {
+          "w": "ditempel,",
+          "a": 1.82,
+          "b": 2.38
+        },
+        {
+          "w": "dipindai,",
+          "a": 2.58,
+          "b": 3.2
+        },
+        {
+          "w": "dan",
+          "a": 3.36,
+          "b": 3.52
+        },
+        {
+          "w": "status",
+          "a": 3.52,
+          "b": 3.88
+        },
+        {
+          "w": "di",
+          "a": 3.88,
+          "b": 4.02
+        },
+        {
+          "w": "aplikasimu",
+          "a": 4.02,
+          "b": 4.52
+        },
+        {
+          "w": "berubah.",
+          "a": 4.52,
+          "b": 4.96
+        }
+      ]
     },
     {
       "id": "sortir",
       "kind": "normal",
-      "dur": 6.8,
+      "dur": 4.54,
       "narration": "Di pusat sortir, empat puluh robot bisa memilah tiga ribu paket per jam.",
       "text": "3.000 paket per jam",
       "headline": "3.000 paket per jam",
@@ -55,12 +164,79 @@
         "items": []
       },
       "sfx": "none",
-      "kicker": "PUSAT SORTIR"
+      "kicker": "PUSAT SORTIR",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.36
+        },
+        {
+          "w": "pusat",
+          "a": 0.36,
+          "b": 0.6
+        },
+        {
+          "w": "sortir,",
+          "a": 0.6,
+          "b": 1.0
+        },
+        {
+          "w": "empat",
+          "a": 1.34,
+          "b": 1.56
+        },
+        {
+          "w": "puluh",
+          "a": 1.56,
+          "b": 1.74
+        },
+        {
+          "w": "robot",
+          "a": 1.74,
+          "b": 2.0
+        },
+        {
+          "w": "bisa",
+          "a": 2.0,
+          "b": 2.28
+        },
+        {
+          "w": "memilah",
+          "a": 2.28,
+          "b": 2.66
+        },
+        {
+          "w": "tiga",
+          "a": 2.66,
+          "b": 3.1
+        },
+        {
+          "w": "ribu",
+          "a": 3.1,
+          "b": 3.32
+        },
+        {
+          "w": "paket",
+          "a": 3.32,
+          "b": 3.66
+        },
+        {
+          "w": "per",
+          "a": 3.66,
+          "b": 3.84
+        },
+        {
+          "w": "jam.",
+          "a": 3.84,
+          "b": 4.02
+        }
+      ]
     },
     {
       "id": "truk",
       "kind": "normal",
-      "dur": 7.3,
+      "dur": 5.92,
       "narration": "Lalu satu truk bawa ribuan paket dari Jakarta ke Surabaya. Sewanya sekitar delapan juta.",
       "text": "Sewa truk ± Rp8 juta",
       "headline": "Sewa truk ± Rp8 juta",
@@ -69,12 +245,84 @@
         "items": []
       },
       "sfx": "none",
-      "kicker": "JALUR TENGAH"
+      "kicker": "JALUR TENGAH",
+      "words": [
+        {
+          "w": "Lalu",
+          "a": 0.0,
+          "b": 0.5
+        },
+        {
+          "w": "satu",
+          "a": 0.7,
+          "b": 0.92
+        },
+        {
+          "w": "truk",
+          "a": 0.92,
+          "b": 1.14
+        },
+        {
+          "w": "bawa",
+          "a": 1.14,
+          "b": 1.32
+        },
+        {
+          "w": "ribuan",
+          "a": 1.32,
+          "b": 1.58
+        },
+        {
+          "w": "paket",
+          "a": 1.58,
+          "b": 1.96
+        },
+        {
+          "w": "dari",
+          "a": 1.96,
+          "b": 2.18
+        },
+        {
+          "w": "Jakarta",
+          "a": 2.18,
+          "b": 2.76
+        },
+        {
+          "w": "ke",
+          "a": 2.76,
+          "b": 2.96
+        },
+        {
+          "w": "Surabaya.",
+          "a": 2.96,
+          "b": 3.4
+        },
+        {
+          "w": "Sewanya",
+          "a": 3.74,
+          "b": 4.32
+        },
+        {
+          "w": "sekitar",
+          "a": 4.32,
+          "b": 4.9
+        },
+        {
+          "w": "delapan",
+          "a": 4.9,
+          "b": 5.22
+        },
+        {
+          "w": "juta.",
+          "a": 5.22,
+          "b": 5.46
+        }
+      ]
     },
     {
       "id": "murah",
       "kind": "normal",
-      "dur": 7.7,
+      "dur": 6.1,
       "narration": "Dibagi ribuan paket, hampir delapan ratus kilometer cuma sekitar seribu lima ratus rupiah per paket.",
       "text": "± Rp1.500 per paket",
       "headline": "± Rp1.500 per paket",
@@ -83,12 +331,89 @@
         "items": []
       },
       "sfx": "none",
-      "kicker": "800 KM"
+      "kicker": "800 KM",
+      "words": [
+        {
+          "w": "Dibagi",
+          "a": 0.0,
+          "b": 0.56
+        },
+        {
+          "w": "ribuan",
+          "a": 0.56,
+          "b": 0.86
+        },
+        {
+          "w": "paket,",
+          "a": 0.86,
+          "b": 1.44
+        },
+        {
+          "w": "hampir",
+          "a": 1.7,
+          "b": 2.08
+        },
+        {
+          "w": "delapan",
+          "a": 2.08,
+          "b": 2.44
+        },
+        {
+          "w": "ratus",
+          "a": 2.44,
+          "b": 2.68
+        },
+        {
+          "w": "kilometer",
+          "a": 2.68,
+          "b": 3.1
+        },
+        {
+          "w": "cuma",
+          "a": 3.1,
+          "b": 3.46
+        },
+        {
+          "w": "sekitar",
+          "a": 3.46,
+          "b": 3.92
+        },
+        {
+          "w": "seribu",
+          "a": 3.92,
+          "b": 4.38
+        },
+        {
+          "w": "lima",
+          "a": 4.38,
+          "b": 4.62
+        },
+        {
+          "w": "ratus",
+          "a": 4.62,
+          "b": 4.76
+        },
+        {
+          "w": "rupiah",
+          "a": 4.76,
+          "b": 5.06
+        },
+        {
+          "w": "per",
+          "a": 5.06,
+          "b": 5.24
+        },
+        {
+          "w": "paket.",
+          "a": 5.24,
+          "b": 5.66
+        }
+      ]
     },
     {
       "id": "kurir",
       "kind": "normal",
-      "dur": 5.4,
+      "dur": 4.9,
       "narration": "Di gudang kotamu, paket dibagi ke kurir, rutenya menurut lokasi.",
       "text": "Rute menurut lokasi",
       "headline": "Rute menurut lokasi",
@@ -97,12 +422,64 @@
         "items": []
       },
       "sfx": "none",
-      "kicker": "GUDANG TRANSIT"
+      "kicker": "GUDANG TRANSIT",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.36
+        },
+        {
+          "w": "gudang",
+          "a": 0.36,
+          "b": 0.6
+        },
+        {
+          "w": "kotamu,",
+          "a": 0.6,
+          "b": 1.18
+        },
+        {
+          "w": "paket",
+          "a": 1.54,
+          "b": 1.82
+        },
+        {
+          "w": "dibagi",
+          "a": 1.82,
+          "b": 2.12
+        },
+        {
+          "w": "ke",
+          "a": 2.12,
+          "b": 2.24
+        },
+        {
+          "w": "kurir,",
+          "a": 2.24,
+          "b": 2.62
+        },
+        {
+          "w": "rutenya",
+          "a": 2.9,
+          "b": 3.24
+        },
+        {
+          "w": "menurut",
+          "a": 3.24,
+          "b": 3.52
+        },
+        {
+          "w": "lokasi.",
+          "a": 3.52,
+          "b": 3.96
+        }
+      ]
     },
     {
       "id": "akhir",
       "kind": "normal",
-      "dur": 7.3,
+      "dur": 5.8,
       "narration": "Tapi kurir harus berhenti di tiap pintu, cuma satu atau dua paket tiap berhenti.",
       "text": "1-2 paket tiap berhenti",
       "headline": "1-2 paket tiap berhenti",
@@ -111,12 +488,84 @@
         "items": []
       },
       "sfx": "none",
-      "kicker": "KILOMETER TERAKHIR"
+      "kicker": "KILOMETER TERAKHIR",
+      "words": [
+        {
+          "w": "Tapi",
+          "a": 0.0,
+          "b": 0.64
+        },
+        {
+          "w": "kurir",
+          "a": 0.64,
+          "b": 1.28
+        },
+        {
+          "w": "harus",
+          "a": 1.28,
+          "b": 1.68
+        },
+        {
+          "w": "berhenti",
+          "a": 1.68,
+          "b": 2.08
+        },
+        {
+          "w": "di",
+          "a": 2.08,
+          "b": 2.2
+        },
+        {
+          "w": "tiap",
+          "a": 2.2,
+          "b": 2.46
+        },
+        {
+          "w": "pintu,",
+          "a": 2.46,
+          "b": 3.02
+        },
+        {
+          "w": "cuma",
+          "a": 3.2,
+          "b": 3.54
+        },
+        {
+          "w": "satu",
+          "a": 3.54,
+          "b": 3.98
+        },
+        {
+          "w": "atau",
+          "a": 3.98,
+          "b": 4.18
+        },
+        {
+          "w": "dua",
+          "a": 4.18,
+          "b": 4.36
+        },
+        {
+          "w": "paket",
+          "a": 4.36,
+          "b": 4.68
+        },
+        {
+          "w": "tiap",
+          "a": 4.68,
+          "b": 4.8
+        },
+        {
+          "w": "berhenti.",
+          "a": 4.8,
+          "b": 5.12
+        }
+      ]
     },
     {
       "id": "bukti",
       "kind": "result",
-      "dur": 7.3,
+      "dur": 5.36,
       "narration": "Upah kurirnya saja sekitar dua ribu lima ratus rupiah per paket, untuk beberapa kilometer.",
       "text": "± Rp2.500 per paket",
       "headline": "± Rp2.500 per paket",
@@ -125,12 +574,84 @@
         "items": []
       },
       "sfx": "none",
-      "kicker": "BEBERAPA KM"
+      "kicker": "BEBERAPA KM",
+      "words": [
+        {
+          "w": "Upah",
+          "a": 0.0,
+          "b": 0.64
+        },
+        {
+          "w": "kurirnya",
+          "a": 0.64,
+          "b": 0.94
+        },
+        {
+          "w": "saja",
+          "a": 0.94,
+          "b": 1.26
+        },
+        {
+          "w": "sekitar",
+          "a": 1.26,
+          "b": 1.7
+        },
+        {
+          "w": "dua",
+          "a": 1.7,
+          "b": 1.88
+        },
+        {
+          "w": "ribu",
+          "a": 1.88,
+          "b": 2.12
+        },
+        {
+          "w": "lima",
+          "a": 2.12,
+          "b": 2.32
+        },
+        {
+          "w": "ratus",
+          "a": 2.32,
+          "b": 2.44
+        },
+        {
+          "w": "rupiah",
+          "a": 2.44,
+          "b": 2.7
+        },
+        {
+          "w": "per",
+          "a": 2.7,
+          "b": 2.86
+        },
+        {
+          "w": "paket,",
+          "a": 2.86,
+          "b": 3.22
+        },
+        {
+          "w": "untuk",
+          "a": 3.38,
+          "b": 3.86
+        },
+        {
+          "w": "beberapa",
+          "a": 3.86,
+          "b": 4.34
+        },
+        {
+          "w": "kilometer.",
+          "a": 4.34,
+          "b": 4.78
+        }
+      ]
     },
     {
       "id": "pintu",
       "kind": "normal",
-      "dur": 6.3,
+      "dur": 4.42,
       "narration": "Jadi jarak terpendek justru paling mahal, dan baru saja selesai di pintumu.",
       "text": "Terpendek, paling mahal",
       "headline": "Terpendek, paling mahal",
@@ -139,12 +660,74 @@
         "items": []
       },
       "sfx": "none",
-      "kicker": "DI PINTUMU"
+      "kicker": "DI PINTUMU",
+      "words": [
+        {
+          "w": "Jadi",
+          "a": 0.0,
+          "b": 0.52
+        },
+        {
+          "w": "jarak",
+          "a": 0.76,
+          "b": 1.08
+        },
+        {
+          "w": "terpendek",
+          "a": 1.08,
+          "b": 1.52
+        },
+        {
+          "w": "justru",
+          "a": 1.52,
+          "b": 1.92
+        },
+        {
+          "w": "paling",
+          "a": 1.92,
+          "b": 2.1
+        },
+        {
+          "w": "mahal,",
+          "a": 2.1,
+          "b": 2.44
+        },
+        {
+          "w": "dan",
+          "a": 2.62,
+          "b": 3.0
+        },
+        {
+          "w": "baru",
+          "a": 3.0,
+          "b": 3.46
+        },
+        {
+          "w": "saja",
+          "a": 3.46,
+          "b": 3.64
+        },
+        {
+          "w": "selesai",
+          "a": 3.64,
+          "b": 3.96
+        },
+        {
+          "w": "di",
+          "a": 3.96,
+          "b": 4.06
+        },
+        {
+          "w": "pintumu.",
+          "a": 4.06,
+          "b": 4.42
+        }
+      ]
     },
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1.0,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {

@@ -43,9 +43,12 @@ export function sfx(story: StoryT): SfxEvent[] {
   add(m.truk + 0.05, "swish-soft", "the whip to the road", { vol: 0.7 });
   add(m.trukW, "bongo-lo", "truk: it pulls away", { vol: 0.6 });
   add(m.trukW + 0.8, "chain-rattle", "the load rattles", { vol: 0.3 });
-  add(m.banyak, "pop-soft", "the tag: banyak paket", { vol: 0.6 });
-  add(m.ongkos, "pop-soft", "the tag: murah per paket", { vol: 0.6 });
-  add(m.murah, "cash-register", "murah: the cost split over the load", { vol: 0.4 });
+  add(m.banyak, "pop-soft", "the tag: ribuan paket", { vol: 0.6 });
+  add(m.ongkos, "pop-soft", "the tag: sewa Rp8 juta", { vol: 0.6 });
+  // murah: the truck's row of the price card counts to Rp1.500
+  add(m.seribu - 0.3, "swipe", "the price card slides in", { vol: 0.5 });
+  for (let k = 0; k < 4; k++) add(m.seribu - 0.2 + k * 0.22, "mouse-click", "the truck's price counts up", { vol: 0.4 });
+  add(m.rupiahT + 0.2, "coin", "Rp1.500 per paket", { vol: 0.6 });
   // kurir
   add(m.kurir + 0.05, "shutter-roll", "the whip to the city hub", { vol: 0.7 });
   add(m.kota, "tock", "gudang kotamu", { vol: 0.5 });
@@ -59,13 +62,13 @@ export function sfx(story: StoryT): SfxEvent[] {
   add(m.berhenti, "bike-bell", "berhenti: the first stop", { vol: 0.4 });
   P.drops.forEach((d, k) => add(d.t1, k % 2 ? "bongo-hi" : "bongo-lo", `the parcel lands on doorstep ${k + 1}`, { vol: 0.5 }));
   add(turn + 0.02, "thunder-rumble", "the turn: the cost bar", { vol: 1 });
-  for (let k = 0; k < 5; k++) add(m.lima - 0.2 + k * 0.22, "mouse-click", "the share counts up", { vol: 0.45 });
-  add(m.persen + 0.2, "cash-register", "53 %", { vol: 0.8 });
-  add(m.kirim + 0.2, "triangle-ding", "biaya kirim", { vol: 0.5 });
+  for (let k = 0; k < 5; k++) add(m.dua - 0.2 + k * 0.22, "mouse-click", "the courier's price counts up", { vol: 0.45 });
+  add(m.rupiahK + 0.2, "cash-register", "Rp2.500 per paket", { vol: 0.8 });
+  add(m.kirim + 0.2, "triangle-ding", "beberapa kilometer", { vol: 0.5 });
   // pintu
   add(m.pintu + 0.1, "fan-whirr", "the last stretch", { vol: 0.5 });
-  add(P.myDrop.t1, "finger-snap", "sampai: the parcel on the doorstep", { vol: 0.7 });
+  add(P.myDrop.t1, "finger-snap", "jadi: the parcel on the doorstep", { vol: 0.7 });
   add(m.sampai + 0.3, "notify-ding", "paket diterima", { vol: 0.7 });
-  add(m.mahal, "magic-twinkle", "termahalnya: the push into the parcel", { vol: 0.5 });
+  add(m.mahal, "magic-twinkle", "mahal: the push into the parcel", { vol: 0.5 });
   return ev;
 }

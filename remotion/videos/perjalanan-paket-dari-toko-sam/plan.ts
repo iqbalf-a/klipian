@@ -1,6 +1,6 @@
 /* Bagian termahal perjalanan paketmu ada di kilometer terakhir: the timing and the world of this video (pure: no React here). Voice first (B88): every beat,
    move and number lands on the words of the voice (words.json -> story.json). B25: something moves about every second, something new every 3 to 4 seconds.
-   signature-moment: bukti | the last-stretch share of the delivery-cost bar grows to 53 %
+   signature-moment: bukti | the price card: Rp1.500 a parcel for 800 km by truck, then Rp2.500 a parcel for the courier's last few km
    motion-exception: the hook's pull-back, the wide route view and the last push into the parcel are 1.2 to 2.5 s moves across a long distance (re-framings,
    not beat pushes); the truck and the motorbike are followed by camera keys eased exactly like their own moves, so they stay still in the frame */
 import type { StoryT } from "../../src/schema.ts";
@@ -73,15 +73,16 @@ export function makePlan(story: StoryT) {
   const outro = total - story.beats[story.beats.length - 1].dur;
   const m = {
     sting: starts[1] ?? 0,                          // no sting beat: the generated test still reads where the hook ends
-    toko: beat("toko").a, sortir: beat("sortir").a, truk: beat("truk").a, kurir: beat("kurir").a, akhir: beat("akhir").a, bukti: beat("bukti").a, pintu: beat("pintu").a, outro, end: total,
+    toko: beat("toko").a, sortir: beat("sortir").a, truk: beat("truk").a, murahB: beat("murah").a, kurir: beat("kurir").a, akhir: beat("akhir").a, bukti: beat("bukti").a, pintu: beat("pintu").a, outro, end: total,
     hop: wordAt("hook", "paketmu"), reveal: wordAt("hook", "jarak"),
     tokoW: wordAt("toko", "toko"), resi: wordAt("toko", "resi"), tempel: wordAt("toko", "ditempel"), pindai: wordAt("toko", "dipindai"), status: wordAt("toko", "status"), ubah: wordAt("toko", "berubah"),
     pusat: wordAt("sortir", "pusat"), empat: wordAt("sortir", "empat"), robot: wordAt("sortir", "robot"), ribu: wordAt("sortir", "tiga"), tujuan: wordAt("sortir", "jam"),
-    trukW: wordAt("truk", "truk"), banyak: wordAt("truk", "banyak"), ongkos: wordAt("truk", "ongkosnya"), murah: wordAt("truk", "murah"),
+    trukW: wordAt("truk", "truk"), banyak: wordAt("truk", "ribuan"), ongkos: wordAt("truk", "sewanya"), murah: wordAt("truk", "juta"),
+    dibagiM: wordAt("murah", "dibagi"), km800: wordAt("murah", "kilometer"), seribu: wordAt("murah", "seribu"), rupiahT: wordAt("murah", "rupiah"),
     kota: wordAt("kurir", "kotamu"), dibagi: wordAt("kurir", "dibagi"), kurirW: wordAt("kurir", "kurir"), rute: wordAt("kurir", "rutenya"), lokasi: wordAt("kurir", "lokasi"),
     berhenti: wordAt("akhir", "berhenti"), pintuW: wordAt("akhir", "pintu"), satu: wordAt("akhir", "satu"),
-    bar: wordAt("bukti", "makanya"), lima: wordAt("bukti", "lima"), persen: wordAt("bukti", "persen"), kirim: wordAt("bukti", "kirim"),
-    sampai: wordAt("pintu", "sampai"), mahal: wordAt("pintu", "termahalnya"), selesai: wordAt("pintu", "selesai"),
+    bar: wordAt("bukti", "upah"), dua: wordAt("bukti", "dua"), rupiahK: wordAt("bukti", "rupiah"), kirim: wordAt("bukti", "kilometer"),
+    sampai: wordAt("pintu", "jadi"), mahal: wordAt("pintu", "mahal"), selesai: wordAt("pintu", "selesai"),
   };
   const revealEnd = m.reveal + 1.4;
   const fadeA = outro - 0.5;                       // the set fades from here to the last frame, leaving the parcel on the hook's backdrop
@@ -163,7 +164,7 @@ export function makePlan(story: StoryT) {
 
   const tops = [
     { id: "hook", kicker: "", headline: story.beats[idx("hook")].text },
-    ...["toko", "sortir", "truk", "kurir", "akhir", "bukti", "pintu"].map((id) => ({ id, kicker: story.beats[idx(id)].kicker ?? "", headline: story.beats[idx(id)].text })),
+    ...["toko", "sortir", "truk", "murah", "kurir", "akhir", "bukti", "pintu"].map((id) => ({ id, kicker: story.beats[idx(id)].kicker ?? "", headline: story.beats[idx(id)].text })),
   ].map((x) => ({ ...x, ...beat(x.id) }));
   // the status card under the scene: what the viewer's app says at each place (hidden while the cost bar is up)
   const statuses = [
@@ -171,17 +172,18 @@ export function makePlan(story: StoryT) {
     { from: m.kota, text: "Di gudang kotamu" }, { from: m.kurirW, text: "Dibawa kurir" }, { from: m.sampai + 0.3, text: "Paket diterima" },
   ];
   const statusAt = (t: number) => [...statuses].reverse().find((s) => t >= s.from);
-  const statusOn = (t: number) => (t < m.bar - 0.3 ? 1 : 0) * ramp(t, m.status - 0.05, m.status + 0.3) + ramp(t, m.sampai, m.sampai + 0.3) - ramp(t, fadeA - 0.4, fadeA);
-  // the turn: the cost bar; the last-kilometre share counts up to 53 on "lima puluh tiga persen"
-  const barOn = (t: number) => ramp(t, m.bar, m.bar + 0.3) * (1 - ramp(t, m.sampai - 0.4, m.sampai));
-  const share = (t: number) => Math.round(53 * ramp(t, m.lima - 0.2, m.persen + 0.2));
+  // the price card: the truck's row on "seribu lima ratus" (gone for the city), both rows again from "upah", the courier's counting to 2.500
+  const barOn = (t: number) => ramp(t, m.seribu - 0.3, m.seribu) * (1 - ramp(t, m.kurir - 0.6, m.kurir - 0.2)) + ramp(t, m.bar, m.bar + 0.3) * (1 - ramp(t, m.sampai - 0.4, m.sampai));
+  const truckRp = (t: number) => 50 * Math.round(30 * ramp(t, m.seribu - 0.2, m.rupiahT + 0.2));
+  const kurirRp = (t: number) => (t < m.bar ? -1 : 50 * Math.round(50 * ramp(t, m.dua - 0.2, m.rupiahK + 0.2)));
+  const statusOn = (t: number) => (ramp(t, m.status - 0.05, m.status + 0.3) - ramp(t, fadeA - 0.4, fadeA)) * (1 - clamp01(barOn(t)));
 
   return {
     m, total, beat, wordAt, tops, placeOf, revealEnd, fadeA,
     cam: (t: number) => cam2At(keys, t),
     heroLift, labelOut, labelPop, scan,
     myRobotX, sortParcel, otherRobotX, truckL, bikeX, drops, myDrop, crateGrey, cellAt, cityParcel, arrive, stopX,
-    statusAt, statusOn, barOn, share,
+    statusAt, statusOn, barOn, truckRp, kurirRp,
     /** 0 in the plain hook, 1 once the set has come in; back to 0 in the loop-back */
     setW: (t: number) => ramp(t, m.reveal, revealEnd) * (1 - ramp(t, fadeA, total)),
     loopWeight: (t: number) => ramp(t, outro, total),
