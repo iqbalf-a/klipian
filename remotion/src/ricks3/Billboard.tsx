@@ -12,6 +12,8 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { CAST, cardStretch, type Cam } from "./core.ts";
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+/** B162: the people's shadow and blob lie this far above the floor: over any ground slab (a yard, a lane, a paved apron, tops up to 2.5 cm); at 1.2 cm a 1.4 to 2.2 cm slab hid them and they showed through in dashes */
+export const SHADOW_LIFT = 0.03;
 import { drawPerson, type Face, type Person, type Pose } from "./draw.ts";
 
 export const BB = { w: 4, h: 3.95, headY: 1.3, feetY: 3.84 };   // canvas size in head widths, the head centre and the soles measured from the top (1.3 above the head: a chef hat or a top hat is not cut)
@@ -94,8 +96,8 @@ export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Fac
   const corner = (sx: number, sy: number) => {
     const y = pos.y - bottom + sy * wh;
     const wx = pos.x + sx * hw * cosS, wz = pos.z - sx * hw * sinS;
-    const k = (y - floor) / sun.y;   // slide along the sun direction down to the floor (B118: the floor, not the card's origin, which a crouch lowers below it; not clamped, so the soles land on the feet)
-    return [wx - sun.x * k, floor + 0.012, wz - sun.z * k];
+    const k = (y - floor - SHADOW_LIFT) / sun.y;   // slide along the sun direction down to the floor (B118: the floor, not the card's origin, which a crouch lowers below it; not clamped, so the soles land on the feet)
+    return [wx - sun.x * k, floor + SHADOW_LIFT, wz - sun.z * k];
   };
   const P = [corner(-1, 1), corner(1, 1), corner(-1, 0), corner(1, 0)].flat();
   const air = Math.max(0, sole - floor), blobR = W * (0.55 + 0.3 * clamp01((sole - pos.y) / W / 0.6));   // a crouch or a sit spreads the blob
@@ -120,7 +122,7 @@ export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Fac
         <meshBasicMaterial map={res.stex} color="#140a24" transparent opacity={shadow * clamp01(1 - air / 3)} depthWrite={false} side={THREE.DoubleSide} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
       </mesh>
       {air < 0.3 && (
-        <mesh position={[pos.x, floor + 0.014, pos.z]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+        <mesh position={[pos.x, floor + SHADOW_LIFT + 0.002, pos.z]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
           <planeGeometry args={[blobR * 2, blobR * 2]} />
           <meshBasicMaterial map={contactBlob()} color="#140a24" transparent opacity={0.45 * (1 - air / 0.3)} depthWrite={false} polygonOffset polygonOffsetFactor={-3} polygonOffsetUnits={-3} />
         </mesh>

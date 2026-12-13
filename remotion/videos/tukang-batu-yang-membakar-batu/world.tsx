@@ -152,7 +152,7 @@ const Traffic: React.FC<{ t: number }> = ({ t }) => <>{MOVERS.map((m) => { const
 
 // ---------- the ground: the two yards' soil, the lane, the mosque yard, the road ----------------------------------------------------------------------------
 const GROUND_PARTS = (): MadeParts => ({
-  yards: [rbox(6.8, 0.02, 4.4, 0.01).translate(-2.8, 0, -0.9), rbox(5.4, 0.02, 4.0, 0.01).translate(3.1, 0, -0.5)],
+  yards: [rbox(6.8, 0.02, 4.4, 0.01).translate(-2.8, 0, -0.9), rbox(5.2, 0.02, 4.0, 0.01).translate(3.2, 0, -0.5)],   // B162: edge to edge at x 0.6 (they overlapped 20 cm at one height: stripes)
   lane: rbox(16, 0.02, 1.3, 0.01).translate(0, 0.004, -3.75),
   masyard: rbox(7.6, 0.02, 1.5, 0.01).translate(0, 0.012, -4.9),   // B162: 8 mm above the lane it overlaps (at one height the two flickered in stripes)
 });
@@ -313,7 +313,8 @@ export const World: React.FC<{ t: number; night?: boolean }> = ({ t, night }) =>
       {/* the puddles after the night of rain */}
       {wet > 0 && PUDDLES.map(([x, z, r], i) => <Made key={i} id="bata-puddle" parts={PUDDLE_PARTS} mat={{ water: { color: "#6f8f9a", rough: 0.05, clear: 1, opacity: 0.8 } }} pos={[x, 0.004, z]} scale={[r, 1, r * 0.7]} stands={false} blob={false} />)}
       {/* the mosque: its body, the front wall rising, the scaffold, the banner, the lamp */}
-      <Made id="bata-masjid" parts={MAS_PARTS} mat={MAS_MAT} pos={MASJID} />
+      {/* B162: no contact blob: it lay 2 cm under the mosque yard it stands on and showed through in dashes */}
+      <Made id="bata-masjid" parts={MAS_PARTS} mat={MAS_MAT} pos={MASJID} blob={false} />
       {[-1, 1].map((side) => Array.from({ length: courses }, (_, i) => <Made key={`${side}${i}`} id="bata-wallcourse" parts={() => ({ course: rbox(1.62, 0.24, 0.22, 0.01).translate(0, 0.12, 0) })} mat={{ course: { color: RED_C, ph: "brick", rep: [3, 1] } }}
         pos={[side * 1.42, 0.18 + i * 0.25, MAS_FRONT - 0.11]} stands={false} blob={false} />))}
       <Made id="bata-scaffold" parts={SCAF_PARTS} mat={SCAF_MAT} pos={[0, 0.18, MAS_FRONT + 0.28]} />
