@@ -104,3 +104,15 @@ A cable is a **smooth curve**: `cablePath(route)` rounds every corner (a cubic b
 **A follow camera reads its subject every frame.** A camera that rides with a moving thing is the subject's own position each frame (a follow window blended in and out of the keyed camera), never keys every 0.25 s: `cam2At` eases in and out between keys, so dense keys stutter.
 
 **A comment never sits inside a list line.** A `//` comment in the middle of a one-line list of camera keys (or of things) silently drops everything after it on that line: the parcel video lost its close push on the chute that way (a981254 to c21102a). Put the comment on its own line above the list, and check a changed camera on the stills of the beat it moves.
+
+## 8. Cut-open ground, houses and number cards (intip Iso, the PDAM water video, 2026-12-14)
+
+**A house's box holds its roof, so what goes into its wall sits "with" it.** A house drawn with an overhanging roof enters `isoOrder` with the box round the roof, which reaches past the wall; a pipe, a cable or a line that runs into that wall then shares volume with the house and `isoOrder` throws (B127). Each such line lists its house in `with`. A small yard prop (a meter riser, a tap stub) stands at least 0.1 m clear of a fence's box instead: three throws of this kind were found only by the 0.25 s sweep, never by the type check.
+
+**A pipe that rises from a box starts on its lid.** A pipe up a wall from a meter box starts at the box's top (z of the lid plus a hair), not inside it, or the two share volume.
+
+**A number card counts up on the words of the number, not before.** The card may come in on the first word of the sentence (the year), but its count starts on the word that opens the number's phrase ("rata-rata ... tiga puluh tiga koma sembilan persen") and lands on the unit ("persen"); a card that holds "0,0 %" for two seconds reads as a wrong number.
+
+**A card's small line and its icons never share space.** When icons sit on the same row as a mono subline, the subline is at most 30 px (at 40 px the PDAM card's "BOCOR, RATA-RATA" ran under its bucket icons); measure with `textWidthEstimate` against the icons' left edge.
+
+**Ground cut open along the camera's near side.** To show what runs under a street (a pipe, a cable), cut the ground on the plane facing the camera (the +y side) and draw the cut face (soil, the pavement's slab, the pipe lengthwise, its branches up to each house); the pipe's flow is dashes running along it, and a loss is dashes missing past the leak (one in three for 33,9 %), so the number is seen, not only said.
