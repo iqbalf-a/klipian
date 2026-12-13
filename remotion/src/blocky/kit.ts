@@ -1,6 +1,7 @@
 // The blocky look's kit (DESIGN.md section 14): set helpers in studs, the people scale PS, the cast maker and the pose helpers.
 // Worked examples: src/BlockyTown.tsx ("caping") and src/BlockyGorengan.tsx ("gorengan terakhir"). Everything is made in code (B105).
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Avatar15 } from "./r15.ts";
 import { box, canvasTex, hash, lp, m, TONE } from "./lowpoly.ts";
 import type { CharacterDef } from "./types.ts";
@@ -39,11 +40,11 @@ export const gable = (w: number, d: number, h: number) => {
 export const WALLS = ["#ffe08a", "#8fd6c8", "#ff9f80", "#b9e27a", "#ffffff", "#c9b6f2", "#7fc4f5", "#ffc4d6", "#f6b04f", "#a7e0f0"];
 
 /** small hillside house: walls and a pyramid or gable roof */
-export const hut = (g: THREE.Group, p: V3, i: number) => {
+export const hut = (g: THREE.Group, p: V3, i: number, window?: THREE.Material) => {
   const w = 4.5 + hash(i, 1, 2) * 2.5, h = 3.5 + hash(i, 3, 1) * 2, d = 4.5 + hash(2, i, 5) * 2;
   const h0 = new THREE.Group(); h0.position.set(...p); h0.rotation.y = (hash(i, 9, 9) - 0.5) * 0.5; g.add(h0);
   box(h0, [w, h + 3, d], [0, (h - 3) / 2, 0], M(WALLS[(i * 7) % WALLS.length]));
-  box(h0, [1.2, 1.2, 0.2], [-w * 0.2, h - 1.6, d / 2], M("#2c4a63"));
+  box(h0, [1.2, 1.2, 0.2], [-w * 0.2, h - 1.6, d / 2], window ?? M("#2c4a63"));
   const roof = i % 2 ? new THREE.Mesh(gable(w + 0.8, d + 0.8, 2.4), M(["#e8532a", "#b4502e", "#c8402f", "#3a6fa8"][i % 4]))
     : new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.75, 2.8, 4), M(["#e8532a", "#b4502e", "#c8402f"][i % 3]));
   if (!(i % 2)) { roof.rotation.y = Math.PI / 4; roof.position.y = h + 1.4; } else roof.position.y = h;
@@ -107,3 +108,50 @@ export const blend = (a: Record<string, number>, b: Record<string, number>, u: n
 const faceNow = new WeakMap<Avatar15, string>();
 export const face = (a: Avatar15, f: string) => { if (faceNow.get(a) !== f) { a.setExpression(f); faceNow.set(a, f); } };
 export const STAND = { "L.shoulderRoll": 8, "R.shoulderRoll": 8 };
+
+// ---- the town around the set (B164, ian 2026-12-13: "buat agar 1 frame terlihat rame, karena narasinya kota ini. di vidio jejak kaki hanya terlihat
+// rumah beberapa baris saja"): from a low camera only the first row of a flat town shows, so the ground rises in terraces away from the set and the houses
+// stack row on row up to the skyline. The houses are merged into one mesh per material (hundreds of houses, a handful of draw calls).
+export type TownOpts = {
+  /** the set: an [x0, z0, x1, z1] rectangle kept flat (y 0) and free of houses */
+  set: [number, number, number, number];
+  /** more rectangles kept free of houses (the cameras' ground, a field) */
+  clear?: [number, number, number, number][];
+  /** the flat margin round the set before the ground starts to rise (studs) */
+  margin?: number;
+  /** how far the town reaches past the margin, and how steep it rises (studs up per stud out) */
+  reach?: number; rise?: number; spacing?: number; seed?: number;
+  /** the ground's colour, and a material for the windows (pass a lit one at night) */
+  grass?: string; window?: THREE.Material;
+};
+export const townAround = (o: TownOpts) => {
+  const [x0, z0, x1, z1] = o.set, margin = o.margin ?? 6, reach = o.reach ?? 70, rise = o.rise ?? 0.32, sp = o.spacing ?? 7.5, seed = o.seed ?? 1;
+  const out = (x: number, z: number) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1));   // distance outside the set
+  const yAt = (x: number, z: number) => { const d = Math.max(0, out(x, z) - margin); return d * rise + (d > 0 ? Math.min(1, d / 10) * (Math.sin(x * 0.07 + seed) * 2 + Math.cos(z * 0.06) * 1.5) : 0); };
+  const g = new THREE.Group();
+  const W = x1 - x0 + 2 * (margin + reach + 20), D = z1 - z0 + 2 * (margin + reach + 20), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  const ground = new THREE.PlaneGeometry(W, D, Math.round(W / 3), Math.round(D / 3)); ground.rotateX(-Math.PI / 2);
+  const gp = ground.attributes.position; for (let k = 0; k < gp.count; k++) gp.setY(k, yAt(gp.getX(k) + cx, gp.getZ(k) + cz) - 0.08);
+  ground.computeVertexNormals(); const gm = new THREE.Mesh(ground, M(o.grass ?? P.grass[1])); gm.position.set(cx, 0, cz); gm.receiveShadow = true; g.add(gm);
+  const free = (x: number, z: number) => out(x, z) > margin + 1 && !(o.clear ?? []).some(([a, b, c, d]) => x > a - 4 && x < c + 4 && z > b - 4 && z < d + 4);
+  const tmp = new THREE.Group(); let n = 0;
+  for (let z = z0 - margin - reach; z <= z1 + margin + reach; z += sp) for (let x = x0 - margin - reach; x <= x1 + margin + reach; x += sp) {
+    const jx = x + (hash(x, z, seed) - 0.5) * sp * 0.4, jz = z + (hash(z, x, seed + 1) - 0.5) * sp * 0.4;
+    if (!free(jx, jz) || out(jx, jz) > margin + reach) continue;
+    const y = yAt(jx, jz);
+    if (hash(jx, jz, seed + 8) < 0.2) tree(tmp, [jx, y, jz], 1.1 + hash(x, z, 5) * 0.6, n); else hut(tmp, [jx, y, jz], n + seed * 31, o.window);
+    n++;
+  }
+  // merge everything by material so the town costs a few draw calls
+  tmp.updateMatrixWorld(true);
+  const byMat = new Map<THREE.Material, THREE.BufferGeometry[]>();
+  tmp.traverse((ob) => {
+    const me = ob as THREE.Mesh;
+    if (!me.isMesh || Array.isArray(me.material)) return;
+    let geo = me.geometry.clone().applyMatrix4(me.matrixWorld); if (geo.index) geo = geo.toNonIndexed();
+    for (const k of Object.keys(geo.attributes)) if (k !== "position" && k !== "normal") geo.deleteAttribute(k);
+    byMat.set(me.material, [...(byMat.get(me.material) ?? []), geo]);
+  });
+  for (const [mat, list] of byMat) { const mg = mergeGeometries(list); if (!mg) continue; const mesh = new THREE.Mesh(mg, mat); mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh); }
+  return { g, yAt, houses: n };
+};

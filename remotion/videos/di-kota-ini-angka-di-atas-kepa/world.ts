@@ -7,7 +7,7 @@
    houses, rice terraces and a volcano behind (a backdrop new to the channel). Nothing here is from the last 10 videos (B42). */
 import * as THREE from "three";
 import { box, hash, lp, TONE } from "../../src/blocky/lowpoly.ts";
-import { gable, hut, label, M, rod, tree, WALLS, type V3 } from "../../src/blocky/kit.ts";
+import { gable, hut, label, M, rod, townAround, tree, WALLS, type V3 } from "../../src/blocky/kit.ts";
 import { BOARD, CLOCK, POS_RT, PL, SANDAL, STALL, STOP, SW } from "./cast.ts";
 
 const P = TONE;
@@ -149,9 +149,8 @@ export const buildSquare = () => {
   [-34, -22, -10, 22, 34, 46].forEach((z, i) => house(g, [40, SW, z], i));
   house(g, [40, SW, 10], 4, false);
   for (const [x, z, k] of [[-42, -22, 1], [-42, 22, 2], [-24, -48, 3], [24, -48, 4], [-58, -10, 5], [-58, 14, 6], [56, -56, 7]] as [number, number, number][]) hut(g, [x, 0, z], k + 20);
-  // behind the town: more houses, palms, rice terraces stepping up, and a volcano with a wisp of smoke
-  for (let k = 0; k < 30; k++) { const a = (k / 30) * Math.PI * 2, r = 74 + hash(k, 1, 1) * 18, x = Math.cos(a) * r, z = Math.sin(a) * r; if (z > 40 && Math.abs(x) < 34) continue; if (k % 4 === 3) tree(g, [x, 0, z], 1.4, k); else hut(g, [x, 0, z], k + 40); }
-  for (let s = 0; s < 6; s++) box(g, [220 - s * 22, 2.2 + s * 2.2, 14], [0, (2.2 + s * 2.2) / 2, -120 - s * 14], M(s % 2 ? "#58c04a" : "#4aad3e"));
+  // behind the town (B164): the ground rises in terraces with houses row on row up to the hills, the football field kept open; a volcano with a wisp of smoke
+  g.add(townAround({ set: [-62, -62, 62, 50], clear: [[-31, 39, 31, 86]], margin: 4, reach: 72, rise: 0.5, seed: 5 }).g);
   const v = new THREE.Mesh(new THREE.ConeGeometry(120, 110, 9), M("#5d7a52")); v.position.set(-40, 50, -290); g.add(v);
   const cap = new THREE.Mesh(new THREE.CylinderGeometry(18, 34, 22, 9), M("#7c6a5a")); cap.position.set(-40, 94, -290); g.add(cap);
   for (let n = 0; n < 4; n++) lp(g, new THREE.IcosahedronGeometry(9 + n * 2, 0), "#f4f1ea", [-40 + n * 9, 112 + n * 7, -290 - n * 4], 1, false);
