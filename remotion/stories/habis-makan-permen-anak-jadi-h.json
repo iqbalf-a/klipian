@@ -1,0 +1,172 @@
+{
+  "bible": 1,
+  "question": "Apakah makan permen atau gula bikin anak hiperaktif?",
+  "titles": [
+    "Habis Makan Permen Anak Jadi Hiperaktif? Ternyata Bukan Gulanya",
+    "Gula Bikin Anak Hiperaktif Itu Mitos, Ini Kata Penelitian",
+    "Kenapa Anak Heboh di Pesta Ulang Tahun, Padahal Bukan Karena Gula"
+  ],
+  "duration": 38,
+  "look": "2d",
+  "theme": "peach",
+  "stage": "island",
+  "captions": true,
+  "music": {
+    "track": "bed-bounce"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.5,
+      "narration": "Habis makan permen, anak langsung lari-larian. Benar gara-gara gula?",
+      "text": "Permen bikin hiperaktif?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Permen bikin hiperaktif?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Peneliti sudah mengujinya puluhan kali. Anak-anak minum gula atau pemanis, tanpa ada yang tahu mana yang mana.",
+      "text": "Diuji puluhan kali",
+      "kicker": "DIUJI",
+      "headline": "Gula atau tanpa gula?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 4.5,
+      "narration": "Hasilnya sama saja. Gula tidak bikin anak lebih liar.",
+      "text": "MITOS: gula bikin hiperaktif",
+      "kicker": "MITOS",
+      "headline": "Gula tidak bikin liar",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ibu",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Di satu percobaan, ibu-ibu diberi tahu anaknya baru minum gula. Padahal semuanya cuma minum pemanis.",
+      "text": "Katanya minum gula",
+      "kicker": "PERCOBAAN IBU",
+      "headline": "Katanya minum gula",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "nilai",
+      "kind": "normal",
+      "dur": 5.5,
+      "narration": "Tapi ibu-ibu itu menilai anaknya lebih hiperaktif, dan terus mengawasinya.",
+      "text": "Dinilai lebih hiperaktif",
+      "kicker": "HASILNYA",
+      "headline": "Dinilai lebih hiperaktif",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pesta",
+      "kind": "tips",
+      "dur": 6.5,
+      "narration": "Anak di pesta memang lagi senang. Jadi yang bikin heboh itu pestanya, bukan gulanya.",
+      "text": "Pestanya, bukan gulanya",
+      "kicker": "YANG SEBENARNYA",
+      "headline": "Pestanya, bukan gulanya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Penelitian terkontrol dengan plasebo dan tersamar, termasuk meta-analisis 1995 atas 23 percobaan dari 16 makalah, menemukan gula tidak memengaruhi perilaku atau kemampuan berpikir anak.",
+      "beats": [
+        "uji",
+        "hasil"
+      ],
+      "sources": [
+        "https://www.medicalnewstoday.com/articles/medical-myths-does-sugar-make-children-hyperactive"
+      ]
+    },
+    {
+      "text": "Dalam percobaan Hoover dan Milich 1994, ibu dari 35 anak laki-laki usia 5 sampai 7 tahun diberi tahu anaknya menerima banyak gula, padahal semua anak menerima plasebo (aspartam).",
+      "beats": [
+        "ibu"
+      ],
+      "sources": [
+        "https://uknowledge.uky.edu/psychology_facpub/13",
+        "https://www.medicalnewstoday.com/articles/medical-myths-does-sugar-make-children-hyperactive"
+      ]
+    },
+    {
+      "text": "Ibu yang mengira anaknya minum gula menilai anaknya jauh lebih hiperaktif, lebih banyak mendekat, mengawasi, dan mengkritik anaknya.",
+      "beats": [
+        "nilai"
+      ],
+      "sources": [
+        "https://uknowledge.uky.edu/psychology_facpub/13",
+        "https://www.medicalnewstoday.com/articles/medical-myths-does-sugar-make-children-hyperactive"
+      ]
+    },
+    {
+      "text": "Di pesta anak-anak sedang bersenang-senang dan mudah bersemangat, berapa pun permen yang dimakan.",
+      "beats": [
+        "pesta"
+      ],
+      "sources": [
+        "https://www.medicalnewstoday.com/articles/medical-myths-does-sugar-make-children-hyperactive"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Habis makan permen, anak langsung lari-larian? Penelitian dengan plasebo, termasuk meta-analisis 23 percobaan, menemukan gula tidak mengubah perilaku anak. Dalam satu percobaan, ibu-ibu yang diberi tahu anaknya minum gula (padahal cuma pemanis) menilai anaknya lebih hiperaktif. Yang bikin heboh biasanya suasana pestanya. Sumber: Medical News Today; Hoover & Milich (1994), Journal of Abnormal Child Psychology.\n\nKamu dulu juga sering dibilang hiperaktif gara-gara permen?",
+    "hashtags": [
+      "#gula",
+      "#hiperaktif",
+      "#mitos",
+      "#faktaseru",
+      "#shorts"
+    ]
+  },
+  "thumb": "Permen bikin *hiperaktif*?",
+  "needs": []
+}
