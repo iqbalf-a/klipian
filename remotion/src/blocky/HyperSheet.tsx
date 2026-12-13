@@ -9,7 +9,7 @@ import { box } from "./lowpoly.ts";
 import { face, M, person, PS, STAND } from "./kit.ts";
 import { BASE } from "../BlockyBase.tsx";
 import {
-  Aura, AngerMark, Breath, Burst, ColorRing, DustCloud, Gloom, Hearts, ImpactFrame, Question, Rays, ScreenFlash, Shockwave, SpeedLines, Streaks, Sweat, Trail, Twinkle,
+  Aura, AngerMark, Beam, Breath, Burst, ColorRing, CubeDebris, DustCloud, Explosion, Gloom, Hearts, ImpactFrame, Lightning, Question, Rays, ScreenFlash, Shockwave, Slash, SpeedLines, Streaks, Sweat, Trail, Twinkle,
 } from "../ricks3/hyper.tsx";
 
 type P3 = [number, number, number];
@@ -18,6 +18,7 @@ export const EFFECTS: [string, string, number][] = [
   ["DustCloud", "shock", 0.3], ["Trail", "happy", 1.5], ["Shockwave", "shock", 2.25], ["Streaks", "happy", 3.4], ["Burst", "shock", 4.1], ["Twinkle", "smile", 5.15],
   ["SpeedLines", "shock", 6.3], ["ImpactFrame", "angry", 7.0], ["Hearts", "happy", 8.5], ["AngerMark", "angry", 9.4], ["Sweat", "grimace", 10.4], ["Breath", "grimace", 11.4],
   ["Question", "confused", 12.4], ["Gloom", "sad", 13.4], ["Aura", "angry", 14.4], ["Rays", "happy", 15.4], ["ColorRing", "smile", 16.5], ["ScreenFlash", "shock", 17.08],
+  ["Explosion", "shock", 18.27], ["CubeDebris", "shock", 19.33], ["Beam", "angry", 20.6], ["Lightning", "shock", 21.33], ["Slash", "angry", 22.13],
 ];
 export const HYPER_SHEET_SECONDS = EFFECTS.length;
 export const STILLS = EFFECTS.map((e) => e[2]);
@@ -28,10 +29,10 @@ const Stage: React.FC<{ t: number; k: number }> = ({ t, k }) => {
   const w = useMemo(() => { const hero = person(2, "smile", { ...BASE, hair: { style: "two block", color: BASE.hair.color } }); hero.root.scale.setScalar(PS);
     const ground = new THREE.Group(); box(ground, [60, 0.1, 60], [0, -0.05, 0], M("#9fd18a")); return { hero, ground }; }, []);
   face(w.hero, EFFECTS[k][1]); w.hero.setPose(STAND); w.hero.root.rotation.y = 0.35;
-  camera.position.set(2.5, 3.4, 12); camera.lookAt(0.6, 2.6, 0);
+  if (k >= 18) { camera.position.set(3, 4.2, 22); camera.lookAt(2.6, 3.2, -2); } else { camera.position.set(2.5, 3.4, 12); camera.lookAt(0.6, 2.6, 0); }
   return (
     <>
-      <color attach="background" args={[k === 15 || k === 16 ? "#0b1430" : "#bfe3ff"]} />
+      <color attach="background" args={[[15, 16, 20, 21].includes(k) ? "#0b1430" : "#bfe3ff"]} />
       <hemisphereLight args={["#ffffff", "#6a8a5a", 1.6]} /><directionalLight position={[6, 12, 8]} intensity={1.6} />
       <primitive object={w.ground} /><primitive object={w.hero.root} />
       <group scale={2}>
@@ -50,6 +51,11 @@ const Stage: React.FC<{ t: number; k: number }> = ({ t, k }) => {
         <Aura p={[0, 0, 0]} t={t} from={14} to={15} />
         <Rays p={[0, 1.1, -0.5]} t={t} from={15} to={16} />
         <ColorRing p={[0, 0.03, 0]} t={t} at={16} color="#ff3b2f" r={6} />
+        <Explosion p={[2.4, 0, -3]} t={t} at={18} size={1.5} />
+        <CubeDebris p={[1.8, 0.3, -1.5]} t={t} at={19} />
+        <Beam from={[0.7, 1.4, 0.2]} to={[7, 1.6, -2]} t={t} charge={20} fire={20.45} end={21} />
+        <Lightning a={[3.2, 9, -3]} b={[2.2, 0, -1.5]} t={t} from={21} to={22} />
+        <Slash p={[1.3, 1.1, 0.4]} t={t} at={22} r={0.8} angle={-0.6} />
       </group>
     </>
   );

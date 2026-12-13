@@ -19,6 +19,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { painted } from "./core.ts";
 import { twosFrom } from "./hyperMath.ts";
 export { flight, heldTime, shakeCam, twos, twosFrom, type Hold, type Shake } from "./hyperMath.ts";
@@ -45,7 +46,8 @@ const cel = (base: string, shade: string, hi = "#ffffff") => {
   return m;
 };
 const inkMat = () => { let m = MATS.get("ink"); if (!m) { m = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }); MATS.set("ink", m); } return m; };
-const BALL = new THREE.SphereGeometry(1, 22, 16), SHARD = new THREE.TetrahedronGeometry(1, 0), STICK = new THREE.BoxGeometry(1, 1, 1);
+const CAPSULE_LINE = new THREE.CapsuleGeometry(0.5, 1, 4, 10).scale(1, 0.5, 1);   // a stick with round ends, about 1 long at scale 1
+const BALL = new THREE.SphereGeometry(1, 22, 16), SHARD = new THREE.SphereGeometry(1, 14, 10).scale(1, 0.7, 0.85);
 
 /** one cloud: 4 balls clustered on its upper side, cel-shaded, outlined in ink */
 const Cloud: React.FC<{ c: P3; r: number; seed: number; mat: THREE.Material }> = ({ c, r, seed, mat }) => {
@@ -109,24 +111,31 @@ export const Streaks: React.FC<{ path: (t: number) => P3; t: number; from: numbe
     const th = (i / n) * Math.PI * 2 + rnd(seed * 13 + i) * 0.5, rho = r * (0.6 + 0.7 * rnd(seed * 7 + i)), L = len * (0.4 + 0.8 * rnd(seed * 3 + i)) * fade, back = 0.2 + 0.6 * rnd(seed + i * 5);
     const c = p.clone().addScaledVector(a, Math.cos(th) * rho).addScaledVector(b, Math.sin(th) * rho).addScaledVector(v, -(L / 2 + back));
     const w = 0.012 + 0.02 * rnd(i * 17);
-    return <mesh key={i} geometry={STICK} position={c} quaternion={q} scale={[w, L, w]} renderOrder={4}><meshBasicMaterial color={color} toneMapped={false} /></mesh>;
+    return <mesh key={i} geometry={CAPSULE_LINE} position={c} quaternion={q} scale={[w, L, w]} renderOrder={4}><meshBasicMaterial color={color} toneMapped={false} /></mesh>;
   })}</>;
 };
 
 // ---- painted sprites (made in code, B105) ----
 const useSprite = (kind: "star" | "sparks" | "twinkle") => useMemo(() => painted(512, 512, (c) => {
-  const C = 256, poly = (n: number, r0: number, r1: number, jag: number, seed: number) => { c.beginPath(); for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? r0 * (1 + jag * (rnd(seed + i) - 0.5)) : r1 * (1 - jag * rnd(seed + i * 3)); c.lineTo(C + r * Math.cos(a), C + r * Math.sin(a)); } c.closePath(); };
-  c.lineJoin = "miter";
+  // smooth shapes (ian: "jangan lancip atau kotak"): the star's points are rounded (a curve through the midpoints), lines have round joins and caps
+  const C = 256, poly = (n: number, r0: number, r1: number, jag: number, seed: number) => {
+    const pts = Array.from({ length: n * 2 }, (_, i) => { const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? r0 * (1 + jag * (rnd(seed + i) - 0.5)) : r1 * (1 - jag * rnd(seed + i * 3)); return [C + r * Math.cos(a), C + r * Math.sin(a)]; });
+    const mid = (i: number) => { const a = pts[i % pts.length], b = pts[(i + 1) % pts.length]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+    c.beginPath(); c.moveTo(...(mid(0) as [number, number]));
+    for (let i = 1; i <= pts.length; i++) { const q = pts[i % pts.length], m = mid(i); c.quadraticCurveTo(q[0], q[1], m[0], m[1]); }
+    c.closePath();
+  };
+  c.lineJoin = "round"; c.lineCap = "round";
   if (kind === "star") {   // a two-layer comic star: orange in a thick ink line, yellow inside, a white core
     poly(13, 130, 246, 0.35, 1); c.fillStyle = "#ff8a1f"; c.fill(); c.lineWidth = 16; c.strokeStyle = INK; c.stroke();
     poly(13, 92, 178, 0.35, 1); c.fillStyle = "#ffe14d"; c.fill();
     poly(9, 46, 96, 0.3, 4); c.fillStyle = "#ffffff"; c.fill();
   } else if (kind === "sparks") {   // spark rays: long thin wedges with an ink edge, at odd angles
-    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + rnd(i) * 0.3, r0 = 120 + 40 * rnd(i + 2), r1 = 200 + 52 * rnd(i + 5), w = 0.035 + 0.03 * rnd(i + 9);
-      c.beginPath(); c.moveTo(C + r0 * Math.cos(a - w), C + r0 * Math.sin(a - w)); c.lineTo(C + r1 * Math.cos(a), C + r1 * Math.sin(a)); c.lineTo(C + r0 * Math.cos(a + w), C + r0 * Math.sin(a + w)); c.closePath();
-      c.fillStyle = "#ffffff"; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke(); }
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + rnd(i) * 0.3, r0 = 120 + 40 * rnd(i + 2), r1 = 196 + 46 * rnd(i + 5), w = 10 + 8 * rnd(i + 9);
+      const seg = () => { c.beginPath(); c.moveTo(C + r0 * Math.cos(a), C + r0 * Math.sin(a)); c.lineTo(C + r1 * Math.cos(a), C + r1 * Math.sin(a)); };
+      seg(); c.lineWidth = w + 10; c.strokeStyle = INK; c.stroke(); seg(); c.lineWidth = w; c.strokeStyle = "#ffffff"; c.stroke(); }
   } else {   // the twinkle: a four-point flare with long thin rays and a small cross between them
-    const ray = (a: number, L: number, w: number) => { c.beginPath(); c.moveTo(C, C); for (let k = -1; k <= 1; k += 2) c.lineTo(C + w * Math.cos(a + (k * Math.PI) / 2), C + w * Math.sin(a + (k * Math.PI) / 2)); c.lineTo(C + L * Math.cos(a), C + L * Math.sin(a)); c.closePath(); c.fill(); };
+    const ray = (a: number, L: number, w: number) => { for (let k = 0; k < 6; k++) { const f = 1 - k / 6; c.globalAlpha = 0.25 + 0.75 * (k / 6); c.beginPath(); c.moveTo(C, C); c.lineTo(C + L * f * Math.cos(a), C + L * f * Math.sin(a)); c.lineWidth = w * (0.4 + 1.6 * (k / 6)) * 0.6; c.strokeStyle = "#ffffff"; c.stroke(); } c.globalAlpha = 1; };
     c.fillStyle = "#ffffff"; for (let i = 0; i < 4; i++) { ray((i * Math.PI) / 2, 250, 16); ray((i * Math.PI) / 2 + Math.PI / 4, 120, 9); }
     const g = c.createRadialGradient(C, C, 0, C, C, 60); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 512, 512);
   }
@@ -324,3 +333,138 @@ export const ColorRing: React.FC<{ p: P3; t: number; at: number; color?: string;
 };
 export const ScreenFlash: React.FC<{ t: number; at: number; dur?: number; color?: string; peak?: number }> = ({ t, at, dur = 0.35, color = "#ffffff", peak = 0.9 }) =>
   t < at || t >= at + dur ? null : <div style={{ position: "absolute", inset: 0, background: color, opacity: peak * (1 - (t - at) / dur), pointerEvents: "none" }} />;
+
+/* ---- B157: the big anime moments (research: Kanada-style explosions, Yutapon cubes, beam attacks with a white core, hand-drawn lightning, the slash arc).
+   Each is phased, cel-shaded in two or three flat tones with ink where it has a body, and drawn on twos. Smooth, never spiky or boxy (ian: "perhalus semua efek
+   yang dibuat, jangan lancip atau kotak. kalau perlu gunakan mesh"): round balls, rounded cubes, tubes and capsules, soft light, rounded tips. Only on a beat the voice exaggerates (B115).
+     <Explosion p={ground} t={t} at={t0} size={1.5} />          a white flash, a cel fireball bursting up, ink spikes of light, a fire ring, then a smoke column
+                                                                 and cap that break up by shrinking (about 1.8 s)
+     <CubeDebris p={point} t={t} at={t0} n={14} />             cube chunks thrown out spinning, falling, bouncing once, shrinking away (1.6 s)
+     <Beam from={a} to={b} t={t} charge={t0} fire={t1} end={t2} color="#3bd6ff" />
+                                                                 charge: lines sucked in to a growing ball; fire: a white core in a coloured shell, its width
+                                                                 pulsing, rings running along it, a flare at both ends; end: it thins away (0.15 s)
+     <Lightning a={sky} b={ground} t={t} from={t0} to={t1} />   a jagged bolt with branches, redrawn every drawing and missing on some (irregular on/off)
+     <Slash p={centre} t={t} at={t0} r={1.2} angle={-0.5} />   a crescent of light swept in two drawings, then thinning away (0.35 s) */
+const FIRE = cel("#ffb32e", "#e8481f", "#fff6b0"), SMOKE = cel("#7a7688", "#45424f", "#a8a4b6");
+const glowMat = (color: string, opacity: number) => <meshBasicMaterial map={lightTex("glow")} color={color} transparent opacity={opacity} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />;
+export const Explosion: React.FC<{ p: P3; t: number; at: number; size?: number; ring?: string }> = ({ p, t, at, size = 1.5, ring = "#ff8a1f" }) => {
+  const { camera } = useThree();
+  const tt = twosFrom(t, at), e = tt - at;
+  if (e < 0 || e > 1.9) return null;
+  const S = size, fire = e < 0.75 ? (e < 0.12 ? backOut(e / 0.12) : 1 - clamp01((e - 0.4) / 0.35)) : 0;
+  return (
+    <>
+      {e < 0.1 && <mesh position={[p[0], p[1] + S * 0.5, p[2]]} quaternion={camera.quaternion} scale={S * 4 * (1 - e * 4)} renderOrder={8}><planeGeometry args={[1, 1]} />{glowMat("#ffffff", 1)}</mesh>}
+      {e < 0.35 && <group position={[p[0], p[1] + S * 0.5, p[2]]} quaternion={camera.quaternion}>{Array.from({ length: 10 }, (_, k) => { const L = S * (1.6 + 1.4 * rnd(k + 4)) * (0.6 + e * 2.2);
+        return <group key={k} rotation={[0, 0, Math.PI * (k / 10 - 0.5) * 1.2 + 0.2 * rnd(k)]}><mesh position={[0, L / 2, 0]} scale={[S * (0.25 + 0.25 * rnd(k + 8)), L, 1]} renderOrder={7}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={lightTex("ray")} color="#fff2b0" transparent opacity={1 - e / 0.35} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh></group>; })}</group>}
+      {fire > 0 && Array.from({ length: 7 }, (_, k) => { const a = k * 2.4, o = k ? 0.45 : 0, up = 0.35 + 0.5 * rnd(k + 2) + e * 0.6;
+        return <Cloud key={k} c={[p[0] + o * S * Math.cos(a), p[1] + up * S, p[2] + o * S * Math.sin(a)]} r={S * (k ? 0.32 : 0.45) * fire} seed={k} mat={FIRE} />; })}
+      {e < 0.45 && <mesh position={[p[0], p[1] + 0.03, p[2]]} rotation={[-Math.PI / 2, 0, 0]} scale={S * (0.5 + 3.5 * Math.sqrt(e / 0.45))} renderOrder={3}><ringGeometry args={[0.8, 1, 40]} /><meshBasicMaterial color={ring} transparent opacity={1 - e / 0.45} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} /></mesh>}
+      {e > 0.3 && Array.from({ length: 9 }, (_, k) => { const u = (e - 0.3 - k * 0.04) / 1.5, col = k < 5, a = k * 1.9;
+        const c: P3 = col ? [p[0] + 0.1 * S * Math.sin(a), p[1] + S * (0.3 + k * 0.32 + u * 0.4), p[2] + 0.1 * S * Math.cos(a)] : [p[0] + 0.55 * S * Math.cos(a), p[1] + S * (1.75 + u * 0.5), p[2] + 0.55 * S * Math.sin(a)];
+        return <Cloud key={`s${k}`} c={c} r={S * (col ? 0.26 : 0.4) * puffSize(u)} seed={k + 7} mat={SMOKE} />; })}
+    </>
+  );
+};
+export const CubeDebris: React.FC<{ p: P3; t: number; at: number; n?: number; size?: number; speed?: number; colors?: string[] }> = ({ p, t, at, n = 14, size = 0.12, speed = 4.5, colors = ["#9a8a76", "#c9b79c", "#6b5e50"] }) => {
+  const tt = twosFrom(t, at), e = tt - at;
+  if (e < 0 || e > 1.6) return null;
+  return <>{Array.from({ length: n }, (_, k) => {
+    const a = (k / n) * Math.PI * 2 + rnd(k) * 0.8, v = speed * (0.5 + 0.7 * rnd(k + 3)), vy = speed * (0.6 + 0.8 * rnd(k + 5)), vx = v * Math.cos(a) * 0.6, vz = v * Math.sin(a) * 0.6;
+    const land = (2 * vy) / 9.8, tb = Math.min(e, land), y0 = p[1] + vy * tb - 4.9 * tb * tb, after = Math.max(0, e - land), hop = after < land * 0.3 ? vy * 0.3 * after - 4.9 * after * after : 0;
+    const s = size * (0.6 + 0.8 * rnd(k + 7)) * (e < 1.2 ? 1 : 1 - (e - 1.2) / 0.4), d = Math.min(e, land * 1.3);
+    const c = colors[k % colors.length], mat = cel(c, new THREE.Color(c).multiplyScalar(0.6).getStyle(), new THREE.Color(c).lerp(new THREE.Color("#ffffff"), 0.4).getStyle());
+    return <group key={k} position={[p[0] + vx * d, Math.max(s / 2, y0 + Math.max(0, hop)), p[2] + vz * d]} rotation={[e * (6 + 8 * rnd(k)) * (after ? 0.2 : 1), e * 5 * rnd(k + 1), e * 7 * rnd(k + 2) * (after ? 0.2 : 1)]} scale={s}>
+      <mesh geometry={RBOX} material={mat} /><mesh geometry={RBOX} material={inkMat()} scale={1.12} />
+    </group>;
+  })}</>;
+};
+const UPV = new THREE.Vector3(0, 1, 0), RBOX = new RoundedBoxGeometry(1, 1, 1, 4, 0.22), CAPSULE = new THREE.CapsuleGeometry(0.5, 1, 6, 12), TUBE_SEG = 48;
+export const Beam: React.FC<{ from: P3; to: P3; t: number; charge: number; fire: number; end: number; color?: string; width?: number }> = ({ from, to, t, charge, fire, end, color = "#3bd6ff", width = 0.35 }) => {
+  const { camera } = useThree();
+  if (t < charge || t > end + 0.15) return null;
+  const tt = twosFrom(t, charge), A = new THREE.Vector3(...from), B = new THREE.Vector3(...to), dir = B.clone().sub(A), L = dir.length(); dir.normalize();
+  const q = new THREE.Quaternion().setFromUnitVectors(UPV, dir), d = Math.round(tt * 15);
+  if (t < fire) {   // the charge: a ball growing at `from`, lines sucked into it
+    const u = (t - charge) / Math.max(0.01, fire - charge), R = width * (0.4 + 1.2 * u);
+    return (
+      <>
+        <mesh position={from} quaternion={camera.quaternion} scale={R * 6} renderOrder={6}><planeGeometry args={[1, 1]} />{glowMat(color, 0.9)}</mesh>
+        <mesh position={from} scale={R} renderOrder={7}><sphereGeometry args={[1, 18, 12]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>
+        {Array.from({ length: 14 }, (_, k) => { const ph = (tt * 2.2 + rnd(k + d * 0.01)) % 1, dist = width * 8 * (1 - ph) + R, a = rnd(k) * Math.PI * 2, b = (rnd(k + 9) - 0.5) * Math.PI;
+          const v = new THREE.Vector3(Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)), len = width * (1.5 + 2 * (1 - ph));
+          return <mesh key={k} geometry={CAPSULE} position={A.clone().addScaledVector(v, dist + len / 2).toArray() as P3} quaternion={new THREE.Quaternion().setFromUnitVectors(UPV, v)} scale={[0.05, len / 2, 0.05]} renderOrder={6}><meshBasicMaterial color={color} transparent opacity={0.9} toneMapped={false} /></mesh>; })}
+      </>
+    );
+  }
+  const grow = clamp01((t - fire) / 0.12), fade = t > end ? 1 - (t - end) / 0.15 : 1, w = width * fade * (0.85 + 0.15 * Math.sin(d * 2.1) + 0.1 * rnd(d)), Lg = L * grow;
+  const mid = A.clone().addScaledVector(dir, Lg / 2).toArray() as P3;
+  return (
+    <>
+      <mesh position={mid} quaternion={q} scale={[w * 1.9, Lg, w * 1.9]} renderOrder={4}><cylinderGeometry args={[1, 1, 1, 20, 1, true]} /><meshBasicMaterial color={color} transparent opacity={0.25} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+      <mesh position={mid} quaternion={q} scale={[w, Lg, w]} renderOrder={5}><cylinderGeometry args={[1, 1, 1, 20, 1, true]} /><meshBasicMaterial color={color} transparent opacity={0.85} depthWrite={false} toneMapped={false} /></mesh>
+      <mesh position={mid} quaternion={q} scale={[w * 0.5, Lg, w * 0.5]} renderOrder={6}><cylinderGeometry args={[1, 1, 1, 16]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>
+      {[[1.9, color, 0.25], [1, color, 0.85], [0.5, "#ffffff", 1]].map(([k, c, o], i) => <mesh key={`tip${i}`} position={A.clone().addScaledVector(dir, Lg).toArray() as P3} scale={w * (k as number)} renderOrder={5 + i}><sphereGeometry args={[1, 20, 14]} /><meshBasicMaterial color={c as string} transparent opacity={o as number} depthWrite={false} toneMapped={false} /></mesh>)}
+      {[[1.9, color, 0.25], [1, color, 0.85], [0.5, "#ffffff", 1]].map(([k, c, o], i) => <mesh key={`root${i}`} position={from} scale={w * (k as number)} renderOrder={5 + i}><sphereGeometry args={[1, 20, 14]} /><meshBasicMaterial color={c as string} transparent opacity={o as number} depthWrite={false} toneMapped={false} /></mesh>)}
+      {Array.from({ length: 4 }, (_, k) => { const u = ((t - fire) * 3 + k / 4) % 1; if (u * L > Lg) return null;
+        return <mesh key={k} position={A.clone().addScaledVector(dir, u * L).toArray() as P3} quaternion={q} scale={w * (1.6 + 0.6 * u)} renderOrder={6}><torusGeometry args={[1, 0.08, 10, 32]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.8 * (1 - u)} toneMapped={false} /></mesh>; })}
+      {[A, A.clone().addScaledVector(dir, Lg)].map((P, k) => <mesh key={`f${k}`} position={P.toArray() as P3} quaternion={camera.quaternion} scale={w * (k ? 9 : 6) * (0.9 + 0.2 * rnd(d + k))} renderOrder={7}><planeGeometry args={[1, 1]} />{glowMat(k ? "#ffffff" : color, 0.95)}</mesh>)}
+    </>
+  );
+};
+/** a jagged path from a to b by midpoint displacement, seeded */
+const jag = (a: THREE.Vector3, b: THREE.Vector3, seed: number, depth: number, amp: number): THREE.Vector3[] => {
+  if (depth === 0) return [a, b];
+  const m = a.clone().lerp(b, 0.5), off = new THREE.Vector3(rnd(seed) - 0.5, (rnd(seed + 1) - 0.5) * 0.4, rnd(seed + 2) - 0.5).multiplyScalar(a.distanceTo(b) * amp);
+  m.add(off);
+  return [...jag(a, m, seed * 3 + 1, depth - 1, amp).slice(0, -1), ...jag(m, b, seed * 3 + 2, depth - 1, amp)];
+};
+export const Lightning: React.FC<{ a: P3; b: P3; t: number; from: number; to: number; color?: string; w?: number; branches?: number }> = ({ a, b, t, from, to, color = "#9fdcff", w = 0.05, branches = 3 }) => {
+  const { camera } = useThree();
+  if (t < from || t >= to) return null;
+  const d = Math.round(twosFrom(t, from) * 15);
+  if (d > 0 && rnd(d * 7 + 3) < 0.3) return null;   // irregular on/off: some drawings have no bolt
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), main = jag(A, B, d * 13 + 5, 5, 0.32);
+  const bolts = [main, ...Array.from({ length: branches }, (_, k) => { const s = main[2 + Math.floor(rnd(d + k * 5) * (main.length - 6))], dir = B.clone().sub(A).normalize().add(new THREE.Vector3(rnd(k + d) - 0.5, -0.2, rnd(k + d + 1) - 0.5)).normalize();
+    return jag(s, s.clone().addScaledVector(dir, A.distanceTo(B) * (0.2 + 0.2 * rnd(k + d * 3))), d * 17 + k, 3, 0.35); })];
+  return (
+    <>
+      {bolts.map((pts, bi) => { const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.15), ww = w * (bi ? 0.55 : 1);
+        return <group key={bi}>
+          <mesh renderOrder={5}><tubeGeometry args={[curve, TUBE_SEG, ww * 2.6, 10, false]} /><meshBasicMaterial color={color} transparent opacity={0.35} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+          <mesh renderOrder={6}><tubeGeometry args={[curve, TUBE_SEG, ww * 0.6, 8, false]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>
+        </group>; })}
+      <mesh position={b} quaternion={camera.quaternion} scale={1.6} renderOrder={7}><planeGeometry args={[1, 1]} />{glowMat(color, 0.9)}</mesh>
+    </>
+  );
+};
+/** a crescent of light with rounded tips: outer arc radius 1 swept over `sweep` (shown up to the share `upTo`), its thickness swelling from `tip` at the ends to
+    `th` in the middle, each end closed by a half circle */
+const crescent = (th: number, sweep: number, upTo: number, tip = 0.05) => {
+  const N = 36, m = Math.max(2, Math.round(N * upTo)), a0 = Math.PI / 2 + sweep / 2, ang = (i: number) => a0 - sweep * (i / N), wid = (i: number) => tip + (th - tip) * Math.sin(Math.PI * (i / N));
+  const sh = new THREE.Shape(), P = (r: number, a: number) => [r * Math.cos(a), r * Math.sin(a)] as const;
+  sh.moveTo(...P(1, ang(0)));
+  for (let i = 1; i <= m; i++) sh.lineTo(...P(1, ang(i)));
+  const ae = ang(m), we = wid(m), ce = P(1 - we / 2, ae);
+  sh.absarc(ce[0], ce[1], we / 2, ae, ae + Math.PI, true);
+  for (let i = m; i >= 0; i--) sh.lineTo(...P(1 - wid(i), ang(i)));
+  const as = ang(0), ws = wid(0), cs = P(1 - ws / 2, as);
+  sh.absarc(cs[0], cs[1], ws / 2, as + Math.PI, as, true);
+  return new THREE.ShapeGeometry(sh, 6);
+};
+export const Slash: React.FC<{ p: P3; t: number; at: number; r?: number; angle?: number; color?: string; dur?: number }> = ({ p, t, at, r = 1.2, angle = -0.5, color = "#7fd4ff", dur = 0.35 }) => {
+  const { camera } = useThree();
+  const tt = twosFrom(t, at), e = tt - at;
+  const sweep = Math.min(1, e / 0.1), thin = e < 0.1 ? 1 : 1 - (e - 0.1) / (dur - 0.1);
+  const g = useMemo(() => ({ halo: crescent(0.46 * Math.max(0.08, thin), Math.PI * 1.1, sweep, 0.12), outer: crescent(0.34 * Math.max(0.08, thin), Math.PI * 1.1, sweep, 0.08), core: crescent(0.18 * Math.max(0.08, thin), Math.PI * 1.1, sweep, 0.05) }), [sweep, thin]);
+  if (e < 0 || e >= dur) return null;
+  return (
+    <group position={p} quaternion={camera.quaternion}>
+      <group rotation={[0, 0, angle]} scale={r * (1 + 0.15 * e)}>
+        <mesh geometry={g.halo} position={[0, 0, -0.01]} scale={1.04} renderOrder={5}><meshBasicMaterial color={color} side={THREE.DoubleSide} transparent opacity={0.3} blending={THREE.AdditiveBlending} depthTest={false} depthWrite={false} toneMapped={false} /></mesh>
+        <mesh geometry={g.outer} renderOrder={6}><meshBasicMaterial color={color} side={THREE.DoubleSide} transparent opacity={0.9} depthTest={false} depthWrite={false} toneMapped={false} /></mesh>
+        <mesh geometry={g.core} position={[0, 0, 0.01]} scale={0.97} renderOrder={7}><meshBasicMaterial color="#ffffff" side={THREE.DoubleSide} transparent depthTest={false} depthWrite={false} toneMapped={false} /></mesh>
+      </group>
+    </group>
+  );
+};
