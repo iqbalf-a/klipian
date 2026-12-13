@@ -154,7 +154,7 @@ export function makePlan(story: StoryT) {
   const keys: Key2[] = [
     k(0, FOCUS.hook), k(m.reveal, FOCUS.hook), k(revealEnd, FOCUS.wide),
     k(m.resi - 0.3, FOCUS.wide), k(m.resi + 0.7, FOCUS.bench), k(m.sortir, FOCUS.bench),
-    k(m.sortir + WHIP, FOCUS.sortWide), k(m.ribu - 0.1, FOCUS.sortPan),   // the camera rides along with the viewer's robot k(m.ribu + 1.0, FOCUS.sortClose), k(m.truk, FOCUS.sortClose),
+    k(m.sortir + WHIP, FOCUS.sortWide), k(m.ribu - 0.1, FOCUS.sortPan), k(m.ribu + 1.0, FOCUS.sortClose), k(m.truk, FOCUS.sortClose),   // the camera rides along with the viewer's robot, then closes on the chute
     k(m.truk + WHIP, truckFocus(truckL(truckA))), k(truckA, truckFocus(truckL(truckA))), k(truckB, truckFocus(truckL(truckB))), k(m.kurir, truckFocus(truckL(truckB))),
     k(m.kurir + WHIP, FOCUS.gudang), k(m.rute - 0.1, FOCUS.gudang), k(m.rute + 1.1, FOCUS.route), k(m.akhir - 0.2, FOCUS.route), k(arrive[0], bikeFocus(stopX[0])),
   ];
