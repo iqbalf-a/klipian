@@ -140,7 +140,7 @@ class RoundTrip(unittest.TestCase):
                 finally:
                     motion_import._style_check = real
             finally:
-                shutil.rmtree(motion.videos_root() / new, ignore_errors=True)
+                motion_import._remove(motion.videos_root() / new)       # retries, and fails loudly: a half-removed folder (no story.json) breaks the bundle of every video
 
     def test_import_for_project(self):
         ok, why = motion._node.ready()
@@ -199,7 +199,7 @@ class RoundTrip(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         with zipfile.ZipFile(motion_skill.build_gemini(tmp / "g.zip")) as z:
             names = z.namelist()
-            self.assertEqual(sorted(names), ["SKILL.md", "knowledge-2d.md", "knowledge-iso.md", "knowledge-ricks.md", "knowledge-text.md", "timewav.py", "voicelib.py"])   # only .md/.txt, every look
+            self.assertEqual(sorted(names), ["SKILL.md", "knowledge-2d.md", "knowledge-blocky.md", "knowledge-iso.md", "knowledge-ricks.md", "knowledge-text.md", "timewav.py", "voicelib.py"])   # only .md/.txt, every look
             self.assertIn("=== FILE: pack/HOW-TO.md ===", z.read("knowledge-2d.md").decode("utf-8"))
         reply = "intro\n=== FILE: abc/story.json ===\n```json\n{\"a\": 1}\n```\n**=== FILE: abc/index.tsx ===**\n```tsx\nconst x = 1;\n```\nNot checked: render"
         with zipfile.ZipFile(motion_skill.unbundle(reply, tmp / "abc.zip")) as z:
@@ -260,10 +260,10 @@ class RoundTrip(unittest.TestCase):
         for look in motion_pack.EXAMPLES:                                 # the small pack: no src code, the example of the look, far smaller
             with zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "l.zip", look, lite=True)) as z:
                 names = z.namelist()
-                self.assertTrue(sum(i.file_size for i in z.infolist()) < (sizes[look] if look == "ricks" else sizes[look] // 2), look)   # ricks: the small pack still carries the ricks3 kit to read (2026-12-01)
+                self.assertTrue(sum(i.file_size for i in z.infolist()) < (sizes[look] if look in ("ricks", "blocky") else sizes[look] // 2), look)   # ricks, blocky: the small pack still carries the kit to read (2026-12-01, B163)
             for need in ("HOW-TO.md", "DESIGN-lite.md", "design-api.md"):
                 self.assertIn(need, names)
-            self.assertFalse([n for n in names if n.startswith("src/") and not (look == "ricks" and n.startswith("src/") )])          # no code: the brief carries the catalogue (look ricks: src/ricks3 and what it imports, to read)
+            self.assertFalse([n for n in names if n.startswith("src/") and not (look in ("ricks", "blocky") and n.startswith("src/") )])          # no code: the brief carries the catalogue (looks ricks, blocky: their kit and what it imports, to read; B163)
             if look == "ricks":
                 self.assertTrue([n for n in names if n.startswith("src/ricks3/")] and "examples/ricks/penjual-berondong-yang-memangg/cast.ts" in names)
             self.assertFalse([n for n in names if n.startswith("profiles/")])                         # B138: no channel rules in a pack

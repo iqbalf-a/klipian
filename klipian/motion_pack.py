@@ -16,7 +16,8 @@ REMOTION = paths.ROOT / "remotion"
 # 2d: the first has several places (B75), the second is an older one-place video kept for its drawing style only.
 # iso: the first has four places, a real-size fridge, a thick door (IsoTurned) and an opened cabin (IsoCavity) (B106); the second is an older one-place video kept for its drawing style only.
 EXAMPLES = {"iso": ("apa-yang-terjadi-di-dalam-kulk", "kenapa-ac-meneteskan-air"), "2d": ("minum-air-es-habis-makan-bikin", "kenapa-kaget-kayak-jatuh-pas-m"),
-            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("penjual-berondong-yang-memangg", "tukang-cor-yang-menyiram-lanta")}
+            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("penjual-berondong-yang-memangg", "tukang-cor-yang-menyiram-lanta"),
+            "blocky": ("di-kota-ini-semua-orang-mening", "di-kota-ini-angka-di-atas-kepa")}    # blocky (B146 to B148, B163): the newest two, both made after B147's pace, text and own sound
 SKIP_FILES = {"TREATMENT.md"}                          # the treatment text of a video is not part of the example
 TEXT = {".ts", ".tsx", ".json", ".mjs", ".md", ".txt"}
 ALWAYS = ("schema.ts", "catalog.ts")                  # the story schema and the lists of what exists: every video is written against them
@@ -52,6 +53,7 @@ Then say: look, slug, and which DESIGN.md rules you could not check without a re
 RICKS_RULES = "".join(f"- Look ricks: {t}\n" for t in motion_brief.RICKS_TEXTS)       # one source (motion_brief.py): the brief, this pack and the skill say the same
 SRC_NOTE = "The code of `src/` is NOT in this pack. Do not invent a component or a prop the example does not use; klipian checks the video when it is imported."
 SRC_NOTE_RICKS = "`src/ricks3/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names the kit exports (`Person`, `makeCast`, `Beat`, `RicksScene`, `Captions`, `Shot`, `V`, `RBox`, `PBRMat`, `PHGround`, `Lathe`, `Tube`, `Bevel`, `Extrude`, `Blob`, ...), copy how `examples/ricks/penjual-berondong-yang-memangg/` uses them (and `examples/ricks/tukang-cor-yang-menyiram-lanta/world.tsx` for the B105, B112 set made in code), never edit `src/`; klipian checks the video when it is imported."
+SRC_NOTE_BLOCKY = "`src/blocky/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/blocky/di-kota-ini-semua-orang-mening/` uses them (index.tsx, cast.ts, world.ts, sfx.ts), never edit `src/`; klipian checks the video when it is imported."
 LITE_HOWTO = HOWTO.split("## What is in this pack")[0] + """## What is in this pack (the SMALL pack: made to cost few tokens)
 - `DESIGN-lite.md`: the rules you must follow (the spec table, layout, text, the quality bar, the hand-back checklist). Read all of it, nothing else is needed.
 - `examples/{looks}/`: the approved video(s) of the look. **Read the first one whole (index.tsx, plan.ts, sfx.ts, set.json or cast.ts and world.tsx, story.json) and copy its structure, its imports and its style: it is the main reference.** Where there is a second one, read it for how it differs (another set, another hero, another way to time the parts). Never reuse their set, hero, people or props.
@@ -134,6 +136,9 @@ def _lite_design(look: str | None = None) -> str:
         extra += [""] + (REMOTION / "DESIGN-ricks.md").read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")[1:]
     if look == "2d":
         extra += [""] + [ln for ln in t if ln.startswith("**B75.")]                  # several places, not one still set (ian, 2026-11-29)
+    if look == "blocky":                                                                     # the blocky look is DESIGN.md section 14 (B146)
+        s14 = next(i for i, ln in enumerate(t) if ln.startswith("## 14."))
+        extra += [""] + t[s14:next((i for i, ln in enumerate(t) if i > s14 and ln.startswith("## ")), len(t))]
     if look == "iso":
         extra += [""] + [ln for ln in t if ln.startswith("**B106 ")]                 # iso: places, real proportions, thick doors, cavities (ian, 2026-12-04)
     note = ["", "(The full DESIGN.md is not in the small pack. The rules are summarised in the table above and in the brief.)", ""]
@@ -222,7 +227,7 @@ def _build_lite(out: Path, look: str | None) -> Path:
     """The small pack (a free account has few tokens): the rules summary, the API names, catalog.ts, the template and the example of ONE look. No src/ code."""
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
     with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("HOW-TO.md", _howto(LITE_HOWTO.format(looks="/".join(looks), design_iso="", ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE, **_flow(look))))
+        z.writestr("HOW-TO.md", _howto(LITE_HOWTO.format(looks="/".join(looks), design_iso="", ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE_BLOCKY if "blocky" in looks else SRC_NOTE, **_flow(look))))
         for name, data in _kit_files():
             z.writestr(name, data)
         z.writestr("DESIGN-lite.md", _lite_design(look))
@@ -231,9 +236,9 @@ def _build_lite(out: Path, look: str | None) -> Path:
         z.write(REMOTION / "src" / "design" / "index.ts", "design-api.md")
         z.write(REMOTION / "src" / "tokens.ts", "tokens.ts")
         z.write(Path(__file__).with_name("pack_check.py"), "check.py")
-        if "ricks" in looks:                                                                       # the kit to read (not edit): ricks3 and what it imports
-            starts = [(REMOTION / "videos" / s / "index.tsx").resolve() for s in EXAMPLES["ricks"]]
-            for f in sorted(src_closure(starts) | set((REMOTION / "src" / "ricks3").glob("*.ts*"))):
+        for k in [k for k in ("ricks", "blocky") if k in looks]:                                  # the kit to read (not edit): ricks3 or blocky and what it imports
+            starts = [(REMOTION / "videos" / s / f).resolve() for s in EXAMPLES[k] for f in ("index.tsx", "cast.ts", "world.ts", "world.tsx", "sfx.ts") if (REMOTION / "videos" / s / f).exists()]
+            for f in sorted(src_closure(starts) | set((REMOTION / "src" / ("ricks3" if k == "ricks" else "blocky")).glob("*.ts*"))):
                 z.write(f, f.relative_to(REMOTION).as_posix())
         z.writestr("sfx-names.md", _sfx_names())
         z.writestr("recent-used.md", _recent_used())

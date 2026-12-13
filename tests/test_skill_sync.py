@@ -74,8 +74,12 @@ class SkillSync(unittest.TestCase):
         # B146: `-create blocky` is a look of its own: the contract, the brief CLI, the Motion project, the story schema and the page all know it
         for text in (self.repo, self.claude["klipian-create/SKILL.md"]):
             self.assertIn("/ `blocky` | force the look.", text)
-            self.assertIn("blocky hanya di repo klipian", text)                 # the zips carry no blocky example
+            self.assertNotIn("blocky hanya di repo klipian", text)              # B163: the zips carry blocky like every look
         self.assertIn("blocky", motion_brief.LOOKS)
+        for look in motion_brief.LOOKS:                                          # B163: every look of the repo is in every zip
+            self.assertIn(f"klipian-create/references/{look}/brief.md", self.claude_zip.namelist(), look)
+            self.assertIn(f"klipian-create-instant/references/{look}/brief.md", self.instant_zip.namelist(), look)
+            self.assertIn(f"knowledge-{look}.md", self.gemini_zip.namelist(), look)
         self.assertEqual(motion_brief.LOOK_TOKEN["blocky"], "blocky")
         self.assertIn("blocky", motion.LOOK_CHOICES)
         self.assertIn('"ricks", "blocky"]', (REPO / "remotion" / "src" / "schema.ts").read_text(encoding="utf-8"))

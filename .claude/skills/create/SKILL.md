@@ -10,7 +10,7 @@ The message is `-create [2.5d|iso|2d|teks|ricks|blocky] [30|40|45|60|100|<15-180
 <!-- contract:options -->
 | Token | Meaning |
 |---|---|
-| `iso` (or `2.5d`) / `2d` / `teks` (or `text`) / `ricks` / `blocky` | force the look. Missing: 2d, whatever the channel (B138); you never choose iso, text, `ricks` or `blocky` yourself (B46, B146). `blocky` is built only in the klipian repository (its kit and examples are there, B146): anywhere else answer only "blocky hanya di repo klipian" |
+| `iso` (or `2.5d`) / `2d` / `teks` (or `text`) / `ricks` / `blocky` | force the look. Missing: 2d, whatever the channel (B138); you never choose iso, text, `ricks` or `blocky` yourself (B46, B146) |
 | a number: `30` `40` `45` `60` `100`, or any whole number 15 to 180 | the duration in seconds, a plan the voice may miss by a few seconds (missing: 40; look `ricks`: 60 and never under 45; B50, B74) |
 | `noloop` | no loop-back ending (missing: loop) |
 | `sting="<the words>"` | add a voice-only sting right after the hook that says exactly those words (e.g. `sting="Cek yuk!"`; missing: NO sting, in every look, B132; `nointip` is still accepted and changes nothing). Without the token there is no sting beat and no sting words appear anywhere: not in the narration, the text or the title. Look `ricks` never has it (B46 l) |

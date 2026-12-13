@@ -28,11 +28,11 @@ GEM_LOOKS = list(LOOKS)                                                 # every 
 GEM_TEXT = {".md", ".ts", ".tsx", ".json", ".txt"}                      # check.py is left out: Gemini cannot run it (the kit .py files are added by name)
 FILE_MARK = "=== FILE: "
 
-DESCRIPTION = ('Make one klipian short vertical explainer video (looks iso, 2d, text, ricks), voice first: the story and the narration text, then the wav '
+DESCRIPTION = ('Make one klipian short vertical explainer video (looks iso, 2d, text, ricks, blocky), voice first: the story and the narration text, then the wav '
                'the person attaches, then the video folder. Use when the person writes `-create` (for example `-create ricks 60 "topic"`) or asks for a klipian video.')
 
 
-INSTANT_DESCRIPTION = ('Make one klipian short vertical explainer video and render the finished MP4 yourself (looks iso, 2d, text, ricks), voice first: '
+INSTANT_DESCRIPTION = ('Make one klipian short vertical explainer video and render the finished MP4 yourself (looks iso, 2d, text, ricks, blocky), voice first: '
                        'the story and the narration text, then the wav the person attaches, then the video rendered to it. Use when the person writes `-create` '
                        '(for example `-create 2d 40 "topic"`) or asks for a klipian video or MP4.')
 
