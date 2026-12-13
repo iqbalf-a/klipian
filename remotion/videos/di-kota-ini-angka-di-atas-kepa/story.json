@@ -1,20 +1,20 @@
 {
   "bible": 1,
   "look": "blocky",
-  "question": "Di kota ini angka di atas kepala menentukan kejujuran, tapi punyaku terus berputar",
+  "question": "Di kota ini angka di atas kepala nunjukin seberapa jujur kamu, dan punyaku muter terus",
   "titles": [
-    "Di Kota Ini Angka Di Atas Kepala Menentukan Kejujuran Tapi Punyaku Terus Berputar",
-    "Angka Kejujuranku Muter Terus, Satu Kota Jadi Kacau",
+    "Di Kota Ini, Angka di Atas Kepala Nunjukin Seberapa Jujur Kamu",
+    "Angkaku Muter Terus, Satu Kota Jadi Ketuker",
     "Kambing Jadi Bendahara RT Gara-Gara Angka di Kepalaku"
   ],
-  "duration": 111.0,
+  "duration": 141.66,
   "thumb": "Angka kejujuranku *muter*",
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 8.18,
-      "narration": "Di kota ini, angka di atas kepala menunjukkan seberapa jujur kamu. Punyaku? Muter terus, nggak pernah berhenti.",
+      "dur": 9.88,
+      "narration": "Di kota ini, angka di atas kepala nunjukin seberapa jujur kamu. Dan punyaku satu-satunya yang muter terus, nggak pernah berhenti.",
       "text": "Angka kejujuranku muter terus",
       "scene": {
         "bg": "room",
@@ -30,8 +30,8 @@
     {
       "id": "warga",
       "kind": "normal",
-      "dur": 12.94,
-      "narration": "Pak Darto, tukang sayur, angkanya seratus, dagangannya selalu laris. Bang Tigor angkanya tiga, baru buka mulut, orang langsung tutup dompet. Satpam bank cuma bukain pintu buat angka di atas sembilan puluh.",
+      "dur": 13.56,
+      "narration": "Pak Darto tukang sayur angkanya seratus, dagangannya laris tiap pagi. Bang Tigor angkanya tiga, baru buka mulut, orang langsung tutup dompet. Satpam bank cuma bukain pintu buat angka di atas sembilan puluh.",
       "text": "Seratus laris, tiga ditolak",
       "scene": {
         "bg": "room",
@@ -45,17 +45,51 @@
       "sfx": "none"
     },
     {
-      "id": "ejek",
+      "id": "larangan",
       "kind": "normal",
-      "dur": 12.54,
-      "narration": "Kalau aku datang, Pak Engkos si satpam bingung. \"Masuk... eh, jangan... eh, masuk!\" Mas Joni, angkanya sembilan puluh sembilan, ketawa paling keras. \"Kepalamu kayak kipas angin rusak!\"",
-      "text": "Kipas angin rusak",
+      "dur": 10.22,
+      "narration": "Cuma satu yang nggak boleh: angka nggak boleh disentuh. Kata orang tua, kalau angka sampai copot, satu kota bakal ketuker semua.",
+      "text": "Angka nggak boleh disentuh",
       "scene": {
         "bg": "room",
         "items": [
           {
             "type": "banner",
-            "text": "Kipas angin rusak"
+            "text": "Angka nggak boleh disentuh"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "aku",
+      "kind": "normal",
+      "dur": 19.06,
+      "narration": "Kalau aku datang, Pak Engkos si satpam bingung. \"Masuk... eh, jangan... eh, masuk!\" Tiap aku telat sekolah terus lari, angkaku muter makin kencang, rambutku sampai berdiri. Kakek cuma ketawa. \"Angka itu di atas kepala, Cu. Yang penting yang di dalam.\"",
+      "text": "Yang penting yang di dalam",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Yang penting yang di dalam"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "joni",
+      "kind": "normal",
+      "dur": 15.9,
+      "narration": "Terus Mas Joni, angkanya sembilan puluh sembilan, naik ke tangga kantor kelurahan. \"Mulai besok, yang angkanya muter diangkut angkot jam lima, keluar kota!\" Satu kota ngelirik aku. Jam kota nunjukin jam empat.",
+      "text": "Angkot jam lima",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Angkot jam lima"
           }
         ]
       },
@@ -64,8 +98,8 @@
     {
       "id": "lari",
       "kind": "normal",
-      "dur": 12.26,
-      "narration": "Siang itu aku lari ngejar angkot. Makin cepat aku lari, angkaku makin kencang muternya. Wuung... wuung... sampai kakiku nggak napak tanah. Angkaku jadi baling-baling!",
+      "dur": 14.78,
+      "narration": "Aku nggak mau pergi. Jadi aku lari, sekencang-kencangnya, ngelilingin alun-alun. Makin cepat aku lari, angkaku makin kencang muternya. Wuung... wuung... sampai kakiku nggak napak tanah. Angkaku jadi baling-baling!",
       "text": "Angkaku jadi baling-baling",
       "scene": {
         "bg": "room",
@@ -81,7 +115,7 @@
     {
       "id": "terbang",
       "kind": "normal",
-      "dur": 8.12,
+      "dur": 7.62,
       "narration": "Aku terbang di atas kota. Anginnya kencang banget. Semua angka di kepala orang copot, beterbangan kayak daun kering.",
       "text": "Semua angka copot",
       "scene": {
@@ -98,25 +132,8 @@
     {
       "id": "tukar",
       "kind": "normal",
-      "dur": 10.12,
-      "narration": "Angka-angka itu jatuh sembarangan. Bang Tigor kejatuhan angka seratus, pintu bank langsung terbuka lebar. Pak Darto kejatuhan angka tiga, pembelinya kabur semua.",
-      "text": "Angkanya ketuker",
-      "scene": {
-        "bg": "room",
-        "items": [
-          {
-            "type": "banner",
-            "text": "Angkanya ketuker"
-          }
-        ]
-      },
-      "sfx": "none"
-    },
-    {
-      "id": "kambing",
-      "kind": "normal",
-      "dur": 10.18,
-      "narration": "Angka sembilan puluh sembilan punya Mas Joni mendarat di kepala kambing. Sekarang kambing itu jadi bendahara RT. Mas Joni? Kejatuhan angka nol dari papan skor lapangan bola.",
+      "dur": 17.92,
+      "narration": "Bang Tigor kejatuhan angka seratus, pintu bank langsung kebuka lebar. Pak Darto kejatuhan angka tiga, pembelinya kabur semua. Angka sembilan puluh sembilan punya Mas Joni mendarat di kepala kambing. Sekarang kambing itu jadi bendahara RT. Mas Joni? Kejatuhan angka nol dari papan skor lapangan bola.",
       "text": "Kambing jadi bendahara",
       "scene": {
         "bg": "room",
@@ -130,17 +147,17 @@
       "sfx": "none"
     },
     {
-      "id": "kacau",
+      "id": "jam",
       "kind": "normal",
-      "dur": 11.16,
-      "narration": "Angin terus muter. Jam kota kehilangan angkanya. Harga di pasar ketuker semua, cabai jadi seribu sekilo, sendal jepit jadi sejuta. Nomor rumahku jadi nomor angkot.",
-      "text": "Satu kota ketuker",
+      "dur": 6.68,
+      "narration": "Jam kota kehilangan semua angkanya. Nggak ada lagi jam lima. Angkotnya nggak pernah berangkat.",
+      "text": "Nggak ada lagi jam lima",
       "scene": {
         "bg": "room",
         "items": [
           {
             "type": "banner",
-            "text": "Satu kota ketuker"
+            "text": "Nggak ada lagi jam lima"
           }
         ]
       },
@@ -149,8 +166,8 @@
     {
       "id": "jatuh",
       "kind": "normal",
-      "dur": 9.9,
-      "narration": "Lalu angkaku pelan-pelan berhenti. Baling-balingnya mati... dan aku jatuh. BRUKKK! Tepat di depan kantor kelurahan.",
+      "dur": 7.48,
+      "narration": "Lalu baling-balingku pelan-pelan berhenti... dan aku jatuh. BRUKKK! Tepat di depan kantor kelurahan.",
       "text": "Baling-baling mati",
       "scene": {
         "bg": "room",
@@ -164,10 +181,27 @@
       "sfx": "none"
     },
     {
+      "id": "ngobrol",
+      "kind": "normal",
+      "dur": 11.24,
+      "narration": "Satu kota natap aku. Sekarang nggak ada yang bisa nilai orang dari angkanya, semua harus ngobrol dulu. Kakek nepuk kepalaku. \"Kan, yang penting yang di dalam.\"",
+      "text": "Semua harus ngobrol dulu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Semua harus ngobrol dulu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
       "id": "akhir",
       "kind": "result",
-      "dur": 14.9,
-      "narration": "Satu kota menatapku. Mas Joni lari paling depan. \"Tolong, puterin lagi angkaku!\" Sekarang nggak ada yang bisa nilai orang dari angkanya. Semua harus ngobrol dulu. Dan angkaku? Mulai muter lagi.",
+      "dur": 6.62,
+      "narration": "Terus Mas Joni lari paling depan. \"Tolong, puterin lagi angkaku!\" Dan angkaku? Mulai muter lagi.",
       "text": "Puterin lagi angkaku!",
       "scene": {
         "bg": "room",
@@ -195,7 +229,7 @@
   ],
   "claims": [],
   "post": {
-    "description": "Di kota ini angka di atas kepala menunjukkan seberapa jujur kamu, dan punyaku muter terus. Waktu aku lari, angkaku jadi baling-baling, semua angka di kota copot dan ketuker: yang bohong jadi seratus, yang jujur jadi tiga, kambing jadi bendahara RT.",
+    "description": "Di kota ini angka di atas kepala nunjukin seberapa jujur kamu, dan punyaku muter terus. Waktu Mas Joni mau ngusir yang angkanya muter pakai angkot jam lima, aku lari ngelilingin alun-alun sampai angkaku jadi baling-baling, dan semua angka di kota copot dan ketuker.",
     "hashtags": [
       "#animasi",
       "#ceritalucu",
@@ -216,8 +250,11 @@
     "kambing dengan angka 99",
     "papan skor lapangan bola",
     "jam kota tanpa angka",
-    "papan harga pasar",
-    "kantor kelurahan"
+    "kantor kelurahan",
+    "Kakek di teras rumah",
+    "papan larangan menyentuh angka",
+    "pengumuman di tangga kantor kelurahan",
+    "jam kota menunjukkan jam empat"
   ],
   "music": {
     "track": "none"

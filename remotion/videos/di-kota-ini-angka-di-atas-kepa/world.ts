@@ -36,6 +36,8 @@ const kelurahan = (g: THREE.Group) => {
   for (const x of [-5.5, 5.5]) rod(k, [x, 0, 10.6], [x, 4.8, 10.6], 0.25, "#f4f1ea");
   box(k, [11, 1.3, 0.3], [0, 5.6, 7.2], label("KANTOR KELURAHAN", "#26a944", "#ffffff", 1024, 128));
   box(k, [2.2, 3.4, 0.2], [0, 1.7, 7.05], M("#a0441f"));
+  // three steps up to the door (STEPS in cast.ts: from x -35 to -32 in the world, 0.9 high), where Joni makes his announcement
+  box(k, [5, 0.3, 3], [0, 0.15, 8.5], M("#d9cfbd")); box(k, [5, 0.3, 2], [0, 0.45, 8.0], M("#e4dbca")); box(k, [5, 0.3, 1], [0, 0.75, 7.5], M("#d9cfbd"));
   for (const x of [-7.5, -4.4, 4.4, 7.5]) box(k, [2, 1.8, 0.2], [x, 3, 7.05], M("#8ec9e8"));
   rod(g, [-31.5, SW, 9], [-31.5, 12, 9], 0.12, "#e9e4d6");
   box(g, [0.05, 1.0, 2.6], [-31.5, 11.2, 10.4], M("#e8322a")); box(g, [0.05, 1.0, 2.6], [-31.5, 10.2, 10.4], M("#ffffff"));

@@ -1,12 +1,12 @@
-/* The sound of "Di kota ini angka di atas kepala menentukan kejujuran" (B147: Blok Town's own sound, nothing from the catalogue): every effect and the music
+/* The sound of "Di kota ini, angka di atas kepala nunjukin seberapa jujur kamu" (B147: Blok Town's own sound, nothing from the catalogue): every effect and the music
    are synthesised here with src/blocky/synth.ts and placed on the voice's words (through cast.ts, B111). The music: a marimba-and-ukulele town tune at
    108 bpm in D major (a soft kick, a rim click, a shaker, a round sine bass and a mallet lead), in sections (DESIGN.md 14 j): tune A for the town and the
-   bank, tune B from the run (busier, climbing), B a tone up when the town mixes up; it stops for the rotor's death and the hang (the hush before the fall,
+   bank, tune B from the run round the square (busier, climbing), B a tone up from the numbers landing; it stops for the rotor's death and the hang (the hush before the fall,
    B71) and comes back (A) after the landing. Its tempo, key, instruments and tune are new to the channel (B60).
    The effects, each made for this video: a soft air puff on every cut, a little "ting" when a number shows or lands (higher for a bigger number), the
-   spinning sign's whirr that rises into a rotor's chop and dies away, the bank door's slide and its bonk, wallets snapping shut, a toy horn for the
-   angkot, the wind while he flies, a pop for each number blowing off, a goat's bleat, the scoreboard's clack, the clock's spring, the price boards' flap,
-   the falling whistle and the BRUKKK (the strongest). */
+   spinning sign's whirr that rises into a rotor's chop and dies away, the bank door's slide and its bonk, wallets snapping shut, a rattle for every
+   number quivering, a toy horn for the waiting angkot, the clock's tick at four, the wind while he flies, a pop for each number blowing off, a goat's bleat,
+   the scoreboard's clack, the clock's spring, the falling whistle and the BRUKKK (the strongest). */
 import type { SfxEvent } from "../../src/sfx.ts";
 import type { StoryT } from "../../src/schema.ts";
 import { bp, env, hat, hp1, hz, kick, lp1, make, noiseOf, norm, place, SR, TAU, tone, track, type Buf } from "../../src/blocky/synth.ts";
@@ -43,7 +43,7 @@ const BASS = [50, 50, 47, 47, 43, 43, 45, 45];   // a root per half bar: D, B, G
 const mallet = (m: number, len: number) => { const f = hz(m); return norm(make(len, (t) => (Math.sin(TAU * f * t) + 0.25 * Math.sin(TAU * 4 * f * t) * Math.exp(-t / 0.02)) * Math.exp(-t / (len * 0.4))), 0.6); };
 const rim = (seed: number) => { const n = noiseOf(seed), h = hp1(1800); return norm(make(0.08, (t) => 0.5 * h(n()) * Math.exp(-t / 0.01) + Math.sin(TAU * 1700 * t) * Math.exp(-t / 0.012)), 0.6); };
 /** the sections: A for the town and the bank; B from the run; B a tone up when the town mixes up; A after the landing */
-const section = (t: number) => (t >= T.siang - 0.1 && t < T.angin ? { lead: LEAD_B, up: 0 } : t >= T.angin && t < T.lalu ? { lead: LEAD_B, up: 2 } : { lead: LEAD_A, up: 0 });
+const section = (t: number) => (t >= T.lari0 - 0.1 && t < T.bang1 ? { lead: LEAD_B, up: 0 } : t >= T.bang1 && t < T.lalu ? { lead: LEAD_B, up: 2 } : { lead: LEAD_A, up: 0 });
 function music(tr: [Buf, Buf], from: number, to: number, mute: (t: number) => boolean) {
   const K = kick(15), R = rim(16), Sh = hat(17, 0.09), notes = new Map<string, Buf>();
   const note = (k: string, mk: () => Buf) => { let x = notes.get(k); if (!x) { x = mk(); notes.set(k, x); } return x; };
@@ -75,18 +75,24 @@ export function own(_story: StoryT, seconds: number): [Buf, Buf] {
   at(snap(70), T.tutup, 0.35, -0.3); at(snap(71), T.tutup + 0.12, 0.35, 0.3);
   at(slideDoor(true), T.bukain, 0.3); at(slideDoor(false), T.bukain + 0.9, 0.28);
   at(bonk(), BUMP_AT, 0.4); at(puff(0.3, 600, 72), BUMP_AT + 0.25, 0.25);
-  // the bank: open, shut, open, the bonk; Joni's laugh is the voice's
+  // the limit: every number quivers (a rattle of small pops)
+  for (let k = 0; k < 8; k++) at(pop(1300 + k * 70), T.satuKota0 + k * 0.17, 0.08, ((k % 3) - 1) * 0.5);
+  // the bank: open, shut, open, the bonk
   at(whirr(T.kalau, 2.5), T.kalau, 0.15);
   at(slideDoor(true), T.masuk, 0.32); at(slideDoor(false), T.jangan - 0.05, 0.32); at(slideDoor(true), T.masuk2, 0.32); at(slideDoor(false), T.masuk2 + 0.35, 0.3);
   at(bonk(), BONK_AT, 0.45);
-  // the run: the horn, the whirr rising into a rotor, the lift
-  at(horn(), T.siang + 0.1, 0.3, 0.4);
+  // late for school: the whirr speeds up, his hair springs up; Kakek's laugh is the voice's
+  at(whirr(T.tiap, T.kakek - T.tiap), T.tiap, 0.3); at(spring(), T.rambut, 0.22);
+  // the announcement: the waiting angkot's horn, the clock's tick at four
+  at(horn(), T.diangkut + 0.4, 0.28, 0.4);
+  for (let k = 0; k < 4; k++) at(clack(90 + k), T.jam4 + 0.3 + k * 0.5, 0.12);
+  // the run: the whirr rising into a rotor, the lift
   at(whirr(T.makin - 0.2, T.aku + 2 - (T.makin - 0.2)), T.makin - 0.2, 0.42);
   at(puff(0.8, 500, 73), T.napak, 0.4);
   // the flight: the wind, the numbers popping off one by one
-  at(wind(T.angka2 - T.anginnya + 1, 74), T.anginnya - 0.3, 0.32);
+  at(wind(T.bang1 - T.anginnya + 1, 74), T.anginnya - 0.3, 0.32);
   at(whirr(T.aku + 2, T.pelan - T.aku - 2), T.aku + 2, 0.16);
-  FLIGHTS.slice(0, 10).forEach((f, k) => at(pop(700 + k * 60), f.pop, 0.25, ((k % 3) - 1) * 0.5));
+  FLIGHTS.slice(0, 11).forEach((f, k) => at(pop(700 + k * 60), f.pop, 0.25, ((k % 3) - 1) * 0.5));
   // the numbers land: a ting each, the big ones louder; the bank opens wide; Darto's customers run (scampering puffs)
   FLIGHTS.forEach((f, k) => at(ting(f.n === "100" ? 96 : f.n === "0" ? 55 : f.n === "3" ? 58 : 76 + (k % 5) * 2), f.land, f.n === "100" || f.n === "3" || f.n === "0" || f.n === "99" ? 0.35 : 0.16, ((k % 3) - 1) * 0.4));
   at(slideDoor(true), T.terbuka - 0.15, 0.35); at(ting(100), T.terbuka + 0.1, 0.2);
@@ -94,16 +100,16 @@ export function own(_story: StoryT, seconds: number): [Buf, Buf] {
   // the goat, the scoreboard's 0
   at(bleat(), T.kambing + 0.2, 0.4, -0.3);
   const zero = FLIGHTS[FLIGHTS.length - 1].pop; at(clack(75), zero, 0.4); at(puff(0.9, 1600, 76), zero + 0.05, 0.25);
-  // the town mixed up: the clock's spring and its numerals popping, the boards flapping, the angkot's horn
+  // no five o'clock: the clock's spring and its numerals popping, the hands whirring round; the angkot's horn, going nowhere
   at(spring(), T.kehilangan, 0.35); for (let k = 0; k < 12; k += 2) at(pop(900 + k * 50), T.kehilangan + k * 0.04, 0.15, (k / 6) - 1);
-  at(flap(77), T.ketuker, 0.35, -0.2); at(flap(78), T.ketuker + 0.15, 0.35, 0.2); at(flap(79), T.nomor + 0.2, 0.3);
-  at(horn(), T.nomor - 0.3, 0.25, 0.5);
+  at(flap(77), T.nggakAda + 0.1, 0.25); at(horn(), T.angkotnya + 0.5, 0.25, 0.5);
   // the fall: the rotor sputters on "Lalu", the whirr dies, the hang (silence), the whistle, BRUKKK
   at(sputter(), T.lalu, 0.45);
   at(whirr(T.pelan, T.mati + 0.2 - T.pelan), T.pelan, 0.4);
   at(fallWhistle(T.bruk - T.aku3), T.aku3, 0.3);
   at(bruk(), T.bruk, 1.0); at(puff(1.2, 400, 81), T.bruk + 0.05, 0.4);
-  // the end: Joni's knees, the town talking (a soft ting per pair), his sign starts again
+  // the end: Kakek's pat, Joni's knees, his sign starts again
+  at(puff(0.15, 1800, 84), T.nepuk + 0.1, 0.2);
   at(puff(0.2, 700, 82), T.tolong - 0.1, 0.25);
   at(whirr(T.mulai, LOOP_AT - T.mulai + 0.5), T.mulai, 0.2);
   at(puff(0.35, 2200, 83), LOOP_AT - 0.1, 0.2);

@@ -1,11 +1,12 @@
-/* Di kota ini angka di atas kepala menentukan kejujuran, tapi punyaku terus berputar (look blocky, B146; the channel's calmer pace, profiles/blok-town.md
-   rule 11): in this town a number floats over every head and says how honest you are (Pak Darto the greengrocer 100, Bang Tigor 3, the bank opens only
-   from 90); the hero's number spins. The guard cannot decide, Mas Joni (99) laughs: "a broken fan". Running after an angkot, his number spins into a rotor
-   and he flies over the town square; the wind blows every number off every head and they land on the wrong ones (Tigor 100, the bank opens wide; Darto 3,
-   his customers run; Joni's 99 on a goat that becomes the RT treasurer; Joni gets the football scoreboard's 0); the clock loses its numerals, the prices
-   and the house numbers swap; the rotor dies, a cartoon hang, he falls in front of the kelurahan office: BRUKKK. Joni begs for a spin; now everyone has to
-   talk first; and his number starts to spin again. Fiction, no facts (B148). A shot about every 2 s, cut on the words (cast.ts); the hook and the tags on
-   bricks (BlockTitle, BlockTag), the subtitles plain text (BlockCaptions); its own sound in sfx.ts (B147). The outro is the first shot again (the loop). */
+/* Di kota ini, angka di atas kepala nunjukin seberapa jujur kamu (look blocky, B146; the channel's calmer pace and its world-rule story, profiles/blok-town.md
+   rules 11 and 16): a number over every head says how honest you are (Pak Darto the greengrocer 100, Bang Tigor 3, the bank opens only from 90); the
+   hero's spins. The limit: nobody touches a number, or the whole town gets swapped. The guard cannot decide; late for school his number spins faster and
+   his hair stands up; Kakek laughs: "yang penting yang di dalam". Mas Joni (99) announces from the kelurahan steps that spinning numbers leave on the five
+   o'clock angkot; the clock says four. He runs round the square, his number becomes a rotor, he flies; every number blows off and lands on the wrong head
+   (Tigor 100, Darto 3, a goat 99 and the RT treasurer, Joni the scoreboard's 0); the clock loses its numerals, so no five o'clock, the angkot never
+   leaves; the rotor dies, BRUKKK in front of the kelurahan; now everyone has to talk first; Kakek pats his head; Joni begs for a spin; his number spins
+   again. Fiction, no facts (B148). A shot about every 2 s, cut on the words (cast.ts); the hook and the tags on bricks (BlockTitle, BlockTag), the
+   subtitles plain text (BlockCaptions); its own sound in sfx.ts (B147). The outro is the first shot again (the loop). */
 import React, { useLayoutEffect, useMemo } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
@@ -25,8 +26,8 @@ import storyJson from "./story.json";
 import WORDS from "./words.json";
 import { buildSquare } from "./world.ts";
 import {
-  BOARD, BONK_AT, BUMP_AT, CLOCK, DOOR, FLIGHTS, HOUSE, LAND, LOOP_AT, PEOPLE, SANDAL, STALL, STOP, T, TOTAL, angkot2Z, angkotX, camAt, clockNumeral,
-  doorOpen, flightAt, flip, held, heroAt, heroNumber, placeOf, rotorFlat, rotorOn, spinAngle, spinRate, tagOf, type Who,
+  BOARD, BONK_AT, BUMP_AT, BUS, CLOCK, DOOR, FLIGHTS, HOUSE, LAND, LOOP_AT, PEOPLE, SANDAL, SIGN, SIT, STALL, STEPS, SW, T, TOTAL, camAt, clockHands, clockNumeral,
+  doorOpen, flightAt, hairUp, held, heroAt, heroNumber, placeOf, rotorFlat, rotorOn, spinAngle, spinRate, tagOf, tremble, type Who,
 } from "./cast.ts";
 
 export const story = storyJson as unknown as StoryT;
@@ -52,6 +53,9 @@ const DEFS: Record<Exclude<Who, "goat">, [number, string, Partial<CharacterDef>]
   // Mas Joni: a white shirt, a teal tie-like stripe, glasses, a quiff
   joni: [12, "laugh", { skin: "#f0c8a0", hair: { style: "jambul", color: "#5a321c" }, accessories: [{ kind: "kacamata", color: "#1d1a1c" }],
     outfit: { torso: { kind: "stripes", color: "#ffffff", color2: "#2bb5a8", bands: 2 }, sleeves: { color: "#ffffff" }, legs: { color: "#5b5f68", shoes: "#6b4a2b" } } }],
+  // Kakek: white hair, a brown batik-like coat over a cream shirt, grey trousers
+  kakek: [31, "laugh", { skin: "#c48a62", hair: { style: "belah tengah", color: "#eeeae2" },
+    outfit: { torso: { kind: "coat", color: "#7a4a24", trim: "#f2c230" }, sleeves: { color: "#f4ead2" }, legs: { color: "#7d7f86", shoes: "#6b4a2b" } } }],
   c1: [16, "happy", { outfit: { torso: { kind: "plaid", color: "#e8322a", color2: "#1d1a1c" }, sleeves: { color: "#e8322a", length: 0.35 }, legs: { color: "#3a3a40", shoes: "#2c2c31" } } }],
   c2: [17, "smile", { accessories: [{ kind: "kupluk", color: "#f6a623" }] }],
   c3: [22, "happy", { accessories: [{ kind: "caping", color: "#e6cf8f" }] }],
@@ -92,8 +96,9 @@ const castSquare = () => {
   const hero = add(person(2, "smile", HERO_DEF));
   const folk = Object.fromEntries(PEOPLE.map((w) => [w, add(person(DEFS[w][0], DEFS[w][1], DEFS[w][2]))])) as Record<Exclude<Who, "goat">, Avatar15>;
   const gt = goat(); g.add(gt);
-  const bus = angkot("05"), bus2 = angkot("12"); g.add(bus, bus2);
-  return { g, hero, folk, goat: gt, bus, bus2 };
+  const bus = angkot("JAM 5"); g.add(bus);
+  const hair = (hero as unknown as { head: THREE.Group }).head.children[1];   // the hero's hair: it stands up when he runs late
+  return { g, hero, folk, goat: gt, bus, hair };
 };
 type Cast = ReturnType<typeof castSquare>;
 
@@ -125,29 +130,35 @@ const SITDOWN = { "L.hipPitch": 85, "R.hipPitch": 85, "L.knee": 10, "R.knee": 15
 
 const animate = (c: Cast, t: number) => {
   // the hero
-  const h = c.hero, hp = heroAt(t);
+  const h = c.hero, hp = heroAt(t), up = t >= SIT ? seg(t, SIT, SIT + 0.4) : 0;
   h.root.position.set(...hp.p);
-  h.root.rotation.set(hp.state === "lie" ? (t >= T.dan1 ? -Math.PI / 2 * (1 - seg(t, T.dan1, T.dan1 + 0.4)) : -Math.PI / 2) : hp.state === "fly" ? 0.5 : hp.state === "fall" ? -0.3 : 0, hp.ry, 0);
-  const lieY = hp.state === "lie" ? 0.5 * (1 - seg(t, T.dan1, T.dan1 + 0.4)) : 0; h.root.position.y += lieY;
+  h.root.rotation.set(hp.state === "lie" ? -Math.PI / 2 * (1 - up) : hp.state === "fly" ? 0.5 : hp.state === "fall" ? -0.3 : 0, hp.ry, 0);
+  if (hp.state === "lie") h.root.position.y += 0.5 * (1 - up);
+  const reach = t >= T.disentuh && t < T.kalau ? seg(t, T.disentuh, T.disentuh + 0.4) * (1 - seg(t, T.kata + 0.1, T.kata + 0.4)) : 0;
   h.setPose(hp.state === "run" ? sprint(t * 11, 1) : hp.state === "walk" ? walk(t * 9) : hp.state === "lift" ? { ...FLAIL(t * 0.4), "L.knee": 35, "R.knee": 45 }
     : hp.state === "fly" ? PLANE(t) : hp.state === "hang" ? HANG(t) : hp.state === "fall" ? FLAIL(t * 1.5)
-    : hp.state === "lie" ? (t >= T.dan1 ? blend(LIE(t), SITUP, seg(t, T.dan1, T.dan1 + 0.4)) : LIE(t))
-    : hp.state === "door" ? (t >= BONK_AT && t < BONK_AT + 1.2 ? { ...STAND, headPitch: -10, "R.shoulderPitch": 120, "R.elbow": 110 } : t >= T.mas ? blend(STAND, SHRUG, seg(t, T.mas, T.mas + 0.3)) : { ...STAND, headYaw: 10 * Math.sin(t * 1.7) })
+    : hp.state === "lie" ? blend(LIE(t), SITUP, up)
+    : hp.state === "door" ? (t >= BONK_AT && t < BONK_AT + 1.2 ? { ...STAND, headPitch: -10, "R.shoulderPitch": 120, "R.elbow": 110 } : { ...STAND, headYaw: 10 * Math.sin(t * 1.7) })
+    : hp.state === "porch" ? { ...STAND, torsoPitch: t < T.angkaK ? 14 : 0, headPitch: t >= T.yang0 ? 8 * Math.sin(t * 5) : -6 }
+    : reach > 0 ? blend(STAND, { ...STAND, "R.shoulderPitch": 165, "R.elbow": 20, headPitch: -28 }, reach)
     : t >= T.punya && t < T.nggak ? blend(STAND, SHRUG, seg(t, T.punya, T.punya + 0.2)) : { ...STAND, headPitch: -18, headYaw: 15 * Math.sin(t * 1.2) });
-  face(h, hp.state === "hang" ? "grimace" : hp.state === "fall" ? "shock" : hp.state === "lie" ? (t >= T.dan1 ? "confused" : "sleepy") : hp.state === "lift" ? "shock"
-    : hp.state === "fly" ? (t >= T.lalu ? "confused" : "laugh") : hp.state === "run" ? "angry" : hp.state === "door" ? (t >= BONK_AT && t < BONK_AT + 1.2 ? "grimace" : t >= T.mas ? "sad" : "confused")
-    : t >= T.punya ? "confused" : "smile");
+  face(h, hp.state === "hang" ? "grimace" : hp.state === "fall" ? "shock" : hp.state === "lie" ? (t >= T.nepuk ? "happy" : t >= SIT ? "confused" : "sleepy") : hp.state === "lift" ? "shock"
+    : hp.state === "fly" ? (t >= T.lalu ? "confused" : "laugh") : hp.state === "run" ? (t < T.terus ? "shock" : "angry") : hp.state === "door" ? (t >= BONK_AT && t < BONK_AT + 1.2 ? "grimace" : "confused")
+    : hp.state === "porch" ? (t >= T.yang0 ? "smile" : "sad") : t >= T.akuMau ? "sad" : t >= T.satuKota ? "shock" : t >= T.terus ? "confused"
+    : reach > 0 ? "happy" : t >= T.kata && t < T.kalau ? "grimace" : t >= T.punya ? "confused" : "smile");
+  const hu = hairUp(t); c.hair.scale.set(1 - 0.15 * hu, 1 + 1.1 * hu, 1 - 0.15 * hu); c.hair.position.y = 0.25 * hu;
 
   // the townsfolk
   for (const w of PEOPLE) {
     const a = c.folk[w], pl = placeOf(w, t);
     a.root.visible = pl.visible; if (!pl.visible) continue;
     a.root.position.set(...pl.p); a.root.rotation.set(0, pl.ry, 0);
-    const i = PEOPLE.indexOf(w), end = t >= T.satu, flight = t >= T.aku && !end;
+    const i = PEOPLE.indexOf(w), end = t >= T.satu, flight = t >= T.makin && !end, hear = t >= T.terus && t < T.makin;
     let pose: Record<string, number> = { ...STAND, headYaw: 10 * Math.sin(t * 0.8 + i) }, f = DEFS[w][1];
     if (pl.walk !== undefined) pose = ["c1", "c2", "c3"].includes(w) && t >= T.kabur ? sprint(pl.walk) : walk(pl.walk);
     else if (end) {
       if (w === "joni") { pose = t >= T.tolong ? BEG(t) : sprint(t * 10); f = t >= T.tolong ? "sad" : "shock"; }
+      else if (w === "kakek" && t >= T.nepuk) { pose = t < T.kan + 1.4 ? { ...STAND, "R.shoulderPitch": 112, "R.elbow": 30, headPitch: 22, "R.shoulderRoll": -8 - 6 * Math.sin(t * 9) } : TALK(t, i); f = "happy"; }
       else if (t >= T.sekarang1 + 0.3) { pose = TALK(t, i); f = i % 2 ? "happy" : "smile"; }
       else { pose = { ...STAND, headPitch: 14, "L.shoulderRoll": 15, "R.shoulderRoll": 15 }; f = "shock"; }
     } else if (flight) {
@@ -156,19 +167,26 @@ const animate = (c: Cast, t: number) => {
       if (w === "engkos" && t >= T.pintu && t < T.pak2) { pose = blend(STAND, BOW, seg(t, T.pintu, T.pintu + 0.3)); f = "happy"; }
       if (w === "darto" && t >= T.kejatuhan1 + 0.2) { pose = { ...STAND, "L.shoulderRoll": 40, "R.shoulderRoll": 40, "L.elbow": 100, "R.elbow": 100, headPitch: 10 }; f = "sad"; }
       if (w === "joni" && t >= T.copot) { pose = { ...LOOKUP(t, i), "R.shoulderPitch": 150, "R.elbow": 30 }; f = t >= T.nol ? "shock" : "angry"; }
+    } else if (hear) {
+      // Joni on the kelurahan steps, the crowd below; on "Satu kota ngelirik aku" they turn to the hero
+      if (w === "joni") { pose = t >= T.mulai0 ? { ...STAND, "R.shoulderPitch": 165 + 8 * Math.sin(t * 6), "R.elbow": 10, "L.shoulderPitch": 30, "L.elbow": 80, headPitch: -8, rootY: 0.04 * Math.abs(Math.sin(t * 6)) } : STAND; f = t >= T.mulai0 ? "angry" : "smile"; }
+      else { pose = { ...STAND, headPitch: t >= T.satuKota ? 4 : -14, headYaw: 6 * Math.sin(t * 0.9 + i) }; f = t >= T.satuKota ? (w === "kakek" ? "sad" : "grimace") : "confused"; }
     } else {
-      // the town before the flight
+      // the town before the announcement
       if (w === "darto") { pose = t >= T.dagangannya && t < T.bang ? SERVE(t) : { ...STAND, "L.shoulderPitch": 30, "R.shoulderPitch": 30, "L.elbow": 50, "R.elbow": 50 }; f = t >= T.seratus ? "happy" : "smile"; }
       if (["c1", "c2", "c3"].includes(w)) { pose = t >= T.dagangannya && t < T.bang ? { ...STAND, "R.shoulderPitch": 60 + 10 * Math.sin(t * 5 + i), "R.elbow": 20 } : { ...STAND, headYaw: 15 * Math.sin(t + i) }; }
       if (w === "tigor") { pose = t >= T.baru && t < T.satpam ? TALK(t, 2) : { ...STAND, "R.shoulderPitch": 20, "R.elbow": 90 }; f = "wink"; }
       if (w === "w1" || w === "w2") { pose = t >= T.tutup && t < T.dompet + 0.1 ? CLUTCH : { ...STAND, "R.shoulderPitch": 40, "R.elbow": 70 }; f = t >= T.tutup ? "grimace" : "smile"; }
       if (w === "engkos") {
         if (t >= T.bukain && t < T.bukain + 0.9) pose = POINT_IN;
-        else if (t >= BUMP_AT - 0.3 && t < T.kalau) { pose = { ...STAND, "L.shoulderPitch": 85, "L.elbow": 0, "L.shoulderRoll": 10 }; f = "angry"; }
-        else if (t >= T.masuk && t < T.mas) { pose = t < T.jangan ? POINT_IN : t < T.masuk2 ? POINT_OUT : POINT_IN; f = "confused"; }
+        else if (t >= BUMP_AT - 0.3 && t < T.cuma) { pose = { ...STAND, "L.shoulderPitch": 85, "L.elbow": 0, "L.shoulderRoll": 10 }; f = "angry"; }
+        else if (t >= T.masuk && t < T.tiap) { pose = t < T.jangan ? POINT_IN : t < T.masuk2 ? POINT_OUT : POINT_IN; f = "confused"; }
         else if (t >= T.pak1 && t < T.masuk) { pose = { ...STAND, "R.shoulderPitch": 30, "R.elbow": 100, headPitch: -12, headYaw: 25 * Math.sin(t * 9) }; f = "confused"; }
       }
-      if (w === "joni") { pose = t >= T.ketawa ? (t >= T.kepalamu ? { ...LAUGH(t, i), "R.shoulderPitch": 95, "R.shoulderRoll": 0 } : LAUGH(t, i)) : t >= T.mas ? { ...STAND, "L.shoulderPitch": 30, "L.elbow": 100, headPitch: -6 } : STAND; f = t >= T.mas ? "laugh" : "smile"; }
+      if (w === "kakek") {
+        if (t < T.tiap) { if (t >= T.kata && t < T.satuKota0) { pose = { ...STAND, "R.shoulderPitch": 105, "R.elbow": 75, "R.shoulderRoll": -10 + 14 * Math.sin(t * 12) }; f = "angry"; } else f = "smile"; }
+        else if (t >= T.kakek) { pose = t < T.angkaK ? LAUGH(t, i) : t < T.yang0 ? TALK(t, i) : { ...STAND, "R.shoulderPitch": 80, "R.elbow": 15, "R.shoulderRoll": -12 }; f = t < T.angkaK ? "laugh" : "smile"; }
+      }
       if (w === "b2" && t >= BUMP_AT) { pose = t < BUMP_AT + 1.4 ? SITDOWN : { ...STAND, "R.shoulderPitch": 120, "R.elbow": 130 }; f = t < BUMP_AT + 1.4 ? "grimace" : "sad"; }
     }
     a.setPose(pose); face(a, f);
@@ -177,9 +195,8 @@ const animate = (c: Cast, t: number) => {
   const gt = c.goat, gp = placeOf("goat", t);
   gt.position.set(...gp.p); gt.rotation.y = gp.ry;
   const head = gt.userData.head as THREE.Group; head.rotation.x = t >= T.aku && t < T.sekarang ? -0.5 : 0.35 + 0.15 * Math.sin(t * 2.1);
-  // the angkot at the stop, then away ahead of him; the second passes the hero's house on "Nomor"
-  c.bus.position.set(angkotX(t), 0.02, STOP[2] + 1.2); c.bus.rotation.y = Math.PI / 2; c.bus.visible = t < T.aku || t >= T.satu;
-  c.bus2.visible = t >= T.nomor - 1 && t < T.lalu; c.bus2.position.set(28.4, 0.02, angkot2Z(t)); c.bus2.rotation.y = 0;
+  // the angkot waits at the halte for five o'clock; it never leaves
+  c.bus.position.set(...BUS); c.bus.rotation.y = Math.PI / 2;
 };
 
 // ---------- the number tags ----------
@@ -206,8 +223,8 @@ const Numbers: React.FC<{ c: Cast; t: number }> = ({ c, t }) => {
     const face1 = tagMesh(); face1.scale.setScalar(1.15); spinner.add(face1);
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.04, 32), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.3, depthWrite: false })); sign.add(disc);
     const clockNums = Array.from({ length: 12 }, (_, k) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.08), signMat(String(k === 0 ? 12 : k), "#fffbea", "#1d1a1c")); root.add(m); return m; });
-    const hands = new THREE.Group(); hands.position.set(0, CLOCK.h, 2.05); root.add(hands);
-    box(hands, [0.14, 1.2, 0.06], [0, 0.55, 0], M("#1d1a1c")); box(hands, [0.9, 0.12, 0.06], [0.42, 0, 0], M("#1d1a1c"));
+    const hand = (len: number, w: number, z: number) => { const o = new THREE.Group(); o.position.set(0, CLOCK.h, z); root.add(o); box(o, [w, len, 0.06], [0, len / 2 - 0.1, 0], M("#1d1a1c")); return o; };
+    const hour = hand(1.0, 0.16, 2.05), minute = hand(1.45, 0.11, 2.1);
     const boardHome = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 0.2), signMat("3", "#1d1a1c", "#f2c230", 256)); boardHome.position.set(BOARD[0] + 2.4, 5.9, BOARD[2] - 0.3); root.add(boardHome);
     const boardAway = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 0.2), signMat("0", "#1d1a1c", "#f2c230", 256)); boardAway.position.set(BOARD[0] - 2.4, 5.9, BOARD[2] - 0.3); root.add(boardAway);
     // the price boards (two faces: before and after) and the house plate
@@ -216,12 +233,18 @@ const Numbers: React.FC<{ c: Cast; t: number }> = ({ c, t }) => {
       const p = new THREE.Group(); o.add(p);
       const a = new THREE.Mesh(new THREE.BoxGeometry(w, 1.1, 0.06), signMat(before, bg, "#1d1a1c")); a.position.z = 0.04; p.add(a);
       const b = new THREE.Mesh(new THREE.BoxGeometry(w, 1.1, 0.06), signMat(after, "#fffbea", "#e8322a")); b.position.z = -0.04; b.rotation.y = Math.PI; p.add(b); return p; };
-    const cabai = flipper([STALL[0] - 4.4, 1.8, STALL[2] - 0.6], Math.PI, "CABAI Rp30.000/KG", "CABAI Rp1.000/KG", "#fffbea");
-    const sendal = flipper([SANDAL[0] - 4.4, 1.8, SANDAL[2] - 0.6], Math.PI, "SENDAL Rp15.000", "SENDAL Rp1.000.000", "#fffbea");
-    const plate = flipper([HOUSE[0] - 0.05, 3.4, HOUSE[2] - 0.2], -Math.PI / 2, "RUMAH No. 12", "JURUSAN 05", "#7fc4f5", 2.6);
+    flipper([STALL[0] - 4.4, 1.8, STALL[2] - 0.6], Math.PI, "CABAI Rp30.000/KG", "CABAI Rp1.000/KG", "#fffbea");
+    flipper([SANDAL[0] - 4.4, 1.8, SANDAL[2] - 0.6], Math.PI, "SENDAL Rp15.000", "SENDAL Rp1.000.000", "#fffbea");
+    flipper([HOUSE[0] - 0.05, 3.4, HOUSE[2] - 0.2], -Math.PI / 2, "RUMAH No. 12", "JURUSAN 05", "#7fc4f5", 2.6);
+    // the board on the square: nobody touches a number; Joni's notice on the kelurahan's top step
+    const board = (pos: V3, yaw: number, lines: [string, string, string][], w: number) => { const o = new THREE.Group(); o.position.set(...pos); o.rotation.y = yaw; root.add(o);
+      for (const x of [-w / 2 + 0.3, w / 2 - 0.3]) box(o, [0.18, 2.2, 0.18], [x, 1.1, -0.05], M("#3a3a40"));
+      lines.forEach(([text, bg, fg], k) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.9, 0.08), signMat(text, bg, fg)); m.position.set(0, 2.9 - k * 0.95, 0.06); o.add(m); }); };
+    board(SIGN, 0, [["DILARANG", "#e8322a", "#ffffff"], ["SENTUH ANGKA", "#fffbea", "#e8322a"]], 3.6);
+    board([STEPS.x0 + 1.0, SW + STEPS.top, 3.6], Math.PI / 2, [["PENGUMUMAN", "#26a944", "#ffffff"], ["ANGKA MUTER:", "#fffbea", "#1d1a1c"], ["ANGKOT JAM 5", "#fffbea", "#e8322a"]], 3.8);
     // the bank's two sliding glass panels
     const doors = [-1, 1].map(() => { const d = new THREE.Mesh(new THREE.BoxGeometry(DOOR.w, 3.8, 0.12), new THREE.MeshStandardMaterial({ color: "#bfe6f7", transparent: true, opacity: 0.75, roughness: 0.15 })); root.add(d); return d; });
-    return { root, heads, free, sign, spinner, face1, disc, clockNums, boardAway, cabai, sendal, plate, doors };
+    return { root, heads, free, sign, spinner, face1, disc, clockNums, boardAway, hour, minute, doors };
   }, []);
   const q = camera.quaternion, v = new THREE.Vector3();
   // the heads: each wears its current number, turned to the camera, a little bob
@@ -229,7 +252,9 @@ const Numbers: React.FC<{ c: Cast; t: number }> = ({ c, t }) => {
     const m = g.heads[w], n = tagOf(w, t), owner = w === "goat" ? c.goat : c.folk[w as Exclude<Who, "goat">].root;
     m.visible = !!n && owner.visible; if (!m.visible) continue;
     setTag(m, n!);
-    (owner.userData.tag as THREE.Object3D).getWorldPosition(v); m.position.set(v.x, v.y + 0.08 * Math.sin(t * 2 + v.x), v.z); m.quaternion.copy(q);
+    (owner.userData.tag as THREE.Object3D).getWorldPosition(v);
+    const sh = tremble(t) * 0.09;   // "satu kota bakal ketuker semua": every number quivers
+    m.position.set(v.x + sh * Math.sin(t * 47 + v.z), v.y + 0.08 * Math.sin(t * 2 + v.x) + sh * Math.sin(t * 53 + v.x), v.z); m.quaternion.copy(q);
     const land = FLIGHTS.find((f) => f.to === w && t >= f.land && t < f.land + 0.35);
     m.scale.setScalar(land ? 1 + 0.5 * Math.sin(((t - land.land) / 0.35) * Math.PI) : w === "goat" ? 0.8 : 1);
   }
@@ -245,7 +270,7 @@ const Numbers: React.FC<{ c: Cast; t: number }> = ({ c, t }) => {
   // the clock's numerals (they fly off on "kehilangan"), the scoreboard's 0 (it flies on "kejatuhan", see FLIGHTS)
   g.clockNums.forEach((m, k) => { const n = clockNumeral(k, t); m.position.set(...n.p); m.rotation.set(n.spin, n.spin * 0.7, 0); m.visible = t < T.kehilangan + 3; });
   g.boardAway.visible = t < FLIGHTS[FLIGHTS.length - 1].pop;
-  g.cabai.rotation.y = flip(t, T.ketuker); g.sendal.rotation.y = flip(t, T.ketuker + 0.15); g.plate.rotation.y = flip(t, T.nomor + 0.2);
+  const ch = clockHands(t); g.hour.rotation.z = -ch.hour; g.minute.rotation.z = -ch.minute;
   // the bank door: two panels slide apart
   const o = doorOpen(t);
   g.doors.forEach((d, i) => d.position.set(DOOR.x + (i ? 1 : -1) * (DOOR.w / 2 + DOOR.w * 0.95 * Math.min(1, o)), 0.2 + 1.9, DOOR.z + 0.12));
@@ -311,13 +336,15 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
         </ThreeCanvas>
       </ImpactFrame>
       <SpeedLines t={t} from={T.punya} to={T.punya + 0.3} cx={0.5} cy={0.42} />
+      <SpeedLines t={t} from={T.tiap} to={T.tiap + 0.4} cx={0.5} cy={0.45} />
+      <SpeedLines t={t} from={T.rambut} to={T.rambut + 0.3} cx={0.5} cy={0.35} />
       <SpeedLines t={t} from={T.angkaku2} to={T.angkaku2 + 0.6} cx={0.5} cy={0.4} ink={false} />
       <SpeedLines t={t} from={T.bruk + 0.15} to={T.bruk + 0.8} cx={0.5} cy={0.5} />
       <BlockTitle rows={HOOK} t={t} alpha={hookAlpha(t)} />
-      <BlockTag text="MINIMAL 90" t={t} a={T.sembilan} b={T.kalau - 0.2} top={430} size={96} />
+      <BlockTag text="MINIMAL 90" t={t} a={T.sembilan} b={T.cuma - 0.2} top={430} size={96} />
+      <BlockTag text="JANGAN DISENTUH" t={t} a={T.disentuh} b={T.kata} top={430} size={88} color="#e8322a" />
+      <BlockTag text="ANGKOT JAM 5" t={t} a={T.diangkut} b={T.satuKota} top={430} size={96} />
       <BlockTag text="BENDAHARA RT" t={t} a={T.bendahara} b={T.mas2} top={430} size={88} />
-      <BlockTag text="Rp1.000/KG" t={t} a={T.seribu} b={T.sendal} top={430} size={96} color="#e8322a" />
-      <BlockTag text="Rp1.000.000" t={t} a={T.sejuta} b={T.nomor} top={430} size={96} color="#e8322a" />
       <BlockTag text="BRUKKK!" t={t} a={T.bruk} b={T.tepat} top={430} size={120} />
       <BlockCaptions words={READ} t={t >= LOOP_AT ? t - LOOP_AT : t} />
     </AbsoluteFill>
