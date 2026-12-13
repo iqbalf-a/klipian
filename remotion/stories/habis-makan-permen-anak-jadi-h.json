@@ -6,10 +6,10 @@
     "Gula Bikin Anak Hiperaktif Itu Mitos, Ini Kata Penelitian",
     "Kenapa Anak Heboh di Pesta Ulang Tahun, Padahal Bukan Karena Gula"
   ],
-  "duration": 38,
+  "duration": 33.96,
   "look": "2d",
-  "theme": "peach",
-  "stage": "island",
+  "theme": "mint",
+  "stage": "slab",
   "captions": true,
   "music": {
     "track": "bed-bounce"
@@ -18,7 +18,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 4.5,
+      "dur": 5.26,
       "narration": "Habis makan permen, anak langsung lari-larian. Benar gara-gara gula?",
       "text": "Permen bikin hiperaktif?",
       "scene": {
@@ -31,12 +31,59 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Habis",
+          "a": 0,
+          "b": 0.28
+        },
+        {
+          "w": "makan",
+          "a": 0.28,
+          "b": 0.5
+        },
+        {
+          "w": "permen,",
+          "a": 0.5,
+          "b": 0.88
+        },
+        {
+          "w": "anak",
+          "a": 1.26,
+          "b": 1.44
+        },
+        {
+          "w": "langsung",
+          "a": 1.44,
+          "b": 1.68
+        },
+        {
+          "w": "lari-larian.",
+          "a": 1.68,
+          "b": 2.4
+        },
+        {
+          "w": "Benar",
+          "a": 2.94,
+          "b": 3.58
+        },
+        {
+          "w": "gara-gara",
+          "a": 3.58,
+          "b": 3.92
+        },
+        {
+          "w": "gula.",
+          "a": 3.92,
+          "b": 4.32
+        }
+      ]
     },
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 9,
+      "dur": 7.24,
       "narration": "Peneliti sudah mengujinya puluhan kali. Anak-anak minum gula atau pemanis, tanpa ada yang tahu mana yang mana.",
       "text": "Diuji puluhan kali",
       "kicker": "DIUJI",
@@ -45,12 +92,99 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Peneliti",
+          "a": 0,
+          "b": 0.42
+        },
+        {
+          "w": "sudah",
+          "a": 0.42,
+          "b": 0.66
+        },
+        {
+          "w": "mengujinya",
+          "a": 0.66,
+          "b": 1.14
+        },
+        {
+          "w": "puluhan",
+          "a": 1.14,
+          "b": 1.66
+        },
+        {
+          "w": "kali.",
+          "a": 1.66,
+          "b": 2.12
+        },
+        {
+          "w": "Anak-anak",
+          "a": 2.6,
+          "b": 2.92
+        },
+        {
+          "w": "minum",
+          "a": 2.92,
+          "b": 3.2
+        },
+        {
+          "w": "gula",
+          "a": 3.2,
+          "b": 3.52
+        },
+        {
+          "w": "atau",
+          "a": 3.52,
+          "b": 3.94
+        },
+        {
+          "w": "pemanis,",
+          "a": 3.94,
+          "b": 4.44
+        },
+        {
+          "w": "tanpa",
+          "a": 4.72,
+          "b": 5.02
+        },
+        {
+          "w": "ada",
+          "a": 5.02,
+          "b": 5.22
+        },
+        {
+          "w": "yang",
+          "a": 5.22,
+          "b": 5.34
+        },
+        {
+          "w": "tahu",
+          "a": 5.34,
+          "b": 5.58
+        },
+        {
+          "w": "mana",
+          "a": 5.58,
+          "b": 6.1
+        },
+        {
+          "w": "yang",
+          "a": 6.1,
+          "b": 6.26
+        },
+        {
+          "w": "mana.",
+          "a": 6.26,
+          "b": 6.58
+        }
+      ]
     },
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 4.5,
+      "dur": 3.88,
       "narration": "Hasilnya sama saja. Gula tidak bikin anak lebih liar.",
       "text": "MITOS: gula bikin hiperaktif",
       "kicker": "MITOS",
@@ -59,12 +193,59 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Hasilnya",
+          "a": 0,
+          "b": 0.58
+        },
+        {
+          "w": "sama",
+          "a": 0.58,
+          "b": 1.04
+        },
+        {
+          "w": "saja.",
+          "a": 1.04,
+          "b": 1.4
+        },
+        {
+          "w": "Gula",
+          "a": 1.82,
+          "b": 2.08
+        },
+        {
+          "w": "tidak",
+          "a": 2.08,
+          "b": 2.26
+        },
+        {
+          "w": "bikin",
+          "a": 2.26,
+          "b": 2.52
+        },
+        {
+          "w": "anak",
+          "a": 2.52,
+          "b": 2.68
+        },
+        {
+          "w": "lebih",
+          "a": 2.68,
+          "b": 2.9
+        },
+        {
+          "w": "liar.",
+          "a": 2.9,
+          "b": 3.24
+        }
+      ]
     },
     {
       "id": "ibu",
       "kind": "normal",
-      "dur": 7,
+      "dur": 7.38,
       "narration": "Di satu percobaan, ibu-ibu diberi tahu anaknya baru minum gula. Padahal semuanya cuma minum pemanis.",
       "text": "Katanya minum gula",
       "kicker": "PERCOBAAN IBU",
@@ -73,12 +254,89 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0,
+          "b": 0.34
+        },
+        {
+          "w": "satu",
+          "a": 0.34,
+          "b": 0.5
+        },
+        {
+          "w": "percobaan,",
+          "a": 0.5,
+          "b": 1.08
+        },
+        {
+          "w": "ibu-ibu",
+          "a": 1.4,
+          "b": 1.8
+        },
+        {
+          "w": "diberi",
+          "a": 1.8,
+          "b": 2.12
+        },
+        {
+          "w": "tahu",
+          "a": 2.12,
+          "b": 2.22
+        },
+        {
+          "w": "anaknya",
+          "a": 2.22,
+          "b": 2.58
+        },
+        {
+          "w": "baru",
+          "a": 2.58,
+          "b": 2.88
+        },
+        {
+          "w": "minum",
+          "a": 2.88,
+          "b": 3.1
+        },
+        {
+          "w": "gula.",
+          "a": 3.1,
+          "b": 3.4
+        },
+        {
+          "w": "Padahal",
+          "a": 4.04,
+          "b": 4.54
+        },
+        {
+          "w": "semuanya",
+          "a": 4.54,
+          "b": 5.16
+        },
+        {
+          "w": "cuma",
+          "a": 5.16,
+          "b": 5.46
+        },
+        {
+          "w": "minum",
+          "a": 5.46,
+          "b": 5.74
+        },
+        {
+          "w": "pemanis.",
+          "a": 5.74,
+          "b": 6.42
+        }
+      ]
     },
     {
       "id": "nilai",
       "kind": "normal",
-      "dur": 5.5,
+      "dur": 4.72,
       "narration": "Tapi ibu-ibu itu menilai anaknya lebih hiperaktif, dan terus mengawasinya.",
       "text": "Dinilai lebih hiperaktif",
       "kicker": "HASILNYA",
@@ -87,12 +345,64 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Tapi",
+          "a": 0,
+          "b": 0.64
+        },
+        {
+          "w": "ibu-ibu",
+          "a": 0.64,
+          "b": 1.02
+        },
+        {
+          "w": "itu",
+          "a": 1.02,
+          "b": 1.18
+        },
+        {
+          "w": "menilai",
+          "a": 1.18,
+          "b": 1.48
+        },
+        {
+          "w": "anaknya",
+          "a": 1.48,
+          "b": 1.78
+        },
+        {
+          "w": "lebih",
+          "a": 1.78,
+          "b": 2.1
+        },
+        {
+          "w": "hiperaktif,",
+          "a": 2.1,
+          "b": 2.72
+        },
+        {
+          "w": "dan",
+          "a": 2.92,
+          "b": 3
+        },
+        {
+          "w": "terus",
+          "a": 3,
+          "b": 3.48
+        },
+        {
+          "w": "mengawasinya.",
+          "a": 3.48,
+          "b": 4.02
+        }
+      ]
     },
     {
       "id": "pesta",
       "kind": "tips",
-      "dur": 6.5,
+      "dur": 4.78,
       "narration": "Anak di pesta memang lagi senang. Jadi yang bikin heboh itu pestanya, bukan gulanya.",
       "text": "Pestanya, bukan gulanya",
       "kicker": "YANG SEBENARNYA",
@@ -101,12 +411,84 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Anak",
+          "a": 0,
+          "b": 0.3
+        },
+        {
+          "w": "di",
+          "a": 0.3,
+          "b": 0.4
+        },
+        {
+          "w": "pesta",
+          "a": 0.4,
+          "b": 0.66
+        },
+        {
+          "w": "memang",
+          "a": 0.66,
+          "b": 0.82
+        },
+        {
+          "w": "lagi",
+          "a": 0.82,
+          "b": 1.04
+        },
+        {
+          "w": "senang.",
+          "a": 1.04,
+          "b": 1.56
+        },
+        {
+          "w": "Jadi",
+          "a": 1.9,
+          "b": 2.28
+        },
+        {
+          "w": "yang",
+          "a": 2.28,
+          "b": 2.58
+        },
+        {
+          "w": "bikin",
+          "a": 2.58,
+          "b": 2.8
+        },
+        {
+          "w": "heboh",
+          "a": 2.8,
+          "b": 3.06
+        },
+        {
+          "w": "itu",
+          "a": 3.06,
+          "b": 3.22
+        },
+        {
+          "w": "pestanya,",
+          "a": 3.22,
+          "b": 3.8
+        },
+        {
+          "w": "bukan",
+          "a": 4.1,
+          "b": 4.34
+        },
+        {
+          "w": "gulanya.",
+          "a": 4.34,
+          "b": 4.78
+        }
+      ]
     },
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
