@@ -54,6 +54,8 @@ ian: "ada beberapa yang konsepnya seperti profile profile lainnya" (the music, e
 
 14. **The narrator's voice is cempreng** (ian 2026-12-12: "saya lihat suara untuk style roblox cerita absurd suaranya narasinya cempreng"): high, a little nasal and squeaky, a cheeky young voice telling an absurd story to friends, never a deep or announcer voice. In Google AI Studio try `Leda` (Youthful) first, then `Zephyr` or `Autonoe` (Bright), with `Puck` as the male fallback; the style instructions open with `a high-pitched, slightly nasal, squeaky cartoon voice, like a cheeky teenage boy telling an absurd story to his friends` and keep rule 11's pace. Compare the voices on the hook only before voicing the whole story. Which voice stays is decided after ian hears it.
 
+15. **Every title option fits YouTube's 100 characters with the hashtags in it** (ian 2026-12-13, the jejak video: "The final YouTube title would be 106 characters (YouTube allows 100)", "untuk menentukan judul ada peraturan ini"; "hapus title bagian, punyaku bening"). The app adds this profile's hashtags and #shorts to the title (about 29 characters), so each of the story's `titles` stays at or under 70 characters; count them before handing the story over, and cut a tail clause ("..., Punyaku Bening") before a word in the hook. The Motion page refuses the render while the chosen title is over.
+
 ## Not decided yet
 
 - One-shot stories or a series (Studio asked; not answered yet).
