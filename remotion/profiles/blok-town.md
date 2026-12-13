@@ -56,10 +56,34 @@ ian: "ada beberapa yang konsepnya seperti profile profile lainnya" (the music, e
 
 15. **Every title option fits YouTube's 100 characters with the hashtags in it** (ian 2026-12-13, the jejak video: "The final YouTube title would be 106 characters (YouTube allows 100)", "untuk menentukan judul ada peraturan ini"; "hapus title bagian, punyaku bening"). The app adds this profile's hashtags and #shorts to the title (about 29 characters), so each of the story's `titles` stays at or under 70 characters; count them before handing the story over, and cut a tail clause ("..., Punyaku Bening") before a word in the hook. The Motion page refuses the render while the chosen title is over.
 
+## Study of 8 "world rule" Shorts (ian 2026-12-13: "perhatikan formula vidio ini ... rumus ceritanya ... penempatan karakternya ... bentuk dunianya ... untuk style jangan diikuti tetap style blocky klipian")
+
+Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town Only Wakes Up For One Day Every 100 Years" (169 s, 3.9 M views), Tanner "Chess WORLD?" (133 s, 22.9 M), SloppyJoe "Big Blue's Last Mile" (168 s, 17.3 M), Mas Keju "Tiap Tahun Baru, Keluarga Lo Diacak" (98 s, 2.2 M), Bocah Hokage "Rahasia Pisang Molen Terenak Sekolah Konoha" (178 s, 10.2 M), NgulikAja "Di Kota Ini, Nggak Ada Hari Senin" (127 s, 2.2 M), IZRO "Lake Sword World" (175 s, 5.0 M), Bocah Kentang Mungil "Dunia Kematian" (179 s, 4.3 M); all uploaded 2026-11-24 to 12-13. Only the story, the staging and the world are taken; the drawing stays the blocky look of DESIGN.md 14, and none of their characters, names, places or lines are used.
+
+16. **The world-rule story, in eight steps** (all 8 follow it; the jejak video already did, 2026-12-13):
+   1. **0 to 4 s, the rule:** the first sentence is the world's one absurd rule, "Di kota ini, ..." (every chess piece moves its own way, every Monday is eaten, every kid's sword waits in the lake). The second sentence gives the stake or the hero's place in it: "... dan aku satu-satunya yang ...", "kalau ..., kamu ...". This sentence is also the title (rule 15).
+   2. **About 10 to 25 s, the rule in everyday life:** three to five quick examples of how the town lives with it, each its own picture and its own small joke (a bishop mum who never walks straight to the fridge, a king dad who takes an hour to reach the sofa, the red-sword kids cook for the town). The rule sorts people into kinds, and each kind has a job.
+   3. **The limit:** one ban, one legend or one count ("sekali dalam 100 tahun", "cuma satu larangan", "di menit ke 300.000"): what the ending will pay off.
+   4. **The hero is the odd one:** "aku" has the weakest place in the rule (the pawn, no sword, the last letter of the queue, the one nobody kills), plus one warm family detail (grandma's saying, mum's sword cake, a little brother's flowers, three fritters in the lunch). A short line is said by someone and comes back at the end ("See you in the morning", "Swords are shy", "Dapurku, aturanku").
+   5. **The crisis uses the rule:** a rival or a deadline grows out of the rule itself (a villain who breaks the rule's balance, the last mile before the crusher, the fog closing at sunset). Numbers count down on screen and in the voice (the odometer, the squares left, the hour before the bell).
+   6. **The way out is a loophole planted early:** the hero wins through a detail shown in step 2 to 4 that nobody noticed (reverse does not count on the odometer, a pawn at the far side becomes anything, the blades bent away because they were bowing). Never a new power from nowhere.
+   7. **The climax is one big picture:** the whole board lights up, a thousand swords rise, a giant eye over the roofs, the sky rains calendar pages. Here the hyperbole kit goes big (DESIGN.md 14 n and o).
+   8. **The ending turns twice:** the warm close with the returning line, then a last comic line or a twist that hands back to the start ("the first thing I did was go back for my lunch", the strict teacher first in the queue, "did you see him waiting at the start?"). The loop of B12 lives here.
+   This is the long shape for Blok Town; rule 10 still holds: the hero wins through the world's rule, not by paying a rival back, and the escalating gags of rule 10 fill steps 2 and 5.
+17. **Length and pace of the study:** 98 to 179 s, most about 130 to 180 s; 2.7 to 3.7 words a second in Indonesian (4.5 in English); a cut every 1 to 2.3 s. Rule 11 (about 2.45 words a second, ian's pace) stays; plan 100 to 150 s for a world-rule story (`-create blocky 120`), about 245 to 370 words.
+18. **Where the people stand** (from the stills):
+   - The hero is in the middle of the frame, seen from the knees or waist up, turned three quarters to the camera, often looking into it; on a feeling word the face fills the frame.
+   - A second person stands beside or behind the hero in a two-shot, or the camera looks over one shoulder at the other; a speaker is never shown from the back for long.
+   - "Satu kota ..." is a crowd: many townsfolk in rows facing the camera on the square.
+   - Size is shown with something huge next to a small hero (a giant creature, a fog wall, a ladder against it, a giant eye).
+   - Every named person has one strong mark seen from afar (a hat, a name tag, a piece-shaped head, a cape), so a viewer knows them in a second (DESIGN.md B70 still gives each face and outfit its own).
+   - Inserts close in on an object with readable Indonesian text that carries the story (an odometer, a letter, a recipe card, a calendar page, a clock); the text is part of the shot, not a caption.
+19. **The world's shape:** one small town on one map, reused all through. A central square (alun-alun, a giant board, a market) with one tall landmark (a bell tower, a calendar tower, a church), houses round it, and a border with an outside beyond it (a line of white stones, a fog wall, buoys on a lake, a hill). The rule is built into the place (the square is the chessboard, the tower holds the calendar). Family beats are inside a home: the dinner table, the bedroom, the kitchen. Day for the everyday, sunset for the deadline, night for the crisis; the climax goes back to the square of the opening.
+
 ## Not decided yet
 
 - One-shot stories or a series (Studio asked; not answered yet).
-- The title pattern.
+- The title pattern: the world's rule as one sentence, "Di Kota Ini, ..." (rule 16 step 1), up to 70 characters (rule 15); judge it after 5 videos.
 - The YouTube Studio targets.
 
 These are added here from this channel's own numbers after the first 5 videos, as in `klipian-intip.md` and `sebatang-cerita.md`. Rules 3 to 9 are judged then too.
