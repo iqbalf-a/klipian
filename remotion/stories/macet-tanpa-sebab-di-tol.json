@@ -1,0 +1,172 @@
+{
+  "bible": 1,
+  "look": "iso",
+  "question": "Kenapa jalan tol bisa macet padahal di depan tidak ada kecelakaan?",
+  "titles": [
+    "Satu injakan rem bikin macet berjalan mundur 20 km per jam",
+    "22 mobil di jalan bundar, 3 menit kemudian macet sendiri",
+    "Macet tanpa sebab di tol: gelombang rem yang jalan mundur"
+  ],
+  "duration": 57.3,
+  "theme": "peach",
+  "stage": "round",
+  "captions": true,
+  "music": {
+    "track": "bed-campfire"
+  },
+  "thumb": "Macetnya jalan *mundur 20 km/jam*",
+  "claims": [
+    {
+      "text": "Dalam eksperimen di lintasan bundar sepanjang 230 m dengan 22 mobil yang diminta melaju sekitar 30 km/jam tanpa hambatan apa pun, arus awalnya lancar; gangguan kecil pada jarak antarmobil membesar, dan foto 3 menit kemudian menunjukkan gugus macet berisi lima mobil yang berhenti total.",
+      "beats": [
+        "uji",
+        "rem",
+        "stop"
+      ],
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001"
+      ]
+    },
+    {
+      "text": "Mobil di depan gugus macet mempercepat dan keluar, sementara mobil lain tiba di belakang gugus; pengulangan itu membuat gugus macet bertahan dan bergerak mundur.",
+      "beats": [
+        "rem",
+        "stop"
+      ],
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001"
+      ]
+    },
+    {
+      "text": "Mobil di luar gugus macet melaju sekitar 40 km/jam, sedangkan gugus macetnya bergerak mundur sekitar 20 km/jam, nilai yang sama dengan kecepatan gelombang macet yang diukur di jalan tol sungguhan.",
+      "beats": [
+        "hook",
+        "mundur"
+      ],
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001"
+      ]
+    },
+    {
+      "text": "BPJT menganjurkan rumus 3 detik untuk menjaga jarak aman di jalan tol, agar tetap punya jarak saat harus mengerem mendadak.",
+      "beats": [
+        "jarak"
+      ],
+      "sources": [
+        "https://oto.detik.com/tips-and-tricks-mobil/d-7333372/pahami-rumus-3-detik-di-jalan-tol-untuk-mencegah-tabrakan-beruntun"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Di Jepang, 22 mobil diminta muter di jalan bundar tanpa hambatan apa pun. Tiga menit kemudian, satu rem kecil berubah jadi macet yang berjalan mundur sekitar 20 km per jam, sama seperti gelombang macet di tol sungguhan. Kamu biasa jaga jarak berapa detik di tol?",
+    "hashtags": [
+      "#macet",
+      "#jalantol",
+      "#lalulintas",
+      "#mudik",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "jalan tol dari atas dengan deretan mobil, gelombang rem merah yang bergerak mundur",
+    "lintasan bundar berisi 22 mobil, gugus macet 5 mobil",
+    "penanda jarak 3 detik di pinggir jalan (tiang lampu)"
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6.8,
+      "narration": "Satu injakan rem bisa bikin macet berjalan mundur, dua puluh kilometer per jam.",
+      "text": "Macetnya jalan mundur",
+      "headline": "Macetnya jalan mundur",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 10.3,
+      "narration": "Di Jepang, dua puluh dua mobil diminta muter di jalan bundar dua ratus tiga puluh meter, tanpa hambatan apa pun.",
+      "text": "22 mobil, jalan bundar",
+      "headline": "22 mobil, jalan bundar",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "UJI DI JEPANG"
+    },
+    {
+      "id": "rem",
+      "kind": "normal",
+      "dur": 9.8,
+      "narration": "Awalnya semua lancar. Lalu satu mobil ngerem sedikit. Mobil di belakangnya ngerem lebih dalam, lalu yang di belakangnya lagi.",
+      "text": "Rem makin dalam",
+      "headline": "Rem makin dalam",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "AWALNYA LANCAR"
+    },
+    {
+      "id": "stop",
+      "kind": "normal",
+      "dur": 10.8,
+      "narration": "Tiga menit kemudian, lima mobil berhenti total, padahal jalan di depannya kosong. Tiap mobil baru jalan setelah mobil di depannya jalan.",
+      "text": "5 mobil berhenti total",
+      "headline": "5 mobil berhenti total",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "3 MENIT KEMUDIAN"
+    },
+    {
+      "id": "mundur",
+      "kind": "result",
+      "dur": 12.8,
+      "narration": "Mobil yang keluar dari macet lari empat puluh kilometer per jam, tapi gelombang macetnya mundur dua puluh kilometer per jam, sama seperti di tol sungguhan.",
+      "text": "Mundur 20 km/jam",
+      "headline": "Mundur 20 km/jam",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "GELOMBANG MACET"
+    },
+    {
+      "id": "jarak",
+      "kind": "tips",
+      "dur": 5.8,
+      "narration": "Makanya jaga jarak tiga detik, biar kamu cukup ngerem pelan. Ingat,",
+      "text": "Jaga jarak 3 detik",
+      "headline": "Jaga jarak 3 detik",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI TOL"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1.0,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ]
+}

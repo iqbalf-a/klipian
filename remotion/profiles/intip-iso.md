@@ -20,8 +20,9 @@ Why: iso is strongest at showing a whole place or system from above: cutaways, a
 ## First topics (ian 2026-12-12)
 
 1. **Macet tanpa sebab di tol**: why a toll road jams with no accident ahead and then suddenly flows again (the phantom jam: one driver brakes and the wave runs backwards through the queue).
+   Made second: story `macet-tanpa-sebab-di-tol` (iso, 45 s plan, stage 1, waiting for the voice); the hook is the jam wave running backwards at about 20 km/h (Sugiyama et al. 2008, 22 cars on a 230 m ring).
 2. **Perjalanan paket COD**: a cash-on-delivery parcel from the warehouse to the door, and the money's way back.
-   Made first, as "from the shop to the door" (ian 2026-12-12, after Studio's draft): story `perjalanan-paket-dari-toko-sam` (iso, 50 s, stage 1 on main d74dc17, waiting for the voice). The hook is the last mile as the costliest part (up to 53 % of the shipping cost); the COD money route is left for a later video.
+   Made first, as "from the shop to the door" (ian 2026-12-12, after Studio's draft): story `perjalanan-paket-dari-toko-sam` (iso, built to the voice on main e9129bf, optimised a981254). The hook was rewritten to a per-parcel estimate (about Rp1.500 by truck for 800 km against about Rp2.500 by courier for the last few km); the COD money route is left for a later video.
 
 ## Length and pacing (YouTube Studio's suggestion, saved by ian 2026-12-12; a trial, not yet this channel's numbers)
 
