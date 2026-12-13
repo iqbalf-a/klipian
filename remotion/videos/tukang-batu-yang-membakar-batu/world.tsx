@@ -100,7 +100,8 @@ const MAS_PARTS = (): MadeParts => ({
   columns: [-1, 1].map((s) => rbox(0.34, MAS_H, 0.34, 0.03).translate(s * (MAS_HW - 0.17), MAS_H / 2 + 0.18, MAS_HD - 0.17)),
   slab: rbox(MAS_HW * 2 + 0.5, 0.22, MAS_HD * 2 + 0.5, 0.04).translate(0, MAS_H + 0.29, 0),
   drum: lathe([[0, 0], [1.25, 0], [1.25, 0.45], [0, 0.45]], 48).translate(0, MAS_H + 0.4, 0),
-  dome: lathe(Array.from({ length: 17 }, (_, i) => { const a = (i / 16) * Math.PI / 2; return [1.32 * Math.cos(a) * (1 + 0.08 * Math.sin(a * 2)), 1.25 * Math.sin(a)] as [number, number]; }), 48).translate(0, MAS_H + 0.85, 0),
+  // B162: closed at its base (starts on the axis): an open shell let the sun through the rim past the drum, a lit arc inside its shadow
+  dome: lathe([[0, 0], ...Array.from({ length: 17 }, (_, i) => { const a = (i / 16) * Math.PI / 2; return [1.32 * Math.cos(a) * (1 + 0.08 * Math.sin(a * 2)), 1.25 * Math.sin(a)] as [number, number]; })], 48).translate(0, MAS_H + 0.85, 0),
   finial: lathe([[0, 0], [0.08, 0], [0.05, 0.25], [0.1, 0.35], [0.03, 0.5], [0, 0.55]], 32).translate(0, MAS_H + 2.08, 0),
   moon: ext(crescent(), 0.02).translate(0, MAS_H + 2.75, 0),
 });
@@ -153,7 +154,7 @@ const Traffic: React.FC<{ t: number }> = ({ t }) => <>{MOVERS.map((m) => { const
 const GROUND_PARTS = (): MadeParts => ({
   yards: [rbox(6.8, 0.02, 4.4, 0.01).translate(-2.8, 0, -0.9), rbox(5.4, 0.02, 4.0, 0.01).translate(3.1, 0, -0.5)],
   lane: rbox(16, 0.02, 1.3, 0.01).translate(0, 0.004, -3.75),
-  masyard: rbox(7.6, 0.02, 1.5, 0.01).translate(0, 0.004, -4.9),
+  masyard: rbox(7.6, 0.02, 1.5, 0.01).translate(0, 0.012, -4.9),   // B162: 8 mm above the lane it overlaps (at one height the two flickered in stripes)
 });
 const GROUND_MAT: Record<string, MadeMat> = { yards: { color: "#b08458", rough: 1, nrm: 1.3 }, lane: { color: "#cdb08a", rough: 1 }, masyard: { color: "#c9c2b4", ph: "concrete", rep: [4, 1] } };
 const ROAD_PARTS = (): MadeParts => ({
