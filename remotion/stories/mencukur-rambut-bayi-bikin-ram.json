@@ -1,0 +1,180 @@
+{
+  "bible": 1,
+  "question": "Apakah menggunduli bayi bikin rambutnya tumbuh lebih tebal?",
+  "titles": [
+    "Bayi Digundul Biar Rambutnya Tebal? Ternyata Tidak Begitu",
+    "Mencukur Rambut Bikin Tumbuh Lebih Tebal Itu Mitos, Ini Kata Penelitian",
+    "Kenapa Rambut Habis Dicukur Terasa Kasar, Padahal Tidak Lebih Tebal"
+  ],
+  "duration": 40,
+  "look": "2d",
+  "theme": "cream",
+  "stage": "island",
+  "captions": true,
+  "music": {
+    "track": "bed-picnic"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.5,
+      "narration": "Bayi digundul biar rambutnya tumbuh tebal. Benar begitu?",
+      "text": "Gundul bikin rambut tebal?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gundul bikin rambut tebal?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kasar",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Memang, rambut yang baru tumbuh terasa kasar. Ujung aslinya runcing, tapi dicukur jadi tumpul.",
+      "text": "Ujungnya jadi tumpul",
+      "kicker": "KENAPA TERASA KASAR",
+      "headline": "Ujungnya jadi tumpul",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akar",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Padahal rambut tumbuh dari akarnya di bawah kulit. Pisau cukur tidak menyentuhnya sama sekali.",
+      "text": "Akarnya tidak tersentuh",
+      "kicker": "DI BAWAH KULIT",
+      "headline": "Akarnya tidak tersentuh",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Peneliti pernah menyuruh lima pria mencukur satu kakinya tiap minggu. Lebar, kasar, dan cepat tumbuhnya tetap sama.",
+      "text": "Lima pria, satu kaki",
+      "kicker": "DIUJI",
+      "headline": "Lima pria, satu kaki",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 4,
+      "narration": "Jadi mencukur tidak bikin rambut lebih tebal.",
+      "text": "MITOS: cukur bikin tebal",
+      "kicker": "MITOS",
+      "headline": "Cukur tidak menebalkan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bawaan",
+      "kind": "tips",
+      "dur": 8,
+      "narration": "Tebal tipisnya rambut si kecil itu bawaan dari orang tuanya. Gundul atau tidak, hasilnya sama.",
+      "text": "Tebalnya dari bawaan",
+      "kicker": "YANG SEBENARNYA",
+      "headline": "Tebalnya dari bawaan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Batang rambut meruncing di ujungnya; mencukur memotong ujung itu jadi tumpul, sehingga rambut yang tumbuh lagi terasa kasar dan tampak lebih tebal.",
+      "beats": [
+        "kasar"
+      ],
+      "sources": [
+        "https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/",
+        "https://sites.utexas.edu/think-twice/2025/04/30/does-shaving-make-hair-grow-back-thicker-and-darker/"
+      ]
+    },
+    {
+      "text": "Mencukur hanya memotong rambut di permukaan kulit, tanpa memengaruhi folikel (akar) di bawahnya.",
+      "beats": [
+        "akar"
+      ],
+      "sources": [
+        "https://sites.utexas.edu/think-twice/2025/04/30/does-shaving-make-hair-grow-back-thicker-and-darker/"
+      ]
+    },
+    {
+      "text": "Dalam penelitian tahun 1970, lima pria mencukur satu kaki tiap minggu; tidak ada perbedaan bermakna pada lebar, kekasaran, atau kecepatan tumbuh rambut.",
+      "beats": [
+        "uji"
+      ],
+      "sources": [
+        "https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/"
+      ]
+    },
+    {
+      "text": "Mencukur tidak mengubah ketebalan atau kecepatan tumbuh rambut.",
+      "beats": [
+        "hasil"
+      ],
+      "sources": [
+        "https://sites.utexas.edu/think-twice/2025/04/30/does-shaving-make-hair-grow-back-thicker-and-darker/",
+        "https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/"
+      ]
+    },
+    {
+      "text": "Menggunduli kepala bayi tidak membuat rambutnya tumbuh lebih tebal; tekstur dan kecepatan tumbuh rambut ditentukan oleh genetika.",
+      "beats": [
+        "bawaan"
+      ],
+      "sources": [
+        "https://healthcare.utah.edu/the-scope/kids-zone/all/2021/04/debunking-old-wives-tales-babys-hair"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Bayi sering digundul biar rambutnya tumbuh tebal? Rambut tumbuh dari akarnya di bawah kulit, dan pisau cukur cuma memotong batangnya. Ujung yang terpotong jadi tumpul, jadi terasa kasar dan tampak tebal. Penelitian pada lima pria yang mencukur satu kakinya tiap minggu tidak menemukan perbedaan lebar, kekasaran, atau kecepatan tumbuh. Tebal tipisnya rambut itu bawaan. Sumber: Scientific American; University of Utah Health; UT Austin Think Twice.\n\nDulu kamu juga digundul waktu bayi?",
+    "hashtags": [
+      "#rambut",
+      "#bayi",
+      "#mitos",
+      "#faktaseru",
+      "#shorts"
+    ]
+  },
+  "thumb": "Digundul biar *rambut tebal*?",
+  "needs": []
+}
