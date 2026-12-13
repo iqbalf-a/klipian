@@ -1,4 +1,4 @@
-/* Di Kota Ini Jejak Kaki Semua Orang Menyala Sesuai Perasaannya, Punyaku Bening — the timing of this video (pure: no React here). The beats come from story.json (retimed to the voice);
+/* Di Kota Ini Jejak Kaki Semua Orang Menyala Sesuai Perasaannya — the timing of this video (pure: no React here). The beats come from story.json (retimed to the voice);
    nothing is hard-coded here. No sting (B132), the outro is the loop-back. */
 import type { StoryT } from "../../src/schema.ts";
 
