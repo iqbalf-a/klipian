@@ -1,0 +1,6 @@
+{
+  "kind": "instalasi-air-dan-pipa-jalan",
+  "name": "Instalasi pengolahan air dan pipa di bawah jalan",
+  "fits": "the way of tap water: a house yard with buckets under the tap, a treatment plant from the river to the reservoir, a street cut open over the main pipe",
+  "places": ["halaman rumah dengan tiga ember", "instalasi pengolahan air dari sungai ke reservoir", "jalan yang dipotong dengan pipa utama dan rumah-rumah"]
+}

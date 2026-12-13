@@ -7,7 +7,7 @@
   "Air PDAM bocor 33,9 persen di jalan, ke mana perginya?",
   "Dari sungai ke keranmu: ke mana sepertiga air PDAM hilang"
  ],
- "duration": 58.7,
+ "duration": 50.34,
  "theme": "mint",
  "stage": "strip",
  "captions": true,
@@ -67,7 +67,7 @@
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 6.5,
+   "dur": 5.8,
    "narration": "Dari tiga ember air PDAM, sekitar satu ember hilang sebelum sampai ke keranmu.",
    "text": "1 dari 3 ember hilang",
    "scene": {
@@ -75,12 +75,79 @@
     "items": []
    },
    "sfx": "none",
-   "headline": "1 dari 3 ember hilang"
+   "headline": "1 dari 3 ember hilang",
+   "words": [
+    {
+     "w": "Dari",
+     "a": 0.0,
+     "b": 0.26
+    },
+    {
+     "w": "tiga",
+     "a": 0.26,
+     "b": 0.52
+    },
+    {
+     "w": "ember",
+     "a": 0.52,
+     "b": 0.78
+    },
+    {
+     "w": "air",
+     "a": 0.78,
+     "b": 1.04
+    },
+    {
+     "w": "PDAM,",
+     "a": 1.04,
+     "b": 1.68
+    },
+    {
+     "w": "sekitar",
+     "a": 1.68,
+     "b": 2.32
+    },
+    {
+     "w": "satu",
+     "a": 2.32,
+     "b": 2.68
+    },
+    {
+     "w": "ember",
+     "a": 2.68,
+     "b": 3.14
+    },
+    {
+     "w": "hilang",
+     "a": 3.14,
+     "b": 3.82
+    },
+    {
+     "w": "sebelum",
+     "a": 3.82,
+     "b": 4.22
+    },
+    {
+     "w": "sampai",
+     "a": 4.22,
+     "b": 4.6
+    },
+    {
+     "w": "ke",
+     "a": 4.6,
+     "b": 4.76
+    },
+    {
+     "w": "keranmu.",
+     "a": 4.76,
+     "b": 5.14
+    }
+   ]
   },
   {
    "id": "olah",
    "kind": "normal",
-   "dur": 11,
+   "dur": 9.3,
    "narration": "Airnya diambil dari sungai yang keruh. Dikasih klor, lalu bahan penggumpal, biar kotoran kecilnya menggumpal. Gumpalannya mengendap di kolam, sisanya disaring.",
    "text": "Klor, gumpal, endap, saring",
    "scene": {
@@ -89,12 +156,119 @@
    },
    "sfx": "none",
    "headline": "Klor, gumpal, endap, saring",
-   "kicker": "DI INSTALASI"
+   "kicker": "DI INSTALASI",
+   "words": [
+    {
+     "w": "Airnya",
+     "a": 0.0,
+     "b": 0.44
+    },
+    {
+     "w": "diambil",
+     "a": 0.44,
+     "b": 0.78
+    },
+    {
+     "w": "dari",
+     "a": 0.78,
+     "b": 0.94
+    },
+    {
+     "w": "sungai",
+     "a": 0.94,
+     "b": 1.2
+    },
+    {
+     "w": "yang",
+     "a": 1.2,
+     "b": 1.3
+    },
+    {
+     "w": "keruh.",
+     "a": 1.3,
+     "b": 1.58
+    },
+    {
+     "w": "Dikasih",
+     "a": 2.04,
+     "b": 2.38
+    },
+    {
+     "w": "klor,",
+     "a": 2.38,
+     "b": 2.68
+    },
+    {
+     "w": "lalu",
+     "a": 2.9,
+     "b": 3.28
+    },
+    {
+     "w": "bahan",
+     "a": 3.28,
+     "b": 3.52
+    },
+    {
+     "w": "penggumpal,",
+     "a": 3.52,
+     "b": 4.12
+    },
+    {
+     "w": "biar",
+     "a": 4.42,
+     "b": 4.54
+    },
+    {
+     "w": "kotoran",
+     "a": 4.54,
+     "b": 4.88
+    },
+    {
+     "w": "kecilnya",
+     "a": 4.88,
+     "b": 5.24
+    },
+    {
+     "w": "menggumpal.",
+     "a": 5.24,
+     "b": 5.72
+    },
+    {
+     "w": "Gumpalannya",
+     "a": 6.34,
+     "b": 6.82
+    },
+    {
+     "w": "mengendap",
+     "a": 6.82,
+     "b": 7.22
+    },
+    {
+     "w": "di",
+     "a": 7.22,
+     "b": 7.36
+    },
+    {
+     "w": "kolam,",
+     "a": 7.36,
+     "b": 7.78
+    },
+    {
+     "w": "sisanya",
+     "a": 8.04,
+     "b": 8.3
+    },
+    {
+     "w": "disaring.",
+     "a": 8.3,
+     "b": 8.7
+    }
+   ]
   },
   {
    "id": "pipa",
    "kind": "normal",
-   "dur": 10.5,
+   "dur": 8.3,
    "narration": "Air bersihnya ditampung di reservoir, lalu didorong lewat pipa di bawah jalan sampai ke rumahmu. Di perjalanan inilah airnya hilang.",
    "text": "Hilangnya di pipa",
    "scene": {
@@ -103,12 +277,114 @@
    },
    "sfx": "none",
    "headline": "Hilangnya di pipa",
-   "kicker": "DI BAWAH JALAN"
+   "kicker": "DI BAWAH JALAN",
+   "words": [
+    {
+     "w": "Air",
+     "a": 0.0,
+     "b": 0.36
+    },
+    {
+     "w": "bersihnya",
+     "a": 0.36,
+     "b": 0.72
+    },
+    {
+     "w": "ditampung",
+     "a": 0.72,
+     "b": 1.06
+    },
+    {
+     "w": "di",
+     "a": 1.06,
+     "b": 1.16
+    },
+    {
+     "w": "reservoir,",
+     "a": 1.16,
+     "b": 1.6
+    },
+    {
+     "w": "lalu",
+     "a": 2.04,
+     "b": 2.28
+    },
+    {
+     "w": "didorong",
+     "a": 2.28,
+     "b": 2.86
+    },
+    {
+     "w": "lewat",
+     "a": 2.86,
+     "b": 3.14
+    },
+    {
+     "w": "pipa",
+     "a": 3.14,
+     "b": 3.52
+    },
+    {
+     "w": "di",
+     "a": 3.52,
+     "b": 3.64
+    },
+    {
+     "w": "bawah",
+     "a": 3.64,
+     "b": 3.86
+    },
+    {
+     "w": "jalan",
+     "a": 3.86,
+     "b": 4.16
+    },
+    {
+     "w": "sampai",
+     "a": 4.16,
+     "b": 4.8
+    },
+    {
+     "w": "ke",
+     "a": 4.8,
+     "b": 4.98
+    },
+    {
+     "w": "rumahmu.",
+     "a": 4.98,
+     "b": 5.3
+    },
+    {
+     "w": "Di",
+     "a": 5.78,
+     "b": 6.1
+    },
+    {
+     "w": "perjalanan",
+     "a": 6.1,
+     "b": 6.62
+    },
+    {
+     "w": "inilah",
+     "a": 6.62,
+     "b": 6.98
+    },
+    {
+     "w": "airnya",
+     "a": 6.98,
+     "b": 7.36
+    },
+    {
+     "w": "hilang.",
+     "a": 7.36,
+     "b": 7.78
+    }
+   ]
   },
   {
    "id": "hilang",
    "kind": "normal",
-   "dur": 10.5,
+   "dur": 8.08,
    "narration": "Sebagian bocor dari pipa yang retak. Sebagian lagi tidak tercatat: meteran salah baca, sambungan tanpa meteran, sampai sambungan liar.",
    "text": "Bocor, salah catat, liar",
    "scene": {
@@ -117,12 +393,109 @@
    },
    "sfx": "none",
    "headline": "Bocor, salah catat, liar",
-   "kicker": "KE MANA PERGINYA"
+   "kicker": "KE MANA PERGINYA",
+   "words": [
+    {
+     "w": "Sebagian",
+     "a": 0.0,
+     "b": 0.68
+    },
+    {
+     "w": "bocor",
+     "a": 0.68,
+     "b": 0.96
+    },
+    {
+     "w": "dari",
+     "a": 0.96,
+     "b": 1.18
+    },
+    {
+     "w": "pipa",
+     "a": 1.18,
+     "b": 1.5
+    },
+    {
+     "w": "yang",
+     "a": 1.5,
+     "b": 1.6
+    },
+    {
+     "w": "retak.",
+     "a": 1.6,
+     "b": 1.94
+    },
+    {
+     "w": "Sebagian",
+     "a": 2.4,
+     "b": 2.72
+    },
+    {
+     "w": "lagi",
+     "a": 2.72,
+     "b": 2.9
+    },
+    {
+     "w": "tidak",
+     "a": 2.9,
+     "b": 3.1
+    },
+    {
+     "w": "tercatat:",
+     "a": 3.1,
+     "b": 3.62
+    },
+    {
+     "w": "meteran",
+     "a": 4.16,
+     "b": 4.44
+    },
+    {
+     "w": "salah",
+     "a": 4.44,
+     "b": 4.62
+    },
+    {
+     "w": "baca,",
+     "a": 4.62,
+     "b": 5.1
+    },
+    {
+     "w": "sambungan",
+     "a": 5.42,
+     "b": 5.74
+    },
+    {
+     "w": "tanpa",
+     "a": 5.74,
+     "b": 6.0
+    },
+    {
+     "w": "meteran,",
+     "a": 6.0,
+     "b": 6.52
+    },
+    {
+     "w": "sampai",
+     "a": 6.52,
+     "b": 7.1
+    },
+    {
+     "w": "sambungan",
+     "a": 7.1,
+     "b": 7.46
+    },
+    {
+     "w": "liar.",
+     "a": 7.46,
+     "b": 7.68
+    }
+   ]
   },
   {
    "id": "angka",
    "kind": "result",
-   "dur": 12,
+   "dur": 11.76,
    "narration": "Tahun dua ribu dua puluh tiga, rata-rata kebocoran air PDAM se-Indonesia tiga puluh tiga koma sembilan persen. Air yang sudah dijernihkan, hilang tanpa pernah dibayar.",
    "text": "33,9% bocor, 2023",
    "scene": {
@@ -131,12 +504,139 @@
    },
    "sfx": "none",
    "headline": "33,9% bocor, 2023",
-   "kicker": "SE-INDONESIA"
+   "kicker": "SE-INDONESIA",
+   "words": [
+    {
+     "w": "Tahun",
+     "a": 0.0,
+     "b": 0.62
+    },
+    {
+     "w": "dua",
+     "a": 0.62,
+     "b": 0.752
+    },
+    {
+     "w": "ribu",
+     "a": 0.752,
+     "b": 0.884
+    },
+    {
+     "w": "dua",
+     "a": 0.884,
+     "b": 1.016
+    },
+    {
+     "w": "puluh",
+     "a": 1.016,
+     "b": 1.148
+    },
+    {
+     "w": "tiga,",
+     "a": 1.148,
+     "b": 1.28
+    },
+    {
+     "w": "rata-rata",
+     "a": 1.78,
+     "b": 2.3
+    },
+    {
+     "w": "kebocoran",
+     "a": 2.3,
+     "b": 2.76
+    },
+    {
+     "w": "air",
+     "a": 2.76,
+     "b": 2.98
+    },
+    {
+     "w": "PDAM",
+     "a": 2.98,
+     "b": 3.6
+    },
+    {
+     "w": "se-Indonesia",
+     "a": 3.6,
+     "b": 4.26
+    },
+    {
+     "w": "tiga",
+     "a": 4.26,
+     "b": 4.9
+    },
+    {
+     "w": "puluh",
+     "a": 4.9,
+     "b": 5.2
+    },
+    {
+     "w": "tiga",
+     "a": 5.2,
+     "b": 5.28
+    },
+    {
+     "w": "koma",
+     "a": 5.28,
+     "b": 5.54
+    },
+    {
+     "w": "sembilan",
+     "a": 5.54,
+     "b": 5.8
+    },
+    {
+     "w": "persen.",
+     "a": 5.8,
+     "b": 6.22
+    },
+    {
+     "w": "Air",
+     "a": 7.4,
+     "b": 8.14
+    },
+    {
+     "w": "yang",
+     "a": 8.14,
+     "b": 8.32
+    },
+    {
+     "w": "sudah",
+     "a": 8.32,
+     "b": 8.52
+    },
+    {
+     "w": "dijernihkan,",
+     "a": 8.52,
+     "b": 9.14
+    },
+    {
+     "w": "hilang",
+     "a": 9.14,
+     "b": 9.88
+    },
+    {
+     "w": "tanpa",
+     "a": 9.88,
+     "b": 10.18
+    },
+    {
+     "w": "pernah",
+     "a": 10.18,
+     "b": 10.44
+    },
+    {
+     "w": "dibayar.",
+     "a": 10.44,
+     "b": 11.08
+    }
+   ]
   },
   {
    "id": "tips",
    "kind": "tips",
-   "dur": 7.5,
+   "dur": 6.4,
    "narration": "Jadi kalau lihat pipa PDAM bocor di jalan, laporkan. Karena dari tiga ember air PDAM...",
    "text": "Pipa bocor? Laporkan",
    "scene": {
@@ -145,7 +645,84 @@
    },
    "sfx": "none",
    "headline": "Pipa bocor? Laporkan",
-   "kicker": "KAMU BISA BANTU"
+   "kicker": "KAMU BISA BANTU",
+   "words": [
+    {
+     "w": "Jadi",
+     "a": 0.0,
+     "b": 0.46
+    },
+    {
+     "w": "kalau",
+     "a": 0.82,
+     "b": 0.92
+    },
+    {
+     "w": "lihat",
+     "a": 0.92,
+     "b": 1.12
+    },
+    {
+     "w": "pipa",
+     "a": 1.12,
+     "b": 1.36
+    },
+    {
+     "w": "PDAM",
+     "a": 1.36,
+     "b": 1.8
+    },
+    {
+     "w": "bocor",
+     "a": 1.8,
+     "b": 2.08
+    },
+    {
+     "w": "di",
+     "a": 2.08,
+     "b": 2.22
+    },
+    {
+     "w": "jalan,",
+     "a": 2.22,
+     "b": 2.52
+    },
+    {
+     "w": "laporkan.",
+     "a": 2.8,
+     "b": 3.58
+    },
+    {
+     "w": "Karena",
+     "a": 3.92,
+     "b": 4.46
+    },
+    {
+     "w": "dari",
+     "a": 4.76,
+     "b": 4.94
+    },
+    {
+     "w": "tiga",
+     "a": 4.94,
+     "b": 5.3
+    },
+    {
+     "w": "ember",
+     "a": 5.3,
+     "b": 5.58
+    },
+    {
+     "w": "air",
+     "a": 5.58,
+     "b": 5.78
+    },
+    {
+     "w": "PDAM...",
+     "a": 5.78,
+     "b": 6.4
+    }
+   ]
   },
   {
    "id": "outro",
