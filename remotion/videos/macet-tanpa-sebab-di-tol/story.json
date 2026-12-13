@@ -1,0 +1,729 @@
+{
+  "bible": 1,
+  "question": "Kenapa jalan tol bisa macet padahal di depan tidak ada kecelakaan?",
+  "titles": [
+    "Satu injakan rem bikin macet berjalan mundur 20 km per jam",
+    "22 mobil di jalan bundar, 3 menit kemudian macet sendiri",
+    "Macet tanpa sebab di tol: gelombang rem yang jalan mundur"
+  ],
+  "duration": 44.8,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6.66,
+      "narration": "Satu injakan rem bisa bikin macet berjalan mundur, dua puluh kilometer per jam.",
+      "headline": "Macetnya jalan mundur",
+      "text": "Macetnya jalan mundur",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Satu",
+          "a": 0.0,
+          "b": 0.5
+        },
+        {
+          "w": "injakan",
+          "a": 0.5,
+          "b": 1.04
+        },
+        {
+          "w": "rem",
+          "a": 1.04,
+          "b": 1.38
+        },
+        {
+          "w": "bisa",
+          "a": 1.38,
+          "b": 2.02
+        },
+        {
+          "w": "bikin",
+          "a": 2.02,
+          "b": 2.3
+        },
+        {
+          "w": "macet",
+          "a": 2.3,
+          "b": 2.6
+        },
+        {
+          "w": "berjalan",
+          "a": 2.6,
+          "b": 2.98
+        },
+        {
+          "w": "mundur",
+          "a": 2.98,
+          "b": 3.4
+        },
+        {
+          "w": "dua",
+          "a": 3.4,
+          "b": 3.84
+        },
+        {
+          "w": "puluh",
+          "a": 3.84,
+          "b": 4.3
+        },
+        {
+          "w": "kilometer",
+          "a": 4.3,
+          "b": 4.88
+        },
+        {
+          "w": "per",
+          "a": 4.88,
+          "b": 5.18
+        },
+        {
+          "w": "jam.",
+          "a": 5.18,
+          "b": 5.5
+        }
+      ]
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 6.94,
+      "narration": "Di Jepang, dua puluh dua mobil diminta muter di jalan bundar dua ratus tiga puluh meter, tanpa hambatan apa pun.",
+      "kicker": "UJI DI JEPANG",
+      "headline": "22 mobil, jalan bundar",
+      "text": "22 mobil, jalan bundar",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "di",
+          "a": 0.0,
+          "b": 0.12
+        },
+        {
+          "w": "Jepang,",
+          "a": 0.12,
+          "b": 0.52
+        },
+        {
+          "w": "dua",
+          "a": 0.84,
+          "b": 0.96
+        },
+        {
+          "w": "puluh",
+          "a": 0.96,
+          "b": 1.14
+        },
+        {
+          "w": "dua",
+          "a": 1.14,
+          "b": 1.26
+        },
+        {
+          "w": "mobil",
+          "a": 1.26,
+          "b": 1.58
+        },
+        {
+          "w": "diminta",
+          "a": 1.58,
+          "b": 1.98
+        },
+        {
+          "w": "muter",
+          "a": 1.98,
+          "b": 2.36
+        },
+        {
+          "w": "di",
+          "a": 2.36,
+          "b": 2.52
+        },
+        {
+          "w": "jalan",
+          "a": 2.52,
+          "b": 2.8
+        },
+        {
+          "w": "bundar",
+          "a": 2.8,
+          "b": 3.3
+        },
+        {
+          "w": "dua",
+          "a": 3.3,
+          "b": 3.62
+        },
+        {
+          "w": "ratus",
+          "a": 3.62,
+          "b": 3.9
+        },
+        {
+          "w": "tiga",
+          "a": 3.9,
+          "b": 4.12
+        },
+        {
+          "w": "puluh",
+          "a": 4.12,
+          "b": 4.34
+        },
+        {
+          "w": "meter,",
+          "a": 4.34,
+          "b": 4.56
+        },
+        {
+          "w": "tanpa",
+          "a": 4.88,
+          "b": 5.46
+        },
+        {
+          "w": "hambatan",
+          "a": 5.46,
+          "b": 5.88
+        },
+        {
+          "w": "apa",
+          "a": 5.88,
+          "b": 6.08
+        },
+        {
+          "w": "pun.",
+          "a": 6.08,
+          "b": 6.28
+        }
+      ]
+    },
+    {
+      "id": "rem",
+      "kind": "normal",
+      "dur": 8.16,
+      "narration": "Awalnya semua lancar. Lalu satu mobil ngerem sedikit. Mobil di belakangnya ngerem lebih dalam, lalu yang di belakangnya lagi.",
+      "kicker": "AWALNYA LANCAR",
+      "headline": "Rem makin dalam",
+      "text": "Rem makin dalam",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Awalnya",
+          "a": -0.0,
+          "b": 0.42
+        },
+        {
+          "w": "semua",
+          "a": 0.42,
+          "b": 0.72
+        },
+        {
+          "w": "lancar,",
+          "a": 0.72,
+          "b": 1.16
+        },
+        {
+          "w": "lalu",
+          "a": 1.48,
+          "b": 1.92
+        },
+        {
+          "w": "satu",
+          "a": 1.92,
+          "b": 2.44
+        },
+        {
+          "w": "mobil",
+          "a": 2.44,
+          "b": 2.72
+        },
+        {
+          "w": "ngerem",
+          "a": 2.72,
+          "b": 2.92
+        },
+        {
+          "w": "sedikit.",
+          "a": 2.92,
+          "b": 3.24
+        },
+        {
+          "w": "Mobil",
+          "a": 3.66,
+          "b": 4.04
+        },
+        {
+          "w": "di",
+          "a": 4.04,
+          "b": 4.14
+        },
+        {
+          "w": "belakangnya",
+          "a": 4.14,
+          "b": 4.6
+        },
+        {
+          "w": "ngerem",
+          "a": 4.6,
+          "b": 4.98
+        },
+        {
+          "w": "lebih",
+          "a": 4.98,
+          "b": 5.18
+        },
+        {
+          "w": "dalam,",
+          "a": 5.18,
+          "b": 5.44
+        },
+        {
+          "w": "lalu",
+          "a": 5.7,
+          "b": 6.14
+        },
+        {
+          "w": "yang",
+          "a": 6.14,
+          "b": 6.24
+        },
+        {
+          "w": "di",
+          "a": 6.24,
+          "b": 6.32
+        },
+        {
+          "w": "belakangnya",
+          "a": 6.32,
+          "b": 6.78
+        },
+        {
+          "w": "lagi.",
+          "a": 6.78,
+          "b": 7.04
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "kind": "normal",
+      "dur": 8.24,
+      "narration": "Tiga menit kemudian, lima mobil berhenti total, padahal jalan di depannya kosong. Tiap mobil baru jalan setelah mobil di depannya jalan.",
+      "kicker": "3 MENIT KEMUDIAN",
+      "headline": "5 mobil berhenti total",
+      "text": "5 mobil berhenti total",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Tiga",
+          "a": 0.0,
+          "b": 0.44
+        },
+        {
+          "w": "menit",
+          "a": 0.44,
+          "b": 0.7
+        },
+        {
+          "w": "kemudian,",
+          "a": 0.7,
+          "b": 1.24
+        },
+        {
+          "w": "lima",
+          "a": 1.58,
+          "b": 1.84
+        },
+        {
+          "w": "mobil",
+          "a": 1.84,
+          "b": 2.08
+        },
+        {
+          "w": "berhenti",
+          "a": 2.08,
+          "b": 2.4
+        },
+        {
+          "w": "total,",
+          "a": 2.4,
+          "b": 2.84
+        },
+        {
+          "w": "padahal",
+          "a": 3.36,
+          "b": 3.72
+        },
+        {
+          "w": "jalan",
+          "a": 3.72,
+          "b": 3.92
+        },
+        {
+          "w": "di",
+          "a": 3.92,
+          "b": 4.0
+        },
+        {
+          "w": "depannya",
+          "a": 4.0,
+          "b": 4.32
+        },
+        {
+          "w": "kosong.",
+          "a": 4.32,
+          "b": 4.94
+        },
+        {
+          "w": "Tiap",
+          "a": 5.48,
+          "b": 5.72
+        },
+        {
+          "w": "mobil",
+          "a": 5.72,
+          "b": 5.94
+        },
+        {
+          "w": "baru",
+          "a": 5.94,
+          "b": 6.14
+        },
+        {
+          "w": "jalan",
+          "a": 6.14,
+          "b": 6.42
+        },
+        {
+          "w": "setelah",
+          "a": 6.42,
+          "b": 6.66
+        },
+        {
+          "w": "mobil",
+          "a": 6.66,
+          "b": 6.88
+        },
+        {
+          "w": "di",
+          "a": 6.88,
+          "b": 7.0
+        },
+        {
+          "w": "depannya",
+          "a": 7.0,
+          "b": 7.24
+        },
+        {
+          "w": "jalan.",
+          "a": 7.24,
+          "b": 7.54
+        }
+      ]
+    },
+    {
+      "id": "mundur",
+      "kind": "result",
+      "dur": 9.5,
+      "narration": "Mobil yang keluar dari macet lari empat puluh kilometer per jam, tapi gelombang macetnya mundur dua puluh kilometer per jam, sama seperti di tol sungguhan.",
+      "kicker": "GELOMBANG MACET",
+      "headline": "Mundur 20 km/jam",
+      "text": "Mundur 20 km/jam",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Mobil",
+          "a": 0.0,
+          "b": 0.42
+        },
+        {
+          "w": "yang",
+          "a": 0.42,
+          "b": 0.54
+        },
+        {
+          "w": "keluar",
+          "a": 0.54,
+          "b": 0.78
+        },
+        {
+          "w": "dari",
+          "a": 0.78,
+          "b": 0.96
+        },
+        {
+          "w": "macet",
+          "a": 0.96,
+          "b": 1.38
+        },
+        {
+          "w": "lari",
+          "a": 1.38,
+          "b": 1.78
+        },
+        {
+          "w": "empat",
+          "a": 1.78,
+          "b": 2.12
+        },
+        {
+          "w": "puluh",
+          "a": 2.12,
+          "b": 2.36
+        },
+        {
+          "w": "kilometer",
+          "a": 2.36,
+          "b": 2.68
+        },
+        {
+          "w": "per",
+          "a": 2.68,
+          "b": 2.9
+        },
+        {
+          "w": "jam,",
+          "a": 2.9,
+          "b": 3.1
+        },
+        {
+          "w": "tapi",
+          "a": 3.36,
+          "b": 3.9
+        },
+        {
+          "w": "gelombang",
+          "a": 3.9,
+          "b": 4.2
+        },
+        {
+          "w": "macetnya",
+          "a": 4.2,
+          "b": 4.58
+        },
+        {
+          "w": "mundur",
+          "a": 4.58,
+          "b": 4.94
+        },
+        {
+          "w": "dua",
+          "a": 4.94,
+          "b": 5.14
+        },
+        {
+          "w": "puluh",
+          "a": 5.14,
+          "b": 5.36
+        },
+        {
+          "w": "kilometer",
+          "a": 5.36,
+          "b": 5.66
+        },
+        {
+          "w": "per",
+          "a": 5.66,
+          "b": 5.86
+        },
+        {
+          "w": "jam,",
+          "a": 5.86,
+          "b": 6.2
+        },
+        {
+          "w": "sama",
+          "a": 6.7,
+          "b": 7.0
+        },
+        {
+          "w": "seperti",
+          "a": 7.0,
+          "b": 7.4
+        },
+        {
+          "w": "di",
+          "a": 7.4,
+          "b": 7.54
+        },
+        {
+          "w": "tol",
+          "a": 7.54,
+          "b": 7.74
+        },
+        {
+          "w": "sungguhan.",
+          "a": 7.74,
+          "b": 8.24
+        }
+      ]
+    },
+    {
+      "id": "jarak",
+      "kind": "tips",
+      "dur": 4.6,
+      "narration": "Makanya jaga jarak tiga detik, biar kamu cukup ngerem pelan. Ingat,",
+      "kicker": "DI TOL",
+      "headline": "Jaga jarak 3 detik",
+      "text": "Jaga jarak 3 detik",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "makanya",
+          "a": 0.0,
+          "b": 0.52
+        },
+        {
+          "w": "jaga",
+          "a": 0.52,
+          "b": 1.0
+        },
+        {
+          "w": "jarak",
+          "a": 1.0,
+          "b": 1.32
+        },
+        {
+          "w": "tiga",
+          "a": 1.32,
+          "b": 1.54
+        },
+        {
+          "w": "detik,",
+          "a": 1.54,
+          "b": 2.08
+        },
+        {
+          "w": "biar",
+          "a": 2.2,
+          "b": 2.5
+        },
+        {
+          "w": "kamu",
+          "a": 2.5,
+          "b": 2.78
+        },
+        {
+          "w": "cukup",
+          "a": 2.78,
+          "b": 3.04
+        },
+        {
+          "w": "ngerem",
+          "a": 3.04,
+          "b": 3.24
+        },
+        {
+          "w": "pelan.",
+          "a": 3.24,
+          "b": 3.74
+        },
+        {
+          "w": "Ingat!",
+          "a": 4.1,
+          "b": 4.6
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Dalam eksperimen di lintasan bundar sepanjang 230 m dengan 22 mobil yang diminta melaju sekitar 30 km/jam tanpa hambatan apa pun, arus awalnya lancar; gangguan kecil pada jarak antarmobil membesar, dan foto 3 menit kemudian menunjukkan gugus macet berisi lima mobil yang berhenti total.",
+      "beats": [
+        "uji",
+        "rem",
+        "stop"
+      ],
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001"
+      ]
+    },
+    {
+      "text": "Mobil di depan gugus macet mempercepat dan keluar, sementara mobil lain tiba di belakang gugus; pengulangan itu membuat gugus macet bertahan dan bergerak mundur.",
+      "beats": [
+        "rem",
+        "stop"
+      ],
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001"
+      ]
+    },
+    {
+      "text": "Mobil di luar gugus macet melaju sekitar 40 km/jam, sedangkan gugus macetnya bergerak mundur sekitar 20 km/jam, nilai yang sama dengan kecepatan gelombang macet yang diukur di jalan tol sungguhan.",
+      "beats": [
+        "hook",
+        "mundur"
+      ],
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001"
+      ]
+    },
+    {
+      "text": "BPJT menganjurkan rumus 3 detik untuk menjaga jarak aman di jalan tol, agar tetap punya jarak saat harus mengerem mendadak.",
+      "beats": [
+        "jarak"
+      ],
+      "sources": [
+        "https://oto.detik.com/tips-and-tricks-mobil/d-7333372/pahami-rumus-3-detik-di-jalan-tol-untuk-mencegah-tabrakan-beruntun"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Di Jepang, 22 mobil diminta muter di jalan bundar tanpa hambatan apa pun. Tiga menit kemudian, satu rem kecil berubah jadi macet yang berjalan mundur sekitar 20 km per jam, sama seperti gelombang macet di tol sungguhan. Kamu biasa jaga jarak berapa detik di tol?",
+    "hashtags": [
+      "#macet",
+      "#jalantol",
+      "#lalulintas",
+      "#mudik",
+      "#shorts"
+    ]
+  },
+  "thumb": "Macetnya jalan *mundur 20 km/jam*",
+  "needs": [
+    "jalan tol dari atas dengan deretan mobil, gelombang rem merah yang bergerak mundur",
+    "lintasan bundar berisi 22 mobil, gugus macet 5 mobil",
+    "penanda jarak 3 detik di pinggir jalan (tiang lampu)"
+  ],
+  "stage": "round",
+  "theme": "peach",
+  "look": "iso",
+  "captions": true,
+  "music": {
+    "track": "bed-train"
+  }
+}
