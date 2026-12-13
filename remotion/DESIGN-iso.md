@@ -102,3 +102,5 @@ A cable is a **smooth curve**: `cablePath(route)` rounds every corner (a cubic b
 **The loop's subject has stopped before the outro.** When the last frame is frame 0 again, the subject's own move (a car braking, a parcel landing) ends at least 0.5 s before the outro starts; check it with the plan's numbers (its position at the outro and at the end are the same) before rendering.
 
 **A follow camera reads its subject every frame.** A camera that rides with a moving thing is the subject's own position each frame (a follow window blended in and out of the keyed camera), never keys every 0.25 s: `cam2At` eases in and out between keys, so dense keys stutter.
+
+**A comment never sits inside a list line.** A `//` comment in the middle of a one-line list of camera keys (or of things) silently drops everything after it on that line: the parcel video lost its close push on the chute that way (a981254 to c21102a). Put the comment on its own line above the list, and check a changed camera on the stills of the beat it moves.
