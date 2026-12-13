@@ -90,3 +90,15 @@ A cable is a **smooth curve**: `cablePath(route)` rounds every corner (a cubic b
 **A card never covers the moving subject.** When the subject (the courier's motorbike, the truck) rides in the lower half, the card goes to the upper half, under the top text; the card may change place between beats. The price card first sat at y 1150 and hid the motorbike; it moved to y 500. Check: every still over the card's time shows the subject whole.
 
 **A big floor is filmed close and along the hero's move.** A wide floor (a sorting hall, a warehouse) is shown at zoom 0.8 or more, and the camera rides along with the viewer's own thing (keys from its start to its end), instead of a still wide frame the hero crosses and leaves. At zoom 0.5 the sorting floor read as an empty grey floor with holes and the yellow parcel left the frame. Check: the viewer's thing is in frame on every still of the beat.
+
+## 7. Moving traffic and things that span a road (intip Iso, the toll-jam video, 2026-12-13)
+
+**A turned object is ordered by the box round its turned footprint.** A car on a curve (a ring road) is drawn with `turnedBox` and enters `isoOrder` with the axis-aligned box round its turned footprint; on a curve those boxes of two nose-to-tail cars can share volume while the cars do not, so each lists its neighbours in `with` (and only its neighbours).
+
+**A thing that spans a road is split into its parts.** A sign gantry, a bridge or a barrier arm is its posts and its beam as separate things, the beam's box starting above the tallest vehicle: one box round the whole frame would wrap every car that drives under it and `isoOrder` throws (B127).
+
+**A light that tells the story faces the camera.** Traffic in a fixed view drives away from the viewer (towards -x or -y) when the brake lights carry the fact, so the rear faces, and their lights, are the visible faces.
+
+**The loop's subject has stopped before the outro.** When the last frame is frame 0 again, the subject's own move (a car braking, a parcel landing) ends at least 0.5 s before the outro starts; check it with the plan's numbers (its position at the outro and at the end are the same) before rendering.
+
+**A follow camera reads its subject every frame.** A camera that rides with a moving thing is the subject's own position each frame (a follow window blended in and out of the keyed camera), never keys every 0.25 s: `cam2At` eases in and out between keys, so dense keys stutter.

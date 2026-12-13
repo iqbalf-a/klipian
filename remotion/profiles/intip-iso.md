@@ -20,7 +20,7 @@ Why: iso is strongest at showing a whole place or system from above: cutaways, a
 ## First topics (ian 2026-12-12)
 
 1. **Macet tanpa sebab di tol**: why a toll road jams with no accident ahead and then suddenly flows again (the phantom jam: one driver brakes and the wave runs backwards through the queue).
-   Made second: story `macet-tanpa-sebab-di-tol` (iso, 45 s plan, stage 1, waiting for the voice); the hook is the jam wave running backwards at about 20 km/h (Sugiyama et al. 2008, 22 cars on a 230 m ring).
+   Made second: video `macet-tanpa-sebab-di-tol` (iso, 44.8 s, built to the voice 2026-12-13); the hook is the jam wave running backwards at about 20 km/h (Sugiyama et al. 2008, 22 cars on a 230 m ring).
 2. **Perjalanan paket COD**: a cash-on-delivery parcel from the warehouse to the door, and the money's way back.
    Made first, as "from the shop to the door" (ian 2026-12-12, after Studio's draft): story `perjalanan-paket-dari-toko-sam` (iso, built to the voice on main e9129bf, optimised a981254). The hook was rewritten to a per-parcel estimate (about Rp1.500 by truck for 800 km against about Rp2.500 by courier for the last few km); the COD money route is left for a later video.
 
@@ -46,6 +46,9 @@ Shorts first. A long video (3 to 5 min: hook and promise in 15 s, the whole mode
 15. **An estimate is said as one:** "sekitar" in the narration, "±" in the screen text and a small "PERKIRAAN" on the card; the story's claim writes the sum and its inputs (rent Rp8 juta / about 5.000 parcels) with the sources of each input.
 16. **Hook, title and thumbnail tell the same fact,** and when the video turns on a comparison of numbers the hook carries the numbers. The parcel video's hook stayed abstract ("paling banyak habis di jarak terpendek") while its title and thumbnail said 800 km Rp1.500.
 17. **The comparison lands by about 70 % of the length:** the setup places before it take at most two short sentences together, and the video has at most four explain beats. The parcel video had seven, and the courier's number came at 78 %.
+
+18. **The voice's laughs are not words** (the toll-jam video, 2026-12-13): an expression tag such as `<chuckle>` comes out as a spoken "Hehe" that the aligner writes into words.json as a word; take it out of words.json (no caption shows it, no beat starts on it), keep the pause it makes, and listen that it lands between sentences, not inside one.
+19. **The real voice reads about 2.5 words a second** (the parcel and toll-jam voices: 109 words in 44 s): the validator's 2-words-a-second warning is expected for this channel; plan about 110 words for 45 s and judge the length by the wav.
 
 ## Not decided yet
 
