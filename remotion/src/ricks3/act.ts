@@ -48,7 +48,9 @@ export type Beat =
   | { t: number; body: BodyKind; dur: number; seat?: number; lean?: number };
 export type BodyKind = "crouch" | "sit" | "stoop" | "fall";
 export type Member = { name: string; person: Person; at: [number, number]; W?: number; seed?: number; tempo?: number; prop?: { hand: Hand; kind: NonNullable<Pose["prop"]> } };
-export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number; near?: Pt };
+export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number; near?: Pt; crossed?: Hand[] };
+/** B160: how far (in W) past the body's middle a hand's own grip (an operate with gripL: each hand its own point) may pull it before its arm crosses the chest; one shared grip (both hands on a hoe) may */
+export const CROSS = 0.15;
 
 /** the walk cycle cannot keep up above this (B64): a longer walk needs more seconds, never a faster walk */
 export const WALK_MAX = 1.1;
@@ -242,6 +244,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     if (S.bd && S.bodyW > 0) legs = legs!.map((l, i) => { const b = bodyLeg(S.ground ? "ground" : S.bd!.body, S.side, i ? 1 : -1, S.hh); return l.map((v, k) => k === 3 ? fy : lerp(v, b[k], S.bodyW)) as Leg; }) as Pose["leg"];
     // arms: stance (blended 0.35 s), then walk swing, hop, beat, lift, point, operate on top
     const stanceBlend = (hand: Hand) => { const l = bs.filter((b): b is Extract<Beat, { stance: Stance }> => "stance" in b && b.t <= t && (!b.hand || b.hand === hand)); const c = l[l.length - 1], p = l[l.length - 2]; const a = stanceArm(c ? c.stance : "rest"), b = stanceArm(p ? p.stance : "rest"), u = c ? clamp((t - c.t) / (0.35 * S.tp)) : 1, e = u * u * (3 - 2 * u); return blendArm(b, a, e); };
+    const crossed: Hand[] = [];   // B160: a hand an operate grip pulls across the body (the arm crosses the chest, the prop stays on the other side)
     const arm = (hand: Hand): number[] => {
       let a = stanceBlend(hand); const side = hand === "l" ? -1 : 1, prop = m.prop?.hand === hand;
       if (walking && w) { const swing = w.armSwing * (hand === "l" ? 1 : -1) * (prop ? 0.3 : 1); a = armTo(0.14 + 0.3 * swing, 0.97 - 0.05 * Math.abs(swing)); }
@@ -250,7 +253,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
       if (prop && S.liftH > 0) a = blendArm(a, armTo(0.4, 0.4, true), S.liftH);
       if (S.hArms) { const up = armTo(0.62, -0.55, true), down = armTo(0.3, 1.02), tgt = S.hArms < 0 ? down : up; a = blendArm(a, tgt, Math.min(1, Math.abs(S.hArms))); }
       if (S.ptBeat && S.pt !== 0) { const side2 = S.ptBeat.hand ?? (S.toward < 0 ? "l" : "r"); if (side2 === hand) { const tg = onCard(where(S.ptBeat.point, t)), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, tg[0], tg[1], false, W); a = S.pt < 0 ? a.map((v, i) => lerp(v, r[i], S.pt)) : blendArm(a, r, S.pt); } }
-      if (S.op && S.opW > 0) { const g = onCard((hand === "l" && S.op.gripL ? S.op.gripL : S.op.grip)(t)), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, g[0] + (side > 0 ? 0.04 : -0.06), g[1] + 0.03, false, W); a = blendArm(a, r, S.opW); }
+      if (S.op && S.opW > 0) { const g = onCard((hand === "l" && S.op.gripL ? S.op.gripL : S.op.grip)(t)); if (S.op.gripL && S.opW > 0.5 && side * (g[0] - P.x) < -CROSS * W) crossed.push(hand); const r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, g[0] + (side > 0 ? 0.04 : -0.06), g[1] + 0.03, false, W); a = blendArm(a, r, S.opW); }
       return a;
     };
     // the face
@@ -267,7 +270,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     // a slow breath (ian 2026-12-04, replaces B80 c's "no breathing"): full when standing, half while talking or pointing, none while walking or hopping
     const br = breath(t, m.seed ?? 1) * (walking || S.hy > 0 ? 0 : S.quiet ? 1 : 0.5);
     const pose: Pose = { bend: S.bodyW, breath: br, legs: S.opW > 0.5 ? "wide" : walking ? "step" : "stand", lean: S.lean, turn: S.bodyTurn, lArm: arm("l") as Pose["lArm"], rArm: arm("r") as Pose["rArm"], leg: legs, prop: m.prop?.hand === "r" ? m.prop.kind : undefined, propL: m.prop?.hand === "l" ? m.prop.kind : undefined };
-    return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose, near: S.op && S.opW > 0.3 ? S.op.grip(t) : undefined };
+    return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose, near: S.op && S.opW > 0.3 ? S.op.grip(t) : undefined, ...(crossed.length ? { crossed } : {}) };
   }
   return { members, place: (name: string, t: number) => { const p = place(name, t); return [p.x, p.z] as [number, number]; }, actors: (t: number, cam?: Cam) => members.map((m) => actor(m, t, cam)) };
 }

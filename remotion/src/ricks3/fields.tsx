@@ -18,9 +18,10 @@ import { bunds, riceHills, type Area } from "./fieldsMath.ts";
 
 type P3 = [number, number, number];
 const STAGES = {
-  muda: { h: [0.18, 0.3], greens: ["#a6d85e", "#b4e06a", "#98d24e"], blades: 5, droop: 0.4 },
-  hijau: { h: [0.38, 0.6], greens: ["#6fb236", "#7cbc3e", "#86c63e", "#5fa02e"], blades: 7, droop: 0.55 },
-  kuning: { h: [0.5, 0.72], greens: ["#d9b84a", "#c9a83a", "#e3c45a", "#b89a34"], blades: 7, droop: 0.9 },
+  // B161: a tuft must read as a tuft from above (9 wide blades fanned out), not a dot: thin sparse blades on bright water read as a glitch pattern from an aerial
+  muda: { h: [0.2, 0.34], greens: ["#8cc84a", "#9ed456", "#7dbb40", "#a8d860"], blades: 9, droop: 0.75, w: 0.05 },
+  hijau: { h: [0.38, 0.6], greens: ["#6fb236", "#7cbc3e", "#86c63e", "#5fa02e"], blades: 9, droop: 0.6, w: 0.045 },
+  kuning: { h: [0.5, 0.72], greens: ["#d9b84a", "#c9a83a", "#e3c45a", "#b89a34"], blades: 9, droop: 0.9, w: 0.045 },
 } as const;
 
 /** an instanced mesh of one geometry, each instance its own matrix and colour (set once) */
@@ -32,18 +33,18 @@ const Instances: React.FC<{ geo: THREE.BufferGeometry; mats: THREE.Matrix4[]; co
 );
 
 export const Sawah: React.FC<{ area: Area; plot?: [number, number]; stage?: keyof typeof STAGES; seed?: number; y?: number; water?: string; bund?: string; clear?: [number, number, number][] }> =
-  ({ area, plot = [7, 6], stage = "hijau", seed = 1, y = -0.04, water = "#6fa9a0", bund = "#7fbf4a", clear = [] }) => {
+  ({ area, plot = [7, 6], stage = "hijau", seed = 1, y = -0.04, water = "#7d9a7e", bund = "#7fbf4a", clear = [] }) => {
   const st = STAGES[stage], { xs, zs } = bunds(area, plot), W = area.x[1] - area.x[0], D = area.z[1] - area.z[0];
   const rice = useMemo(() => {
     const mats: THREE.Matrix4[] = [], cols: THREE.Color[] = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
     const greens = st.greens.map((c) => new THREE.Color(c));
     let j = seed * 7919;
     for (const [x, z] of riceHills(area, plot, clear)) {
-      const base = greens[Math.floor(rnd(j++) * greens.length)], hx = x + (rnd(j++) - 0.5) * 0.04, hz = z + (rnd(j++) - 0.5) * 0.04;
+      const base = greens[Math.floor(rnd(j++) * greens.length)], hx = x + (rnd(j++) - 0.5) * 0.12, hz = z + (rnd(j++) - 0.5) * 0.1;   // B161: hand planted, never a printed grid (moire from above)
       for (let b = 0; b < st.blades; b++) {
         const yaw = (b / st.blades) * 6.283 + rnd(j++) * 0.6, lean = st.droop * (0.35 + 0.5 * rnd(j++)), h = st.h[0] + (st.h[1] - st.h[0]) * rnd(j++);
         q.setFromEuler(e.set(lean * 0.6, yaw, 0, "YXZ"));
-        m.compose(v.set(hx, y, hz), q, sc.set(0.025, h, h * 0.8)); mats.push(m.clone()); cols.push(base.clone().multiplyScalar(0.86 + 0.26 * rnd(j++)));
+        m.compose(v.set(hx, y, hz), q, sc.set(st.w, h, h * 0.8)); mats.push(m.clone()); cols.push(base.clone().multiplyScalar(0.86 + 0.26 * rnd(j++)));
       }
     }
     return { mats, cols };

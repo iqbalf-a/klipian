@@ -164,29 +164,34 @@ export const pushedIn = (t: number) => feeding(t) && Math.abs(feedPhase(t) - 0.7
 export const pushes = (from: number, until: number) => { const out: number[] = []; for (let t = from; t < until; t += CYCLE) out.push(t + 0.74 * CYCLE); return out.filter((t) => t < until); };
 export { CYCLE, FEED_END1, BACK_M };
 
-// "keluar dari api": he reaches into the right mouth for a red brick, stands, steps to his stack, takes a second from its top and knocks the two together
+// "keluar dari api": he reaches into the right mouth for a red brick (his LEFT hand: the clamp is on his left), stands, steps to his stack, takes a second from its top
+// (his RIGHT hand: the stack is on his right) and knocks the two together. B160: a hand's grip stays on its own side of the body (the card draws the right arm on
+// its +x side): with the hands swapped the arms crossed under his chin while the bricks stayed apart at his sides.
 const PULL = T.bata3 - 0.6, STAND = T.keluar + 0.35, SECOND = T.merah0 - 0.45;
 export const KNOCKS = [T.berdenting - 0.05, T.berdenting + 0.42];
-const CHEST_R: Pt = [-1.2, 1.02, -0.48], CHEST_L: Pt = [-1.0, 1.02, -0.48];
-export const M_RHAND = (t: number): Pt => {
-  if (t < PULL + 0.4) return mix(FEED_REST, [-2.0, 0.24, MOUTH_Z + 0.04], sm((t - PULL) / 0.4));
+// at the knock the two upright bricks (0.09 m across, each 2 cm outside its hand) touch: the hands 5 cm apart
+const KNOCK_A: Pt = [-1.125, 1.02, -0.48], KNOCK_B: Pt = [-1.075, 1.02, -0.48];
+/** his left hand: the brick out of the fire, then the knock */
+export const M_FIRE_HAND = (t: number): Pt => {
+  if (t < PULL + 0.4) return mix([-1.85, 0.42, -0.3], [-2.0, 0.24, MOUTH_Z + 0.04], sm((t - PULL) / 0.4));   // from his left side, not the feeding hand's rest
   if (t < STAND) return mix([-2.0, 0.24, MOUTH_Z + 0.04], [-1.7, 0.6, -0.3], sm((t - PULL - 0.4) / (STAND - PULL - 0.4)));
   if (t < SECOND) return mix([-1.7, 0.6, -0.3], [-1.28, 0.95, -0.52], sm((t - STAND) / (SECOND - STAND)));
   const k = KNOCKS.reduce((s, a) => s + Math.max(0, 1 - Math.abs(t - a) / 0.16), 0);
-  return mix([-1.26, 1.0, -0.5], CHEST_R, k);
+  return mix([-1.26, 1.0, -0.5], KNOCK_A, Math.min(1, k));
 };
-export const M_LHAND = (t: number): Pt => {
+/** his right hand: the second brick off the stack top, then the knock */
+export const M_STACK_HAND = (t: number): Pt => {
   if (t < SECOND) return [-0.92, 0.75, -0.55];
   if (t < SECOND + 0.35) return mix([-0.92, 0.75, -0.55], [-0.95, 1.18, -1.05], sm((t - SECOND) / 0.35));
   if (t < SECOND + 0.75) return mix([-0.95, 1.18, -1.05], [-0.94, 1.0, -0.5], sm((t - SECOND - 0.35) / 0.4));
   const k = KNOCKS.reduce((s, a) => s + Math.max(0, 1 - Math.abs(t - a) / 0.16), 0);
-  return mix([-0.94, 1.0, -0.5], CHEST_L, k);
+  return mix([-0.94, 1.0, -0.5], KNOCK_B, Math.min(1, k));
 };
 /** the two red bricks in his hands (from the pull until he sets them on the stack at the night) */
 export const RED_BRICKS = (t: number): Pt[] => {
   if (t < PULL + 0.4 || t >= NIGHT[0]) return [];
-  const r = M_RHAND(t), out: Pt[] = [[r[0] - 0.02, r[1] - 0.03, r[2] + 0.02]];
-  if (t >= SECOND + 0.35) { const l = M_LHAND(t); out.push([l[0] + 0.02, l[1] - 0.03, l[2] + 0.02]); }
+  const r = M_FIRE_HAND(t), out: Pt[] = [[r[0] - 0.02, r[1] - 0.03, r[2] + 0.02]];
+  if (t >= SECOND + 0.35) { const l = M_STACK_HAND(t); out.push([l[0] + 0.02, l[1] - 0.03, l[2] + 0.02]); }
   return out;
 };
 /** the red stack rises as the fired bricks come out of the clamp, course by course */
@@ -273,7 +278,7 @@ const tracks: Record<string, Beat[]> = {
     { t: T.ngakak + 0.1, glance: "somad", dur: 1.0 }, { t: T.q1e + 0.1, face: "neutral", dur: 1.4 }, { t: T.diem + 0.1, attend: MOUTH_P, amt: 0.7 }, { t: T.menyorong, face: "focus", dur: 1.6 },
     { t: T.q2e, glance: "somad", dur: 0.9 },
     // the red brick out of the mouth, up, the step to his stack, the second brick, the knock
-    op(M_RHAND, PULL, NIGHT[0] - PULL, 2, 1.0, M_LHAND), { t: T.keluar, face: "focus", dur: 1.2 },
+    op(M_STACK_HAND, PULL, NIGHT[0] - PULL, 2, 1.0, M_FIRE_HAND), { t: T.keluar, face: "focus", dur: 1.2 },
     { t: T.keluar + 0.45, walk: [-1.1, -0.2], dur: 0.45 }, { t: T.keluar + 0.95, walk: [-1.1, -0.55], dur: 0.35 }, { t: T.keluar + 0.45, attend: RED_TOP, amt: 0.5 }, { t: T.berdenting - 0.1, face: "laugh", dur: 1.4 },
     // the night, the morning: he sees the mud, then shows his own stack
     { t: NIGHT[0] + 0.2, attend: RED_TOP, amt: 0.5 }, { t: SLUMP + 0.1, glance: "somad", dur: 1.4 }, { t: SLUMP + 0.1, face: "surprise", dur: 1.0 },

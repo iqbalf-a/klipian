@@ -8,6 +8,7 @@
 // B142: every 0.1 s the camera is outside every MOVER's box (2.6 m half length along its heading, 1.1 m half width, 3.2 m high) and, while the mover is
 //   in front of it, 0.5 m clear of it: a passing vehicle never drives through or brushes the lens (the bakso shot at 1:01 went white and blue as the factory
 //   truck passed 25 cm in front of it).
+// B160: no arm crosses the chest to an operate grip (cast.actors marks `crossed`, act.ts CROSS).
 // The videos made before B133/B134 (B140) are skipped (ian: "jangan perbaiki yang sudah ada"); --all checks them too (the test uses it).
 import { registerHooks } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -29,7 +30,7 @@ export function inMover(p: { x: number; y: number; z: number }, at: (t: number) 
   if (n < 1e-6) return Math.hypot(dx, dz) < MOVER_WIDE + clear;   // a parked one
   return Math.abs((dx * hx + dz * hz) / n) < MOVER_LEN + clear && Math.abs((dx * hz - dz * hx) / n) < MOVER_WIDE + clear;
 }
-export const SIGN_MIN = 0.06, SIGN_EDGE = 0.95;   // B153: a sign narrower than 6 % of the frame is too small to read and is not checked
+export const SIGN_MIN = 0.06, SIGN_EDGE = 0.95, CROSS_HELD = 0.3;   // B153: a sign narrower than 6 % of the frame is too small to read and is not checked
 export const STEEP_DEG = 60, STEEP_MAX = 0.1, AERIAL_MIN = 7, AERIAL_WALK = 3, WIDE_MIN = 3;
 
 export async function frameProblems(slug: string): Promise<string[]> {
@@ -94,6 +95,18 @@ export async function frameProblems(slug: string): Promise<string[]> {
       if (!cut && from >= 0) { out.push(`B153 the sign ${sg.id} is cut by the frame edge at ${from.toFixed(1)}-${(t - 0.1).toFixed(1)}s: turn or move the shot so the whole sign is in frame, or keep it out`); from = -1; }
     }
   }
+  // B160: while a hand works a grip (operate), its arm never crosses the chest to reach it: the card draws each arm from its own shoulder, so a grip on the far
+  // side pulls the arm across while the prop stays where the grip is (the brick knock at 0:35 of the brick video: both arms under the chin, the bricks apart)
+  const crossRuns = new Map<string, [number, number][]>();   // per person and hand: the spans it is crossed, 0.1 s apart
+  for (let i = 0; i * 0.1 <= TOTAL + 0.05; i++) {
+    const t = i * 0.1, c = camAt(shots, t, TOTAL);
+    for (const a of cast.actors(t, c) as { key: string; crossed?: string[] }[]) for (const h of a.crossed ?? []) {
+      const k = `${a.key} ${h}`, l = crossRuns.get(k) ?? [], last = l[l.length - 1];
+      if (last && t - last[1] < 0.15) last[1] = t; else l.push([t, t]); crossRuns.set(k, l);
+    }
+  }
+  // a hand passing across for a moment on its way (under 0.3 s) is not seen; a held cross is
+  for (const [k, l] of crossRuns) for (const [a, b] of l) if (b - a >= CROSS_HELD) { const [who, h] = k.split(" "); out.push(`B160 ${who}'s ${h === "l" ? "left" : "right"} hand crosses the body to its grip at ${a.toFixed(1)}-${b.toFixed(1)}s: give that grip to the other hand (gripL is the left one) or move it to the hand's own side`); }
   out.push(...(await b140(slug, m, view)));
   return out;
 }

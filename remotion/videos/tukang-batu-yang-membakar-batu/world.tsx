@@ -270,7 +270,7 @@ export const World: React.FC<{ t: number; night?: boolean }> = ({ t, night }) =>
       <PHGround ph="grass" color="#9cc96a" tile={4} />
       <Made id="bata-ground" parts={GROUND_PARTS} mat={GROUND_MAT} blob={false} stands={false} />
       <Made id="bata-road" parts={ROAD_PARTS} mat={ROAD_MAT} blob={false} stands={false} />
-      {PADDIES.map((p, i) => <Sawah key={i} area={p} seed={i + 1} stage="muda" plot={[7, 4.85]} clear={[[-5.57, 9.92, 1.0]]} />)}
+      {PADDIES.map((p, i) => <Sawah key={i} area={p} seed={i + 1} stage="muda" plot={[7, 4.85]} clear={[[-5.57, 9.92, 2.2]]} />)}
       <Gubuk p={[-19, 0, 13]} rot={0.3} />
       {RAWS.map((r, i) => Array.from({ length: 7 }, (_, k) => <Made key={`${i}${k}`} id={`bata-waitcourse-${k % 2}`} parts={course(0.4, 0.25, k % 2 === 1)} mat={COURSE_MAT(RAW_C)} pos={[r[0], k * LAYER_H, r[2]]} stands={k === 0} blob={k === 0} />))}
       <Made id="bata-clay" parts={CLAY_PARTS} mat={CLAY_MAT} pos={CLAY} />

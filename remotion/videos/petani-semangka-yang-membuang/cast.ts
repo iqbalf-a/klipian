@@ -179,7 +179,8 @@ export const READING = (t: number) => (t >= SLAM ? 6 : t >= T.tiga - 0.05 && t <
 export const plateDip = (t: number) => (t >= SLAM ? 0.03 + 0.03 * Math.exp(-(t - SLAM) * 5) * Math.cos((t - SLAM) * 26) : t >= F_ON[1] && t < F_OFF[0] + 0.1 ? 0.012 : 0);
 export const weighShown = (t: number) => t >= T.hari && t < NEW_SEASON;
 /** the two hands on a melon's sides: the right hand on the screen-left side of a person facing the camera */
-const sides = (m: (t: number) => Pt, half: number) => ({ r: (t: number): Pt => { const p = m(t); return [p[0] - half, p[1] + 0.02, p[2] + 0.04]; }, l: (t: number): Pt => { const p = m(t); return [p[0] + half, p[1] + 0.02, p[2] + 0.04]; } });
+// B160: each hand on its own side of the melon (the card draws the right arm on its +x side; the sides were swapped and the arms crossed over the melon)
+const sides = (m: (t: number) => Pt, half: number) => ({ r: (t: number): Pt => { const p = m(t); return [p[0] + half, p[1] + 0.02, p[2] + 0.04]; }, l: (t: number): Pt => { const p = m(t); return [p[0] - half, p[1] + 0.02, p[2] + 0.04]; } });
 const FH = sides(F_MEL, 0.13), WH = sides(W_MEL, 0.2);
 
 // ---------- the goat: tied by the balai desa, then led home by Wiryo and the boy ---------------------------------------------------------------------------
@@ -263,7 +264,7 @@ const tracks: Record<string, Beat[]> = {
   petugas: [
     { t: 0, attend: [GOAT_AT[0], 0.5, GOAT_AT[2]], amt: 0.4 }, { t: T.hadiahnya, point: [GOAT_AT[0], 0.5, GOAT_AT[2]], dur: 1.6, hand: "l", lean: 4, dip: 0.02 }, { t: T.kambing, face: "laugh", dur: 1.0 },
     { t: T.hari - 0.2, walk: [0.0, -4.92], dur: 1.4 }, { t: T.hari - 0.2, attend: null }, { t: T.timbangan - 0.2, attend: HEAD, amt: 0.5 },
-    op(() => [HEAD[0] - 0.13, HEAD[1], HEAD[2] + 0.02], T.timbangan - 0.1, T.dipasang - T.timbangan + 0.7, 6, 1.0, () => [HEAD[0] + 0.13, HEAD[1], HEAD[2] + 0.02]), { t: T.dipasang, face: "focus", dur: 1.2 },
+    op(() => [HEAD[0] + 0.13, HEAD[1], HEAD[2] + 0.02], T.timbangan - 0.1, T.dipasang - T.timbangan + 0.7, 6, 1.0, () => [HEAD[0] - 0.13, HEAD[1], HEAD[2] + 0.02]), { t: T.dipasang, face: "focus", dur: 1.2 },
     { t: T.dipasang + 0.7, walk: [0.0, -5.25], dur: 0.6 }, { t: T.dipasang + 1.4, attend: PLATE_P, amt: 0.5 },
     { t: T.tiga, point: PLATE_P, dur: 1.0, hand: "l", lean: 0, dip: 0 }, { t: SLAM + 0.02, face: "surprise", dur: 1.4 }, { t: SLAM + 0.02, lean: 10 }, { t: SLAM + 0.7, lean: 0 },
     { t: SLAM + 0.9, point: "wiryo", dur: 1.0, hand: "r", lean: -6, dip: 0.02 },
