@@ -1,0 +1,163 @@
+{
+ "bible": 1,
+ "look": "iso",
+ "question": "Ke mana hilangnya sepertiga air PDAM sebelum sampai ke keran rumah?",
+ "titles": [
+  "Satu dari tiga ember air PDAM hilang sebelum sampai ke keranmu",
+  "Air PDAM bocor 33,9 persen di jalan, ke mana perginya?",
+  "Dari sungai ke keranmu: ke mana sepertiga air PDAM hilang"
+ ],
+ "duration": 58.7,
+ "theme": "mint",
+ "stage": "strip",
+ "captions": true,
+ "music": {
+  "track": "bed-breeze"
+ },
+ "thumb": "*1 dari 3* ember air PDAM hilang",
+ "claims": [
+  {
+   "text": "Tingkat kebocoran air PDAM secara nasional pada tahun 2023 tercatat 33,90 persen, naik 0,18 persen dari 33,72 persen; sekitar satu dari tiga bagian air yang diproduksi.",
+   "beats": [
+    "hook",
+    "angka",
+    "tips"
+   ],
+   "sources": [
+    "https://lestari.kompas.com/read/2024/05/19/214233586/digitalisasi-manajemen-air-bawa-pdam-jayapura-yang-awalnya-sakit-jadi-sehat?page=all"
+   ]
+  },
+  {
+   "text": "Di instalasi pengolahan PDAM, air sungai diberi klor (kaporit atau gas klor), lalu koagulan (PAC) yang membuat kotoran membentuk flok; flok dipisahkan lewat sedimentasi dan filtrasi, lalu air bersih ditampung di reservoir dan dialirkan ke konsumen lewat pipa distribusi.",
+   "beats": [
+    "olah",
+    "pipa"
+   ],
+   "sources": [
+    "https://jurnal.polinema.ac.id/index.php/distilat/article/download/2319/1797"
+   ]
+  },
+  {
+   "text": "Kehilangan air terdiri dari kehilangan fisik (kebocoran nyata pada jaringan pipa) dan nonfisik (kesalahan pencatatan dan pembacaan meter air, sambungan tanpa meter air, sambungan liar).",
+   "beats": [
+    "pipa",
+    "hilang"
+   ],
+   "sources": [
+    "https://ejournal.undip.ac.id/index.php/mkts/article/download/51769/25815"
+   ]
+  }
+ ],
+ "post": {
+  "description": "Air PDAM sudah dijernihkan di instalasi: diberi klor, digumpalkan, diendapkan, lalu disaring. Tapi di pipa menuju rumahmu, rata-rata 33,9 persen hilang (2023): bocor, salah catat meteran, sampai sambungan liar. Pernah lihat pipa PDAM bocor di dekat rumahmu?",
+  "hashtags": [
+   "#pdam",
+   "#airbersih",
+   "#airminum",
+   "#infrastruktur",
+   "#shorts"
+  ]
+ },
+ "needs": [
+  "instalasi pengolahan air dari atas: sungai, bak klor, bak penggumpal, kolam endap, saringan pasir, reservoir",
+  "pipa di bawah jalan yang bocor, meteran air, sambungan liar",
+  "ember air sebagai hitungan 1 dari 3"
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 6.5,
+   "narration": "Dari tiga ember air PDAM, sekitar satu ember hilang sebelum sampai ke keranmu.",
+   "text": "1 dari 3 ember hilang",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "1 dari 3 ember hilang"
+  },
+  {
+   "id": "olah",
+   "kind": "normal",
+   "dur": 11,
+   "narration": "Airnya diambil dari sungai yang keruh. Dikasih klor, lalu bahan penggumpal, biar kotoran kecilnya menggumpal. Gumpalannya mengendap di kolam, sisanya disaring.",
+   "text": "Klor, gumpal, endap, saring",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "Klor, gumpal, endap, saring",
+   "kicker": "DI INSTALASI"
+  },
+  {
+   "id": "pipa",
+   "kind": "normal",
+   "dur": 10.5,
+   "narration": "Air bersihnya ditampung di reservoir, lalu didorong lewat pipa di bawah jalan sampai ke rumahmu. Di perjalanan inilah airnya hilang.",
+   "text": "Hilangnya di pipa",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "Hilangnya di pipa",
+   "kicker": "DI BAWAH JALAN"
+  },
+  {
+   "id": "hilang",
+   "kind": "normal",
+   "dur": 10.5,
+   "narration": "Sebagian bocor dari pipa yang retak. Sebagian lagi tidak tercatat: meteran salah baca, sambungan tanpa meteran, sampai sambungan liar.",
+   "text": "Bocor, salah catat, liar",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "Bocor, salah catat, liar",
+   "kicker": "KE MANA PERGINYA"
+  },
+  {
+   "id": "angka",
+   "kind": "result",
+   "dur": 12,
+   "narration": "Tahun dua ribu dua puluh tiga, rata-rata kebocoran air PDAM se-Indonesia tiga puluh tiga koma sembilan persen. Air yang sudah dijernihkan, hilang tanpa pernah dibayar.",
+   "text": "33,9% bocor, 2023",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "33,9% bocor, 2023",
+   "kicker": "SE-INDONESIA"
+  },
+  {
+   "id": "tips",
+   "kind": "tips",
+   "dur": 7.5,
+   "narration": "Jadi kalau lihat pipa PDAM bocor di jalan, laporkan. Karena dari tiga ember air PDAM...",
+   "text": "Pipa bocor? Laporkan",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "Pipa bocor? Laporkan",
+   "kicker": "KAMU BISA BANTU"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 0.7,
+   "narration": "",
+   "text": "",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none"
+  }
+ ]
+}
