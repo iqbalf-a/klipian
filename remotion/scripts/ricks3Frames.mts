@@ -14,6 +14,7 @@ import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { readdirSync, readFileSync } from "node:fs";
 import * as THREE from "three";
+import { EAVES } from "../src/ricks3/core.ts";
 registerHooks({ load: (url, ctx, next) => next(url, url.endsWith(".json") ? { ...ctx, importAttributes: { ...ctx.importAttributes, type: "json" } } : ctx) });
 
 export const BEFORE_B133 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-berondong-yang-memangg", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu",
@@ -108,7 +109,7 @@ export function readHouses(slug: string): { houses: HouseBox[]; bad: string[] } 
     const one = (k: string) => { const r = new RegExp(`\\b${k}={([^}]*)}`).exec(tag); return r ? num(r[1]) : undefined; };
     const p = arr("p"), sz = arr("size"), rot = one("rot") ?? 0, pitch = one("pitch") ?? 0.38, tile = one("tile"), win = one("windows") ?? 2, short = tag.slice(0, 70);
     if (p.length !== 3 || sz.length !== 3 || ![...p, ...sz, rot, pitch].every(Number.isFinite)) { bad.push(`B140 d cannot read \`${short}\`: write p, size, rot and pitch of a House with numbers (Math.PI allowed)`); continue; }
-    const [w, h, d] = sz, turned = Math.abs(Math.sin(rot)) > 0.7, hx = (turned ? d : w) / 2 + 0.35, hz = (turned ? w : d) / 2 + 0.35;
+    const [w, h, d] = sz, turned = Math.abs(Math.sin(rot)) > 0.7, hx = (turned ? d : w) / 2 + EAVES, hz = (turned ? w : d) / 2 + EAVES;   // B159: the eaves of rumah.tsx
     houses.push({ box: new THREE.Box3(new THREE.Vector3(p[0] - hx, p[1], p[2] - hz), new THREE.Vector3(p[0] + hx, p[1] + h + Math.min(w, d) * pitch, p[2] + hz)), w, src: short });
     if (!tile || !Number.isFinite(tile)) bad.push(`B140 d \`${short}\`: set tile={0.45} (roof tiles at their real size, never a few stretched ones)`);
     if (win < w / WINDOW_EVERY) bad.push(`B140 d \`${short}\`: ${win} windows on a ${w} m front (at least ${Math.ceil(w / WINDOW_EVERY)}, one every ${WINDOW_EVERY} m): a big blank wall reads empty`);

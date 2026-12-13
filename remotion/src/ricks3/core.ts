@@ -55,3 +55,5 @@ export const tiltTo = (c: Cam, look: THREE.Vector3): Cam => ({ ...c, look: look.
 export const dolly = (c: Cam, f: number): Cam => ({ ...c, pos: c.pos.clone().lerp(c.look, f) });
 /** B117: the same camera through another lens, `fov` degrees high (default 40): a wide establishing shot of a long place (a road, a field, a yard) takes 55 to 65 */
 export const lens = (c: Cam, fov: number): Cam => ({ ...c, fov });
+/** B159: how far a house's roof overhangs its walls (rumah.tsx); scripts/ricks3Frames.mts reads houses with it */
+export const EAVES = 0.5;
