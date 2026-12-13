@@ -15,7 +15,7 @@ import { House, PHGround } from "../../src/ricks3/stage.tsx";
 import { Made, ext, lathe, rbox, tube, type MadeMat, type MadeParts } from "../../src/ricks3/made.tsx";
 import { SU, ell, sculpt, type Sdf } from "../../src/ricks3/sdf.ts";
 import { DustCloud, Twinkle } from "../../src/ricks3/hyper.tsx";
-import { BLADE } from "../../src/ricks3/underfoot.ts";
+import { Gubuk, Sawah } from "../../src/ricks3/fields.tsx";
 import { painted, rnd } from "../../src/ricks3/core.ts";
 import {
   CLAMP, DUST_AT, FENCE_H, FENCE_X, FENCE_Z, FEED_PILE, KNOCKS, LANE_A, LANE_B, LAYER_H, LIGHT_AT, LOG, MAS_FRONT, MAS_H, MAS_HD, MAS_HW, MASJID, MINI, MOUTHS, MOUTH_Z,
@@ -169,29 +169,7 @@ const PUDDLES: [number, number, number][] = [[-0.3, 0.3, 0.9], [0.6, -1.1, 0.7],
 const MUD_SDF: Sdf = SU(0.12, ell([0, 0.06, 0], [0.75, 0.12, 0.5]), ell([0.2, 0.14, -0.05], [0.35, 0.12, 0.28]), ell([-0.3, 0.1, 0.1], [0.3, 0.09, 0.25]));
 const MUD_PARTS = (): MadeParts => ({ heap: sculpt(MUD_SDF, [[-1.1, 0, -0.8], [1.1, 0.32, 0.8]], 48) });
 const MUD_MAT: Record<string, MadeMat> = { heap: { color: "#7a5236", rough: 0.25, clear: 0.9 } };
-// the paddies round the village (the clay comes from them): water under rows of rice hills (instanced blades), the bunds between
-const Instances: React.FC<{ geo: THREE.BufferGeometry; mats: THREE.Matrix4[]; cols: THREE.Color[] }> = ({ geo, mats, cols }) => (
-  <instancedMesh args={[geo, undefined, mats.length]} receiveShadow
-    ref={(im) => { if (!im) return; mats.forEach((m, i) => { im.setMatrixAt(i, m); im.setColorAt(i, cols[i]); }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; }}>
-    <meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={0.8} />
-  </instancedMesh>
-);
-const RICE_GREENS = ["#86c63e", "#98d24e", "#74b436", "#a6d85e", "#7cbc3e"].map((c) => new THREE.Color(c));
-const useRice = () => useMemo(() => {
-  const mats: THREE.Matrix4[] = [], cols: THREE.Color[] = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
-  let j = 11;
-  for (const p of PADDIES) for (let x = p.x[0] + 0.15; x < p.x[1]; x += 0.44) for (let z = p.z[0] + 0.15; z < p.z[1]; z += 0.38) {
-    if (Math.abs(((x + 30) % 7) - 3.5) < 0.25 || Math.abs(((z + 30) % 6) - 3) < 0.22) continue;   // the bunds
-    const hx = x + (rnd(j++) - 0.5) * 0.06, hz = z + (rnd(j++) - 0.5) * 0.06, base = RICE_GREENS[Math.floor(rnd(j++) * RICE_GREENS.length)];
-    for (let b = 0; b < 5; b++) {
-      q.setFromEuler(e.set((rnd(j++) - 0.5) * 0.7, rnd(j++) * 6.283, (rnd(j++) - 0.5) * 0.7)); const h = 0.3 + 0.22 * rnd(j++);
-      m.compose(v.set(hx + (rnd(j++) - 0.5) * 0.05, -0.04, hz + (rnd(j++) - 0.5) * 0.05), q, sc.set(0.02, h, h)); mats.push(m.clone()); cols.push(base.clone().multiplyScalar(0.88 + 0.24 * rnd(j++)));
-    }
-  }
-  return { mats, cols };
-}, []);
-const Rice: React.FC = () => { const { mats, cols } = useRice(); return <Instances geo={BLADE} mats={mats} cols={cols} />; };
-const PADDY_PARTS = (): MadeParts => ({ water: PADDIES.map((p) => rbox(p.x[1] - p.x[0], 0.02, p.z[1] - p.z[0], 0.01).translate((p.x[0] + p.x[1]) / 2, -0.05, (p.z[0] + p.z[1]) / 2)) });
+// the paddies round the village (the clay comes from them): the kit's Sawah (B158), plots of water, bunds and rows of rice
 // the clay heap Mardi digs from (a sculpted mound with a hoe stuck in it), his wheelbarrow (a turned tray, a wheel, two handles, two legs)
 const CLAY_SDF: Sdf = SU(0.15, ell([0, 0.2, 0], [0.62, 0.32, 0.48]), ell([0.25, 0.35, 0.1], [0.32, 0.22, 0.28]), ell([-0.3, 0.25, -0.1], [0.3, 0.2, 0.26]));
 const CLAY_PARTS = (): MadeParts => ({ heap: sculpt(CLAY_SDF, [[-0.95, 0, -0.75], [0.95, 0.62, 0.75]], 40), handle: tube([[0.1, 0.5, 0], [0.35, 1.25, 0.1]], 0.022, false, 12), blade: rbox(0.2, 0.02, 0.16, 0.01).rotateZ(0.9).translate(0.06, 0.42, 0) });
@@ -292,8 +270,8 @@ export const World: React.FC<{ t: number; night?: boolean }> = ({ t, night }) =>
       <PHGround ph="grass" color="#9cc96a" tile={4} />
       <Made id="bata-ground" parts={GROUND_PARTS} mat={GROUND_MAT} blob={false} stands={false} />
       <Made id="bata-road" parts={ROAD_PARTS} mat={ROAD_MAT} blob={false} stands={false} />
-      <Made id="bata-paddywater" parts={PADDY_PARTS} mat={{ water: { color: "#7fb7a8", rough: 0.1, clear: 1 } }} blob={false} stands={false} />
-      <Rice />
+      {PADDIES.map((p, i) => <Sawah key={i} area={p} seed={i + 1} stage="muda" plot={[7, 4.85]} clear={[[-5.57, 9.92, 1.0]]} />)}
+      <Gubuk p={[-19, 0, 13]} rot={0.3} />
       {RAWS.map((r, i) => Array.from({ length: 7 }, (_, k) => <Made key={`${i}${k}`} id={`bata-waitcourse-${k % 2}`} parts={course(0.4, 0.25, k % 2 === 1)} mat={COURSE_MAT(RAW_C)} pos={[r[0], k * LAYER_H, r[2]]} stands={k === 0} blob={k === 0} />))}
       <Made id="bata-clay" parts={CLAY_PARTS} mat={CLAY_MAT} pos={CLAY} />
       <Made id="bata-barrow" parts={BARROW_PARTS} mat={BARROW_MAT} pos={BARROW} rot={[0, 0.5, 0]} />
@@ -347,21 +325,21 @@ export const World: React.FC<{ t: number; night?: boolean }> = ({ t, night }) =>
       {/* the road and its traffic, the village across it, the mountains */}
       <Traffic t={t} />
       <House p={[-18, 0, -16]} size={[7, 3.3, 5]} wall="#fde2c4" roof="#c94a32" tile={0.45} windows={3} />
-      <House p={[-10, 0, -16]} size={[6.5, 3.5, 5]} wall="#e4ecf8" roof="#d8553a" tile={0.45} windows={3} />
+      <House p={[-10, 0, -16]} size={[6.5, 3.5, 5]} wall="#e4ecf8" roof="#d8553a" tile={0.45} windows={3} porch seed={2} />
       <House p={[-2.5, 0, -16.5]} size={[7, 3.4, 5]} wall="#fff1c4" roof="#b8452f" tile={0.45} windows={3} />
-      <House p={[5, 0, -16]} size={[6.5, 3.6, 5]} wall="#d4ecd9" roof="#c94a32" tile={0.45} windows={3} />
+      <House p={[5, 0, -16]} size={[6.5, 3.6, 5]} wall="#d4ecd9" roof="#c94a32" tile={0.45} windows={3} roofStyle="pelana" porch seed={4} />
       <House p={[12.5, 0, -16.5]} size={[7, 3.3, 5]} wall="#f6d0d8" roof="#d8553a" tile={0.45} windows={3} />
       <House p={[20, 0, -16]} size={[6.5, 3.5, 5]} wall="#cfe8f2" roof="#e0613a" tile={0.45} windows={3} />
       <House p={[-13, 0, -23]} size={[8, 5.0, 5]} wall="#d4ecd9" roof="#b8452f" tile={0.45} windows={3} />
-      <House p={[-3, 0, -23.5]} size={[7, 4.4, 5]} wall="#f6d0d8" roof="#d8553a" tile={0.45} windows={3} />
+      <House p={[-3, 0, -23.5]} size={[7, 4.4, 5]} wall="#f6d0d8" roof="#d8553a" tile={0.45} windows={3} roofStyle="pelana" seed={6} />
       <House p={[7, 0, -23]} size={[8, 5.4, 5]} wall="#fff1c4" roof="#c94a32" tile={0.45} windows={3} />
       <House p={[17, 0, -23.5]} size={[7, 4.6, 5]} wall="#e4ecf8" roof="#b8452f" tile={0.45} windows={3} />
-      <House p={[-26, 0, -30]} size={[9, 6.2, 6]} wall="#cfe8f2" roof="#c94a32" tile={0.45} windows={3} door={false} />
+      <House p={[-26, 0, -30]} size={[9, 6.2, 6]} wall="#cfe8f2" roof="#c94a32" tile={0.45} windows={3} door={false} storeys={2} roofStyle="pelana" seed={9} />
       <House p={[-8, 0, -32]} size={[8, 5.0, 6]} wall="#fde2c4" roof="#d8553a" tile={0.45} windows={3} door={false} />
-      <House p={[8, 0, -31]} size={[9, 6.8, 6]} wall="#d4ecd9" roof="#b8452f" tile={0.45} windows={3} door={false} />
+      <House p={[8, 0, -31]} size={[9, 6.8, 6]} wall="#d4ecd9" roof="#b8452f" tile={0.45} windows={3} door={false} storeys={2} seed={8} />
       <House p={[24, 0, -32]} size={[8, 5.2, 6]} wall="#fff1c4" roof="#c94a32" tile={0.45} windows={3} door={false} />
       <House p={[-11, 0, 16]} size={[8, 3.4, 5]} wall="#e4ecf8" roof="#c94a32" rot={Math.PI} tile={0.45} windows={3} />
-      <House p={[0, 0, 17]} size={[8, 3.6, 5]} wall="#fde2c4" roof="#d8553a" rot={Math.PI} tile={0.45} windows={3} />
+      <House p={[0, 0, 17]} size={[8, 3.6, 5]} wall="#fde2c4" roof="#d8553a" rot={Math.PI} tile={0.45} windows={3} roofStyle="pelana" seed={3} />
       <House p={[11, 0, 16]} size={[8, 3.4, 5]} wall="#d4ecd9" roof="#b8452f" rot={Math.PI} tile={0.45} windows={3} />
       <Made id="bata-gunung" parts={GUNUNG_PARTS} mat={{ cone: { color: "#7f9fb8", rough: 1 } }} pos={[25, 0, -120]} scale={[70, 30, 50]} blob={false} />
       <Made id="bata-gunung" parts={GUNUNG_PARTS} mat={{ cone: { color: "#8eaac0", rough: 1 } }} pos={[-50, 0, -130]} scale={[60, 22, 45]} blob={false} />
