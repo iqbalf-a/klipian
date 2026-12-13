@@ -14,10 +14,10 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Avatar15 } from "../../src/blocky/r15.ts";
 import { box, canvasTex } from "../../src/blocky/lowpoly.ts";
 import type { CharacterDef } from "../../src/blocky/types.ts";
-import { blend, face, label, M, PS, seg, STAND, walk } from "../../src/blocky/kit.ts";
+import { blend, face, M, PS, seg, STAND, walk } from "../../src/blocky/kit.ts";
 import { person } from "../../src/blocky/kit.ts";
 import { BASE } from "../../src/BlockyBase.tsx";
-import { Burst, DustCloud, ImpactFrame, SpeedLines, Trail } from "../../src/ricks3/hyper.tsx";
+import { AngerMark, Aura, Breath, Burst, ColorRing, DustCloud, Gloom, Hearts, ImpactFrame, Question, Rays, ScreenFlash, SpeedLines, Sweat, Trail } from "../../src/ricks3/hyper.tsx";
 import type { CapWord } from "../../src/ricks3/captionLogic.ts";
 import { BlockCaptions, BlockTag, BlockTitle } from "../../src/blocky/BlockText.tsx";
 import type { StoryT } from "../../src/schema.ts";
@@ -25,7 +25,7 @@ import storyJson from "./story.json";
 import WORDS from "./words.json";
 import { buildKampung, LAMP_HEAD, WINDOW, type Kampung } from "./world.ts";
 import {
-  AYU, CALM, COL, HERO_STOP, LAMPS, LOOP_AT, PEOPLE, POLE, POS, PRINTS, SCORCH, T, THIEF_STOP, WAVES, camAt, cl, ez, glare, held, heroShow, lampOn, moonOn, placeOf,
+  AYU, CALM, COL, HERO_STOP, LAMPS, LOOP_AT, PEOPLE, POLE, POS, PRINTS, SCORCH, T, THIEF_STOP, WAVES, camAt, ez, glare, held, heroShow, lampOn, moonOn, placeOf,
   type Print, type V3, type Who,
 } from "./cast.ts";
 
@@ -235,58 +235,15 @@ const Prints: React.FC<{ t: number; hero: V3 }> = ({ t, hero }) => {
   return <primitive object={g.root} />;
 };
 
-// ---------- the anime marks over heads ----------
-const markTex = (text: string, col: string) => label(text, "rgba(0,0,0,0)", col, 128, 128);
-const Marks: React.FC<{ t: number; c: Cast }> = ({ t, c }) => {
-  const { camera } = useThree();
-  const g = useMemo(() => {
-    const root = new THREE.Group();
-    const vein = () => { const v = new THREE.Group(); for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.5, 0.06), new THREE.MeshBasicMaterial({ color: "#e8322a", toneMapped: false })); b.rotation.z = k * Math.PI / 2 + Math.PI / 4; b.position.set(0.22 * Math.cos(k * Math.PI / 2), 0.22 * Math.sin(k * Math.PI / 2), 0); v.add(b); } root.add(v); return v; };
-    const heartG = shapeGeo("heart").rotateY(Math.PI).rotateX(Math.PI / 2);
-    const hearts = Array.from({ length: 6 }, () => { const m = new THREE.Mesh(heartG, new THREE.MeshBasicMaterial({ color: "#ff5fb8", toneMapped: false, side: THREE.DoubleSide })); root.add(m); return m; });
-    const qs = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ map: (markTex("?", "#ffe24a") as THREE.MeshStandardMaterial).map, transparent: true, toneMapped: false })); root.add(m); return m; });
-    const sweat = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), new THREE.MeshBasicMaterial({ color: "#7fd4ff", toneMapped: false })); m.scale.set(1, 1.5, 1); root.add(m); return m; });
-    const breath = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), new THREE.MeshBasicMaterial({ color: "#e6f0ff", transparent: true, opacity: 0.7 })); root.add(m); return m; });
-    const gloom = new THREE.Group(); for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.2, 0.02), new THREE.MeshBasicMaterial({ color: "#2b3a8a", toneMapped: false })); b.position.set(-0.6 + k * 0.24, 0, 0); gloom.add(b); } root.add(gloom);
-    return { root, veinA: vein(), veinB: vein(), hearts, qs, sweat, breath, gloom };
-  }, []);
-  const q = camera.quaternion, head = (w: Who, dy = 3.9): V3 => { const p = placeOf(w, t).p; return [p[0], p[1] + dy, p[2]]; };
-  const bill = (m: THREE.Object3D, p: V3, vis: boolean, s = 1) => { m.visible = vis; if (!vis) return; m.position.set(...p); m.quaternion.copy(q); m.scale.setScalar(s); };
-  const twos = Math.floor(t * 12) / 12;                     // anime marks are drawn on twos
-  const throb = 1 + 0.25 * Math.abs(Math.sin(twos * 10));
-  bill(g.veinA, [placeOf("dadang", t).p[0] + 0.5, 4.0, placeOf("dadang", t).p[2]], t >= T.mang && t < T.pak, throb);
-  bill(g.veinB, [HERO_STOP[0] - 0.4, 4.0, HERO_STOP[2] + 0.4], t >= T.kesel && t < T.malingnya, throb * 1.2);
-  const jp = placeOf("jefri", t).p;
-  g.hearts.forEach((m, k) => { const u = ((t * 0.5 + k / 6) % 1); bill(m, [jp[0] + 0.9 * Math.sin(k * 2 + t * 2), 3.8 + u * 2.4, jp[2] + 0.6 * Math.cos(k * 2 + t * 2)], t >= T.bang - 0.3 && t < T.mang, (0.6 + 0.4 * Math.sin(twos * 8 + k)) * (1 - u * 0.5)); });
-  (["k1", "k2", "k3"] as Who[]).forEach((w, k) => bill(g.qs[k], head(w, 3.1 + 0.15 * Math.sin(twos * 9 + k)), t >= T.dan1 + 0.3 && t < T.malam, 1));
-  g.sweat.forEach((m, k) => { const u = ((t * 1.2 + k / 3) % 1); bill(m, [THIEF_STOP[0] + 0.3 + 0.25 * k, 3.6 - u * 1.2, THIEF_STOP[2] + 0.5], t >= T.ngikutin1 && t < T.danPertama, 1 - u * 0.4); });
-  g.breath.forEach((m, k) => { const u = ((t * 1.6 + k / 4) % 1); bill(m, [THIEF_STOP[0] + 0.7 + u * 1.2, 2.9 + u * 0.3, THIEF_STOP[2] + 0.1], t >= T.ngikutin1 && t < T.dia, 0.5 + u); (m.material as THREE.MeshBasicMaterial).opacity = 0.7 * (1 - u); });
-  const rp = placeOf("rendi", t).p; bill(g.gloom, [rp[0], 4.4, rp[2]], t >= T.melongo - 0.4 && t < T.kamu2, 0.55); g.gloom.children.forEach((b, k) => { b.position.y = -0.2 * ((twos * 3 + k * 0.3) % 1); });
-  return <primitive object={g.root} />;
+// ---------- the sun where he stands: a bright ball swelling on "Terangnya kayak matahari" (the marks, the aura, the rays and the rings are the kit's, hyper.tsx) ----------
+const Sun: React.FC<{ t: number }> = ({ t }) => {
+  const u = t >= T.terangnya ? Math.min(1, (t - T.terangnya) / 0.5) * (1 - ez((t - T.malingnya - 0.4) / 1.2)) : 0;
+  return u > 0.01 ? <mesh position={[HERO_STOP[0], 2.2, HERO_STOP[2]]} scale={0.5 + 3.5 * u}><sphereGeometry args={[1, 20, 14]} /><meshBasicMaterial color="#fffbe0" transparent opacity={u} toneMapped={false} /></mesh> : null;
 };
+const FIRE = ["#ff3b2f", "#ff9a2e"];
 
-// ---------- the burst: the cel aura in every colour, the rays, the colour rings ----------
-const AURA_COLS = ["#ff3b2f", "#ffd84a", "#4dff88", "#3b8bff", "#ff5fb8", "#b45cff"];
-const Burst3D: React.FC<{ t: number }> = ({ t }) => {
-  const g = useMemo(() => {
-    const root = new THREE.Group(); root.position.set(HERO_STOP[0], 0, HERO_STOP[2]);
-    const aura = Array.from({ length: 12 }, (_, k) => { const m = new THREE.Mesh(new THREE.ConeGeometry(0.55, 3.2, 4, 1, true), new THREE.MeshBasicMaterial({ color: AURA_COLS[k % 6], transparent: true, opacity: 0.7, side: THREE.DoubleSide, toneMapped: false, depthWrite: false })); root.add(m); return m; });
-    const rays = Array.from({ length: 16 }, (_, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 60), new THREE.MeshBasicMaterial({ color: AURA_COLS[k % 6], transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })); m.geometry.translate(0, 30, 0); root.add(m); return m; });
-    const rings = WAVES.map((w) => { const m = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: w.col, transparent: true, side: THREE.DoubleSide, toneMapped: false, depthWrite: false })); root.add(m); return m; });
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: "#fffbe0", transparent: true, toneMapped: false })); sun.position.y = 2.2; root.add(sun);
-    return { root, aura, rays, rings, sun };
-  }, []);
-  const twos = Math.floor(t * 12) / 12, on = t >= T.kesel && t < T.ketangkep, k0 = t < T.meledak ? 0.6 : 1;
-  g.aura.forEach((m, k) => { const a = (k / 12) * Math.PI * 2; m.visible = on; m.position.set(0.85 * Math.cos(a), 1.6 + 0.2 * Math.sin(twos * 17 + k), 0.85 * Math.sin(a)); m.scale.set(1, (0.8 + 0.5 * Math.abs(Math.sin(twos * 13 + k * 1.7))) * k0, 1);
-    (m.material as THREE.MeshBasicMaterial).color.set(t < T.meledak ? (k % 2 ? "#ff3b2f" : "#ff9a2e") : AURA_COLS[(k + Math.floor(twos * 6)) % 6]); });
-  const rayOn = t >= T.meledak && t < T.malingnya + 1.5, rk = t < T.malingnya ? 1 : 1 - ez((t - T.malingnya) / 1.5);
-  g.rays.forEach((m, k) => { m.visible = rayOn; m.position.y = 2.2; m.rotation.set(0, 0, (k / 16) * Math.PI * 2 + t * 0.4); m.rotateX(0.3 * Math.sin(k)); (m.material as THREE.MeshBasicMaterial).opacity = 0.35 * rk; });
-  g.rings.forEach((m, k) => { const u = (t - WAVES[k].t) / 1.8; m.visible = u > 0 && u < 1; m.scale.setScalar(2 + 70 * ez(u)); (m.material as THREE.MeshBasicMaterial).opacity = 1 - u; });
-  const sunU = t >= T.terangnya ? Math.min(1, (t - T.terangnya) / 0.5) * (1 - ez((t - T.malingnya - 0.4) / 1.2)) : 0; g.sun.visible = sunU > 0.01; g.sun.scale.setScalar(0.5 + 3.5 * sunU); (g.sun.material as THREE.MeshBasicMaterial).opacity = sunU;
-  return <primitive object={g.root} />;
-};
-
-const fx = (p: V3): V3 => [p[0] / 2, p[1] / 2, p[2] / 2];   // the hyperbole kit is in metres; a metre is 2 studs here
+const fx = (p: V3): V3 => [p[0] / 2, p[1] / 2, p[2] / 2];
+const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];   // the hyperbole kit is in metres; a metre is 2 studs here
 const NIGHT = new THREE.Color("#0b1430"), BLACKOUT = new THREE.Color("#05070f"), DAY = new THREE.Color("#a8dcff");
 const Stage: React.FC<{ t: number }> = ({ t }) => {
   const { camera, scene } = useThree();
@@ -323,14 +280,23 @@ const Stage: React.FC<{ t: number }> = ({ t }) => {
         shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={60} shadow-camera-bottom={-60} shadow-camera-far={260} />
       <primitive object={world.g} />
       <Prints t={t} hero={HERO_STOP} />
-      <Marks t={t} c={world.cast} />
-      <Burst3D t={t} />
+      <Sun t={t} />
       <group scale={2}>
         <Burst p={fx([POLE[0] + 0.8, 7.6, POLE[2] + 0.6])} t={t} at={T.padam} size={1.2} />
         <Trail path={(s) => { const p = placeOf("c1", s).p; return fx([p[0], 1.6, p[2]]); }} t={t} from={T.semua0} to={CALM} life={0.35} size={0.3} color="#d9b8ff" shade="#7a5cc8" />
         <Trail path={(s) => { const p = placeOf("c2", s).p; return fx([p[0], 1.6, p[2]]); }} t={t} from={T.semua0} to={CALM} life={0.35} size={0.3} color="#d9b8ff" shade="#7a5cc8" />
         <Burst p={fx([HERO_STOP[0], 2.2, HERO_STOP[2]])} t={t} at={T.meledak} size={2.4} />
         <DustCloud p={fx(thief)} t={t} at={T.kesandung + 0.3} size={0.28} n={6} spread={1.6} color="#e8e2f0" shade="#8a7aa8" />
+        <AngerMark p={(s) => fx(add3(placeOf("dadang", s).p, [0.5, 4.0, 0]))} t={t} from={T.mang} to={T.pak} />
+        <AngerMark p={fx([HERO_STOP[0] - 0.4, 4.0, HERO_STOP[2] + 0.4])} t={t} from={T.kesel} to={T.malingnya} size={0.44} />
+        <Hearts p={(s) => fx(add3(placeOf("jefri", s).p, [0, 3.8, 0]))} t={t} from={T.bang - 0.3} to={T.mang} n={6} size={0.5} />
+        {(["k1", "k2", "k3"] as Who[]).map((w) => <Question key={w} p={(s) => fx(add3(placeOf(w, s).p, [0, 3.1, 0]))} t={t} from={T.dan1 + 0.3} to={T.malam} />)}
+        <Sweat p={fx([THIEF_STOP[0] + 0.1, 3.8, THIEF_STOP[2] + 0.75])} t={t} from={T.ngikutin1} to={T.danPertama} size={0.16} />
+        <Breath p={fx([THIEF_STOP[0] + 0.8, 3.0, THIEF_STOP[2]])} t={t} from={T.ngikutin1} to={T.dia} dir={[1, 0]} size={0.09} />
+        <Gloom p={(s) => fx(add3(placeOf("rendi", s).p, [0, 4.4, 0]))} t={t} from={T.melongo - 0.4} to={T.kamu2} size={0.45} />
+        <Aura p={fx(HERO_STOP)} t={t} from={T.kesel} to={T.ketangkep} colors={t < T.meledak ? FIRE : undefined} />
+        <Rays p={fx([HERO_STOP[0], 2.2, HERO_STOP[2]])} t={t} from={T.meledak} to={T.malingnya + 1.5} />
+        {WAVES.map((w, k) => <ColorRing key={k} p={fx([HERO_STOP[0], 0.12, HERO_STOP[2]])} t={t} at={w.t} color={w.col} />)}
       </group>
     </>
   );
@@ -352,7 +318,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
       <SpeedLines t={t} from={T.kaget} to={T.kaget + 0.5} cx={0.5} cy={0.42} />
       <SpeedLines t={t} from={T.kesel} to={T.kesel + 0.7} cx={0.5} cy={0.5} ink={false} />
       <SpeedLines t={t} from={T.meledak} to={T.meledak + 0.6} cx={0.5} cy={0.55} ink={false} />
-      <AbsoluteFill style={{ backgroundColor: "#ffffff", opacity: cl(1 - (t - T.meledak) / 0.35) * (t >= T.meledak ? 0.9 : 0) }} />
+      <ScreenFlash t={t} at={T.meledak} />
       <BlockTitle rows={HOOK} t={t} alpha={hookAlpha(t)} />
       <BlockTag text="MATI LAMPU" t={t} a={T.padam} b={T.lampu} top={430} size={96} />
       <BlockTag text="MALING!" t={t} a={T.maling} b={T.semua0} top={430} size={110} color="#e8322a" />

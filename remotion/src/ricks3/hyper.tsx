@@ -18,6 +18,7 @@
      <SpeedLines t={t} from={t0} to={t1} cx={0.5} cy={0.4} />   2D manga focus lines (ink) rushing to a point of the frame, over the scene */
 import React, { useMemo } from "react";
 import * as THREE from "three";
+import { useThree } from "@react-three/fiber";
 import { painted } from "./core.ts";
 import { twosFrom } from "./hyperMath.ts";
 export { flight, heldTime, shakeCam, twos, twosFrom, type Hold, type Shake } from "./hyperMath.ts";
@@ -178,3 +179,148 @@ export const ImpactFrame: React.FC<{ t: number; at: number[]; fps?: number; tint
     </div>
   );
 };
+
+/* ---- B155: the anime marks and the power-up's light, moved here from the jejak video (blocky) so every look can call them. In metres like the rest (a blocky
+   scene wraps them in <group scale={2}>); `p` is a point or a function of t (to follow a walker); the marks are sprites (they face the camera), drawn on twos.
+     <Hearts p={head} t={t} from={t0} to={t1} />               pink hearts rising and swaying over a head (in love)
+     <AngerMark p={head} t={t} from={t0} to={t1} />            the red cross-vein, throbbing (angry)
+     <Sweat p={head} t={t} from={t0} to={t1} />                drops sliding off the side of a head (nervous, out of breath)
+     <Breath p={mouth} t={t} from={t0} to={t1} dir={[1, 0]} /> panting puffs out of a mouth
+     <Question p={head} t={t} from={t0} to={t1} />             a bobbing "?" (lost, confused)
+     <Gloom p={head} t={t} from={t0} to={t1} />                blue gloom lines sliding down over a head (stunned, crushed)
+     <Aura p={feet} t={t} from={t0} to={t1} colors={[...]} />  flickering cel flames round a person (power-up); a colour list cycles each drawing
+     <Rays p={centre} t={t} from={t0} to={t1} />               rays of light fanning out and turning (a burst of light)
+     <ColorRing p={ground} t={t} at={t0} color="#ff3b2f" />    a ring of colour racing out along the ground (1.8 s)
+     <ScreenFlash t={t} at={t0} />                             2D: a white flash over the whole frame, gone in 0.35 s */
+type At = P3 | ((t: number) => P3);
+const ptAt = (p: At, t: number): P3 => (typeof p === "function" ? p(t) : p);
+const on = (t: number, from: number, to: number) => t >= from && t < to;
+const MARK_TEX = new Map<string, THREE.Texture>();
+const markTex = (kind: "heart" | "anger" | "sweat" | "question" | "gloom") => {
+  let m = MARK_TEX.get(kind);
+  if (m) return m;
+  m = painted(256, 256, (c) => {
+    c.lineJoin = "round"; c.lineCap = "round"; c.strokeStyle = INK; c.lineWidth = 14;
+    if (kind === "heart") {
+      c.beginPath(); c.moveTo(128, 214); c.bezierCurveTo(-20, 110, 40, 10, 128, 70); c.bezierCurveTo(216, 10, 276, 110, 128, 214); c.closePath();
+      c.fillStyle = "#ff5fb8"; c.fill(); c.stroke(); c.fillStyle = "#ffd6ec"; c.beginPath(); c.ellipse(84, 92, 18, 26, -0.6, 0, Math.PI * 2); c.fill();
+    } else if (kind === "anger") {   // four bent veins round an empty centre, red in an ink line
+      for (let k = 0; k < 4; k++) { c.save(); c.translate(128, 128); c.rotate((k * Math.PI) / 2); c.beginPath(); c.moveTo(28, -78); c.quadraticCurveTo(30, -30, 78, -28);
+        c.lineWidth = 44; c.strokeStyle = INK; c.stroke(); c.lineWidth = 26; c.strokeStyle = "#ff2b2b"; c.stroke(); c.restore(); }
+    } else if (kind === "sweat") {
+      c.beginPath(); c.moveTo(128, 20); c.bezierCurveTo(150, 90, 200, 130, 200, 170); c.arc(128, 170, 72, 0, Math.PI); c.bezierCurveTo(56, 130, 106, 90, 128, 20); c.closePath();
+      c.fillStyle = "#7fd4ff"; c.fill(); c.stroke(); c.fillStyle = "#ffffff"; c.beginPath(); c.ellipse(104, 160, 12, 22, 0.3, 0, Math.PI * 2); c.fill();
+    } else if (kind === "question") {
+      c.font = "900 220px Arial Black, Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 20; c.strokeText("?", 128, 138); c.fillStyle = "#ffe24a"; c.fillText("?", 128, 138);
+    } else {   // gloom: six vertical strokes, darker at the top, fading down
+      for (let k = 0; k < 6; k++) { const x = 38 + k * 36, g = c.createLinearGradient(0, 20, 0, 236); g.addColorStop(0, "rgba(43,58,138,1)"); g.addColorStop(1, "rgba(43,58,138,0)");
+        c.fillStyle = g; c.fillRect(x - 6, 20 + (k % 2) * 30, 12, 200 - (k % 2) * 30); }
+    }
+  });
+  MARK_TEX.set(kind, m);
+  return m;
+};
+const Mark: React.FC<{ kind: Parameters<typeof markTex>[0]; p: P3; s: number; rot?: number; opacity?: number }> = ({ kind, p, s, rot = 0, opacity = 1 }) =>
+  s <= 0.001 ? null : <sprite position={p} scale={[s, s, 1]} renderOrder={6}><spriteMaterial map={markTex(kind)} transparent opacity={opacity} depthWrite={false} toneMapped={false} rotation={rot} /></sprite>;
+
+export const Hearts: React.FC<{ p: At; t: number; from: number; to: number; n?: number; size?: number }> = ({ p, t, from, to, n = 5, size = 0.32 }) => {
+  if (!on(t, from, to)) return null;
+  const tt = twosFrom(t, from), c = ptAt(p, t);
+  return <>{Array.from({ length: n }, (_, k) => { const u = (tt * 0.5 + k / n) % 1, a = k * 2.1 + tt * 2;
+    return <Mark key={k} kind="heart" p={[c[0] + 0.4 * Math.sin(a), c[1] + 0.15 + u * 1.1, c[2] + 0.3 * Math.cos(a)]} s={size * (0.7 + 0.3 * Math.sin(tt * 8 + k)) * Math.min(1, u * 6) * (1 - u * 0.5)} rot={0.3 * Math.sin(tt * 4 + k)} />; })}</>;
+};
+export const AngerMark: React.FC<{ p: At; t: number; from: number; to: number; size?: number }> = ({ p, t, from, to, size = 0.36 }) => {
+  if (!on(t, from, to)) return null;
+  const tt = twosFrom(t, from);
+  return <Mark kind="anger" p={ptAt(p, t)} s={size * (1 + 0.25 * Math.abs(Math.sin(tt * 10))) * Math.min(1, (tt - from) * 8)} />;
+};
+export const Sweat: React.FC<{ p: At; t: number; from: number; to: number; n?: number; size?: number }> = ({ p, t, from, to, n = 3, size = 0.16 }) => {
+  if (!on(t, from, to)) return null;
+  const tt = twosFrom(t, from), c = ptAt(p, t);
+  return <>{Array.from({ length: n }, (_, k) => { const u = (tt * 1.2 + k / n) % 1; return <Mark key={k} kind="sweat" p={[c[0] + 0.12 * k, c[1] - u * 0.6, c[2]]} s={size * (1 - u * 0.4)} opacity={u < 0.85 ? 1 : (1 - u) / 0.15} />; })}</>;
+};
+export const Breath: React.FC<{ p: At; t: number; from: number; to: number; dir?: [number, number]; size?: number }> = ({ p, t, from, to, dir = [1, 0], size = 0.12 }) => {
+  if (!on(t, from, to)) return null;
+  const tt = twosFrom(t, from), c = ptAt(p, t), mat = cel("#eef4ff", "#a9b8d8");
+  return <>{[0, 1, 2, 3].map((k) => { const u = (tt * 1.6 + k / 4) % 1; return <Cloud key={k} c={[c[0] + dir[0] * u * 0.6, c[1] + u * 0.15, c[2] + dir[1] * u * 0.6]} r={size * puffSize(u)} seed={k} mat={mat} />; })}</>;
+};
+export const Question: React.FC<{ p: At; t: number; from: number; to: number; size?: number }> = ({ p, t, from, to, size = 0.5 }) => {
+  if (!on(t, from, to)) return null;
+  const tt = twosFrom(t, from), c = ptAt(p, t);
+  return <Mark kind="question" p={[c[0], c[1] + 0.08 * Math.sin(tt * 9), c[2]]} s={size * Math.min(1, (tt - from) * 8)} rot={0.15 * Math.sin(tt * 5)} />;
+};
+export const Gloom: React.FC<{ p: At; t: number; from: number; to: number; size?: number }> = ({ p, t, from, to, size = 0.6 }) => {
+  if (!on(t, from, to)) return null;
+  const tt = twosFrom(t, from), c = ptAt(p, t);
+  return <Mark kind="gloom" p={[c[0], c[1] - 0.08 * ((tt * 3) % 1), c[2]]} s={size} />;
+};
+const AURA_DEFAULT = ["#ff3b2f", "#ffd84a", "#4dff88", "#3b8bff", "#ff5fb8", "#b45cff"];
+/** soft light made in code: a flame tongue (opaque white at its root, fading up its tip, soft edges), a ray (a thin wedge, bright at its root, gone at its end,
+    soft across), a glow (a round falloff); all white, tinted by the material's colour, drawn additively (the aura's coloured tongues normally, so they keep their colour on a bright scene) */
+const LIGHT_TEX = new Map<string, THREE.Texture>();
+const lightTex = (kind: "flame" | "ray" | "glow") => {
+  let m = LIGHT_TEX.get(kind);
+  if (m) return m;
+  m = kind === "glow" ? painted(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, "rgba(255,255,255,0.9)"); g.addColorStop(0.35, "rgba(255,255,255,0.4)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 256, 256); })
+    : kind === "flame" ? painted(128, 256, (c) => {
+      c.shadowColor = "#ffffff"; c.shadowBlur = 18;
+      const g = c.createLinearGradient(0, 250, 0, 10); g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.55, "rgba(255,255,255,0.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      c.fillStyle = g; c.beginPath(); c.moveTo(64, 8); c.bezierCurveTo(78, 70, 116, 120, 112, 180); c.bezierCurveTo(110, 232, 84, 248, 64, 248); c.bezierCurveTo(44, 248, 18, 232, 16, 180); c.bezierCurveTo(12, 120, 50, 70, 64, 8); c.fill();
+    })
+    : painted(64, 512, (c) => {
+      for (let x = 0; x < 64; x++) { const w = Math.exp(-(((x - 32) / 11) ** 2)); const g = c.createLinearGradient(0, 512, 0, 0); g.addColorStop(0, `rgba(255,255,255,${w})`); g.addColorStop(0.25, `rgba(255,255,255,${0.7 * w})`); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(x, 0, 1, 512); }
+    });
+  LIGHT_TEX.set(kind, m);
+  return m;
+};
+const Light: React.FC<{ kind: "flame" | "ray" | "glow"; color: string; opacity: number; add?: boolean }> = ({ kind, color, opacity, add = true }) =>
+  <meshBasicMaterial map={lightTex(kind)} color={color} transparent opacity={opacity} blending={add ? THREE.AdditiveBlending : THREE.NormalBlending} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />;
+const PLANE = new THREE.PlaneGeometry(1, 1);
+
+/** an anime aura round a person standing at p (their feet): soft flame tongues licking up round the body's outline and past the head, a body glow behind,
+    a white core in each tongue, sparks rising; it faces the camera, flickers on twos, and swells in over 0.2 s; `colors` cycles one step per drawing */
+export const Aura: React.FC<{ p: At; t: number; from: number; to: number; colors?: string[]; h?: number; r?: number; n?: number }> = ({ p, t, from, to, colors = AURA_DEFAULT, h = 2.1, r = 0.42, n = 14 }) => {
+  const { camera } = useThree();
+  if (!on(t, from, to)) return null;
+  const tt = twosFrom(t, from), c = ptAt(p, t), d = Math.round(tt * 15), grow = Math.min(1, (t - from) / 0.2) * Math.min(1, (to - t) / 0.25);
+  const back = new THREE.Vector3(...c).sub(camera.position).setY(0).normalize().multiplyScalar(0.35);
+  return (
+    <group position={[c[0] + back.x, c[1], c[2] + back.z]} quaternion={camera.quaternion}>
+      <mesh geometry={PLANE} position={[0, h * 0.5, -0.02]} scale={[r * 5 * grow, h * 1.5 * grow, 1]} renderOrder={4}><Light kind="glow" color={colors[d % colors.length]} opacity={0.55} /></mesh>
+      {Array.from({ length: n }, (_, k) => {
+        const u = k / (n - 1), x = (u - 0.5) * 2 * r * 1.25, edge = 1 - Math.abs(u - 0.5) * 1.2, lick = (tt * 1.7 + rnd(k) ) % 1;
+        const H = h * (0.55 + 0.6 * edge) * (0.85 + 0.3 * Math.abs(Math.sin(tt * 11 + k * 1.9))) * grow, W = 0.34 * (0.8 + 0.4 * rnd(k + 3)) * grow, col = colors[(k + d) % colors.length];
+        return <group key={k} position={[x + 0.04 * Math.sin(tt * 9 + k), H * 0.5 - 0.05 + lick * 0.08, 0]} rotation={[0, 0, -x * 0.35]}>
+          <mesh geometry={PLANE} scale={[W, H, 1]} renderOrder={5}><Light kind="flame" color={col} opacity={0.8} add={false} /></mesh>
+          <mesh geometry={PLANE} position={[0, -H * 0.12, 0.01]} scale={[W * 0.45, H * 0.6, 1]} renderOrder={6}><Light kind="flame" color="#ffffff" opacity={0.45} /></mesh>
+        </group>;
+      })}
+      {Array.from({ length: 8 }, (_, k) => { const u = (tt * 0.9 + rnd(k + 11)) % 1, x = (rnd(k + 21) - 0.5) * r * 2.4;
+        return <mesh key={`s${k}`} geometry={PLANE} position={[x, 0.2 + u * h * 1.4, 0.02]} scale={0.09 * (1 - u) * grow} renderOrder={6}><Light kind="glow" color={colors[(k + d) % colors.length]} opacity={1} /></mesh>; })}
+    </group>
+  );
+};
+/** rays of light fanning out from p toward the camera's plane (they face it): thin soft wedges of differing width and length, bright at the root and gone at
+    the end, swaying slowly, a glow at their heart; `fan` is the arc they cover, upward (1.2 pi: none dives into the ground in front, which would cut them in a hard line; 2 pi in the sky); they swell in over 0.15 s and fade over the last 0.6 s */
+export const Rays: React.FC<{ p: At; t: number; from: number; to: number; n?: number; len?: number; colors?: string[]; opacity?: number; fan?: number }> = ({ p, t, from, to, n = 18, len = 30, colors = AURA_DEFAULT, opacity = 0.5, fan = Math.PI * 1.2 }) => {
+  const { camera } = useThree();
+  if (!on(t, from, to)) return null;
+  const c = ptAt(p, t), fade = Math.min(clamp01((t - from) / 0.15), clamp01((to - t) / 0.6));
+  return (
+    <group position={c} quaternion={camera.quaternion}>
+      <mesh geometry={PLANE} scale={2.4 * fade} renderOrder={4}><Light kind="glow" color="#fffbe0" opacity={0.8 * fade} /></mesh>
+      {Array.from({ length: n }, (_, k) => { const L = len * (0.55 + 0.45 * rnd(k + 5)), w = 0.35 + 0.9 * rnd(k + 9);
+        return <group key={k} rotation={[0, 0, fan * ((k + 0.5) / n - 0.5) + 0.12 * rnd(k) + 0.15 * Math.sin(t * 0.5)]}>
+          <mesh geometry={PLANE} position={[0, L / 2, 0]} scale={[w, L, 1]} renderOrder={4}><Light kind="ray" color={colors[k % colors.length]} opacity={opacity * fade * (0.6 + 0.4 * Math.sin(t * 3 + k))} /></mesh>
+        </group>; })}
+    </group>
+  );
+};
+export const ColorRing: React.FC<{ p: P3; t: number; at: number; color?: string; r?: number; life?: number }> = ({ p, t, at, color = "#ffffff", r = 35, life = 1.8 }) => {
+  const u = (t - at) / life;
+  if (u <= 0 || u >= 1) return null;
+  const e = u * u * (3 - 2 * u);
+  return <mesh position={p} rotation={[-Math.PI / 2, 0, 0]} scale={1 + r * e} renderOrder={3}><ringGeometry args={[0.85, 1, 48]} /><meshBasicMaterial color={color} transparent opacity={1 - u} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} /></mesh>;
+};
+export const ScreenFlash: React.FC<{ t: number; at: number; dur?: number; color?: string; peak?: number }> = ({ t, at, dur = 0.35, color = "#ffffff", peak = 0.9 }) =>
+  t < at || t >= at + dur ? null : <div style={{ position: "absolute", inset: 0, background: color, opacity: peak * (1 - (t - at) / dur), pointerEvents: "none" }} />;

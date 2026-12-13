@@ -13,6 +13,7 @@ import { NatureDemo, NATURE_DEMO_SECONDS } from "./NatureDemo.tsx";
 import { DioramaDemo, DIORAMA_DEMO_FRAMES } from "./DioramaDemo.tsx";
 import { RicksFxTest, RICKS_FX_SECONDS } from "./RicksFxTest.tsx";
 import { BlockyTest } from "./BlockyTest.tsx";
+import { HyperSheet, HYPER_SHEET_SECONDS } from "./blocky/HyperSheet.tsx";
 import { BlockyBase } from "./BlockyBase.tsx";
 import { BlockyTown } from "./BlockyTown.tsx";
 import { BlockyGorengan } from "./BlockyGorengan.tsx";
@@ -76,6 +77,7 @@ export const Root: React.FC = () => (
   {/* style test: a lit 3D diorama with a flat 2D stick character card (three.js) */}
   <Composition id="DioramaDemo" component={DioramaDemo} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={DIORAMA_DEMO_FRAMES} />
   <Composition id="BlockyTest" component={BlockyTest} width={1080} height={1920} fps={FPS} durationInFrames={1} />
+  <Composition id="HyperSheet" component={HyperSheet} width={1080} height={1920} fps={30} durationInFrames={HYPER_SHEET_SECONDS * 30} />
   <Composition id="BlockyBase" component={BlockyBase} width={1080} height={1920} fps={FPS} durationInFrames={25} />
   <Composition id="BlockyTown" component={BlockyTown} width={1080} height={1920} fps={30} durationInFrames={300} />
   <Composition id="BlockyGorengan" component={BlockyGorengan} width={1080} height={1920} fps={30} durationInFrames={300} />
