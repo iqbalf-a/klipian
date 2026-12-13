@@ -7,14 +7,23 @@ import * as THREE from "three";
 export function extrudeGeometry(outline: [number, number][], depth: number, bevel = 0.004): THREE.ExtrudeGeometry {
   const s = new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, y)));
   const b = Math.min(bevel, depth / 2 - 1e-4);
-  const g = new THREE.ExtrudeGeometry(s, { depth: depth - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 16 });
+  const g = new THREE.ExtrudeGeometry(s, { depth: depth - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 32 });
   g.translate(0, 0, -(depth - 2 * b) / 2);
   g.computeVertexNormals();
   return g;
 }
 
+/** B156: the normals of vertices that share a position averaged (shade smooth across a UV seam), the UVs kept: mergeVertices + computeVertexNormals without losing the seam's UVs */
+export function smoothSeams<G extends THREE.BufferGeometry>(g: G): G {
+  const p = g.getAttribute("position"), n = g.getAttribute("normal"), sum = new Map<string, number[]>(), key = (i: number) => [p.getX(i), p.getY(i), p.getZ(i)].map((v) => Math.round(v * 1e5) || 0).join();   // || 0: -0 at a seam (sin 2pi) is the same point as 0
+  for (let i = 0; i < p.count; i++) { const s = sum.get(key(i)) ?? [0, 0, 0]; s[0] += n.getX(i); s[1] += n.getY(i); s[2] += n.getZ(i); sum.set(key(i), s); }
+  for (let i = 0; i < p.count; i++) { const [x, y, z] = sum.get(key(i))!, l = Math.hypot(x, y, z) || 1; n.setXYZ(i, x / l, y / l, z / l); }
+  n.needsUpdate = true;
+  return g;
+}
+
 /** a lump: radius 1 sphere, each point moved along its normal by `lumpy` x a smooth seeded bump field, then scaled by size / 2 (so size is the whole width, height, depth) */
-export function blobGeometry(size: [number, number, number], lumpy = 0.12, seed = 1, seg = 32): THREE.SphereGeometry {
+export function blobGeometry(size: [number, number, number], lumpy = 0.12, seed = 1, seg = 48): THREE.SphereGeometry {
   const g = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.7)), p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3();
   const f = [1.7, 2.3, 3.1].map((k, i) => k + ((Math.sin(seed * (i + 1) * 12.9898) * 43758.5453) % 1) * 0.8);
   for (let i = 0; i < p.count; i++) {
@@ -24,5 +33,5 @@ export function blobGeometry(size: [number, number, number], lumpy = 0.12, seed 
     p.setXYZ(i, (v.x * size[0]) / 2, (v.y * size[1]) / 2, (v.z * size[2]) / 2);
   }
   g.computeVertexNormals();
-  return g;
+  return smoothSeams(g);
 }

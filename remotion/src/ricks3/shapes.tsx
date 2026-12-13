@@ -19,20 +19,21 @@ const Std: React.FC<Look & { side?: THREE.Side }> = ({ color = "#ffffff", metal 
   ph ? <PBRMat ph={ph} rep={rep} color={color} metal={metal} /> : <meshStandardMaterial color={color} metalness={metal} roughness={rough} map={map ?? null} side={side} />;
 
 /** a profile turned round the y axis: points [radius, height] from the bottom centre up; a wall is the outside going up and the inside coming down */
-export const Lathe: React.FC<Look & { profile: [number, number][]; seg?: number }> = ({ profile, seg = 40, pos, rot, scale, ...m }) => {
-  const geo = useMemo(() => { const g = new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(Math.max(r, 1e-4), y)), seg); g.computeVertexNormals(); return g; }, [JSON.stringify(profile), seg]);
+export const Lathe: React.FC<Look & { profile: [number, number][]; seg?: number }> = ({ profile, seg = 48, pos, rot, scale, ...m }) => {
+  // B156: three's own lathe normals are smooth across the seam (computeVertexNormals() split them there); its last profile point's normal comes unnormalised
+  const geo = useMemo(() => { const g = new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(Math.max(r, 1e-4), y)), seg); g.normalizeNormals(); return g; }, [JSON.stringify(profile), seg]);
   return <mesh geometry={geo} position={pos} rotation={rot} scale={scale} castShadow receiveShadow><Std {...m} side={THREE.DoubleSide} /></mesh>;
 };
 
 /** a smooth tube through points (closed for a ring) */
-export const Tube: React.FC<Look & { pts: P3[]; r: number; closed?: boolean; seg?: number }> = ({ pts, r, closed = false, seg = 48, pos, rot, scale, ...m }) => {
-  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), seg, r, 10, closed), [JSON.stringify(pts), r, closed, seg]);
+export const Tube: React.FC<Look & { pts: P3[]; r: number; closed?: boolean; seg?: number }> = ({ pts, r, closed = false, seg = 64, pos, rot, scale, ...m }) => {
+  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), seg, r, 12, closed), [JSON.stringify(pts), r, closed, seg]);
   return <mesh geometry={geo} position={pos} rotation={rot} scale={scale} castShadow><Std {...m} /></mesh>;
 };
 
 /** a box with rounded edges (radius `r`) */
 export const Bevel: React.FC<Look & { size: P3; r?: number }> = ({ size, r = 0.02, pos, rot, scale, ...m }) => {
-  const geo = useMemo(() => new RoundedBoxGeometry(size[0], size[1], size[2], 3, Math.min(r, Math.min(...size) / 2 - 1e-4)), [size[0], size[1], size[2], r]);
+  const geo = useMemo(() => new RoundedBoxGeometry(size[0], size[1], size[2], 4, Math.min(r, Math.min(...size) / 2 - 1e-4)), [size[0], size[1], size[2], r]);
   return <mesh geometry={geo} position={pos} rotation={rot} scale={scale} castShadow receiveShadow><Std {...m} /></mesh>;
 };
 
@@ -43,7 +44,7 @@ export const Extrude: React.FC<Look & { outline: [number, number][]; depth: numb
 };
 
 /** a lumpy shape `size` wide, high and deep: `lumpy` 0 (smooth egg) to 0.3 (a rock), `seed` makes each one different */
-export const Blob: React.FC<Look & { size: P3; lumpy?: number; seed?: number; seg?: number }> = ({ size, lumpy = 0.12, seed = 1, seg = 32, pos, rot, scale, ...m }) => {
+export const Blob: React.FC<Look & { size: P3; lumpy?: number; seed?: number; seg?: number }> = ({ size, lumpy = 0.12, seed = 1, seg = 48, pos, rot, scale, ...m }) => {
   const geo = useMemo(() => blobGeometry(size, lumpy, seed, seg), [size[0], size[1], size[2], lumpy, seed, seg]);
   return <mesh geometry={geo} position={pos} rotation={rot} scale={scale} castShadow receiveShadow><Std {...m} /></mesh>;
 };

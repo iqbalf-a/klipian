@@ -141,11 +141,11 @@ export const flip = (g: THREE.BufferGeometry) => { const n = bare(g), p = n.getA
 /** a profile [radius, height][] turned round the y axis: pots, kettles, jars, bottles, bowls, cups, lamp shades, knobs, posts */
 export const lathe = (pts: [number, number][], seg = 96) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
 /** a round tube through points: handles, spouts, cords, rails, pipes, frames */
-export const tube = (pts: P3[], r: number, closed = false, radial = 16) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), Math.max(24, pts.length * 12), r, radial, closed);
+export const tube = (pts: P3[], r: number, closed = false, radial = 16) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), Math.max(64, pts.length * 12), r, radial, closed);
 /** a flat outline (a Shape, holes allowed) given a depth along +z from z 0, with rounded edges: a stove front with its mouths, a cap with pot holes, a sign, a frame */
-export const ext = (s: THREE.Shape, depth: number, bevel = 0) => new THREE.ExtrudeGeometry(s, { depth, curveSegments: 24, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3 });
+export const ext = (s: THREE.Shape, depth: number, bevel = 0) => new THREE.ExtrudeGeometry(s, { depth, curveSegments: 32, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3 });
 /** a box with rounded edges, centred: counters, boards, doors, a chimney */
-export const rbox = (w: number, h: number, d: number, r = 0.02) => new RoundedBoxGeometry(w, h, d, 2, r);
+export const rbox = (w: number, h: number, d: number, r = 0.02) => new RoundedBoxGeometry(w, h, d, 4, r);
 /** a rectangle as a Shape (add holes with shape.holes.push) */
 export const rect = (x0: number, y0: number, x1: number, y1: number) => { const s = new THREE.Shape(); s.moveTo(x0, y0); s.lineTo(x1, y0); s.lineTo(x1, y1); s.lineTo(x0, y1); s.closePath(); return s; };
 /** an arch's outline from the left foot of its curve to the right: straight sides up to `spring`, then half an ellipse of `rise` */

@@ -155,7 +155,7 @@ async function b48() {
     if (lines !== null) {   // B87: a painted() texture that loops a lot is noise (a WARN, new videos only)
       const w = spawnSync(py, ["-I", "-c", "import sys,json;sys.path.insert(0,sys.argv[1]);from klipian.pack_check import ricks3_look_warnings, RICKS3_LOOK_V1, RICKS3_LOOK_TOON;from pathlib import Path;p=Path(sys.argv[2]);print(json.dumps([] if p.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look_warnings(p)))", path.join(ROOT, ".."), dir], { encoding: "utf8" });
       let ws = []; try { ws = JSON.parse(w.stdout); } catch { /* no python output: nothing to warn */ }
-      add(ws.length ? "WARN" : "PASS", `B87 (ricks3 set look: cartoon textures, klipian/pack_check.py): flat graphic textures, no painted() noise loop${ws.length ? `; ${ws.join(" | ")}` : ""}`);
+      add(ws.length ? "WARN" : "PASS", `B87, B156 (ricks3 set look, klipian/pack_check.py): flat graphic textures, no painted() noise loop; shade smooth: round things 32+ segments, tubes 64+ along and 12+ round, no sharp plain box or cylinder under 0.5 m (a far thing marked \"lowpoly:\")${ws.length ? `; ${ws.join(" | ")}` : ""}`);
     }
     {   // B107: nobody stands in or walks through a thing or another person (act.ts refuses it when the cast passes its SOLIDS; videos made before B107 pass none)
       const r = spawnSync(process.execPath, [path.join(ROOT, "scripts", "ricks3Paths.mts"), path.basename(dir)], { encoding: "utf8" });

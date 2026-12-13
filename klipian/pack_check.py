@@ -547,6 +547,63 @@ def ricks3_look(folder: Path) -> list[str]:
     return out
 
 
+SMOOTH_SEG, SMOOTH_TUBE, SMOOTH_TUBE_R, SMOOTH_SMALL = 32, 64, 12, 0.5   # B156: round segments, tube length segments, tube round segments, a small prop (m)
+
+
+def _num(s: str) -> float | None:
+    try:
+        return float(s.strip())
+    except ValueError:
+        return None
+
+
+def ricks3_smooth(folder: Path) -> list[str]:
+    """B156 WARNs (shade smooth): a round thing with fewer than 32 segments round (Lathe, Cyl, Blob, cylinder, sphere, lathe(), LatheGeometry, a curve's
+    getPoints), a tube with fewer than 64 along or 12 round, and a sharp-edged small prop (a plain boxGeometry or cylinderGeometry under 0.5 m); a line
+    with a `lowpoly:` comment (a far background thing, a hex nut) is left out"""
+    hits = []
+    for f, txt in _own_sources(folder):
+        lines = txt.split(chr(10))
+        def flag(i: int, what: str) -> None:
+            n = txt.count(chr(10), 0, i)
+            if "lowpoly:" not in lines[n]:
+                hits.append(f"{f.name}:{n + 1} {what}")
+        for m in re.finditer(r"<(Lathe|Cyl|Blob|Tube)\b[^>]*?\bseg=\{(\d+)\}", txt):
+            lim = SMOOTH_TUBE if m.group(1) == "Tube" else SMOOTH_SEG
+            straight = m.group(1) == "Tube" and (p := re.search(r"\bpts=\{\[(.*?)\]\}", m.group(0))) and p.group(1).count("[") == 2   # a 2-point tube is a straight rod: length segments add nothing
+            if int(m.group(2)) < lim and not straight:
+                flag(m.start(), f"{m.group(1)} seg {m.group(2)} (< {lim})")
+        for m in re.finditer(r"<(cylinderGeometry|sphereGeometry|boxGeometry)\s+args=\{\[", txt):
+            a = [_num(x) for x in _split_top(txt[m.end():txt.find("]", m.end())])]   # args={[ ... ]}: plain numbers or expressions, no nested [
+            kind = m.group(1)
+            if kind == "cylinderGeometry" and len(a) >= 4 and a[3] is not None and a[3] < SMOOTH_SEG:
+                flag(m.start(), f"cylinderGeometry {int(a[3])} segments (< {SMOOTH_SEG})")
+            if kind == "sphereGeometry" and len(a) >= 2 and a[1] is not None and a[1] < SMOOTH_SEG:
+                flag(m.start(), f"sphereGeometry {int(a[1])} segments (< {SMOOTH_SEG})")
+            size = [2 * abs(a[0]), 2 * abs(a[1]), abs(a[2])] if kind == "cylinderGeometry" and None not in a[:3] and len(a) >= 3 else \
+                [abs(x) for x in a[:3]] if kind == "boxGeometry" and len(a) >= 3 and None not in a[:3] else []
+            if size and max(size) < SMOOTH_SMALL:
+                flag(m.start(), f"a sharp {kind} {max(size):.2f} m (a small prop: Bevel / rbox / Lathe)")
+        for m in re.finditer(r"\b(lathe|tube|LatheGeometry|TubeGeometry)\(", txt):
+            a = _split_top(_paren(txt, m.end() - 1)[1:-1])
+            k = m.group(1)
+            if k in ("lathe", "LatheGeometry") and len(a) >= 2 and (v := _num(a[1])) is not None and v < SMOOTH_SEG:
+                flag(m.start(), f"{k} {int(v)} segments (< {SMOOTH_SEG})")
+            if k == "TubeGeometry" and len(a) >= 2 and (v := _num(a[1])) is not None and v < SMOOTH_TUBE:
+                flag(m.start(), f"TubeGeometry {int(v)} along (< {SMOOTH_TUBE})")
+            r = a[3] if k == "TubeGeometry" and len(a) >= 4 else a[3] if k == "tube" and len(a) >= 4 else None
+            if r is not None and (v := _num(r)) is not None and v < SMOOTH_TUBE_R:
+                flag(m.start(), f"{k} {int(v)} round (< {SMOOTH_TUBE_R})")
+        for m in re.finditer(r"\.get(?:Spaced)?Points\((\d+)\)", txt):
+            if int(m.group(1)) < SMOOTH_SEG:
+                flag(m.start(), f"getPoints({m.group(1)}) (< {SMOOTH_SEG})")
+    if not hits:
+        return []
+    return [f"WARN shade smooth (B156): {len(hits)} round or sharp part(s) a close shot shows faceted: {'; '.join(hits[:8])}{' ...' if len(hits) > 8 else ''}; "
+            f"give round things {SMOOTH_SEG}+ segments ({48} for an insert), tubes {SMOOTH_TUBE}+ along and {SMOOTH_TUBE_R}+ round, small made things a bevel (Bevel, rbox), "
+            "or mark a far background thing `// lowpoly: <why>`"]
+
+
 def ricks3_look_warnings(folder: Path) -> list[str]:
     """B87 WARNs: a painted() drawing that loops more than about 60 times is a noise texture (grain, flakes, grit); use a flat helper or fewer marks. B114: a scene with no sounds (`hits`)"""
     out = []
@@ -556,6 +613,7 @@ def ricks3_look_warnings(folder: Path) -> list[str]:
             big = [int(k) for k in re.findall(r"\w\s*<\s*(\d+)", body) if int(k) > 60]
             if big:
                 out.append(f"WARN set texture (B87): {f.name}:{txt.count(chr(10), 0, m.start()) + 1} a painted() texture loops {max(big)} times (noise): use a material kind made in code (`ph=`, B105) in place of painted noise")
+    out += ricks3_smooth(folder)
     src = "\n".join(txt for _, txt in _own_sources(folder))
     if re.search(r"<RicksScene\b", src) and not re.search(r"\bhits\s*:", src):
         out.append("WARN sounds move the set (B114): no SceneDef passes `hits: sfx(story)`: the lamps, steam and hanging things (alive.tsx) only answer the sounds when the scene has them")

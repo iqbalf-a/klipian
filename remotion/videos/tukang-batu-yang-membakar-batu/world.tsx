@@ -49,20 +49,20 @@ const COURSE_MAT = (c: string, wet = 0): Record<string, MadeMat> => ({ course: b
 // ---------- the clamp: four tiers of raw bricks plastered with mud, a mud cap, two arched mouths in the front, each framed with fired bricks (an arch outline
 // with a hole, extruded), a dark throat; the soot over each mouth ----------------------------------------------------------------------------------------------
 const archShape = (w: number, h: number) => { const s = new THREE.Shape(), r = w / 2; s.moveTo(-r, 0); s.lineTo(-r, h - r); s.absarc(0, h - r, r, Math.PI, 0, true); s.lineTo(r, 0); s.closePath(); return s; };
-const archRing = () => { const s = archShape(0.56, 0.56), hole = archShape(0.36, 0.42); s.holes.push(new THREE.Path(hole.getPoints(24))); return s; };
+const archRing = () => { const s = archShape(0.56, 0.56), hole = archShape(0.36, 0.42); s.holes.push(new THREE.Path(hole.getPoints(32))); return s; };
 const CLAMP_PARTS = (): MadeParts => ({
   tiers: TIERS.map(([hw, hd, y0, y1]) => rbox(hw * 2, y1 - y0, hd * 2, 0.06).translate(0, (y0 + y1) / 2, 0)),
-  cap: lathe([[0.62, 0], [0.5, 0.1], [0.2, 0.16], [0, 0.17]], 4).rotateY(Math.PI / 4).scale(1, 1, 0.75).translate(0, 1.8, 0),
+  cap: lathe([[0.62, 0], [0.5, 0.1], [0.2, 0.16], [0, 0.17]], 4 /* lowpoly: a square pyramid cap, 4 faces on purpose */).rotateY(Math.PI / 4).scale(1, 1, 0.75).translate(0, 1.8, 0),
   arches: MOUTHS.map((m) => ext(archRing(), 0.06, 0.01).translate(m[0] - CLAMP[0], 0, MOUTH_Z - CLAMP[2] - 0.02)),
   throats: MOUTHS.map((m) => ext(archShape(0.36, 0.42), 0.02).translate(m[0] - CLAMP[0], 0, MOUTH_Z - CLAMP[2] + 0.005)),
-  soot: MOUTHS.map((m) => lathe([[0, 0], [0.3, 0], [0.2, 0.004], [0, 0.004]], 24).rotateX(Math.PI / 2).scale(1, 1.6, 1).translate(m[0] - CLAMP[0], 0.72, MOUTH_Z - CLAMP[2] + 0.004)),
+  soot: MOUTHS.map((m) => lathe([[0, 0], [0.3, 0], [0.2, 0.004], [0, 0.004]], 32).rotateX(Math.PI / 2).scale(1, 1.6, 1).translate(m[0] - CLAMP[0], 0.72, MOUTH_Z - CLAMP[2] + 0.004)),
 });
 const CLAMP_MAT: Record<string, MadeMat> = {
   tiers: { color: MUD_C, ph: "plaster", rep: [3, 1], rough: 0.95, nrm: 1.4 }, cap: { color: "#8a6a4a", rough: 1, nrm: 1.4 },
   arches: { color: RED_C, ph: "brick", rep: [1, 1], rough: 0.8 }, throats: { color: "#1d120c", emissive: "#5a1a06", rough: 1 }, soot: { color: "#3a2a20", rough: 1, opacity: 0.55 },
 };
 // the flames in a mouth: three turned teardrops that flicker and lick out
-const FLAME_PARTS = (): MadeParts => ({ flame: lathe([[0, 0], [0.06, 0.03], [0.07, 0.09], [0.04, 0.17], [0, 0.24]], 18) });
+const FLAME_PARTS = (): MadeParts => ({ flame: lathe([[0, 0], [0.06, 0.03], [0.07, 0.09], [0.04, 0.17], [0, 0.24]], 48) });
 const Flames: React.FC<{ p: P3; t: number; k?: number }> = ({ p, t, k = 1 }) => <>
   {[-0.08, 0, 0.08].map((dx, i) => { const f = (flickerAt(t * 1.7 + i * 0.37, p[0] + i) - 0.9) * 10; return (
     <Made key={i} id="bata-flame" parts={FLAME_PARTS} mat={{ flame: { color: i === 1 ? "#ffd04a" : "#ff7a1a", emissive: i === 1 ? "#ffc23a" : "#ff5a12", rough: 1 } }}
@@ -70,13 +70,13 @@ const Flames: React.FC<{ p: P3; t: number; k?: number }> = ({ p, t, k = 1 }) => 
 </>;
 
 // ---------- logs: a turned cylinder with a bark tone; the short ones he feeds, the big pile (kayu satu truk) of long ones ------------------------------------
-const logGeo = (len: number, r: number) => lathe([[0, -len / 2], [r, -len / 2], [r * 1.04, 0], [r, len / 2], [0, len / 2]], 12).rotateZ(Math.PI / 2);
+const logGeo = (len: number, r: number) => lathe([[0, -len / 2], [r, -len / 2], [r * 1.04, 0], [r, len / 2], [0, len / 2]], 32).rotateZ(Math.PI / 2);
 const LOG_PARTS = (): MadeParts => ({ log: logGeo(0.42, 0.045) });
 const LOG_MAT: Record<string, MadeMat> = { log: { color: "#8a5a34", ph: "wood", rep: [1, 1], rough: 0.9 } };
 const FEED_PARTS = (): MadeParts => ({ logs: [[0, 0.05, 0, 0.1], [0.02, 0.05, 0.1, -0.1], [0.01, 0.13, 0.05, 0.05], [0.03, 0.05, -0.1, 0.2]].map(([x, y, z, yaw]) => logGeo(0.42, 0.045).rotateY(yaw).translate(x, y, z)) });
 const PILE_PARTS = (): MadeParts => ({
   logs: Array.from({ length: 34 }, (_, i) => { const row = Math.floor(i / 9), k = i % 9; return logGeo(1.0 + 0.2 * rnd(i), 0.055 + 0.02 * rnd(i + 5)).rotateY(Math.PI / 2 + 0.12 * (rnd(i + 9) - 0.5)).translate(-0.62 + 0.15 * k + 0.07 * (row % 2), 0.06 + 0.1 * row, 0.04 * (rnd(i + 3) - 0.5)); }),
-  ends: Array.from({ length: 9 }, (_, k) => lathe([[0, 0], [0.06, 0], [0.06, 0.004], [0, 0.004]], 14).rotateX(Math.PI / 2).translate(-0.62 + 0.15 * k, 0.06, 0.52)),
+  ends: Array.from({ length: 9 }, (_, k) => lathe([[0, 0], [0.06, 0], [0.06, 0.004], [0, 0.004]], 32).rotateX(Math.PI / 2).translate(-0.62 + 0.15 * k, 0.06, 0.52)),
 });
 const PILE_MAT: Record<string, MadeMat> = { logs: { color: "#7a4e2e", ph: "wood", rep: [1, 2], rough: 0.9 }, ends: { color: "#d9b07a", rough: 0.8 } };
 
@@ -84,9 +84,9 @@ const PILE_MAT: Record<string, MadeMat> = { logs: { color: "#7a4e2e", ph: "wood"
 const FENCE_PARTS = (): MadeParts => {
   const L = FENCE_X[1] - FENCE_X[0];
   return {
-    posts: Array.from({ length: 6 }, (_, i) => tube([[-L / 2 + (L * i) / 5, 0, 0], [-L / 2 + (L * i) / 5, FENCE_H + 0.08, 0]], 0.04, false, 8)),
-    rails: [0.35, 1.05].map((y) => tube([[-L / 2, y, 0.04], [L / 2, y, 0.04]], 0.03, false, 8)),
-    slats: Array.from({ length: Math.round(L / 0.09) }, (_, i) => tube([[-L / 2 + 0.05 + i * 0.09, 0.02, 0.02], [-L / 2 + 0.05 + i * 0.09, FENCE_H - 0.04 * (i % 3), 0.02]], 0.022, false, 6)),
+    posts: Array.from({ length: 6 }, (_, i) => tube([[-L / 2 + (L * i) / 5, 0, 0], [-L / 2 + (L * i) / 5, FENCE_H + 0.08, 0]], 0.04, false, 12)),
+    rails: [0.35, 1.05].map((y) => tube([[-L / 2, y, 0.04], [L / 2, y, 0.04]], 0.03, false, 12)),
+    slats: Array.from({ length: Math.round(L / 0.09) }, (_, i) => tube([[-L / 2 + 0.05 + i * 0.09, 0.02, 0.02], [-L / 2 + 0.05 + i * 0.09, FENCE_H - 0.04 * (i % 3), 0.02]], 0.022, false, 12)),
   };
 };
 const FENCE_MAT: Record<string, MadeMat> = { posts: { color: "#c9a85a", rough: 0.5, clear: 0.4 }, rails: { color: "#b8964a", rough: 0.5 }, slats: { color: "#dcc078", rough: 0.6 } };
@@ -101,7 +101,7 @@ const MAS_PARTS = (): MadeParts => ({
   slab: rbox(MAS_HW * 2 + 0.5, 0.22, MAS_HD * 2 + 0.5, 0.04).translate(0, MAS_H + 0.29, 0),
   drum: lathe([[0, 0], [1.25, 0], [1.25, 0.45], [0, 0.45]], 48).translate(0, MAS_H + 0.4, 0),
   dome: lathe(Array.from({ length: 17 }, (_, i) => { const a = (i / 16) * Math.PI / 2; return [1.32 * Math.cos(a) * (1 + 0.08 * Math.sin(a * 2)), 1.25 * Math.sin(a)] as [number, number]; }), 48).translate(0, MAS_H + 0.85, 0),
-  finial: lathe([[0, 0], [0.08, 0], [0.05, 0.25], [0.1, 0.35], [0.03, 0.5], [0, 0.55]], 16).translate(0, MAS_H + 2.08, 0),
+  finial: lathe([[0, 0], [0.08, 0], [0.05, 0.25], [0.1, 0.35], [0.03, 0.5], [0, 0.55]], 32).translate(0, MAS_H + 2.08, 0),
   moon: ext(crescent(), 0.02).translate(0, MAS_H + 2.75, 0),
 });
 const MAS_MAT: Record<string, MadeMat> = {
@@ -110,9 +110,9 @@ const MAS_MAT: Record<string, MadeMat> = {
   finial: { color: "#e0b83a", metal: 0.9, rough: 0.25 }, moon: { color: "#e0b83a", metal: 0.9, rough: 0.25 },
 };
 const SCAF_PARTS = (): MadeParts => ({
-  poles: [-2.0, -0.7, 0.7, 2.0].map((x) => tube([[x, 0, 0], [x, 2.9, 0]], 0.035, false, 8)),
-  bars: [1.0, 2.0, 2.8].map((y) => tube([[-2.1, y, 0.02], [2.1, y, 0.02]], 0.03, false, 8)),
-  ties: [-2.0, -0.7, 0.7, 2.0].flatMap((x) => [1.0, 2.0].map((y) => tube(ring(0.05, 0, 12).map(([a, , b]) => [x + a, y + b * 0.3, 0.02 + b] as P3), 0.01, true, 5))),
+  poles: [-2.0, -0.7, 0.7, 2.0].map((x) => tube([[x, 0, 0], [x, 2.9, 0]], 0.035, false, 12)),
+  bars: [1.0, 2.0, 2.8].map((y) => tube([[-2.1, y, 0.02], [2.1, y, 0.02]], 0.03, false, 12)),
+  ties: [-2.0, -0.7, 0.7, 2.0].flatMap((x) => [1.0, 2.0].map((y) => tube(ring(0.05, 0, 12).map(([a, , b]) => [x + a, y + b * 0.3, 0.02 + b] as P3), 0.01, true, 12))),
   plank: rbox(4.2, 0.04, 0.3, 0.01).translate(0, 1.04, 0.1),
 });
 const SCAF_MAT: Record<string, MadeMat> = { poles: { color: "#c9a85a", rough: 0.5, clear: 0.4 }, bars: { color: "#b8964a", rough: 0.5 }, ties: { color: "#3a2a1c", rough: 0.9 }, plank: WOOD("#a8784a", [3, 1]) };
@@ -126,23 +126,23 @@ const Sign: React.FC<{ p: P3; w: number; h: number; lines: [string, number, stri
   }), [w, h, bg]);
   return <group position={p} rotation={[0, rot, 0]}><mesh><planeGeometry args={[w, h]} /><meshStandardMaterial map={tex} roughness={0.7} side={THREE.DoubleSide} /></mesh></group>;
 };
-const LAMP_PARTS = (): MadeParts => ({ arm: tube([[0, 0, 0], [0, 0.05, 0.22]], 0.012, false, 6), shade: lathe([[0.02, 0], [0.09, -0.05], [0.1, -0.07], [0.02, -0.02]], 18).translate(0, 0.05, 0.22), lampglass: lathe([[0, 0], [0.04, -0.02], [0.03, -0.07], [0, -0.08]], 12).translate(0, 0.03, 0.22) });
+const LAMP_PARTS = (): MadeParts => ({ arm: tube([[0, 0, 0], [0, 0.05, 0.22]], 0.012, false, 12), shade: lathe([[0.02, 0], [0.09, -0.05], [0.1, -0.07], [0.02, -0.02]], 48).translate(0, 0.05, 0.22), lampglass: lathe([[0, 0], [0.04, -0.02], [0.03, -0.07], [0, -0.08]], 32).translate(0, 0.03, 0.22) });
 const LAMP_MAT: Record<string, MadeMat> = { arm: STEEL, shade: { color: "#2f6b4a", fin: "paint", inner: "#f2f0e8" }, lampglass: { color: "#fff6d8", emissive: "#ffe9a8" } };
 
 // ---------- the road and its traffic: pickups with a load of firewood, motorbikes ---------------------------------------------------------------------------
-const wheels = (xs: number[], zs: number[], r: number) => xs.flatMap((x) => zs.map((z) => tube(ring(r, 0, 24).map(([a, , b]) => [a, b, 0] as P3), r * 0.32, true, 8).translate(x, r, z)));
+const wheels = (xs: number[], zs: number[], r: number) => xs.flatMap((x) => zs.map((z) => tube(ring(r, 0, 24).map(([a, , b]) => [a, b, 0] as P3), r * 0.32, true, 12).translate(x, r, z)));
 const PICKUP_PARTS = (): MadeParts => ({
   cab: rbox(1.3, 0.95, 1.55, 0.14).translate(1.05, 1.02, 0), hood: rbox(0.75, 0.5, 1.55, 0.1).translate(1.95, 0.8, 0), glass: rbox(0.05, 0.42, 1.3, 0.02).translate(1.72, 1.25, 0),
   tray: rbox(2.0, 0.42, 1.6, 0.04).translate(-0.6, 0.72, 0), wheels: wheels([1.75, -0.95], [-0.72, 0.72], 0.32),
   load: Array.from({ length: 14 }, (_, i) => logGeo(1.8, 0.07).translate(-0.6, 1.0 + 0.12 * Math.floor(i / 7), -0.6 + 0.18 * (i % 7) + 0.06 * Math.floor(i / 7))),
-  lights: [-0.55, 0.55].map((z) => lathe([[0, 0], [0.08, 0], [0.08, 0.03], [0, 0.03]], 14).rotateZ(-Math.PI / 2).translate(2.33, 0.85, z)),
+  lights: [-0.55, 0.55].map((z) => lathe([[0, 0], [0.08, 0], [0.08, 0.03], [0, 0.03]], 32).rotateZ(-Math.PI / 2).translate(2.33, 0.85, z)),
 });
 const PICKUP_MAT: Record<string, MadeMat> = { cab: { color: "#2f6fd8", fin: "paint", clear: 0.9 }, hood: { color: "#2f6fd8", fin: "paint", clear: 0.9 }, glass: { color: "#2a3440", metal: 0.4, rough: 0.1, clear: 1 },
   tray: { color: "#2a5cb8", fin: "paint", clear: 0.6, inner: "#3a3d44" }, wheels: { color: "#22242b", rough: 0.8 }, load: { color: "#7a4e2e", ph: "wood", rep: [2, 1] }, lights: { color: "#fff6d8", emissive: "#fff1b8" } };
 const MOTOR_PARTS = (): MadeParts => ({
   body: rbox(0.9, 0.32, 0.3, 0.1).translate(0, 0.55, 0), seat: rbox(0.55, 0.1, 0.28, 0.04).translate(-0.15, 0.76, 0), wheels: wheels([0.55, -0.55], [0], 0.28),
-  fork: tube([[0.55, 0.28, 0], [0.45, 0.75, 0], [0.42, 0.95, 0]], 0.022, false, 6), bar: tube([[0.42, 0.97, -0.3], [0.44, 0.95, 0], [0.42, 0.97, 0.3]], 0.016, false, 6),
-  rider: rbox(0.3, 0.55, 0.36, 0.12).translate(-0.1, 1.1, 0), helmet: lathe(Array.from({ length: 9 }, (_, i) => { const a = (i / 8) * Math.PI / 2; return [0.15 * Math.cos(a), 0.15 * Math.sin(a)] as [number, number]; }), 18).translate(-0.05, 1.42, 0),
+  fork: tube([[0.55, 0.28, 0], [0.45, 0.75, 0], [0.42, 0.95, 0]], 0.022, false, 12), bar: tube([[0.42, 0.97, -0.3], [0.44, 0.95, 0], [0.42, 0.97, 0.3]], 0.016, false, 12),
+  rider: rbox(0.3, 0.55, 0.36, 0.12).translate(-0.1, 1.1, 0), helmet: lathe(Array.from({ length: 9 }, (_, i) => { const a = (i / 8) * Math.PI / 2; return [0.15 * Math.cos(a), 0.15 * Math.sin(a)] as [number, number]; }), 32).translate(-0.05, 1.42, 0),
 });
 const MOTOR_MAT: Record<string, MadeMat> = { body: { color: "#e8453c", fin: "paint", clear: 0.9 }, seat: { color: "#1f1f24", rough: 0.5 }, wheels: { color: "#22242b", rough: 0.8 }, fork: STEEL, bar: { color: "#2b2d36", rough: 0.4 },
   rider: { color: "#f6b820", ph: "fabric", rep: [1, 1] }, helmet: { color: "#f2f0e8", fin: "paint", clear: 0.9 } };
@@ -163,7 +163,7 @@ const ROAD_PARTS = (): MadeParts => ({
 });
 const ROAD_MAT: Record<string, MadeMat> = { asphalt: { color: "#5d6066", rough: 0.9, ph: "concrete", rep: [80, 2] }, dash: { color: "#fbfbf3", rough: 0.6 }, verges: { color: "#b8b0a0", ph: "concrete", rep: [80, 1] } };
 // a puddle after the rain: a flat turned disc with a glossy dark top
-const PUDDLE_PARTS = (): MadeParts => ({ water: lathe([[0, 0], [0.5, 0], [0.48, 0.006], [0, 0.008]], 28) });
+const PUDDLE_PARTS = (): MadeParts => ({ water: lathe([[0, 0], [0.5, 0], [0.48, 0.006], [0, 0.008]], 48) });
 const PUDDLES: [number, number, number][] = [[-0.3, 0.3, 0.9], [0.6, -1.1, 0.7], [-3.9, 0.6, 1.0], [4.2, 0.9, 0.8], [1.6, -3.7, 1.1]];
 // the mud heap Somad's stack becomes: a flattened blob, wet and brown
 const MUD_SDF: Sdf = SU(0.12, ell([0, 0.06, 0], [0.75, 0.12, 0.5]), ell([0.2, 0.14, -0.05], [0.35, 0.12, 0.28]), ell([-0.3, 0.1, 0.1], [0.3, 0.09, 0.25]));
@@ -194,13 +194,13 @@ const Rice: React.FC = () => { const { mats, cols } = useRice(); return <Instanc
 const PADDY_PARTS = (): MadeParts => ({ water: PADDIES.map((p) => rbox(p.x[1] - p.x[0], 0.02, p.z[1] - p.z[0], 0.01).translate((p.x[0] + p.x[1]) / 2, -0.05, (p.z[0] + p.z[1]) / 2)) });
 // the clay heap Mardi digs from (a sculpted mound with a hoe stuck in it), his wheelbarrow (a turned tray, a wheel, two handles, two legs)
 const CLAY_SDF: Sdf = SU(0.15, ell([0, 0.2, 0], [0.62, 0.32, 0.48]), ell([0.25, 0.35, 0.1], [0.32, 0.22, 0.28]), ell([-0.3, 0.25, -0.1], [0.3, 0.2, 0.26]));
-const CLAY_PARTS = (): MadeParts => ({ heap: sculpt(CLAY_SDF, [[-0.95, 0, -0.75], [0.95, 0.62, 0.75]], 40), handle: tube([[0.1, 0.5, 0], [0.35, 1.25, 0.1]], 0.022, false, 6), blade: rbox(0.2, 0.02, 0.16, 0.01).rotateZ(0.9).translate(0.06, 0.42, 0) });
+const CLAY_PARTS = (): MadeParts => ({ heap: sculpt(CLAY_SDF, [[-0.95, 0, -0.75], [0.95, 0.62, 0.75]], 40), handle: tube([[0.1, 0.5, 0], [0.35, 1.25, 0.1]], 0.022, false, 12), blade: rbox(0.2, 0.02, 0.16, 0.01).rotateZ(0.9).translate(0.06, 0.42, 0) });
 const CLAY_MAT: Record<string, MadeMat> = { heap: { color: "#9a6a44", rough: 0.6, clear: 0.3 }, handle: WOOD("#a8784a"), blade: STEEL };
 const BARROW_PARTS = (): MadeParts => ({
-  tray: lathe([[0, 0], [0.3, 0], [0.42, 0.24], [0.41, 0.25], [0, 0.03]], 4).rotateY(Math.PI / 4).scale(1.3, 1, 0.9).translate(0, 0.32, 0),
-  wheel: tube(ring(0.17, 0, 24).map(([a, , b]) => [a, b, 0] as P3), 0.05, true, 8).rotateY(Math.PI / 2).translate(0.62, 0.17, 0),
-  handles: [-1, 1].map((s) => tube([[0.62, 0.17, 0], [0.1, 0.38, s * 0.26], [-0.62, 0.55, s * 0.28]], 0.02, false, 6)),
-  legs: [-1, 1].map((s) => tube([[-0.2, 0.36, s * 0.24], [-0.24, 0, s * 0.26]], 0.018, false, 6)),
+  tray: lathe([[0, 0], [0.3, 0], [0.42, 0.24], [0.41, 0.25], [0, 0.03]], 4 /* lowpoly: a four-sided tray, its corners on purpose */).rotateY(Math.PI / 4).scale(1.3, 1, 0.9).translate(0, 0.32, 0),
+  wheel: tube(ring(0.17, 0, 24).map(([a, , b]) => [a, b, 0] as P3), 0.05, true, 12).rotateY(Math.PI / 2).translate(0.62, 0.17, 0),
+  handles: [-1, 1].map((s) => tube([[0.62, 0.17, 0], [0.1, 0.38, s * 0.26], [-0.62, 0.55, s * 0.28]], 0.02, false, 12)),
+  legs: [-1, 1].map((s) => tube([[-0.2, 0.36, s * 0.24], [-0.24, 0, s * 0.26]], 0.018, false, 12)),
   load: sculpt(SU(0.1, ell([0, 0.5, 0], [0.38, 0.12, 0.26])), [[-0.5, 0.35, -0.35], [0.5, 0.68, 0.35]], 28),
 });
 const BARROW_MAT: Record<string, MadeMat> = { tray: { color: "#2f9b4a", fin: "paint", clear: 0.6 }, wheel: { color: "#22242b", rough: 0.8 }, handles: STEEL, legs: STEEL, load: { color: "#9a6a44", rough: 0.6 } };
@@ -212,8 +212,8 @@ const GUNUNG_PARTS = (): MadeParts => ({ cone: lathe([[1, 0], [0.82, 0.12], [0.5
 const PW = POOL_HW, PD = POOL_HD, DEPTH = 1.7;
 // lily pads on the water: flat turned discs, a few pink buds
 const LOTUS_PARTS = (): MadeParts => ({
-  pads: Array.from({ length: 14 }, (_, i) => lathe([[0, 0], [0.32 + 0.1 * rnd(i), 0], [0.3 + 0.1 * rnd(i), 0.012], [0, 0.014]], 20).translate(-5.2 + 0.8 * i + 0.4 * rnd(i + 3), 0, -2.4 + 4.6 * rnd(i + 7))),
-  buds: Array.from({ length: 5 }, (_, i) => lathe([[0, 0], [0.06, 0.04], [0.05, 0.12], [0, 0.18]], 10).translate(-4.4 + 2.2 * i, 0.01, -1.2 + 2.0 * rnd(i + 21))),
+  pads: Array.from({ length: 14 }, (_, i) => lathe([[0, 0], [0.32 + 0.1 * rnd(i), 0], [0.3 + 0.1 * rnd(i), 0.012], [0, 0.014]], 32).translate(-5.2 + 0.8 * i + 0.4 * rnd(i + 3), 0, -2.4 + 4.6 * rnd(i + 7))),
+  buds: Array.from({ length: 5 }, (_, i) => lathe([[0, 0], [0.06, 0.04], [0.05, 0.12], [0, 0.18]], 32).translate(-4.4 + 2.2 * i, 0.01, -1.2 + 2.0 * rnd(i + 21))),
 });
 const LOTUS_MAT: Record<string, MadeMat> = { pads: { color: "#4f9a3a", rough: 0.4, clear: 0.6 }, buds: { color: "#f28ab0", rough: 0.5 } };
 const SEG_PARTS = (): MadeParts => ({
@@ -226,20 +226,20 @@ const POOLWALL_PARTS = (): MadeParts => ({
 });
 const POOLWALL_MAT: Record<string, MadeMat> = { walls: { color: "#b5553a", ph: "brick", rep: [10, 3] }, coping: { color: "#a84a32", ph: "brick", rep: [8, 1] }, ledge: { color: "#a84a32", ph: "brick", rep: [8, 1] } };
 const WARU_SDF: Sdf = SU(0.25, ell([0, 3.2, 0], [1.5, 1.1, 1.4]), ell([0.8, 2.8, 0.3], [0.9, 0.8, 0.9]), ell([-0.8, 2.9, -0.2], [1.0, 0.8, 0.9]), ell([0.1, 3.9, 0], [0.9, 0.7, 0.9]));
-const WARU_PARTS = (): MadeParts => ({ trunk: tube([[0, 0, 0], [0.05, 1.4, 0], [-0.05, 2.6, 0.05]], 0.16, false, 10), crown: sculpt(WARU_SDF, [[-2.0, 1.8, -1.6], [2.0, 4.8, 1.6]], 40) });
+const WARU_PARTS = (): MadeParts => ({ trunk: tube([[0, 0, 0], [0.05, 1.4, 0], [-0.05, 2.6, 0.05]], 0.16, false, 16), crown: sculpt(WARU_SDF, [[-2.0, 1.8, -1.6], [2.0, 4.8, 1.6]], 40) });
 const WARU_MAT: Record<string, MadeMat> = { trunk: { color: "#6b4a30", ph: "wood", rep: [1, 2] }, crown: { color: "#4f9a3a", rough: 0.8, sheen: "#a6d86a" } };
 const WARUS: [number, number, number][] = [[-9, -12.5, 1], [-3, -13.5, 1.15], [4, -12.8, 0.95], [10, -13.2, 1.1], [-12, -4, 1.05], [12.5, -5, 1], [-10, 2.5, 0.9]];
 // the hedges along the back and the sides of the pool: a chain of sculpted bushes; flower beds at their foot
 const HEDGE_SDF: Sdf = SU(0.2, ell([-1.2, 0.45, 0], [0.75, 0.5, 0.55]), ell([0, 0.55, 0.05], [0.8, 0.6, 0.6]), ell([1.2, 0.45, -0.05], [0.75, 0.5, 0.55]));
-const HEDGE_PARTS = (): MadeParts => ({ bush: sculpt(HEDGE_SDF, [[-2.1, 0, -0.75], [2.1, 1.2, 0.75]], 40), flowers: Array.from({ length: 9 }, (_, i) => lathe([[0, 0], [0.06, 0.02], [0.05, 0.05], [0, 0.06]], 8).translate(-1.8 + 0.45 * i, 0.05, 0.62)) });
+const HEDGE_PARTS = (): MadeParts => ({ bush: sculpt(HEDGE_SDF, [[-2.1, 0, -0.75], [2.1, 1.2, 0.75]], 40), flowers: Array.from({ length: 9 }, (_, i) => lathe([[0, 0], [0.06, 0.02], [0.05, 0.05], [0, 0.06]], 32).translate(-1.8 + 0.45 * i, 0.05, 0.62)) });
 const HEDGE_MAT: Record<string, MadeMat> = { bush: { color: "#3f8a34", rough: 0.85, sheen: "#9ad06a" }, flowers: { color: "#e8453c", rough: 0.5 } };
 const HEDGES: [number, number, number][] = [[-8, -10.6, 0], [-4, -10.6, 0], [0, -10.6, 0], [4, -10.6, 0], [8, -10.6, 0], [-7.6, -7.6, Math.PI / 2], [-7.6, -3.6, Math.PI / 2], [7.6, -7.6, Math.PI / 2], [7.6, -3.6, Math.PI / 2], [-9.6, 0.6, 0], [9.6, 0.6, 0]];
 // the flower beds on the lawns round the pool: a low brick border, a chain of low sculpted shrubs, flowers in two colours
 const BED_SDF: Sdf = SU(0.12, ell([-1.4, 0.16, 0], [0.55, 0.2, 0.32]), ell([-0.45, 0.2, 0.03], [0.55, 0.24, 0.34]), ell([0.5, 0.17, -0.02], [0.55, 0.2, 0.32]), ell([1.4, 0.19, 0], [0.55, 0.22, 0.33]));
 const BLOOM_PARTS = (): MadeParts => ({
   border: rbox(3.9, 0.12, 0.9, 0.04).translate(0, 0.06, 0), shrubs: sculpt(BED_SDF, [[-2.0, 0, -0.45], [2.0, 0.48, 0.45]], 36),
-  red: Array.from({ length: 8 }, (_, i) => lathe([[0, 0], [0.05, 0.02], [0.045, 0.045], [0, 0.05]], 8).translate(-1.7 + 0.48 * i, 0.34 + 0.05 * Math.sin(i), 0.18)),
-  yellow: Array.from({ length: 8 }, (_, i) => lathe([[0, 0], [0.05, 0.02], [0.045, 0.045], [0, 0.05]], 8).translate(-1.5 + 0.46 * i, 0.38, -0.12)),
+  red: Array.from({ length: 8 }, (_, i) => lathe([[0, 0], [0.05, 0.02], [0.045, 0.045], [0, 0.05]], 32).translate(-1.7 + 0.48 * i, 0.34 + 0.05 * Math.sin(i), 0.18)),
+  yellow: Array.from({ length: 8 }, (_, i) => lathe([[0, 0], [0.05, 0.02], [0.045, 0.045], [0, 0.05]], 32).translate(-1.5 + 0.46 * i, 0.38, -0.12)),
 });
 const BLOOM_MAT: Record<string, MadeMat> = { border: { color: "#b5553a", ph: "brick", rep: [4, 1] }, shrubs: { color: "#4f9a3a", rough: 0.8, sheen: "#a6d86a" }, red: { color: "#e8453c", rough: 0.5 }, yellow: { color: "#ffd21f", rough: 0.5 } };
 const BLOOMS: [number, number, number][] = [
@@ -266,7 +266,7 @@ const Segaran: React.FC<{ t: number }> = ({ t }) => (
     {HEDGES.map(([x, z, r], i) => <Made key={`h${i}`} id="bata-segaran-hedge" parts={HEDGE_PARTS} mat={HEDGE_MAT} pos={[x, 0, z]} rot={[0, r, 0]} />)}
     {WARUS.map(([x, z, s], i) => <Made key={i} id="bata-segaran-waru" parts={WARU_PARTS} mat={WARU_MAT} pos={[x, 0, z]} scale={s} rot={[0, i * 1.3, 0]} />)}
     <group position={[-3.0, 0, -1.9]}>
-      {[-0.6, 0.6].map((x) => <Made key={x} id="bata-segaran-post" parts={() => ({ post: tube([[0, 0, 0], [0, 1.5, 0]], 0.04, false, 8) })} mat={{ post: STEEL }} pos={[x, 0, 0]} />)}
+      {[-0.6, 0.6].map((x) => <Made key={x} id="bata-segaran-post" parts={() => ({ post: tube([[0, 0, 0], [0, 1.5, 0]], 0.04, false, 12) })} mat={{ post: STEEL }} pos={[x, 0, 0]} />)}
       <Sign p={[0, 1.4, 0.02]} w={1.6} h={0.5} bg="#6b3a22" lines={[["KOLAM SEGARAN", 54, "#ffe6b0"]]} />
     </group>
     {/* the village of Trowulan behind the park: a row of houses, a second row, more waru between them */}
