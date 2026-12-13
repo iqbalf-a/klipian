@@ -80,6 +80,8 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
    - Inserts close in on an object with readable Indonesian text that carries the story (an odometer, a letter, a recipe card, a calendar page, a clock); the text is part of the shot, not a caption.
 19. **The world's shape:** one small town on one map, reused all through. A central square (alun-alun, a giant board, a market) with one tall landmark (a bell tower, a calendar tower, a church), houses round it, and a border with an outside beyond it (a line of white stones, a fog wall, buoys on a lake, a hill). The rule is built into the place (the square is the chessboard, the tower holds the calendar). Family beats are inside a home: the dinner table, the bedroom, the kitchen. Day for the everyday, sunset for the deadline, night for the crisis; the climax goes back to the square of the opening.
 
+20. **No `<shout>` in the Script for this voice** (the angka video's second voice, 2026-12-13): AI Studio read the `<shout>` before Mas Joni's announcement aloud as a word, "Sorak!", and every `<chuckle>`/`<laugh>` came out as a spoken "Hehehe". Put the shout in the words themselves (an exclamation mark, a short line) and in the Style instructions ("Mas Joni shouts the announcement"); keep a laugh tag only where a laugh belongs in the story, and take what the voice adds out of words.json (DESIGN.md 14 q). Listen to the wav at every tag before stage 2.
+
 ## Not decided yet
 
 - One-shot stories or a series (Studio asked; not answered yet).
