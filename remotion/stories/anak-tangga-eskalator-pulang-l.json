@@ -1,0 +1,161 @@
+{
+ "bible": 1,
+ "look": "iso",
+ "question": "Ke mana anak tangga eskalator pergi setelah sampai di ujung atas?",
+ "titles": [
+  "Separuh anak tangga eskalator selalu jalan pulang di bawah lantai",
+  "Ke mana anak tangga eskalator pergi di ujung atas?",
+  "Kenapa anak tangga eskalator jadi rata di ujungnya?"
+ ],
+ "duration": 50,
+ "theme": "cream",
+ "stage": "island",
+ "captions": true,
+ "music": {
+  "track": "bed-minimal"
+ },
+ "thumb": "*Separuh* tangganya di bawah lantai",
+ "claims": [
+  {
+   "text": "Anak tangga eskalator dirantai jadi satu lingkaran: motor dan roda gigi penggerak di platform atas, roda gigi balik di platform bawah, dan rel membawa anak tangga turun lewat bagian bawah rangka ke platform bawah. Jalur terlihat dan jalur balik adalah dua sisi satu lingkaran yang sama panjang, jadi sekitar separuh anak tangga selalu di jalur balik (hitungan dari bentuk itu).",
+   "beats": [
+    "hook",
+    "lingkaran",
+    "pegangan"
+   ],
+   "sources": [
+    "https://www.encyclopedia.com/manufacturing/news-wires-white-papers-and-books/escalator",
+    "https://en.wikipedia.org/wiki/Escalator",
+    "https://www.designingbuildings.co.uk/wiki/Escalator_components"
+   ]
+  },
+  {
+   "text": "Tiap anak tangga punya roda depan di rel step-wheel dan roda belakang di rel trailer-wheel. Di bagian lurus (miring) kedua rel paling berjauhan sehingga anak tangga membentuk tangga; di atas dan di bawah kedua rel merapat sampai roda depan dan belakang hampir segaris, sehingga anak tangga rebah rata.",
+   "beats": [
+    "rata"
+   ],
+   "sources": [
+    "https://www.encyclopedia.com/manufacturing/news-wires-white-papers-and-books/escalator",
+    "https://www.designingbuildings.co.uk/wiki/Escalator_components"
+   ]
+  },
+  {
+   "text": "Di tiap ujung ada comb plate (pelat sisir): giginya masuk ke alur (cleat) anak tangga, supaya celah antara anak tangga dan lantai sekecil mungkin.",
+   "beats": [
+    "sisir"
+   ],
+   "sources": [
+    "https://www.designingbuildings.co.uk/wiki/Escalator_components",
+    "https://www.encyclopedia.com/manufacturing/news-wires-white-papers-and-books/escalator"
+   ]
+  },
+  {
+   "text": "Pegangan tangan ditarik rantai yang tersambung ke roda gigi penggerak utama lewat puli, dan dibuat bergerak secepat anak tangga; eskalator biasanya bergerak 0,3 sampai 0,9 meter per detik, contoh umumnya sekitar 0,5 meter per detik.",
+   "beats": [
+    "pegangan"
+   ],
+   "sources": [
+    "https://www.encyclopedia.com/manufacturing/news-wires-white-papers-and-books/escalator",
+    "https://en.wikipedia.org/wiki/Escalator"
+   ]
+  }
+ ],
+ "post": {
+  "description": "Anak tangga eskalator tidak hilang di ujung atas: semuanya dirantai jadi satu lingkaran, masuk ke bawah lantai, turun lewat perut eskalator, lalu muncul lagi di bawah. Dua rel bikin anak tangga bertingkat di tengah dan rata di ujung, sisir di ujung menutup celahnya, dan pegangan tangan ditarik dari roda gigi yang sama. Kamu biasanya berdiri di eskalator atau jalan?",
+  "hashtags": [
+   "#eskalator",
+   "#carakerja",
+   "#mall",
+   "#teknik",
+   "#shorts"
+  ]
+ },
+ "needs": [
+  "eskalator mal dipotong samping: rangka, rantai lingkaran, roda gigi atas dan bawah, jalur balik di bawah",
+  "anak tangga dengan dua pasang roda di dua rel",
+  "pelat sisir di ujung dan pegangan tangan"
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 5.5,
+   "narration": "Sekitar separuh anak tangga eskalator yang kamu naiki sedang jalan pulang, di bawah lantai.",
+   "text": "Separuh tangga di bawah lantai",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "Separuh tangga di bawah lantai"
+  },
+  {
+   "id": "lingkaran",
+   "kind": "normal",
+   "dur": 13,
+   "narration": "Semua anak tangganya dirantai jadi satu lingkaran. Di ujung atas, motor memutar roda gigi yang menarik rantainya. Anak tangga masuk ke bawah lantai, turun lewat perut eskalator, lalu muncul lagi di bawah.",
+   "text": "Satu lingkaran rantai",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "Satu lingkaran rantai",
+   "kicker": "JALAN PULANG"
+  },
+  {
+   "id": "rata",
+   "kind": "normal",
+   "dur": 12.5,
+   "narration": "Tiap anak tangga punya dua pasang roda di dua rel. Di bagian miring, relnya berjauhan, jadi anak tangga berdiri bertingkat. Di ujung, relnya merapat, jadi anak tangga rebah rata.",
+   "text": "Dua rel, dua roda",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "Dua rel, dua roda",
+   "kicker": "KENAPA BISA RATA"
+  },
+  {
+   "id": "sisir",
+   "kind": "normal",
+   "dur": 8,
+   "narration": "Gerigi di ujung itu namanya sisir. Giginya masuk ke alur anak tangga, supaya celahnya sekecil mungkin.",
+   "text": "Sisir di ujung",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "Sisir di ujung",
+   "kicker": "GIGI KECIL"
+  },
+  {
+   "id": "pegangan",
+   "kind": "result",
+   "dur": 10.3,
+   "narration": "Pegangan tangannya ditarik dari roda gigi yang sama, jadi jalannya seiring anak tangga, biasanya sekitar setengah meter per detik. Jadi tiap kamu naik eskalator, ingat...",
+   "text": "±0,5 m/detik, seiring",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none",
+   "headline": "±0,5 m/detik, seiring",
+   "kicker": "PEGANGAN TANGAN"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 0.7,
+   "narration": "",
+   "text": "",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none"
+  }
+ ]
+}
