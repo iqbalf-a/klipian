@@ -24,6 +24,11 @@ Why: iso is strongest at showing a whole place or system from above: cutaways, a
 2. **Perjalanan paket COD**: a cash-on-delivery parcel from the warehouse to the door, and the money's way back.
    Made first, as "from the shop to the door" (ian 2026-12-12, after Studio's draft): story `perjalanan-paket-dari-toko-sam` (iso, built to the voice on main e9129bf, optimised a981254). The hook was rewritten to a per-parcel estimate (about Rp1.500 by truck for 800 km against about Rp2.500 by courier for the last few km); the COD money route is left for a later video.
 
+## Made since (topics ian chose from three proposed)
+
+- **Air PDAM** (2026-12-13): video `perjalanan-air-pdam-dari-sunga` (iso, 50.34 s), "Satu dari tiga ember air PDAM hilang sebelum sampai ke keranmu" (33,9 % national leakage, 2023): the yard with three buckets, the treatment plant from the river to the reservoir, the street cut open over the cracked main pipe.
+- **Eskalator** (2026-12-14): story `anak-tangga-eskalator-pulang-l`, "Separuh anak tangga eskalator selalu jalan pulang di bawah lantai" (the step chain loop, the two tracks that flatten the steps, the comb plate, the handrail from the same drive). Not chosen that day: the fuel nozzle that stops itself (no electric sensor) and the lift's counterweight; both stay open topics.
+
 ## Length and pacing (YouTube Studio's suggestion, saved by ian 2026-12-12; a trial, not yet this channel's numbers)
 
 Shorts first. A long video (3 to 5 min: hook and promise in 15 s, the whole model by 45 s, 3 to 4 chapters each opened by a clear camera move or a peeled layer, a 30 s summary ending on a question for the comments) is kept for later.
