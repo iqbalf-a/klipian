@@ -70,8 +70,16 @@ def register(slug: str, wav: str | None = None, profile: str | None = None) -> d
         home = home_profile(profile)
     token = paths.set_profile(where)
     try:
-        if found:
+        take = found.get("folderTake") or {} if found else {}
+        if found and (take.get("slug"), take.get("hash")) == (slug, motion._file_hash(story_file)):
             pid, created = found["id"], False
+        elif found:                                                        # the story was revised: the project takes the new one, else a voice of the new script is matched to the old beats
+            pid, created = found["id"], False
+            with motion._LOCK:
+                motion._accept(pid, story)
+                p = motion.load(pid)
+                p["folderTake"] = {"slug": slug, "hash": motion._file_hash(story_file), "at": int(__import__("time").time())}
+                motion.save(p)
         else:
             seconds = float(story.get("duration") or 0)
             duration = min(motion.DURATIONS, key=lambda d: abs(d - seconds))   # ricks runs 45 to 60 s and need not be exactly a length of the list

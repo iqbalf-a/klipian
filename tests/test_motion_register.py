@@ -72,6 +72,20 @@ class RegisterEverywhere(unittest.TestCase):
         finally:
             paths._profile.reset(token)
 
+    def test_a_revised_story_replaces_the_one_taken(self):               # the angka video: a revised script's voice was matched to the old beats
+        home = profiles.create("Rumah")["id"]
+        first = motion_register.register("uji-slug", profile=home)
+        story = Path(motion.VIDEOS_ROOT) / "uji-slug" / "story.json"
+        story.write_text(json.dumps({"titles": ["Uji"], "duration": 50, "look": "2d"}), encoding="utf-8")
+        again = motion_register.register("uji-slug")
+        token = paths.set_profile(home)
+        try:
+            self.assertEqual((again["id"], again["created"]), (first["id"], False))
+            self.assertEqual(motion.story_of(first["id"])["duration"], 50)
+            self.assertEqual(motion.folder_state(first["id"])["state"], "loaded")
+        finally:
+            paths._profile.reset(token)
+
     def test_the_home_is_the_marked_profile_else_the_only_one_else_refused(self):
         a = profiles.create("Satu")["id"]
         self.assertEqual(motion_register.home_profile(), a)                 # the only profile
