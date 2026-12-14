@@ -1,0 +1,221 @@
+{
+  "bible": 1,
+  "question": "Peternak ayam yang memberi ayamnya makan kerikil",
+  "titles": [
+    "Peternak Ayam yang Memberi Ayamnya Makan Kerikil",
+    "Ayam Dikasih Kerikil, Peternak Sebelah Ketawa",
+    "Kerikil Bang Rohim Lawan Jagung Pak Darmo"
+  ],
+  "duration": 61.72,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.36,
+      "narration": "Bang Rohim menabur kerikil ke tempat makan ayamnya.",
+      "text": "Ayam dikasih makan kerikil",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ayam dikasih makan kerikil",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 4.6,
+      "narration": "Kandang sebelah punya Pak Darmo. Juragan sate cuma borong ayam yang paling sehat.",
+      "text": "Ayam tersehat diborong juragan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ayam tersehat diborong juragan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 8.1,
+      "narration": "Pak Darmo ngakak. \"Ayam dikasih batu? Biar renyah, Him?\" Rohim diam, terus menabur segenggam tiap pagi.",
+      "text": "Ayam dikasih batu?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ayam dikasih batu?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jagung",
+      "kind": "normal",
+      "dur": 8.24,
+      "narration": "Dua kandang sama-sama makan jagung pipil utuh. Ayam Darmo paling lahap. \"Ayamku rakus, ayammu ngemil batu.\"",
+      "text": "Sama-sama jagung pipil utuh",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sama-sama jagung pipil utuh",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tembolok",
+      "kind": "normal",
+      "dur": 8.1,
+      "narration": "Hari kesepuluh, tembolok ayam Darmo menggembung keras. Jagungnya nggak disentuh lagi. Ayam Rohim masih mematuki jagung.",
+      "text": "Tembolok menggembung keras",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tembolok menggembung keras",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mantri",
+      "kind": "normal",
+      "dur": 9.06,
+      "narration": "Hari kelima belas, juragan sate datang bareng mantri hewan. Mantri meraba tembolok ayam Darmo. \"Penuh jagung. Nggak turun-turun.\"",
+      "text": "Mantri meraba tembolok",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mantri meraba tembolok",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 12.7,
+      "narration": "Rahasianya: ayam nggak punya gigi. Jagung digiling di ampela, lambung berotot yang pakai kerikil sebagai giginya. Ayam yang dilepas mungut kerikil sendiri. Ayam kandang tanpa kerikil, jagungnya macet.",
+      "text": "Kerikil jadi gigi ayam",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kerikil jadi gigi ayam",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "borong",
+      "kind": "normal",
+      "dur": 6.86,
+      "narration": "Juragan memborong lima puluh ayam Rohim. Rohim menyodorkan sekarung kerikil ke Darmo. \"Biar renyah, Mo.\"",
+      "text": "Lima puluh ayam diborong",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lima puluh ayam diborong",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Ayam tidak punya gigi; makanannya digiling di ampela (gizzard), lambung berotot yang dibantu kerikil yang ditelan.",
+      "beats": [
+        "rahasia",
+        "hook"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gizzard",
+        "https://kalmbachfeeds.com/blog/how-do-chickens-digest-whole-grains",
+        "https://mypetchicken.com/blogs/faqs/why-is-it-necessary-that-my-chickens-have-grit"
+      ]
+    },
+    {
+      "text": "Ayam yang bebas berkeliaran di tanah memungut kerikil sendiri; ayam yang dikurung di kandang perlu diberi kerikil.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://mypetchicken.com/blogs/faqs/why-is-it-necessary-that-my-chickens-have-grit",
+        "https://www.metzerfarms.com/blog/Grit.html"
+      ]
+    },
+    {
+      "text": "Tanpa kerikil ayam tidak bisa mencerna makanannya dengan baik; makanan bisa tertahan dan menyumbat saluran cernanya, terutama bila diberi biji-bijian utuh.",
+      "beats": [
+        "tembolok",
+        "mantri",
+        "rahasia"
+      ],
+      "sources": [
+        "https://mypetchicken.com/blogs/faqs/why-is-it-necessary-that-my-chickens-have-grit",
+        "https://www.metzerfarms.com/blog/Grit.html"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Peternak ayam yang menabur kerikil ke tempat makan ayamnya, dan tetangga yang menertawakannya. Ceritanya karangan, ilmunya nyata: ayam tidak punya gigi, jadi jagung digiling di ampela dengan bantuan kerikil yang ditelan. Ayam kandang yang tidak dapat kerikil bisa kesulitan mencerna biji-bijian utuh.",
+    "hashtags": [
+      "#ayamkampung",
+      "#peternakayam",
+      "#sains",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Ayam kok dikasih *kerikil*?",
+  "needs": [],
+  "look": "ricks",
+  "captions": true,
+  "music": {
+    "track": "bed-picnic"
+  }
+}

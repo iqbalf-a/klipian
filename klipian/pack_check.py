@@ -145,7 +145,7 @@ def _split_top(txt: str) -> list[str]:
 
 
 def _balanced(txt: str, start: int, open_ch: str, close_ch: str) -> int:
-    """index just after the bracket that closes the one at `start` (strings are skipped)"""
+    """index just after the bracket that closes the one at `start` (strings and // comments are skipped)"""
     depth, i, q = 0, start, ""
     while i < len(txt):
         ch = txt[i]
@@ -156,6 +156,11 @@ def _balanced(txt: str, start: int, open_ch: str, close_ch: str) -> int:
                 q = ""
         elif ch in "\"'":
             q = ch
+        elif txt.startswith("//", i):   # a line comment: its apostrophes ("Rohim's") are not strings
+            i = txt.find("\n", i)
+            if i < 0:
+                return -1
+            continue
         elif ch == open_ch:
             depth += 1
         elif ch == close_ch:

@@ -7,12 +7,12 @@
   "Ayam Dikasih Kerikil, Peternak Sebelah Ketawa",
   "Kerikil Bang Rohim Lawan Jagung Pak Darmo"
  ],
- "duration": 59.1,
+ "duration": 61.72,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 3.6,
+   "dur": 3.36,
    "narration": "Bang Rohim menabur kerikil ke tempat makan ayamnya.",
    "text": "Ayam dikasih makan kerikil",
    "scene": {
@@ -30,7 +30,7 @@
   {
    "id": "setup",
    "kind": "normal",
-   "dur": 5.9,
+   "dur": 4.6,
    "narration": "Kandang sebelah punya Pak Darmo. Juragan sate cuma borong ayam yang paling sehat.",
    "text": "Ayam tersehat diborong juragan",
    "scene": {
@@ -48,7 +48,7 @@
   {
    "id": "ejek",
    "kind": "normal",
-   "dur": 7.3,
+   "dur": 8.1,
    "narration": "Pak Darmo ngakak. \"Ayam dikasih batu? Biar renyah, Him?\" Rohim diam, terus menabur segenggam tiap pagi.",
    "text": "Ayam dikasih batu?",
    "scene": {
@@ -66,7 +66,7 @@
   {
    "id": "jagung",
    "kind": "normal",
-   "dur": 6.8,
+   "dur": 8.24,
    "narration": "Dua kandang sama-sama makan jagung pipil utuh. Ayam Darmo paling lahap. \"Ayamku rakus, ayammu ngemil batu.\"",
    "text": "Sama-sama jagung pipil utuh",
    "scene": {
@@ -84,7 +84,7 @@
   {
    "id": "tembolok",
    "kind": "normal",
-   "dur": 7.2,
+   "dur": 8.1,
    "narration": "Hari kesepuluh, tembolok ayam Darmo menggembung keras. Jagungnya nggak disentuh lagi. Ayam Rohim masih mematuki jagung.",
    "text": "Tembolok menggembung keras",
    "scene": {
@@ -102,7 +102,7 @@
   {
    "id": "mantri",
    "kind": "normal",
-   "dur": 8.2,
+   "dur": 9.06,
    "narration": "Hari kelima belas, juragan sate datang bareng mantri hewan. Mantri meraba tembolok ayam Darmo. \"Penuh jagung. Nggak turun-turun.\"",
    "text": "Mantri meraba tembolok",
    "scene": {
@@ -138,7 +138,7 @@
   {
    "id": "borong",
    "kind": "normal",
-   "dur": 6.7,
+   "dur": 6.86,
    "narration": "Juragan memborong lima puluh ayam Rohim. Rohim menyodorkan sekarung kerikil ke Darmo. \"Biar renyah, Mo.\"",
    "text": "Lima puluh ayam diborong",
    "scene": {

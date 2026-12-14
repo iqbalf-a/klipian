@@ -51,6 +51,7 @@ git fetch origin
 WT="$(mktemp -d)/klipian-create"            # a temp folder outside the checkout (the slug is not known yet)
 git worktree add --detach "$WT" origin/main
 cd "$WT/remotion" && npm ci                       # node_modules is not shared with ian's checkout
+cp -r "<ian checkout>/remotion/node_modules/.remotion" node_modules/ 2>/dev/null   # the render browser: its download in a fresh worktree can stall for good (2026-12-14)
 ```
 
 Remove the worktree ONLY after a successful push (step 4) and the Motion registration (step 4b): `git worktree remove --force "$WT"`, from ian's checkout. On any failure (a step, or the push refused three times) keep it: its detached HEAD holds the only reference to the video commit and the half-done work. Then answer with its path, in line 5 of the answer: "worktree tersimpan di <path>; hapus dengan git worktree remove --force <path> setelah dicek".

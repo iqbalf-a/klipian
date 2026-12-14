@@ -48,5 +48,10 @@ class B86(unittest.TestCase):
         steep = CAST.replace('frame(SOLO, "close", "eye")', 'frame(SOLO, "medium", "high")')
         self.assertIn("steep", "\n".join(pc.ricks3_lines(folder("new-video", steep), 8.4)))
 
+    def test_apostrophe_in_a_comment(self):
+        # the chicken video: "// Rohim's trough" in the shot list read as a string start, so the list ran on into world.tsx
+        self.assertEqual(pc._balanced("[1, // Rohim's\n 2]", 0, "[", "]"), 18)
+        self.assertEqual(pc._balanced('["a]"]', 0, "[", "]"), 6)
+
 if __name__ == "__main__":
     unittest.main()
