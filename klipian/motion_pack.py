@@ -13,9 +13,9 @@ from . import motion_brief, outgoing, paths
 
 REMOTION = paths.ROOT / "remotion"
 # approved videos per look (ricks: the ricks3 kit since 2026-12-01; since 2026-12-06 the first, berondong, is made to every rule up to B125 and the second, tukang cor, is the newest set made in code (B105, B112); telur and ibu-kos were made before B107 to B125), the FIRST is the main model: they differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
-# 2d: the first has several places (B75), the second is an older one-place video kept for its drawing style only.
-# iso: the first has four places, a real-size fridge, a thick door (IsoTurned) and an opened cabin (IsoCavity) (B106); the second is an older one-place video kept for its drawing style only.
-EXAMPLES = {"iso": ("apa-yang-terjadi-di-dalam-kulk", "kenapa-ac-meneteskan-air"), "2d": ("minum-air-es-habis-makan-bikin", "kenapa-kaget-kayak-jatuh-pas-m"),
+# 2d: the first has several places (B75); the second, the newest 2d video, passes every check of today (B168: an older one-place video failed B75).
+# iso: the first has four places, a real-size fridge, a thick door (IsoTurned) and an opened cabin (IsoCavity) (B106); the second, the newest iso video, passes every check of today (B168: an older one-place video failed B106 g).
+EXAMPLES = {"iso": ("apa-yang-terjadi-di-dalam-kulk", "perjalanan-air-pdam-dari-sunga"), "2d": ("minum-air-es-habis-makan-bikin", "habis-makan-permen-anak-jadi-h"),
             "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("penjual-berondong-yang-memangg", "tukang-cor-yang-menyiram-lanta"),
             "blocky": ("di-kota-ini-semua-orang-mening", "di-kota-ini-angka-di-atas-kepa")}    # blocky (B146 to B148, B163): the newest two, both made after B147's pace, text and own sound
 SKIP_FILES = {"TREATMENT.md"}                          # the treatment text of a video is not part of the example

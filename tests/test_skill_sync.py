@@ -12,7 +12,7 @@ import wave
 import zipfile
 from pathlib import Path
 
-from klipian import create_contract, motion, motion_brief, motion_skill, outgoing, paths
+from klipian import create_contract, motion, motion_brief, motion_pack, motion_skill, outgoing, pack_check, paths
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -153,6 +153,12 @@ class SkillSync(unittest.TestCase):
                 self.assertEqual(texts[n].replace(chr(13), ""), design, f"{name}: {n}")        # a Windows checkout has CRLF on disk
         for look in motion_skill.LOOKS:
             self.assertIn("=== FILE: pack/DESIGN.md ===" + chr(10) + design, self.gemini[f"knowledge-{look}.md"], look)
+
+    def test_every_example_passes_todays_checks(self):
+        # B168: the zips teach by their examples, so each one passes the checker the import runs (an old one-place example taught B75 and B106 g wrong)
+        for look, slugs in motion_pack.EXAMPLES.items():
+            for slug in slugs:
+                self.assertEqual(pack_check.check(REPO / "remotion" / "videos" / slug), [], f"{look}: {slug}")
 
     def test_instant_zips_render_the_mp4(self):
         for root, z, texts in (("klipian-create-instant", self.instant_zip, self.instant), ("skills/klipian-create-instant", self.gpt_instant_zip, self.gpt_instant)):
