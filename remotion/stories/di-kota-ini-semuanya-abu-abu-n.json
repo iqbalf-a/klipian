@@ -7,13 +7,13 @@
     "Satu Kota Abu-Abu Mau Dicuci, Cuma Tanganku yang Bangunin Warna",
     "Jangan Pernah Sentuh Bunga di Puncak Menara Kota Abu-Abu"
   ],
-  "duration": 91.05,
+  "duration": 123.38,
   "thumb": "Tanganku bikin *warna*",
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 7.59,
+      "dur": 10.22,
       "narration": "Di kota ini, semuanya abu-abu, dan nggak ada yang tahu warna lain itu ada. Dan cuma tanganku yang bikin barang jadi kotor.",
       "text": "Semuanya abu-abu",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "warga",
       "kind": "normal",
-      "dur": 15.17,
+      "dur": 21.01,
       "narration": "Lampu lalu lintas di sini cuma tiga abu-abu. Jadi semua orang hafal: lampu atas berhenti, lampu bawah jalan, lampu tengah, terserah. Mang Karta jualan pisang abu tua sama abu muda, pembeli nyium dulu buat nebak matangnya. Undangan nikahan tulisannya selalu sama: dress code, abu.",
       "text": "Hidup serba abu",
       "scene": {
@@ -47,7 +47,7 @@
     {
       "id": "larangan",
       "kind": "normal",
-      "dur": 8.97,
+      "dur": 10.87,
       "narration": "Aturannya cuma satu: jangan pernah sentuh bunga di puncak menara jam. Katanya itu bunga satu-satunya di kota, dan nggak ada yang tahu kalau disentuh bakal kenapa.",
       "text": "Jangan sentuh bunganya",
       "scene": {
@@ -64,7 +64,7 @@
     {
       "id": "aku",
       "kind": "normal",
-      "dur": 11.03,
+      "dur": 14.94,
       "narration": "Masalahnya, apa pun yang kupegang jadi abu yang aneh. Bolaku, sendalku, pisang Mang Karta. Semua orang bilang kotor, aku disuruh cuci tangan terus. Tapi Nenek selalu bilang, \"Yang beda belum tentu kotor.\"",
       "text": "Abu yang aneh",
       "scene": {
@@ -81,7 +81,7 @@
     {
       "id": "lurah",
       "kind": "normal",
-      "dur": 9.31,
+      "dur": 12.64,
       "narration": "Suatu pagi Pak Lurah Gito naik ke tangga balai kota. \"Abu aneh itu penyakit! Jam dua belas siang, satu kota kita cuci!\" Semua orang langsung ngelihatin tanganku.",
       "text": "Satu kota dicuci",
       "scene": {
@@ -98,7 +98,7 @@
     {
       "id": "hitung",
       "kind": "normal",
-      "dur": 6.21,
+      "dur": 8.66,
       "narration": "Truk air berjejer di alun-alun. Jam menara berdentang. Sepuluh menit lagi. Selang-selang diarahkan ke rumahku. Lima menit lagi.",
       "text": "Lima menit lagi",
       "scene": {
@@ -115,7 +115,7 @@
     {
       "id": "panjat",
       "kind": "normal",
-      "dur": 6.9,
+      "dur": 11.48,
       "narration": "Aku lari ke menara, naik tangga putar sampai puncak. Bunga itu ada di situ, abu-abu, layu. Tiga... dua... aku pegang.",
       "text": "Aku pegang",
       "scene": {
@@ -132,7 +132,7 @@
     {
       "id": "warna",
       "kind": "normal",
-      "dur": 5.86,
+      "dur": 8.7,
       "narration": "Bunganya meledak jadi warna yang belum pernah ada namanya. Ternyata tanganku bukan bikin kotor. Tanganku bangunin warna.",
       "text": "Tanganku bangunin warna",
       "scene": {
@@ -149,7 +149,7 @@
     {
       "id": "kota",
       "kind": "normal",
-      "dur": 11.38,
+      "dur": 13.9,
       "narration": "Warnanya merambat turun dari menara, ke atap, ke pasar, ke pisang Mang Karta, sampai lampu lalu lintas. Satu kota berwarna dalam satu tarikan napas. Selang Pak Lurah jatuh, dan airnya pun ikut berwarna.",
       "text": "Satu kota berwarna",
       "scene": {
@@ -166,7 +166,7 @@
     {
       "id": "akhir",
       "kind": "result",
-      "dur": 7.93,
+      "dur": 10.26,
       "narration": "Nenek megang tanganku. \"Kan, yang beda belum tentu kotor.\" Sekarang di kota ini cuma satu yang masih abu-abu: kucingku. Ternyata dia emang abu-abu.",
       "text": "Kucingku tetap abu",
       "scene": {
