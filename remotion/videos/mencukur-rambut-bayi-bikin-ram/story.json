@@ -1,0 +1,567 @@
+{
+  "bible": 1,
+  "question": "Apakah menggunduli bayi bikin rambutnya tumbuh lebih tebal?",
+  "titles": [
+    "Bayi Digundul Biar Rambutnya Tebal? Ternyata Tidak Begitu",
+    "Mencukur Rambut Bikin Tumbuh Lebih Tebal Itu Mitos, Ini Kata Penelitian",
+    "Kenapa Rambut Habis Dicukur Terasa Kasar, Padahal Tidak Lebih Tebal"
+  ],
+  "duration": 31.96,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.28,
+      "narration": "Bayi digundul biar rambutnya tumbuh tebal. Benar begitu?",
+      "words": [
+        {
+          "w": "Bayi",
+          "a": 0,
+          "b": 0.34
+        },
+        {
+          "w": "digundul",
+          "a": 0.34,
+          "b": 0.88
+        },
+        {
+          "w": "biar",
+          "a": 0.88,
+          "b": 1.2
+        },
+        {
+          "w": "rambutnya",
+          "a": 1.2,
+          "b": 1.54
+        },
+        {
+          "w": "tumbuh",
+          "a": 1.54,
+          "b": 1.74
+        },
+        {
+          "w": "tebal.",
+          "a": 1.74,
+          "b": 2.04
+        },
+        {
+          "w": "Benar",
+          "a": 2.5,
+          "b": 2.76
+        },
+        {
+          "w": "begitu?",
+          "a": 2.76,
+          "b": 3.02
+        }
+      ],
+      "text": "Gundul bikin rambut tebal?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gundul bikin rambut tebal?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kasar",
+      "kind": "normal",
+      "dur": 5.66,
+      "narration": "Memang, rambut yang baru tumbuh terasa kasar. Ujung aslinya runcing, tapi dicukur jadi tumpul.",
+      "kicker": "KENAPA TERASA KASAR",
+      "headline": "Ujungnya jadi tumpul",
+      "words": [
+        {
+          "w": "Memang,",
+          "a": 0,
+          "b": 0.36
+        },
+        {
+          "w": "rambut",
+          "a": 0.56,
+          "b": 0.76
+        },
+        {
+          "w": "yang",
+          "a": 0.76,
+          "b": 0.84
+        },
+        {
+          "w": "baru",
+          "a": 0.84,
+          "b": 1.04
+        },
+        {
+          "w": "tumbuh",
+          "a": 1.04,
+          "b": 1.32
+        },
+        {
+          "w": "terasa",
+          "a": 1.32,
+          "b": 1.66
+        },
+        {
+          "w": "kasar.",
+          "a": 1.66,
+          "b": 2.06
+        },
+        {
+          "w": "Ujung",
+          "a": 2.5,
+          "b": 2.76
+        },
+        {
+          "w": "aslinya",
+          "a": 2.76,
+          "b": 3.08
+        },
+        {
+          "w": "runcing,",
+          "a": 3.08,
+          "b": 3.42
+        },
+        {
+          "w": "tapi",
+          "a": 3.66,
+          "b": 3.78
+        },
+        {
+          "w": "dicukur",
+          "a": 3.78,
+          "b": 4.14
+        },
+        {
+          "w": "jadi",
+          "a": 4.14,
+          "b": 4.3
+        },
+        {
+          "w": "tumpul.",
+          "a": 4.3,
+          "b": 4.68
+        }
+      ],
+      "text": "Ujungnya jadi tumpul",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akar",
+      "kind": "normal",
+      "dur": 6.06,
+      "narration": "Padahal rambut tumbuh dari akarnya di bawah kulit. Pisau cukur tidak menyentuhnya sama sekali.",
+      "kicker": "DI BAWAH KULIT",
+      "headline": "Akarnya tidak tersentuh",
+      "words": [
+        {
+          "w": "Padahal",
+          "a": 0,
+          "b": 0.64
+        },
+        {
+          "w": "rambut",
+          "a": 0.64,
+          "b": 1.04
+        },
+        {
+          "w": "tumbuh",
+          "a": 1.04,
+          "b": 1.22
+        },
+        {
+          "w": "dari",
+          "a": 1.22,
+          "b": 1.38
+        },
+        {
+          "w": "akarnya",
+          "a": 1.38,
+          "b": 1.86
+        },
+        {
+          "w": "di",
+          "a": 1.86,
+          "b": 2.06
+        },
+        {
+          "w": "bawah",
+          "a": 2.06,
+          "b": 2.28
+        },
+        {
+          "w": "kulit.",
+          "a": 2.28,
+          "b": 2.62
+        },
+        {
+          "w": "Pisau",
+          "a": 3.04,
+          "b": 3.24
+        },
+        {
+          "w": "cukur",
+          "a": 3.24,
+          "b": 3.5
+        },
+        {
+          "w": "tidak",
+          "a": 3.5,
+          "b": 3.88
+        },
+        {
+          "w": "menyentuhnya",
+          "a": 3.88,
+          "b": 4.42
+        },
+        {
+          "w": "sama",
+          "a": 4.42,
+          "b": 4.84
+        },
+        {
+          "w": "sekali.",
+          "a": 4.84,
+          "b": 5.2
+        }
+      ],
+      "text": "Akarnya tidak tersentuh",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 7.26,
+      "narration": "Peneliti pernah menyuruh lima pria mencukur satu kakinya tiap minggu. Lebar, kasar, dan cepat tumbuhnya tetap sama.",
+      "kicker": "DIUJI",
+      "headline": "Lima pria, satu kaki",
+      "words": [
+        {
+          "w": "Peneliti",
+          "a": 0,
+          "b": 0.32
+        },
+        {
+          "w": "pernah",
+          "a": 0.32,
+          "b": 0.56
+        },
+        {
+          "w": "menyuruh",
+          "a": 0.56,
+          "b": 0.92
+        },
+        {
+          "w": "lima",
+          "a": 0.92,
+          "b": 1.2
+        },
+        {
+          "w": "pria",
+          "a": 1.2,
+          "b": 1.52
+        },
+        {
+          "w": "mencukur",
+          "a": 1.52,
+          "b": 1.94
+        },
+        {
+          "w": "satu",
+          "a": 1.94,
+          "b": 2.24
+        },
+        {
+          "w": "kakinya",
+          "a": 2.24,
+          "b": 2.6
+        },
+        {
+          "w": "tiap",
+          "a": 2.6,
+          "b": 2.86
+        },
+        {
+          "w": "minggu.",
+          "a": 2.86,
+          "b": 3.16
+        },
+        {
+          "w": "Lebar,",
+          "a": 3.72,
+          "b": 4.08
+        },
+        {
+          "w": "kasar,",
+          "a": 4.42,
+          "b": 4.8
+        },
+        {
+          "w": "dan",
+          "a": 5.08,
+          "b": 5.22
+        },
+        {
+          "w": "cepat",
+          "a": 5.22,
+          "b": 5.5
+        },
+        {
+          "w": "tumbuhnya",
+          "a": 5.5,
+          "b": 5.9
+        },
+        {
+          "w": "tetap",
+          "a": 5.9,
+          "b": 6.4
+        },
+        {
+          "w": "sama.",
+          "a": 6.4,
+          "b": 6.66
+        }
+      ],
+      "text": "Lima pria, satu kaki",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 3.14,
+      "narration": "Jadi mencukur tidak bikin rambut lebih tebal.",
+      "kicker": "MITOS",
+      "headline": "Cukur tidak menebalkan",
+      "words": [
+        {
+          "w": "Jadi",
+          "a": 0,
+          "b": 0.2
+        },
+        {
+          "w": "mencukur",
+          "a": 0.2,
+          "b": 0.68
+        },
+        {
+          "w": "tidak",
+          "a": 0.68,
+          "b": 0.98
+        },
+        {
+          "w": "bikin",
+          "a": 0.98,
+          "b": 1.26
+        },
+        {
+          "w": "rambut",
+          "a": 1.26,
+          "b": 1.5
+        },
+        {
+          "w": "lebih",
+          "a": 1.5,
+          "b": 1.66
+        },
+        {
+          "w": "tebal.",
+          "a": 1.66,
+          "b": 2.16
+        }
+      ],
+      "text": "MITOS: cukur bikin tebal",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bawaan",
+      "kind": "tips",
+      "dur": 4.86,
+      "narration": "Tebal tipisnya rambut si kecil itu bawaan dari orang tuanya. Gundul atau tidak, hasilnya sama.",
+      "kicker": "YANG SEBENARNYA",
+      "headline": "Tebalnya dari bawaan",
+      "words": [
+        {
+          "w": "Tebal",
+          "a": 0,
+          "b": 0.22
+        },
+        {
+          "w": "tipisnya",
+          "a": 0.22,
+          "b": 0.58
+        },
+        {
+          "w": "rambut",
+          "a": 0.58,
+          "b": 0.8
+        },
+        {
+          "w": "si",
+          "a": 0.8,
+          "b": 0.92
+        },
+        {
+          "w": "kecil",
+          "a": 0.92,
+          "b": 1.24
+        },
+        {
+          "w": "itu",
+          "a": 1.24,
+          "b": 1.5
+        },
+        {
+          "w": "bawaan",
+          "a": 1.5,
+          "b": 2.06
+        },
+        {
+          "w": "dari",
+          "a": 2.06,
+          "b": 2.2
+        },
+        {
+          "w": "orang",
+          "a": 2.2,
+          "b": 2.36
+        },
+        {
+          "w": "tuanya.",
+          "a": 2.36,
+          "b": 2.74
+        },
+        {
+          "w": "Gundul",
+          "a": 2.74,
+          "b": 3.56
+        },
+        {
+          "w": "atau",
+          "a": 3.56,
+          "b": 3.7
+        },
+        {
+          "w": "tidak,",
+          "a": 3.7,
+          "b": 3.98
+        },
+        {
+          "w": "hasilnya",
+          "a": 4.24,
+          "b": 4.66
+        },
+        {
+          "w": "sama.",
+          "a": 4.66,
+          "b": 4.86
+        }
+      ],
+      "text": "Tebalnya dari bawaan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Batang rambut meruncing di ujungnya; mencukur memotong ujung itu jadi tumpul, sehingga rambut yang tumbuh lagi terasa kasar dan tampak lebih tebal.",
+      "beats": [
+        "kasar"
+      ],
+      "sources": [
+        "https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/",
+        "https://sites.utexas.edu/think-twice/2025/04/30/does-shaving-make-hair-grow-back-thicker-and-darker/"
+      ]
+    },
+    {
+      "text": "Mencukur hanya memotong rambut di permukaan kulit, tanpa memengaruhi folikel (akar) di bawahnya.",
+      "beats": [
+        "akar"
+      ],
+      "sources": [
+        "https://sites.utexas.edu/think-twice/2025/04/30/does-shaving-make-hair-grow-back-thicker-and-darker/"
+      ]
+    },
+    {
+      "text": "Dalam penelitian tahun 1970, lima pria mencukur satu kaki tiap minggu; tidak ada perbedaan bermakna pada lebar, kekasaran, atau kecepatan tumbuh rambut.",
+      "beats": [
+        "uji"
+      ],
+      "sources": [
+        "https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/"
+      ]
+    },
+    {
+      "text": "Mencukur tidak mengubah ketebalan atau kecepatan tumbuh rambut.",
+      "beats": [
+        "hasil"
+      ],
+      "sources": [
+        "https://sites.utexas.edu/think-twice/2025/04/30/does-shaving-make-hair-grow-back-thicker-and-darker/",
+        "https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/"
+      ]
+    },
+    {
+      "text": "Menggunduli kepala bayi tidak membuat rambutnya tumbuh lebih tebal; tekstur dan kecepatan tumbuh rambut ditentukan oleh genetika.",
+      "beats": [
+        "bawaan"
+      ],
+      "sources": [
+        "https://healthcare.utah.edu/the-scope/kids-zone/all/2021/04/debunking-old-wives-tales-babys-hair"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Bayi sering digundul biar rambutnya tumbuh tebal? Rambut tumbuh dari akarnya di bawah kulit, dan pisau cukur cuma memotong batangnya. Ujung yang terpotong jadi tumpul, jadi terasa kasar dan tampak tebal. Penelitian pada lima pria yang mencukur satu kakinya tiap minggu tidak menemukan perbedaan lebar, kekasaran, atau kecepatan tumbuh. Tebal tipisnya rambut itu bawaan. Sumber: Scientific American; University of Utah Health; UT Austin Think Twice.\n\nDulu kamu juga digundul waktu bayi?",
+    "hashtags": [
+      "#rambut",
+      "#bayi",
+      "#mitos",
+      "#faktaseru",
+      "#shorts"
+    ]
+  },
+  "thumb": "Digundul biar *rambut tebal*?",
+  "needs": [],
+  "stage": "island",
+  "theme": "sky",
+  "look": "2d",
+  "captions": true,
+  "music": {
+    "track": "bed-sunny"
+  }
+}
