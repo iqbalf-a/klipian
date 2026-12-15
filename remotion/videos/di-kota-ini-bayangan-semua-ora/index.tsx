@@ -103,7 +103,7 @@ const drawShadow = (f: Fig, s: Shadow, t: number, seed: number, cam: Cam) => {
   // a shadow that sits up from its owner's feet steps out of the body first (up to 0.9 studs along its direction), so it never stands inside him
   const out = s.mode === "on" ? 0.9 * Math.min(1, Math.max(0, (s.lift - 0.6) / 0.7)) : 0;
   f.root.position.set(s.p[0] + s.dir[0] * out, groundY(s.p[1]), s.p[2] + s.dir[1] * out); 
-  // a standing shadow near the lens (under 5 studs ahead) and inside the frame between the lens and what it looks at steps sideways out of the frame (B172 4)
+  // a standing shadow near the lens (under 5 studs ahead) and inside the frame between the lens and what it looks at steps sideways out of the frame (B173 4)
   if (s.lift > 0.5) {
     const fx = cam.look[0] - eye[0], fz = cam.look[2] - eye[2], fl = Math.hypot(fx, fz) || 1, ux = fx / fl, uz = fz / fl;
     const rx = f.root.position.x - eye[0], rz = f.root.position.z - eye[2], along = rx * ux + rz * uz, side = rx * uz - rz * ux;

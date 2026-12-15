@@ -221,7 +221,7 @@ const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) %
 export const wander = (seed: number, t: number): V3 => {
   const a = seed * 6.28 + t * (0.25 + 0.15 * ((seed * 7) % 1)), r = 7 + 6 * ((seed * 13) % 1);
   const p: V3 = [Math.cos(a) * r * 1.3, PL, 8 + Math.sin(a * 1.3) * r * 0.55];
-  // the lenses on the hero's shoe stand east of him: lost shadows keep 4.5 studs off that spot, or one walks into the lens (B172 4)
+  // the lenses on the hero's shoe stand east of him: lost shadows keep 4.5 studs off that spot, or one walks into the lens (B173 4)
   const dx = p[0] - LENS_ZONE[0], dz = p[2] - LENS_ZONE[2], l = Math.hypot(dx, dz);
   return l < 4.5 ? [LENS_ZONE[0] + (dx / (l || 1)) * 4.5, PL, LENS_ZONE[2] + (dz / (l || 1)) * 4.5] : p;
 };
