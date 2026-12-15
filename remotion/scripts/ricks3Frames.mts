@@ -99,8 +99,9 @@ export async function frameProblems(slug: string): Promise<string[]> {
   // side pulls the arm across while the prop stays where the grip is (the brick knock at 0:35 of the brick video: both arms under the chin, the bricks apart)
   const crossRuns = new Map<string, [number, number][]>();   // per person and hand: the spans it is crossed, 0.1 s apart
   for (let i = 0; i * 0.1 <= TOTAL + 0.05; i++) {
-    const t = i * 0.1, c = camAt(shots, t, TOTAL);
-    for (const a of cast.actors(t, c) as { key: string; crossed?: string[] }[]) for (const h of a.crossed ?? []) {
+    // B171 a: only a person the shot shows (a person behind the camera of a top-down insert is drawn mirrored on its card and never seen)
+    const t = i * 0.1;
+    for (const a of view(t).seen.map((s) => s.a) as { key: string; crossed?: string[] }[]) for (const h of a.crossed ?? []) {
       const k = `${a.key} ${h}`, l = crossRuns.get(k) ?? [], last = l[l.length - 1];
       if (last && t - last[1] < 0.15) last[1] = t; else l.push([t, t]); crossRuns.set(k, l);
     }

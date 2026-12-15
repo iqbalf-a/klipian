@@ -1,0 +1,229 @@
+{
+  "bible": 1,
+  "question": "Peternak sapi yang menyuapkan magnet ke sapinya",
+  "titles": [
+    "Peternak Sapi yang Menyuapkan Magnet ke Sapinya",
+    "Sapi Disuapi Magnet, Peternak Sebelah Ketawa",
+    "Magnet Mas Ilham Lawan Sapi Pak Bowo"
+  ],
+  "duration": 61.82,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.12,
+      "narration": "Mas Ilham menyuapkan magnet ke sapinya.",
+      "text": "Sapi disuapi magnet",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sapi disuapi magnet",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 5.88,
+      "narration": "Kandang sebelah punya Pak Bowo. Panitia kurban cuma beli sapi yang paling sehat.",
+      "text": "Sapi tersehat dibeli panitia",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sapi tersehat dibeli panitia",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 7.9,
+      "narration": "Pak Bowo ngakak. \"Magnet? Sapimu mau jadi kompas, Ham?\" Ilham diam, terus mengusap leher sapinya.",
+      "text": "Sapimu mau jadi kompas?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sapimu mau jadi kompas?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rumput",
+      "kind": "normal",
+      "dur": 6.48,
+      "narration": "Dua kandang makan rumput dari lahan bekas bongkaran rumah. Paku dan kawat berserakan di sela rumputnya.",
+      "text": "Rumput dari lahan bongkaran",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rumput dari lahan bongkaran",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lengkung",
+      "kind": "normal",
+      "dur": 7.74,
+      "narration": "Minggu kedua, sapi Bowo berdiri dengan punggung melengkung. Rumputnya nggak disentuh. Sapi Ilham masih mengunyah dengan lahap.",
+      "text": "Punggung melengkung, rumput utuh",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Punggung melengkung, rumput utuh",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mantri",
+      "kind": "normal",
+      "dur": 9.26,
+      "narration": "Seminggu sebelum kurban, panitia datang bareng mantri hewan. Sapi Bowo melenguh tiap disuruh jalan. \"Kayaknya ada besi di perutnya.\"",
+      "text": "Melenguh tiap disuruh jalan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Melenguh tiap disuruh jalan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 14.58,
+      "narration": "Rahasianya: sapi nggak milih-milih, makanannya ditelan tanpa dikunyah halus. Paku dan kawat jatuh ke lambung sarang lebah, lalu menusuk dindingnya. Magnet Ilham diam di lambung itu seumur hidup, menarik semua besi, jadi nggak menusuk.",
+      "text": "Magnet jadi penjaga lambung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Magnet jadi penjaga lambung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "borong",
+      "kind": "normal",
+      "dur": 6.16,
+      "narration": "Panitia membawa tiga sapi Ilham. Ilham menyodorkan sebatang magnet ke Bowo. \"Biar jadi kompas, Wo.\"",
+      "text": "Tiga sapi dibawa panitia",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga sapi dibawa panitia",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Sapi tidak memilah makanan dengan bibirnya dan tidak mengunyah makanannya sampai halus sebelum ditelan, sehingga paku dan kawat bisa ikut tertelan.",
+      "beats": [
+        "rumput",
+        "rahasia"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hardware_disease"
+      ]
+    },
+    {
+      "text": "Paku atau kawat yang tertelan jatuh ke retikulum (lambung sarang lebah) dan bisa menembus dindingnya.",
+      "beats": [
+        "rahasia",
+        "mantri"
+      ],
+      "sources": [
+        "https://www.merckvetmanual.com/en-ca/digestive-system/diseases-of-the-ruminant-forestomach/traumatic-reticuloperitonitis",
+        "https://en.wikipedia.org/wiki/Hardware_disease"
+      ]
+    },
+    {
+      "text": "Tanda sapi yang lambungnya tertusuk besi: punggung melengkung, nafsu makan dan susu turun mendadak, enggan bergerak, dan melenguh saat dipaksa bergerak.",
+      "beats": [
+        "lengkung",
+        "mantri"
+      ],
+      "sources": [
+        "https://www.merckvetmanual.com/en-ca/digestive-system/diseases-of-the-ruminant-forestomach/traumatic-reticuloperitonitis"
+      ]
+    },
+    {
+      "text": "Magnet sapi diberikan lewat mulut, tinggal di lambung seumur hidup sapi, dan menangkap besi yang tertelan sehingga tidak melukai dinding lambung; magnet diberikan untuk pencegahan ke sapi yang sehat.",
+      "beats": [
+        "hook",
+        "rahasia"
+      ],
+      "sources": [
+        "https://www.merckvetmanual.com/en-ca/digestive-system/diseases-of-the-ruminant-forestomach/traumatic-reticuloperitonitis",
+        "https://en.wikipedia.org/wiki/Hardware_disease"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Peternak sapi yang menyuapkan magnet ke sapinya, dan tetangga yang menertawakannya. Ceritanya karangan, ilmunya nyata: sapi menelan makanannya tanpa memilah dan tanpa mengunyah halus, jadi paku dan kawat bisa ikut tertelan dan menusuk lambungnya. Magnet yang tinggal di lambung menangkap besi itu seumur hidup sapi.",
+    "hashtags": [
+      "#sapikurban",
+      "#peternaksapi",
+      "#sains",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Sapi kok disuapi *magnet*?",
+  "needs": [],
+  "look": "ricks",
+  "captions": true,
+  "music": {
+    "track": "bed-groove"
+  }
+}
