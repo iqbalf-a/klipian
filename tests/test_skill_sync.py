@@ -162,6 +162,17 @@ class SkillSync(unittest.TestCase):
         main_iso = REPO / "remotion" / "videos" / motion_pack.EXAMPLES["iso"][0]                  # B172: the main iso model shows the textured look of DESIGN-iso 10
         self.assertTrue(any("ISO_VIVID" in f.read_text(encoding="utf-8") for f in main_iso.glob("*.tsx")), main_iso.name)
 
+    def test_every_zip_fits_the_upload_limits(self):
+        # B173: a ChatGPT skill takes at most 500 files, a 50 MB zip and 25 MB a file (OpenAI's skills guide); the instant zip had 554 files and was refused
+        for name, z in (("claude", self.claude_zip), ("chatgpt", self.chatgpt_zip), ("claude-instant", self.instant_zip), ("chatgpt-instant", self.gpt_instant_zip), ("gemini", self.gemini_zip)):
+            infos = z.infolist()
+            self.assertLessEqual(len(infos), 450, f"{name}: {len(infos)} files (the cap is 500: keep room for new looks)")
+            self.assertLess(Path(z.filename).stat().st_size, 50 << 20, name)
+            self.assertLess(max(i.file_size for i in infos), 25 << 20, name)
+        self.assertFalse([n for n in self.gpt_instant_zip.namelist() if "/pack/src/" in n])     # the code is once, in references/engine/src/
+        for z in (self.claude_zip, self.gpt_instant_zip):                                         # check.py reads tokens.ts beside itself
+            self.assertTrue(all(any(n == f"{p}/tokens.ts" for n in z.namelist()) for p in {n.rsplit("/", 1)[0] for n in z.namelist() if n.endswith("/pack/check.py")}))
+
     def test_instant_zips_render_the_mp4(self):
         for root, z, texts in (("klipian-create-instant", self.instant_zip, self.instant), ("skills/klipian-create-instant", self.gpt_instant_zip, self.gpt_instant)):
             names = set(z.namelist())

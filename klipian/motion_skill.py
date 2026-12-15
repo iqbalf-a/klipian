@@ -79,7 +79,7 @@ INSTANT_PLACE = """
 This skill makes the finished MP4 itself: no klipian app, no import. The person sends the topic, then the wav, and gets the video file.
 
 1. Read `references/<look>/brief.md` and follow it exactly, EXCEPT its hand-back (step 7 below replaces "hand back a zip, the person imports it in klipian"). Where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the length is the seconds above, the notes are the text after the topic.
-2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the code the look imports under `src/`, the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`. Read ONLY the look chosen. Where the brief says `remotion/X`, read it as `X` in that folder.
+2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`; its code is NOT in the pack but once in `references/engine/src/`, the same files for every look: where HOW-TO.md or the brief says `src/X` or `remotion/src/X`, read `references/engine/src/X`. Read ONLY the look chosen. Where the brief says another `remotion/X`, read it as `X` in the pack folder.
 3. Stage 2: the person attaches the wav. Time the story to it with the kit: `python references/<look>/pack/kit/timewav.py <story.json> <the wav> <out-folder>` writes `<out-folder>/story.voiced.json` (save it as the video's `story.json`) and `<out-folder>/words.json`.
 4. Build the video folder `<slug>/` as HOW-TO.md says, then RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK.
 5. **Render it.** `references/engine/` is the Remotion project that renders (the same code as the repo). Copy it to a writable folder (e.g. `cp -r references/engine /tmp/engine`), then there:
@@ -137,6 +137,8 @@ def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
                 motion_pack.build(tmp, look, extras=True)
                 with zipfile.ZipFile(tmp) as pk:
                     for n in pk.namelist():
+                        if instant and n.startswith("src/"):
+                            continue                                    # the engine holds the whole src/ once: a ChatGPT skill takes at most 500 files (B173)
                         z.writestr(f"{root}/references/{look}/pack/{n}", pk.read(n))
             finally:
                 tmp.unlink(missing_ok=True)

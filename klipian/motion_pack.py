@@ -206,6 +206,7 @@ def build(out: Path, look: str | None = None, lite: bool = False, extras: bool =
         if extras:
             z.write(REMOTION / "src" / "design" / "index.ts", "design-api.md")
             z.write(Path(__file__).with_name("pack_check.py"), "check.py")
+            z.write(REMOTION / "src" / "tokens.ts", "tokens.ts")                    # check.py reads it beside itself: without it the unimported-token check was off (B173)
             z.writestr("sfx-names.md", _sfx_names())
             z.writestr("recent-used.md", _recent_used())
         for f in ("DESIGN.md", "package.json", "tsconfig.json") + side_files(looks):

@@ -115,6 +115,7 @@ class RoundTrip(unittest.TestCase):
             self.skipTest(why)
         paths.use_workspace(tempfile.mkdtemp())
         profiles.create("klipian intip")                                   # the profile a new -create video goes to must exist (audit-005 #7)
+        recent = motion_pack._recent_used().split("## Videos (newest first)")[1].split("##")[0]      # the uniqueness rules look at the 10 newest videos only (B42, B60)
         for look, slugs in motion_pack.EXAMPLES.items():
             slug = slugs[0]
             src = motion.videos_root() / slug
@@ -127,9 +128,10 @@ class RoundTrip(unittest.TestCase):
             zp = Path(tempfile.mkdtemp()) / f"{new}.zip"
             zp.write_bytes(buf.getvalue())
             try:
-                with self.assertRaises(motion.MotionError):           # a copy of a video that exists breaks the uniqueness rules: refused, nothing left behind
-                    motion_import.import_zip(str(zp))
-                self.assertFalse((motion.videos_root() / new).exists())
+                if slug in recent:                                    # a copy of a recent video breaks the uniqueness rules: refused, nothing left behind
+                    with self.assertRaises(motion.MotionError):
+                        motion_import.import_zip(str(zp))
+                    self.assertFalse((motion.videos_root() / new).exists())
                 real, motion_import._style_check = motion_import._style_check, lambda s, f=False: []
                 try:
                     r = motion_import.import_zip(str(zp))
