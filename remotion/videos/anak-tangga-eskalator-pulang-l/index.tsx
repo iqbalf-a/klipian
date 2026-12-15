@@ -93,6 +93,8 @@ const PROF: [number, number][] = [[0, 0], [-D, 0], [-D, -RISE], [-0.08, -RISE], 
 const WHEEL_F = [-0.07, -0.17] as const, WHEEL_R = [-0.33, -0.17] as const, WR = 0.055;
 const at = (p: { s: number; z: number; ang: number }, a: number, w: number): [number, number] => [p.s + a * Math.cos(p.ang) + w * Math.sin(p.ang), p.z - a * Math.sin(p.ang) + w * Math.cos(p.ang)];
 const TRUSS = trussOutline();
+/** the floor of the machine pit under the top landing: the truss's bottom past the top sprocket */
+const PIT_Z = ESC.H - 2 * ESC.R - 0.75;
 
 // ------------------------------------------------------------------------------------------------------------------------------- the escalator
 /** The escalator cut open along its near side. lod 0: the whole machine; 1: with its wheels and rails; 2: with the cleats of the treads and the comb.
@@ -125,9 +127,12 @@ const Escalator: React.FC<{ pl: PlaceId; t: number; Pl: Plan; lod: 0 | 1 | 2; s0
   return (
     <g>
       {/* the far skirt panel and the truss's lattice */}
-      <polygon points={side(TRUSS, -0.62)} fill={ISO.cloudGrey[1]} />
+      <polygon points={side(TRUSS, -0.62)} fill={fillOf(ISO.metal[2])} />
+      {/* the machine pit's floor and end wall (drawn before the steps: the top turn passes over them) */}
+      <polygon points={ptsAttr([E(S, -0.62, PIT_Z), E(TRUSS_END, -0.62, PIT_Z), E(TRUSS_END, 0.62, PIT_Z), E(S, 0.62, PIT_Z)])} fill={fillOf(ISO.dark[1])} />
+      <polygon points={ptsAttr([E(TRUSS_END, -0.62, PIT_Z), E(TRUSS_END, 0.62, PIT_Z), E(TRUSS_END, 0.62, EH), E(TRUSS_END, -0.62, EH)])} fill={fillOf(ISO.dark[0])} />
       {Array.from({ length: 22 }, (_, k) => { const s = -0.4 + k * 0.62; if (s > TRUSS_END - 0.2) return null; const bot = s <= S ? zAt(s) - 2 * R - 0.43 : EH - 2 * R - 0.73, s2 = s + 0.62, top2 = s2 <= S ? zAt(s2) + 0.1 : EH;
-        return <polyline key={k} points={ptsAttr([E(s, -0.615, bot), E(Math.min(s2, TRUSS_END), -0.615, top2)])} stroke={ISO.cloudGrey[2]} strokeWidth={px(0.05)} />; })}
+        return <polyline key={k} points={ptsAttr([E(s, -0.615, bot), E(Math.min(s2, TRUSS_END), -0.615, top2)])} stroke={ISO.dark[0]} strokeWidth={px(0.05)} />; })}
       {sprocket(TOP_C, -0.56, true)}{sprocket(BOT_C, -0.56, true)}
       {/* the far balustrade: glass, the handrail on it (its joints run with the steps), the handrail's drive from the top sprocket */}
       <polygon points={side([...hand.map(([s, z]) => [s, z - 0.06] as const), ...[...hand].reverse().map(([s, z]) => [s, z - 0.8] as const)], -0.58)} fill={WHITE} opacity={0.3} stroke={G3} strokeWidth={px(0.01)} />
@@ -156,7 +161,7 @@ const Escalator: React.FC<{ pl: PlaceId; t: number; Pl: Plan; lod: 0 | 1 | 2; s0
             s = sr + (front - 0.2 - sr) * e; z = zAt(front) * e + zAt(sr) * (1 - e); walking = false;
           } else { s = q - L0; z = EH; d = q - L0 - S; }
           const op = clamp01(q / 0.6) * clamp01((LP - q) / 0.6) * (walking ? Math.max(sw, 1 - d / 0.8) : 1);
-          return { k, s, node: <Person key={k} at={E(s, k % 2 ? 0.18 : -0.22, z)} u={u} n={k + 11} walk={walking ? q * 7 : undefined} op={op} face={-1} /> };
+          return { k, s, node: <Person key={k} at={E(s, k % 2 ? -0.14 : -0.4, z)} u={u} n={k + 11} walk={walking ? q * 7 : undefined} op={op} face={-1} /> };
         }).sort((a, b) => b.s - a.s).map((r) => r.node);
       })()}
       {/* the two rails (front wheels inside, back wheels outside): far apart on the slope, together at the landings */}
@@ -179,10 +184,11 @@ const Escalator: React.FC<{ pl: PlaceId; t: number; Pl: Plan; lod: 0 | 1 | 2; s0
         {(() => { const [s, z] = at(stepPose(pulse.q), WHEEL_F[0], WHEEL_F[1]); const q = E(s, 0.6, z); return <circle cx={q[0]} cy={q[1]} r={px(0.2)} fill="none" stroke={WHITE} strokeWidth={px(0.04)} />; })()}
       </g>}
       {sprocket(TOP_C, 0.6, false)}{sprocket(BOT_C, 0.6, false)}
-      {/* the motor in the upper pit and its drive chain to the top sprocket */}
-      <Box a={W3(S + R + 1.25, -0.45, EH - 1.15)} b={W3(S + R + 0.2, 0.35, EH - 0.45)} tones={ISO.leaf} />
-      <polyline points={side([[S + R + 0.35, EH - 0.8], [S, TOP_C.z + 0.1]], 0.4)} stroke={ISO.dark[2]} strokeWidth={px(0.03)} />
-      <polyline points={side([[S + R + 0.35, EH - 0.95], [S, TOP_C.z - 0.1]], 0.4)} stroke={ISO.dark[2]} strokeWidth={px(0.03)} />
+      {/* the machine pit at the top end, under the landing plate: its floor and its end wall, so the motor stands in a room and not in the air
+          (ian 2026-12-15: "objek box hijau dan papan di depan frame?"); the motor on that floor and its drive chain up to the top sprocket */}
+      <Box a={W3(S + R + 1.25, -0.45, PIT_Z)} b={W3(S + R + 0.2, 0.35, PIT_Z + 0.75)} tones={ISO.stone} />
+      <polyline points={side([[S + R + 0.35, PIT_Z + 0.65], [S, TOP_C.z + 0.1]], 0.4)} stroke={ISO.dark[2]} strokeWidth={px(0.03)} />
+      <polyline points={side([[S + R + 0.35, PIT_Z + 0.45], [S, TOP_C.z - 0.1]], 0.4)} stroke={ISO.dark[2]} strokeWidth={px(0.03)} />
       {/* the landing plates (cut back along the near side except in the comb close-up) and the comb */}
       <Box a={[-TRUSS_END, plateY[0], EH - 0.12]} b={[-(S - 0.15), plateY[1], EH]} tones={ISO.metal} />
       <Box a={[-0.15, plateY[0], -0.12]} b={[R + 0.45, plateY[1], 0]} tones={ISO.metal} />
@@ -295,6 +301,9 @@ const Mall: React.FC<{ pl: PlaceId; t: number; Pl: Plan; sw: number; lod: 0 | 1 
         .map(([x, y]) => <polygon key={`${x},${y}`} points={flat(x, y, x + 1.6, y + 1.6, EH + 0.0005)} fill={ISO.floor[2]} opacity={0.35} />)}
       {Array.from({ length: 16 }, (_, k) => xE - 26 + k * 1.6).map((x) => <polyline key={x} points={ptsAttr([P(x, -14, EH + 0.001), P(x, 0.62, EH + 0.001)])} stroke={ISO.floor[1]} strokeWidth={2} />)}
     </g>) },
+    // the upper floor runs on beside the top landing (the far side of the escalator), so the landing plate is flush with a floor and the drive
+    // sits in a pit under it, not in the air (ian 2026-12-15: "objek box hijau dan papan di depan frame?")
+    { id: "lantai-ujung", a: [xE, -14, EH - 0.6], b: [-(S - 1.0), -0.65, EH], node: room(<Box a={[xE, -14, EH - 0.6]} b={[-(S - 1.0), -0.65, EH]} tones={ISO.floor} />) },
     { id: "pagar-kaca", a: [xE - 26, 0.2, EH], b: [xE, 0.3, EH + 1.0], node: room(<polygon points={ptsAttr([P(xE - 26, 0.25, EH), P(xE, 0.25, EH), P(xE, 0.25, EH + 1.0), P(xE - 26, 0.25, EH + 1.0)])} fill={WHITE} opacity={0.28} stroke={G3} strokeWidth={2} />) },
     ...[-4, -10].map((y) => ({ id: `tiang${y}`, a: [xE - 6.3, y - 0.3, 0] as P3, b: [xE - 5.7, y + 0.3, EH - 0.6] as P3, node: room(<Box a={[xE - 6.3, y - 0.3, 0]} b={[xE - 5.7, y + 0.3, EH - 0.6]} tones={ISO.cloudWhite} />) })),
     shopThing(pl, "toko1", -6, 1.5, 0, REDT), shopThing(pl, "toko2", 1.5, 9, 0, ISO.water), shopThing(pl, "toko3", 9, 16, 0, ISO.sun),
@@ -377,7 +386,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = ({ stor
   const sp = (pl: PlaceId, s0: number, y: number, dz: number) => sc(pl, W3(s0, y, zAt(Math.min(s0, S)) + dz));
   const tags: { text: string; at: P2; from: number; to: number }[] = [
     { text: "Rantai", at: sp("mal", 5.5, 0.55, -0.17), from: m.dirantai, to: m.ujung - 0.1 },
-    { text: "Motor", at: sc("mal", W3(S + R + 0.7, 0.35, EH - 0.45)), from: m.motor, to: m.anak - 0.1 },
+    { text: "Motor", at: sc("mal", W3(S + R + 0.7, 0.35, PIT_Z + 0.75)), from: m.motor, to: m.anak - 0.1 },
     { text: "Roda gigi", at: sc("mal", W3(TOP_C.s, 0.6, TOP_C.z)), from: m.roda, to: m.anak - 0.1 },
     { text: "Jalur pulang", at: sc("mal", W3(6, 0.6, zAt(6) - 2 * R)), from: m.turun, to: m.rata - 0.1 },
     { text: "Dua roda", at: wheelAt(S - 3.0, [-0.2, -0.17], 0.58), from: m.roda2, to: m.rel - 0.1 },
