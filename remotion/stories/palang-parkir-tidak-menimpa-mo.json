@@ -1,0 +1,182 @@
+{
+  "bible": 1,
+  "look": "iso",
+  "question": "Bagaimana palang parkir tahu mobil masih ada di bawahnya?",
+  "titles": [
+    "Palang parkir tidak turun selama mobilmu di bawahnya, ini penjaganya",
+    "Bagaimana palang parkir tahu ada mobil di bawahnya?",
+    "Segulung kawat di bawah aspal yang menahan palang parkir"
+  ],
+  "duration": 50,
+  "theme": "sky",
+  "stage": "strip",
+  "captions": true,
+  "music": {
+    "track": "bed-pixel"
+  },
+  "thumb": "Palang ini *tahu* mobilmu di bawahnya",
+  "claims": [
+    {
+      "text": "Di jalur palang parkir ada loop induksi: kawat berisolasi yang ditanam di alur yang digergaji di perkerasan, sekitar 1,5 sampai 2 inci (sekitar empat sampai lima sentimeter) dalamnya. Loop pengaman (safety loop) dipasang tepat di bawah lengan palang supaya palang tidak turun menimpa kendaraan yang masih di bawahnya; loop arming di depan palang memicu palang naik.",
+      "beats": [
+        "hook",
+        "alur",
+        "tahan"
+      ],
+      "sources": [
+        "https://www.parking.net/parking-news/t2-systems-inc/a-practical-look-at-vehicle-detection-at-the-gate",
+        "https://en.wikipedia.org/wiki/Induction_loop"
+      ]
+    },
+    {
+      "text": "Unit elektronik detektor mengalirkan arus bolak-balik ke loop kawat pada frekuensi antara 10 kHz dan 200 kHz, tergantung modelnya.",
+      "beats": [
+        "irama"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Induction_loop"
+      ]
+    },
+    {
+      "text": "Logam kendaraan di atas loop menimbulkan arus pusar (eddy current) yang menurunkan induktansi loop lebih besar daripada kenaikan dari besi mesinnya, jadi induktansi turun secara keseluruhan; perubahan ini menggerakkan relai keluaran unit elektronik, tanda ada kendaraan.",
+      "beats": [
+        "logam"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Induction_loop"
+      ]
+    },
+    {
+      "text": "Loop detector palang parkir adalah sensor logam yang menutup palang setelah kendaraan lewat, dan menjadi pengaman agar mobil tidak tertimpa palang.",
+      "beats": [
+        "tahan"
+      ],
+      "sources": [
+        "https://toko.nale.co.id/produk/vehicle-loop-detector-antena-loop",
+        "https://www.parking.net/parking-news/t2-systems-inc/a-practical-look-at-vehicle-detection-at-the-gate"
+      ]
+    },
+    {
+      "text": "Loop hanya merasakan massa logam dan dirancang mengabaikan orang; loop tidak bisa melihat pejalan kaki.",
+      "beats": [
+        "orang"
+      ],
+      "sources": [
+        "https://www.parking.net/parking-news/t2-systems-inc/a-practical-look-at-vehicle-detection-at-the-gate",
+        "https://en.wikipedia.org/wiki/Induction_loop"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Palang parkir tidak turun selama mobil masih di bawahnya karena ada kumparan kawat yang ditanam beberapa senti di bawah aspal. Kawat itu dialiri listrik bolak-balik puluhan ribu kali per detik; logam bodi mobil mengubah iramanya, dan kotak detektor menahan palang tetap naik sampai mobil lewat. Tapi kawat itu cuma merasakan logam, bukan orang. Kamu pernah lihat garis potongan di aspal depan palang?",
+    "hashtags": [
+      "#palangparkir",
+      "#carakerja",
+      "#parkir",
+      "#teknik",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "gerbang parkir dengan palang, mesin tiket dan pos, dilihat iso",
+    "aspal dipotong: alur gergaji dengan kumparan kawat di dalamnya",
+    "kotak detektor dengan irama gelombang, mobil di atas kumparan dengan arus pusar"
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6,
+      "narration": "Palang parkir ini nggak turun selama mobilmu di bawahnya. Penjaganya: segulung kawat.",
+      "text": "Penjaganya segulung kawat",
+      "headline": "Penjaganya segulung kawat",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "alur",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Lihat garis potongan di aspal depan palang. Di alur sedalam empat sampai lima senti itu, kawatnya ditanam melingkar.",
+      "text": "Alur 4–5 cm di aspal",
+      "headline": "Alur 4–5 cm di aspal",
+      "kicker": "DI BAWAH ASPAL",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "irama",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Kawat itu dialiri listrik bolak-balik, sepuluh ribu sampai dua ratus ribu kali sedetik. Kotak di samping palang mendengarkan iramanya.",
+      "text": "10.000–200.000 kali/detik",
+      "headline": "10.000–200.000 kali/detik",
+      "kicker": "LISTRIK BOLAK-BALIK",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "logam",
+      "kind": "normal",
+      "dur": 10,
+      "narration": "Begitu mobil berhenti di atasnya, logam bodinya memancing arus pusar yang melemahkan kumparan. Iramanya bergeser, dan kotak itu tahu: ada mobil.",
+      "text": "Logam menggeser irama",
+      "headline": "Logam menggeser irama",
+      "kicker": "ARUS PUSAR",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tahan",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Kumparan kedua ada tepat di bawah palang. Selama iramanya bergeser, palang ditahan naik. Bemper belakang lewat, baru palang turun.",
+      "text": "Ditahan sampai lewat",
+      "headline": "Ditahan sampai lewat",
+      "kicker": "KUMPARAN PENGAMAN",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "orang",
+      "kind": "result",
+      "dur": 6.3,
+      "narration": "Tapi kawat cuma merasakan logam, bukan badanmu. Jadi jangan berdiri di bawah palang...",
+      "text": "Cuma merasakan logam",
+      "headline": "Cuma merasakan logam",
+      "kicker": "BUKAN ORANG",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ]
+}
