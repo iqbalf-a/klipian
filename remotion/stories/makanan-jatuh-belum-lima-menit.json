@@ -6,13 +6,13 @@
     "Aturan Lima Menit Makanan Jatuh Itu Mitos, Ini Hasil Penelitiannya",
     "Kuman Pindah ke Makanan Jatuh Kurang dari Satu Detik"
   ],
-  "duration": 41.0,
+  "duration": 37.5,
   "look": "2d",
   "theme": "peach",
   "stage": "round",
   "captions": true,
   "music": {
-    "track": "bed-groove"
+    "track": "bed-funk"
   },
   "thumb": "Belum 5 menit, *masih aman*?",
   "needs": [],
@@ -20,7 +20,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 5,
+      "dur": 4.92,
       "narration": "Makanan jatuh, belum lima menit, katanya masih aman. Benar begitu?",
       "text": "Belum 5 menit, aman?",
       "scene": {
@@ -33,12 +33,64 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Makanan",
+          "a": 0.0,
+          "b": 0.32
+        },
+        {
+          "w": "jatuh,",
+          "a": 0.32,
+          "b": 0.8
+        },
+        {
+          "w": "belum",
+          "a": 1.06,
+          "b": 1.26
+        },
+        {
+          "w": "lima",
+          "a": 1.26,
+          "b": 1.48
+        },
+        {
+          "w": "menit,",
+          "a": 1.48,
+          "b": 1.86
+        },
+        {
+          "w": "katanya",
+          "a": 2.24,
+          "b": 2.48
+        },
+        {
+          "w": "masih",
+          "a": 2.48,
+          "b": 2.66
+        },
+        {
+          "w": "aman.",
+          "a": 2.66,
+          "b": 3.02
+        },
+        {
+          "w": "Benar",
+          "a": 3.52,
+          "b": 3.82
+        },
+        {
+          "w": "begitu?",
+          "a": 3.82,
+          "b": 4.1
+        }
+      ]
     },
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 9,
+      "dur": 7.84,
       "narration": "Peneliti di Rutgers menguji aturan ini. Empat makanan dijatuhkan ke empat jenis lantai, lebih dari dua ribu kali.",
       "text": "4 makanan, 4 lantai",
       "kicker": "DIUJI",
@@ -47,12 +99,104 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Peneliti",
+          "a": 0.0,
+          "b": 0.36
+        },
+        {
+          "w": "di",
+          "a": 0.36,
+          "b": 0.52
+        },
+        {
+          "w": "Rutgers",
+          "a": 0.52,
+          "b": 0.9
+        },
+        {
+          "w": "menguji",
+          "a": 0.9,
+          "b": 1.42
+        },
+        {
+          "w": "aturan",
+          "a": 1.42,
+          "b": 1.7
+        },
+        {
+          "w": "ini.",
+          "a": 1.7,
+          "b": 1.92
+        },
+        {
+          "w": "Empat",
+          "a": 2.36,
+          "b": 2.68
+        },
+        {
+          "w": "makanan",
+          "a": 2.68,
+          "b": 3.0
+        },
+        {
+          "w": "dijatuhkan",
+          "a": 3.0,
+          "b": 3.64
+        },
+        {
+          "w": "ke",
+          "a": 3.64,
+          "b": 3.96
+        },
+        {
+          "w": "empat",
+          "a": 3.96,
+          "b": 4.26
+        },
+        {
+          "w": "jenis",
+          "a": 4.26,
+          "b": 4.48
+        },
+        {
+          "w": "lantai,",
+          "a": 4.48,
+          "b": 4.84
+        },
+        {
+          "w": "lebih",
+          "a": 5.18,
+          "b": 5.48
+        },
+        {
+          "w": "dari",
+          "a": 5.48,
+          "b": 5.86
+        },
+        {
+          "w": "dua",
+          "a": 5.86,
+          "b": 6.3
+        },
+        {
+          "w": "ribu",
+          "a": 6.3,
+          "b": 6.6
+        },
+        {
+          "w": "kali.",
+          "a": 6.6,
+          "b": 6.84
+        }
+      ]
     },
     {
       "id": "detik",
       "kind": "normal",
-      "dur": 7.5,
+      "dur": 7.54,
       "narration": "Hasilnya, kuman sudah pindah dalam waktu kurang dari satu detik. Makin lama menempel, biasanya makin banyak.",
       "text": "Kurang dari 1 detik",
       "kicker": "SEBERAPA CEPAT",
@@ -61,12 +205,94 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Hasilnya,",
+          "a": 0.0,
+          "b": 0.42
+        },
+        {
+          "w": "kuman",
+          "a": 0.82,
+          "b": 1.02
+        },
+        {
+          "w": "sudah",
+          "a": 1.02,
+          "b": 1.24
+        },
+        {
+          "w": "pindah",
+          "a": 1.24,
+          "b": 1.48
+        },
+        {
+          "w": "dalam",
+          "a": 1.48,
+          "b": 1.68
+        },
+        {
+          "w": "waktu",
+          "a": 1.68,
+          "b": 2.0
+        },
+        {
+          "w": "kurang",
+          "a": 2.0,
+          "b": 2.52
+        },
+        {
+          "w": "dari",
+          "a": 2.52,
+          "b": 2.72
+        },
+        {
+          "w": "satu",
+          "a": 2.72,
+          "b": 3.22
+        },
+        {
+          "w": "detik.",
+          "a": 3.22,
+          "b": 3.58
+        },
+        {
+          "w": "Makin",
+          "a": 4.06,
+          "b": 4.3
+        },
+        {
+          "w": "lama",
+          "a": 4.3,
+          "b": 4.48
+        },
+        {
+          "w": "menempel,",
+          "a": 4.48,
+          "b": 5.06
+        },
+        {
+          "w": "biasanya",
+          "a": 5.24,
+          "b": 5.88
+        },
+        {
+          "w": "makin",
+          "a": 5.88,
+          "b": 6.32
+        },
+        {
+          "w": "banyak.",
+          "a": 6.32,
+          "b": 6.88
+        }
+      ]
     },
     {
       "id": "basah",
       "kind": "normal",
-      "dur": 7,
+      "dur": 6.56,
       "narration": "Semangka paling banyak kemasukan kuman karena basah. Kuman tidak punya kaki, mereka ikut terbawa air.",
       "text": "Kuman ikut air",
       "kicker": "PALING CEPAT KOTOR",
@@ -75,12 +301,89 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Semangka",
+          "a": 0.0,
+          "b": 0.64
+        },
+        {
+          "w": "paling",
+          "a": 0.64,
+          "b": 1.0
+        },
+        {
+          "w": "banyak",
+          "a": 1.0,
+          "b": 1.24
+        },
+        {
+          "w": "kemasukan",
+          "a": 1.24,
+          "b": 1.58
+        },
+        {
+          "w": "kuman",
+          "a": 1.58,
+          "b": 1.94
+        },
+        {
+          "w": "karena",
+          "a": 1.94,
+          "b": 2.24
+        },
+        {
+          "w": "basah.",
+          "a": 2.24,
+          "b": 2.7
+        },
+        {
+          "w": "Kuman",
+          "a": 3.12,
+          "b": 3.76
+        },
+        {
+          "w": "tidak",
+          "a": 3.76,
+          "b": 3.92
+        },
+        {
+          "w": "punya",
+          "a": 3.92,
+          "b": 4.12
+        },
+        {
+          "w": "kaki,",
+          "a": 4.12,
+          "b": 4.5
+        },
+        {
+          "w": "mereka",
+          "a": 4.82,
+          "b": 5.08
+        },
+        {
+          "w": "ikut",
+          "a": 5.08,
+          "b": 5.38
+        },
+        {
+          "w": "terbawa",
+          "a": 5.38,
+          "b": 5.68
+        },
+        {
+          "w": "air.",
+          "a": 5.68,
+          "b": 6.08
+        }
+      ]
     },
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 3.5,
+      "dur": 2.96,
       "narration": "Jadi aturan lima menit itu mitos.",
       "text": "MITOS: belum 5 menit",
       "kicker": "MITOS",
@@ -89,12 +392,44 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Jadi",
+          "a": 0.0,
+          "b": 0.32
+        },
+        {
+          "w": "aturan",
+          "a": 0.7,
+          "b": 0.96
+        },
+        {
+          "w": "lima",
+          "a": 0.96,
+          "b": 1.18
+        },
+        {
+          "w": "menit",
+          "a": 1.18,
+          "b": 1.36
+        },
+        {
+          "w": "itu",
+          "a": 1.36,
+          "b": 1.62
+        },
+        {
+          "w": "mitos.",
+          "a": 1.62,
+          "b": 2.22
+        }
+      ]
     },
     {
       "id": "lantai",
       "kind": "tips",
-      "dur": 8,
+      "dur": 6.98,
       "narration": "Yang lebih menentukan itu basahnya makanan dan jenis lantainya, bukan lamanya. Karpet malah paling sedikit memindahkan kuman.",
       "text": "Basah dan lantainya",
       "kicker": "YANG SEBENARNYA",
@@ -103,12 +438,99 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Yang",
+          "a": 0.0,
+          "b": 0.13
+        },
+        {
+          "w": "lebih",
+          "a": 0.1,
+          "b": 0.3
+        },
+        {
+          "w": "menentukan",
+          "a": 0.3,
+          "b": 0.76
+        },
+        {
+          "w": "itu",
+          "a": 0.76,
+          "b": 1.12
+        },
+        {
+          "w": "basahnya",
+          "a": 1.34,
+          "b": 1.7
+        },
+        {
+          "w": "makanan",
+          "a": 1.7,
+          "b": 2.02
+        },
+        {
+          "w": "dan",
+          "a": 2.02,
+          "b": 2.16
+        },
+        {
+          "w": "jenis",
+          "a": 2.16,
+          "b": 2.4
+        },
+        {
+          "w": "lantainya,",
+          "a": 2.4,
+          "b": 2.94
+        },
+        {
+          "w": "bukan",
+          "a": 3.12,
+          "b": 3.28
+        },
+        {
+          "w": "lamanya.",
+          "a": 3.28,
+          "b": 3.7
+        },
+        {
+          "w": "Karpet",
+          "a": 4.74,
+          "b": 5.24
+        },
+        {
+          "w": "malah",
+          "a": 5.44,
+          "b": 5.64
+        },
+        {
+          "w": "paling",
+          "a": 5.64,
+          "b": 5.84
+        },
+        {
+          "w": "sedikit",
+          "a": 5.84,
+          "b": 6.18
+        },
+        {
+          "w": "memindahkan",
+          "a": 6.18,
+          "b": 6.64
+        },
+        {
+          "w": "kuman.",
+          "a": 6.64,
+          "b": 6.98
+        }
+      ]
     },
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
