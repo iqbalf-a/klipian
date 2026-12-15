@@ -1,0 +1,178 @@
+{
+  "bible": 1,
+  "question": "Apakah makanan yang jatuh kurang dari lima menit masih aman dimakan?",
+  "titles": [
+    "Makanan Jatuh Belum Lima Menit Masih Aman? Ternyata Mitos",
+    "Aturan Lima Menit Makanan Jatuh Itu Mitos, Ini Hasil Penelitiannya",
+    "Kuman Pindah ke Makanan Jatuh Kurang dari Satu Detik"
+  ],
+  "duration": 41.0,
+  "look": "2d",
+  "theme": "peach",
+  "stage": "round",
+  "captions": true,
+  "music": {
+    "track": "bed-groove"
+  },
+  "thumb": "Belum 5 menit, *masih aman*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 5,
+      "narration": "Makanan jatuh, belum lima menit, katanya masih aman. Benar begitu?",
+      "text": "Belum 5 menit, aman?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Belum 5 menit, aman?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Peneliti di Rutgers menguji aturan ini. Empat makanan dijatuhkan ke empat jenis lantai, lebih dari dua ribu kali.",
+      "text": "4 makanan, 4 lantai",
+      "kicker": "DIUJI",
+      "headline": "4 makanan, 4 lantai",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "detik",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Hasilnya, kuman sudah pindah dalam waktu kurang dari satu detik. Makin lama menempel, biasanya makin banyak.",
+      "text": "Kurang dari 1 detik",
+      "kicker": "SEBERAPA CEPAT",
+      "headline": "Kurang dari 1 detik",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "basah",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Semangka paling banyak kemasukan kuman karena basah. Kuman tidak punya kaki, mereka ikut terbawa air.",
+      "text": "Kuman ikut air",
+      "kicker": "PALING CEPAT KOTOR",
+      "headline": "Kuman ikut air",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 3.5,
+      "narration": "Jadi aturan lima menit itu mitos.",
+      "text": "MITOS: belum 5 menit",
+      "kicker": "MITOS",
+      "headline": "Waktu bukan penentunya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lantai",
+      "kind": "tips",
+      "dur": 8,
+      "narration": "Yang lebih menentukan itu basahnya makanan dan jenis lantainya, bukan lamanya. Karpet malah paling sedikit memindahkan kuman.",
+      "text": "Basah dan lantainya",
+      "kicker": "YANG SEBENARNYA",
+      "headline": "Basah dan lantainya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Peneliti Rutgers (Schaffner dan Miranda, 2016) menguji empat makanan (semangka, roti, roti mentega, permen jeli) di empat permukaan (baja tahan karat, keramik, kayu, karpet) dengan waktu kontak kurang dari 1, 5, 30 dan 300 detik; 128 skenario diulang 20 kali, 2.560 pengukuran.",
+      "beats": [
+        "uji"
+      ],
+      "sources": [
+        "https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe"
+      ]
+    },
+    {
+      "text": "Dalam beberapa kasus, perpindahan bakteri ke makanan sudah dimulai dalam kurang dari satu detik; kontak yang lebih lama biasanya memindahkan lebih banyak bakteri.",
+      "beats": [
+        "detik"
+      ],
+      "sources": [
+        "https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe"
+      ]
+    },
+    {
+      "text": "Semangka memindahkan bakteri paling banyak dan permen jeli paling sedikit; kelembapan menentukan: bakteri tidak punya kaki, mereka berpindah bersama kelembapan.",
+      "beats": [
+        "basah"
+      ],
+      "sources": [
+        "https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe"
+      ]
+    },
+    {
+      "text": "Aturan lima detik (di Indonesia: lima menit) tidak berlaku: bakteri bisa mencemari makanan seketika.",
+      "beats": [
+        "hasil"
+      ],
+      "sources": [
+        "https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe"
+      ]
+    },
+    {
+      "text": "Jenis makanan dan permukaan sama atau lebih penting daripada lamanya kontak; karpet memindahkan bakteri jauh lebih sedikit daripada keramik dan baja tahan karat.",
+      "beats": [
+        "lantai"
+      ],
+      "sources": [
+        "https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Makanan jatuh, belum lima menit, masih aman? Peneliti Rutgers menjatuhkan semangka, roti, roti mentega dan permen jeli ke empat jenis lantai, 2.560 kali diukur. Kuman bisa pindah dalam kurang dari satu detik, makin lama makin banyak. Yang paling menentukan justru basahnya makanan dan jenis lantainya; karpet malah paling sedikit memindahkan kuman. Sumber: Rutgers University (Applied and Environmental Microbiology, 2016).\n\nKamu masih pakai aturan lima menit?",
+    "hashtags": [
+      "#makanan",
+      "#kuman",
+      "#mitos",
+      "#faktaseru",
+      "#shorts"
+    ]
+  }
+}
