@@ -40,4 +40,20 @@ for(const [i,beat] of story.beats.entries()){
  yes(Math.abs(P.m.end-story.duration)<.001 && Math.abs(story.beats.slice(0,i).reduce((sum,b)=>sum+b.dur,0)-words[offset].a)<.001,"word alignment for "+beat.id);
  offset+=beat.narration.split(/\s+/).length;
 }
+import { registerHooks } from "node:module";
+import { camAt } from "../src/ricks3/core.ts";
+import { mouthAt } from "../src/ricks3/rig.ts";
+const hook = registerHooks({load(url,ctx,next) {
+  return next(url,url.endsWith(".json") ? {...ctx,importAttributes:{...ctx.importAttributes,type:"json"}} : ctx);
+}});
+const {cast,shots,LOOP_AT,wa} = await import("../videos/tukang-kayu-yang-menutup-ujung/cast.ts");
+hook.deregister();
+const request = words.slice(117).map(({a,b,w}):[number,number,string]=>[a,b,w]);
+for(let frame=Math.round(wa(117)*30);frame<Math.round(LOOP_AT*30);frame++){
+  const t=frame/30;
+  const actors=cast.actors(t,camAt(shots,t,LOOP_AT));
+  const mouth=(name:string)=>actors.find(actor=>actor.key===name)?.face.mouth?.shape;
+  yes(mouth("jono")==="line","Jono listens with his mouth closed at "+t);
+  yes(mouth("harun")===mouthAt(t,request).shape,"Harun alone voices the request at "+t);
+}
 console.log(`tukang-kayu-yang-menutup-ujung: ${n} checks ok`);

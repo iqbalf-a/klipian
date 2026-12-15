@@ -29,7 +29,7 @@ export const saw=(t:number):Pt=>[.49,1.09-.15*fade(t,T.trim,1.35),.4+.14*Math.si
 const op=(i:number,j:number,grip:(t:number)=>Pt):Beat=>({t:wa(i),dur:wa(j)-wa(i),operate:{grip,lean:()=>4,height:()=>1,stance:.28}});
 const tracks:Record<string,Beat[]>={
 udin:[{t:wa(30),walk:[2.35,-3.14],dur:6.7}],dito:[{t:wa(31),walk:[.15,-7.45],dur:5.3}],adi:[{t:wa(31),walk:[-.13,-1],dur:4.2}],eka:[{t:0,attend:"jono"}],tio:[{t:0,attend:"helper"}],
-jono:[{t:0,attend:[-.29,.84,.7]},op(0,8,grip),{t:T.setup,attend:"harun"},{t:wa(20),stance:"chest"},{t:wa(28),face:"focus",dur:3.5},op(30,34,grip),{t:wa(30),attend:[-.29,.84,.7]},{t:wa(40),attend:"harun"},{t:wa(52),point:[.4,.9,.65],dur:1.5},{t:wa(61),point:[-.3,.86,.59],dur:2},{t:wa(75),attend:[.52,.9,.6]},{t:T.pass,stance:"hip"},{t:T.finish,hop:.15,dur:.5},{t:wa(112),attend:"harun"},{t:wa(120),face:"laugh",dur:1.3}],
+jono:[{t:0,attend:[-.29,.84,.7]},op(0,8,grip),{t:T.setup,attend:"harun"},{t:wa(20),stance:"chest"},{t:wa(28),face:"focus",dur:3.5},op(30,34,grip),{t:wa(30),attend:[-.29,.84,.7]},{t:wa(40),attend:"harun"},{t:wa(52),point:[.4,.9,.65],dur:1.5},{t:wa(61),point:[-.3,.86,.59],dur:2},{t:wa(75),attend:[.52,.9,.6]},{t:T.pass,stance:"hip"},{t:T.finish,hop:.15,dur:.5},{t:wa(112),attend:"harun"}],
 harun:[{t:0,attend:"jono"},{t:wa(12),stance:"hip"},{t:wa(18),face:"laugh",dur:1.4},{t:wa(20),hop:.1,dur:.53,laugh:true},...say(21,27),{t:wa(22),point:[-.25,.85,.65],dur:2.3},{t:wa(34),attend:[.34,.85,.66]},op(40,44,tap),...say(44,47),{t:wa(44),attend:"jono"},{t:wa(48),attend:[.34,.85,.66]},op(48,51,tap),{t:wa(54),face:"surprise",dur:1.9},{t:wa(55),body:"stoop",dur:2.6},op(69,74,saw),{t:wa(76),point:[.45,.85,.7],dur:2.4},{t:wa(81),face:"surprise",dur:2.2},{t:wa(82),hop:.14,dur:.5},{t:wa(89),walk:[2.25,0],dur:2.35},{t:wa(112),walk:[.61,0],dur:2.23},{t:wa(112),attend:"jono"},...say(117,122)],
 helper:[{t:0,walk:[2.3,-2.1],dur:7.6},{t:wa(21),attend:"harun"},{t:wa(34),walk:[-2.4,-2.1],dur:7.5},{t:wa(55),walk:[2.3,-2.1],dur:8},{t:wa(78),walk:[-2.4,-2.1],dur:7.5},{t:T.finish,walk:[2.3,-2.1],dur:7}]
 };
@@ -52,7 +52,5 @@ shot(61,"papan mulus",end(-.36,.71,40),true),shot(66,"siap potong",cam(.6,0,.3,1
 shot(74,"bentang",cam(1.31,.75,.76,2.21,"insert","high",0),true),shot(78,"panjang pesanan",cam(.65,0,.3,1.6,"medium","threeq",5)),
 shot(81,"selisih",end(.42,.77,-12)),shot(84,"Jono",face(-.56),true),shot(86,"pas",cam(-.42,.75,.78,.8,"insert","high",0)),
 shot(89,"serat",pair),shot(109,"pesanan",cam(-.6,0,.24,1.58,"medium","low",12),true),shot(112,"papan baru",cam(.93,0,.2,2.9,"wide","eye",8)),
-shot(117,"pinjam",face(.61)),shot(120,"lilin",dolly(HOOK_CAM,-.04))];
-shots[shots.length-1].b=HOOK_CAM;
+shot(117,"pinjam",face(.61)),shot(120,"Harun meminta lilin, Jono menyimak",pair,true)];
 export const outroShots:Shot[]=[{from:0,target:"Jono mengoles",a:HOOK_CAM}];
-
