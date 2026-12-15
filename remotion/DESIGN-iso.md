@@ -116,3 +116,29 @@ A cable is a **smooth curve**: `cablePath(route)` rounds every corner (a cubic b
 **A card's small line and its icons never share space.** When icons sit on the same row as a mono subline, the subline is at most 30 px (at 40 px the PDAM card's "BOCOR, RATA-RATA" ran under its bucket icons); measure with `textWidthEstimate` against the icons' left edge.
 
 **Ground cut open along the camera's near side.** To show what runs under a street (a pipe, a cable), cut the ground on the plane facing the camera (the +y side) and draw the cut face (soil, the pavement's slab, the pipe lengthwise, its branches up to each house); the pipe's flow is dashes running along it, and a loss is dashes missing past the leak (one in three for 33,9 %), so the number is seen, not only said.
+
+## 9. A machine that runs all video long (intip Iso, the escalator video, 2026-12-14)
+
+**A conveyor's speed closes the loop by itself.** A chain of parts that runs the whole video (escalator steps, a belt, a chain) moves at a speed set so a whole number of part spacings passes in the video's length: `V = round(v * total / spacing) * spacing / total` on the raw frame clock (`frame / FPS`), not the warped scene clock. The last frame is then the first one moved by one frame's travel, so the loop seam needs no fade of the machine and the speed stays the source's (0.50 m/s asked, 0.502 m/s drawn).
+
+**One machine is one Thing, painted inside by its own sort.** A machine whose parts pass through each other in depth (steps over their return run, wheels on rails, the chain through the wheels) enters `isoOrder` as one box; inside it the parts are painted by layer (far panel, steps sorted by x + z, rails, wheels, chain, near sprocket) so `isoOrder` never meets two moving parts that share volume.
+
+**A cut-away is cut on the camera's side, and the cut line is shown.** The near skirt panel is left out and a dashed G2 outline marks where it would be, so the viewer reads "this is the inside" without a label; the far panel stays solid behind the steps.
+
+**One drawing, three places.** The close places of B106 can be the same machine drawn at a larger UNIT with more detail (lod: wheels and rails at the rails place, the tread grooves and the comb at the comb place); the detail is drawn only where the place shows it, so the whole-machine place stays light.
+
+## 10. The textured look, a busy set, no empty backdrop (ian 2026-12-15, the escalator video)
+
+ian on the first escalator stills: "jangan terlalu terlihat sepi", "warnanya terlihat pastel pucat kurang menarik", "tambahkan outline", "masih ada kosong di belakangnya", "objek dibuat lebih bertekstur" (with two isometric factory illustrations as references: learnt from, never copied, they are stock images). He chose look 4 + backdrop A + texture out of 4 colour looks, 3 backdrops and a flat/textured pair. From now on an intip Iso video is built this way:
+
+**The textured look (src/isoShade.tsx).** Colours come from `ISO_VIVID`, not `ISO`: the tokens repainted vivid (saturation x2.1, contrast x1.2), the room's greys a warm cream, the walls orange, the base and accents a dark navy (`NAVY`). Every solid face is filled with its colour's gradient (`makeShade(colors)`: lighter at the top-left of the face, darker at the bottom-right), its top face carries a light bevel line, and every face a thin line of a darker shade of its own colour (2.4 px on screen: divide by the camera zoom). Shop and building glass is dark navy in a grid with a light diagonal reflection, never light translucent blue. All of it is made in code from the tokens (B105, must 3 a): a video never writes `rgb(`, `hsl(` or a gradient itself.
+
+**Soft contact shadows.** What stands on a floor (a shop, a kiosk, a machine, a column) gets its footprint, pushed toward the lower right and blurred (`url(#lembut)`), painted just before it; people keep their own small ellipse.
+
+**A busy set.** A place people use has people: standing at the windows, leaning at railings, walking in lanes across each floor, riding the machine itself (they stand on a step and move with it). Every moving person, like every conveyor (section 9), moves a whole number of its gaps in the video so the loop closes. Small props fill the floor (a kiosk, drink machines, queue posts), each kind new against the last 10 videos (B42: the recent towns used benches and plant pots).
+
+**No empty backdrop.** Nothing white shows behind or under the set: a cut floor stands on a deep foundation block (dark navy) that runs off the bottom of the frame, and an indoor set has its back wall rising out of the top of the frame (the escalator's atrium: three storeys, a third-floor balcony on columns, shops and people on it, a long clerestory window). The screen behind the world is the darkest wall tone, so a gap reads as wall, not paper.
+
+**Things on a walking lane.** Columns, posts and machines stand at least 0.1 m clear of every lane a person walks, as of fences (section 8): the 0.25 s sweep found two lanes through balcony columns and a queue post in a column.
+
+**The loop number of a textured moving machine.** With outlines and gradients on 68 moving steps, the style report's loop PSNR (frame 0.04 s against the last) sits near 27 dB (a FLAG) though the seam is right: what differs is the 4 cm the steps move between those two frames, drawn now with hard edges. Judge such a FLAG by the difference image of the two frames: only the moving machine's edges may light up; text, people and the set must be black.

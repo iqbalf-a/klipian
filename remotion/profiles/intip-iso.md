@@ -55,6 +55,8 @@ Shorts first. A long video (3 to 5 min: hook and promise in 15 s, the whole mode
 18. **The voice's laughs are not words** (the toll-jam video, 2026-12-13): an expression tag such as `<chuckle>` comes out as a spoken "Hehe" that the aligner writes into words.json as a word; take it out of words.json (no caption shows it, no beat starts on it), keep the pause it makes, and listen that it lands between sentences, not inside one.
 19. **The real voice reads about 2.5 words a second** (the parcel and toll-jam voices: 109 words in 44 s): the validator's 2-words-a-second warning is expected for this channel; plan about 110 words for 45 s and judge the length by the wav.
 
+20. **A 2.7-words-a-second voice is shorter than planned** (the escalator video, 2026-12-14: 116 words came out 43 s, under rule 3's 45 to 55 s): the voice ran faster than rule 19's 2.5; plan about 120 words for 45 s, and when the wav is under 45 s keep it (a 43 s video still loops and still fits a Short) rather than asking for a new voice.
+
 ## Not decided yet
 
 The title pattern and the YouTube Studio targets. They are added here from this channel's own numbers after the first 5 videos, in the same way as in `klipian-intip.md` and `sebatang-cerita.md`. Rules 3 to 8 are judged then too.
