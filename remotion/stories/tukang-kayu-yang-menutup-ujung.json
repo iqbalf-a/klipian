@@ -1,0 +1,199 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Tukang Kayu yang Menutup Ujung Papannya dengan Lilin",
+  "titles": [
+    "Tukang Kayu yang Menutup Ujung Papannya dengan Lilin",
+    "Papan Pak Harun Kering Duluan, Kok Malah Kependekan?",
+    "Bang Jono Mengoleskan Lilin ke Papan Pesanan Restoran"
+  ],
+  "duration": 60,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.5,
+      "narration": "Bang Jono mengoleskan lilin ke kedua ujung papan.",
+      "text": "Ujung papan dilapisi lilin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ujung papan dilapisi lilin",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 5.5,
+      "narration": "Dia dan Pak Harun berebut pesanan dua puluh meja restoran.",
+      "text": "Dua puluh meja restoran",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dua puluh meja restoran",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Pak Harun tertawa. \"Mau bikin meja apa kue ulang tahun?\" Jono diam, terus mengoleskan pelapis lilin.",
+      "text": "Meja atau kue ulang tahun?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Meja atau kue ulang tahun?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kering",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Papan mereka sama panjang. Seminggu kemudian, Harun mengetuk ujung papannya. \"Punyaku udah kering, Jon!\"",
+      "text": "Ujungnya sudah kering",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ujungnya sudah kering",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "retak",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Di bawah jarinya muncul retakan setipis rambut. Tiap minggu, retakan itu makin panjang. Ujung papan Jono masih mulus.",
+      "text": "Retaknya makin panjang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Retaknya makin panjang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ukur",
+      "kind": "normal",
+      "dur": 12,
+      "narration": "Begitu kayunya kering, Harun memotong bagian yang retak. Lalu dia membentangkan meteran. Pesanannya dua meter. Papannya? Kurang sejengkal. Punya Jono pas dua meter.",
+      "text": "Kurang sejengkal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kurang sejengkal",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 11,
+      "narration": "Rahasianya, air lebih cepat keluar lewat ujung papan, jadi ujungnya menyusut duluan dan gampang retak. Lapisan lilin memperlambat keluarnya air.",
+      "text": "Lilin memperlambat pengeringan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lilin memperlambat pengeringan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pesanan",
+      "kind": "normal",
+      "dur": 6.3,
+      "narration": "Jono dapat pesanannya. Harun datang membawa papan baru. \"Jon, boleh pinjam lilin ulang tahunnya?\"",
+      "text": "Pinjam lilinnya, Jon!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pinjam lilinnya, Jon!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Ujung papan kehilangan air lebih cepat sehingga penyusutan yang tidak merata dapat memicu retak. Pelapis emulsi lilin memperlambat pengeringan ujung dan mengurangi risiko retak.",
+      "beats": [
+        "hook",
+        "retak",
+        "rahasia"
+      ],
+      "sources": [
+        "https://extension.missouri.edu/publications/g5550",
+        "https://extension.msstate.edu/sites/default/files/topic-files/drying/dry-kiln-operators-manual/chapter10.pdf"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Bang Jono mengoleskan pelapis lilin ke ujung papan untuk pesanan meja restoran. Pak Harun malah menanyakan kue ulang tahun. Ceritanya karangan, ilmunya nyata. Pelapis emulsi lilin memperlambat pengeringan ujung papan dan membantu mengurangi retak.",
+    "hashtags": [
+      "#tukangkayu",
+      "#mejakayu",
+      "#sains",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Papan kok dikasih *lilin*?",
+  "needs": [],
+  "captions": true,
+  "music": {
+    "track": "bed-picnic"
+  }
+}
