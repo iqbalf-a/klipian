@@ -107,7 +107,7 @@ def _remove(d: Path) -> None:
 def missing_tokens(src: str) -> list[str]:
     """The colour tokens (src/tokens.ts) index.tsx names but never imports or defines: the check passes, the render dies with "X is not defined"."""
     toks = set(re.findall(r"^export const ([A-Z][A-Z0-9_]+) =", (motion.videos_root().parent / "src" / "tokens.ts").read_text(encoding="utf-8"), re.M))
-    have = {n.strip().removeprefix("type ") for blk in re.findall(r"import\s*(?:type\s*)?\{([^}]*)\}", src) for n in blk.split(",")}
+    have = {n.strip().removeprefix("type ").split(" as ")[-1].strip() for blk in re.findall(r"import\s*(?:type\s*)?\{([^}]*)\}", src) for n in blk.split(",")}   # `ISO_VIVID as ISO` names ISO (B172)
     have |= set(re.findall(r"\b(?:const|let|var|function)\s+([A-Z][A-Z0-9_]+)\b", src))
     return sorted(t for t in toks if re.search(rf"\b{t}\b", src) and t not in have)
 

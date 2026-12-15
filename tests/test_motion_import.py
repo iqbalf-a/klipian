@@ -210,6 +210,7 @@ class RoundTrip(unittest.TestCase):
     def test_missing_token_import_is_found(self):
         ok = 'import { WHITE, Brand } from "../../src/design/index.ts";' + chr(10) + 'const a = WHITE;'
         self.assertEqual(motion_import.missing_tokens(ok), [])
+        self.assertEqual(motion_import.missing_tokens('import { ISO_VIVID as ISO, type P2 } from "x";' + chr(10) + 'const a = ISO.water[1];'), [])   # an alias is imported (B172)
         self.assertEqual(motion_import.missing_tokens('import { Brand } from "x";' + chr(10) + 'const a = WHITE + BLACK;'), ["BLACK", "WHITE"])
 
     def test_a_stub_index_is_refused(self):

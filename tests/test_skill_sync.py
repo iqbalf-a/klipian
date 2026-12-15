@@ -159,6 +159,8 @@ class SkillSync(unittest.TestCase):
         for look, slugs in motion_pack.EXAMPLES.items():
             for slug in slugs:
                 self.assertEqual(pack_check.check(REPO / "remotion" / "videos" / slug), [], f"{look}: {slug}")
+        main_iso = REPO / "remotion" / "videos" / motion_pack.EXAMPLES["iso"][0]                  # B172: the main iso model shows the textured look of DESIGN-iso 10
+        self.assertTrue(any("ISO_VIVID" in f.read_text(encoding="utf-8") for f in main_iso.glob("*.tsx")), main_iso.name)
 
     def test_instant_zips_render_the_mp4(self):
         for root, z, texts in (("klipian-create-instant", self.instant_zip, self.instant), ("skills/klipian-create-instant", self.gpt_instant_zip, self.gpt_instant)):
