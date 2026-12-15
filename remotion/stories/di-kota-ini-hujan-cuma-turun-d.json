@@ -7,13 +7,13 @@
     "Aku Belum Pernah Kehujanan, Soalnya Nggak Pernah Bohong",
     "Kemarau 90 Hari, Satu Kota Nunggu Aku Bohong"
   ],
-  "duration": 85.17,
+  "duration": 120.42,
   "thumb": "Hujan cuma buat *pembohong*",
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 7.24,
+      "dur": 9.26,
       "narration": "Di kota ini, hujan cuma turun di atas orang yang bohong. Dan aku satu-satunya orang yang belum pernah kehujanan seumur hidup.",
       "text": "Hujan buat pembohong",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "warga",
       "kind": "normal",
-      "dur": 13.79,
+      "dur": 17.96,
       "narration": "Satpam kompleks bilang dia nggak tidur, posnya langsung gerimis. Bang Dodi bilang, \"Otw, Bos!\" padahal masih di kasur, kamarnya hujan deras. Toko payung paling laris di sini, pelanggan tetapnya Pak Camat. Orang jujur jalan santai, orang bohong jalan bawa ember.",
       "text": "Bohong, langsung basah",
       "scene": {
@@ -47,7 +47,7 @@
     {
       "id": "aturan",
       "kind": "normal",
-      "dur": 6.55,
+      "dur": 11.1,
       "narration": "Cuma satu yang ditakutin kota ini: kemarau. Soalnya kalau satu kota lagi jujur semua, langit kering, waduk ikut kering.",
       "text": "Takut kemarau",
       "scene": {
@@ -64,7 +64,7 @@
     {
       "id": "aku",
       "kind": "normal",
-      "dur": 9.31,
+      "dur": 13.31,
       "narration": "Aku? Kering terus. Anak-anak manggil aku Si Kerupuk. Bang Dodi ngeledek, \"Hidupmu garing banget!\" Tapi Kakek selalu bilang, \"Hujan yang nggak turun itu nggak hilang. Dia nabung.\"",
       "text": "Si Kerupuk",
       "scene": {
@@ -81,7 +81,7 @@
     {
       "id": "kemarau",
       "kind": "normal",
-      "dur": 6.9,
+      "dur": 10.39,
       "narration": "Terus datang kemarau paling panjang. Sembilan puluh hari nggak ada setetes pun. Waduk tinggal lumpur retak, lele-lele kipas-kipas pakai siripnya.",
       "text": "90 hari kering",
       "scene": {
@@ -98,7 +98,7 @@
     {
       "id": "bohong",
       "kind": "normal",
-      "dur": 11.72,
+      "dur": 14.86,
       "narration": "Pak Camat ngumpulin satu kota di alun-alun, \"Ayo, bohong bareng!\" Semua teriak, \"Aku ganteng!\" \"Aku rajin!\" Bahkan Pak Camat bilang jalan kampung udah mulus. Tapi bohong yang disengaja cuma dapet gerimis setetes per orang.",
       "text": "Bohong bareng",
       "scene": {
@@ -115,7 +115,7 @@
     {
       "id": "tabungan",
       "kind": "normal",
-      "dur": 11.72,
+      "dur": 18.26,
       "narration": "Terus aku inget kata Kakek. Dua belas tahun aku nggak pernah bohong. Berarti hujanku udah nabung dua belas tahun. Aku manjat menara air, gemeteran, terus bohong pertama kali seumur hidupku, \"Aku... nggak takut ketinggian.\"",
       "text": "Bohong pertama",
       "scene": {
@@ -132,7 +132,7 @@
     {
       "id": "badai",
       "kind": "normal",
-      "dur": 7.93,
+      "dur": 9.34,
       "narration": "Langit di atas kepalaku langsung hitam. Petir nyamber. Dua belas tahun hujan turun sekaligus, cuma di atas aku, tumpah dari menara ke waduk.",
       "text": "12 tahun hujan",
       "scene": {
@@ -149,7 +149,7 @@
     {
       "id": "akhir",
       "kind": "result",
-      "dur": 9.31,
+      "dur": 15.24,
       "narration": "Waduk penuh, lele lompat-lompat, satu kota basah kuyup sambil joget. Kakek cuma senyum, \"Kan, nabung.\" Sekarang tiap kemarau, satu kota ngeliatin aku. Masalahnya, tabungan hujanku udah habis.",
       "text": "Tabungan habis",
       "scene": {
