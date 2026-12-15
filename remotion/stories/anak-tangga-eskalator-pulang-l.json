@@ -7,7 +7,7 @@
   "Ke mana anak tangga eskalator pergi di ujung atas?",
   "Kenapa anak tangga eskalator jadi rata di ujungnya?"
  ],
- "duration": 50,
+ "duration": 43.04,
  "theme": "cream",
  "stage": "island",
  "captions": true,
@@ -79,7 +79,7 @@
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 5.5,
+   "dur": 5.56,
    "narration": "Sekitar separuh anak tangga eskalator yang kamu naiki sedang jalan pulang, di bawah lantai.",
    "text": "Separuh tangga di bawah lantai",
    "scene": {
@@ -87,12 +87,84 @@
     "items": []
    },
    "sfx": "none",
-   "headline": "Separuh tangga di bawah lantai"
+   "headline": "Separuh tangga di bawah lantai",
+   "words": [
+    {
+     "w": "Sekitar",
+     "a": 0,
+     "b": 0.44
+    },
+    {
+     "w": "separuh",
+     "a": 0.44,
+     "b": 0.94
+    },
+    {
+     "w": "anak",
+     "a": 0.94,
+     "b": 1.14
+    },
+    {
+     "w": "tangga",
+     "a": 1.14,
+     "b": 1.4
+    },
+    {
+     "w": "eskalator",
+     "a": 1.4,
+     "b": 1.9
+    },
+    {
+     "w": "yang",
+     "a": 1.9,
+     "b": 2.04
+    },
+    {
+     "w": "kamu",
+     "a": 2.04,
+     "b": 2.26
+    },
+    {
+     "w": "naiki",
+     "a": 2.26,
+     "b": 2.6
+    },
+    {
+     "w": "sedang",
+     "a": 2.6,
+     "b": 3.06
+    },
+    {
+     "w": "jalan",
+     "a": 3.06,
+     "b": 3.3
+    },
+    {
+     "w": "pulang,",
+     "a": 3.3,
+     "b": 3.64
+    },
+    {
+     "w": "di",
+     "a": 3.72,
+     "b": 3.98
+    },
+    {
+     "w": "bawah",
+     "a": 3.98,
+     "b": 4.42
+    },
+    {
+     "w": "lantai.",
+     "a": 4.42,
+     "b": 4.94
+    }
+   ]
   },
   {
    "id": "lingkaran",
    "kind": "normal",
-   "dur": 13,
+   "dur": 11.28,
    "narration": "Semua anak tangganya dirantai jadi satu lingkaran. Di ujung atas, motor memutar roda gigi yang menarik rantainya. Anak tangga masuk ke bawah lantai, turun lewat perut eskalator, lalu muncul lagi di bawah.",
    "text": "Satu lingkaran rantai",
    "scene": {
@@ -101,12 +173,174 @@
    },
    "sfx": "none",
    "headline": "Satu lingkaran rantai",
-   "kicker": "JALAN PULANG"
+   "kicker": "JALAN PULANG",
+   "words": [
+    {
+     "w": "Semua",
+     "a": 0,
+     "b": 0.52
+    },
+    {
+     "w": "anak",
+     "a": 0.52,
+     "b": 0.72
+    },
+    {
+     "w": "tangganya",
+     "a": 0.72,
+     "b": 1.14
+    },
+    {
+     "w": "dirantai",
+     "a": 1.14,
+     "b": 1.78
+    },
+    {
+     "w": "jadi",
+     "a": 1.78,
+     "b": 1.98
+    },
+    {
+     "w": "satu",
+     "a": 1.98,
+     "b": 2.16
+    },
+    {
+     "w": "lingkaran.",
+     "a": 2.16,
+     "b": 2.56
+    },
+    {
+     "w": "Di",
+     "a": 2.86,
+     "b": 3.08
+    },
+    {
+     "w": "ujung",
+     "a": 3.08,
+     "b": 3.28
+    },
+    {
+     "w": "atas,",
+     "a": 3.28,
+     "b": 3.68
+    },
+    {
+     "w": "motor",
+     "a": 3.88,
+     "b": 4.26
+    },
+    {
+     "w": "memutar",
+     "a": 4.26,
+     "b": 4.7
+    },
+    {
+     "w": "roda",
+     "a": 4.7,
+     "b": 4.94
+    },
+    {
+     "w": "gigi",
+     "a": 4.94,
+     "b": 5.24
+    },
+    {
+     "w": "yang",
+     "a": 5.24,
+     "b": 5.38
+    },
+    {
+     "w": "menarik",
+     "a": 5.38,
+     "b": 5.66
+    },
+    {
+     "w": "rantainya.",
+     "a": 5.66,
+     "b": 6.14
+    },
+    {
+     "w": "Anak",
+     "a": 6.48,
+     "b": 6.94
+    },
+    {
+     "w": "tangga",
+     "a": 6.94,
+     "b": 7.2
+    },
+    {
+     "w": "masuk",
+     "a": 7.2,
+     "b": 7.56
+    },
+    {
+     "w": "ke",
+     "a": 7.56,
+     "b": 7.68
+    },
+    {
+     "w": "bawah",
+     "a": 7.68,
+     "b": 7.9
+    },
+    {
+     "w": "lantai,",
+     "a": 7.9,
+     "b": 8.3
+    },
+    {
+     "w": "turun",
+     "a": 8.6,
+     "b": 8.84
+    },
+    {
+     "w": "lewat",
+     "a": 8.84,
+     "b": 9.06
+    },
+    {
+     "w": "perut",
+     "a": 9.06,
+     "b": 9.26
+    },
+    {
+     "w": "eskalator,",
+     "a": 9.26,
+     "b": 9.78
+    },
+    {
+     "w": "lalu",
+     "a": 9.94,
+     "b": 10.12
+    },
+    {
+     "w": "muncul",
+     "a": 10.12,
+     "b": 10.46
+    },
+    {
+     "w": "lagi",
+     "a": 10.46,
+     "b": 10.64
+    },
+    {
+     "w": "di",
+     "a": 10.64,
+     "b": 10.74
+    },
+    {
+     "w": "bawah.",
+     "a": 10.74,
+     "b": 10.98
+    }
+   ]
   },
   {
    "id": "rata",
    "kind": "normal",
-   "dur": 12.5,
+   "dur": 10.58,
    "narration": "Tiap anak tangga punya dua pasang roda di dua rel. Di bagian miring, relnya berjauhan, jadi anak tangga berdiri bertingkat. Di ujung, relnya merapat, jadi anak tangga rebah rata.",
    "text": "Dua rel, dua roda",
    "scene": {
@@ -115,12 +349,159 @@
    },
    "sfx": "none",
    "headline": "Dua rel, dua roda",
-   "kicker": "KENAPA BISA RATA"
+   "kicker": "KENAPA BISA RATA",
+   "words": [
+    {
+     "w": "Tiap",
+     "a": 0,
+     "b": 0.5
+    },
+    {
+     "w": "anak",
+     "a": 0.5,
+     "b": 0.64
+    },
+    {
+     "w": "tangga",
+     "a": 0.64,
+     "b": 0.94
+    },
+    {
+     "w": "punya",
+     "a": 0.94,
+     "b": 1.18
+    },
+    {
+     "w": "dua",
+     "a": 1.18,
+     "b": 1.34
+    },
+    {
+     "w": "pasang",
+     "a": 1.34,
+     "b": 1.64
+    },
+    {
+     "w": "roda",
+     "a": 1.64,
+     "b": 1.92
+    },
+    {
+     "w": "di",
+     "a": 1.92,
+     "b": 2.08
+    },
+    {
+     "w": "dua",
+     "a": 2.08,
+     "b": 2.24
+    },
+    {
+     "w": "rel.",
+     "a": 2.24,
+     "b": 2.44
+    },
+    {
+     "w": "Di",
+     "a": 2.78,
+     "b": 3.02
+    },
+    {
+     "w": "bagian",
+     "a": 3.02,
+     "b": 3.36
+    },
+    {
+     "w": "miring,",
+     "a": 3.36,
+     "b": 3.74
+    },
+    {
+     "w": "relnya",
+     "a": 4,
+     "b": 4.22
+    },
+    {
+     "w": "berjauhan,",
+     "a": 4.22,
+     "b": 4.76
+    },
+    {
+     "w": "jadi",
+     "a": 5.06,
+     "b": 5.42
+    },
+    {
+     "w": "anak",
+     "a": 5.42,
+     "b": 5.68
+    },
+    {
+     "w": "tangga",
+     "a": 5.68,
+     "b": 5.94
+    },
+    {
+     "w": "berdiri",
+     "a": 5.94,
+     "b": 6.34
+    },
+    {
+     "w": "bertingkat.",
+     "a": 6.34,
+     "b": 6.84
+    },
+    {
+     "w": "Di",
+     "a": 7.18,
+     "b": 7.36
+    },
+    {
+     "w": "ujung,",
+     "a": 7.36,
+     "b": 7.74
+    },
+    {
+     "w": "relnya",
+     "a": 7.98,
+     "b": 8.18
+    },
+    {
+     "w": "merapat,",
+     "a": 8.18,
+     "b": 8.62
+    },
+    {
+     "w": "jadi",
+     "a": 8.88,
+     "b": 9.1
+    },
+    {
+     "w": "anak",
+     "a": 9.1,
+     "b": 9.32
+    },
+    {
+     "w": "tangga",
+     "a": 9.32,
+     "b": 9.58
+    },
+    {
+     "w": "rebah",
+     "a": 9.58,
+     "b": 9.92
+    },
+    {
+     "w": "rata.",
+     "a": 9.92,
+     "b": 10.12
+    }
+   ]
   },
   {
    "id": "sisir",
    "kind": "normal",
-   "dur": 8,
+   "dur": 6.08,
    "narration": "Gerigi di ujung itu namanya sisir. Giginya masuk ke alur anak tangga, supaya celahnya sekecil mungkin.",
    "text": "Sisir di ujung",
    "scene": {
@@ -129,12 +510,94 @@
    },
    "sfx": "none",
    "headline": "Sisir di ujung",
-   "kicker": "GIGI KECIL"
+   "kicker": "GIGI KECIL",
+   "words": [
+    {
+     "w": "Gerigi",
+     "a": 0,
+     "b": 0.38
+    },
+    {
+     "w": "di",
+     "a": 0.38,
+     "b": 0.52
+    },
+    {
+     "w": "ujung",
+     "a": 0.52,
+     "b": 0.82
+    },
+    {
+     "w": "itu",
+     "a": 0.82,
+     "b": 1.04
+    },
+    {
+     "w": "namanya",
+     "a": 1.04,
+     "b": 1.4
+    },
+    {
+     "w": "sisir.",
+     "a": 1.4,
+     "b": 1.98
+    },
+    {
+     "w": "Giginya",
+     "a": 1.98,
+     "b": 2.74
+    },
+    {
+     "w": "masuk",
+     "a": 2.74,
+     "b": 2.98
+    },
+    {
+     "w": "ke",
+     "a": 2.98,
+     "b": 3.12
+    },
+    {
+     "w": "alur",
+     "a": 3.12,
+     "b": 3.32
+    },
+    {
+     "w": "anak",
+     "a": 3.32,
+     "b": 3.48
+    },
+    {
+     "w": "tangga,",
+     "a": 3.48,
+     "b": 3.8
+    },
+    {
+     "w": "supaya",
+     "a": 3.92,
+     "b": 4.58
+    },
+    {
+     "w": "celahnya",
+     "a": 4.58,
+     "b": 4.94
+    },
+    {
+     "w": "sekecil",
+     "a": 4.94,
+     "b": 5.4
+    },
+    {
+     "w": "mungkin.",
+     "a": 5.4,
+     "b": 5.68
+    }
+   ]
   },
   {
    "id": "pegangan",
    "kind": "result",
-   "dur": 10.3,
+   "dur": 8.84,
    "narration": "Pegangan tangannya ditarik dari roda gigi yang sama, jadi jalannya seiring anak tangga, biasanya sekitar setengah meter per detik. Jadi tiap kamu naik eskalator, ingat...",
    "text": "±0,5 m/detik, seiring",
    "scene": {
@@ -143,7 +606,134 @@
    },
    "sfx": "none",
    "headline": "±0,5 m/detik, seiring",
-   "kicker": "PEGANGAN TANGAN"
+   "kicker": "PEGANGAN TANGAN",
+   "words": [
+    {
+     "w": "Pegangan",
+     "a": 0,
+     "b": 0.44
+    },
+    {
+     "w": "tangannya",
+     "a": 0.44,
+     "b": 0.74
+    },
+    {
+     "w": "ditarik",
+     "a": 0.74,
+     "b": 1.1
+    },
+    {
+     "w": "dari",
+     "a": 1.1,
+     "b": 1.26
+    },
+    {
+     "w": "roda",
+     "a": 1.26,
+     "b": 1.5
+    },
+    {
+     "w": "gigi",
+     "a": 1.5,
+     "b": 1.74
+    },
+    {
+     "w": "yang",
+     "a": 1.74,
+     "b": 1.8
+    },
+    {
+     "w": "sama,",
+     "a": 1.8,
+     "b": 2.1
+    },
+    {
+     "w": "jadi",
+     "a": 2.34,
+     "b": 2.68
+    },
+    {
+     "w": "jalannya",
+     "a": 2.68,
+     "b": 3.22
+    },
+    {
+     "w": "seiring",
+     "a": 3.22,
+     "b": 3.52
+    },
+    {
+     "w": "anak",
+     "a": 3.52,
+     "b": 3.68
+    },
+    {
+     "w": "tangga,",
+     "a": 3.68,
+     "b": 4.02
+    },
+    {
+     "w": "biasanya",
+     "a": 4.28,
+     "b": 4.84
+    },
+    {
+     "w": "sekitar",
+     "a": 4.84,
+     "b": 5.18
+    },
+    {
+     "w": "setengah",
+     "a": 5.18,
+     "b": 5.46
+    },
+    {
+     "w": "meter",
+     "a": 5.46,
+     "b": 5.68
+    },
+    {
+     "w": "per",
+     "a": 5.68,
+     "b": 5.9
+    },
+    {
+     "w": "detik.",
+     "a": 5.9,
+     "b": 6.1
+    },
+    {
+     "w": "Jadi",
+     "a": 6.5,
+     "b": 6.94
+    },
+    {
+     "w": "tiap",
+     "a": 7.04,
+     "b": 7.3
+    },
+    {
+     "w": "kamu",
+     "a": 7.3,
+     "b": 7.48
+    },
+    {
+     "w": "naik",
+     "a": 7.48,
+     "b": 7.66
+    },
+    {
+     "w": "eskalator,",
+     "a": 7.66,
+     "b": 8.18
+    },
+    {
+     "w": "ingat...",
+     "a": 8.48,
+     "b": 8.84
+    }
+   ]
   },
   {
    "id": "outro",
