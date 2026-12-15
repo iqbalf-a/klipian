@@ -1,0 +1,205 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di kota ini hujan cuma turun di atas orang yang bohong, dan aku belum pernah kehujanan seumur hidup",
+  "titles": [
+    "Di Kota Ini, Hujan Cuma Turun di Atas Orang yang Bohong",
+    "Aku Belum Pernah Kehujanan, Soalnya Nggak Pernah Bohong",
+    "Kemarau 90 Hari, Satu Kota Nunggu Aku Bohong"
+  ],
+  "duration": 85.17,
+  "thumb": "Hujan cuma buat *pembohong*",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 7.24,
+      "narration": "Di kota ini, hujan cuma turun di atas orang yang bohong. Dan aku satu-satunya orang yang belum pernah kehujanan seumur hidup.",
+      "text": "Hujan buat pembohong",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hujan buat pembohong"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "warga",
+      "kind": "normal",
+      "dur": 13.79,
+      "narration": "Satpam kompleks bilang dia nggak tidur, posnya langsung gerimis. Bang Dodi bilang, \"Otw, Bos!\" padahal masih di kasur, kamarnya hujan deras. Toko payung paling laris di sini, pelanggan tetapnya Pak Camat. Orang jujur jalan santai, orang bohong jalan bawa ember.",
+      "text": "Bohong, langsung basah",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bohong, langsung basah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "aturan",
+      "kind": "normal",
+      "dur": 6.55,
+      "narration": "Cuma satu yang ditakutin kota ini: kemarau. Soalnya kalau satu kota lagi jujur semua, langit kering, waduk ikut kering.",
+      "text": "Takut kemarau",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Takut kemarau"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "aku",
+      "kind": "normal",
+      "dur": 9.31,
+      "narration": "Aku? Kering terus. Anak-anak manggil aku Si Kerupuk. Bang Dodi ngeledek, \"Hidupmu garing banget!\" Tapi Kakek selalu bilang, \"Hujan yang nggak turun itu nggak hilang. Dia nabung.\"",
+      "text": "Si Kerupuk",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Si Kerupuk"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kemarau",
+      "kind": "normal",
+      "dur": 6.9,
+      "narration": "Terus datang kemarau paling panjang. Sembilan puluh hari nggak ada setetes pun. Waduk tinggal lumpur retak, lele-lele kipas-kipas pakai siripnya.",
+      "text": "90 hari kering",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "90 hari kering"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bohong",
+      "kind": "normal",
+      "dur": 11.72,
+      "narration": "Pak Camat ngumpulin satu kota di alun-alun, \"Ayo, bohong bareng!\" Semua teriak, \"Aku ganteng!\" \"Aku rajin!\" Bahkan Pak Camat bilang jalan kampung udah mulus. Tapi bohong yang disengaja cuma dapet gerimis setetes per orang.",
+      "text": "Bohong bareng",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bohong bareng"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tabungan",
+      "kind": "normal",
+      "dur": 11.72,
+      "narration": "Terus aku inget kata Kakek. Dua belas tahun aku nggak pernah bohong. Berarti hujanku udah nabung dua belas tahun. Aku manjat menara air, gemeteran, terus bohong pertama kali seumur hidupku, \"Aku... nggak takut ketinggian.\"",
+      "text": "Bohong pertama",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bohong pertama"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "badai",
+      "kind": "normal",
+      "dur": 7.93,
+      "narration": "Langit di atas kepalaku langsung hitam. Petir nyamber. Dua belas tahun hujan turun sekaligus, cuma di atas aku, tumpah dari menara ke waduk.",
+      "text": "12 tahun hujan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "12 tahun hujan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "result",
+      "dur": 9.31,
+      "narration": "Waduk penuh, lele lompat-lompat, satu kota basah kuyup sambil joget. Kakek cuma senyum, \"Kan, nabung.\" Sekarang tiap kemarau, satu kota ngeliatin aku. Masalahnya, tabungan hujanku udah habis.",
+      "text": "Tabungan habis",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tabungan habis"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Di kota ini hujan cuma turun di atas orang yang bohong, dan aku satu-satunya yang belum pernah kehujanan. Waktu kemarau sembilan puluh hari bikin waduk kering dan bohong bareng satu kota cuma dapet gerimis, aku inget kata Kakek: hujan yang nggak turun itu nabung.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "kota dengan awan hujan kecil di atas pembohong",
+    "pos satpam kompleks yang gerimis",
+    "kamar Bang Dodi yang hujan deras",
+    "toko payung",
+    "orang bawa ember",
+    "si aku yang selalu kering",
+    "Kakek",
+    "waduk kering dengan lumpur retak dan lele",
+    "alun-alun dengan satu kota bohong bareng",
+    "menara air",
+    "badai dua belas tahun dengan petir",
+    "waduk penuh dan satu kota joget"
+  ],
+  "music": {
+    "track": "none"
+  }
+}
