@@ -1,0 +1,705 @@
+{
+  "bible": 1,
+  "question": "Bagaimana palang parkir tahu mobil masih ada di bawahnya?",
+  "titles": [
+    "Palang parkir tidak turun selama mobilmu di bawahnya, ini penjaganya",
+    "Bagaimana palang parkir tahu ada mobil di bawahnya?",
+    "Segulung kawat di bawah aspal yang menahan palang parkir"
+  ],
+  "duration": 42.18,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6.26,
+      "narration": "Palang parkir ini nggak turun selama mobilmu di bawahnya. Penjaganya: segulung kawat.",
+      "headline": "Penjaganya segulung kawat",
+      "words": [
+        {
+          "w": "Palang",
+          "a": 0,
+          "b": 0.2
+        },
+        {
+          "w": "parkir",
+          "a": 0.2,
+          "b": 0.5
+        },
+        {
+          "w": "ini",
+          "a": 0.5,
+          "b": 0.72
+        },
+        {
+          "w": "nggak",
+          "a": 0.72,
+          "b": 0.96
+        },
+        {
+          "w": "turun",
+          "a": 0.96,
+          "b": 1.4
+        },
+        {
+          "w": "selama",
+          "a": 1.4,
+          "b": 1.82
+        },
+        {
+          "w": "mobilmu",
+          "a": 1.82,
+          "b": 2.24
+        },
+        {
+          "w": "di",
+          "a": 2.24,
+          "b": 2.36
+        },
+        {
+          "w": "bawahnya",
+          "a": 2.36,
+          "b": 2.74
+        },
+        {
+          "w": "Penjaganya",
+          "a": 3.3,
+          "b": 3.9
+        },
+        {
+          "w": "segulung",
+          "a": 3.9,
+          "b": 4.78
+        },
+        {
+          "w": "kawat",
+          "a": 4.78,
+          "b": 5.12
+        }
+      ],
+      "text": "Penjaganya segulung kawat",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "alur",
+      "kind": "normal",
+      "dur": 6.62,
+      "narration": "Lihat garis potongan di aspal depan palang. Di alur sedalam empat sampai lima senti itu, kawatnya ditanam melingkar.",
+      "kicker": "DI BAWAH ASPAL",
+      "headline": "Alur 4–5 cm di aspal",
+      "words": [
+        {
+          "w": "Lihat",
+          "a": 0,
+          "b": 0.6
+        },
+        {
+          "w": "garis",
+          "a": 0.6,
+          "b": 0.84
+        },
+        {
+          "w": "potongan",
+          "a": 0.84,
+          "b": 1.18
+        },
+        {
+          "w": "di",
+          "a": 1.18,
+          "b": 1.26
+        },
+        {
+          "w": "aspal",
+          "a": 1.26,
+          "b": 1.52
+        },
+        {
+          "w": "depan",
+          "a": 1.52,
+          "b": 1.78
+        },
+        {
+          "w": "palang",
+          "a": 1.78,
+          "b": 2.1
+        },
+        {
+          "w": "Di",
+          "a": 2.56,
+          "b": 2.7
+        },
+        {
+          "w": "alur",
+          "a": 2.7,
+          "b": 3.06
+        },
+        {
+          "w": "sedalam",
+          "a": 3.06,
+          "b": 3.34
+        },
+        {
+          "w": "empat",
+          "a": 3.34,
+          "b": 3.62
+        },
+        {
+          "w": "sampai",
+          "a": 3.62,
+          "b": 3.8
+        },
+        {
+          "w": "lima",
+          "a": 3.8,
+          "b": 4.04
+        },
+        {
+          "w": "senti",
+          "a": 4.04,
+          "b": 4.3
+        },
+        {
+          "w": "itu",
+          "a": 4.3,
+          "b": 4.6
+        },
+        {
+          "w": "kawatnya",
+          "a": 4.88,
+          "b": 5.16
+        },
+        {
+          "w": "ditanam",
+          "a": 5.16,
+          "b": 5.54
+        },
+        {
+          "w": "melingkar",
+          "a": 5.54,
+          "b": 5.94
+        }
+      ],
+      "text": "Alur 4–5 cm di aspal",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "irama",
+      "kind": "normal",
+      "dur": 7.54,
+      "narration": "Kawat itu dialiri listrik bolak-balik, sepuluh ribu sampai dua ratus ribu kali sedetik. Kotak di samping palang mendengarkan iramanya.",
+      "kicker": "LISTRIK BOLAK-BALIK",
+      "headline": "10.000–200.000 kali/detik",
+      "words": [
+        {
+          "w": "Kawat",
+          "a": 0,
+          "b": 0.48
+        },
+        {
+          "w": "itu",
+          "a": 0.48,
+          "b": 0.7
+        },
+        {
+          "w": "dialiri",
+          "a": 0.7,
+          "b": 1.16
+        },
+        {
+          "w": "listrik",
+          "a": 1.16,
+          "b": 1.48
+        },
+        {
+          "w": "bolak-balik",
+          "a": 1.48,
+          "b": 2
+        },
+        {
+          "w": "sepuluh",
+          "a": 2.26,
+          "b": 2.62
+        },
+        {
+          "w": "ribu",
+          "a": 2.62,
+          "b": 2.82
+        },
+        {
+          "w": "sampai",
+          "a": 2.82,
+          "b": 2.98
+        },
+        {
+          "w": "dua",
+          "a": 2.98,
+          "b": 3.16
+        },
+        {
+          "w": "ratus",
+          "a": 3.16,
+          "b": 3.4
+        },
+        {
+          "w": "ribu",
+          "a": 3.4,
+          "b": 3.62
+        },
+        {
+          "w": "kali",
+          "a": 3.62,
+          "b": 3.88
+        },
+        {
+          "w": "sedetik",
+          "a": 3.88,
+          "b": 4.3
+        },
+        {
+          "w": "Kotak",
+          "a": 4.86,
+          "b": 5.16
+        },
+        {
+          "w": "di",
+          "a": 5.16,
+          "b": 5.26
+        },
+        {
+          "w": "samping",
+          "a": 5.26,
+          "b": 5.5
+        },
+        {
+          "w": "palang",
+          "a": 5.5,
+          "b": 5.88
+        },
+        {
+          "w": "mendengarkan",
+          "a": 5.88,
+          "b": 6.5
+        },
+        {
+          "w": "iramanya",
+          "a": 6.5,
+          "b": 7.02
+        }
+      ],
+      "text": "10.000–200.000 kali/detik",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "logam",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Begitu mobil berhenti di atasnya, logam bodinya memancing arus pusar yang melemahkan kumparan. Iramanya bergeser, dan kotak itu tahu: ada mobil.",
+      "kicker": "ARUS PUSAR",
+      "headline": "Logam menggeser irama",
+      "words": [
+        {
+          "w": "Begitu",
+          "a": 0,
+          "b": 0.6
+        },
+        {
+          "w": "mobil",
+          "a": 0.6,
+          "b": 0.84
+        },
+        {
+          "w": "berhenti",
+          "a": 0.84,
+          "b": 1.18
+        },
+        {
+          "w": "di",
+          "a": 1.18,
+          "b": 1.34
+        },
+        {
+          "w": "atasnya",
+          "a": 1.34,
+          "b": 1.76
+        },
+        {
+          "w": "logam",
+          "a": 1.98,
+          "b": 2.26
+        },
+        {
+          "w": "bodinya",
+          "a": 2.26,
+          "b": 2.54
+        },
+        {
+          "w": "memancing",
+          "a": 2.54,
+          "b": 2.94
+        },
+        {
+          "w": "arus",
+          "a": 2.94,
+          "b": 3.2
+        },
+        {
+          "w": "pusar",
+          "a": 3.2,
+          "b": 3.56
+        },
+        {
+          "w": "yang",
+          "a": 3.56,
+          "b": 3.7
+        },
+        {
+          "w": "melemahkan",
+          "a": 3.7,
+          "b": 4.12
+        },
+        {
+          "w": "kumparan",
+          "a": 4.12,
+          "b": 4.5
+        },
+        {
+          "w": "Iramanya",
+          "a": 4.92,
+          "b": 5.3
+        },
+        {
+          "w": "bergeser",
+          "a": 5.3,
+          "b": 5.84
+        },
+        {
+          "w": "dan",
+          "a": 5.98,
+          "b": 6.16
+        },
+        {
+          "w": "kotak",
+          "a": 6.16,
+          "b": 6.48
+        },
+        {
+          "w": "itu",
+          "a": 6.48,
+          "b": 6.62
+        },
+        {
+          "w": "tahu",
+          "a": 6.62,
+          "b": 6.86
+        },
+        {
+          "w": "ada",
+          "a": 7.02,
+          "b": 7.46
+        },
+        {
+          "w": "mobil",
+          "a": 7.46,
+          "b": 7.72
+        }
+      ],
+      "text": "Logam menggeser irama",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tahan",
+      "kind": "normal",
+      "dur": 7.98,
+      "narration": "Kumparan kedua ada tepat di bawah palang. Selama iramanya bergeser, palang ditahan naik. Bemper belakang lewat, baru palang turun.",
+      "kicker": "KUMPARAN PENGAMAN",
+      "headline": "Ditahan sampai lewat",
+      "words": [
+        {
+          "w": "Kumparan",
+          "a": 0,
+          "b": 0.56
+        },
+        {
+          "w": "kedua",
+          "a": 0.56,
+          "b": 0.9
+        },
+        {
+          "w": "ada",
+          "a": 0.9,
+          "b": 1.1
+        },
+        {
+          "w": "tepat",
+          "a": 1.1,
+          "b": 1.48
+        },
+        {
+          "w": "di",
+          "a": 1.48,
+          "b": 1.6
+        },
+        {
+          "w": "bawah",
+          "a": 1.6,
+          "b": 1.78
+        },
+        {
+          "w": "palang",
+          "a": 1.78,
+          "b": 2.02
+        },
+        {
+          "w": "Selama",
+          "a": 2.22,
+          "b": 2.72
+        },
+        {
+          "w": "iramanya",
+          "a": 2.72,
+          "b": 3.06
+        },
+        {
+          "w": "bergeser",
+          "a": 3.06,
+          "b": 3.56
+        },
+        {
+          "w": "palang",
+          "a": 3.78,
+          "b": 4.06
+        },
+        {
+          "w": "ditahan",
+          "a": 4.06,
+          "b": 4.34
+        },
+        {
+          "w": "naik",
+          "a": 4.34,
+          "b": 4.58
+        },
+        {
+          "w": "Bemper",
+          "a": 4.96,
+          "b": 5.22
+        },
+        {
+          "w": "belakang",
+          "a": 5.22,
+          "b": 5.52
+        },
+        {
+          "w": "lewat",
+          "a": 5.52,
+          "b": 5.8
+        },
+        {
+          "w": "baru",
+          "a": 6.02,
+          "b": 6.38
+        },
+        {
+          "w": "palang",
+          "a": 6.38,
+          "b": 6.64
+        },
+        {
+          "w": "turun",
+          "a": 6.64,
+          "b": 6.94
+        }
+      ],
+      "text": "Ditahan sampai lewat",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "orang",
+      "kind": "result",
+      "dur": 4.58,
+      "narration": "Tapi kawat cuma merasakan logam, bukan badanmu. Jadi jangan berdiri di bawah palang...",
+      "kicker": "BUKAN ORANG",
+      "headline": "Cuma merasakan logam",
+      "words": [
+        {
+          "w": "Tapi",
+          "a": 0,
+          "b": 0.56
+        },
+        {
+          "w": "kawat",
+          "a": 0.56,
+          "b": 0.8
+        },
+        {
+          "w": "cuma",
+          "a": 0.8,
+          "b": 0.96
+        },
+        {
+          "w": "merasakan",
+          "a": 0.96,
+          "b": 1.36
+        },
+        {
+          "w": "logam",
+          "a": 1.36,
+          "b": 1.78
+        },
+        {
+          "w": "bukan",
+          "a": 1.96,
+          "b": 2.14
+        },
+        {
+          "w": "badanmu",
+          "a": 2.14,
+          "b": 2.6
+        },
+        {
+          "w": "Jadi",
+          "a": 2.9,
+          "b": 3.18
+        },
+        {
+          "w": "jangan",
+          "a": 3.36,
+          "b": 3.64
+        },
+        {
+          "w": "berdiri",
+          "a": 3.64,
+          "b": 4
+        },
+        {
+          "w": "di",
+          "a": 4,
+          "b": 4.1
+        },
+        {
+          "w": "bawah",
+          "a": 4.1,
+          "b": 4.3
+        },
+        {
+          "w": "palang",
+          "a": 4.3,
+          "b": 4.58
+        }
+      ],
+      "text": "Cuma merasakan logam",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "words": [],
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Di jalur palang parkir ada loop induksi: kawat berisolasi yang ditanam di alur yang digergaji di perkerasan, sekitar 1,5 sampai 2 inci (sekitar empat sampai lima sentimeter) dalamnya. Loop pengaman (safety loop) dipasang tepat di bawah lengan palang supaya palang tidak turun menimpa kendaraan yang masih di bawahnya; loop arming di depan palang memicu palang naik.",
+      "beats": [
+        "hook",
+        "alur",
+        "tahan"
+      ],
+      "sources": [
+        "https://www.parking.net/parking-news/t2-systems-inc/a-practical-look-at-vehicle-detection-at-the-gate",
+        "https://en.wikipedia.org/wiki/Induction_loop"
+      ]
+    },
+    {
+      "text": "Unit elektronik detektor mengalirkan arus bolak-balik ke loop kawat pada frekuensi antara 10 kHz dan 200 kHz, tergantung modelnya.",
+      "beats": [
+        "irama"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Induction_loop"
+      ]
+    },
+    {
+      "text": "Logam kendaraan di atas loop menimbulkan arus pusar (eddy current) yang menurunkan induktansi loop lebih besar daripada kenaikan dari besi mesinnya, jadi induktansi turun secara keseluruhan; perubahan ini menggerakkan relai keluaran unit elektronik, tanda ada kendaraan.",
+      "beats": [
+        "logam"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Induction_loop"
+      ]
+    },
+    {
+      "text": "Loop detector palang parkir adalah sensor logam yang menutup palang setelah kendaraan lewat, dan menjadi pengaman agar mobil tidak tertimpa palang.",
+      "beats": [
+        "tahan"
+      ],
+      "sources": [
+        "https://toko.nale.co.id/produk/vehicle-loop-detector-antena-loop",
+        "https://www.parking.net/parking-news/t2-systems-inc/a-practical-look-at-vehicle-detection-at-the-gate"
+      ]
+    },
+    {
+      "text": "Loop hanya merasakan massa logam dan dirancang mengabaikan orang; loop tidak bisa melihat pejalan kaki.",
+      "beats": [
+        "orang"
+      ],
+      "sources": [
+        "https://www.parking.net/parking-news/t2-systems-inc/a-practical-look-at-vehicle-detection-at-the-gate",
+        "https://en.wikipedia.org/wiki/Induction_loop"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Palang parkir tidak turun selama mobil masih di bawahnya karena ada kumparan kawat yang ditanam beberapa senti di bawah aspal. Kawat itu dialiri listrik bolak-balik puluhan ribu kali per detik; logam bodi mobil mengubah iramanya, dan kotak detektor menahan palang tetap naik sampai mobil lewat. Tapi kawat itu cuma merasakan logam, bukan orang. Kamu pernah lihat garis potongan di aspal depan palang?",
+    "hashtags": [
+      "#palangparkir",
+      "#carakerja",
+      "#parkir",
+      "#teknik",
+      "#shorts"
+    ]
+  },
+  "thumb": "Palang ini *tahu* mobilmu di bawahnya",
+  "needs": [
+    "gerbang parkir dengan palang, mesin tiket dan pos, dilihat iso",
+    "aspal dipotong: alur gergaji dengan kumparan kawat di dalamnya",
+    "kotak detektor dengan irama gelombang, mobil di atas kumparan dengan arus pusar"
+  ],
+  "stage": "strip",
+  "theme": "sky",
+  "look": "iso",
+  "captions": true,
+  "music": {
+    "track": "bed-pixel"
+  }
+}

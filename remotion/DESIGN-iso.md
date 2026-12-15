@@ -146,3 +146,17 @@ ian on the first escalator stills: "jangan terlalu terlihat sepi", "warnanya ter
 **A cut-away machine has the room it stands in.** A part inside a cut-open machine (the escalator's motor under its top landing) sits on a drawn floor with a drawn wall behind it (the machine pit: the truss's bottom and its end wall, a dark tone, painted before the moving parts that pass over it), and the floor of the building runs on beside the machine's ends so a landing plate is flush with a floor. Without them the part stands in the air over the floor below: ian 2026-12-15, "objek box hijau dan papan di depan frame?". A panel that frames a machine never takes a room tone (cream on cream hides it): the escalator's far skirt panel is a metal grey.
 
 **A revision checks its sounds again.** The B60 check compares a video with the 10 newest others, whichever was built first: videos pushed by other sessions after this one can take its sound names (two did, 27 names, within a day), so a revision re-runs styleCheck and swaps any reused name for a free one before it is pushed.
+
+## 11. A cut at a big scale, the story's own cars, a hook that moves (intip Iso, the parking barrier video, 2026-12-16)
+
+**A cut-away at a large unit is a small chunk.** A place drawn at a big scale (2400 px per metre for an 8 mm slot) shows its cut as a block only when the chunk is hand-sized: 24 × 30 cm and 22 cm deep (asphalt over the gravel base), its whole top and both cut faces in the frame. The first try cut 2.2 m of road at that scale: the screen filled with flat walls of one tone and the slot read as a stray line. Size the chunk from the frame: its width at the place's main zoom is 70 to 80 % of the screen.
+
+**The story's cars keep their colours.** When the story follows one or two vehicles among traffic (the viewer's blue car, the green car that stops on the loop), no other vehicle in the set takes those colours: the traffic and the parked cars use the plastic, brass, dark, organ, sand, metal and wall tones. The first stills had a second blue car in the exit lane, and the eye followed the wrong one.
+
+**Nothing tall between the camera and the hero's working part.** In a close shot of a machine at a road (the barrier's housing, the ticket machine, the loops), a cabin or post on the camera's side (+x, +y) of it moves out of that line: the guard post stood at x 4.4 and covered the front loop and the ticket machine; at x 7.4 it frames the shot instead.
+
+**The hook moves from frame 0.** A hook that shows the hero still for 3 s reads as a poster (B25). The hero's working part shows what it does from the first frame: the safety loop under the car pulses yellow, ring outside ring. Anything periodic that is on screen at frame 0 (a pulse, walking legs) runs a whole number of cycles over the video, `t * TAU * Math.round(f * total) / total`, so the loop-back still meets frame 0.
+
+**B42 words hide in helper names.** A car's headlight helper named `lamp` failed the prop-kind check: name a helper after what it draws in the story (`beam`), never after a word in the KINDS list.
+
+**A card under a two-line headline starts at y 440.** The TopText headline on two lines ends near y 400; a white info card placed at y 380 touched it.

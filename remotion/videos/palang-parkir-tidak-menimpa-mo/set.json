@@ -1,0 +1,7 @@
+{
+  "kind": "gerbang-parkir-dan-kumparan",
+  "name": "the entry gate of a parking building seen iso: the entry lane with its barrier arm, ticket machine and two loops sawn in the asphalt, the guard post on the median, the exit lane, the sidewalks and the parking building's glass front; the asphalt cut open over one loop slot; the barrier's housing opened on its detector",
+  "fits": "how a road machine senses a vehicle: a parking or toll barrier, a traffic signal's loop, anything that lies under the asphalt and answers a car",
+  "recipe": "the textured iso look (ISO_VIVID, makeShade gradients, outlines, soft contact shadows); cars as an extruded side profile across their width with wheels and glass on the near side; the arm a slab turned in its own vertical plane; the slot cut on the camera's side (DESIGN-iso 8) with the wire turns lying in it; the detector a module in the opened housing with its rhythm drawn on its screen; every place's objects through isoOrder",
+  "places": ["gerbang masuk parkir dengan palang dan dua kumparan", "aspal dipotong di atas alur kawat, dekat", "kotak palang dibuka, detektor dan iramanya"]
+}
