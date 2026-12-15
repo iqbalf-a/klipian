@@ -22,6 +22,8 @@ export { Magnifier, MacroFrame, TipCard, tipCardHeight, tipCardSpec, SourceChip,
 // the 2.5D isometric kit (the main style): geometry and the 2D camera (iso.ts), the pieces and the socket set (components/Iso.tsx)
 export { iso, isoAt, block, turnedBox, turnedAt, cavity, isoOrder, extrudeXZ, extrudeAnyXZ, cylinder, planeXZ, planeYZ, roundRectPts, circlePts, smoothPath, toneOf, visible, ptsAttr, cam2At, layerCam, layerTransform, toScreen, REST_CAM, type P2, type P3, type Poly, type Tones, type Cam2, type Key2 } from "../iso.ts";
 export { Polys, IsoBlock, IsoTurned, IsoCavity, OnPlane, Hatch, IsoWallSocket, IsoPlug, IsoCutaway, ISO_SOCKET_POINTS, ISO_CUT_POINTS, isoContactPoint, HeatRise, SmokePuffs, Sparks, Motes } from "../components/Iso.tsx";
+// the textured iso look (ian 2026-12-15): the vivid tokens, face gradients and the contact-shadow blur
+export { ISO_VIVID, NAVY, SKIN_TONES, makeShade, lighten, darken, mixTone, vivid } from "../isoShade.tsx";
 // the alive set: household, electric and body things that move a little all the time (components/IsoLife.tsx), and the small motions they use (alive.ts)
 export * from "../components/IsoLife.tsx";
 // the nature kit (sea, land, trees, cloud, sun, rain...), the seeding set (plane, grains) and the bedroom set (bed, phone, eyes): one place to import components from
