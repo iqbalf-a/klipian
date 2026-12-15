@@ -7,13 +7,13 @@
     "Bayanganku Paling Pemalu, Tapi Cuma Dia yang Jago di Gelap",
     "Satu Kota Kehilangan Bayangan Gara-Gara Lomba Teriak"
   ],
-  "duration": 89.68,
+  "duration": 120.52,
   "thumb": "Bayanganku *pemalu* banget",
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 6.55,
+      "dur": 9.52,
       "narration": "Di kota ini, bayangan semua orang bisa ngomong. Dan bayanganku satu-satunya yang pemalu, kerjanya cuma ngumpet di belakang kakiku.",
       "text": "Bayanganku paling pemalu",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "warga",
       "kind": "normal",
-      "dur": 11.72,
+      "dur": 14.26,
       "narration": "Bayangan Pak Harjo tukang roti udah teriak jualan sebelum Pak Harjo bangun. Bayangan Bang Ucok yang ngatur parkir, Bang Ucok tinggal tidur di motor. Rapat RT? Bayangannya yang rapat, orangnya cukup ngangguk dari jendela.",
       "text": "Bayangan yang kerja",
       "scene": {
@@ -47,7 +47,7 @@
     {
       "id": "larangan",
       "kind": "normal",
-      "dur": 8.28,
+      "dur": 11.1,
       "narration": "Aturannya cuma satu: bayangan nggak boleh lepas dari kaki. Lepas sedikit aja, dia lupa jalan pulang. Makanya menara lampu di alun-alun nggak pernah dimatiin.",
       "text": "Nggak boleh lepas",
       "scene": {
@@ -64,7 +64,7 @@
     {
       "id": "aku",
       "kind": "normal",
-      "dur": 10.69,
+      "dur": 15.08,
       "narration": "Bayanganku? Disapa dikit, langsung masuk ke sepatu. Waktu foto kelas, cuma aku yang kayak melayang. Bang Ucok ketawa, \"Bayangan kok pemalu!\" Tapi Bapak selalu bilang, \"Yang pemalu itu jago di gelap.\"",
       "text": "Ngumpet di sepatu",
       "scene": {
@@ -81,7 +81,7 @@
     {
       "id": "lomba",
       "kind": "normal",
-      "dur": 7.93,
+      "dur": 9.63,
       "narration": "Tiap malam tahun baru, kota ini bikin lomba teriak bayangan di bawah menara. Bayangan Bang Ucok maju, tarik napas panjang, dan teriak sekenceng-kencengnya.",
       "text": "Lomba teriak bayangan",
       "scene": {
@@ -98,7 +98,7 @@
     {
       "id": "gelap",
       "kind": "normal",
-      "dur": 6.21,
+      "dur": 9.17,
       "narration": "Bohlam raksasa di menara retak. Satu... dua... Prang! Gelap total. Dan semua bayangan di kota lepas dari kakinya.",
       "text": "Gelap total",
       "scene": {
@@ -115,7 +115,7 @@
     {
       "id": "nyasar",
       "kind": "normal",
-      "dur": 8.62,
+      "dur": 10.72,
       "narration": "Ribuan bayangan nyasar di gelap, nabrak sana sini, manggil-manggil orangnya. Bayangan Pak Harjo nempel ke kaki kambing. Bayangan Pak RT malah rapat sama tiang listrik.",
       "text": "Ribuan bayangan nyasar",
       "scene": {
@@ -132,7 +132,7 @@
     {
       "id": "sepatu",
       "kind": "normal",
-      "dur": 8.28,
+      "dur": 11.16,
       "narration": "Terus sepatuku kerasa geli. Bayanganku masih di situ, aman, ngumpet dari tadi. Dia keluar pelan-pelan, dan di gelap gini, dia malah bisa lihat semuanya.",
       "text": "Masih di sepatu",
       "scene": {
@@ -149,7 +149,7 @@
     {
       "id": "pulang",
       "kind": "normal",
-      "dur": 7.59,
+      "dur": 11.14,
       "narration": "Dia nggak teriak. Dia bisik satu-satu, \"Sini, kakimu di sini.\" Satu per satu bayangan dia tuntun pulang, dari pasar sampai pangkalan ojek.",
       "text": "Dituntun pulang",
       "scene": {
@@ -166,7 +166,7 @@
     {
       "id": "terang",
       "kind": "normal",
-      "dur": 4.83,
+      "dur": 6.8,
       "narration": "Begitu bayangan terakhir nyambung, satu kota nyalain petromaks bareng, dan alun-alun terang kayak siang.",
       "text": "Terang kayak siang",
       "scene": {
@@ -183,7 +183,7 @@
     {
       "id": "akhir",
       "kind": "result",
-      "dur": 8.28,
+      "dur": 11.24,
       "narration": "Bapak nepuk pundakku, \"Kan, yang pemalu jago di gelap.\" Besok paginya, satu kota bayangannya pada ngumpet di sepatu. Cuma punyaku yang teriak, \"Roti anget!\"",
       "text": "Roti anget!",
       "scene": {
