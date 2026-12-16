@@ -1,0 +1,182 @@
+{
+  "bible": 1,
+  "question": "Apakah berenang setelah makan bikin kram dan tenggelam?",
+  "titles": [
+    "Habis Makan Langsung Berenang Bikin Tenggelam? Ternyata Mitos",
+    "Larangan Berenang Setelah Makan Itu Mitos, Ini Kata Palang Merah",
+    "Kram Saat Berenang Bukan Karena Perut Kenyang"
+  ],
+  "duration": 39.5,
+  "look": "2d",
+  "theme": "mint",
+  "stage": "strip",
+  "captions": true,
+  "music": {
+    "track": "bed-island"
+  },
+  "thumb": "Habis makan, *boleh berenang*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 5,
+      "narration": "Habis makan langsung berenang, nanti kram dan tenggelam. Benar begitu?",
+      "text": "Habis makan, berenang?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Habis makan, berenang?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kajian",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Palang Merah Amerika mengkaji larangan ini tahun dua ribu sebelas. Hasilnya, makan sebelum berenang tidak terbukti menambah risiko tenggelam.",
+      "text": "Tidak terbukti",
+      "kicker": "DIKAJI 2011",
+      "headline": "Tidak terbukti",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "darah",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Memang, sebagian darah dipakai untuk mencerna makanan. Tapi darah kita cukup untuk perut dan otot sekaligus.",
+      "text": "Darahnya cukup",
+      "kicker": "KATANYA",
+      "headline": "Darahnya cukup",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kram",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Kram biasanya datang karena otot kelelahan dan tubuh kurang cairan, bukan karena perut kenyang.",
+      "text": "Otot yang lelah",
+      "kicker": "PENYEBAB KRAM",
+      "headline": "Otot yang lelah",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 3,
+      "narration": "Jadi larangan itu cuma mitos.",
+      "text": "MITOS: dilarang berenang",
+      "kicker": "MITOS",
+      "headline": "Tidak menambah risiko",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "santai",
+      "kind": "tips",
+      "dur": 7.5,
+      "narration": "Kalau perut masih begah, berenang santai saja supaya tidak mual. Tidak perlu menunggu setengah jam.",
+      "text": "Santai saja",
+      "kicker": "YANG PERLU",
+      "headline": "Berenang santai",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Kajian ilmiah Dewan Penasihat Ilmiah Palang Merah Amerika (Chambers, Quan, Wernicke, Markenson; International Journal of Aquatic Research and Education, 2011) menyimpulkan makan sebelum berenang bukan faktor risiko tenggelam dan dapat dianggap mitos.",
+      "beats": [
+        "kajian",
+        "hasil"
+      ],
+      "sources": [
+        "https://doi.org/10.25035/ijare.05.04.12",
+        "https://www.redcross.org/take-a-class/resources/articles/eating-before-swimming-myth"
+      ]
+    },
+    {
+      "text": "Palang Merah Amerika: berenang dalam satu jam setelah makan, pada perenang dewasa maupun anak, tidak menambah risiko tenggelam; tidak ada organisasi medis atau keselamatan besar yang menganjurkan menunggu dulu.",
+      "beats": [
+        "kajian",
+        "santai"
+      ],
+      "sources": [
+        "https://www.redcross.org/take-a-class/resources/articles/eating-before-swimming-myth"
+      ]
+    },
+    {
+      "text": "Pencernaan memang mengalihkan sebagian darah dari otot, tetapi darah kita cukup untuk menjaga semua bagian tubuh berfungsi setelah makan besar.",
+      "beats": [
+        "darah"
+      ],
+      "sources": [
+        "https://theconversation.com/mondays-medical-myth-wait-30-minutes-after-eating-before-you-swim-10653"
+      ]
+    },
+    {
+      "text": "Kram otot biasanya dikaitkan dengan kelelahan, kurang cairan dan ketidakseimbangan elektrolit.",
+      "beats": [
+        "kram"
+      ],
+      "sources": [
+        "https://theconversation.com/mondays-medical-myth-wait-30-minutes-after-eating-before-you-swim-10653"
+      ]
+    },
+    {
+      "text": "Berenang dengan perut penuh bisa terasa tidak nyaman dan, bila berlebihan, bisa membuat muntah, tetapi tidak membuat risiko tenggelam lebih besar.",
+      "beats": [
+        "santai"
+      ],
+      "sources": [
+        "https://theconversation.com/mondays-medical-myth-wait-30-minutes-after-eating-before-you-swim-10653",
+        "https://www.redcross.org/take-a-class/resources/articles/eating-before-swimming-myth"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Habis makan dilarang langsung berenang, katanya nanti kram dan tenggelam. Kajian Palang Merah Amerika tahun 2011 tidak menemukan bukti makan sebelum berenang menambah risiko tenggelam, untuk orang dewasa maupun anak. Darah kita cukup untuk mencerna sekaligus menggerakkan otot; kram lebih sering datang dari otot yang lelah dan tubuh kurang cairan. Kalau perut masih begah, berenang santai saja supaya tidak mual. Sumber: American Red Cross Scientific Advisory Council (International Journal of Aquatic Research and Education, 2011), The Conversation (2012).\n\nDulu kamu juga disuruh menunggu setengah jam?",
+    "hashtags": [
+      "#berenang",
+      "#kram",
+      "#mitos",
+      "#faktaseru",
+      "#shorts"
+    ]
+  }
+}
