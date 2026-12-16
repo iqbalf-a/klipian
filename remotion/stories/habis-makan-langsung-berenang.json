@@ -6,7 +6,7 @@
     "Larangan Berenang Setelah Makan Itu Mitos, Ini Kata Palang Merah",
     "Kram Saat Berenang Bukan Karena Perut Kenyang"
   ],
-  "duration": 39.5,
+  "duration": 33.74,
   "look": "2d",
   "theme": "mint",
   "stage": "strip",
@@ -20,7 +20,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 5,
+      "dur": 5.84,
       "narration": "Habis makan langsung berenang, nanti kram dan tenggelam. Benar begitu?",
       "text": "Habis makan, berenang?",
       "scene": {
@@ -33,12 +33,64 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Habis",
+          "a": 0.0,
+          "b": 0.94
+        },
+        {
+          "w": "makan",
+          "a": 0.94,
+          "b": 1.32
+        },
+        {
+          "w": "langsung",
+          "a": 1.32,
+          "b": 1.64
+        },
+        {
+          "w": "berenang,",
+          "a": 1.64,
+          "b": 2.1
+        },
+        {
+          "w": "nanti",
+          "a": 2.4,
+          "b": 2.74
+        },
+        {
+          "w": "kram",
+          "a": 2.74,
+          "b": 3.04
+        },
+        {
+          "w": "dan",
+          "a": 3.04,
+          "b": 3.22
+        },
+        {
+          "w": "tenggelam.",
+          "a": 3.22,
+          "b": 3.78
+        },
+        {
+          "w": "Benar",
+          "a": 4.2,
+          "b": 4.84
+        },
+        {
+          "w": "begitu?",
+          "a": 4.84,
+          "b": 5.1
+        }
+      ]
     },
     {
       "id": "kajian",
       "kind": "normal",
-      "dur": 9,
+      "dur": 7.96,
       "narration": "Palang Merah Amerika mengkaji larangan ini tahun dua ribu sebelas. Hasilnya, makan sebelum berenang tidak terbukti menambah risiko tenggelam.",
       "text": "Tidak terbukti",
       "kicker": "DIKAJI 2011",
@@ -47,12 +99,109 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Palang",
+          "a": 0.0,
+          "b": 0.16
+        },
+        {
+          "w": "Merah",
+          "a": 0.16,
+          "b": 0.4
+        },
+        {
+          "w": "Amerika",
+          "a": 0.4,
+          "b": 0.8
+        },
+        {
+          "w": "mengkaji",
+          "a": 0.8,
+          "b": 1.46
+        },
+        {
+          "w": "larangan",
+          "a": 1.46,
+          "b": 1.74
+        },
+        {
+          "w": "ini",
+          "a": 1.74,
+          "b": 1.94
+        },
+        {
+          "w": "tahun",
+          "a": 1.94,
+          "b": 2.18
+        },
+        {
+          "w": "dua",
+          "a": 2.18,
+          "b": 2.38
+        },
+        {
+          "w": "ribu",
+          "a": 2.38,
+          "b": 2.58
+        },
+        {
+          "w": "sebelas.",
+          "a": 2.58,
+          "b": 2.92
+        },
+        {
+          "w": "Hasilnya,",
+          "a": 3.32,
+          "b": 3.82
+        },
+        {
+          "w": "makan",
+          "a": 4.16,
+          "b": 4.44
+        },
+        {
+          "w": "sebelum",
+          "a": 4.44,
+          "b": 4.72
+        },
+        {
+          "w": "berenang",
+          "a": 4.72,
+          "b": 5.1
+        },
+        {
+          "w": "tidak",
+          "a": 5.1,
+          "b": 5.4
+        },
+        {
+          "w": "terbukti",
+          "a": 5.4,
+          "b": 5.92
+        },
+        {
+          "w": "menambah",
+          "a": 5.92,
+          "b": 6.28
+        },
+        {
+          "w": "risiko",
+          "a": 6.28,
+          "b": 6.58
+        },
+        {
+          "w": "tenggelam.",
+          "a": 6.58,
+          "b": 7.02
+        }
+      ]
     },
     {
       "id": "darah",
       "kind": "normal",
-      "dur": 7.5,
+      "dur": 6.26,
       "narration": "Memang, sebagian darah dipakai untuk mencerna makanan. Tapi darah kita cukup untuk perut dan otot sekaligus.",
       "text": "Darahnya cukup",
       "kicker": "KATANYA",
@@ -61,12 +210,94 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Memang,",
+          "a": 0.0,
+          "b": 0.54
+        },
+        {
+          "w": "sebagian",
+          "a": 0.78,
+          "b": 1.06
+        },
+        {
+          "w": "darah",
+          "a": 1.06,
+          "b": 1.3
+        },
+        {
+          "w": "dipakai",
+          "a": 1.3,
+          "b": 1.66
+        },
+        {
+          "w": "untuk",
+          "a": 1.66,
+          "b": 1.84
+        },
+        {
+          "w": "mencerna",
+          "a": 1.84,
+          "b": 2.18
+        },
+        {
+          "w": "makanan.",
+          "a": 2.18,
+          "b": 2.6
+        },
+        {
+          "w": "Tapi",
+          "a": 3.1,
+          "b": 3.28
+        },
+        {
+          "w": "darah",
+          "a": 3.28,
+          "b": 3.52
+        },
+        {
+          "w": "kita",
+          "a": 3.52,
+          "b": 3.66
+        },
+        {
+          "w": "cukup",
+          "a": 3.66,
+          "b": 4.04
+        },
+        {
+          "w": "untuk",
+          "a": 4.04,
+          "b": 4.22
+        },
+        {
+          "w": "perut",
+          "a": 4.22,
+          "b": 4.46
+        },
+        {
+          "w": "dan",
+          "a": 4.46,
+          "b": 4.58
+        },
+        {
+          "w": "otot",
+          "a": 4.58,
+          "b": 4.82
+        },
+        {
+          "w": "sekaligus.",
+          "a": 4.82,
+          "b": 5.34
+        }
+      ]
     },
     {
       "id": "kram",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 5.32,
       "narration": "Kram biasanya datang karena otot kelelahan dan tubuh kurang cairan, bukan karena perut kenyang.",
       "text": "Otot yang lelah",
       "kicker": "PENYEBAB KRAM",
@@ -75,12 +306,84 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kram",
+          "a": 0.0,
+          "b": 0.18
+        },
+        {
+          "w": "biasanya",
+          "a": 0.18,
+          "b": 0.56
+        },
+        {
+          "w": "datang",
+          "a": 0.56,
+          "b": 0.9
+        },
+        {
+          "w": "karena",
+          "a": 0.9,
+          "b": 1.14
+        },
+        {
+          "w": "otot",
+          "a": 1.14,
+          "b": 1.42
+        },
+        {
+          "w": "kelelahan",
+          "a": 1.42,
+          "b": 1.88
+        },
+        {
+          "w": "dan",
+          "a": 1.88,
+          "b": 2.06
+        },
+        {
+          "w": "tubuh",
+          "a": 2.06,
+          "b": 2.34
+        },
+        {
+          "w": "kurang",
+          "a": 2.34,
+          "b": 2.54
+        },
+        {
+          "w": "cairan,",
+          "a": 2.54,
+          "b": 2.92
+        },
+        {
+          "w": "bukan",
+          "a": 3.3,
+          "b": 3.5
+        },
+        {
+          "w": "karena",
+          "a": 3.5,
+          "b": 3.76
+        },
+        {
+          "w": "perut",
+          "a": 3.76,
+          "b": 3.94
+        },
+        {
+          "w": "kenyang.",
+          "a": 3.94,
+          "b": 4.36
+        }
+      ]
     },
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 3,
+      "dur": 3.1,
       "narration": "Jadi larangan itu cuma mitos.",
       "text": "MITOS: dilarang berenang",
       "kicker": "MITOS",
@@ -89,12 +392,39 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Jadi",
+          "a": 0.0,
+          "b": 0.44
+        },
+        {
+          "w": "larangan",
+          "a": 0.7,
+          "b": 1.12
+        },
+        {
+          "w": "itu",
+          "a": 1.12,
+          "b": 1.36
+        },
+        {
+          "w": "cuma",
+          "a": 1.36,
+          "b": 1.78
+        },
+        {
+          "w": "mitos.",
+          "a": 1.78,
+          "b": 2.4
+        }
+      ]
     },
     {
       "id": "santai",
       "kind": "tips",
-      "dur": 7.5,
+      "dur": 4.54,
       "narration": "Kalau perut masih begah, berenang santai saja supaya tidak mual. Tidak perlu menunggu setengah jam.",
       "text": "Santai saja",
       "kicker": "YANG PERLU",
@@ -103,12 +433,89 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kalau",
+          "a": 0.0,
+          "b": 0.14
+        },
+        {
+          "w": "perut",
+          "a": 0.14,
+          "b": 0.36
+        },
+        {
+          "w": "masih",
+          "a": 0.36,
+          "b": 0.54
+        },
+        {
+          "w": "begah,",
+          "a": 0.54,
+          "b": 0.9
+        },
+        {
+          "w": "berenang",
+          "a": 0.9,
+          "b": 1.46
+        },
+        {
+          "w": "santai",
+          "a": 1.46,
+          "b": 1.74
+        },
+        {
+          "w": "saja",
+          "a": 1.74,
+          "b": 1.98
+        },
+        {
+          "w": "supaya",
+          "a": 1.98,
+          "b": 2.26
+        },
+        {
+          "w": "tidak",
+          "a": 2.26,
+          "b": 2.38
+        },
+        {
+          "w": "mual.",
+          "a": 2.38,
+          "b": 2.72
+        },
+        {
+          "w": "Tidak",
+          "a": 3.02,
+          "b": 3.58
+        },
+        {
+          "w": "perlu",
+          "a": 3.58,
+          "b": 3.72
+        },
+        {
+          "w": "menunggu",
+          "a": 3.72,
+          "b": 4.02
+        },
+        {
+          "w": "setengah",
+          "a": 4.02,
+          "b": 4.34
+        },
+        {
+          "w": "jam.",
+          "a": 4.34,
+          "b": 4.54
+        }
+      ]
     },
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1,
+      "dur": 0.72,
       "narration": "",
       "text": "",
       "scene": {
