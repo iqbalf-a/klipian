@@ -4,13 +4,44 @@
    - blobGeometry: a sphere pushed in and out by smooth seeded bumps, then stretched to `size`: fruit, vegetables, rocks, bread, buns, cushions, bags, bushes. */
 import * as THREE from "three";
 
+/** B110: Earcut can triangulate a sliver between aligned holes that collapses
+ * when ExtrudeGeometry stores its vertices as float32. Filter the actual GPU
+ * coordinates, keeping the caps and sides in their original material groups. */
+export function cleanExtrusion(g: THREE.ExtrudeGeometry): THREE.ExtrudeGeometry {
+  const { position, uv } = g.attributes;
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const keep: number[] = [];
+  for (const group of g.groups) {
+    const start = keep.length;
+    for (let i = group.start; i < group.start + group.count; i += 3) {
+      a.fromBufferAttribute(position, i);
+      b.fromBufferAttribute(position, i + 1).sub(a);
+      c.fromBufferAttribute(position, i + 2).sub(a);
+      if (b.cross(c).lengthSq() > 1e-14) keep.push(i, i + 1, i + 2);
+    }
+    group.start = start;
+    group.count = keep.length - start;
+  }
+  if (keep.length !== position.count) {
+    for (const [name, attr] of Object.entries({ position, uv })) {
+      const compact = new THREE.BufferAttribute(new Float32Array(keep.length * attr.itemSize), attr.itemSize);
+      keep.forEach((src, dst) => {
+        for (let k = 0; k < attr.itemSize; k++) compact.setComponent(dst, k, attr.getComponent(src, k));
+      });
+      g.setAttribute(name, compact);
+    }
+    g.deleteAttribute("normal");
+    g.computeVertexNormals();
+  }
+  return g;
+}
+
 export function extrudeGeometry(outline: [number, number][], depth: number, bevel = 0.004): THREE.ExtrudeGeometry {
   const s = new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, y)));
   const b = Math.min(bevel, depth / 2 - 1e-4);
   const g = new THREE.ExtrudeGeometry(s, { depth: depth - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 32 });
   g.translate(0, 0, -(depth - 2 * b) / 2);
-  g.computeVertexNormals();
-  return g;
+  return cleanExtrusion(g);
 }
 
 /** B156: the normals of vertices that share a position averaged (shade smooth across a UV seam), the UVs kept: mergeVertices + computeVertexNormals without losing the seam's UVs */

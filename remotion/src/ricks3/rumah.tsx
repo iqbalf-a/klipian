@@ -11,6 +11,7 @@ import * as THREE from "three";
 import { Bevel, Blob, Lathe, Tube } from "./shapes.tsx";
 import { PBRMat } from "./pbr.tsx";
 import { EAVES, rnd } from "./core.ts";
+import { cleanExtrusion } from "./shapegeo.ts";
 
 type P3 = [number, number, number];
 const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -96,7 +97,7 @@ export const GableRoof: React.FC<{ w: number; d: number; pitch: number; tile: st
 const holed = (ow: number, oh: number, holes: [number, number, number, number][], depth: number, bevel = 0.008) => {
   const s = new THREE.Shape([[-ow / 2, -oh / 2], [ow / 2, -oh / 2], [ow / 2, oh / 2], [-ow / 2, oh / 2]].map(([x, y]) => new THREE.Vector2(x, y)));
   for (const [x0, y0, x1, y1] of holes) s.holes.push(new THREE.Path([[x0, y0], [x0, y1], [x1, y1], [x1, y0]].map(([x, y]) => new THREE.Vector2(x, y))));
-  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 4 }); g.computeVertexNormals(); return g;
+  return cleanExtrusion(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 4 }));
 };
 /** a grid of holes in a w x h frame: cols x rows panes, bar = the frame's member width */
 const grid = (w: number, h: number, cols: number, rows: number, bar: number): [number, number, number, number][] => {

@@ -28,6 +28,7 @@ import { totalFrames } from "./src/timeline.ts";
 import { loadVoice, mixTrack } from "./sfx/mix.mjs";
 import { writeWav } from "./sfx/wav.mjs";
 import { pruneBundles, touchBundle } from "./scripts/cleanCache.mjs";
+import { scanFog } from "./scripts/ricksFog.mjs";
 import { registerHooks } from "node:module";
 registerHooks({ load: (url, ctx, next) => next(url, url.endsWith(".json") ? { ...ctx, importAttributes: { ...ctx.importAttributes, type: "json" } } : ctx) });   // B111: a sfx.ts reads the voice through cast.ts, which imports words.json
 
@@ -241,6 +242,19 @@ async function main() {
     onProgress: ({ progress: p, renderedFrames, encodedFrames }) => progress("render", p * 100, { renderedFrames, encodedFrames, total: composition.durationInFrames }),
   });
   progress("render", 100, { total: composition.durationInFrames });
+  if (story?.look === "ricks") {
+    // The audio step copies the H.264 stream. Check it before publishing the mix.
+    try {
+      const { frames, flashes } = scanFog(silent);
+      if (frames !== composition.durationInFrames) throw new Error(`Ricks: expected ${composition.durationInFrames} frames, decoded ${frames}`);
+      if (flashes.length) throw new Error(`B110: Ricks fog flash at frame(s) ${flashes.join(", ")}. Inspect the world geometry before exporting.`);
+      emit({ type: "fog-check", frames, flashes });
+    } catch (error) {
+      // Instant packages can run with only Remotion's stripped-down FFmpeg.
+      if (error.code !== "ENOENT") throw error;
+      emit({ type: "warning", message: "B110: no system ffmpeg, Ricks fog check skipped" });
+    }
+  }
   const bed = story?.music ?? (await videoSfx(compId))?.music ?? null;     // the story's bed wins; else the video's own choice
   const secs = composition.durationInFrames / composition.fps, ownOf = (await videoSfx(compId))?.own;
   if (withSound) await addSoundEffects(silent, out, await soundPlan(compId, story), secs, { voice: job.voice, music: bed && bed.track !== "none" ? { name: bed.track, level: bed.level } : null, own: ownOf ? ownOf(story, secs) : null });

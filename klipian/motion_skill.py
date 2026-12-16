@@ -21,7 +21,7 @@ ROOT = "klipian-create"
 INSTANT_ROOT = "klipian-create-instant"
 # The Remotion project an AI needs to render one video outside the repo (Root.tsx imports the demos, a sample story, the template and one old video).
 ENGINE_FILES = ("package.json", "package-lock.json", "tsconfig.json", "render.mjs", "scripts/cleanCache.mjs", "scripts/instant.mjs", "scripts/ricksRender.mjs",
-                "stories/colokan-panas.json")
+                "scripts/ricksFog.mjs", "stories/colokan-panas.json")
 ENGINE_DIRS = ("src", "public", "templates", "videos/kenapa-colokan-panas")
 ENGINE_SFX = {".mjs", ".mts", ".md"}                                    # the sounds are made by sfx/synth.mjs and sfx/music.mjs, not shipped (77 MB)
 LOOKS = motion_pack.EXAMPLES
