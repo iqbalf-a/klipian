@@ -1,0 +1,7 @@
+{
+  "kind": "ruang-bagasi-bandara",
+  "name": "an airport's check-in hall and the baggage hall behind its wall, seen iso: the row of check-in counters with their weighing belts into the wall and the queue behind a floor line; behind the rubber flaps the collector belt through the scanner arch, cut open on the camera's side; the sorter hall with its run of tilting trays, the induction belt, the drive unit's counted wheel, the numbered chutes down to the baggage dollies and the desk for the unread labels",
+  "fits": "how a hidden machine finds one thing among thousands: baggage, parcels, mail, anything sorted on a moving run by a read code and a counted distance",
+  "recipe": "the textured iso look (ISO_VIVID, makeShade gradients, outlines, soft contact shadows); the suitcase a cut-corner prism with ribs, a grip, spinner wheels and its barcode label, posed upright, lying, tilted about the run's axis or sliding down a chute; the trays thin slabs turned about the run's axis; the chutes and the side chute prisms of their side profile; the readers' light as yellow fans from each reader's eye; every place's objects through isoOrder, the leaving bags listing what they slide over in `with`",
+  "places": ["konter check-in, timbangan dan label", "terowongan pemindai di balik dinding", "ruang sortir nampan miring"]
+}

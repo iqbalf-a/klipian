@@ -160,3 +160,15 @@ ian on the first escalator stills: "jangan terlalu terlihat sepi", "warnanya ter
 **B42 words hide in helper names.** A car's headlight helper named `lamp` failed the prop-kind check: name a helper after what it draws in the story (`beam`), never after a word in the KINDS list.
 
 **A card under a two-line headline starts at y 440.** The TopText headline on two lines ends near y 400; a white info card placed at y 380 touched it.
+
+## 12. Things that leave a moving machine, the floor against the machine, a counted part in sight (intip Iso, the airport baggage video, 2026-12-16)
+
+**A thing that leaves a moving run leaves at once, and is drawn after what it slides over.** The suitcase sliding off its tilted tray into the chute first eased in (`k * k`): for a few frames it still sat inside the next tray's box and isoOrder threw B127. It now slides at a steady speed from the tilt's end, starts 5 cm past the tray's edge, and is added after the chutes, the run's frame and the dolly, listing every one of them in `with`. The same for the unread bag on its side chute. A slide is drawn by moving the thing along the chute's slope, not by tilting the chute's copy of it.
+
+**The floor is not the machine's colour.** The sorter's trays are blue; the first floor (the stone tone, which renders blue-grey in the vivid set) swallowed the run and the trays read as holes. When the machine's moving parts take a strong colour, the floor under them is the plain light grey (G4) with a faint grid; the walls keep the set's wall tone.
+
+**A part the voice counts faces the camera.** The drive's counted wheel stood first on the far side of the run (y < 0): the run covered it and the wheel's face pointed away. A part the story counts, reads or turns sits on the camera's side (+x or +y of what it drives), its face on a visible plane (normal with a positive x or y), with its number display on that same face.
+
+**Readers' light reads at 0.4.** Yellow fans from a scanner's eyes over a white arch vanish at 0.2 opacity; fill 0.4 and an edge line at 0.8 read on a phone.
+
+**The hook's texture backdrop stays under the hero.** Ribs of the suitcase shell at half opacity fought the hero (the same pink) in the 200 px copy; at 0.28 the backdrop is texture and the suitcase is the subject.
