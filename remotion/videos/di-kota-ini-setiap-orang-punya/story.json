@@ -1,0 +1,290 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Setiap Orang Punya Tombol Undo",
+  "titles": [
+    "Di Kota Ini, Setiap Orang Punya Tombol Undo",
+    "Tombol Undo Punyaku Cuma Bisa Mundur Satu Detik",
+    "Aku Mengulang Satu Detik 8.742 Kali demi Adikku"
+  ],
+  "duration": 142.12,
+  "thumb": "Undo cuma *satu detik*",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 8.46,
+      "narration": "Di kota ini, setiap orang punya tombol Undo. Punya kakakku bisa mundurin waktu sehari. Punyaku? Satu detik.",
+      "text": "Tombol Undo satu detik",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tombol Undo satu detik"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kelas",
+      "kind": "normal",
+      "dur": 7.68,
+      "narration": "Kemarin Kak Sela dapet nilai tiga. Dia pencet Undo, belajar semaleman, terus ikut ujian lagi. Sekarang nilainya empat.",
+      "text": "Ujian kedua",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ujian kedua"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mangkuk",
+      "kind": "normal",
+      "dur": 9.66,
+      "narration": "Bang Gofur punya lima menit. Mangkuknya pecah, dia pencet. Pecahannya nyatu, kuahnya balik, baksonya keluar lagi dari mulut pelanggan.",
+      "text": "Bakso terbang",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bakso terbang"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "aturan",
+      "kind": "normal",
+      "dur": 10.24,
+      "narration": "Jatah kita cuma sekali sehari. Selama jempol masih nempel, bagian yang sama terus keulang. Cuma yang mencet yang inget. Begitu dilepas, tombolnya mati sampai besok.",
+      "text": "Sekali sehari",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sekali sehari"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kiper",
+      "kind": "normal",
+      "dur": 7.66,
+      "narration": "Kiper sekolah pernah nahan tombol sampai hafal arah tendanganku. Aku juga hafal. Soalnya dari dulu aku cuma bisa nendang lurus.",
+      "text": "Tendangan penalti",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tendangan penalti"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "es",
+      "kind": "normal",
+      "dur": 9.22,
+      "narration": "Sore itu, di pawai ulang tahun kota, aku beli es krim stroberi. Kata Ibu, \"Pegang yang bener.\" Baru dijilat sekali, bolanya copot.",
+      "text": "Es krim stroberi",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Es krim stroberi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pantul",
+      "kind": "normal",
+      "dur": 8.9,
+      "narration": "Mantul di drum, kena simbal, nyemplung ke sepatu Pak Dirigen. Adikku malah tepuk tangan. \"Lagi, Kak!\" Ya udah, kubeli satu lagi.",
+      "text": "Ting tang plung",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ting tang plung"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jam",
+      "kind": "normal",
+      "dur": 9.44,
+      "narration": "Pas rombongan drumben lewat, roda depan mobil pawai masuk selokan. Jam raksasa di atasnya mulai roboh ke arah penonton. Ibu sama adikku persis di bawahnya.",
+      "text": "Jam raksasa oleng",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jam raksasa oleng"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rem",
+      "kind": "normal",
+      "dur": 8.34,
+      "narration": "Semua tombol di sekitarku udah mati. Punyaku masih ijo. Pas jarum panjangnya nyaris nyentuh topi adikku, kutekan Undo.",
+      "text": "Sisa satu detik",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sisa satu detik"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ulang",
+      "kind": "normal",
+      "dur": 12.5,
+      "narration": "Jamnya tegak lagi. Miring. Tegak. Miring. Aku lari, baru selangkah, udah balik ke tempat semula. Teriak juga percuma. Baru mau bilang awas, yang keluar cuma a, a, a!",
+      "text": "Jangan lepas",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jangan lepas"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bidik",
+      "kind": "normal",
+      "dur": 11.06,
+      "narration": "Di panggung seberang ada tombol merah buat ngunci jam. Kejauhan. Terus kedengeran suara drum. Aku ngelirik es krimku. Oh... bisa lewat situ.",
+      "text": "Pengunci darurat",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pengunci darurat"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "coba",
+      "kind": "normal",
+      "dur": 11.82,
+      "narration": "Kulempar. Kena tuba. Ulang. Masuk saku. Ulang. Percobaan ke delapan ribu tujuh ratus empat puluh satu, kurang dikit! Eh, malah masuk mulut Pak Dirigen.",
+      "text": "Percobaan ke-8741",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Percobaan ke-8741"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kunci",
+      "kind": "normal",
+      "dur": 12.18,
+      "narration": "Kugeser siku. Lepas jempol... lempar! Ting! Tang! Plak! Tombol merah kepencet. Dua capit raksasa langsung nyekel jamnya. Ujung jarumnya pas banget ngangkat topi adikku.",
+      "text": "Percobaan ke-8742",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Percobaan ke-8742"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 14.26,
+      "narration": "Ibu meluk aku. Adikku ngeliatin sepatuku. Es krimnya mendarat di situ. Dia tepuk tangan lagi. \"Lagi, Kak!\" Dek, kamu baru nonton sekali. Aku udah delapan ribu tujuh ratus empat puluh dua kali.",
+      "text": "Sekali lagi",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sekali lagi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Di kota ini setiap orang punya tombol Undo di pergelangan tangan. Waktu jam raksasa di pawai roboh ke arah adikku, aku cuma punya satu detik dan es krim stroberi.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "Gelang Undo hijau dengan angka durasi dan panah balik, abu-abu saat habis",
+    "Kak Sela di ruang ujian",
+    "Bang Gofur dan mangkuk bakso pecah",
+    "Kiper sekolah",
+    "Jalur pawai dan keluarga di tribun",
+    "Dua es krim stroberi kenyal",
+    "Drum miring, simbal, tuba dan sepatu Pak Dirigen",
+    "Mobil pawai membawa jam raksasa dengan capit pengunci",
+    "Tombol merah di panggung terlihat sejak pawai mulai",
+    "Topi adik dan jarum panjang",
+    "Lintasan pantulan drum dan simbal berulang menuju tombol merah",
+    "Gelang kembali hijau pada potongan ke awal"
+  ],
+  "music": {
+    "track": "none"
+  }
+}

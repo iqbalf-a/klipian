@@ -7,13 +7,13 @@
     "Tombol Undo Punyaku Cuma Bisa Mundur Satu Detik",
     "Aku Mengulang Satu Detik 8.742 Kali demi Adikku"
   ],
-  "duration": 120.0,
+  "duration": 142.12,
   "thumb": "Undo cuma *satu detik*",
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 6.44,
+      "dur": 8.46,
       "narration": "Di kota ini, setiap orang punya tombol Undo. Punya kakakku bisa mundurin waktu sehari. Punyaku? Satu detik.",
       "text": "Tombol Undo satu detik",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "kelas",
       "kind": "normal",
-      "dur": 6.82,
+      "dur": 7.68,
       "narration": "Kemarin Kak Sela dapet nilai tiga. Dia pencet Undo, belajar semaleman, terus ikut ujian lagi. Sekarang nilainya empat.",
       "text": "Ujian kedua",
       "scene": {
@@ -47,7 +47,7 @@
     {
       "id": "mangkuk",
       "kind": "normal",
-      "dur": 7.2,
+      "dur": 9.66,
       "narration": "Bang Gofur punya lima menit. Mangkuknya pecah, dia pencet. Pecahannya nyatu, kuahnya balik, baksonya keluar lagi dari mulut pelanggan.",
       "text": "Bakso terbang",
       "scene": {
@@ -64,7 +64,7 @@
     {
       "id": "aturan",
       "kind": "normal",
-      "dur": 9.47,
+      "dur": 10.24,
       "narration": "Jatah kita cuma sekali sehari. Selama jempol masih nempel, bagian yang sama terus keulang. Cuma yang mencet yang inget. Begitu dilepas, tombolnya mati sampai besok.",
       "text": "Sekali sehari",
       "scene": {
@@ -81,7 +81,7 @@
     {
       "id": "kiper",
       "kind": "normal",
-      "dur": 7.58,
+      "dur": 7.66,
       "narration": "Kiper sekolah pernah nahan tombol sampai hafal arah tendanganku. Aku juga hafal. Soalnya dari dulu aku cuma bisa nendang lurus.",
       "text": "Tendangan penalti",
       "scene": {
@@ -98,7 +98,7 @@
     {
       "id": "es",
       "kind": "normal",
-      "dur": 8.33,
+      "dur": 9.22,
       "narration": "Sore itu, di pawai ulang tahun kota, aku beli es krim stroberi. Kata Ibu, \"Pegang yang bener.\" Baru dijilat sekali, bolanya copot.",
       "text": "Es krim stroberi",
       "scene": {
@@ -115,7 +115,7 @@
     {
       "id": "pantul",
       "kind": "normal",
-      "dur": 7.95,
+      "dur": 8.9,
       "narration": "Mantul di drum, kena simbal, nyemplung ke sepatu Pak Dirigen. Adikku malah tepuk tangan. \"Lagi, Kak!\" Ya udah, kubeli satu lagi.",
       "text": "Ting tang plung",
       "scene": {
@@ -132,7 +132,7 @@
     {
       "id": "jam",
       "kind": "normal",
-      "dur": 9.47,
+      "dur": 9.44,
       "narration": "Pas rombongan drumben lewat, roda depan mobil pawai masuk selokan. Jam raksasa di atasnya mulai roboh ke arah penonton. Ibu sama adikku persis di bawahnya.",
       "text": "Jam raksasa oleng",
       "scene": {
@@ -149,7 +149,7 @@
     {
       "id": "rem",
       "kind": "normal",
-      "dur": 6.82,
+      "dur": 8.34,
       "narration": "Semua tombol di sekitarku udah mati. Punyaku masih ijo. Pas jarum panjangnya nyaris nyentuh topi adikku, kutekan Undo.",
       "text": "Sisa satu detik",
       "scene": {
@@ -166,7 +166,7 @@
     {
       "id": "ulang",
       "kind": "normal",
-      "dur": 10.61,
+      "dur": 12.5,
       "narration": "Jamnya tegak lagi. Miring. Tegak. Miring. Aku lari, baru selangkah, udah balik ke tempat semula. Teriak juga percuma. Baru mau bilang awas, yang keluar cuma a, a, a!",
       "text": "Jangan lepas",
       "scene": {
@@ -183,7 +183,7 @@
     {
       "id": "bidik",
       "kind": "normal",
-      "dur": 8.33,
+      "dur": 11.06,
       "narration": "Di panggung seberang ada tombol merah buat ngunci jam. Kejauhan. Terus kedengeran suara drum. Aku ngelirik es krimku. Oh... bisa lewat situ.",
       "text": "Pengunci darurat",
       "scene": {
@@ -200,7 +200,7 @@
     {
       "id": "coba",
       "kind": "normal",
-      "dur": 9.09,
+      "dur": 11.82,
       "narration": "Kulempar. Kena tuba. Ulang. Masuk saku. Ulang. Percobaan ke delapan ribu tujuh ratus empat puluh satu, kurang dikit! Eh, malah masuk mulut Pak Dirigen.",
       "text": "Percobaan ke-8741",
       "scene": {
@@ -217,7 +217,7 @@
     {
       "id": "kunci",
       "kind": "normal",
-      "dur": 9.09,
+      "dur": 12.18,
       "narration": "Kugeser siku. Lepas jempol... lempar! Ting! Tang! Plak! Tombol merah kepencet. Dua capit raksasa langsung nyekel jamnya. Ujung jarumnya pas banget ngangkat topi adikku.",
       "text": "Percobaan ke-8742",
       "scene": {
@@ -234,7 +234,7 @@
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 12.1,
+      "dur": 14.26,
       "narration": "Ibu meluk aku. Adikku ngeliatin sepatuku. Es krimnya mendarat di situ. Dia tepuk tangan lagi. \"Lagi, Kak!\" Dek, kamu baru nonton sekali. Aku udah delapan ribu tujuh ratus empat puluh dua kali.",
       "text": "Sekali lagi",
       "scene": {
