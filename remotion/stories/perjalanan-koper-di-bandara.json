@@ -1,0 +1,194 @@
+{
+  "bible": 1,
+  "look": "iso",
+  "question": "Bagaimana mesin bandara tahu kopermu harus ke pesawat mana?",
+  "titles": [
+    "Mesin sortir bandara menemukan kopermu cuma dengan menghitung jarak",
+    "Bagaimana kopermu sampai ke pesawat yang benar?",
+    "Sekali dibaca, lalu dihitung: perjalanan koper di bandara"
+  ],
+  "duration": 50,
+  "theme": "cream",
+  "stage": "slab",
+  "captions": true,
+  "music": {
+    "track": "bed-campfire"
+  },
+  "thumb": "Kopermu ditemukan dengan *menghitung jarak*",
+  "claims": [
+    {
+      "text": "Label bagasi memuat nomor plat (license plate number) sepuluh angka dalam bentuk kode batang: satu angka awal, tiga angka kode penerbit label (maskapai) dan enam angka nomor urut; mesin bagasi memindai kode batang itu untuk memilah koper.",
+      "beats": [
+        "label"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bag_tag",
+        "https://www.iata.org/contentassets/d22bcfe86aa54f22a2919b0e4224f68f/white-paper_-baggage-lpn-issuance.pdf",
+        "https://businessamlive.com/iatas-10-digit-code-gives-every-checked-bag-a-global-identity/"
+      ]
+    },
+    {
+      "text": "Pembaca label otomatis (automatic tag reader, ATR) di sabuk bagasi memakai beberapa pembaca yang mengepung sabuk, hingga cakupan 360 derajat, dan dibuat untuk membaca label yang rusak atau sebagian tertutup; nomor plat dicocokkan dengan pesan bagasi dari maskapai (baggage source message) yang menyebut penerbangannya.",
+      "beats": [
+        "baca"
+      ],
+      "sources": [
+        "https://www.passengerterminaltoday.com/news/expo/pte-world-day-1-cognex-unveils-baggage-tag-reading-system.html",
+        "https://www.sick.com/at/en/w/blog-seamless-travel-atr-lector65x",
+        "https://www.beumergroup.com/knowledge/article/baggage-tag-video-coding-system"
+      ]
+    },
+    {
+      "text": "Pada sortir nampan miring (tilt-tray sorter), saat barang terbaca di pembaca, sistem mencatat hitungan enkoder (pulsa dari putaran penggerak); pengendali menghitung angka hitungan untuk jalur tujuan lalu memiringkan nampan ketika hitungan berjalan mencapai angka itu, tanpa membaca labelnya lagi. Fotosel di sepanjang lintasan memeriksa posisi nampan.",
+      "beats": [
+        "hitung",
+        "miring"
+      ],
+      "sources": [
+        "https://patents.google.com/patent/US6206170",
+        "https://patents.google.com/patent/US5839566"
+      ]
+    },
+    {
+      "text": "Sortir nampan miring untuk bandara berjalan hingga sekitar 3 meter per detik.",
+      "beats": [
+        "miring"
+      ],
+      "sources": [
+        "https://www.beumergroup.com/app/uploads/2025/05/BG-Sorter-ET-for-airports.pdf"
+      ]
+    },
+    {
+      "text": "Koper yang labelnya gagal terbaca (no read) dibelokkan ke stasiun penyandian manual, tempat petugas memasukkan datanya dengan tangan sebelum koper dikembalikan ke sistem.",
+      "beats": [
+        "hasil"
+      ],
+      "sources": [
+        "https://www.beumergroup.com/knowledge/article/baggage-tag-video-coding-system",
+        "https://www.beumergroup.com/uploads/tx_bbbrochures/BEUMER_Group_Video_Coding_01.pdf"
+      ]
+    },
+    {
+      "text": "Rata-rata bagasi per hari yang ditangani baggage handling system Terminal 3 domestik Soekarno-Hatta sekitar 12.000 sampai 15.000 koli dari 350 pergerakan pesawat (AP II, Maret 2017).",
+      "beats": [
+        "hasil"
+      ],
+      "sources": [
+        "https://ekonomi.bisnis.com/read/20170310/98/635901/ap-ii-mulai-terapkan-transparansi-layanan-bagasi",
+        "https://industri.kontan.co.id/news/ap-ii-janji-transparan-melayani-bagasi-terminal-3"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Begitu labelnya terbaca sekali, mesin sortir bandara tidak membaca kopermu lagi: ia menghitung putaran penggerak sabuk, dan saat hitungannya pas di jalur pesawatmu, nampan di bawah koper miring. Label yang gagal terbaca dibelokkan ke petugas. Kamu pernah lihat kopermu lewat di balik tirai karet konter check-in?",
+    "hashtags": [
+      "#bandara",
+      "#carakerja",
+      "#bagasi",
+      "#teknik",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "konter check-in dengan timbangan, koper penumpang (satu warna terang, koper lain abu-abu) dan label bergaris",
+    "terowongan pemindai di atas sabuk: kamera di atas, samping dan bawah, label terbaca",
+    "sortir nampan miring di ruang bagasi: nampan berjalan, roda penggerak dengan hitungan, nampan miring ke jalur pesawat, troli bagasi"
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6,
+      "narration": "Mesin sortir bandara ini menemukan kopermu tanpa melihatnya lagi. Ia cuma menghitung jarak.",
+      "text": "Cuma menghitung jarak",
+      "headline": "Cuma menghitung jarak",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "label",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Di konter, kopermu dapat label bergaris berisi sepuluh angka: nomor plat kopermu. Di dalamnya ada kode maskapai dan nomor urut kopermu.",
+      "text": "10 angka: plat kopermu",
+      "headline": "10 angka: plat kopermu",
+      "kicker": "LABEL BAGASI",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "baca",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Di balik dinding, label itu lewat terowongan pemindai. Kameranya mengintip dari banyak sisi, jadi label yang terselip pun terbaca. Sistem langsung tahu kopermu ke pesawat mana.",
+      "text": "Dibaca dari banyak sisi",
+      "headline": "Dibaca dari banyak sisi",
+      "kicker": "TEROWONGAN PEMINDAI",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hitung",
+      "kind": "normal",
+      "dur": 10,
+      "narration": "Setelah itu, di jalur sortir, labelnya nggak dibaca lagi. Kopermu naik ke nampan, dan mesin menghitung putaran rodanya. Tiap putaran, posisi kopermu ikut maju di ingatannya.",
+      "text": "Posisi dari hitungan",
+      "headline": "Posisi dari hitungan",
+      "kicker": "TANPA DIBACA LAGI",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "miring",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Nampannya melaju sampai tiga meter per detik. Saat hitungannya pas di jalur pesawatmu, nampan itu miring, dan kopermu meluncur turun.",
+      "text": "3 m/detik, lalu miring",
+      "headline": "3 m/detik, lalu miring",
+      "kicker": "NAMPAN MIRING",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 8.3,
+      "narration": "Label yang gagal terbaca dibelokkan ke petugas. Sisanya jalan sendiri: dua belas sampai lima belas ribu koper sehari di Terminal 3 Soekarno-Hatta, semuanya ditemukan dengan cara yang sama...",
+      "text": "12–15 ribu koper sehari",
+      "headline": "12–15 ribu koper sehari",
+      "kicker": "TERMINAL 3 SOETTA",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ]
+}
