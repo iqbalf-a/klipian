@@ -6,6 +6,7 @@ import math
 import struct
 import subprocess
 import sys
+import shutil
 import tempfile
 import unittest
 import wave
@@ -156,9 +157,20 @@ class SkillSync(unittest.TestCase):
 
     def test_every_example_passes_todays_checks(self):
         # B168: the zips teach by their examples, so each one passes the checker the import runs (an old one-place example taught B75 and B106 g wrong)
-        for look, slugs in motion_pack.EXAMPLES.items():
-            for slug in slugs:
-                self.assertEqual(pack_check.check(REPO / "remotion" / "videos" / slug), [], f"{look}: {slug}")
+        beside = Path(tempfile.mkdtemp())                                                              # tokens.ts and sfx-names.md beside it, as in a zip: those checks run too
+        (beside / "tokens.ts").write_bytes((REPO / "remotion" / "src" / "tokens.ts").read_bytes())
+        (beside / "sfx-names.md").write_text(motion_pack._sfx_names(), encoding="utf-8")
+        here, pack_check.HERE = pack_check.HERE, beside
+        try:
+            flat = Path(tempfile.mkdtemp()) / "benih-padi"                                             # B177: a ricks folder drawn without the kit is refused
+            shutil.copytree(REPO / "remotion" / "videos" / motion_pack.EXAMPLES["ricks"][0], flat)
+            (flat / "index.tsx").write_text((flat / "index.tsx").read_text(encoding="utf-8").replace("ricks3/Scene", "own/Scene"), encoding="utf-8")
+            self.assertTrue([f for f in pack_check.check(flat) if "B177" in f])
+            for look, slugs in motion_pack.EXAMPLES.items():
+                for slug in slugs:
+                    self.assertEqual(pack_check.check(REPO / "remotion" / "videos" / slug), [], f"{look}: {slug}")
+        finally:
+            pack_check.HERE = here
         main_iso = REPO / "remotion" / "videos" / motion_pack.EXAMPLES["iso"][0]                  # B172: the main iso model shows the textured look of DESIGN-iso 10
         self.assertTrue(any("ISO_VIVID" in f.read_text(encoding="utf-8") for f in main_iso.glob("*.tsx")), main_iso.name)
 
@@ -170,6 +182,12 @@ class SkillSync(unittest.TestCase):
             self.assertLess(Path(z.filename).stat().st_size, 50 << 20, name)
             self.assertLess(max(i.file_size for i in infos), 25 << 20, name)
         self.assertFalse([n for n in self.gpt_instant_zip.namelist() if "/pack/src/" in n])     # the code is once, in references/engine/src/
+        for z, texts, root in ((self.instant_zip, self.instant, "klipian-create-instant"), (self.gpt_instant_zip, self.gpt_instant, "skills/klipian-create-instant")):   # B175
+            self.assertFalse([n for n in z.namelist() if n.endswith("recent-used.md")], "the instant zips carry no recent-video list")
+            self.assertIn("No recent-video rules here (B175)", texts[f"{root}/SKILL.md"])
+            self.assertIn("NEVER draw the video yourself", texts[f"{root}/SKILL.md"])                 # B176: only the engine's render is handed back
+            self.assertIn("comment=Made with Remotion", texts[f"{root}/SKILL.md"])                   # B177: the proof a self-made ffmpeg mp4 cannot pass by chance
+        self.assertIn("klipian-create/references/2d/pack/recent-used.md", self.claude_zip.namelist())    # the zips that go back through the import keep it
         for z in (self.claude_zip, self.gpt_instant_zip):                                         # check.py reads tokens.ts beside itself
             self.assertTrue(all(any(n == f"{p}/tokens.ts" for n in z.namelist()) for p in {n.rsplit("/", 1)[0] for n in z.namelist() if n.endswith("/pack/check.py")}))
 

@@ -641,6 +641,10 @@ def ricks3_lines(folder: Path, total: float | None = None) -> list[str]:
     return ricks3_camera(r, total) + ([] if folder.name in RICKS3_CAMERA_V1 else ricks3_narrative(r, total)) + ricks3_walks(r) + ([] if folder.name in RICKS3_SOLIDS_V1 else ricks3_solids(r)) + ([] if folder.name in RICKS3_SFX_V1 else ricks3_sfx_times(folder)) + ricks3_foreground(folder) + ([] if folder.name in RICKS3_UNDERFOOT_V1 else ricks3_underfoot(folder)) + ([] if folder.name in RICKS3_ROLE_V1 else ricks3_roles(folder) + ricks3_women(folder)) + ricks3_time(folder) +([] if folder.name in RICKS3_LOOK_V1 + RICKS3_LOOK_TOON else ricks3_look(folder))
 
 
+RICKS_V1 = ("anak-begadang-yang-jajan-tiap", "anak-kos-yang-menyimpan-nasi-d", "kantor-berhantu", "kucing-punya-refleks-memutar-b", "penjual-es-puter-yang-menabur",
+            "petugas-spbu-yang-meminta-pela", "teknisi-tv-keliling-yang-memot", "tentara-bersenjata-mesin-yang")   # made before the ricks3 kit (B88): left as they are
+
+
 def is_ricks3(folder: Path) -> bool:
     return any("ricks3/" in f.read_text(encoding="utf-8") for f in folder.iterdir() if f.suffix in (".ts", ".tsx"))
 
@@ -663,7 +667,7 @@ def check(folder: Path) -> list[str]:
         if hits:
             out.append(f"FAIL {f}: literal colour(s) {', '.join(hits[:6])}{' ...' if len(hits) > 6 else ''}: use the tokens of tokens.ts only, imported from the design API")
     toks = set(re.findall(r"^export const ([A-Z][A-Z0-9_]+) =", (HERE / "tokens.ts").read_text(encoding="utf-8"), re.M)) if (HERE / "tokens.ts").exists() else set()
-    have = {n.strip().removeprefix("type ") for blk in re.findall(r"import\s*(?:type\s*)?\{([^}]*)\}", idx) for n in blk.split(",")}
+    have = {n.strip().removeprefix("type ").split(" as ")[-1].strip() for blk in re.findall(r"import\s*(?:type\s*)?\{([^}]*)\}", idx) for n in blk.split(",")}   # `ISO_VIVID as ISO` names ISO
     have |= set(re.findall(r"\b(?:const|let|var|function)\s+([A-Z][A-Z0-9_]+)\b", idx))
     miss = sorted(t for t in toks if re.search(rf"\b{t}\b", idx) and t not in have)
     if miss:
@@ -688,6 +692,8 @@ def check(folder: Path) -> list[str]:
         out.append("FAIL story.json: the first beat must be kind \"hook\"")
     if len(beats) > 1 and beats[1].get("kind") == "sting" and not _sting_ok(beats[1]):   # the sting is optional (B91); its words are the video's own (audit-005 #15)
         out.append("FAIL story.json: a sting beat has the sting words as its text (1 to 4 words) and its narration says the same words (B16 must 1; the sting itself is optional, B91)")
+    if look == "ricks" and "ricks3/Scene" not in idx and folder.name not in RICKS_V1:   # B177: the ricks look is the ricks3 kit, never a drawing style of one's own
+        out.append("FAIL index.tsx (B177): look ricks is drawn with the ricks3 kit: `RicksScene` from \"../../src/ricks3/Scene.tsx\", the cast in cast.ts, the set in world.tsx, as the first example; copy that folder and change it to the topic, never draw your own people or set")
     if look == "ricks":
         out += ricks3_lines(folder) if is_ricks3(folder) else ricks_camera(idx) + ricks_walks(idx)
     if not beats or beats[-1].get("kind") != "outro":
@@ -697,7 +703,9 @@ def check(folder: Path) -> list[str]:
             out.append(f"FAIL story.json beat {b.get('id')}: a kicker needs a headline too (or leave both out)")
     valid = section((HERE / "sfx-names.md").read_text(encoding="utf-8"), "All names") if (HERE / "sfx-names.md").exists() else set()
     rec = (HERE / "recent-used.md").read_text(encoding="utf-8") if (HERE / "recent-used.md").exists() else ""
-    used_sfx = set(re.findall(r"\badd\([^,\n]+,\s*\"([a-z0-9-]+)\"", src.get("sfx.ts", "")))
+    sfx_src = src.get("sfx.ts", "")
+    calls = [_split_top(sfx_src[m.end():_balanced(sfx_src, m.end() - 1, "(", ")") - 1]) for m in re.finditer(r"\badd\(", sfx_src)]   # the 2nd argument: add(P.wordAt("hook", "dapurmu"), "claves") names claves
+    used_sfx = {mm.group(1) for a in calls if len(a) > 1 and (mm := re.fullmatch(r'\s*"([a-z0-9-]+)"\s*', a[1]))}
     if valid and used_sfx - valid:
         out.append(f"FAIL sfx.ts: unknown sound name(s) {', '.join(sorted(used_sfx - valid))}: only the names of sfx-names.md exist")
     reused = sorted(n for n in used_sfx & section(rec, "Sound names") if not n.startswith("jingle-"))
