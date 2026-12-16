@@ -1,0 +1,200 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Petani Kentang yang Memotong-motong Bibitnya Sebelum Ditanam",
+  "titles": [
+    "Petani Kentang yang Memotong-motong Bibitnya Sebelum Ditanam",
+    "Dua Puluh Kentang, Kok Bisa Tumbuh Tujuh Puluh Enam Rumpun?",
+    "Pak Samin Dikira Mau Bikin Perkedel di Kebun"
+  ],
+  "duration": 60,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.2,
+      "narration": "Pak Samin memotong kentang bibitnya jadi empat.",
+      "text": "Kentang bibit dipotong empat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kentang bibit dipotong empat",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Samin dan Bang Yudi berebut kontrak bibit. Rumpun terbanyak menang.",
+      "text": "Siapa paling banyak?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Siapa paling banyak?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Yudi ngakak. \"Mau nanam apa bikin perkedel, Pak?\" Samin diam, memutar kentang berikutnya sebelum memotong.",
+      "text": "Mau bikin perkedel?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mau bikin perkedel?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "baris",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Masing-masing dapat dua puluh kentang besar. Yudi menanamnya utuh, satu baris. Potongan Samin memenuhi empat baris.",
+      "text": "Satu lawan empat baris",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu lawan empat baris",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tunas",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Dua minggu kemudian, masing-masing punya satu baris hijau. \"Tuh, sama aja, Pak!\" Besoknya, baris kedua Samin menghijau.",
+      "text": "Baru satu baris hijau",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Baru beberapa pucuk",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hitung",
+      "kind": "normal",
+      "dur": 12.3,
+      "narration": "Yudi jongkok. Pucuk-pucuk kecil muncul di baris ketiga. Dia menoleh. Baris keempat juga! Hari penghitungan, Yudi dapat dua puluh rumpun. Samin? Tujuh puluh enam!",
+      "text": "Tujuh puluh enam rumpun",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tujuh puluh enam rumpun",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 11,
+      "narration": "Rahasianya ada di mata kentang. Samin memutar tiap kentang supaya setiap potongan seukuran telur punya setidaknya satu mata, tempat tumbuhnya tunas baru.",
+      "text": "Mata kentang jadi tunas",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mata kentang jadi tunas",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "perkedel",
+      "kind": "normal",
+      "dur": 6.3,
+      "narration": "Kontrak jatuh ke Samin. Yudi datang bawa pisau dan sekeranjang kentang. \"Pak, ajarin bikin perkedel.\"",
+      "text": "Ajarin bikin perkedel",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ajarin bikin perkedel",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Umbi bibit kentang yang cukup besar bisa dibagi menjadi beberapa potongan seukuran telur. Setiap potongan perlu sedikitnya satu mata yang dapat menumbuhkan tunas baru.",
+      "beats": [
+        "hook",
+        "baris",
+        "tunas",
+        "rahasia"
+      ],
+      "sources": [
+        "https://extension.umn.edu/vegetables/growing-potatoes",
+        "https://ask.ifas.ufl.edu/publication/hs183"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Pak Samin memutar tiap kentang sebelum memotongnya. Bang Yudi malah mengira dia mau bikin perkedel. Cerita dan angka lombanya fiktif. Umbi bibit besar bisa dibagi menjadi beberapa potongan. Tiap potongan perlu cukup cadangan makanan dan setidaknya satu mata tunas.",
+    "hashtags": [
+      "#kentang",
+      "#petanikentang",
+      "#berkebun",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Bibit kok *dipotong*?",
+  "needs": [],
+  "captions": true,
+  "music": {
+    "track": "bed-picnic"
+  }
+}
