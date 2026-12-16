@@ -9,12 +9,13 @@ Every zip carries remotion/DESIGN.md whole, read from the repo when it is built,
 --instant (Claude, ChatGPT; ian 2026-12-08): the same skill that ends in the MP4 itself, outside the repo and without klipian: it adds
 `references/engine/`, the Remotion project needed to render (src, render.mjs, the sound generators, fonts), and scripts/instant.mjs renders with the voice.
 Gemini has no instant zip: it cannot run Node or Chrome, so it cannot render."""
+import json
 import re
 import sys
 import zipfile
 from pathlib import Path
 
-from . import create_contract, motion_brief, motion_pack, outgoing
+from . import create_contract, motion_brief, motion_pack, outgoing, paths
 
 ROOT = "klipian-create"
 INSTANT_ROOT = "klipian-create-instant"
@@ -55,7 +56,7 @@ ZIP_PLACE = """
 ## Where things are (this skill)
 
 1. Read `references/<look>/brief.md` and follow it exactly. It is the klipian brief: where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the length is the seconds above, the notes are the text after the topic.
-2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the code the look imports under `src/`, the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`. Read ONLY the look chosen.
+2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the code the look imports under `src/`, the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`. Read ONLY the look chosen. When the example has an MP4 beside its folder (`examples/<look>/<slug>.mp4`, in the ChatGPT zips), that is the approved video of that example (B178): before you build, take at least 6 frames of the first one (ffmpeg, `npx remotion ffmpeg` once the engine is installed, or Python `cv2` or `imageio`) and look at them, then make yours look like it: the same kit, characters, camera, text and density, only the topic changes.
 3. There is no `klipian-motion-pack.zip` to ask for: the pack is already the folder `references/<look>/pack/`, open it with your file tools. Where the brief says `remotion/X`, read it as `X` in that folder.
 4. Stage 2: the person attaches the wav. Time the story to it with the kit: `python references/<look>/pack/kit/timewav.py <story.json> <the wav> <out-folder>` writes `<out-folder>/story.voiced.json` (save it as the video's `story.json` and `remotion/stories/<slug>.json`) and `<out-folder>/words.json`. There is no other kit to ask the person for.
 5. Before you zip, RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK. You cannot run `npm` or a render: list each skipped check under "Not checked". A check you cannot run is NEVER a reason to stop in stage 2.
@@ -82,7 +83,7 @@ This skill makes the finished MP4 itself: no klipian app, no import. The person 
 2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `design-api.md` and the kit `kit/`; its code is NOT in the pack but once in `references/engine/src/`, the same files for every look: where HOW-TO.md or the brief says `src/X` or `remotion/src/X`, read `references/engine/src/X`. Read ONLY the look chosen. Where the brief says another `remotion/X`, read it as `X` in the pack folder.
    **No recent-video rules here (B175).** You work outside the klipian repository and cannot see its videos, so every rule about the 10 most recent videos does NOT apply: B42 (no backdrop, set, hero or prop of the recent videos), B48 and B60 (no sound name or music bed of the recent videos), B70 (faces and clothes unlike the recent videos), and every line of the brief, the contract, HOW-TO.md or DESIGN.md that says "recent videos" or "the last 10 videos". Still draw this video's people, props, set and sounds fresh from its topic (B89), and never copy a set, hero, person or prop of the examples.
 3. Stage 2: the person attaches the wav. Time the story to it with the kit: `python references/<look>/pack/kit/timewav.py <story.json> <the wav> <out-folder>` writes `<out-folder>/story.voiced.json` (save it as the video's `story.json`) and `<out-folder>/words.json`.
-4. Build the video folder `<slug>/` as HOW-TO.md says, starting from a copy of the look's FIRST example (`references/<look>/pack/examples/<look>/<first folder>/`, the main model): keep its files, its imports from the kit (`../../src/...`) and its structure, and change the story, people, set, props and sounds to the topic (B177). The look IS the kit: never draw people, sets or props as your own SVG, PNG, CSS or canvas, and never invent another drawing style. Then RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK.
+4. Build the video folder `<slug>/` as HOW-TO.md says, starting from a copy of the look's FIRST example (`references/<look>/pack/examples/<look>/<first folder>/`, the main model): keep its files, its imports from the kit (`../../src/...`) and its structure, and change the story, people, set, props and sounds to the topic (B177). When the example has an MP4 beside its folder (`examples/<look>/<slug>.mp4`, in the ChatGPT zips), that is the approved video of that example (B178): before you build, take at least 6 frames of the first one (ffmpeg, `npx remotion ffmpeg` once the engine is installed, or Python `cv2` or `imageio`) and look at them, then make yours look like it: the same kit, characters, camera, text and density, only the topic changes. The look IS the kit: never draw people, sets or props as your own SVG, PNG, CSS or canvas, and never invent another drawing style. Then RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK.
 5. **Render it, with the engine only (B176).** The MP4 is made by `node scripts/instant.mjs` and by nothing else: NEVER draw the video yourself (Python, PIL, matplotlib, moviepy, ffmpeg filters, your own HTML or canvas, any other tool). A video drawn another way is not this channel's look (its kit, colours, text, captions, sound mix, 1080 by 1920 at 30 fps), however close it looks, and handing it back is a failure. `references/engine/` is the Remotion project that renders (the same code as the repo). Copy it to a writable folder (e.g. `cp -r references/engine /tmp/engine`), then there:
    - `npm ci` (it needs the npm registry; Node 22.18 or newer, older Node: `export NODE_OPTIONS=--experimental-strip-types`).
    - `node scripts/instant.mjs <your-folder> <the wav>`: it copies the folder into `videos/<slug>/`, makes the sound effects, converts the voice, downloads Chrome headless once, renders and mixes the voice, the effects and the music: `out/<slug>.mp4`. It takes minutes: when a command has a time limit, run it in the background (`nohup node scripts/instant.mjs ... > render.log 2>&1 &`) and read `render.log` until it prints `MP4:`.
@@ -121,6 +122,21 @@ def engine_files() -> list[tuple[str, Path]]:
     return files
 
 
+def sample_videos() -> dict[str, Path]:
+    """slug -> the approved MP4 of each example (its newest Klipian render in this workspace), for the ChatGPT zips (B178); none outside ian's checkout"""
+    want, found = {s for v in motion_pack.EXAMPLES.values() for s in v}, {}
+    for pj in Path(paths.PROFILES_DIR).glob("*/motion/*/project.json"):
+        try:
+            d = json.loads(pj.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        r = d.get("render") or {}
+        f = pj.parents[2] / "out" / "motion" / str(r.get("file") or "")
+        if d.get("composition") in want and r.get("file") and f.is_file() and r.get("at", 0) >= found.get(d["composition"], (0, None))[0]:
+            found[d["composition"]] = (r.get("at", 0), f)
+    return {k: v[1] for k, v in found.items()}
+
+
 def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
     """Claude: klipian-create/SKILL.md. ChatGPT (Codex plugins) only accepts a plugin archive whose content is skills/<name>/SKILL.md. Both hold the complete pack.
     instant: the skill klipian-create-instant, which also holds references/engine/ and renders the MP4 itself."""
@@ -143,6 +159,11 @@ def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
                         z.writestr(f"{root}/references/{look}/pack/{n}", pk.read(n))
             finally:
                 tmp.unlink(missing_ok=True)
+        if chatgpt:                                                         # B178: a ChatGPT plugin takes up to 780 MB, so it carries each example's approved MP4
+            mp4 = sample_videos()
+            for look, slugs in motion_pack.EXAMPLES.items():
+                for slug in (s for s in slugs if s in mp4):
+                    z.write(mp4[slug], f"{root}/references/{look}/pack/examples/{look}/{slug}.mp4", compress_type=zipfile.ZIP_STORED)
     return out
 
 

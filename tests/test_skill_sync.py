@@ -179,8 +179,14 @@ class SkillSync(unittest.TestCase):
         for name, z in (("claude", self.claude_zip), ("chatgpt", self.chatgpt_zip), ("claude-instant", self.instant_zip), ("chatgpt-instant", self.gpt_instant_zip), ("gemini", self.gemini_zip)):
             infos = z.infolist()
             self.assertLessEqual(len(infos), 450, f"{name}: {len(infos)} files (the cap is 500: keep room for new looks)")
-            self.assertLess(Path(z.filename).stat().st_size, 50 << 20, name)
-            self.assertLess(max(i.file_size for i in infos), 25 << 20, name)
+            self.assertLess(Path(z.filename).stat().st_size, (780 if name.startswith("chatgpt") else 50) << 20, name)   # B178: a ChatGPT plugin takes 780 MB
+            self.assertLess(max([i.file_size for i in infos if not i.filename.endswith(".mp4")]), 25 << 20, name)
+        mp4 = motion_skill.sample_videos()                                                           # B178: each example's approved video, where this workspace has it
+        for z, root in ((self.chatgpt_zip, "skills/klipian-create"), (self.gpt_instant_zip, "skills/klipian-create-instant")):
+            got = {n.rsplit("/", 1)[1][:-4] for n in z.namelist() if n.endswith(".mp4")}
+            self.assertEqual(got, set(mp4), root)
+            self.assertIn("approved video of that example (B178)", z.read(f"{root}/SKILL.md").decode("utf-8"))
+        self.assertFalse([n for n in self.claude_zip.namelist() + self.instant_zip.namelist() if n.endswith(".mp4")])
         self.assertFalse([n for n in self.gpt_instant_zip.namelist() if "/pack/src/" in n])     # the code is once, in references/engine/src/
         for z, texts, root in ((self.instant_zip, self.instant, "klipian-create-instant"), (self.gpt_instant_zip, self.gpt_instant, "skills/klipian-create-instant")):   # B175
             self.assertFalse([n for n in z.namelist() if n.endswith("recent-used.md")], "the instant zips carry no recent-video list")
