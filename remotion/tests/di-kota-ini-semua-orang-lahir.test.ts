@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { dartoWardrobe } from "../videos/di-kota-ini-semua-orang-lahir/cast.ts";
 import { makePlan } from "../videos/di-kota-ini-semua-orang-lahir/plan.ts";
 import { validateStory } from "../src/schema.ts";
 
@@ -17,6 +18,14 @@ const v = validateStory(raw);
 yes(v.ok, `the story of videos/di-kota-ini-semua-orang-lahir is valid${v.ok ? "" : `: ${v.errors.join("; ")}`}`);
 if (!v.ok) { console.log(`di-kota-ini-semua-orang-lahir: ${n} checks ok (the story is not valid)`); process.exit(1); }
 const story = v.story;
+
+// Both costumes must explicitly carry the same identity, even with different palette indices.
+const { market, pajamas } = dartoWardrobe("yellow", "blue", "white", "navy");
+const { outfit: shirt, ...seller } = market;
+const { outfit: sleepwear, ...collector } = pajamas;
+yes(seller.skin === "#a86f4c" && !!seller.hair, "Darto keeps his original market skin and hair");
+assert.deepEqual(collector, seller);
+yes(shirt.torso.kind === "plain" && sleepwear.torso.kind === "stripes", "Darto changes into striped pajamas");
 
 // the timing: the sting right after the hook, the loop-back last, the plan's times are the beats'
 const P = makePlan(story);

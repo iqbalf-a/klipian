@@ -1,3 +1,4 @@
+import { dartoWardrobe } from "./cast.ts";
 import * as T from "three";
 import { person, face, walk, label, tree, PS } from "../../src/blocky/kit.ts";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -400,6 +401,8 @@ export function world() {
     sleeves: { color },
     legs: { color: navy, shoes: white },
   });
+  const { market, pajamas } = dartoWardrobe(yellow, blue, white, navy);
+  const customer = 8;
   const defs: Partial<CharacterDef>[] = [
     {
       skin: "#e8b48c",
@@ -421,14 +424,8 @@ export function world() {
       accessories: [{ kind: "kacamata", color: blue }],
     },
     { outfit: clothes(mint), accessories: [{ kind: "peci", color: navy }] },
-    { hair: { style: "cepak", color: "#512414" }, outfit: clothes(yellow) },
-    {
-      hair: { style: "cepak", color: "#512414" },
-      outfit: {
-        ...clothes(blue),
-        torso: { kind: "stripes", color: blue, color2: white, bands: 5 },
-      },
-    },
+    market,
+    pajamas,
     { outfit: clothes(red), hair: { style: "cepak", color: navy } },
     {
       accessories: [{ kind: "peci", color: navy }],
@@ -436,6 +433,12 @@ export function world() {
         ...clothes(navy),
         torso: { kind: "coat", color: navy, trim: yellow },
       },
+    },
+    // The barber's customer is a different resident, including at the festival.
+    {
+      skin: "#d9a07a",
+      hair: { style: "mangkok", color: "#221823" },
+      outfit: clothes(purple),
     },
   ];
   const cast = defs.map((def, i) => {
@@ -922,7 +925,7 @@ export function world() {
       const pos = t < 33.94 ? 0.83 : -5.3 + 6.13 * walkIn,
         cut = t >= 37.93;
       act(
-        5,
+        customer,
         pos,
         0.12,
         zero ? "shock" : "confused",
@@ -965,7 +968,7 @@ export function world() {
       }
       if (t < 31.92) cam(-0.4, 2.2, 11.8, 3, 1.68);
       else if (t < 33.94) cam(0.16, 2.24, 10.6, -3.2, 2.5);
-      else if (t < 38.2) follow(5, 4.3, 1.6, 10.4, 2.3, 0.47);
+      else if (t < 38.2) follow(customer, 4.3, 1.6, 10.4, 2.3, 0.47);
       else
         cam(
           disaster ? -0.73 + 1.43 * u(78.5, 79.88) : 0,
@@ -1188,14 +1191,18 @@ export function world() {
         18 * pull,
         12 * pull,
       );
-      const audience = [3, 6, 1, 0, 2, 5];
+      const audience = [3, 6, 1, 0, 2, customer];
       for (let i = 0; i < audience.length; i++) {
         const n = audience[i],
           j = i % 2 ? 1 : -1,
           row = Math.floor(i / 2),
           arrive = p(63.68 + 0.24 * row, 67.2 + 0.24 * row),
           freeze =
-            t > 75.2 + i * 0.44 && n !== 0 && n !== 1 && n !== 6 && n !== 5;
+            t > 75.2 + i * 0.44 &&
+            n !== 0 &&
+            n !== 1 &&
+            n !== 6 &&
+            n !== customer;
         const x = j * (2.36 + row * 0.67 + 0.84 * (1 - arrive) + 0.55 * panic),
           z = 1.56 + 1.95 * row + 3.2 * (1 - arrive) + 0.57 * panic;
         act(
@@ -1317,7 +1324,7 @@ export function world() {
         -1 + 5 * descend,
         1.26,
       );
-      const saved = [3, 6, 2, 5, 1];
+      const saved = [3, 6, 2, customer, 1];
       saved.forEach((n, i) => {
         const x = [-2.84, 2.91, 2.36, -2.69, 0.8][i],
           z = [-1.41, -1.35, 2.84, 2.84, 0.86][i],

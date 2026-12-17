@@ -84,6 +84,8 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
 
 21. **Stage each scene as a short film.** Follow DESIGN.md section 14b. Establish the location, leave room for movement, then show the action and reaction. Use the crowd in Hujan and the moving camera in Jejak Kaki as references. When the narration moves indoors, cut to a furnished interior. For a return to bed, show the character lying down and waking up in a bedroom. Check the transition and the physical contact in motion.
 
+22. **Character continuity.** Follow DESIGN.md section 14a. In Tiga Nyawa, Bang Darto sells durian in yellow, wakes up in striped pajamas and collects payment in those pajamas. Keep his skin, face, hair and build the same. Give the barber’s customer a distinct appearance. Verify the sequence with the sound off.
+
 ## Not decided yet
 
 - One-shot stories or a series (Studio asked; not answered yet).
