@@ -1,0 +1,274 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Semua Orang Lahir dengan Tiga Nyawa",
+  "titles": [
+    "Di Kota Ini, Semua Orang Lahir dengan Tiga Nyawa",
+    "Semua Bayi Punya Tiga Nyawa, Aku Malah Minus Satu",
+    "Satu Kota Jadi Batu, Cuma Aku yang Nyawanya Minus"
+  ],
+  "duration": 141.38,
+  "thumb": "Nyawaku *minus satu*",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 7.66,
+      "narration": "Di kota ini, semua orang lahir dengan tiga nyawa. Aku satu-satunya yang lahir dengan angka minus satu.",
+      "text": "Tiga nyawa",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga nyawa"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lahir",
+      "kind": "normal",
+      "dur": 10.66,
+      "narration": "Dokter sampai ngelap dahiku pakai tisu. Dikiranya tanda minusnya kotoran. Pas nggak ilang, Bapak nanya, \"Ini anak apa cicilan?\"",
+      "text": "Minus satu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Minus satu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "warung",
+      "kind": "normal",
+      "dur": 11.68,
+      "narration": "Kalau kehilangan satu nyawa, kamu muncul lagi di kasurmu. Bang Darto pernah ketiban durian pas jualan. Lima menit kemudian dia balik, pakai piyama, nagih duit duriannya.",
+      "text": "Satu nyawa melayang",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu nyawa melayang"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "batas",
+      "kind": "normal",
+      "dur": 10.5,
+      "narration": "Kalau angkamu sampai nol, badanmu jadi patung batu. Makanya orang yang tinggal satu nyawa ke mana-mana pakai helm. Termasuk pas potong rambut.",
+      "text": "Nyawa terakhir",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Nyawa terakhir"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mesin",
+      "kind": "normal",
+      "dur": 8.8,
+      "narration": "Biar aman, warga nitip nyawa cadangan di Bank Nyawa. Tinggal tempelin dahi ke mesin. Satu hati merah kesedot masuk lewat pipa kaca.",
+      "text": "Bank Nyawa",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bank Nyawa"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "petunjuk",
+      "kind": "normal",
+      "dur": 14.38,
+      "narration": "Aku pernah nyoba. Mesinnya malah nyemburin semua isi tabung ke mukaku. Untung itu mesin latihan. Isinya cuma permen. Sejak itu, tiap mesinnya diisi ulang, adikku nyodorin kresek. \"Sekali lagi, Kak!\"",
+      "text": "Kok keluar",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok keluar"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "festival",
+      "kind": "normal",
+      "dur": 10.34,
+      "narration": "Pas ulang tahun kota, Pak Lurah mau pamer mesin baru. Katanya bisa narik setoran satu kota sekaligus. Dia lupa mindahin setelannya dari sedot semua ke sedot satu.",
+      "text": "Sedot semua",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sedot semua"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "batu",
+      "kind": "normal",
+      "dur": 10.9,
+      "narration": "Dalam sekejap, ribuan hati merah melesat ke bank. Tukang cukur membatu. Pelanggannya juga. Adikku masih sempat nyodorin kresek... terus tangannya jadi batu.",
+      "text": "Satu kota membatu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu kota membatu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "alarm",
+      "kind": "normal",
+      "dur": 10.38,
+      "narration": "Di dahiku muncul tulisan \"Saldo nggak cukup\". Aku masih bisa gerak! Alarm bank bunyi. Sepuluh detik lagi, semua setoran dikirim ke bank pusat.",
+      "text": "Sepuluh detik",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sepuluh detik"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lari",
+      "kind": "normal",
+      "dur": 8.0,
+      "narration": "Aku lari ke ruang mesin. Lima detik. Pintu besinya udah nutup. Tiga detik. Eh, di samping pintu ada loket buat yang naik motor!",
+      "text": "Tiga detik",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga detik"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 12.0,
+      "narration": "Kutempelin dahi. Satu detik... Pipa kacanya bergetar. Semua hati merah berbalik arah, meluncur lewat pipa di bawah jalan, terus muncrat dari loket motor!",
+      "text": "Arus berbalik",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Arus berbalik"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pulang",
+      "kind": "normal",
+      "dur": 11.46,
+      "narration": "Langit merah sampai ke ujung kota. Tiap hati terbang pulang ke pemiliknya. Jari adikku gerak lagi. Aku langsung meluk dia. Dia malah meriksa isi kresek.",
+      "text": "Tiga lagi",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga lagi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 13.92,
+      "narration": "Kosong. Dia melotot. \"Kak, permennya mana?\" Sekarang aku punya utang seribu permen sama adikku. Bayarnya sepuluh biji sehari. Ternyata Bapak bener. Dari lahir aku udah punya cicilan.",
+      "text": "Permennya mana",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Permennya mana"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Semua bayi di kota ini punya angka tiga di dahi. Punyaku minus satu. Waktu satu kota berubah jadi batu, aku cuma punya sepuluh detik dan satu petunjuk dari mesin permen.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "Bayi dengan tiga hati merah dan angka tiga di dahi, kecuali aku dengan tanda minus satu biru",
+    "Dokter, tisu dan Bapak di ruang bersalin",
+    "Bang Darto, durian, ranjang dan piyama",
+    "Pelanggan berhelm di kursi cukur",
+    "Gedung bank berbentuk brankas dengan pipa kaca dan loket motor di samping pintu sejak awal",
+    "Mesin latihan transparan berisi permen berbentuk hati dengan tanda panah yang berbalik saat minus menyentuh pemindai",
+    "Adik membawa kresek bergambar stroberi",
+    "Pak Lurah, dua posisi tuas dan panggung ulang tahun",
+    "Patung batu warga di tengah kegiatan",
+    "Pintu baja dan hitungan mundur pengiriman",
+    "Jalan terlihat dari bawah saat ribuan hati mengalir balik",
+    "Hujan hati menuju dahi pemilik masing-masing, retakan batu dan pelukan",
+    "Kresek kosong, lalu potongan ke ruang bersalin"
+  ],
+  "music": {
+    "track": "none"
+  }
+}

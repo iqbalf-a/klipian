@@ -7,13 +7,13 @@
     "Semua Bayi Punya Tiga Nyawa, Aku Malah Minus Satu",
     "Satu Kota Jadi Batu, Cuma Aku yang Nyawanya Minus"
   ],
-  "duration": 120,
+  "duration": 141.38,
   "thumb": "Nyawaku *minus satu*",
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 6.63,
+      "dur": 7.66,
       "narration": "Di kota ini, semua orang lahir dengan tiga nyawa. Aku satu-satunya yang lahir dengan angka minus satu.",
       "text": "Tiga nyawa",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "lahir",
       "kind": "normal",
-      "dur": 7.41,
+      "dur": 10.66,
       "narration": "Dokter sampai ngelap dahiku pakai tisu. Dikiranya tanda minusnya kotoran. Pas nggak ilang, Bapak nanya, \"Ini anak apa cicilan?\"",
       "text": "Minus satu",
       "scene": {
@@ -47,7 +47,7 @@
     {
       "id": "warung",
       "kind": "normal",
-      "dur": 10.14,
+      "dur": 11.68,
       "narration": "Kalau kehilangan satu nyawa, kamu muncul lagi di kasurmu. Bang Darto pernah ketiban durian pas jualan. Lima menit kemudian dia balik, pakai piyama, nagih duit duriannya.",
       "text": "Satu nyawa melayang",
       "scene": {
@@ -64,7 +64,7 @@
     {
       "id": "batas",
       "kind": "normal",
-      "dur": 8.58,
+      "dur": 10.5,
       "narration": "Kalau angkamu sampai nol, badanmu jadi patung batu. Makanya orang yang tinggal satu nyawa ke mana-mana pakai helm. Termasuk pas potong rambut.",
       "text": "Nyawa terakhir",
       "scene": {
@@ -81,7 +81,7 @@
     {
       "id": "mesin",
       "kind": "normal",
-      "dur": 8.58,
+      "dur": 8.8,
       "narration": "Biar aman, warga nitip nyawa cadangan di Bank Nyawa. Tinggal tempelin dahi ke mesin. Satu hati merah kesedot masuk lewat pipa kaca.",
       "text": "Bank Nyawa",
       "scene": {
@@ -98,7 +98,7 @@
     {
       "id": "petunjuk",
       "kind": "normal",
-      "dur": 11.7,
+      "dur": 14.38,
       "narration": "Aku pernah nyoba. Mesinnya malah nyemburin semua isi tabung ke mukaku. Untung itu mesin latihan. Isinya cuma permen. Sejak itu, tiap mesinnya diisi ulang, adikku nyodorin kresek. \"Sekali lagi, Kak!\"",
       "text": "Kok keluar",
       "scene": {
@@ -115,7 +115,7 @@
     {
       "id": "festival",
       "kind": "normal",
-      "dur": 10.53,
+      "dur": 10.34,
       "narration": "Pas ulang tahun kota, Pak Lurah mau pamer mesin baru. Katanya bisa narik setoran satu kota sekaligus. Dia lupa mindahin setelannya dari sedot semua ke sedot satu.",
       "text": "Sedot semua",
       "scene": {
@@ -132,7 +132,7 @@
     {
       "id": "batu",
       "kind": "normal",
-      "dur": 8.58,
+      "dur": 10.9,
       "narration": "Dalam sekejap, ribuan hati merah melesat ke bank. Tukang cukur membatu. Pelanggannya juga. Adikku masih sempat nyodorin kresek... terus tangannya jadi batu.",
       "text": "Satu kota membatu",
       "scene": {
@@ -149,7 +149,7 @@
     {
       "id": "alarm",
       "kind": "normal",
-      "dur": 8.97,
+      "dur": 10.38,
       "narration": "Di dahiku muncul tulisan \"Saldo nggak cukup\". Aku masih bisa gerak! Alarm bank bunyi. Sepuluh detik lagi, semua setoran dikirim ke bank pusat.",
       "text": "Sepuluh detik",
       "scene": {
@@ -166,7 +166,7 @@
     {
       "id": "lari",
       "kind": "normal",
-      "dur": 8.97,
+      "dur": 8.0,
       "narration": "Aku lari ke ruang mesin. Lima detik. Pintu besinya udah nutup. Tiga detik. Eh, di samping pintu ada loket buat yang naik motor!",
       "text": "Tiga detik",
       "scene": {
@@ -183,7 +183,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 8.97,
+      "dur": 12.0,
       "narration": "Kutempelin dahi. Satu detik... Pipa kacanya bergetar. Semua hati merah berbalik arah, meluncur lewat pipa di bawah jalan, terus muncrat dari loket motor!",
       "text": "Arus berbalik",
       "scene": {
@@ -200,7 +200,7 @@
     {
       "id": "pulang",
       "kind": "normal",
-      "dur": 9.75,
+      "dur": 11.46,
       "narration": "Langit merah sampai ke ujung kota. Tiap hati terbang pulang ke pemiliknya. Jari adikku gerak lagi. Aku langsung meluk dia. Dia malah meriksa isi kresek.",
       "text": "Tiga lagi",
       "scene": {
@@ -217,7 +217,7 @@
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 10.49,
+      "dur": 13.92,
       "narration": "Kosong. Dia melotot. \"Kak, permennya mana?\" Sekarang aku punya utang seribu permen sama adikku. Bayarnya sepuluh biji sehari. Ternyata Bapak bener. Dari lahir aku udah punya cicilan.",
       "text": "Permennya mana",
       "scene": {
