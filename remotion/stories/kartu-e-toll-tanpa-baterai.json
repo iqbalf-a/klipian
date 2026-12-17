@@ -1,0 +1,185 @@
+{
+  "bible": 1,
+  "look": "iso",
+  "question": "Kartu e-toll nggak punya baterai, lalu chipnya dapat listrik dari mana?",
+  "titles": [
+    "Kartu tolmu nggak punya baterai, listriknya dikirim gerbang tol",
+    "Dari mana kartu e-toll dapat listrik?",
+    "Kartu tanpa baterai yang cuma hidup saat ditempel di gerbang tol"
+  ],
+  "duration": 49.3,
+  "theme": "cream",
+  "stage": "island",
+  "captions": true,
+  "music": {
+    "track": "bed-boot"
+  },
+  "thumb": "Kartu tolmu *tanpa baterai*",
+  "claims": [
+    {
+      "text": "Kartu nirkontak (contactless smart card), seperti kartu e-toll, tidak punya baterai: induktor (lilitan antena) di dalam kartu menangkap sebagian medan elektromagnetik dari pembaca, menyearahkannya, dan memakainya untuk menghidupkan chip.",
+      "beats": [
+        "hook",
+        "isi",
+        "nyala"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Contactless_smart_card",
+        "https://en.wikipedia.org/wiki/Near-field_communication",
+        "https://www.metrotvnews.com/play/KZmC4xVD-apa-itu-nfc-simak-cara-kerja-dan-fungsinya-melek-teknologi"
+      ]
+    },
+    {
+      "text": "Uang elektronik bisa disimpan di media chip atau server; pada kartu berbasis chip, nilai uang (saldo) tersimpan di chip kartu itu sendiri.",
+      "beats": [
+        "mati",
+        "hasil"
+      ],
+      "sources": [
+        "https://www.bi.go.id/id/edukasi/Pages/Apa-itu-Uang-Elektronik.aspx"
+      ]
+    },
+    {
+      "text": "NFC bekerja di frekuensi 13,56 MHz (medan bolak-balik 13,56 juta kali per detik) lewat induksi antara dua antena lilitan yang berdekatan; pembaca membangkitkan medan RF yang memberi tenaga ke target pasif.",
+      "beats": [
+        "medan",
+        "nyala"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Near-field_communication"
+      ]
+    },
+    {
+      "text": "Jarak kerja kartu nirkontak dan NFC umumnya sekitar 10 cm atau kurang (jarak pendek diperlukan untuk memberi daya).",
+      "beats": [
+        "nyala"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Near-field_communication",
+        "https://en.wikipedia.org/wiki/Contactless_smart_card"
+      ]
+    },
+    {
+      "text": "Sejak 31 Oktober 2017 seluruh gerbang tol di Indonesia menerapkan transaksi 100 % nontunai (uang elektronik), menurut BPJT.",
+      "beats": [
+        "isi"
+      ],
+      "sources": [
+        "https://economy.okezone.com/read/2017/10/31/320/1806025/hari-pertama-100-nontunai-di-tol-bpjt-masih-ada-yang-bayar-tunai?page=all",
+        "https://nasional.kontan.co.id/news/31-oktober-seluruh-ruas-tol-transaksi-non-tunai"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Kartu e-toll nggak punya baterai. Pembaca di gerbang tol memancarkan medan magnet yang bolak-balik 13,56 juta kali per detik; begitu kartu ditempel, medan itu membangkitkan listrik di lilitan kawat kartu, chip hidup sesaat, saldo dipotong, lalu kartu mati lagi. Kamu pernah gagal tap karena kartunya kejauhan?",
+    "hashtags": [
+      "#etoll",
+      "#carakerja",
+      "#jalantol",
+      "#teknologi",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "gerbang tol dengan pembaca kartu di tiang gardu (desain gerbang baru: bukan gantry tol macet atau palang parkir), mobil penonton satu warna terang, mobil lain abu-abu",
+    "kartu e-toll dibuka berlapis: chip kecil di tengah dan lilitan kawat antena melingkar di tepi kartu",
+    "kumparan pembaca dengan garis medan magnet yang bolak-balik, arus kecil mengalir di lilitan kartu, chip menyala, angka saldo berubah"
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 5.5,
+      "narration": "Kartu tolmu nggak punya baterai sama sekali. Listriknya dikirim gerbang tol, lewat udara.",
+      "text": "Kartu tol tanpa baterai",
+      "headline": "Kartu tol tanpa baterai",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "isi",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Sejak Oktober 2017, gerbang tol cuma terima uang elektronik. Di dalam kartumu cuma ada chip kecil dan kawat tipis yang melingkar di tepinya.",
+      "text": "Chip + lilitan kawat",
+      "headline": "Chip + lilitan kawat",
+      "kicker": "ISI KARTU",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mati",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Saldomu tersimpan di chip itu. Tapi di dompet, chipnya mati total. Lalu tenaganya dari mana?",
+      "text": "Di dompet: mati total",
+      "headline": "Di dompet: mati total",
+      "kicker": "SALDO DI CHIP",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "medan",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Pembaca di gerbang punya kumparan kawat. Ia terus memancarkan medan magnet yang bolak-balik tiga belas koma lima enam juta kali per detik.",
+      "text": "13,56 juta kali/detik",
+      "headline": "13,56 juta kali/detik",
+      "kicker": "MEDAN MAGNET",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "nyala",
+      "kind": "normal",
+      "dur": 9.5,
+      "narration": "Kartunya harus dekat, paling jauh sekitar sepuluh senti. Di jarak itu, medan menembus lilitan kartumu dan membangkitkan listrik. Chipnya hidup.",
+      "text": "± 10 cm: chip hidup",
+      "headline": "± 10 cm: chip hidup",
+      "kicker": "INDUKSI",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 8.3,
+      "narration": "Saldo di chip dipotong dan ditulis ulang. Palang terbuka, kartumu menjauh, dan ia kembali mati, tanpa baterai...",
+      "text": "Saldo dipotong, mati lagi",
+      "headline": "Saldo dipotong, mati lagi",
+      "kicker": "SETIAP TAP",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ]
+}
