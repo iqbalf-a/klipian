@@ -244,7 +244,7 @@ const Konter: React.FC<{ t: number; Pl: Plan }> = ({ t, Pl }) => {
         <polygon points={ptsAttr([P(kb.at[0] - 0.09, kb.at[1] + BAG.W / 2 + 0.012, kb.at[2] + BAG.L - 0.12), P(kb.at[0] + 0.05, kb.at[1] + BAG.W / 2 + 0.012, kb.at[2] + BAG.L - 0.12), P(kb.at[0] + 0.05, kb.at[1] + BAG.W / 2 + 0.012, kb.at[2] + BAG.L - 0.42), P(kb.at[0] - 0.09, kb.at[1] + BAG.W / 2 + 0.012, kb.at[2] + BAG.L - 0.42)])} fill={WHITE} stroke={G3} strokeWidth={w} />
         {Array.from({ length: 7 }, (_, i) => seg(k, [kb.at[0] - 0.07 + i * 0.018, kb.at[1] + BAG.W / 2 + 0.013, kb.at[2] + BAG.L - 0.2], [kb.at[0] - 0.07 + i * 0.018, kb.at[1] + BAG.W / 2 + 0.013, kb.at[2] + BAG.L - 0.34], G1, (i % 2 ? 0.006 : 0.012) * k.u))}
       </g>}
-    </g>, kb.on === "floor" ? [] : ["timbangan0"]);
+    </g>, kb.on === "floor" ? [] : ["timbangan0", "dinding"]);   // the belt carries it through the flaps in the wall
   }
   // the printed label sliding out of the printer on "label"
   const pr = clamp01((t - m.labelW) / 0.5) * (t < m.bergaris + 0.1 ? 1 : 0);
@@ -327,8 +327,9 @@ const Pindai: React.FC<{ t: number; Pl: Plan }> = ({ t, Pl }) => {
     <polygon points={ptsAttr([P(2.55, -2.799, 1.05), P(3.25, -2.799, 1.05), P(3.25, -2.799, 1.45), P(2.55, -2.799, 1.45)])} fill={fillOf(ISO.water[1])} />
   </g>);
   add("orang-teknisi", personBox(2.9, -1.9).a, personBox(2.9, -1.9).b, <Person k={k} at={[2.9, -1.9, 0]} n={41} role="kru" face={-1} arms="type" />);
-  const wx = Pl.walker(4, 1, t, 9);
-  add("jalan-p", personBox(wx, 1.6).a, personBox(wx, 1.6).b, <Person k={k} at={[wx, 1.6, 0]} n={42} role="kru" walk={(t * TAU * Math.round(1.1 * Pl.total)) / Pl.total} />);
+  // a colleague walking past, between the end wall and the far end of the room, fading in and out at the two ends of the walk
+  const wx = 5 + Pl.walker(0, 1, t, 7), wop = clamp01((wx + 2) / 0.8) * clamp01((12 - wx) / 0.8);
+  add("jalan-p", personBox(wx, 1.6).a, personBox(wx, 1.6).b, <Person k={k} at={[wx, 1.6, 0]} n={42} role="kru" op={wop} walk={(t * TAU * Math.round(1.1 * Pl.total)) / Pl.total} />);
   // the readers' light on the bag in the arch (yellow is the reading light): a fan from each reader's eye to the bag's faces
   const sc = Pl.scan(t), hx = Pl.pindaiX(t);
   const fan = (eye: P3, ps: P3[]) => <polygon points={ptsAttr([P(...eye), ...ps.map((p) => P(...p))])} fill={YELLOW} opacity={0.4 * sc} stroke={YELLOW} strokeWidth={2 * w} strokeOpacity={0.8 * sc} />;
@@ -364,6 +365,7 @@ const trayBox = (x: number, tilt: number): { a: P3; b: P3 } => {
   const ps = box8([x - TRAY.L / 2, -TRAY.W / 2, TZ - 0.1], [x + TRAY.L / 2, TRAY.W / 2, TZ + TRAY.T], (p) => rotX(p, tilt, 0, TZ)).flat();
   return { a: [x - TRAY.L / 2, Math.min(...ps.map((p) => p[1])), Math.min(TZ - 0.1, ...ps.map((p) => p[2]))], b: [x + TRAY.L / 2, Math.max(...ps.map((p) => p[1])), Math.max(...ps.map((p) => p[2]))] };
 };
+const ALL_TRAYS = Array.from({ length: N_TRAY }, (_, i) => `nampan${i}`);
 const TRAY_WITH = ["rangka", "luncur-meja", ...Array.from({ length: 12 }, (_, q) => `luncur${q + 1}`)];
 /** which trays carry a grey bag (the viewer's and the unread one are drawn on their own) */
 const greyOn = (i: number, J: number, R: number) => i !== J && i !== R && (i * 37) % 7 < 3;
@@ -380,6 +382,18 @@ const Sortir: React.FC<{ t: number; Pl: Plan; sw: number }> = ({ t, Pl, sw }) =>
     <k.Box a={[-RUN, -TRAY.W / 2, TZ - 0.42]} b={[RUN, TRAY.W / 2, TZ - 0.1]} tones={ISO.metal} />
   </g>);
   for (let x = Math.ceil((cx - span) / 3) * 3; x < cx + span; x += 3) if (Math.abs(x) < RUN) add(`kaki${x}`, [x - 0.08, -0.4, 0], [x + 0.08, 0.4, TZ - 0.42], <k.Box a={[x - 0.08, -0.4, 0]} b={[x + 0.08, 0.4, TZ - 0.42]} tones={ISO.metal} />);
+  // the side chute to the desk where a person keys in the labels the tunnel could not read
+  const XM = Pl.XM;
+  add("luncur-meja", [XM - 0.7, MES_Y + 0.9, 0], [XM + 0.7, -TRAY.W / 2, TZ - 0.1], <g>
+    <Polys polys={solid(prism([[-TRAY.W / 2, TZ - 0.1], [MES_Y + 0.9, 0.78], [MES_Y + 0.9, 0.7], [-TRAY.W / 2, TZ - 0.18]], XM - 0.7, XM + 0.7, (a, v, z) => [v, a, z]), k.u, k.o)} tones={ISO.metal} />
+  </g>);
+  // the unread bag once it leaves its tray: on the far side, so it is added before the trays and the trays passing in front of it cover it; it lists
+  // every tray (which tray passes depends on the voice's timing, so the render's own timing may differ from the stills: DESIGN-iso 12)
+  const nr = Pl.noRead(t);
+  if (nr && !nr.tray && near(nr.at[0])) {
+    const pose = { at: nr.at, slope: -0.35 };
+    add("koper-gagal", bagBox(pose).a, bagBox(pose).b, <Suitcase k={k} pose={pose} tones={ISO.sand} tag={0} />, ["luncur-meja", "rangka", "meja-kode", ...ALL_TRAYS]);
+  }
   // the trays and their bags
   for (let i = 0; i < N_TRAY; i++) {
     const x = Pl.trayX(i, t);
@@ -430,11 +444,6 @@ const Sortir: React.FC<{ t: number; Pl: Plan; sw: number }> = ({ t, Pl, sw }) =>
     <polygon points={ptsAttr([P(XD - 0.45, 1.351, 1.0), P(XD + 0.45, 1.351, 1.0), P(XD + 0.45, 1.351, 1.18), P(XD - 0.45, 1.351, 1.18)])} fill={G1} />
     <text transform={`matrix(0.866,0.5,0,1,${P(XD - 0.4, 1.352, 1.04)[0]},${P(XD - 0.4, 1.352, 1.04)[1]})`} fontSize={0.15 * k.u} fill={YELLOW} style={mono}>{String(Math.floor(Pl.turns(t) * 10) % 100000).padStart(5, "0")}</text>
   </g>);
-  // the side chute to the desk where a person keys in the labels the tunnel could not read
-  const XM = Pl.XM;
-  add("luncur-meja", [XM - 0.7, MES_Y + 0.9, 0], [XM + 0.7, -TRAY.W / 2, TZ - 0.1], <g>
-    <Polys polys={solid(prism([[-TRAY.W / 2, TZ - 0.1], [MES_Y + 0.9, 0.78], [MES_Y + 0.9, 0.7], [-TRAY.W / 2, TZ - 0.18]], XM - 0.7, XM + 0.7, (a, v, z) => [v, a, z]), k.u, k.o)} tones={ISO.metal} />
-  </g>);
   add("meja-kode", [XM - 1.0, MES_Y - 0.6, 0], [XM + 1.0, MES_Y + 0.6, 1.35], <g>
     <k.Box a={[XM - 1.0, MES_Y - 0.6, 0]} b={[XM + 1.0, MES_Y + 0.6, 0.78]} tones={ISO.metal} />
     <k.Box a={[XM + 0.3, MES_Y - 0.5, 0.78]} b={[XM + 0.36, MES_Y - 0.05, 1.35]} tones={NAVYT} />
@@ -442,15 +451,14 @@ const Sortir: React.FC<{ t: number; Pl: Plan; sw: number }> = ({ t, Pl, sw }) =>
   </g>);
   add("orang-petugas", personBox(XM + 1.3, MES_Y - 0.2).a, personBox(XM + 1.3, MES_Y - 0.2).b, <Person k={k} at={[XM + 1.3, MES_Y - 0.2, 0]} n={53} role="kru" face={-1} arms={t > m.petugas - 0.3 ? "type" : "down"} hijab />);
   // the two bags that leave the run, added after the chutes they slide down (they list them in `with`, so the list order paints them on top)
-  const nr = Pl.noRead(t);
-  if (nr && near(nr.at[0])) {
-    const pose = nr.tray ? { at: nr.at, tilt: Pl.trayTilt(t, Pl.R) } : { at: nr.at, slope: -0.35 };
-    add("koper-gagal", bagBox(pose).a, bagBox(pose).b, <Suitcase k={k} pose={pose} tones={ISO.sand} tag={0} />, [`nampan${Pl.R}`, "luncur-meja", "rangka", "meja-kode"]);
+  if (nr && nr.tray && near(nr.at[0])) {
+    const pose = { at: nr.at, tilt: Pl.trayTilt(t, Pl.R) };
+    add("koper-gagal", bagBox(pose).a, bagBox(pose).b, <Suitcase k={k} pose={pose} tones={ISO.sand} tag={0} />, ["rangka", "luncur-meja", ...ALL_TRAYS]);
   }
   const b = Pl.bag(t);
   if (b.seen && near(b.at[0])) {
     const pose = b.tray ? { at: b.at, tilt: b.tilt } : { at: b.at, slope: b.slope };
-    hero("koper-kamu", bagBox(pose).a, bagBox(pose).b, <Suitcase k={k} pose={pose} tones={HERO} />, [`nampan${Pl.J}`, "luncur7", "troli7", "induksi", "rangka", "papan7", "penggerak"]);
+    hero("koper-kamu", bagBox(pose).a, bagBox(pose).b, <Suitcase k={k} pose={pose} tones={HERO} />, ["luncur7", "troli7", "induksi", "rangka", "papan7", "penggerak", ...ALL_TRAYS]);
   }
   // a technician walking the far walkway; the back wall with its high glass band and columns
   [[-7.4, 1, -20], [-7.4, -1, 10], [7.2, 1, 0]].forEach(([y, dir, x0], i) => { const x = Pl.walker(x0, dir as 1 | -1, t, 40); if (near(x)) add(`jalan${i}`, personBox(x, y).a, personBox(x, y).b, <Person k={k} at={[x, y, 0]} n={60 + i} role="kru" walk={(t * TAU * Math.round(1.1 * Pl.total)) / Pl.total + i} face={dir as 1 | -1} />); });
