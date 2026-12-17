@@ -5,6 +5,7 @@ ian pulls); the project is written into --workspace (ian's workspace/). A projec
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from . import motion, paths
@@ -38,6 +39,25 @@ def slug_of_topic(topic: str, slug: str) -> bool:
     return n.isdigit() and head == base[:30 - len(n) - 1].strip("-")
 
 
+def create_for_story(topic: str, story: dict) -> str:
+    look = story.get("look") or "auto"
+    seconds = float(story.get("duration") or 0)
+    duration = min(motion.DURATIONS, key=lambda d: abs(d - seconds))   # ricks runs 45 to 60 s and need not be exactly a length of the list
+    options = {"kind": "khusus", "look": look if look in motion.LOOK_CHOICES else "auto", "loop": True, "sting": any(b.get("kind") == "sting" for b in story.get("beats") or []),
+               "music": (story.get("music") or {}).get("track") or "auto"}
+    try:
+        motion.normalize_options(options)
+    except motion.MotionError:
+        options["music"] = "auto"
+    return motion.create(topic, duration, options=options)["id"]
+
+
+def attach_folder(p: dict, slug: str, story_file: Path) -> None:
+    p["composition"] = slug
+    p["folderTake"] = {"slug": slug, "hash": motion._file_hash(story_file), "at": int(time.time())}
+    motion.save(p)
+
+
 def register(slug: str, wav: str | None = None, profile: str | None = None) -> dict:
     """Creates (or finds) the Motion project of remotion/videos/<slug>/ in the current workspace. Returns {id, created, voice, profile}.
     The project is looked for in EVERY profile (B138: one Motion list, so a topic made in another profile is worked in, never made twice);
@@ -45,7 +65,6 @@ def register(slug: str, wav: str | None = None, profile: str | None = None) -> d
     from . import profiles
     story_file = motion.folder_story_path(slug)                          # the same checks as "Load the story from the folder"
     story = json.loads(story_file.read_text(encoding="utf-8"))
-    look = story.get("look") or "auto"
     home = profile or profiles.motion_home() or ""
     meta = {}
     try:
@@ -76,26 +95,11 @@ def register(slug: str, wav: str | None = None, profile: str | None = None) -> d
         elif found:                                                        # the story was revised: the project takes the new one, else a voice of the new script is matched to the old beats
             pid, created = found["id"], False
             with motion._LOCK:
-                motion._accept(pid, story)
-                p = motion.load(pid)
-                p["folderTake"] = {"slug": slug, "hash": motion._file_hash(story_file), "at": int(__import__("time").time())}
-                motion.save(p)
+                attach_folder(motion._accept(pid, story), slug, story_file)
         else:
-            seconds = float(story.get("duration") or 0)
-            duration = min(motion.DURATIONS, key=lambda d: abs(d - seconds))   # ricks runs 45 to 60 s and need not be exactly a length of the list
-            options = {"kind": "khusus", "look": look if look in motion.LOOK_CHOICES else "auto", "loop": True, "sting": any(b.get("kind") == "sting" for b in story.get("beats") or []),
-                       "music": (story.get("music") or {}).get("track") or "auto"}
-            try:
-                motion.normalize_options(options)
-            except motion.MotionError:
-                options["music"] = "auto"
-            pid = hand["id"] if hand else motion.create(topic, duration, options=options)["id"]
-            with motion._LOCK:                                            # taken like take_folder, without its length check (a ricks story lasts what its voice lasts)
-                motion._accept(pid, story)
-                p = motion.load(pid)
-                p["composition"] = slug
-                p["folderTake"] = {"slug": slug, "hash": motion._file_hash(story_file), "at": int(__import__("time").time())}
-                motion.save(p)
+            pid = hand["id"] if hand else create_for_story(topic, story)
+            with motion._LOCK:
+                attach_folder(motion._accept(pid, story), slug, story_file)
             created = True
         voice = None
         if wav:

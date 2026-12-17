@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlparse
 
 from .server_json import read_json
 from . import motion as _motion
+from . import motion_cloud as _cloud
 from . import motion_import as _import
 from . import motion_pack as _pack
 from . import motion_skill as _skill
@@ -52,7 +53,7 @@ class MotionRoutes:
         self.end_headers()
 
     def _get_motion_projects(self):
-        return self._motion_reply(lambda: {"projects": _motion.list_all_projects(), "status": _motion.status()})
+        return self._motion_reply(lambda: {"projects": _cloud.videos(), "status": _motion.status()})
 
     def _get_motion_project(self):
         q = parse_qs(urlparse(self.path).query)

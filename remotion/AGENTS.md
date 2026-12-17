@@ -1,0 +1,3 @@
+# Cloud Motion topics
+
+For a cloud `-create` session, even when the cloud has a temporary workspace, publish the topic with its channel at both the story and video stages. From the repository root run `python -m klipian.motion_cloud <slug> --profile <profile-id>` after validation and include `remotion/cloud-topics/<slug>.json` in the same commit. Use the profile selected in the conversation (for example, Blok Town uses `blok-town`). If unspecified, omit the profile flag to keep an earlier destination or use the receiving PC's Motion home. Never guess from the visual style. Keep WAVs and workspace files local.
