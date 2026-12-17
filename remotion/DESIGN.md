@@ -528,6 +528,9 @@ The hyperbole kit is `src/ricks3/hyper.tsx` (B115), which works in metres. Wrap 
 - Faces and clothes differ from the last 10 videos (B70). Women are rare (B124).
 
 **b. The set.**
+- Stage each narrated action in its actual location. Plan the location, the actor's starting pose, the action and its consequence before building the shot. Switch sets on a change of place. Hide the street and its props for an interior unless the story deliberately puts them there.
+- For “muncul lagi di kasurmu”, cut to a bedroom with a floor, walls, bed and pillow. Show the sleeping character supported by the mattress, waking, sitting up at the hips and swinging the legs over the edge before standing. Check hands, feet, bedding and furniture for clipping throughout the movement.
+- Frame the setting and the people involved together. Leave space along the path, move walkers through the set, and show the other person's response. Reserve close shots for details that change the story. Review the frames before, during and after each location change and physical interaction with the audio muted.
 - Low poly with flat shading and no outlines, in tone `TONE` "segar": a deep sky, saturated greens, white walls, orange roofs.
 - Busy in three depths, so no empty ground shows: a near layer of stalls, chickens or pigeons; the street with walkers and riders; behind it houses and trees up to the skyline (B134).
 - Logical (B136): roads join roads or run out of the frame; buildings face a road.

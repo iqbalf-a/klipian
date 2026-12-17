@@ -82,6 +82,8 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
 
 20. **No `<shout>` in the Script for this voice** (the angka video's second voice, 2026-12-13): AI Studio read the `<shout>` before Mas Joni's announcement aloud as a word, "Sorak!", and every `<chuckle>`/`<laugh>` came out as a spoken "Hehehe". Put the shout in the words themselves (an exclamation mark, a short line) and in the Style instructions ("Mas Joni shouts the announcement"); keep a laugh tag only where a laugh belongs in the story, and take what the voice adds out of words.json (DESIGN.md 14 q). Listen to the wav at every tag before stage 2.
 
+21. **Stage each scene as a short film.** Follow DESIGN.md section 14b. Establish the location, leave room for movement, then show the action and reaction. Use the crowd in Hujan and the moving camera in Jejak Kaki as references. When the narration moves indoors, cut to a furnished interior. For a return to bed, show the character lying down and waking up in a bedroom. Check the transition and the physical contact in motion.
+
 ## Not decided yet
 
 - One-shot stories or a series (Studio asked; not answered yet).

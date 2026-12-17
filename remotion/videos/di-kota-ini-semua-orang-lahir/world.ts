@@ -188,9 +188,98 @@ export function world() {
       0.4,
       0.24,
     );
-  box(bed, wood, 0, 0.38, 0, 3.6, 0.76, 3);
-  box(bed, white, 0, 0.85, 0, 3.56, 0.28, 3);
-  box(bed, pink, 0, 1.23, 1, 3.65, 0.64, 1.25);
+  // A cutaway bedroom. The floor and walls belong to this interior alone.
+  const room = group(bed);
+  for (let i = 0; i < 32; i++)
+    box(
+      room,
+      i % 2 ? "#e9a466" : "#f3b578",
+      0,
+      -0.11,
+      i * 0.57 - 3.2,
+      30,
+      0.22,
+      0.565,
+    );
+  box(room, "#84c9c5", 0, 6, -3.32, 30, 12, 0.24);
+  box(room, "#60abae", -4.92, 6, 5, 0.22, 12, 17);
+  box(room, white, 0, 0.18, -3.14, 30, 0.36, 0.14);
+  box(room, white, -4.75, 0.18, 5, 0.16, 0.36, 17);
+  // Sunny window, crossbars and tied-back curtains above the headboard.
+  box(room, wood, 0.08, 4.18, -3.1, 4.38, 3.38, 0.16);
+  box(room, "#9ee4ff", 0.08, 4.18, -2.99, 4.12, 3.12, 0.08);
+  disc(room, "#ffe788", 1.18, 4.93, -2.91, 0.39, 0.04);
+  for (let i = -4; i <= 4; i++)
+    ball(
+      room,
+      i % 2 ? "#31975d" : "#7ac556",
+      i * 0.41,
+      2.94 + 0.14 * sin(i * 2),
+      -2.93,
+      0.41,
+    );
+  box(room, white, 0, 4.18, -2.46, 0.12, 3.26, 0.14);
+  box(room, white, 0, 4.18, -2.46, 4.25, 0.12, 0.14);
+  box(room, white, 0, 2.59, -2.53, 4.5, 0.16, 0.64);
+  box(room, navy, 0, 5.99, -2.54, 5.32, 0.09, 0.12);
+  for (const side of [-1, 1]) {
+    for (let j = 0; j < 4; j++)
+      box(
+        room,
+        j % 2 ? "#ea5c44" : "#ff9260",
+        side * (1.76 + 0.21 * j),
+        4.22,
+        -2.43 + (j % 2) * 0.07,
+        0.23,
+        3.52,
+        0.21,
+      );
+    box(room, yellow, side * 2.08, 3.68, -2.25, 0.89, 0.22, 0.14);
+  }
+  box(room, wood, 4.42, 2.3, -3.05, 2.58, 4.6, 0.29);
+  box(room, "#e59a54", 4.42, 2.21, -2.86, 2.22, 4.42, 0.14);
+  for (const y of [1.11, 3.32])
+    box(room, "#bf703c", 4.42, y, -2.77, 1.8, 1.73, 0.06);
+  ball(room, yellow, 3.67, 2.21, -2.62, 0.13);
+  box(room, navy, 1.2, 0.025, 0.65, 5.82, 0.05, 5.73);
+  box(room, "#1e9fb6", 1.2, 0.06, 0.65, 5.64, 0.03, 5.56);
+  for (const z of [-1.76, -1.59, 2.89, 3.06])
+    box(room, white, 1.2, 0.084, z, 5.64, 0.014, 0.075);
+  box(room, wood, 0, 0.47, 0, 2.78, 0.46, 4.62);
+  for (const x of [-1.22, 1.22])
+    for (const z of [-2.05, 2.05]) box(room, wood, x, 0.21, z, 0.26, 0.4, 0.28);
+  box(room, wood, 0, 1.17, -2.24, 2.94, 2.1, 0.21);
+  box(room, "#ffb460", 0, 1.58, -2.09, 2.6, 0.86, 0.11);
+  box(room, white, 0, 0.85, 0, 2.72, 0.38, 4.34);
+  box(room, "#ffddb1", 0, 1.14, -1.44, 1.94, 0.2, 1.13);
+  // The blanket folds towards the foot while the legs clear the edge.
+  const quilt = group(bed, 0, 1.04, 2.15);
+  box(quilt, blue, 0, 0.31, -0.5, 2.77, 0.62, 1);
+  box(quilt, aqua, 0, 0.62, -0.91, 2.79, 0.09, 0.2);
+  for (let i = 0; i < 4; i++)
+    box(quilt, "#48abef", 0, 0.63, -0.1 - i * 0.19, 2.76, 0.04, 0.07);
+  box(room, wood, -2.41, 0.67, -1.56, 1.53, 1.34, 1.36);
+  for (const y of [0.42, 1]) {
+    box(room, "#ed914d", -2.41, y, -0.84, 1.32, 0.48, 0.09);
+    ball(room, yellow, -2.41, y, -0.76, 0.08);
+  }
+  shape(room, tube, navy, -2.68, 1.74, -1.54, 0.062, 0.83, 0.062);
+  shape(
+    room,
+    new T.CylinderGeometry(0.31, 0.56, 0.62, 12),
+    yellow,
+    -2.68,
+    2.27,
+    -1.54,
+    1,
+    1,
+    1,
+  );
+  disc(room, red, -2.06, 1.67, -1.13, 0.33, 0.19);
+  disc(room, white, -2.06, 1.67, -1, 0.27, 0.09);
+  box(room, navy, -2.06, 1.78, -0.94, 0.035, 0.21, 0.04);
+  box(room, navy, -1.98, 1.67, -0.94, 0.17, 0.035, 0.04);
+  batch(room);
   box(stall, wood, -1.94, 0.51, 0.15, 1.6, 1, 2);
   const fruit = group(root);
   ball(fruit, "#91b624", 0, 0, 0, 0.55);
@@ -434,6 +523,7 @@ export function world() {
       a.root.visible = shadow.visible = false;
       nums.forEach((q) => (q.visible = false));
     }
+    town.visible = true;
     bag.visible = t >= 58.54;
     bag.rotation.x = 1.55;
     machine.rotation.z = 0;
@@ -698,38 +788,71 @@ export function world() {
         impact = u(drop, drop + 0.4);
       stall.visible = !home;
       bed.visible = home;
+      town.visible = !home;
       if (home) {
-        const start = t < 22.02 ? 20.1 : 23.84,
-          h = u(start, start + 0.58),
-          exit = p(start + 0.68, start + 1.76);
+        const second = t >= 23.84,
+          start = second ? 23.84 : 20.1,
+          dt = t - start;
+        const rise = u(start + 0.21, start + 0.84),
+          turn = u(start + 0.83, start + 1.37);
+        const bend = u(start + 1.11, start + 1.44),
+          stand = second ? u(start + 1.44, start + 1.81) : 0;
+        const torso =
+          -80 + 80 * rise + 9 * sin(pi * rise) + 12 * sin(pi * stand);
+        const who = second ? 5 : 4;
+        // Pivot at the hips. Compensate both thighs for the torso rotation
+        // so the legs stay on the mattress until the knees reach the edge.
+        const x = 0.92 * turn + 0.78 * stand,
+          hip = 1.34 + 0.09 * stand - 0.13 * sin(pi * stand);
         act(
-          t < 22.02 ? 4 : 5,
-          exit * 1.96,
-          -0.28,
-          t < start + 0.6 ? "shock" : "angry",
-          t < 22.02 ? 2 : 1,
-          130 - 104 * h,
-          128 - 96 * h,
-          exit * 1.57,
-          steps(start + 0.68, start + 1.76),
-          1 - 1 * exit + jump(start, start + 0.76, 0.66),
-        );
-        act(
-          3,
-          -3.4 + 1.16 * h,
-          -0.38,
-          "shock",
-          -1,
-          96,
-          72,
-          1.3,
-          steps(start, start + 0.58),
+          who,
+          x,
           0,
-          1,
-          0,
-          -16,
+          dt < 0.23
+            ? "sleepy"
+            : dt < 0.78
+              ? "shock"
+              : second
+                ? "angry"
+                : "confused",
+          second ? 1 : 2,
         );
-        cam(0.42 * exit, 2.33, 11, 4 - 6 * h, 4.65 - 2 * h);
+        const { a, shadow, nums } = cast[who];
+        shadow.visible = false;
+        a.root.position.y = hip - 2.24 * PS;
+        a.root.rotation.y = turn * 1.55;
+        const lift = sin(pi * rise),
+          reach = 36 * lift + 9 * turn;
+        a.setPose({
+          torsoPitch: torso,
+          headPitch: 11 * lift - 4 * turn,
+          headYaw: 22 * sin(turn * pi),
+          "L.hipPitch": torso + 90 - 90 * stand,
+          "R.hipPitch": torso + 90 - 90 * stand,
+          "L.knee": bend * 90 * (1 - stand),
+          "R.knee": bend * 90 * (1 - stand),
+          "L.shoulderPitch": reach,
+          "R.shoulderPitch": reach + 11 * rise,
+          "L.elbow": 15 + 19 * lift,
+          "R.elbow": 14 + 26 * lift,
+          "L.shoulderRoll": 9,
+          "R.shoulderRoll": 9,
+        });
+        quilt.scale.z = 1.68 - 1.24 * u(start + 0.31, start + 0.97);
+        quilt.scale.y = 1.32 - 0.59 * u(start + 0.65, start + 1.02);
+        const tag = nums[second ? 1 : 2];
+        tag.position.set(
+          x,
+          hip + 1.67 + 1.06 * rise + 0.22 * lift,
+          -1.69 * (1 - rise),
+        );
+        cam(
+          0.37 + 0.48 * turn,
+          1.69 + 0.39 * rise,
+          second ? 9.1 : 8.54,
+          second ? 3.9 : 5.35 - 1.32 * rise,
+          second ? 4.68 : 6.42 - 2.54 * rise,
+        );
       } else {
         const chase = p(25.66, 27.93),
           pay = u(28, 29.33);
