@@ -1,0 +1,7 @@
+{
+  "kind": "gardu-tol-otomatis",
+  "name": "an automatic toll gate seen iso: four lanes between islands, each island with the lane's kiosk and its card reader, a barrier housing with a round arm in navy and white bands, a lane light and a lamp post; cars queuing, tapping and leaving; the toll office with its glass band beyond the walkway; close up, the kiosk's top with the reader's lid opened on its board and coil; and the card on a car's dashboard tray beside an open wallet",
+  "fits": "how a card or tag works with no battery of its own: contactless payment, an e-toll or transit card, an access card, anything a reader powers through the air",
+  "recipe": "the textured iso look (ISO_VIVID, makeShade gradients, outlines, soft contact shadows); the cars an extruded side profile (MPV or sedan) across their width, glass, wheels and the driver on the near side, the rear glass and lights facing the camera; the arm a box turned about the lane's axis; the card three thin layers, the antenna one spiral round the inlay's edge ending at the chip; the reader's field upper half-ellipses from the coil's middle to its outside in two planes, with arrowheads that flip; every place's objects through isoOrder",
+  "places": ["pembaca di atas kios, tutupnya dibuka pada kumparan", "gerbang tol otomatis, empat lajur", "kartu di baki dasbor dan dompet"]
+}
