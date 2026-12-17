@@ -125,10 +125,14 @@ def frame_cam(pos: list[float], h: float, size: str, angle: str, side: float | N
 
 def _split_top(txt: str) -> list[str]:
     """split on the commas that are not inside (), [] or {} or a string"""
-    out, depth, cur, q = [], 0, "", ""
+    out, depth, cur, q, esc = [], 0, "", "", False
     for ch in txt:
         if q:
-            if ch == q:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True   # B182: an escaped quote (wa("\"Bebek")) does not end the string
+            elif ch == q:
                 q = ""
         elif ch in "\"'":
             q = ch
