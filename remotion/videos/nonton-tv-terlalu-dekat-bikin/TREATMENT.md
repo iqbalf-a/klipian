@@ -1,0 +1,10 @@
+## Benchmark
+Learn: the eye-health explainers for parents (one child, one habit, the eye drawn as a simple cutaway with the light lines meeting or not) and retro product history cartoons (a period shop in a few flat shapes: wallpaper, checker floor, a wooden set; one clear action per shot).
+Do not take: their characters, their sets, their music, their graphics or any shot.
+## Structures
+1. Open on the boy's face lit by the set at night, thick glasses dropping on his nose at "minus" (the belief as a picture); the 1960s shop where a wooden colour set leaks rays, the meter jumps and a technician pulls it back and plates it; the clinic where a flat set plays, the meter stays green and the doctor rings the model eye green while the boy only rubs his tired eyes; the living room where the cutaway shows his eye focusing near, then from the seat the picture is blurred so he hops back to the set and the glasses appear; the turn is the parents' paper sign whose arrow from the set to the glasses snaps in two and gets the MITOS stamp; the eye check and the kite outside; the loop returns to his lit face.
+2. Open on the parents' sign (the rule first), then the shop, the clinic and the eye, end on the eye check.
+3. Two boys all the way, one far and one close to the set, years passing; the turn is that both eyes end the same.
+## Choice
+1: the hook is the warning every child hears, shown on his own face, so the viewer meets the myth in the first second; the shop gives "tahun enam puluhan ... bocor radiasi ... menarik dan memperbaikinya" one action per phrase, the clinic shows "tidak merusak, cuma lelah" as a green ring and a yawn, the living room shows near focus and the blur as cause and sign, and the snapping arrow gives the turn a single move on the very sign the parents drew. Structure 2 spends the sign before the proof; structure 3 has nothing to show for the 1960s set or the near focus.
+signature-moment: hasil | the arrow from the set to the glasses on the warning sign snaps in two

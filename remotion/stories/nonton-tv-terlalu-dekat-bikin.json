@@ -6,7 +6,7 @@
     "Larangan Duduk Dekat TV Berasal dari TV yang Bocor Radiasi",
     "Anak Suka Duduk Dekat TV? Bisa Jadi Tanda Matanya Minus"
   ],
-  "duration": 35.0,
+  "duration": 37.46,
   "look": "2d",
   "theme": "cream",
   "stage": "slab",
@@ -20,7 +20,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.67,
+      "dur": 4.66,
       "narration": "Nonton TV terlalu dekat, nanti matanya minus. Benar begitu?",
       "text": "Dekat TV, mata minus?",
       "scene": {
@@ -33,12 +33,59 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Nonton",
+          "a": 0.0,
+          "b": 0.64
+        },
+        {
+          "w": "TV",
+          "a": 0.64,
+          "b": 0.92
+        },
+        {
+          "w": "terlalu",
+          "a": 0.92,
+          "b": 1.26
+        },
+        {
+          "w": "dekat,",
+          "a": 1.26,
+          "b": 1.78
+        },
+        {
+          "w": "nanti",
+          "a": 1.78,
+          "b": 2.1
+        },
+        {
+          "w": "matanya",
+          "a": 2.1,
+          "b": 2.46
+        },
+        {
+          "w": "minus.",
+          "a": 2.46,
+          "b": 3.4
+        },
+        {
+          "w": "Benar",
+          "a": 3.4,
+          "b": 3.78
+        },
+        {
+          "w": "begitu?",
+          "a": 3.78,
+          "b": 4.51
+        }
+      ]
     },
     {
       "id": "asal",
       "kind": "normal",
-      "dur": 6.94,
+      "dur": 9.1,
       "narration": "Larangan ini muncul tahun enam puluhan. Ada TV berwarna yang bocor radiasi, lalu pabriknya menarik dan memperbaikinya.",
       "text": "TV yang bocor",
       "kicker": "TAHUN 60-AN",
@@ -47,12 +94,99 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Larangan",
+          "a": 0.0,
+          "b": 0.44
+        },
+        {
+          "w": "ini",
+          "a": 0.44,
+          "b": 0.62
+        },
+        {
+          "w": "muncul",
+          "a": 0.62,
+          "b": 1.02
+        },
+        {
+          "w": "tahun",
+          "a": 1.02,
+          "b": 1.36
+        },
+        {
+          "w": "enam",
+          "a": 1.36,
+          "b": 1.56
+        },
+        {
+          "w": "puluhan.",
+          "a": 1.56,
+          "b": 2.46
+        },
+        {
+          "w": "Ada",
+          "a": 2.46,
+          "b": 3.14
+        },
+        {
+          "w": "TV",
+          "a": 3.14,
+          "b": 3.56
+        },
+        {
+          "w": "berwarna",
+          "a": 3.56,
+          "b": 4.14
+        },
+        {
+          "w": "yang",
+          "a": 4.14,
+          "b": 4.4
+        },
+        {
+          "w": "bocor",
+          "a": 4.4,
+          "b": 4.88
+        },
+        {
+          "w": "radiasi,",
+          "a": 4.88,
+          "b": 5.92
+        },
+        {
+          "w": "lalu",
+          "a": 5.92,
+          "b": 6.22
+        },
+        {
+          "w": "pabriknya",
+          "a": 6.22,
+          "b": 6.74
+        },
+        {
+          "w": "menarik",
+          "a": 6.74,
+          "b": 7.38
+        },
+        {
+          "w": "dan",
+          "a": 7.38,
+          "b": 7.54
+        },
+        {
+          "w": "memperbaikinya.",
+          "a": 7.54,
+          "b": 8.95
+        }
+      ]
     },
     {
       "id": "layar",
       "kind": "normal",
-      "dur": 7.76,
+      "dur": 7.04,
       "narration": "TV sekarang tidak begitu. Kata ahli mata, duduk dekat layar tidak merusak mata, paling cuma bikin mata cepat lelah.",
       "text": "Cuma bikin lelah",
       "kicker": "KATA AHLI MATA",
@@ -61,12 +195,109 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "TV",
+          "a": 0.0,
+          "b": 0.18
+        },
+        {
+          "w": "sekarang",
+          "a": 0.18,
+          "b": 0.58
+        },
+        {
+          "w": "tidak",
+          "a": 0.58,
+          "b": 0.78
+        },
+        {
+          "w": "begitu.",
+          "a": 0.78,
+          "b": 1.66
+        },
+        {
+          "w": "Kata",
+          "a": 1.66,
+          "b": 1.9
+        },
+        {
+          "w": "ahli",
+          "a": 1.9,
+          "b": 2.14
+        },
+        {
+          "w": "mata,",
+          "a": 2.14,
+          "b": 2.96
+        },
+        {
+          "w": "duduk",
+          "a": 2.96,
+          "b": 3.22
+        },
+        {
+          "w": "dekat",
+          "a": 3.22,
+          "b": 3.44
+        },
+        {
+          "w": "layar",
+          "a": 3.44,
+          "b": 3.7
+        },
+        {
+          "w": "tidak",
+          "a": 3.7,
+          "b": 4.0
+        },
+        {
+          "w": "merusak",
+          "a": 4.0,
+          "b": 4.36
+        },
+        {
+          "w": "mata,",
+          "a": 4.36,
+          "b": 5.02
+        },
+        {
+          "w": "paling",
+          "a": 5.02,
+          "b": 5.24
+        },
+        {
+          "w": "cuma",
+          "a": 5.24,
+          "b": 5.48
+        },
+        {
+          "w": "bikin",
+          "a": 5.48,
+          "b": 5.76
+        },
+        {
+          "w": "mata",
+          "a": 5.76,
+          "b": 5.92
+        },
+        {
+          "w": "cepat",
+          "a": 5.92,
+          "b": 6.18
+        },
+        {
+          "w": "lelah.",
+          "a": 6.18,
+          "b": 6.89
+        }
+      ]
     },
     {
       "id": "anak",
       "kind": "normal",
-      "dur": 8.17,
+      "dur": 8.1,
       "narration": "Anak suka duduk dekat karena matanya kuat melihat dari dekat. Tapi kalau selalu mendekat, bisa jadi matanya sudah minus duluan.",
       "text": "Tanda, bukan sebab",
       "kicker": "KENAPA MENDEKAT",
@@ -75,12 +306,114 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Anak",
+          "a": 0.0,
+          "b": 0.58
+        },
+        {
+          "w": "suka",
+          "a": 0.58,
+          "b": 0.76
+        },
+        {
+          "w": "duduk",
+          "a": 0.76,
+          "b": 1.0
+        },
+        {
+          "w": "dekat",
+          "a": 1.0,
+          "b": 1.3
+        },
+        {
+          "w": "karena",
+          "a": 1.3,
+          "b": 1.6
+        },
+        {
+          "w": "matanya",
+          "a": 1.6,
+          "b": 2.0
+        },
+        {
+          "w": "kuat",
+          "a": 2.0,
+          "b": 2.38
+        },
+        {
+          "w": "melihat",
+          "a": 2.38,
+          "b": 2.74
+        },
+        {
+          "w": "dari",
+          "a": 2.74,
+          "b": 2.94
+        },
+        {
+          "w": "dekat.",
+          "a": 2.94,
+          "b": 3.68
+        },
+        {
+          "w": "Tapi",
+          "a": 3.68,
+          "b": 3.98
+        },
+        {
+          "w": "kalau",
+          "a": 3.98,
+          "b": 4.32
+        },
+        {
+          "w": "selalu",
+          "a": 4.32,
+          "b": 4.8
+        },
+        {
+          "w": "mendekat,",
+          "a": 4.8,
+          "b": 5.56
+        },
+        {
+          "w": "bisa",
+          "a": 5.56,
+          "b": 5.7
+        },
+        {
+          "w": "jadi",
+          "a": 5.7,
+          "b": 5.98
+        },
+        {
+          "w": "matanya",
+          "a": 5.98,
+          "b": 6.3
+        },
+        {
+          "w": "sudah",
+          "a": 6.3,
+          "b": 6.48
+        },
+        {
+          "w": "minus",
+          "a": 6.48,
+          "b": 6.7
+        },
+        {
+          "w": "duluan.",
+          "a": 6.7,
+          "b": 7.95
+        }
+      ]
     },
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 2.86,
+      "dur": 3.62,
       "narration": "Jadi TV tidak bikin minus. Itu mitos.",
       "text": "MITOS: dekat TV bikin minus",
       "kicker": "MITOS",
@@ -89,12 +422,49 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Jadi",
+          "a": 0.0,
+          "b": 0.68
+        },
+        {
+          "w": "TV",
+          "a": 0.68,
+          "b": 0.88
+        },
+        {
+          "w": "tidak",
+          "a": 0.88,
+          "b": 1.16
+        },
+        {
+          "w": "bikin",
+          "a": 1.16,
+          "b": 1.44
+        },
+        {
+          "w": "minus.",
+          "a": 1.44,
+          "b": 2.2
+        },
+        {
+          "w": "Itu",
+          "a": 2.2,
+          "b": 2.46
+        },
+        {
+          "w": "mitos.",
+          "a": 2.46,
+          "b": 3.47
+        }
+      ]
     },
     {
       "id": "periksa",
       "kind": "tips",
-      "dur": 4.9,
+      "dur": 4.24,
       "narration": "Kalau anak selalu menempel ke layar, periksakan matanya, dan istirahatkan mata sesekali.",
       "text": "Periksakan matanya",
       "kicker": "YANG PERLU",
@@ -103,7 +473,69 @@
         "bg": "room",
         "items": []
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kalau",
+          "a": 0.0,
+          "b": 0.16
+        },
+        {
+          "w": "anak",
+          "a": 0.16,
+          "b": 0.38
+        },
+        {
+          "w": "selalu",
+          "a": 0.38,
+          "b": 0.62
+        },
+        {
+          "w": "menempel",
+          "a": 0.62,
+          "b": 0.96
+        },
+        {
+          "w": "ke",
+          "a": 0.96,
+          "b": 1.08
+        },
+        {
+          "w": "layar,",
+          "a": 1.08,
+          "b": 1.72
+        },
+        {
+          "w": "periksakan",
+          "a": 1.72,
+          "b": 2.06
+        },
+        {
+          "w": "matanya,",
+          "a": 2.06,
+          "b": 2.84
+        },
+        {
+          "w": "dan",
+          "a": 2.84,
+          "b": 2.98
+        },
+        {
+          "w": "istirahatkan",
+          "a": 2.98,
+          "b": 3.52
+        },
+        {
+          "w": "mata",
+          "a": 3.52,
+          "b": 3.76
+        },
+        {
+          "w": "sesekali.",
+          "a": 3.76,
+          "b": 4.09
+        }
+      ]
     },
     {
       "id": "outro",
