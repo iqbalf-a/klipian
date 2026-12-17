@@ -128,8 +128,38 @@ export function own(_story: StoryT, seconds: number): [Buf, Buf] {
   }
   for (const t of [90.44, 90.88, 91.8, 97.1, 99.52, 105.54])
     sweep(t, 660, 770, 0.19, 0.093);
-  for (let i = 0; i < 11; i++)
-    hit(95.33 + i * 0.202, thump, 0.14, i % 2 ? -0.3 : 0.3);
+  // Feet move across the stereo image along the same routes as the actors.
+  const sole = make(
+    0.086,
+    (x) =>
+      (0.38 * noise() + 0.62 * Math.sin(TAU * 118 * x)) * Math.exp(-x * 47),
+  );
+  for (const [start, stop, pace, direction] of [
+    [0.85, 5.64, 0.45, 1],
+    [7.66, 9, 0.36, -1],
+    [11.58, 14.85, 0.45, 1],
+    [25.66, 27.93, 0.225, 1],
+    [33.94, 37.97, 0.45, 1],
+    [40.5, 45.18, 0.45, 1],
+    [53.05, 56.4, 0.36, 1],
+    [63.68, 65.88, 0.45, 1],
+    [81.3, 84.11, 0.36, 1],
+    [90.84, 95.3, 0.23, -1],
+    [95.3, 98.31, 0.22, 1],
+    [100.58, 102.04, 0.45, 1],
+    [121.16, 123.76, 0.225, 1],
+    [131.42, 139.9, 0.45, 1],
+  ])
+    for (let at = start; at < stop; at += pace) {
+      const pan = direction * ((at - start) / (stop - start) - 0.5);
+      hit(at, sole, pace < 0.3 ? 0.116 : 0.074, pan);
+      if (pace < 0.3) hit(at, thump, 0.08, pan);
+    }
+  rush(28.86, 0.22, 0.032);
+  sweep(73.63, 263, 112, 0.44, 0.08);
+  hit(74.02, thump, 0.18);
+  rush(123.66, 0.39, 0.029);
+  rush(126.32, 0.33, 0.035);
   sweep(106.62, 79, 220, 1.55, 0.09);
   rush(106.88, 1.2, 0.026);
   return tr;

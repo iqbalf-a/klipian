@@ -121,8 +121,14 @@ function batch(g: T.Group) {
 export function world() {
   const root = new T.Group(),
     town = group(root);
-  root.add(new T.HemisphereLight(TONE.hemiSky, "#ffdfc9", 1.85));
-  put(root, new T.DirectionalLight("#fff3da", 2.05), 6, 10, 5);
+  const fill = new T.HemisphereLight(TONE.hemiSky, "#ffdfc9", 1.85);
+  root.add(fill);
+  const sky = new T.Color(TONE.hemiSky),
+    cold = new T.Color("#97bdff"),
+    sun = new T.Color("#fff3da"),
+    dusk = new T.Color("#a0b1f1"),
+    warning = new T.Color("#ff6251");
+  const key = put(root, new T.DirectionalLight("#fff3da", 2.05), 6, 10, 5);
   const aqua = "#58eafa",
     stone = "#788293",
     purple = "#7549b5",
@@ -399,7 +405,13 @@ export function world() {
     disc(g, red, 0, -0.28, 0, 0.13, 0.1);
     return g;
   });
+  const cash = sign(root, "Rp", 0, 0, 0, 0.64, 0.38, mint, navy);
+  const confetti = Array.from({ length: 36 }, (_, i) =>
+    box(root, palette[i % 6], 0, 0, 0, 0.09, 0.19, 0.035),
+  );
   const sets = [
+    cash,
+    ...confetti,
     clinic,
     bed,
     stall,
@@ -416,25 +428,65 @@ export function world() {
   ];
   function update(time: number, camera: T.Camera) {
     const t = time >= 140.68 ? 0 : time,
-      w = sin(t * 4),
       p = (a: number, b: number) => cl((t - a) / (b - a));
     for (const obj of [...sets, ...hearts, ...candy]) obj.visible = false;
     for (const { a, shadow, nums } of cast) {
       a.root.visible = shadow.visible = false;
       nums.forEach((q) => (q.visible = false));
     }
-    bag.visible = t >= 60;
-    bag.rotation.x = t >= 124.88 ? 1.86 : 1.55;
+    bag.visible = t >= 58.54;
+    bag.rotation.x = 1.55;
+    machine.rotation.z = 0;
+    door.position.y = 0;
+    const u = (a: number, b: number) => {
+      const k = p(a, b);
+      return k * k * (3 - 2 * k);
+    };
+    // The town loses its warmth with the hearts. The alarm colours the shutter,
+    // then the fountain restores daylight as the hearts reach their owners.
+    const drained = u(74.02, 77.88) * (1 - u(112.58, 121.16));
+    const pulse =
+      u(90.44, 91.08) *
+      (1 - u(105.54, 106.62)) *
+      (0.5 + 0.5 * sin((t - 90.44) * 7));
+    fill.color.copy(sky).lerp(cold, drained);
+    fill.intensity = 1.85 - 0.46 * drained;
+    key.color
+      .copy(sun)
+      .lerp(dusk, drained)
+      .lerp(warning, 0.66 * pulse);
+    key.intensity =
+      2.05 -
+      0.67 * drained +
+      0.84 * pulse +
+      1.32 * u(112.58, 113.08) * (1 - u(113.08, 115.3));
+    const steps = (a: number, b: number, s = 1) => (t >= a && t < b ? s : 0);
+    const hand = (i: number, side: "L" | "R") =>
+      cast[i].a.handAnchor(side).getWorldPosition(new T.Vector3());
+    const jump = (a: number, b: number, h: number) =>
+      4 * h * p(a, b) * (1 - p(a, b));
+    function follow(
+      i: number,
+      side: number,
+      high: number,
+      d: number,
+      eye = 2,
+      lead = 0,
+    ) {
+      const pos = cast[i].a.root.position;
+      cam(pos.x + lead, eye, d, side, high, pos.z);
+    }
+
     machine.position.x = 0;
     function cam(
       x: number,
       y: number,
       d: number,
-      side = 0.34 * sin(t * 1.7),
+      side = 0,
       high = 0.34,
       z = 0,
     ) {
-      camera.position.set(x + side, y + high, z + d + 0.13 * sin(t * 3));
+      camera.position.set(x + side, y + high, z + d);
       camera.lookAt(x, y, z);
     }
     function act(
@@ -449,10 +501,13 @@ export function world() {
       run = 0,
       y = 0,
       size = n === 1 ? 0.75 : 1,
+      gaze = 0,
+      tilt = 0,
+      bend = 0,
     ) {
       const { a, shadow, nums, parts } = cast[n],
         rock = num === 0,
-        b = rock ? 0 : w;
+        b = rock ? 0 : sin(t * 3 + n) * 0.44;
       a.root.visible = shadow.visible = true;
       shadow.position.set(x, 0.04, z);
       a.root.position.set(x, y, z);
@@ -466,10 +521,11 @@ export function world() {
         "R.shoulderRoll": 10,
         "L.elbow": l > 40 ? 18 : 7,
         "R.elbow": r > 40 ? 18 : 7,
-        headYaw: rock ? 0 : 7 * sin(t * 3 + n),
+        headYaw: rock ? 0 : gaze + 2 * b,
         headRoll: 5 * b,
-        headPitch: rock ? 0 : 4 * sin(t * 6),
-        rootY: run ? 0.22 * Math.abs(sin(t * 14)) : 0.04 * (1 + b),
+        torsoPitch: bend,
+        headPitch: rock ? 0 : tilt + 2 * b,
+        rootY: run ? 0.115 * run * Math.abs(sin(t * 14)) : 0.04 * (1 + b),
       });
       face(a, f);
       for (const [mesh, m] of parts) mesh.material = rock ? mat(stone) : m;
@@ -477,7 +533,6 @@ export function world() {
         const tag = nums[num];
         tag.visible = true;
         tag.position.set(x, y + size * 3.82 + 0.06 * b, z + 0.55);
-        tag.quaternion.copy(camera.quaternion);
       }
     }
     function heart(i: number, x: number, y: number, z: number, r = 0.44) {
@@ -493,196 +548,478 @@ export function world() {
       h.position.set(x, y, z);
       h.rotation.z = t * 6 + i;
     }
-    cam(0, 2.2, 9);
-    if (t < 3.36) {
-      cam(0, 2.45, 10 - 1.8 * p(0, 1.6), 1.2 - 2 * p(0, 3));
-      act(1, 0, 0.45, "laugh", 3, 82, 96, 0, 0, 0.12 * Math.abs(w), 0.91);
-      for (const j of [-1, 1])
-        act(j === 1 ? 4 : 3, 1.59 * j, -0.92, "happy", 3, 42, 36, -0.22 * j);
-      for (let i = 0; i < 3; i++)
-        heart(
-          i,
-          (i - 1) * 0.66,
-          2.1 + 0.13 * sin(i + t * 6),
-          1.54,
-          0.52 * p(1.68 + i * 0.34, 1.96 + i * 0.34),
+    // A crossing outside the clinic. The family turns as the smaller child catches up.
+    if (t < 7.66) {
+      clinic.visible = true;
+      const k = p(0, 4.2),
+        catchup = p(0.85, 5.64),
+        turn = u(3.6, 5.1);
+      act(
+        3,
+        -4.4 + 6.2 * k,
+        -1.25 + 2.6 * k,
+        "happy",
+        3,
+        22,
+        66,
+        1.08 - 2.15 * turn,
+        steps(0, 4.2, 0.72),
+        0,
+        1,
+        -15,
+        14,
+      );
+      act(
+        1,
+        -2.25 + 4 * k,
+        0.34 + 2.9 * k,
+        "laugh",
+        3,
+        46,
+        10,
+        1 - 2.56 * turn,
+        steps(0, 4.2, 0.85),
+        jump(2, 2.63, 0.45),
+      );
+      act(
+        0,
+        -6 + 5.35 * catchup,
+        -0.26 + 2.34 * catchup,
+        t < 5.54 ? "smile" : "confused",
+        t >= 5.54 ? 4 : -1,
+        22 + 70 * u(5.6, 6.4),
+        22 + 62 * u(5.6, 6.4),
+        1.16 - 0.7 * u(4.6, 6.2),
+        steps(0.85, 5.64, 0.76),
+        0,
+        0.82,
+        16,
+        -12,
+      );
+      act(
+        2,
+        3.85 - 1.45 * p(0, 3.7),
+        -1.45,
+        "happy",
+        3,
+        48,
+        19,
+        -1.56 + 2.8 * u(3.45, 5.6),
+        steps(0, 3.7, 0.65),
+      );
+      if (t < 3.36) {
+        cam(
+          -2.58 + 4.12 * k,
+          2.43,
+          13.6 - 1.6 * k,
+          -2.8 + 3 * k,
+          3.3 - 3 * k,
+          1.12,
         );
+        for (let i = 0; i < 3; i++)
+          heart(
+            i,
+            -2.25 + 4 * k + (i - 1) * 0.68,
+            2.87 + 0.24 * sin(i + t * 4),
+            0.98 + 2.9 * k,
+            0.48 * u(0.9 + i * 0.37, 1.18 + i * 0.37),
+          );
+      } else if (t < 5.54) follow(0, 4.8, 1.62, 9, 2, 0.74);
+      else cam(-0.14, 2.18, 9.8, -3 + 2 * u(5.54, 7.66), 0.5, 1.91);
     } else if (t < 18.32) {
       clinic.visible = true;
-      const dad = t >= 14.24,
-        close = t < 7.66 || (t >= 10.48 && !dad);
-      cam(
-        dad ? 0.88 : close ? 0 : 0.48,
-        dad ? 2.33 : 2.25,
-        dad ? 8.7 - 0.9 * p(15, 17) : close ? 6.3 - 1.55 * p(5.5, 6.3) : 8.8,
-      );
+      const reach = u(7.66, 9),
+        wipe = u(8.55, 9.22) * (1 - u(12.35, 13.38)),
+        back = u(12.43, 13.87),
+        dad = p(11.58, 14.85);
       act(
         0,
-        0,
-        0.46,
-        t < 5.92 ? "confused" : "shock",
-        t > 5.86 ? 4 : -1,
-        35,
-        45,
-        0,
-        0,
+        -0.5 - 0.64 * back,
+        0.48 + 0.84 * back,
+        t < 12.5 ? "confused" : "shock",
+        4,
+        15 + 65 * back,
+        36,
+        0.98 - 2.14 * u(13.2, 14.64),
+        steps(12.43, 13.87, 0.5),
         0,
         0.78,
+        0,
+        -14,
+        -7 * wipe,
       );
-      if (t >= 7.66)
-        act(
-          dad ? 3 : 2,
-          1.47,
-          -0.4,
-          dad ? (t > 16.2 ? "laugh" : "confused") : "shock",
-          -1,
-          24,
-          86,
-          -0.59,
-        );
-      if (t >= 8.38 && t < 13.34) {
+      act(
+        2,
+        3.5 - 2.25 * reach + 1.44 * back,
+        -1.1 + 1.59 * reach,
+        t < 11.92 ? "smile" : "shock",
+        -1,
+        14 + 80 * wipe + 12 * sin(t * 12) * wipe,
+        13,
+        -1.51,
+        steps(7.66, 9) + steps(12.43, 13.87, 0.6),
+        0,
+        1,
+        0,
+        14,
+        14 * wipe,
+      );
+      act(
+        3,
+        -4.6 + 2 * dad,
+        -1.4 + 2.72 * dad,
+        t < 16.36 ? "confused" : "laugh",
+        -1,
+        22 + 58 * u(14.35, 15.56),
+        16 + 66 * u(15.76, 16.4),
+        0.81 + 0.55 * dad,
+        steps(11.58, 14.85, 0.61),
+        jump(16.36, 17.08, 0.27),
+        1,
+        -15,
+        14,
+        8 * dad,
+      );
+      if (t < 13.36) {
         tissue.visible = true;
-        tissue.position.set(0.1 + 0.55 * sin(t * 11), 2.84 + 0.11 * w, 1.25);
-        tissue.rotation.z = w * 0.3;
+        tissue.position.copy(hand(2, "L"));
+        tissue.position.x -= 0.12;
+        tissue.rotation.z = sin(t * 12) * 0.34;
       }
+      if (t < 9.32) cam(0.52, 2.22, 11, 4 - 3 * reach, 2.62);
+      else if (t < 11.56) cam(0.12, 2.27, 8.8, -2.7, 1.3, 0.56);
+      else if (t < 14.24) cam(-0.26, 2.3, 11.4, 3, 2.8, 0.76);
+      else if (t < 16.1) cam(-1.9, 2.14, 10.5, -3, 1.24, 1.2);
+      else cam(-1.35, 2.38, 10.7, 3.72, -0.34, 1.36);
     } else if (t < 30) {
       const home = (t >= 20.1 && t < 22.02) || (t >= 23.84 && t < 25.66);
-      bed.visible = home;
+      const drop = t < 20.1 ? 19.08 : 23.36,
+        fall = u(drop - 0.6, drop),
+        impact = u(drop, drop + 0.4);
       stall.visible = !home;
-      const hit = t >= 22.02 && t < 23.84;
-      cam(0, hit ? 2.85 : 2.34, home ? 8 : hit ? 9.4 : t > 27.66 ? 5.8 : 8.6);
-      act(
-        t >= 23.84 ? 5 : 4,
-        0,
-        0,
-        hit ? "shock" : home ? "confused" : t >= 27.66 ? "angry" : "smile",
-        t < 19.08 ? 3 : t < 23.48 ? 2 : 1,
-        t >= 27.66 ? 83 : 14,
-        home ? 112 : 30,
-        0,
-        t >= 25.66 && t < 26.72 ? 1 : 0,
-        home ? 1 + Math.abs(w) * 0.23 : 0,
-      );
-      if (hit) {
-        fruit.visible = true;
-        fruit.position.set(0, 6.34 - 2.71 * p(22.63, 23.36) ** 2, 0.45);
-        fruit.rotation.z = t * 5;
+      bed.visible = home;
+      if (home) {
+        const start = t < 22.02 ? 20.1 : 23.84,
+          h = u(start, start + 0.58),
+          exit = p(start + 0.68, start + 1.76);
+        act(
+          t < 22.02 ? 4 : 5,
+          exit * 1.96,
+          -0.28,
+          t < start + 0.6 ? "shock" : "angry",
+          t < 22.02 ? 2 : 1,
+          130 - 104 * h,
+          128 - 96 * h,
+          exit * 1.57,
+          steps(start + 0.68, start + 1.76),
+          1 - 1 * exit + jump(start, start + 0.76, 0.66),
+        );
+        act(
+          3,
+          -3.4 + 1.16 * h,
+          -0.38,
+          "shock",
+          -1,
+          96,
+          72,
+          1.3,
+          steps(start, start + 0.58),
+          0,
+          1,
+          0,
+          -16,
+        );
+        cam(0.42 * exit, 2.33, 11, 4 - 6 * h, 4.65 - 2 * h);
+      } else {
+        const chase = p(25.66, 27.93),
+          pay = u(28, 29.33);
+        const cust = t < 25.66 ? 1.91 + 0.93 * impact : 1.04 + 2.96 * chase;
+        act(
+          0,
+          cust,
+          0.66,
+          t < drop ? "happy" : "shock",
+          -1,
+          48 + 29 * pay,
+          22,
+          -1.09 + 2.46 * u(23.4, 23.83) - 2.68 * u(27.26, 28.07),
+          t < 25.66 ? steps(drop, drop + 0.4) : steps(25.66, 27.93, 0.78),
+          jump(drop, drop + 0.48, 0.35),
+        );
+        if (t < 25.66) {
+          act(
+            4,
+            -0.26 + 0.38 * fall,
+            0,
+            fall > 0.33 ? "shock" : "smile",
+            t < 22 ? 3 : 2,
+            76,
+            38,
+            0.73,
+            0,
+            -0.85 * impact,
+            1,
+            14,
+            -28 * fall,
+            31 * impact,
+          );
+          fruit.visible = true;
+          fruit.position.set(
+            0.09 + 0.8 * impact,
+            6.2 - 2.47 * fall ** 2 + 0.49 * sin(impact * pi) - 0.47 * impact,
+            0.28 + 0.73 * impact,
+          );
+          fruit.rotation.z = fall * 3 + impact * 4;
+          heart(0, 0.2 - 0.8 * impact, 2.43 + 3 * impact, 0.91, 0.59 * impact);
+          cam(0.67, 2.82, 12.6 - 1.8 * fall, t < 22 ? -3 : 3.4, 1.08);
+        } else {
+          act(
+            5,
+            -0.94 + 2.69 * chase,
+            0,
+            "angry",
+            1,
+            22,
+            64 + 19 * pay,
+            1.22,
+            steps(25.66, 27.93, 1.12),
+          );
+          cash.visible = t > 27.66;
+          cash.position.copy(hand(0, "L")).lerp(hand(5, "R"), pay);
+          cash.position.z += 0.2;
+          if (t < 27.66) follow(5, 3, 1.6, 11, 2, 1.1);
+          else cam(2.86, 2.09, 11.9, -3 + 4 * pay, 2.4, 0.7);
+        }
       }
-      if (t < 20.1) heart(0, 0, 2.06 + 3 * p(19, 20), 1, 0.58);
     } else if (t < 40.5 || (t >= 77.88 && t < 80.74)) {
       barber.visible = true;
       const disaster = t > 70,
-        solo = t < 37.28,
+        walkIn = p(33.94, 37.97),
         zero = (t >= 31.22 && t < 33.94) || t >= 79.88;
-      cam(
-        solo ? 0 : disaster ? -1 + 1.92 * p(78.8, 79.8) : 0,
-        2.65,
-        solo ? 6.88 : disaster ? 6.7 : 8.65,
+      const pos = t < 33.94 ? 0.83 : -5.3 + 6.13 * walkIn,
+        cut = t >= 37.93;
+      act(
+        5,
+        pos,
+        0.12,
+        zero ? "shock" : "confused",
+        zero ? 0 : 1,
+        24,
+        28,
+        1.57 - 1.72 * u(37.54, 38.25) - 1.06 * (t < 33.94 ? 1 : 0),
+        steps(33.94, 37.97, 0.88),
       );
-      const x = solo ? 0 : 0.96;
-      act(5, x, 0, zero ? "shock" : "confused", zero ? 0 : 1);
-      if (t >= 37.28) {
+      const approach = u(30, 32.03),
+        snip = t >= 78.5 ? 0 : sin(t * 19);
+      act(
+        6,
+        t < 33.94 ? -3.24 + 2.19 * approach : -1.09,
+        -0.19,
+        disaster || zero ? "shock" : "happy",
+        t >= 78.5 ? 0 : -1,
+        zero ? 84 : 18,
+        cut ? 115 + snip * 6 : 76,
+        1.38,
+        steps(30, 32.03, 0.71),
+        0,
+        1,
+        8,
+        -11,
+        cut ? 13 : 0,
+      );
+      if (t >= 33.94) {
         helmet.visible = true;
-        helmet.position.set(x, 3.33 + 2 * (1 - p(37.28, 37.85)), 0);
+        helmet.position.set(pos, 3.34 + 1.68 * (1 - u(36.62, 37.65)), 0.12);
+        if (cut) {
+          scissors.visible = true;
+          scissors.position.copy(hand(6, "R"));
+          scissors.position.y += 0.25;
+          scissors.rotation.z = -1.2;
+          blades.forEach(
+            (g, i) => (g.rotation.z = (i ? 1 : -1) * (0.32 + 0.21 * snip)),
+          );
+        }
       }
-      if (!solo) {
-        act(6, -1.11, -0.39, "shock", t >= 78.5 ? 0 : -1, 92, 22, 0.58);
-        scissors.visible = true;
-        scissors.position.set(0.1, 3.23, 0.85);
-        scissors.rotation.z = -1.2;
-        blades.forEach(
-          (g, i) =>
-            (g.rotation.z =
-              (i ? 1 : -1) * (0.31 + (t >= 78.5 ? 0 : 0.22 * sin(t * 21)))),
+      if (t < 31.92) cam(-0.4, 2.2, 11.8, 3, 1.68);
+      else if (t < 33.94) cam(0.16, 2.24, 10.6, -3.2, 2.5);
+      else if (t < 38.2) follow(5, 4.3, 1.6, 10.4, 2.3, 0.47);
+      else
+        cam(
+          disaster ? -0.73 + 1.43 * u(78.5, 79.88) : 0,
+          2.6,
+          10.48,
+          disaster ? -3 : 2.4,
+          disaster ? 0.51 : 2.8,
         );
-      }
     } else if (
       t < 63.68 ||
       (t >= 95.3 && t < 110.1) ||
       (t >= 112.58 && t < 115.3)
     ) {
-      const end = t > 95,
-        training = t >= 49.3 && !end,
-        kid = t >= 60.08 && !end;
+      const end = t >= 95.3,
+        training = t >= 49.3 && !end;
       machine.visible = true;
       gate.visible = end;
       bank.visible = !end;
       modes.forEach((s, i) => (s.visible = i === (end ? 2 : training ? 1 : 0)));
-      door.position.y = 3.9 * (1 - p(97.1, 98.74));
+      door.position.y = 3.9 * (1 - u(97.1, 98.74));
       alarm.material = mat(sin(t * 16) > 0 ? red : yellow);
-      const running = end && t < 100.58,
-        press = end
-          ? p(103.3, 104.3)
-          : training
-            ? p(49.94, 50.96) * (1 - p(51.66, 52.36))
-            : p(44.18, 45.18);
-      if (running) {
-        const u = p(95.3, 97.6);
-        cam(-1, 2.43, t < 97.1 ? 8.8 : 7.6, t < 97.1 ? 2.1 : -1);
-        act(0, -1, 2.57 - 3 * u, "shock", 4, 20, 20, pi, u < 1 ? 1.3 : 0);
-      } else {
-        cam(
-          t < 44.18
-            ? 0
-            : kid
-              ? -0.92
-              : t >= 106.62
-                ? 1.34
-                : t >= 100.58 && t < 103.3
-                  ? 1.27
-                  : t >= 51.66 && t < 54.12
-                    ? -1
-                    : 0.22,
-          t < 44.18
-            ? 2.92
-            : kid
-              ? 1.73
-              : t >= 106.62
-                ? 3.88
-                : t >= 46.94 && t < 49.3
-                  ? 3.64
-                  : 2.55,
-          t < 44.18
-            ? 12 - 2 * p(40.5, 44)
-            : kid
-              ? 6.3
-              : t >= 106.62
-                ? 5.48
-                : t >= 51.66 && t < 54.12
-                  ? 6.2
-                  : t >= 100.58 && t < 103.3
-                    ? 5.6
-                    : 8.8,
+      if (t < 49.3) {
+        // Join the queue, step up to the scanner and turn back to the children.
+        const k = p(40.5, 45.18),
+          leave = p(47.52, 49.3);
+        act(
+          3,
+          -5.6 + 5.34 * k - 1.7 * leave,
+          -0.56 + 0.56 * k + 2.64 * leave,
+          "smile",
+          t < 46.5 ? 3 : 2,
+          38,
+          20,
+          1.45 - 2.25 * u(47.22, 48),
+          steps(40.5, 45.18, 0.74) + steps(47.52, 49.3),
         );
         act(
-          kid ? 1 : training || end ? 0 : 3,
-          -1.19 + 0.93 * press,
-          kid ? 0.7 : 0,
-          kid ? "laugh" : training && t > 51.66 ? "shock" : "smile",
-          kid ? -1 : training || end ? 4 : t < 46.5 ? 3 : 2,
-          kid ? 80 : 25,
-          kid ? 70 : 18,
-          press * 1.37,
           0,
-          kid ? 0.17 * Math.abs(w) : 0,
+          -7 + 4.45 * k,
+          -0.68,
+          t < 46 ? "smile" : "shock",
+          4,
+          41,
+          20,
+          1.29,
+          steps(40.5, 45.18, 0.7),
+          0,
+          1,
+          8,
+          -8,
         );
+        act(
+          1,
+          -7.88 + 4.8 * k,
+          1.23,
+          "happy",
+          3,
+          72,
+          16,
+          1.38,
+          steps(40.5, 45.18, 0.84),
+          jump(46.4, 47.16, 0.44),
+        );
+        if (t < 42.62) follow(3, 3.2, 3.83, 12, 2.53, -0.82);
+        else if (t < 44.62) cam(-1.18, 2.9, 14, -3.5, 3.6);
+        else if (t < 46.94) cam(-0.44, 2.53, 10.7, -2.4, 0.16);
+        else cam(0.5, 3.32, 10.5, 2.1, 2.33);
+      } else if (training) {
+        const step = p(49.3, 50.96),
+          bounce = u(51.66, 52.73),
+          reach = u(59.94, 61.7),
+          kid = p(53.05, 56.4),
+          scoop = u(55.3, 56.48) * (1 - u(57.2, 58.4));
+        act(
+          0,
+          -2.55 + 2.29 * step - 2.46 * bounce + 0.87 * reach,
+          -0.68 + 0.68 * step + 0.36 * bounce,
+          t < 51.66 ? "happy" : t < 57 ? "shock" : "confused",
+          4,
+          18 + 97 * bounce - 90 * u(53.4, 54.7) + 51 * reach,
+          20 + 96 * bounce - 97 * u(53.4, 54.7),
+          1.31 - 0.78 * bounce + 0.47 * u(54.5, 56.5) + 0.15 * reach,
+          steps(49.3, 50.96, 0.82) +
+            steps(51.66, 52.73, 1.16) +
+            steps(59.94, 61.7, 0.45),
+          jump(51.66, 52.78, 0.62),
+          1,
+          0,
+          17 * reach,
+        );
+        act(
+          1,
+          -3.08 + 3.44 * kid - 0.43 * reach,
+          1.23 + 0.46 * kid,
+          "laugh",
+          -1,
+          18 + 57 * reach,
+          18 + 29 * kid,
+          -0.65 + 1.95 * (1 - kid) - 0.54 * reach,
+          steps(53.05, 56.4, 0.87) + steps(59.94, 61.7, 0.46),
+          jump(61.7, 62.45, 0.42),
+          0.75,
+          -12,
+          18 * scoop - 19 * reach,
+          36 * scoop,
+        );
+        bag.rotation.x = 1.55 * reach;
+        if (t < 51.66) cam(-0.85, 2.53, 11.7, 2.74 - 4.2 * step, 1.45);
+        else if (t < 54.12) cam(-0.44 - 1.08 * bounce, 2.58, 11.35, -4, 1.63);
+        else if (t < 56.92) follow(1, 3, 3.8, 10, 1.45, -0.47);
+        else if (t < 60.08) cam(-0.71, 2.36, 12.8, -2.86, 2.08, 0.83);
+        else cam(-0.86, 1.87, 9.7, 2.48 - 3 * reach, 0.81, 1.32);
+        for (let i = 0; i < 24; i++) {
+          const fire = p(51.66 + i * 0.028, 52.53 + i * 0.028),
+            down = p(52.53 + i * 0.028, 53.55 + i * 0.044);
+          if (t < 58 + i * 0.042) {
+            if (t < 56.4 + i * 0.053)
+              sweet(
+                i,
+                1.4 +
+                  0.37 * sin(i * 3.4) -
+                  fire * 3.49 +
+                  down * (2 + 0.73 * sin(i)),
+                3.32 +
+                  i * 0.08 -
+                  fire * (1.17 + i * 0.054) +
+                  0.75 * sin(fire * pi) -
+                  down * (2 + i * 0.026) +
+                  0.41 * sin(pi * down),
+                0.24 + fire * 0.69 + down * (0.62 + 0.48 * sin(4 * i)),
+              );
+          } else sweet(i, 1.4 + 0.38 * sin(i), 3.32 + i * 0.08, 0.28);
+        }
+      } else {
+        // Clear the petrified crowd, reach the shutter too late, double back to the side window.
+        const sprint = p(95.3, 98.31),
+          sidestep = p(100.58, 102.04),
+          press = u(103.3, 104.75),
+          blast = u(112.58, 113.37);
+        act(
+          0,
+          -8.2 + 6.16 * sprint + 0.79 * sidestep + 1 * press - 1.73 * blast,
+          3.15 - 3.48 * sprint + 0.33 * sidestep + 0.86 * blast,
+          t < 102 ? "shock" : "grimace",
+          4,
+          21 + 78 * u(97.44, 98.19) - 66 * sidestep + 74 * blast,
+          12 + 69 * u(97.44, 98.19) - 64 * sidestep + 79 * blast,
+          2.1 + 0.91 * u(97.49, 98.43) - 1.52 * u(99.52, 100.97) - 0.79 * blast,
+          steps(95.3, 98.31, 1.38) +
+            steps(100.58, 102.04, 0.73) +
+            steps(103.3, 104.28, 0.48),
+          jump(97.66, 98.54, 0.45) + jump(112.58, 113.54, 0.54),
+          1,
+          0,
+          -19 * blast,
+        );
+        act(6, -4.7, 0.06, "shock", 0, 95, 30, 1.14);
+        act(3, -7.61, 1.1, "shock", 0, 84, 52, 0.43);
+        if (t < 97.1) follow(0, -3.46, 3.78, 12.8, 2, 1);
+        else if (t < 98.74) cam(-2.17, 2.47, 11.3, -4.42, 3.85);
+        else if (t < 100.58) cam(-0.74, 2.16, 11.3, 3.2, 0.38);
+        else if (t < 103.3)
+          cam(-1.19 + 1.92 * sidestep, 2.24, 10.72, -2.5, 2.76);
+        else if (t < 105.54) cam(-0.13, 2.27, 10.22, -2.16, 0.39);
+        else if (t < 106.62) cam(-0.29, 2.71, 9.78, 2.45, 3.88);
+        else if (t < 110.1)
+          cam(
+            0.32,
+            2.75 + 1.2 * u(106.62, 108.28),
+            11,
+            -3.15 + 4 * u(106.62, 110.1),
+            0.8,
+          );
+        else cam(0.3, 2.76 + 2.7 * u(112.58, 115.3), 13.6, -4.1, -1.27);
       }
       machine.rotation.z = t >= 106.62 && t < 109.46 ? 0.044 * sin(t * 38) : 0;
-      if (training) {
-        for (let i = 0; i < 24; i++) {
-          const u = p(51.66 + i * 0.028, 52.45 + i * 0.028);
-          if (t < 53.22 + i * 0.028 || t > 58 + i * 0.044)
-            sweet(
-              i,
-              1.4 + 0.48 * sin(i * 3.4) - u * (t > 58 ? 0 : 2.62),
-              3.32 +
-                i * 0.08 -
-                (t > 58 ? 0 : u * (1.17 + i * 0.054)) +
-                0.75 * sin(u * pi),
-              0.25 + (t > 58 ? 0 : u * 1.05),
-            );
-        }
-      } else if (t < 112.58) {
+      if (!training && t < 112.58) {
         for (let i = 0; i < 6; i++) {
           const v = (i / 6 + t * 0.49 - 2.13 * Math.max(0, t - 109.04)) % 1;
           heart(i, 1.4 + 0.28 * sin(i * 4), 3.24 + v * 2, 0.32, 0.38);
@@ -695,7 +1032,7 @@ export function world() {
             0.82,
             0.55,
           );
-      } else
+      } else if (!training)
         for (let i = 0; i < 56; i++) {
           const v = ((t - 112.58) * 0.76 + i / 56) % 1;
           heart(
@@ -708,112 +1045,279 @@ export function world() {
         }
     } else if (t < 77.88) {
       party.visible = true;
-      lever.rotation.z = 0.92 + 0.09 * w;
-      cam(
-        t > 69.88 && t < 74.02 ? 0 : 0.22 * sin(t),
-        t > 69.88 && t < 74.02 ? 1.83 : 2.81,
-        t > 69.88 && t < 74.02 ? 7.92 : 9.5 + 2 * p(74, 77),
+      const entry = p(63.68, 65.88),
+        pull = u(73.42, 74.14),
+        panic = u(74.02, 75.44);
+      lever.rotation.z = 0.48 + 0.78 * pull;
+      act(
+        7,
+        -3.7 + 3.7 * entry,
+        0,
+        t < 74.02 ? "laugh" : "shock",
+        -1,
+        28 + 104 * entry,
+        28 + 78 * u(69.88, 71.42) - 25 * pull,
+        1.4 * (1 - u(65.02, 66.28)),
+        steps(63.68, 65.88, 0.96),
+        jump(74.02, 74.84, 0.43),
+        1,
+        18 * sin(t * 2),
+        18 * pull,
+        12 * pull,
       );
-      act(7, 0, 0, t < 70 ? "laugh" : "shock", -1, 120, t < 69 ? 52 : 88);
-      for (let i = 0; i < 56 && t >= 74.02; i++) {
-        const v = ((t - 74.02) * 0.77 + i / 56) % 1;
-        heart(
-          i,
-          4 * sin(i * 5) * (1 - v) + 1.5 * v,
-          v * 6,
-          0.8 + 2 * sin(i * 81),
-          0.51 - 0.22 * v,
-        );
-      }
-    } else if (t < 95.3) {
-      bank.visible = true;
-      if (t < 84.92) {
-        cam(0.25, 1.82, 6.12 - 1.34 * p(82.86, 84));
-        act(1, 0, 0, "shock", t >= 83.44 ? 0 : 1, 80, 13);
-      } else if (t < 90.44) {
-        cam(0, 2.88, t < 88.74 ? 5.71 : 8);
+      const audience = [3, 6, 1, 0, 2, 5];
+      for (let i = 0; i < audience.length; i++) {
+        const n = audience[i],
+          j = i % 2 ? 1 : -1,
+          row = Math.floor(i / 2),
+          arrive = p(63.68 + 0.24 * row, 67.2 + 0.24 * row),
+          freeze =
+            t > 75.2 + i * 0.44 && n !== 0 && n !== 1 && n !== 6 && n !== 5;
+        const x = j * (2.36 + row * 0.67 + 0.84 * (1 - arrive) + 0.55 * panic),
+          z = 1.56 + 1.95 * row + 3.2 * (1 - arrive) + 0.57 * panic;
         act(
-          0,
-          0,
-          0,
-          t < 88.74 ? "confused" : "laugh",
-          t >= 86.26 && t < 88.74 ? 5 : 4,
-          76,
-          116,
-          0,
-          0,
-          t > 88.74 ? 0.47 * Math.abs(w) : 0,
+          n,
+          x,
+          z,
+          panic ? "shock" : "happy",
+          freeze ? 0 : -1,
+          28 + 62 * panic,
+          38 + 53 * panic,
+          -j * (1.78 + 0.26 * row) + j * panic * 0.68,
+          steps(63.68 + 0.24 * row, 67.2 + 0.24 * row, 0.74) +
+            steps(74.02, 75.17, 0.53),
+          jump(74.05, 75.14, 0.49),
         );
-      } else {
+        if (t >= 74.02 && n !== 0)
+          for (let k = 0; k < 3; k++) {
+            const v = p(
+              74.02 + i * 0.28 + k * 0.23,
+              75.89 + i * 0.27 + k * 0.23,
+            );
+            heart(
+              i * 3 + k,
+              x * (1 - v) + 0.5 * sin(i + 6 * v),
+              1.94 + v * 6,
+              z * (1 - v),
+              0.44 * sin(pi * v),
+            );
+          }
+      }
+      confetti.forEach((m, i) => {
+        m.visible = t < 74.02;
+        m.position.set(
+          4.24 * sin(17 * i),
+          7 - 7 * ((t * 0.3 + i / 36) % 1),
+          2 + 2 * sin(i),
+        );
+        m.rotation.set(i, t * 3, t * 5 + i);
+      });
+      if (t < 65.64) follow(7, 1.8, 4.8, 14, 2.48, 0.6);
+      else if (t < 67.54) cam(0, 2.1, 16.24, 4.8, 6.81, 1.86);
+      else if (t < 69.88) cam(0, 2.1, 15, -2.4, 3.68, 1.63);
+      else if (t < 71.42) cam(0, 2.45, 13.8, 1.66, 3.6);
+      else if (t < 74.02) cam(0, 1.97, 9.4, -0.34 + 0.56 * pull, 0.12);
+      else
+        cam(0, 2.41 + 2.76 * panic, 16, -5.5 + 8 * panic, 6.3 - 6 * panic, 2.6);
+    } else if (t < 95.3) {
+      const offer = u(80.74, 82.27),
+        rock = t >= 83.44,
+        catchUp = p(81.3, 84.11),
+        turn = u(88.74, 90.44),
+        dash = p(90.84, 95.3);
+      bank.visible = t < 90.44;
+      act(
+        1,
+        1.96 - 1.16 * offer,
+        0.86,
+        "shock",
+        rock ? 0 : 1,
+        24 + 54 * offer,
+        23,
+        -1.06,
+        steps(80.74, 82.27, 0.58),
+      );
+      bag.rotation.x = 1.55 * offer;
+      act(
+        0,
+        -4.42 + 3.47 * catchUp - 6.8 * dash,
+        0.16 + 0.42 * catchUp + 2 * dash,
+        t < 84.92 ? "shock" : t < 88.74 ? "confused" : "angry",
+        t >= 86.26 && t < 88.74 ? 5 : 4,
+        17 + 65 * catchUp * (1 - turn),
+        24 + 56 * u(83.1, 84.7) * (1 - turn),
+        0.89 - 2.2 * turn,
+        steps(81.3, 84.11, 0.96) + steps(90.84, 95.3, 1.24),
+        0,
+        1,
+        0,
+        17 * (1 - turn),
+        11 * offer * (1 - turn),
+      );
+      act(3, -2.84, -1.41, "shock", 0, 116, 44, 0.71);
+      act(2, 2.8, -1.35, "shock", 0, 84, 27, -0.76);
+      if (t < 83.44)
+        heart(
+          0,
+          0.8 + 1.3 * p(82.02, 83.44),
+          1.93 + 4 * p(82.02, 83.44),
+          1,
+          0.4 * u(82.02, 82.46),
+        );
+      if (t < 82.86) cam(0.36, 2, 12.84, 3.5, 3.44, 0.7);
+      else if (t < 84.92) cam(0.23, 1.71, 9.21, -2.1, 0.4, 1.12);
+      else if (t < 86.26) cam(-0.34, 2.05, 11.4, 4.18, 4.39, 0.64);
+      else if (t < 88.74) cam(-0.57, 2.82, 9.75, 3, 1.7, 0.69);
+      else if (t < 90.44) cam(-0.04, 2.11, 12.36, -2.1, 1.72, 0.64);
+      else {
         gate.visible = true;
-        door.position.y = 2.4;
+        door.position.y = 3.9;
         alarm.material = mat(sin(t * 17) > 0 ? yellow : red);
-        cam(-1, 3.76, 6.7 + 3 * p(91.8, 94.3));
         for (let i = 0; i < 12; i++)
-          heart(i, -1 + 1.76 * sin(i), ((i / 12 + t * 0.68) % 1) * 3.2, 0);
+          heart(i, -1 + 1.54 * sin(i), ((i / 12 + t * 0.68) % 1) * 3.6, -1.44);
+        if (t < 91.8) cam(-1, 3.76, 10, -3.4, 0.68);
+        else follow(0, -4.24, 2.4, 11.5, 2, -0.51);
       }
     } else if (t < 112.58) {
       pipe.visible = true;
-      cam(1 - 2 * p(110.1, 112.58), 2.06, 7.5);
-      for (let i = 0; i < 12; i++)
-        heart(i, 6 - 12 * ((i / 12 + t * 0.61) % 1), 1.8, 1.44, 0.61);
+      cam(4.3 - 8.6 * p(110.1, 112.58), 2.06, 9.5, 2, 1.3);
+      for (let i = 0; i < 22; i++)
+        heart(i, 12 - 24 * ((i / 22 + t * 0.42) % 1), 1.8, 1.44, 0.61);
     } else if (t < 121.16) {
       bank.visible = true;
-      const u = p(115.3, 119.4);
-      cam(0, 7.4 - 5 * u, 12 - 3 * u, 2 * sin(t), -1);
-      for (const j of [-1, 1])
-        act(j > 0 ? 1 : 6, j, 0, "happy", t < 119.88 ? 0 : 3, 82, 82);
-      for (let i = 0; i < 56; i++) {
-        const v = (i / 56 + t * 0.42) % 1;
-        heart(
-          i,
-          4.66 * sin(71 * i) * (1 - u) + (i % 2 ? 1 : -1) * u,
-          11 - v * 9.3,
-          -3 + 4 * sin(i),
-          0.26 + 0.42 * v,
-        );
-      }
-    } else {
-      const hug = p(123.24, 123.91) * (1 - p(124.88, 125.6)),
-        solo = t >= 124.88 && t < 131.42,
-        dad = t >= 137.4;
+      const descend = u(115.3, 119.4);
       cam(
-        solo ? 1.12 : 0,
-        solo ? 1.71 : 2.05,
-        solo ? 6.85 - 0.55 * p(127.78, 129) : 8.75 - 1.1 * hug,
-        solo ? 0.18 : 0.53 * w,
-        solo ? 1.42 : 0.43,
+        0,
+        7.4 - 5 * descend,
+        16 - 2 * descend,
+        4.7 - 8 * descend,
+        -1 + 5 * descend,
+        1.26,
       );
+      const saved = [3, 6, 2, 5, 1];
+      saved.forEach((n, i) => {
+        const x = [-2.84, 2.91, 2.36, -2.69, 0.8][i],
+          z = [-1.41, -1.35, 2.84, 2.84, 0.86][i],
+          landing = 118.66 + i * 0.61;
+        const wake = t >= landing;
+        act(
+          n,
+          x,
+          z,
+          wake ? "happy" : "shock",
+          wake ? 3 : 0,
+          n === 1 ? 78 : 104,
+          n === 1 ? 23 : 70,
+          x > 0 ? -1.06 : 0.94,
+          0,
+          jump(landing, landing + 0.72, 0.33),
+        );
+        for (let k = 0; k < 10; k++) {
+          const v = u(landing - 3.6 + k * 0.12, landing + k * 0.04);
+          heart(
+            i * 10 + k,
+            x + (1 - v) * 6.7 * sin(41 * i + k),
+            2.13 + (1 - v) * (6 + k * 0.36),
+            z + (1 - v) * 4 * sin(k * 3 + i),
+            0.54 * (1 - u(landing - 0.24, landing + 0.26)),
+          );
+        }
+      });
+    } else {
+      // Match the frozen hand, run in, hug, inspect the bag, then walk home together.
+      const wake = u(121.16, 122.24),
+        run = p(121.16, 123.76),
+        hug = u(123.23, 123.87) * (1 - u(124.44, 125.37)),
+        check = u(124.88, 126.76) * (1 - u(127.78, 128.64)),
+        ask = u(127.78, 129.56);
+      const home = p(131.42, 140.68),
+        give = u(133.84, 135.36) * (1 - u(136.6, 137.42));
+      const x = -5.76 + 5.27 * run - 0.87 * ask + 9.1 * home,
+        z = 0.31 + 3.24 * home;
+      const kid = 0.8 - 0.32 * hug - 0.72 * ask + 9.1 * home;
+      bank.visible = t < 131.42;
       act(
         1,
-        0.88 - 0.36 * hug,
-        0.34,
-        t < 121.96 ? "shock" : t < 127.78 ? "happy" : "angry",
+        kid,
+        0.86 + 3.84 * home,
+        t < 121.96
+          ? "shock"
+          : t < 127.78
+            ? "happy"
+            : give > 0.4
+              ? "laugh"
+              : "angry",
         t < 121.96 ? 0 : -1,
-        76 + 14 * w,
-        25 + 63 * hug,
-        -0.82 * hug,
-        0,
-        t >= 127.78 ? 0.1 * Math.abs(w) : 0,
+        78 + 15 * sin(t * 12) * wake * (1 - run) - 28 * check,
+        23 + 64 * hug + 55 * ask,
+        -1.06 -
+          0.56 * hug +
+          1.17 * check +
+          2.26 * u(130.6, 131.88) -
+          0.64 * give,
+        steps(127.78, 129.56, 0.52) + steps(131.42, 140.68, 0.87),
+        jump(127.78, 128.46, 0.32),
+        0.75,
+        -26 * home,
+        31 * check - 12 * ask,
+        16 * check,
       );
-      if (!solo)
+      bag.rotation.x = 1.55 + 0.84 * check;
+      act(
+        0,
+        x + 0.25 * hug,
+        z,
+        t < 126.76 ? "happy" : "grimace",
+        4,
+        16 + 71 * hug + 63 * give,
+        22 + 64 * hug + 47 * ask * (1 - home),
+        1.42 - 0.33 * ask - 0.5 * give,
+        steps(121.16, 123.76, 1.25) +
+          steps(127.78, 129.56, 0.65) +
+          steps(131.42, 140.68, 0.77),
+        0,
+        1,
+        0,
+        17,
+        18 * hug,
+      );
+      if (t >= 131.42) {
+        const dad = p(135.2, 138.82);
         act(
-          0,
-          -1 + 0.52 * hug,
-          0,
-          t < 126 ? "happy" : "grimace",
-          4,
-          45 + 44 * hug,
-          23 + 65 * hug,
-          0.95 * hug,
+          3,
+          9.44 - 3.14 * dad,
+          1.36 + dad,
+          "laugh",
+          -1,
+          22 + 89 * dad,
+          19 + 56 * dad,
+          -1.29 + 2.1 * u(138.22, 140.68),
+          steps(135.2, 138.82, 0.71),
         );
-      if (dad) act(3, 0, -1.74, "laugh", -1, 123, 114);
-      if (t >= 131.42 && t < 137.4)
         for (let i = 0; i < 10; i++) {
-          const v = (i / 10 + t * 0.55) % 1;
-          sweet(i, -0.65 + 2 * v, 1.74 + 1.2 * sin(pi * v), 1.49);
+          const v = p(134.41 + 0.16 * i, 135.3 + 0.16 * i);
+          if (v > 0 && v < 1) {
+            const pt = hand(0, "L").lerp(
+              bag.getWorldPosition(new T.Vector3()),
+              v,
+            );
+            sweet(i, pt.x, pt.y + sin(v * pi) * 0.92, pt.z + 0.18);
+          }
         }
+      }
+      if (t < 122.24) cam(0.64, 1.72, 9.75, -3.16, 0.82, 0.91);
+      else if (t < 123.66) follow(0, -3.8, 2.48, 11.81, 1.87, 1.07);
+      else if (t < 124.88) cam(0.22, 1.86, 9.96, 3.57 - 5 * hug, 1.14, 0.84);
+      else if (t < 126.76) cam(0.42, 1.7, 9.8, 3.67, 4.78, 1.12);
+      else if (t < 128.34) cam(0.14, 1.94, 10.2, -2.31, 0.64, 0.78);
+      else if (t < 131.42) cam(-0.66, 2.14, 11.8, 3.63, -0.29, 0.63);
+      else if (t < 134.46) follow(0, 4.5, 2.7, 12.61, 2.22, 1.25);
+      else if (t < 137.4) follow(0, -2.84, 3.24, 11.27, 2.05, 1);
+      else follow(0, 4.46, 2 + 2.61 * home, 14, 2.44, 0.62);
     }
+    for (const c of cast)
+      for (const n of c.nums)
+        if (n.visible) n.quaternion.copy(camera.quaternion);
   }
   return { root, update };
 }
