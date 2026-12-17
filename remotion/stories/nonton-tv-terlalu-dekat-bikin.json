@@ -1,0 +1,175 @@
+{
+  "bible": 1,
+  "question": "Apakah nonton TV terlalu dekat bikin mata minus?",
+  "titles": [
+    "Nonton TV Terlalu Dekat Bikin Mata Minus? Ternyata Mitos",
+    "Larangan Duduk Dekat TV Berasal dari TV yang Bocor Radiasi",
+    "Anak Suka Duduk Dekat TV? Bisa Jadi Tanda Matanya Minus"
+  ],
+  "duration": 35.0,
+  "look": "2d",
+  "theme": "cream",
+  "stage": "slab",
+  "captions": true,
+  "music": {
+    "track": "bed-glow"
+  },
+  "thumb": "Dekat TV, *mata minus*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.67,
+      "narration": "Nonton TV terlalu dekat, nanti matanya minus. Benar begitu?",
+      "text": "Dekat TV, mata minus?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dekat TV, mata minus?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "asal",
+      "kind": "normal",
+      "dur": 6.94,
+      "narration": "Larangan ini muncul tahun enam puluhan. Ada TV berwarna yang bocor radiasi, lalu pabriknya menarik dan memperbaikinya.",
+      "text": "TV yang bocor",
+      "kicker": "TAHUN 60-AN",
+      "headline": "TV yang bocor",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "layar",
+      "kind": "normal",
+      "dur": 7.76,
+      "narration": "TV sekarang tidak begitu. Kata ahli mata, duduk dekat layar tidak merusak mata, paling cuma bikin mata cepat lelah.",
+      "text": "Cuma bikin lelah",
+      "kicker": "KATA AHLI MATA",
+      "headline": "Cuma bikin lelah",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "anak",
+      "kind": "normal",
+      "dur": 8.17,
+      "narration": "Anak suka duduk dekat karena matanya kuat melihat dari dekat. Tapi kalau selalu mendekat, bisa jadi matanya sudah minus duluan.",
+      "text": "Tanda, bukan sebab",
+      "kicker": "KENAPA MENDEKAT",
+      "headline": "Tanda, bukan sebab",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 2.86,
+      "narration": "Jadi TV tidak bikin minus. Itu mitos.",
+      "text": "MITOS: dekat TV bikin minus",
+      "kicker": "MITOS",
+      "headline": "Tidak bikin minus",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "periksa",
+      "kind": "tips",
+      "dur": 4.9,
+      "narration": "Kalau anak selalu menempel ke layar, periksakan matanya, dan istirahatkan mata sesekali.",
+      "text": "Periksakan matanya",
+      "kicker": "YANG PERLU",
+      "headline": "Periksakan matanya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Mitos duduk dekat TV bertahan sejak tahun 1960-an, ketika General Electric menjual TV berwarna yang memancarkan radiasi jauh di atas batas aman; GE segera menarik dan memperbaiki TV itu. TV buatan setelah 1968 tidak lagi punya masalah ini.",
+      "beats": [
+        "asal",
+        "layar"
+      ],
+      "sources": [
+        "https://www.scientificamerican.com/article/earth-talk-tv-eyesight/"
+      ]
+    },
+    {
+      "text": "American Academy of Ophthalmology: duduk sangat dekat TV bisa membuat mata lelah atau sakit kepala, tetapi tidak merusak penglihatan anak maupun orang dewasa. National Eye Institute: tidak ada bukti ilmiah bahwa duduk terlalu dekat TV buruk bagi mata.",
+      "beats": [
+        "layar",
+        "hasil"
+      ],
+      "sources": [
+        "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+        "https://www.cbsnews.com/baltimore/news/eye-myths-debunked",
+        "https://www.scientificamerican.com/article/earth-talk-tv-eyesight/"
+      ]
+    },
+    {
+      "text": "Anak-anak lebih mampu memfokuskan mata pada benda dekat, jadi duduk dekat TV terasa nyaman bagi mereka; kebiasaan selalu duduk dekat bisa menjadi tanda anak rabun jauh (minus) dan perlu kacamata.",
+      "beats": [
+        "anak"
+      ],
+      "sources": [
+        "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+        "https://www.scientificamerican.com/article/earth-talk-tv-eyesight/"
+      ]
+    },
+    {
+      "text": "Anak yang selalu duduk dekat layar sebaiknya diperiksa matanya; melihat layar tanpa jeda bisa membuat mata tegang, lelah atau kering, jadi mata perlu istirahat sesekali.",
+      "beats": [
+        "periksa"
+      ],
+      "sources": [
+        "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+        "https://www.scientificamerican.com/article/earth-talk-tv-eyesight/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dari kecil dilarang nonton TV terlalu dekat, katanya nanti mata minus. Larangan ini muncul tahun 1960-an, waktu ada TV berwarna yang bocor radiasi lalu ditarik pabriknya. TV sekarang aman: menurut American Academy of Ophthalmology, duduk dekat layar tidak merusak mata, paling cuma bikin lelah. Anak suka duduk dekat karena matanya kuat melihat dari dekat, dan kalau selalu mendekat, bisa jadi matanya memang sudah minus: periksakan. Sumber: American Academy of Ophthalmology, National Eye Institute, Scientific American (2010).\n\nDulu kamu juga sering dimarahi karena nonton terlalu dekat?",
+    "hashtags": [
+      "#mata",
+      "#minus",
+      "#mitos",
+      "#faktaseru",
+      "#shorts"
+    ]
+  }
+}
