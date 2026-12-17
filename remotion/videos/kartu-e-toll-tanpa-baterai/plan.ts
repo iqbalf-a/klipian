@@ -110,7 +110,7 @@ export function makePlan(story: StoryT) {
       to 10 cm on "sepuluh senti", in to the hover height on "jarak" */
   const cardZ = (t: number) => {
     if (t > toGate2 && t < toGate2 + 1.4) return 0.34;   // lifted away while the lid shuts (the camera is at the plaza then)
-    if (t < toReader + 1 || t >= toGate2 + 1.4) return HOVER + bob(t);
+    if (t < toGate || t >= toGate2 + 1.4) return HOVER + bob(t);   // gone from the reader while the camera is away: it is not there when the lid opens
     const zz = lerp(0.34, 0.1, ramp(t, m.dekat - 0.2, m.senti + 0.3));
     const k = ramp(t, m.jarak, m.jarak + 0.6);
     return lerp(zz, HOVER + bob(t), k);
