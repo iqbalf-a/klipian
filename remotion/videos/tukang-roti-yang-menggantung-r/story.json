@@ -1,0 +1,202 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Tukang Roti yang Menggantung Rotinya Terbalik",
+  "titles": [
+    "Tukang Roti yang Menggantung Rotinya Terbalik",
+    "Roti Digantung Kayak Kelelawar, Kok Malah Menang?",
+    "Bang Doni Menggantung Panettone Semalaman"
+  ],
+  "duration": 68.66,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Bang Doni menggantung rotinya terbalik.",
+      "text": "Roti digantung terbalik",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Roti digantung terbalik",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 4.84,
+      "narration": "Doni dan Pak Burhan berebut pesanan seratus roti untuk hotel.",
+      "text": "Seratus roti untuk hotel",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Seratus roti untuk hotel",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 9.46,
+      "narration": "Burhan ngakak. \"Rotimu kelelawar apa gimana, Don?\" Doni diam. Dua tusuk bambu menembus dasar roti berikutnya.",
+      "text": "Rotimu kelelawar?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rotimu kelelawar?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rak",
+      "kind": "normal",
+      "dur": 7.4,
+      "narration": "Begitu keluar oven, Doni langsung menggantungnya. Burhan menaruh rotinya di rak. \"Punyaku juga tinggi, Don!\"",
+      "text": "Sama tinggi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sama tinggi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kismis",
+      "kind": "normal",
+      "dur": 11.3,
+      "narration": "Di puncak roti Burhan ada satu kismis. Pelan-pelan, kismis itu turun. Burhan sampai jongkok. Kismisnya hilang di balik bibir cetakan!",
+      "text": "Kismisnya hilang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kismisnya hilang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "belah",
+      "kind": "normal",
+      "dur": 11.64,
+      "narration": "Besok paginya, Doni membalik rotinya. Puncaknya masih membulat. Petugas hotel membelah roti Burhan. Nah, itu kismisnya! Tepat di dasar cekungan.",
+      "text": "Satu amblas, satu mengembang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu amblas, satu mengembang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "result",
+      "dur": 12.4,
+      "narration": "Rahasianya, roti ini namanya panettone. Mentega dan gulanya banyak, jadi rotinya rapuh saat panas. Digantung terbalik, roti bisa mendingin tanpa amblas tertimpa beratnya sendiri.",
+      "text": "Kenapa harus terbalik?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kenapa harus terbalik?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kelelawar",
+      "kind": "normal",
+      "dur": 7.92,
+      "narration": "Doni dapat pesanannya. Burhan datang membawa roti yang masih panas. \"Don, kelelawarmu masih punya tempat?\"",
+      "text": "Masih punya tempat?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masih punya tempat?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Panettone yang kaya lemak dan gula dapat amblas ketika masih panas. Menggantungnya terbalik dalam cetakan segera setelah dipanggang membantu menjaga bentuknya selama pendinginan. Tusuk bambu dapat dipakai sebagai penyangga.",
+      "beats": [
+        "hook",
+        "ejek",
+        "rak",
+        "kismis",
+        "belah",
+        "rahasia"
+      ],
+      "sources": [
+        "https://sfbi.com/topic/17-10-cooling-panettone-2/",
+        "https://www.kingarthurbaking.com/podcast/panettone-is-the-mt-everest-of-baking-featuring-ck-flannigan"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Bang Doni menggantung panettone seperti kelelawar. Pak Burhan malah harus jongkok mencari kismisnya. Ceritanya karangan, tekniknya nyata. Menggantung panettone terbalik saat mendingin membantu menjaga bentuk roti yang masih rapuh.",
+    "hashtags": [
+      "#panettone",
+      "#tukangroti",
+      "#sains",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Roti kok *digantung*?",
+  "needs": [],
+  "captions": true,
+  "music": {
+    "track": "bed-picnic"
+  }
+}
