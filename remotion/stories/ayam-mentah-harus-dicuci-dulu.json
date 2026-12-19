@@ -1,0 +1,171 @@
+{
+  "bible": 1,
+  "question": "Apakah ayam mentah harus dicuci sebelum dimasak?",
+  "titles": [
+    "Ayam Mentah Harus Dicuci Dulu? Coba Lihat Timunnya",
+    "Ayamnya Digoreng, Kok Timunnya yang Kena?",
+    "Ke Mana Perginya Percikan Air Saat Mencuci Ayam?"
+  ],
+  "duration": 40,
+  "look": "2d",
+  "theme": "mint",
+  "stage": "slab",
+  "captions": true,
+  "music": {
+    "track": "bed-sunny"
+  },
+  "thumb": "Ayam *wajib dicuci*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Ayam mentah harus dicuci dulu biar bersih. Yakin?",
+      "text": "Ayam wajib dicuci?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ayam wajib dicuci?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "keran",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Ikuti setetes air yang jatuh dari keran ke kulit ayam.",
+      "text": "Ikuti satu tetes",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI BAK CUCI",
+      "headline": "Ikuti satu tetes"
+    },
+    {
+      "id": "percik",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Airnya memercik melewati bibir bak cuci, lalu mendarat di timun.",
+      "text": "Sampai ke timun",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PERCIKAN",
+      "headline": "Sampai ke timun"
+    },
+    {
+      "id": "lalap",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Timunnya sudah dicuci, sudah diiris, tinggal dicocol ke sambal.",
+      "text": "Lalapan siap makan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI PIRING",
+      "headline": "Lalapan siap makan"
+    },
+    {
+      "id": "wajan",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Ayamnya masuk penggorengan sampai matang. Nah, kalau timunnya? Langsung masuk mulut.",
+      "text": "Dua tujuan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SETELAH ITU",
+      "headline": "Dua tujuan"
+    },
+    {
+      "id": "jawab",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Percikan tadi bisa membawa bakteri dari ayam mentah ke timun yang kita makan tanpa dimasak.",
+      "text": "Bakteri ikut terciprat",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "RISIKONYA",
+      "headline": "Bakteri ikut terciprat"
+    },
+    {
+      "id": "aman",
+      "kind": "normal",
+      "dur": 7.3,
+      "narration": "Nggak perlu mencuci ayam mentah. Pisahkan dari lalapan dan masak ayam sampai matang.",
+      "text": "Pisahkan dari lalapan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI DAPUR",
+      "headline": "Pisahkan dari lalapan"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Saat ayam mentah dicuci, percikan air bisa memindahkan bakteri ke makanan lain di dekat bak cuci, termasuk lalapan siap santap.",
+      "beats": [
+        "keran",
+        "percik",
+        "lalap",
+        "wajan",
+        "jawab"
+      ],
+      "sources": [
+        "https://www.cdc.gov/food-safety/foods/chicken.html",
+        "https://www.usda.gov/about-usda/news/press-releases/2019/08/20/washing-raw-poultry-our-science-your-choice"
+      ]
+    },
+    {
+      "text": "Ayam mentah tidak perlu dicuci. Pisahkan dari makanan siap santap, cuci tangan dengan sabun setelah memegangnya dan masak ayam hingga matang.",
+      "beats": [
+        "aman"
+      ],
+      "sources": [
+        "https://www.cdc.gov/food-safety/foods/chicken.html",
+        "https://www.usda.gov/about-usda/news/press-releases/2019/08/20/washing-raw-poultry-our-science-your-choice"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Ayamnya masuk penggorengan, tapi timun di sebelah bak cuci langsung dimakan. Percikan air saat mencuci ayam mentah bisa membawa bakteri ke lalapan. Pisahkan ayam mentah dari makanan siap santap, cuci tangan dengan sabun setelah memegang ayam mentah, dan masak ayam sampai matang.\n\nSumber rujukan: CDC, Chicken and Food Poisoning dan USDA, Washing Raw Poultry: Our Science, Your Choice.\n\nDi rumahmu, lalapan biasanya disiapkan di mana?",
+    "hashtags": [
+      "#ayam",
+      "#lalapan",
+      "#tipsdapur",
+      "#intipyuk",
+      "#shorts"
+    ]
+  }
+}
