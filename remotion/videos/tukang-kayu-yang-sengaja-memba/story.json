@@ -1,0 +1,929 @@
+{
+ "bible": 1,
+ "look": "ricks",
+ "question": "Tukang Kayu yang Sengaja Membakar Papannya",
+ "titles": [
+  "Tukang Kayu yang Sengaja Membakar Papannya",
+  "Pagar Sisik Naga Tanpa Cat",
+  "Papan Mahal Dibakar, Kok Malah Menang?"
+ ],
+ "duration": 61.53,
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 2.974,
+   "narration": "Raka sengaja membakar papan kayu mahalnya.",
+   "text": "Papan mahal dibakar",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Papan mahal dibakar",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Raka",
+     "a": 0.0,
+     "b": 0.367
+    },
+    {
+     "w": "sengaja",
+     "a": 0.367,
+     "b": 0.917
+    },
+    {
+     "w": "membakar",
+     "a": 0.917,
+     "b": 1.528
+    },
+    {
+     "w": "papan",
+     "a": 1.528,
+     "b": 1.956
+    },
+    {
+     "w": "kayu",
+     "a": 1.956,
+     "b": 2.323
+    },
+    {
+     "w": "mahalnya.",
+     "a": 2.323,
+     "b": 2.934
+    }
+   ]
+  },
+  {
+   "id": "setup",
+   "kind": "normal",
+   "dur": 2.913,
+   "narration": "Raka dan Yus berebut proyek pagar hotel.",
+   "text": "Pesanan pagar hotel",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Pesanan pagar hotel",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Raka",
+     "a": 0.0,
+     "b": 0.367
+    },
+    {
+     "w": "dan",
+     "a": 0.367,
+     "b": 0.673
+    },
+    {
+     "w": "Yus",
+     "a": 0.673,
+     "b": 0.978
+    },
+    {
+     "w": "berebut",
+     "a": 0.978,
+     "b": 1.528
+    },
+    {
+     "w": "proyek",
+     "a": 1.528,
+     "b": 2.017
+    },
+    {
+     "w": "pagar",
+     "a": 2.017,
+     "b": 2.445
+    },
+    {
+     "w": "hotel.",
+     "a": 2.445,
+     "b": 2.873
+    }
+   ]
+  },
+  {
+   "id": "ejek",
+   "kind": "normal",
+   "dur": 3.813,
+   "narration": "Yus ngakak. “Mau bikin pagar apa jualan sate?”",
+   "text": "Jualan sate?",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Jualan sate?",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Yus",
+     "a": 0.0,
+     "b": 0.301
+    },
+    {
+     "w": "ngakak.",
+     "a": 0.301,
+     "b": 0.783
+    },
+    {
+     "w": "“Mau",
+     "a": 0.783,
+     "b": 1.084
+    },
+    {
+     "w": "bikin",
+     "a": 1.084,
+     "b": 1.506
+    },
+    {
+     "w": "pagar",
+     "a": 1.506,
+     "b": 1.928
+    },
+    {
+     "w": "apa",
+     "a": 1.928,
+     "b": 2.229
+    },
+    {
+     "w": "jualan",
+     "a": 2.229,
+     "b": 2.711
+    },
+    {
+     "w": "sate?”",
+     "a": 2.711,
+     "b": 3.073
+    }
+   ]
+  },
+  {
+   "id": "pesan",
+   "kind": "normal",
+   "dur": 5.65,
+   "narration": "Pemilik hotel minta pagar hitam bersisik kayak kulit naga. Syaratnya, tanpa cat.",
+   "text": "Sisik naga",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Sisik naga",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Pemilik",
+     "a": 0.0,
+     "b": 0.491
+    },
+    {
+     "w": "hotel",
+     "a": 0.491,
+     "b": 0.873
+    },
+    {
+     "w": "minta",
+     "a": 0.873,
+     "b": 1.255
+    },
+    {
+     "w": "pagar",
+     "a": 1.255,
+     "b": 1.637
+    },
+    {
+     "w": "hitam",
+     "a": 1.637,
+     "b": 2.019
+    },
+    {
+     "w": "bersisik",
+     "a": 2.019,
+     "b": 2.564
+    },
+    {
+     "w": "kayak",
+     "a": 2.564,
+     "b": 2.946
+    },
+    {
+     "w": "kulit",
+     "a": 2.946,
+     "b": 3.328
+    },
+    {
+     "w": "naga.",
+     "a": 3.328,
+     "b": 3.655
+    },
+    {
+     "w": "Syaratnya,",
+     "a": 3.655,
+     "b": 4.255
+    },
+    {
+     "w": "tanpa",
+     "a": 4.255,
+     "b": 4.637
+    },
+    {
+     "w": "cat.",
+     "a": 4.637,
+     "b": 4.91
+    }
+   ]
+  },
+  {
+   "id": "ukir",
+   "kind": "normal",
+   "dur": 4.65,
+   "narration": "Yus mengambil pahat. Satu per satu, dia mengukir sisik di papannya.",
+   "text": "Satu per satu",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Satu per satu",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Yus",
+     "a": 0.0,
+     "b": 0.258
+    },
+    {
+     "w": "mengambil",
+     "a": 0.258,
+     "b": 0.825
+    },
+    {
+     "w": "pahat.",
+     "a": 0.825,
+     "b": 1.186
+    },
+    {
+     "w": "Satu",
+     "a": 1.186,
+     "b": 1.496
+    },
+    {
+     "w": "per",
+     "a": 1.496,
+     "b": 1.754
+    },
+    {
+     "w": "satu,",
+     "a": 1.754,
+     "b": 2.063
+    },
+    {
+     "w": "dia",
+     "a": 2.063,
+     "b": 2.321
+    },
+    {
+     "w": "mengukir",
+     "a": 2.321,
+     "b": 2.837
+    },
+    {
+     "w": "sisik",
+     "a": 2.837,
+     "b": 3.198
+    },
+    {
+     "w": "di",
+     "a": 3.198,
+     "b": 3.404
+    },
+    {
+     "w": "papannya.",
+     "a": 3.404,
+     "b": 3.92
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "kind": "normal",
+   "dur": 7.44,
+   "narration": "Baru tiga sisik selesai, permukaan papan Raka mulai menghitam. Garis-garis retak menyambung sampai ke ujung.",
+   "text": "Retakannya menyambung",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Retakannya menyambung",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Baru",
+     "a": 0.0,
+     "b": 0.353
+    },
+    {
+     "w": "tiga",
+     "a": 0.353,
+     "b": 0.706
+    },
+    {
+     "w": "sisik",
+     "a": 0.706,
+     "b": 1.118
+    },
+    {
+     "w": "selesai,",
+     "a": 1.118,
+     "b": 1.647
+    },
+    {
+     "w": "permukaan",
+     "a": 1.647,
+     "b": 2.295
+    },
+    {
+     "w": "papan",
+     "a": 2.295,
+     "b": 2.706
+    },
+    {
+     "w": "Raka",
+     "a": 2.706,
+     "b": 3.059
+    },
+    {
+     "w": "mulai",
+     "a": 3.059,
+     "b": 3.471
+    },
+    {
+     "w": "menghitam.",
+     "a": 3.471,
+     "b": 4.118
+    },
+    {
+     "w": "Garis-garis",
+     "a": 4.118,
+     "b": 4.824
+    },
+    {
+     "w": "retak",
+     "a": 4.824,
+     "b": 5.236
+    },
+    {
+     "w": "menyambung",
+     "a": 5.236,
+     "b": 5.942
+    },
+    {
+     "w": "sampai",
+     "a": 5.942,
+     "b": 6.413
+    },
+    {
+     "w": "ke",
+     "a": 6.413,
+     "b": 6.648
+    },
+    {
+     "w": "ujung.",
+     "a": 6.648,
+     "b": 7.06
+    }
+   ]
+  },
+  {
+   "id": "balik",
+   "kind": "normal",
+   "dur": 5.03,
+   "narration": "Yus langsung nyengir. “Tuh, retak semua!” Raka membalik papannya. Sisi belakangnya masih mulus.",
+   "text": "Patah?",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Patah?",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Yus",
+     "a": 0.0,
+     "b": 0.218
+    },
+    {
+     "w": "langsung",
+     "a": 0.218,
+     "b": 0.654
+    },
+    {
+     "w": "nyengir.",
+     "a": 0.654,
+     "b": 1.047
+    },
+    {
+     "w": "“Tuh,",
+     "a": 1.047,
+     "b": 1.265
+    },
+    {
+     "w": "retak",
+     "a": 1.265,
+     "b": 1.571
+    },
+    {
+     "w": "semua!”",
+     "a": 1.571,
+     "b": 1.876
+    },
+    {
+     "w": "Raka",
+     "a": 1.876,
+     "b": 2.138
+    },
+    {
+     "w": "membalik",
+     "a": 2.138,
+     "b": 2.574
+    },
+    {
+     "w": "papannya.",
+     "a": 2.574,
+     "b": 3.01
+    },
+    {
+     "w": "Sisi",
+     "a": 3.01,
+     "b": 3.272
+    },
+    {
+     "w": "belakangnya",
+     "a": 3.272,
+     "b": 3.839
+    },
+    {
+     "w": "masih",
+     "a": 3.839,
+     "b": 4.145
+    },
+    {
+     "w": "mulus.",
+     "a": 4.145,
+     "b": 4.45
+    }
+   ]
+  },
+  {
+   "id": "potong",
+   "kind": "normal",
+   "dur": 9.62,
+   "narration": "Raka mengangkat sepotong papan ke depan hidung Yus. Dari samping, kelihatan lapisan hitam tipis di atas kayu yang masih terang.",
+   "text": "Lihat ujungnya",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Lihat ujungnya",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Raka",
+     "a": 0.0,
+     "b": 0.357
+    },
+    {
+     "w": "mengangkat",
+     "a": 0.357,
+     "b": 1.07
+    },
+    {
+     "w": "sepotong",
+     "a": 1.07,
+     "b": 1.665
+    },
+    {
+     "w": "papan",
+     "a": 1.665,
+     "b": 2.081
+    },
+    {
+     "w": "ke",
+     "a": 2.081,
+     "b": 2.318
+    },
+    {
+     "w": "depan",
+     "a": 2.318,
+     "b": 2.735
+    },
+    {
+     "w": "hidung",
+     "a": 2.735,
+     "b": 3.21
+    },
+    {
+     "w": "Yus.",
+     "a": 3.21,
+     "b": 3.507
+    },
+    {
+     "w": "Dari",
+     "a": 3.507,
+     "b": 3.864
+    },
+    {
+     "w": "samping,",
+     "a": 3.864,
+     "b": 4.399
+    },
+    {
+     "w": "kelihatan",
+     "a": 4.399,
+     "b": 5.053
+    },
+    {
+     "w": "lapisan",
+     "a": 5.053,
+     "b": 5.588
+    },
+    {
+     "w": "hitam",
+     "a": 5.588,
+     "b": 6.004
+    },
+    {
+     "w": "tipis",
+     "a": 6.004,
+     "b": 6.42
+    },
+    {
+     "w": "di",
+     "a": 6.42,
+     "b": 6.658
+    },
+    {
+     "w": "atas",
+     "a": 6.658,
+     "b": 7.015
+    },
+    {
+     "w": "kayu",
+     "a": 7.015,
+     "b": 7.372
+    },
+    {
+     "w": "yang",
+     "a": 7.372,
+     "b": 7.728
+    },
+    {
+     "w": "masih",
+     "a": 7.728,
+     "b": 8.144
+    },
+    {
+     "w": "terang.",
+     "a": 8.144,
+     "b": 8.62
+    }
+   ]
+  },
+  {
+   "id": "rahasia",
+   "kind": "normal",
+   "dur": 9.92,
+   "narration": "Di Jepang, teknik ini namanya yakisugi. Panas mengubah permukaan kayu sugi jadi arang. Saat menyusut, lapisan itu retak membentuk pola mirip sisik.",
+   "text": "Yakisugi",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Yakisugi",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Di",
+     "a": 0.0,
+     "b": 0.216
+    },
+    {
+     "w": "Jepang,",
+     "a": 0.216,
+     "b": 0.649
+    },
+    {
+     "w": "teknik",
+     "a": 0.649,
+     "b": 1.082
+    },
+    {
+     "w": "ini",
+     "a": 1.082,
+     "b": 1.353
+    },
+    {
+     "w": "namanya",
+     "a": 1.353,
+     "b": 1.84
+    },
+    {
+     "w": "yakisugi.",
+     "a": 1.84,
+     "b": 2.381
+    },
+    {
+     "w": "Panas",
+     "a": 2.381,
+     "b": 2.76
+    },
+    {
+     "w": "mengubah",
+     "a": 2.76,
+     "b": 3.301
+    },
+    {
+     "w": "permukaan",
+     "a": 3.301,
+     "b": 3.897
+    },
+    {
+     "w": "kayu",
+     "a": 3.897,
+     "b": 4.221
+    },
+    {
+     "w": "sugi",
+     "a": 4.221,
+     "b": 4.546
+    },
+    {
+     "w": "jadi",
+     "a": 4.546,
+     "b": 4.871
+    },
+    {
+     "w": "arang.",
+     "a": 4.871,
+     "b": 5.25
+    },
+    {
+     "w": "Saat",
+     "a": 5.25,
+     "b": 5.574
+    },
+    {
+     "w": "menyusut,",
+     "a": 5.574,
+     "b": 6.116
+    },
+    {
+     "w": "lapisan",
+     "a": 6.116,
+     "b": 6.603
+    },
+    {
+     "w": "itu",
+     "a": 6.603,
+     "b": 6.873
+    },
+    {
+     "w": "retak",
+     "a": 6.873,
+     "b": 7.252
+    },
+    {
+     "w": "membentuk",
+     "a": 7.252,
+     "b": 7.848
+    },
+    {
+     "w": "pola",
+     "a": 7.848,
+     "b": 8.172
+    },
+    {
+     "w": "mirip",
+     "a": 8.172,
+     "b": 8.551
+    },
+    {
+     "w": "sisik.",
+     "a": 8.551,
+     "b": 8.93
+    }
+   ]
+  },
+  {
+   "id": "pilih",
+   "kind": "normal",
+   "dur": 4.23,
+   "narration": "Pemilik hotel menunjuk papan Raka. “Nah, ini naganya!”",
+   "text": "Pagar naga",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Pagar naga",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Pemilik",
+     "a": 0.0,
+     "b": 0.576
+    },
+    {
+     "w": "hotel",
+     "a": 0.576,
+     "b": 1.023
+    },
+    {
+     "w": "menunjuk",
+     "a": 1.023,
+     "b": 1.663
+    },
+    {
+     "w": "papan",
+     "a": 1.663,
+     "b": 2.111
+    },
+    {
+     "w": "Raka.",
+     "a": 2.111,
+     "b": 2.495
+    },
+    {
+     "w": "“Nah,",
+     "a": 2.495,
+     "b": 2.814
+    },
+    {
+     "w": "ini",
+     "a": 2.814,
+     "b": 3.134
+    },
+    {
+     "w": "naganya!”",
+     "a": 3.134,
+     "b": 3.71
+    }
+   ]
+  },
+  {
+   "id": "akhir",
+   "kind": "normal",
+   "dur": 4.59,
+   "narration": "Yus menyodorkan papannya. “Rak, sekalian bakarin punya gue, dong.”",
+   "text": "Pesanan tambahan",
+   "scene": {
+    "bg": "brand",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Pesanan tambahan",
+      "fs": 66
+     }
+    ]
+   },
+   "sfx": "none",
+   "words": [
+    {
+     "w": "Yus",
+     "a": 0.0,
+     "b": 0.285
+    },
+    {
+     "w": "menyodorkan",
+     "a": 0.285,
+     "b": 1.026
+    },
+    {
+     "w": "papannya.",
+     "a": 1.026,
+     "b": 1.596
+    },
+    {
+     "w": "“Rak,",
+     "a": 1.596,
+     "b": 1.881
+    },
+    {
+     "w": "sekalian",
+     "a": 1.881,
+     "b": 2.451
+    },
+    {
+     "w": "bakarin",
+     "a": 2.451,
+     "b": 2.964
+    },
+    {
+     "w": "punya",
+     "a": 2.964,
+     "b": 3.363
+    },
+    {
+     "w": "gue,",
+     "a": 3.363,
+     "b": 3.648
+    },
+    {
+     "w": "dong.”",
+     "a": 3.648,
+     "b": 3.99
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 0.7,
+   "narration": "",
+   "text": "",
+   "scene": {
+    "bg": "brand",
+    "items": []
+   },
+   "sfx": "none"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Yakisugi adalah teknik Jepang untuk mengarangkan permukaan papan sugi. Lapisan arang dapat membentuk pola retakan mirip sisik.",
+   "beats": [
+    "api",
+    "potong",
+    "rahasia"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Yakisugi",
+    "https://doi.org/10.3390/buildings10120239"
+   ]
+  }
+ ],
+ "post": {
+  "description": "Raka membakar papan mahal demi pesanan pagar bermotif sisik naga. Lomba ini fiktif. Teknik mengarangkan permukaan kayu sugi dikenal di Jepang sebagai yakisugi.",
+  "hashtags": [
+   "#yakisugi",
+   "#tukangkayu",
+   "#sebatangcerita",
+   "#shorts"
+  ]
+ },
+ "thumb": "Pagar dari *arang*?",
+ "needs": [],
+ "captions": true,
+ "music": {
+  "track": "bed-campfire"
+ }
+}
