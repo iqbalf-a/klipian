@@ -42,11 +42,10 @@ class CloudTopics(unittest.TestCase):
         motion._write(path, self.story)
         motion_cloud.announce(self.slug, profile)
 
-    def test_pull_after_start_waits_for_correct_profile_and_skips_guest(self):
-        self.assertEqual(self.list(), [])
-        self.publish()
+    def test_pull_after_start_shows_other_profiles_and_skips_guest(self):
         self.assertEqual(self.list(), [])
         profiles.create("Blok Town")
+        self.publish()
         token = paths.set_profile(paths.GUEST)
         try:
             self.assertEqual(self.list(), [])
@@ -57,6 +56,25 @@ class CloudTopics(unittest.TestCase):
         self.assertEqual((row["profile"], row["look"], row["composition"]), ("blok-town", "blocky", self.slug))
         self.assertEqual(paths.current_profile(), self.home)
         self.assertEqual(self.list(), [row])
+
+    def test_unavailable_cloud_profile_uses_local_home_once(self):
+        self.publish()
+        row, = self.list()
+        self.assertEqual((row["profile"], row["composition"]), (self.home, self.slug))
+        other = profiles.create("Blok Town")["id"]
+        self.addCleanup(paths._profile.reset, paths.set_profile(other))
+        self.assertEqual(self.list(), [row])
+
+    def test_global_list_without_motion_home_or_matching_destination(self):
+        profiles.update(self.home, {"defaults": {"motionHome": False}})
+        profiles.create("Another")
+        self.assertIsNone(profiles.motion_home())
+        self.publish(False)
+        first, = self.list()
+        self.story["look"] = "2d"
+        self.publish()
+        final, = self.list()
+        self.assertEqual((final["id"], final["profile"], final["look"]), (first["id"], self.home, "2d"))
 
     def test_manual_registration_and_deletion_win(self):
         self.publish(profile=self.home)

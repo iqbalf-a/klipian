@@ -44,10 +44,14 @@ def _sync_one(file: Path, receipt: Path, projects: list[dict]) -> bool | None:
     if not isinstance(done, dict) or (done and (done.get("stage") != "story" or not video)):
         return
     profile = done["profile"] if done else item["profile"]
-    if profile is None:
-        profile = profiles.motion_home()
+    if profile is not None and (not paths.valid_profile_id(profile) or profile in (paths.GUEST, paths.ADMIN)):
+        return
+    # The profile is a storage preference. Videos is shared by all named profiles.
+    # Never recreate a deleted first-stage project in a different workspace.
+    if not done and not profiles.exists(profile):
+        profile = profiles.motion_home() or paths.current_profile()
     if profile in (paths.GUEST, paths.ADMIN) or not profiles.exists(profile):
-        return  # wait for this profile instead of putting the topic in another channel
+        return
     token = paths.set_profile(profile)
     try:
         existing = next((p for p in projects if p["composition"] == slug), None)

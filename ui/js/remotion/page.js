@@ -62,4 +62,9 @@ async function tick() {
   }
 }
 
-loadList();
+loadList().then(() => {
+  if (VIEW !== "videos") return;
+  window.addEventListener("focus", syncVisibleVideos);
+  document.addEventListener("visibilitychange", syncVisibleVideos);
+  setInterval(syncVisibleVideos, 30000);
+});

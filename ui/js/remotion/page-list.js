@@ -46,6 +46,23 @@ async function loadList(selectId) {
   else if (!CUR) showHome();
 }
 
+// Returning from git pull should pick up cloud projects without reopening an editor.
+let syncingVideos = false;
+async function syncVisibleVideos() {
+  if (VIEW !== "videos" || document.hidden || CUR || WANT || location.hash || syncingVideos) return;
+  syncingVideos = true;
+  try {
+    const { projects } = await call(`${API}/projects`);
+    if (CUR || WANT || location.hash || JSON.stringify(projects) === JSON.stringify(LIST)) return;
+    LIST = projects;
+    drawList();
+  } catch (error) {
+    console.warn("Could not refresh Motion videos", error);
+  } finally {
+    syncingVideos = false;
+  }
+}
+
 // The list holds every profile's videos (B138); a project's files stay in its profile, so opening one from another profile moves this tab there first.
 function inProfile(p) {
   if (!p || !p.profile || p.profile === PROFILE) return true;
