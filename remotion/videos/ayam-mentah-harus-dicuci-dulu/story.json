@@ -1,0 +1,565 @@
+{
+  "bible": 1,
+  "question": "Apakah ayam mentah harus dicuci sebelum dimasak?",
+  "titles": [
+    "Ayam Mentah Harus Dicuci Dulu? Coba Lihat Timunnya",
+    "Ayamnya Digoreng, Kok Timunnya yang Kena?",
+    "Ke Mana Perginya Percikan Air Saat Mencuci Ayam?"
+  ],
+  "duration": 32,
+  "look": "2d",
+  "theme": "mint",
+  "stage": "slab",
+  "captions": true,
+  "music": {
+    "track": "bed-sunny"
+  },
+  "thumb": "Ayam *wajib dicuci*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.8,
+      "narration": "Ayam mentah harus dicuci dulu biar bersih. Yakin?",
+      "text": "Ayam wajib dicuci?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ayam wajib dicuci?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Ayam",
+          "a": 0,
+          "b": 0.27
+        },
+        {
+          "w": "mentah",
+          "a": 0.27,
+          "b": 0.62
+        },
+        {
+          "w": "harus",
+          "a": 0.62,
+          "b": 0.91
+        },
+        {
+          "w": "dicuci",
+          "a": 0.91,
+          "b": 1.24
+        },
+        {
+          "w": "dulu",
+          "a": 1.24,
+          "b": 1.56
+        },
+        {
+          "w": "biar",
+          "a": 1.56,
+          "b": 1.79
+        },
+        {
+          "w": "bersih.",
+          "a": 1.79,
+          "b": 2.32
+        },
+        {
+          "w": "Yakin?",
+          "a": 2.56,
+          "b": 3.09
+        }
+      ]
+    },
+    {
+      "id": "keran",
+      "kind": "normal",
+      "dur": 3.8,
+      "narration": "Ikuti setetes air yang jatuh dari keran ke kulit ayam.",
+      "text": "Ikuti satu tetes",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI BAK CUCI",
+      "headline": "Ikuti satu tetes",
+      "words": [
+        {
+          "w": "Ikuti",
+          "a": 0.16,
+          "b": 0.56
+        },
+        {
+          "w": "setetes",
+          "a": 0.56,
+          "b": 0.98
+        },
+        {
+          "w": "air",
+          "a": 0.98,
+          "b": 1.2
+        },
+        {
+          "w": "yang",
+          "a": 1.2,
+          "b": 1.39
+        },
+        {
+          "w": "jatuh",
+          "a": 1.39,
+          "b": 1.74
+        },
+        {
+          "w": "dari",
+          "a": 1.74,
+          "b": 2.0
+        },
+        {
+          "w": "keran",
+          "a": 2.0,
+          "b": 2.4
+        },
+        {
+          "w": "ke",
+          "a": 2.4,
+          "b": 2.65
+        },
+        {
+          "w": "kulit",
+          "a": 2.65,
+          "b": 2.89
+        },
+        {
+          "w": "ayam.",
+          "a": 2.89,
+          "b": 3.14
+        }
+      ]
+    },
+    {
+      "id": "percik",
+      "kind": "normal",
+      "dur": 4.3,
+      "narration": "Airnya memercik melewati bibir bak cuci, lalu mendarat di timun.",
+      "text": "Sampai ke timun",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PERCIKAN",
+      "headline": "Sampai ke timun",
+      "words": [
+        {
+          "w": "Airnya",
+          "a": 0.11,
+          "b": 0.48
+        },
+        {
+          "w": "memercik",
+          "a": 0.48,
+          "b": 0.93
+        },
+        {
+          "w": "melewati",
+          "a": 0.93,
+          "b": 1.34
+        },
+        {
+          "w": "bibir",
+          "a": 1.34,
+          "b": 1.68
+        },
+        {
+          "w": "bak",
+          "a": 1.68,
+          "b": 1.95
+        },
+        {
+          "w": "cuci,",
+          "a": 1.95,
+          "b": 2.48
+        },
+        {
+          "w": "lalu",
+          "a": 2.78,
+          "b": 3.02
+        },
+        {
+          "w": "mendarat",
+          "a": 3.02,
+          "b": 3.4
+        },
+        {
+          "w": "di",
+          "a": 3.4,
+          "b": 3.53
+        },
+        {
+          "w": "timun.",
+          "a": 3.53,
+          "b": 3.81
+        }
+      ]
+    },
+    {
+      "id": "lalap",
+      "kind": "normal",
+      "dur": 3.8,
+      "narration": "Timunnya sudah dicuci, sudah diiris, tinggal dicocol ke sambal.",
+      "text": "Lalapan siap makan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI PIRING",
+      "headline": "Lalapan siap makan",
+      "words": [
+        {
+          "w": "Timunnya",
+          "a": 0.13,
+          "b": 0.64
+        },
+        {
+          "w": "sudah",
+          "a": 0.64,
+          "b": 0.88
+        },
+        {
+          "w": "dicuci,",
+          "a": 0.88,
+          "b": 1.41
+        },
+        {
+          "w": "sudah",
+          "a": 1.45,
+          "b": 1.7
+        },
+        {
+          "w": "diiris,",
+          "a": 1.7,
+          "b": 2.23
+        },
+        {
+          "w": "tinggal",
+          "a": 2.41,
+          "b": 2.65
+        },
+        {
+          "w": "dicocol",
+          "a": 2.65,
+          "b": 2.93
+        },
+        {
+          "w": "ke",
+          "a": 2.93,
+          "b": 3.03
+        },
+        {
+          "w": "sambal.",
+          "a": 3.03,
+          "b": 3.37
+        }
+      ]
+    },
+    {
+      "id": "wajan",
+      "kind": "normal",
+      "dur": 5.3,
+      "narration": "Ayamnya masuk penggorengan sampai matang. Nah, kalau timunnya? Langsung masuk mulut.",
+      "text": "Dua tujuan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SETELAH ITU",
+      "headline": "Dua tujuan",
+      "words": [
+        {
+          "w": "Ayamnya",
+          "a": 0.12,
+          "b": 0.49
+        },
+        {
+          "w": "masuk",
+          "a": 0.49,
+          "b": 0.73
+        },
+        {
+          "w": "penggorengan",
+          "a": 0.73,
+          "b": 1.23
+        },
+        {
+          "w": "sampai",
+          "a": 1.23,
+          "b": 1.5
+        },
+        {
+          "w": "matang.",
+          "a": 1.5,
+          "b": 2.03
+        },
+        {
+          "w": "Nah,",
+          "a": 2.08,
+          "b": 2.26
+        },
+        {
+          "w": "kalau",
+          "a": 2.26,
+          "b": 2.47
+        },
+        {
+          "w": "timunnya?",
+          "a": 2.47,
+          "b": 3.0
+        },
+        {
+          "w": "Langsung",
+          "a": 3.34,
+          "b": 3.79
+        },
+        {
+          "w": "masuk",
+          "a": 3.79,
+          "b": 4.08
+        },
+        {
+          "w": "mulut.",
+          "a": 4.08,
+          "b": 4.61
+        }
+      ]
+    },
+    {
+      "id": "jawab",
+      "kind": "result",
+      "dur": 5.4,
+      "narration": "Percikan tadi bisa membawa bakteri dari ayam mentah ke timun yang kita makan tanpa dimasak.",
+      "text": "Bakteri ikut terciprat",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "RISIKONYA",
+      "headline": "Bakteri ikut terciprat",
+      "words": [
+        {
+          "w": "Percikan",
+          "a": 0.1,
+          "b": 0.51
+        },
+        {
+          "w": "tadi",
+          "a": 0.51,
+          "b": 0.78
+        },
+        {
+          "w": "bisa",
+          "a": 0.78,
+          "b": 1
+        },
+        {
+          "w": "membawa",
+          "a": 1,
+          "b": 1.39
+        },
+        {
+          "w": "bakteri",
+          "a": 1.39,
+          "b": 1.81
+        },
+        {
+          "w": "dari",
+          "a": 1.81,
+          "b": 2
+        },
+        {
+          "w": "ayam",
+          "a": 2,
+          "b": 2.28
+        },
+        {
+          "w": "mentah",
+          "a": 2.28,
+          "b": 2.68
+        },
+        {
+          "w": "ke",
+          "a": 2.68,
+          "b": 2.81
+        },
+        {
+          "w": "timun",
+          "a": 2.81,
+          "b": 3.15
+        },
+        {
+          "w": "yang",
+          "a": 3.15,
+          "b": 3.31
+        },
+        {
+          "w": "kita",
+          "a": 3.31,
+          "b": 3.5
+        },
+        {
+          "w": "makan",
+          "a": 3.5,
+          "b": 3.86
+        },
+        {
+          "w": "tanpa",
+          "a": 3.86,
+          "b": 4.19
+        },
+        {
+          "w": "dimasak.",
+          "a": 4.19,
+          "b": 4.72
+        }
+      ]
+    },
+    {
+      "id": "aman",
+      "kind": "tips",
+      "dur": 4.3,
+      "narration": "Nggak perlu mencuci ayam mentah. Pisahkan dari lalapan dan masak ayam sampai matang.",
+      "text": "Pisahkan dari lalapan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI DAPUR",
+      "headline": "Pisahkan dari lalapan",
+      "words": [
+        {
+          "w": "Nggak",
+          "a": 0.09,
+          "b": 0.27
+        },
+        {
+          "w": "perlu",
+          "a": 0.27,
+          "b": 0.46
+        },
+        {
+          "w": "mencuci",
+          "a": 0.46,
+          "b": 0.82
+        },
+        {
+          "w": "ayam",
+          "a": 0.82,
+          "b": 1.07
+        },
+        {
+          "w": "mentah.",
+          "a": 1.07,
+          "b": 1.6
+        },
+        {
+          "w": "Pisahkan",
+          "a": 1.81,
+          "b": 2.25
+        },
+        {
+          "w": "dari",
+          "a": 2.25,
+          "b": 2.41
+        },
+        {
+          "w": "lalapan",
+          "a": 2.41,
+          "b": 2.92
+        },
+        {
+          "w": "dan",
+          "a": 2.92,
+          "b": 3.09
+        },
+        {
+          "w": "masak",
+          "a": 3.09,
+          "b": 3.33
+        },
+        {
+          "w": "ayam",
+          "a": 3.33,
+          "b": 3.59
+        },
+        {
+          "w": "sampai",
+          "a": 3.59,
+          "b": 3.87
+        },
+        {
+          "w": "matang.",
+          "a": 3.87,
+          "b": 4.28
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1.3,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Saat ayam mentah dicuci, percikan air bisa memindahkan bakteri ke makanan lain di dekat bak cuci, termasuk lalapan siap santap.",
+      "beats": [
+        "keran",
+        "percik",
+        "lalap",
+        "wajan",
+        "jawab"
+      ],
+      "sources": [
+        "https://www.cdc.gov/food-safety/foods/chicken.html",
+        "https://www.usda.gov/about-usda/news/press-releases/2019/08/20/washing-raw-poultry-our-science-your-choice"
+      ]
+    },
+    {
+      "text": "Ayam mentah tidak perlu dicuci. Pisahkan dari makanan siap santap, cuci tangan dengan sabun setelah memegangnya dan masak ayam hingga matang.",
+      "beats": [
+        "aman"
+      ],
+      "sources": [
+        "https://www.cdc.gov/food-safety/foods/chicken.html",
+        "https://www.usda.gov/about-usda/news/press-releases/2019/08/20/washing-raw-poultry-our-science-your-choice"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Ayamnya masuk penggorengan, tapi timun di sebelah bak cuci langsung dimakan. Percikan air saat mencuci ayam mentah bisa membawa bakteri ke lalapan. Pisahkan ayam mentah dari makanan siap santap, cuci tangan dengan sabun setelah memegang ayam mentah, dan masak ayam sampai matang.\n\nSumber rujukan: CDC, Chicken and Food Poisoning dan USDA, Washing Raw Poultry: Our Science, Your Choice.\n\nDi rumahmu, lalapan biasanya disiapkan di mana?",
+    "hashtags": [
+      "#ayam",
+      "#lalapan",
+      "#tipsdapur",
+      "#intipyuk",
+      "#shorts"
+    ]
+  }
+}
