@@ -1,0 +1,50 @@
+import React, { useMemo, useLayoutEffect } from "react";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import {
+  BlockCaptions,
+  BlockTitle,
+  BlockTag,
+} from "../../src/blocky/BlockText.tsx";
+import type { StoryT } from "../../src/schema.ts";
+import json from "./story.json";
+import words from "./words.json";
+import { world } from "./world.ts";
+import { tags } from "./tags.ts";
+export const story = json as unknown as StoryT;
+function Stage({ t }: { t: number }) {
+  const state = useMemo(world, []),
+    camera = useThree((s) => s.camera);
+  useLayoutEffect(() => state.update(t, camera), [t, state, camera]);
+  return (
+    <>
+      <color attach="background" args={["#49bcfa"]} />
+      <fog attach="fog" args={["#b8eaff", 12, 46]} />
+      <primitive object={state.root} />
+    </>
+  );
+}
+export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
+  const t = useCurrentFrame() / 30;
+  return (
+    <AbsoluteFill>
+      <ThreeCanvas
+        width={1080}
+        height={1920}
+        camera={{ fov: 46, near: 0.1, far: 150 }}
+      >
+        <Stage t={t} />
+      </ThreeCanvas>
+      <BlockTitle
+        rows={[[["MONSTERKU"]], [["KELAPARAN!", true]]]}
+        t={t}
+        alpha={t < 4.16 || t >= 150.16 ? 1 : 0}
+      />
+      {tags.map(([a, b, text]) => (
+        <BlockTag key={a} a={a} b={b} text={text} size={83} t={t} top={260} />
+      ))}
+      <BlockCaptions t={t >= 150.16 ? 0 : t} words={words} />
+    </AbsoluteFill>
+  );
+};

@@ -7,13 +7,13 @@
     "Monster Semua Orang Keluar Saat Marah, Punyaku Saat Lapar",
     "Satu Bakpao buat Seratus Dua Puluh Delapan Gorila"
   ],
-  "duration": 120,
+  "duration": 150.86,
   "thumb": "Monsterku *lapar*",
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 7.36,
+      "dur": 8.5,
       "narration": "Di kota ini, semua orang punya monster di dalam dirinya. Punya mereka keluar kalau marah. Punyaku keluar kalau aku lapar.",
       "text": "Monster dalam diri",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "pasar",
       "kind": "normal",
-      "dur": 7.36,
+      "dur": 9.64,
       "narration": "Kemarin, Bang Ucup disalip pas antre bensin. Dari dadanya lompat badak merah. Yang nyalip langsung mundur. Badaknya malah ikut antre.",
       "text": "Lagi marah",
       "scene": {
@@ -47,7 +47,7 @@
     {
       "id": "aturan",
       "kind": "normal",
-      "dur": 5.89,
+      "dur": 7.86,
       "narration": "Cara masukin monster gampang. Suapin sampai pipinya menggembung. Begitu mulutnya penuh, dia kesedot balik ke pemiliknya.",
       "text": "Mulut penuh",
       "scene": {
@@ -64,7 +64,7 @@
     {
       "id": "pantang",
       "kind": "normal",
-      "dur": 7.0,
+      "dur": 8.32,
       "narration": "Cuma, jangan pernah bentak monster. Sekali dibentak, dia membelah jadi dua. Apa pun yang dia pegang ikut jadi dua.",
       "text": "Jangan dibentak",
       "scene": {
@@ -81,7 +81,7 @@
     {
       "id": "sendok",
       "kind": "normal",
-      "dur": 8.84,
+      "dur": 9.8,
       "narration": "Makanya di rumah, semua sendok ada bekas gigitannya. Bapak pernah lima kali ngebentak monsterku supaya berhenti ngunyah sendok. Ya, jadilah tiga puluh dua sendok.",
       "text": "Satu laci penuh",
       "scene": {
@@ -98,7 +98,7 @@
     {
       "id": "bekal",
       "kind": "normal",
-      "dur": 7.0,
+      "dur": 8.6,
       "narration": "Namanya Bontot. Tiap aku lapar, dia narik ujung bajuku, terus buka bekalku. Kata Ibu, “Kalau tinggal satu, bagi dua.”",
       "text": "Jatah Bontot",
       "scene": {
@@ -115,7 +115,7 @@
     {
       "id": "final",
       "kind": "normal",
-      "dur": 9.57,
+      "dur": 10.98,
       "narration": "Sore tadi, pas final bola sekota, wasit membatalkan gol tim kami. Pak RT sampai meremas topinya. Seekor gorila ungu melompat keluar, terus gelantungan di mistar gawang.",
       "text": "Final sekota",
       "scene": {
@@ -132,7 +132,7 @@
     {
       "id": "mic",
       "kind": "normal",
-      "dur": 10.68,
+      "dur": 15.48,
       "narration": "Pak RT, komentator pertandingan, lupa mikrofonnya masih nyala. “TURUN!” Sekarang ada dua gorila. “TURUN KALIAN!” Jadi empat. Penonton ikut teriak. Delapan! Enam belas! Aku sampai lari ngejar petugas suara.",
       "text": "Mikrofon nyala",
       "scene": {
@@ -149,7 +149,7 @@
     {
       "id": "penuh",
       "kind": "normal",
-      "dur": 7.36,
+      "dur": 8.38,
       "narration": "Pas petugas nyabut kabelnya, sudah ada seratus dua puluh delapan gorila. Gawangnya rata. Mereka mulai manjat tribun tempat adikku duduk.",
       "text": "128 gorila",
       "scene": {
@@ -166,7 +166,7 @@
     {
       "id": "sisa",
       "kind": "normal",
-      "dur": 7.73,
+      "dur": 9.5,
       "narration": "Aku lari ke gerobak bakpao. “Bang, borong semuanya!” Abangnya membalik kukusan. Satu bakpao jatuh ke tanganku. Mana cukup buat segitu banyak?",
       "text": "Sisa satu",
       "scene": {
@@ -183,7 +183,7 @@
     {
       "id": "ingat",
       "kind": "normal",
-      "dur": 11.78,
+      "dur": 14.3,
       "narration": "Tiba-tiba bajuku ketarik. Bontot. Dia megang sendok yang ada bekas gigitannya. Aku lihat sendoknya. Lihat bakpaonya. Aku langsung nyengir. Kupinjam toa Pak Satpam, terus kubawa Bontot ke ujung lapangan, jauh dari gorila.",
       "text": "Bekas gigitan",
       "scene": {
@@ -200,7 +200,7 @@
     {
       "id": "bagi",
       "kind": "normal",
-      "dur": 9.21,
+      "dur": 13.56,
       "narration": "Kuingat pesan Ibu. Kutaruh bakpao di tangan Bontot. Kuarahin toa cuma ke Bontot. “BAGI DUA!” Dua Bontot, dua bakpao. Enam bentakan lagi, lapangan penuh Bontot!",
       "text": "Bagi dua",
       "scene": {
@@ -217,7 +217,7 @@
     {
       "id": "suap",
       "kind": "normal",
-      "dur": 11.05,
+      "dur": 12.66,
       "narration": "Masing-masing bawa satu bakpao. Mereka naik ke pagar, lompat bareng, terus menyumpal mulut tiap gorila. Satu per satu gorila kesedot ke dada Pak RT. Tiap satu masuk, Pak RT cegukan.",
       "text": "Buka mulut",
       "scene": {
@@ -234,7 +234,7 @@
     {
       "id": "akhir",
       "kind": "result",
-      "dur": 8.47,
+      "dur": 12.58,
       "narration": "Adikku turun, meluk aku, terus bisik, “Kak, perutmu masih bunyi.” Aku nunduk. Seratus dua puluh delapan Bontot narik bajuku. “Sekarang jatah kita mana?”",
       "text": "Siapa yang lapar",
       "scene": {
