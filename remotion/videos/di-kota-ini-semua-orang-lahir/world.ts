@@ -606,19 +606,28 @@ export function world() {
       a.root.position.set(x, y, z);
       a.root.scale.setScalar(PS * size);
       a.root.rotation.y = yaw;
+      // R15 parents both hip joints to the leaning torso. Cancel its pitch
+      // at the hips to keep the legs vertical and the soles on the ground.
+      const phase = t * (run > 1 ? 12 : 7.5) + n * 1.7;
+      const gait = walk(phase, run);
+      const lean = rock ? 0 : bend;
       a.setPose({
-        ...walk(t * 14, run),
-        "L.shoulderPitch": l + b * 6 + run * 40 * sin(t * 14),
-        "R.shoulderPitch": r - b * 5 - run * 40 * sin(t * 14),
+        ...gait,
+        "L.hipPitch": gait["L.hipPitch"] + lean,
+        "R.hipPitch": gait["R.hipPitch"] + lean,
+        "L.knee": run ? gait["L.knee"] : 0,
+        "R.knee": run ? gait["R.knee"] : 0,
+        "L.shoulderPitch": l + b * 6 + run * 32 * sin(phase),
+        "R.shoulderPitch": r - b * 5 - run * 32 * sin(phase),
         "L.shoulderRoll": 10,
         "R.shoulderRoll": 10,
         "L.elbow": l > 40 ? 18 : 7,
         "R.elbow": r > 40 ? 18 : 7,
         headYaw: rock ? 0 : gaze + 2 * b,
-        headRoll: 5 * b,
-        torsoPitch: bend,
-        headPitch: rock ? 0 : tilt + 2 * b,
-        rootY: run ? 0.115 * run * Math.abs(sin(t * 14)) : 0.04 * (1 + b),
+        headRoll: 0,
+        torsoPitch: lean,
+        headPitch: rock ? 0 : tilt * 0.62 - lean * 0.45,
+        rootY: run ? 0.09 * run * Math.abs(sin(phase)) : 0,
       });
       face(a, f);
       for (const [mesh, m] of parts) mesh.material = rock ? mat(stone) : m;
@@ -729,17 +738,17 @@ export function world() {
         0,
         -0.5 - 0.64 * back,
         0.48 + 0.84 * back,
-        t < 12.5 ? "confused" : "shock",
+        t < 12.5 ? "confused" : t < 15.46 ? "shock" : t < 16.36 ? "confused" : "grimace",
         4,
-        15 + 65 * back,
-        36,
+        15 + 52 * back * (1 - u(13.88, 14.68)) + 33 * u(15.64, 16.18),
+        16 + 44 * u(16.1, 16.68),
         0.98 - 2.14 * u(13.2, 14.64),
         steps(12.43, 13.87, 0.5),
         0,
         0.78,
         0,
-        -14,
-        -7 * wipe,
+        -10 - 4 * u(14.35, 14.8),
+        -4 * wipe,
       );
       act(
         2,
@@ -755,23 +764,23 @@ export function world() {
         1,
         0,
         14,
-        14 * wipe,
+        9 * wipe,
       );
       act(
         3,
-        -4.6 + 2 * dad,
+        -4.6 + 1.54 * dad,
         -1.4 + 2.72 * dad,
         t < 16.36 ? "confused" : "laugh",
         -1,
-        22 + 58 * u(14.35, 15.56),
-        16 + 66 * u(15.76, 16.4),
+        16 + 43 * u(14.35, 15.34) * (1 - u(15.55, 16.45)),
+        12 + 48 * u(15.76, 16.4) * (1 - u(17.05, 17.87)),
         0.81 + 0.55 * dad,
         steps(11.58, 14.85, 0.61),
         jump(16.36, 17.08, 0.27),
         1,
         -15,
-        14,
-        8 * dad,
+        9 + 5 * jump(14.36, 15.24, 1),
+        0,
       );
       if (t < 13.36) {
         tissue.visible = true;
@@ -782,7 +791,7 @@ export function world() {
       if (t < 9.32) cam(0.52, 2.22, 11, 4 - 3 * reach, 2.62);
       else if (t < 11.56) cam(0.12, 2.27, 8.8, -2.7, 1.3, 0.56);
       else if (t < 14.24) cam(-0.26, 2.3, 11.4, 3, 2.8, 0.76);
-      else if (t < 16.1) cam(-1.9, 2.14, 10.5, -3, 1.24, 1.2);
+      else if (t < 16.1) cam(-2.1, 2.12, 11.25, 0.35, 0.25, 1.2);
       else cam(-1.35, 2.38, 10.7, 3.72, -0.34, 1.36);
     } else if (t < 30) {
       const home = (t >= 20.1 && t < 22.02) || (t >= 23.84 && t < 25.66);

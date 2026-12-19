@@ -86,6 +86,8 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
 
 22. **Character continuity.** Follow DESIGN.md section 14a. In Tiga Nyawa, Bang Darto sells durian in yellow, wakes up in striped pajamas and collects payment in those pajamas. Keep his skin, face, hair and build the same. Give the barber’s customer a distinct appearance. Verify the sequence with the sound off.
 
+23. **Natural acting.** Keep idle characters upright and grounded. In a conversation between an adult and a child, aim the gaze toward the other person and move closer with a step when needed. Vary expressions, gestures and listening pauses by character. Avoid a constant tilt or identical looping movement across the cast. Review a side view for planted feet and a wide view for each reaction.
+
 ## Not decided yet
 
 - One-shot stories or a series (Studio asked; not answered yet).
