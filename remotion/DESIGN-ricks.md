@@ -1,5 +1,15 @@
 # DESIGN-ricks.md: the ricks look (B46, the ricks3 kit). Read with DESIGN.md for a ricks video only.
 
+## When this file applies
+
+Read and apply this file whenever the selected look is `ricks`, including revisions to an existing video. It governs the Ricks3 set, props, cast, movement, cameras, typography, sound and visual checks. Apply the selected profile’s editorial rules separately. On each visual revision, update the relevant section here. Check the video itself with styleCheck and ricks3Frames, then inspect renders. A kit test alone cannot validate the episode.
+
+### Living surroundings (B99, B100, B134, B140, B158)
+
+For a populated outdoor location, establish what happens next door. Frame nearby homes, working buildings and the street as a continuous neighbourhood. Give façades distinct uses through their entrances, signs, shade, planting or goods on display. Carry depth into the sides and foreground of the actual shots. Build these in the Ricks3 world, with flat Person cards for the cast. A full-frame custom 2D canvas does not implement this look.
+
+Give passers-by separate origins, destinations and timing. Keep people on plausible paths apart from moving traffic. Stagger movement across the story so the neighbourhood stays active after the opening. Check a wide view, an action shot and a reaction after each set change. Look for empty paving, crowds in formation, intersecting paths, clipped signs, a prop hiding a face and background motion competing with the action. Send fresh frames from the revised scene for review.
+
 ## 13. The ricks look = the ricks3 kit (ian, 2026-12-01: "update semua rules design tentang style ricks, gunakan sehingga menghasilkan video yang topik terakhir")
 
 **From 2026-12-01 this section IS the ricks look.** A new ricks video (`-create ricks`, look `ricks` in the story) is built like the approved video `videos/penjual-es-balok-yang-mengubur/` on the kit `src/ricks3/`. The old ricks kit (`src/ricks/kit.tsx`, `StickHero`, `Outfit`, `RicksPost`, `WordCaption`, `DioramaDemo`) stays in the repository only so the older ricks videos still render; its rules are marked "old ricks kit" below (B46 c to e, B58, B62 to B69, B77 to B80, B82 to B84) and are not followed by a new video. Everything that is about the story, the hook, the voice, the sound, reuse (B42, B48, B60, B61, B70) and review (B71, B72) still holds.

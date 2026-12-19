@@ -1,3 +1,4 @@
+import {Street,Shuttle} from "./street.tsx";
 import React,{useMemo} from "react";
 import {Bevel,Lathe,Tube,Blob,Extrude} from "../../src/ricks3/shapes.tsx";
 import {Made,lathe,tube,type MadeMat} from "../../src/ricks3/made.tsx";
@@ -18,13 +19,13 @@ const Yard=React.memo(function Yard(){
  const sign=useMemo(()=>painted(768,144,c=>{c.fillStyle="#113f46";c.fillRect(0,0,768,144);c.fillStyle="#ffe395";c.font="bold 92px sans-serif";c.textAlign="center";c.fillText("HOTEL NAGA",384,106)}),[]);
  return <>
  <PHGround ph="tiles" color="#e9ceab" y={-.012}/>
- <House p={[0,0,-8]} size={[9,5,5]} wall="#ffe3a1" roof="#bf4124" windows={5} tile={.26} storeys={2} kind="minimalis"/>
- <House p={[-7,0,-7]} size={[4.7,3,4]} wall="#83d8ca" windows={3} tile={.23}/>
- <House p={[7,0,-7]} size={[4.7,4,4]} wall="#ffb446" windows={3} tile={.25}/>
+ <House p={[0,0,-9.3]} size={[5.2,5.1,5]} wall="#ffe3a1" roof="#bf4124" windows={3} tile={.26} storeys={2} kind="minimalis"/>
+ <House p={[-4.87,0,-8.7]} size={[4.25,3.45,4]} wall="#83d8ca" windows={3} tile={.23}/>
+ <House p={[4.87,0,-8.7]} size={[4.25,4.2,4]} wall="#ffb446" windows={3} tile={.25}/>
  <House p={[-6,0,1]} size={[5,3,4]} rot={1.57} wall="#9acbbb" windows={3} tile={.23}/>
  <House p={[6,0,1]} size={[5,3.3,4]} rot={-1.57} wall="#f5ad5e" windows={3} tile={.24}/>
- <Bevel size={[2.91,.61,.1]} pos={[0,2.69,-5.22]} color={teal}/>
- <mesh position={[0,2.69,-5.161]}><planeGeometry args={[2.82,.53]}/><meshBasicMaterial map={sign}/></mesh>
+ <Bevel size={[2.91,.61,.1]} pos={[0,2.88,-6.12]} color={teal}/>
+ <mesh position={[0,2.88,-6.061]}><planeGeometry args={[2.82,.53]}/><meshBasicMaterial map={sign}/></mesh>
  <Bevel pos={[0,-.014,-3.16]} size={[42,.038,3.34]} color="#68717b" ph="concrete"/>
  {seq(21).map(i=><Bevel key={i} size={[.7,.004,.06]} pos={[(i-10)*1.4,.009,-3.16]} color="#fff4c8"/>)}
  <Bevel pos={[0,-.019,3.45]} size={[12,.03,3.85]} ph="brick" color="#d5916b"/>
@@ -34,9 +35,9 @@ const Yard=React.memo(function Yard(){
  <Blob pos={[0,.09,0]} size={[.72,.58,.91]} color={i%2?"#499543":"#83b83f"} seed={i}/>
  <Blob pos={[0,.37,.12]} size={[.17,.2,.2]} color={i%2?"#ff8144":"#ffd648"}/>
  </group>)}
- <Lathe pos={[d*1.78,0,-1.32]} profile={[[0,0],[.185,0],[.203,.05],[.14,.28],[.068,.35],[.061,2.33],[.147,2.41],[0,2.43]]} color={iron}/>
- <Lathe pos={[d*1.78,2.4,-1.32]} profile={[[0,0],[.14,0],[.18,.31],[0,.31]]} color="#ffe392"/>
- <Lathe pos={[d*1.78,2.71,-1.32]} profile={[[0,0],[.23,0],[.04,.15],[0,.19]]} color={iron}/>
+ <Lathe pos={[d*2.98,0,-1.08]} profile={[[0,0],[.185,0],[.203,.05],[.14,.28],[.068,.35],[.061,2.33],[.147,2.41],[0,2.43]]} color={iron}/>
+ <Lathe pos={[d*2.98,2.4,-1.08]} profile={[[0,0],[.14,0],[.18,.31],[0,.31]]} color="#ffe392"/>
+ <Lathe pos={[d*2.98,2.71,-1.08]} profile={[[0,0],[.23,0],[.04,.15],[0,.19]]} color={iron}/>
  {seq(6).map(i=><Bevel key={i} size={[.91,.068,.19]} pos={[d*1.46,.04+.069*i,.86]} color={i%2?"#be7641":"#f3ba70"} ph="wood"/>)}
  {[-1,1].map(j=><Bevel key={j} size={[.112,.717,.11]} pos={[d*1.1,.358,.63+j*.29]} color={teal} ph="wood"/>)}
  </group>)}
@@ -44,11 +45,6 @@ const Yard=React.memo(function Yard(){
  <Bevel size={[2.45,.145,.046]} pos={[0,.64,.939]} ph="wood" color="#165952"/>
  {seq(9).map(i=><Lathe key={i} pos={[(i-4)*.28,.66,.967]} rot={[1.57,0,0]} profile={[[0,0],[.018,0],[.018,.012],[0,.015]]} color={brass} metal={.76}/>)}
  </>});
-function Cart({p,i}:{p:[number,number];i:number}){return <group position={[p[0],0,p[1]]}>
- <Bevel pos={[0,.4,0]} size={[1.3,.21,.66]} color={i?teal:"#db4524"}/>
- {seq(4).map(j=><Bevel key={j} pos={[0,.55+j*.092,0]} size={[1.54,.088,.59]} ph="wood" color="#eda965"/>)}
- {[-.44,.44].flatMap(x=>[-.3,.3].map(z=><Lathe key={x+":"+z} pos={[x,.2,z]} rot={[1.57,0,0]} color={iron} profile={[[0,0],[.194,0],[.2,.02],[.2,.08],[.18,.1],[0,.1]]}/>))}
- <Tube pts={[[.59,.35,.27],[.84,1,.27],[.84,1,-.27],[.59,.35,-.27]]} r={.024} color={iron}/></group>}
 const pattern=seq(36).map(i=>{const j=i%12,k=Math.floor(i/12),x=(j-5.5)*.072,z=(k-1)*.098;
  const outline:[number,number][]= [[-.034,-.046],[.034,-.046],[.034,.021],[.013,.044],[-.009,.046],[-.034,.023]];
  return {x,z,outline,shade:["#242531","#393641","#383539","#22212a"][(j+k*3)%4]}});
@@ -69,7 +65,7 @@ export function World({t}:{t:number}){
  const burning=t<wa(6)||t>=wa(48)&&t<wa(54),h=torch(t),c=cut(t),p=t<wa(6)?.38+.47*unit(t,0,3):unit(t,wa(48),2.63),f=unit(t,wa(66),1.03)-unit(t,wa(95),.7);
  const up=unit(t,wa(123),.8),piece=sample(t);
  return <>
- <Yard/>{MOVERS.map((m,i)=><Cart key={i} p={m.at(t)} i={i}/>)}
+ <Yard/><Street t={t}/>{MOVERS.map((m,i)=><Shuttle t={t} key={i} p={m.at(t)} i={i}/>)}
  <Dust box={[[-1.6,.3,-1.1],[1.6,2.28,.42]]} t={t} n={24} size={.006}/><LightPool p={[0,.008,1.32]} r={1.3} strength={.29}/>
  <group position={[-.56,.82+.21*lift(t),.516]} rotation={[pi*f,0,0]}>
  <Bevel size={[.88,.069,.303]} color="#f9c382" ph="wood" r={.005}/>

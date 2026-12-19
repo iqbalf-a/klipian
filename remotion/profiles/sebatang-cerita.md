@@ -2,6 +2,14 @@
 
 These bind only videos for the `sebatang-cerita` profile (look `ricks`). They are not repo-wide rules: `remotion/DESIGN.md` still applies in full, and nothing here applies to klipian intip or any other profile.
 
+## When this file applies
+
+Read this file for every Sebatang Cerita topic, script, production pass and revision. It governs the promise to the viewer, story, title, voice pace, evidence and review of channel performance. Update the relevant rule here whenever a revision changes the channel’s editorial direction. For the Ricks look, read [the Ricks design](../DESIGN-ricks.md) separately for how to stage and animate it.
+
+### Place and stakes
+
+Use the surroundings to make the prize and the trade believable. On the first viewing, the audience should see the surprising action immediately, understand who wants the result and recognise the difference between the competing methods. In the yakisugi episode the hotel explains the commission. The nearby businesses and residents give it a neighbourhood. Keep the flame, carving and changing surface readable even with the sound off. The hotel and shops are specific to this story. Choose a place that supports the stakes of the next story.
+
 ## Topic and hook (ian 2026-12-05, after the yt-audit of the channel: "Pakai aturannya")
 
 **The topic is an everyday thing done in a way that LOOKS WRONG, and it works.**
