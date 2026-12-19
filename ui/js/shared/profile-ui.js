@@ -122,22 +122,22 @@ ${html}      </div>`;
           <h3>Thumbnail style <small>(the card made for every video of this profile)</small></h3>
           <div class="th-grid">
             <label>Font <select name="th_font"><option value="mona">Mona Sans ExtraBold</option><option value="arialblack">Arial Black</option><option value="impact">Impact</option><option value="arial">Arial Bold</option><option value="verdana">Verdana Bold</option></select></label>
-            <label>Size (% of width) <input type="number" name="th_size" min="4" max="20" step="0.5"></label>
+            <label>Size (% of width) <input type="number" name="th_size" min="4" max="20" step="0.01"></label>
             <label>Text colour <input type="color" name="th_color"></label>
             <label>Highlight colour (*word*) <input type="color" name="th_accent"></label>
             <label>Outline colour <input type="color" name="th_outlineColor"></label>
-            <label>Outline width (0 = none) <input type="number" name="th_outline" min="0" max="20" step="1"></label>
+            <label>Outline width (0 = none) <input type="number" name="th_outline" min="0" max="20" step="0.01"></label>
             <label>Sticker border colour <input type="color" name="th_outer"></label>
-            <label>Sticker border width (0 = none) <input type="number" name="th_outerWidth" min="0" max="20" step="1"></label>
-            <label>Shadow offset (0 = none) <input type="number" name="th_shadow" min="0" max="15" step="1"></label>
-            <label>Tilt (degrees) <input type="number" name="th_rotate" min="-10" max="10" step="0.5"></label>
-            <label>Line height <input type="number" name="th_lineHeight" min="0.8" max="1.5" step="0.05"></label>
-            <label>Text width (% of the card) <input type="number" name="th_width" min="40" max="96" step="1"></label>
+            <label>Sticker border width (0 = none) <input type="number" name="th_outerWidth" min="0" max="20" step="0.01"></label>
+            <label>Shadow offset (0 = none) <input type="number" name="th_shadow" min="0" max="15" step="0.01"></label>
+            <label>Tilt (degrees) <input type="number" name="th_rotate" min="-10" max="10" step="0.01"></label>
+            <label>Line height <input type="number" name="th_lineHeight" min="0.8" max="1.5" step="0.01"></label>
+            <label>Text width (% of the card) <input type="number" name="th_width" min="40" max="96" step="0.01"></label>
             <label>Position <select name="th_position"><option value="auto">Auto (no face, no caption)</option><option value="top">Top</option><option value="middle">Middle</option><option value="lower">Lower third</option></select></label>
             <label>Align <select name="th_align"><option value="left">Left</option><option value="center">Centre</option></select></label>
-            <label>Bottom gradient (0 = off) <input type="number" name="th_gradient" min="0" max="1" step="0.05"></label>
+            <label>Bottom gradient (0 = off) <input type="number" name="th_gradient" min="0" max="1" step="0.01"></label>
             <label>Max lines <select name="th_lines"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-            <label>Max block height (% of the card) <input type="number" name="th_maxHeight" min="10" max="50" step="1"></label>
+            <label>Max block height (% of the card) <input type="number" name="th_maxHeight" min="10" max="50" step="0.01"></label>
             <label class="check"><input type="checkbox" name="th_autoSize"> Auto size (fill the box: the lines and size that make the text biggest; Size is the cap)</label>
             <label class="check"><input type="checkbox" name="th_caps"> ALL CAPS</label>
           </div>
@@ -196,7 +196,7 @@ ${html}      </div>`;
             <p class="note ps-hint">Name, colour, watermark, rubric, hashtags and the Motion videos settings are kept with Save. YouTube, Claude and This computer save at once.</p>
           </div>
           <div class="row">
-            <button class="btn quiet" type="submit" value="cancel">Close</button>
+            <button class="btn quiet" type="button" value="cancel">Close</button>
             <button class="btn main" type="submit" value="save">Save</button>
           </div>
         </div>
@@ -244,12 +244,22 @@ ${html}      </div>`;
       }
       dlg.close();
     };
+    dlg.querySelector('button[value="cancel"]').addEventListener("click", () => dlg.close());
+    // Reveal the first invalid field before the browser tries to focus it.
+    dlg.addEventListener("invalid", (e) => {
+      if (e.target !== dlg.querySelector("input:invalid")) return;
+      const panel = e.target.closest(".ps-panel");
+      if (panel?.hidden) showTab(panel.id.slice("pstp-".length), false);
+    }, true);
     let downOnBackdrop = false;
     dlg.addEventListener("pointerdown", (e) => { downOnBackdrop = e.target === dlg; });
     dlg.addEventListener("click", (e) => { if (e.target === dlg && downOnBackdrop) tryClose(); downOnBackdrop = false; });
     dlg.addEventListener("cancel", (e) => { e.preventDefault(); tryClose(); });
     dlg.addEventListener("submit", async (e) => {
-      if (e.submitter?.value !== "save") return;
+      e.preventDefault(); // method="dialog" would otherwise close before the request finishes
+      const save = dlg.querySelector('button[value="save"]');
+      if (save.disabled) return;
+      save.disabled = true;
       const f = Object.fromEntries(new FormData(dlg.querySelector("form")));
       try {
         const j = await post("/api/profiles/update", { id: PROFILE, name: f.name, color: f.color,
@@ -259,9 +269,11 @@ ${html}      </div>`;
           ...(isGuest ? {} : { thumbStyle: thumbChanges(dlg) }) });
         meta = j.profile;
         draw();
+        dlg.close();
       } catch (err) {
-        e.preventDefault();                    // keep the dialog open, say why
         dlg.querySelector("#profileSettingsNote").textContent = err.message;
+      } finally {
+        save.disabled = false;
       }
     });
     dlg.addEventListener("click", async (e) => {
