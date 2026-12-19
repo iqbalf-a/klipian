@@ -4,7 +4,7 @@
   "titles": [
     "Gelas Kosong Kok Bisa Bikin Meja Basah?",
     "Es Sirupnya Merah, Kok Tetesannya Bening?",
-    "Kenapa Bu Ratih Kasih Tatakan ke Gelas Kosong?"
+    "Kenapa Pak Bram Kasih Tatakan ke Gelas Kosong?"
   ],
   "look": "2d",
   "duration": 40,
@@ -18,7 +18,7 @@
       "id": "hook",
       "kind": "hook",
       "dur": 4,
-      "narration": "Bu Ratih melarang gelas kosong ditaruh tanpa tatakan.",
+      "narration": "Pak Bram melarang gelas kosong ditaruh tanpa tatakan.",
       "text": "Gelas kosong pakai tatakan?",
       "scene": {
         "bg": "brand",
@@ -36,7 +36,7 @@
       "id": "bantah",
       "kind": "normal",
       "dur": 4,
-      "narration": "Nino tertawa, “Memangnya gelas kosong bisa bocor, Bu?”",
+      "narration": "Nino tertawa, “Memangnya gelas kosong bisa bocor, Pak?”",
       "text": "Bisa bocor?",
       "scene": {
         "bg": "room",
@@ -78,7 +78,7 @@
       "id": "uji",
       "kind": "normal",
       "dur": 6,
-      "narration": "Bu Ratih mengambil dua gelas kosong. Satu dari rak, satu lagi dari kulkas.",
+      "narration": "Pak Bram mengambil dua gelas kosong. Satu dari rak, satu lagi dari kulkas.",
       "text": "Dua gelas kosong",
       "scene": {
         "bg": "room",
@@ -120,7 +120,7 @@
       "id": "akhir",
       "kind": "normal",
       "dur": 4,
-      "narration": "Sekarang Nino yang panik. “Bu, tatakannya mana?”",
+      "narration": "Sekarang Nino yang panik. “Pak, tatakannya mana?”",
       "text": "Selamatkan buku!",
       "scene": {
         "bg": "room",
@@ -156,7 +156,7 @@
     }
   ],
   "post": {
-    "description": "Nino yakin es sirupnya merembes ke buku gambar. Bu Ratih malah mengambil dua gelas kosong untuk menguji dugaan itu.\n\nDongeng Bu Ratih dan Nino tentang embun di luar gelas es.\n\nKalau di rumahmu, gelas es dialasi apa?",
+    "description": "Nino yakin es sirupnya merembes ke buku gambar. Pak Bram malah mengambil dua gelas kosong untuk menguji dugaan itu.\n\nDongeng Pak Bram dan Nino tentang embun di luar gelas es.\n\nKalau di rumahmu, gelas es dialasi apa?",
     "hashtags": [
       "#GelasEs",
       "#Embun",
