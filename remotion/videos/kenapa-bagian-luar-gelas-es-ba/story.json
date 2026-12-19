@@ -1,0 +1,584 @@
+{
+  "bible": 1,
+  "question": "Kenapa bagian luar gelas es basah padahal tidak bocor?",
+  "titles": [
+    "Gelas Kosong Kok Bisa Bikin Meja Basah?",
+    "Es Sirupnya Merah, Kok Tetesannya Bening?",
+    "Kenapa Pak Bram Kasih Tatakan ke Gelas Kosong?"
+  ],
+  "look": "2d",
+  "duration": 46.06,
+  "theme": "mint",
+  "stage": "round",
+  "captions": true,
+  "thumb": "Gelas kosong bisa *bocor*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.61,
+      "narration": "Pak Bram melarang gelas kosong ditaruh tanpa tatakan.",
+      "text": "Gelas kosong pakai tatakan?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gelas kosong pakai tatakan?",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pak",
+          "a": 0,
+          "b": 0.27
+        },
+        {
+          "w": "Bram",
+          "a": 0.27,
+          "b": 0.87
+        },
+        {
+          "w": "melarang",
+          "a": 1,
+          "b": 1.48
+        },
+        {
+          "w": "gelas",
+          "a": 1.48,
+          "b": 1.76
+        },
+        {
+          "w": "kosong",
+          "a": 1.76,
+          "b": 2.16
+        },
+        {
+          "w": "ditaruh",
+          "a": 2.16,
+          "b": 2.62
+        },
+        {
+          "w": "tanpa",
+          "a": 2.62,
+          "b": 2.95
+        },
+        {
+          "w": "tatakan.",
+          "a": 2.95,
+          "b": 3.53
+        }
+      ]
+    },
+    {
+      "id": "bantah",
+      "kind": "normal",
+      "dur": 5.5,
+      "narration": "Nino tertawa, “Memangnya gelas kosong bisa bocor, Pak?”",
+      "text": "Bisa bocor?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI MEJA",
+      "headline": "Bisa bocor?",
+      "words": [
+        {
+          "w": "Nino",
+          "a": 0,
+          "b": 0.35
+        },
+        {
+          "w": "tertawa,",
+          "a": 0.35,
+          "b": 0.95
+        },
+        {
+          "w": "“Memangnya",
+          "a": 2.27,
+          "b": 2.87
+        },
+        {
+          "w": "gelas",
+          "a": 3.19,
+          "b": 3.43
+        },
+        {
+          "w": "kosong",
+          "a": 3.43,
+          "b": 3.76
+        },
+        {
+          "w": "bisa",
+          "a": 3.76,
+          "b": 4.01
+        },
+        {
+          "w": "bocor,",
+          "a": 4.01,
+          "b": 4.37
+        },
+        {
+          "w": "Pak?”",
+          "a": 4.37,
+          "b": 4.6
+        }
+      ]
+    },
+    {
+      "id": "sirup",
+      "kind": "normal",
+      "dur": 8.06,
+      "narration": "Kemarin, Nino menaruh es sirup di samping buku gambarnya. Kertasnya basah. “Gelasnya bocor!”",
+      "text": "Buku gambar basah",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "KEMARIN",
+      "headline": "Buku gambar basah",
+      "words": [
+        {
+          "w": "Kemarin,",
+          "a": 0,
+          "b": 0.6
+        },
+        {
+          "w": "Nino",
+          "a": 1.1,
+          "b": 1.44
+        },
+        {
+          "w": "menaruh",
+          "a": 1.44,
+          "b": 1.8
+        },
+        {
+          "w": "es",
+          "a": 1.8,
+          "b": 1.98
+        },
+        {
+          "w": "sirup",
+          "a": 1.98,
+          "b": 2.3
+        },
+        {
+          "w": "di",
+          "a": 2.3,
+          "b": 2.42
+        },
+        {
+          "w": "samping",
+          "a": 2.42,
+          "b": 2.68
+        },
+        {
+          "w": "buku",
+          "a": 2.68,
+          "b": 2.89
+        },
+        {
+          "w": "gambarnya.",
+          "a": 2.89,
+          "b": 3.49
+        },
+        {
+          "w": "Kertasnya",
+          "a": 4.43,
+          "b": 4.93
+        },
+        {
+          "w": "basah.",
+          "a": 4.93,
+          "b": 5.53
+        },
+        {
+          "w": "“Gelasnya",
+          "a": 6.27,
+          "b": 6.77
+        },
+        {
+          "w": "bocor!”",
+          "a": 6.77,
+          "b": 7.24
+        }
+      ]
+    },
+    {
+      "id": "petunjuk",
+      "kind": "normal",
+      "dur": 5.45,
+      "narration": "Anehnya, sirupnya merah. Air di luar gelas bening.",
+      "text": "Kok bening?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "BEKAS AIR",
+      "headline": "Kok bening?",
+      "words": [
+        {
+          "w": "Anehnya,",
+          "a": 0,
+          "b": 0.6
+        },
+        {
+          "w": "sirupnya",
+          "a": 1.06,
+          "b": 1.53
+        },
+        {
+          "w": "merah.",
+          "a": 1.53,
+          "b": 2.13
+        },
+        {
+          "w": "Air",
+          "a": 2.76,
+          "b": 3.07
+        },
+        {
+          "w": "di",
+          "a": 3.07,
+          "b": 3.21
+        },
+        {
+          "w": "luar",
+          "a": 3.21,
+          "b": 3.5
+        },
+        {
+          "w": "gelas",
+          "a": 3.5,
+          "b": 4
+        },
+        {
+          "w": "bening.",
+          "a": 4,
+          "b": 4.44
+        }
+      ]
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 5.98,
+      "narration": "Pak Bram mengambil dua gelas kosong. Satu dari rak, satu lagi dari kulkas.",
+      "text": "Dua gelas kosong",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "HARI INI",
+      "headline": "Dua gelas kosong",
+      "words": [
+        {
+          "w": "Pak",
+          "a": 0,
+          "b": 0.24
+        },
+        {
+          "w": "Bram",
+          "a": 0.24,
+          "b": 0.6
+        },
+        {
+          "w": "mengambil",
+          "a": 0.6,
+          "b": 0.97
+        },
+        {
+          "w": "dua",
+          "a": 0.97,
+          "b": 1.2
+        },
+        {
+          "w": "gelas",
+          "a": 1.2,
+          "b": 1.42
+        },
+        {
+          "w": "kosong.",
+          "a": 1.42,
+          "b": 2.02
+        },
+        {
+          "w": "Satu",
+          "a": 2.59,
+          "b": 2.9
+        },
+        {
+          "w": "dari",
+          "a": 2.9,
+          "b": 3.1
+        },
+        {
+          "w": "rak,",
+          "a": 3.1,
+          "b": 3.7
+        },
+        {
+          "w": "satu",
+          "a": 3.85,
+          "b": 4.16
+        },
+        {
+          "w": "lagi",
+          "a": 4.16,
+          "b": 4.43
+        },
+        {
+          "w": "dari",
+          "a": 4.43,
+          "b": 4.64
+        },
+        {
+          "w": "kulkas.",
+          "a": 4.64,
+          "b": 5.12
+        }
+      ]
+    },
+    {
+      "id": "balik",
+      "kind": "result",
+      "dur": 6.09,
+      "narration": "Nino mengelap keduanya sampai kering. Eh, yang dingin basah lagi!",
+      "text": "Basah lagi!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SEBENTAR KEMUDIAN",
+      "headline": "Basah lagi!",
+      "words": [
+        {
+          "w": "Nino",
+          "a": 0,
+          "b": 0.32
+        },
+        {
+          "w": "mengelap",
+          "a": 0.32,
+          "b": 0.71
+        },
+        {
+          "w": "keduanya",
+          "a": 0.71,
+          "b": 1.12
+        },
+        {
+          "w": "sampai",
+          "a": 1.12,
+          "b": 1.45
+        },
+        {
+          "w": "kering.",
+          "a": 1.45,
+          "b": 2.05
+        },
+        {
+          "w": "Eh,",
+          "a": 2.83,
+          "b": 3.43
+        },
+        {
+          "w": "yang",
+          "a": 3.76,
+          "b": 3.94
+        },
+        {
+          "w": "dingin",
+          "a": 3.94,
+          "b": 4.28
+        },
+        {
+          "w": "basah",
+          "a": 4.28,
+          "b": 4.59
+        },
+        {
+          "w": "lagi!",
+          "a": 4.59,
+          "b": 5.07
+        }
+      ]
+    },
+    {
+      "id": "jawab",
+      "kind": "result",
+      "dur": 5.46,
+      "narration": "Uap air di udara mengembun jadi tetesan saat menyentuh gelas yang cukup dingin.",
+      "text": "Air dari udara",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "EMBUN",
+      "headline": "Air dari udara",
+      "words": [
+        {
+          "w": "Uap",
+          "a": 0,
+          "b": 0.31
+        },
+        {
+          "w": "air",
+          "a": 0.31,
+          "b": 0.55
+        },
+        {
+          "w": "di",
+          "a": 0.55,
+          "b": 0.71
+        },
+        {
+          "w": "udara",
+          "a": 0.71,
+          "b": 1.31
+        },
+        {
+          "w": "mengembun",
+          "a": 1.33,
+          "b": 1.79
+        },
+        {
+          "w": "jadi",
+          "a": 1.79,
+          "b": 2.05
+        },
+        {
+          "w": "tetesan",
+          "a": 2.05,
+          "b": 2.52
+        },
+        {
+          "w": "saat",
+          "a": 2.52,
+          "b": 2.79
+        },
+        {
+          "w": "menyentuh",
+          "a": 2.79,
+          "b": 3.18
+        },
+        {
+          "w": "gelas",
+          "a": 3.18,
+          "b": 3.51
+        },
+        {
+          "w": "yang",
+          "a": 3.51,
+          "b": 3.68
+        },
+        {
+          "w": "cukup",
+          "a": 3.68,
+          "b": 4.01
+        },
+        {
+          "w": "dingin.",
+          "a": 4.01,
+          "b": 4.51
+        }
+      ]
+    },
+    {
+      "id": "akhir",
+      "kind": "tips",
+      "dur": 4.2,
+      "narration": "Sekarang Nino yang panik. “Pak, tatakannya mana?”",
+      "text": "Selamatkan buku!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "BUKU RAKA",
+      "headline": "Selamatkan buku!",
+      "words": [
+        {
+          "w": "Sekarang",
+          "a": 0,
+          "b": 0.48
+        },
+        {
+          "w": "Nino",
+          "a": 0.48,
+          "b": 0.83
+        },
+        {
+          "w": "yang",
+          "a": 0.83,
+          "b": 1.01
+        },
+        {
+          "w": "panik.",
+          "a": 1.01,
+          "b": 1.61
+        },
+        {
+          "w": "“Pak,",
+          "a": 2.42,
+          "b": 3.02
+        },
+        {
+          "w": "tatakannya",
+          "a": 3.27,
+          "b": 3.79
+        },
+        {
+          "w": "mana?”",
+          "a": 3.79,
+          "b": 4.2
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.71,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Uap air di udara dapat mengembun menjadi tetesan pada permukaan gelas yang suhunya di bawah titik embun udara sekitarnya.",
+      "beats": [
+        "jawab"
+      ],
+      "sources": [
+        "https://www.usgs.gov/special-topics/water-science-school/science/condensation-and-water-cycle",
+        "https://en.wikipedia.org/wiki/Dew_point"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Nino yakin es sirupnya merembes ke buku gambar. Pak Bram malah mengambil dua gelas kosong untuk menguji dugaan itu.\n\nDongeng Pak Bram dan Nino tentang embun di luar gelas es.\n\nKalau di rumahmu, gelas es dialasi apa?",
+    "hashtags": [
+      "#GelasEs",
+      "#Embun",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  }
+}
