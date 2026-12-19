@@ -1,0 +1,293 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Semua Orang Punya Monster di Dalam Dirinya",
+  "titles": [
+    "Di Kota Ini, Semua Orang Punya Monster di Dalam Dirinya",
+    "Monster Semua Orang Keluar Saat Marah, Punyaku Saat Lapar",
+    "Satu Bakpao buat Seratus Dua Puluh Delapan Gorila"
+  ],
+  "duration": 120,
+  "thumb": "Monsterku *lapar*",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 7.36,
+      "narration": "Di kota ini, semua orang punya monster di dalam dirinya. Punya mereka keluar kalau marah. Punyaku keluar kalau aku lapar.",
+      "text": "Monster dalam diri",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Monster dalam diri"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pasar",
+      "kind": "normal",
+      "dur": 7.36,
+      "narration": "Kemarin, Bang Ucup disalip pas antre bensin. Dari dadanya lompat badak merah. Yang nyalip langsung mundur. Badaknya malah ikut antre.",
+      "text": "Lagi marah",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lagi marah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "aturan",
+      "kind": "normal",
+      "dur": 5.89,
+      "narration": "Cara masukin monster gampang. Suapin sampai pipinya menggembung. Begitu mulutnya penuh, dia kesedot balik ke pemiliknya.",
+      "text": "Mulut penuh",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mulut penuh"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pantang",
+      "kind": "normal",
+      "dur": 7.0,
+      "narration": "Cuma, jangan pernah bentak monster. Sekali dibentak, dia membelah jadi dua. Apa pun yang dia pegang ikut jadi dua.",
+      "text": "Jangan dibentak",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jangan dibentak"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sendok",
+      "kind": "normal",
+      "dur": 8.84,
+      "narration": "Makanya di rumah, semua sendok ada bekas gigitannya. Bapak pernah lima kali ngebentak monsterku supaya berhenti ngunyah sendok. Ya, jadilah tiga puluh dua sendok.",
+      "text": "Satu laci penuh",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu laci penuh"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bekal",
+      "kind": "normal",
+      "dur": 7.0,
+      "narration": "Namanya Bontot. Tiap aku lapar, dia narik ujung bajuku, terus buka bekalku. Kata Ibu, “Kalau tinggal satu, bagi dua.”",
+      "text": "Jatah Bontot",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jatah Bontot"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "final",
+      "kind": "normal",
+      "dur": 9.57,
+      "narration": "Sore tadi, pas final bola sekota, wasit membatalkan gol tim kami. Pak RT sampai meremas topinya. Seekor gorila ungu melompat keluar, terus gelantungan di mistar gawang.",
+      "text": "Final sekota",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Final sekota"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mic",
+      "kind": "normal",
+      "dur": 10.68,
+      "narration": "Pak RT, komentator pertandingan, lupa mikrofonnya masih nyala. “TURUN!” Sekarang ada dua gorila. “TURUN KALIAN!” Jadi empat. Penonton ikut teriak. Delapan! Enam belas! Aku sampai lari ngejar petugas suara.",
+      "text": "Mikrofon nyala",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mikrofon nyala"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "penuh",
+      "kind": "normal",
+      "dur": 7.36,
+      "narration": "Pas petugas nyabut kabelnya, sudah ada seratus dua puluh delapan gorila. Gawangnya rata. Mereka mulai manjat tribun tempat adikku duduk.",
+      "text": "128 gorila",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "128 gorila"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sisa",
+      "kind": "normal",
+      "dur": 7.73,
+      "narration": "Aku lari ke gerobak bakpao. “Bang, borong semuanya!” Abangnya membalik kukusan. Satu bakpao jatuh ke tanganku. Mana cukup buat segitu banyak?",
+      "text": "Sisa satu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sisa satu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ingat",
+      "kind": "normal",
+      "dur": 11.78,
+      "narration": "Tiba-tiba bajuku ketarik. Bontot. Dia megang sendok yang ada bekas gigitannya. Aku lihat sendoknya. Lihat bakpaonya. Aku langsung nyengir. Kupinjam toa Pak Satpam, terus kubawa Bontot ke ujung lapangan, jauh dari gorila.",
+      "text": "Bekas gigitan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bekas gigitan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bagi",
+      "kind": "normal",
+      "dur": 9.21,
+      "narration": "Kuingat pesan Ibu. Kutaruh bakpao di tangan Bontot. Kuarahin toa cuma ke Bontot. “BAGI DUA!” Dua Bontot, dua bakpao. Enam bentakan lagi, lapangan penuh Bontot!",
+      "text": "Bagi dua",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bagi dua"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "suap",
+      "kind": "normal",
+      "dur": 11.05,
+      "narration": "Masing-masing bawa satu bakpao. Mereka naik ke pagar, lompat bareng, terus menyumpal mulut tiap gorila. Satu per satu gorila kesedot ke dada Pak RT. Tiap satu masuk, Pak RT cegukan.",
+      "text": "Buka mulut",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Buka mulut"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "result",
+      "dur": 8.47,
+      "narration": "Adikku turun, meluk aku, terus bisik, “Kak, perutmu masih bunyi.” Aku nunduk. Seratus dua puluh delapan Bontot narik bajuku. “Sekarang jatah kita mana?”",
+      "text": "Siapa yang lapar",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Siapa yang lapar"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Monsterku muncul tiap aku lapar. Saat seratus dua puluh delapan gorila memanjat tribun tempat adikku duduk, bekalku cuma satu bakpao dan sendok bekas gigitan.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "Di depan pom bensin, Bang Ucup memelototi pengendara yang menyerobot. Badak merah muncul dari dadanya. Aku menahan perut, monster hijau mungil menarik kausku.",
+    "Badak mengendus, menghentak lalu mengambil tempat di antrean. Penyerobot menuntun motor mundur sambil nyengir malu.",
+    "Petugas menyodorkan pisang. Badak mengunyah, pipinya mengembang, lalu tersedot. Bang Ucup memeriksa dadanya.",
+    "Di dapur rumah, kilas balik monster hijau bulat bertanduk satu memegang sendok. Dua sendok berdenting setelah ia membelah.",
+    "Tampilkan 1, 2, 4, 8, 16, 32. Bapak mencabut sendok dari laci sampai sendok lain berhamburan. Aku menyembunyikan tawa, Bapak menunjuk bekas gigitan yang sama.",
+    "Ibu menaruh roti terakhir di kotak bekal. Bontot menarik kaus, aku mematahkan roti, keduanya membandingkan ukuran potongan.",
+    "Dari tribun tampak bendera offside. Pak RT melongo lalu meremas topi, gorila berayun hingga mistar melengkung.",
+    "Pak RT mencengkeram mikrofon di meja komentator. Gerak bibir, jeda kaget dan reaksi tribun berantai, tanpa seluruh badan miring.",
+    "Petugas berlari mencabut kabel. Angka berlipat sampai 128. Adik mundur, gorila berpegangan pada pagar, baut pertama terlepas.",
+    "Kamera mengikuti aku menyusuri lapangan. Pedagang menangkup kukusan, aku menangkap bakpao dan menatap tribun.",
+    "Tangan kecil menarik ujung kaus. Tatapanku berpindah dari lekuk sendok ke bakpao. Pak Satpam mengoper toa genggam.",
+    "Toa diarahkan khusus ke barisan hijau di sisi lapangan yang jauh dari tribun. Tujuh gelombang berlipat sampai 128. Gorila tak ikut terbelah.",
+    "Gambar lebar gelombang hijau melompat ke pagar dan menyuapi gorila satu per satu. Pipi ungu mengembung dan melesat pulang. Pak RT cegukan sampai topinya terpental.",
+    "Adik berlari masuk pelukan. Kamera mundur memperlihatkan ratusan tangan menarik ujung baju. Bunyi perut mengantar kembali ke pembuka.",
+    "Jaga telapak kaki menapak dan tubuh tegak saat berdiri. Tunjukkan perubahan ekspresi lewat arah pandang, alis, mulut dan tangan. Bedakan waktu reaksi tiap penonton. Cek kontak tangan dan benda serta pose dari samping."
+  ],
+  "music": {
+    "track": "none"
+  }
+}
