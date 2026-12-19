@@ -541,6 +541,17 @@ The hyperbole kit is `src/ricks3/hyper.tsx` (B115), which works in metres. Wrap 
 - Every video has its own place and hero (B42).
 - Living things that are not people: flags or bunting in the wind, kites, birds or chickens that scatter on the big moment.
 
+**Blocky revision checks for every episode**
+
+When a review exposes a new recurring problem, fix the affected shots and update the relevant rule in section 14 in the same change. Record what a viewer should see and how to check it. Keep episode-specific locations and props in the treatment.
+
+- **Recognisable neighbourhood.** Mute the narration and cover the captions. A wide shot should tell us where the characters are, how they got there and what lies across the street. Connect entrances to pavements, kerbs, crossings and traffic lanes. Vary rooflines, setbacks, upper floors, shop windows and awnings by building use. Give distant buildings a softer contrast. A row of coloured boxes with a sign on each still needs an inhabited street.
+- **Continuity between sets.** Choose one landmark for this episode and place it consistently in views along the route. A window should reveal the street, trees or rooftops outside at the correct depth. Move the camera sideways to check parallax. Keep the hero, wardrobe, carried props and their changing state consistent across cuts.
+- **Objects with a purpose.** Give the viewer clues at hand height and ground level. Check where a hose connects to a pump, what supports a pan, how a cart stands and which side the vendor works from. Separate the pitch, terraces, aisles and vendor walkway. Keep the actor's route clear and anchor feet, wheels and furniture to the right surface.
+- **Independent background action.** Give walkers destinations, vehicles a lane and direction, and groups a reason to react. Vary phases, speeds, pauses and gestures. Let a cheer spread through different rows. Wind should affect nearby flags in a consistent direction. Check the motion over several seconds for sliding, actions in place and visible resets.
+- **Readable staging.** Start a location change wide enough to show the geography, then move closer for reactions and contact. Review the vertical frame with titles and subtitles on. Keep signs, poles and flags clear of faces, hands, scoreboards and key props. Reduce contrast and movement behind the main action when the background competes for attention.
+- **Review the whole cut.** Inspect the entrance, action and exit of each location and play the transitions at normal speed. Check the body from head to soles for unintended lean, then the gaze, expression, reach, contact and other person's response. Compare recurring characters across distant shots. Recheck the final wide shot and the loop after changes to shared scenery.
+
 **c. Hyperbole, only where the scene allows** (ian: "tidak harus ada ... munculkan jika ada adegan yang memungkinkan").
 - Try to give each big moment one effect that fits what happens:
   - a kick: an impact frame, a burst at the contact, a hit-stop (`held`, 3 to 4 frames), speed lines, a trail and streaks on what flies;

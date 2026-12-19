@@ -1,140 +1,41 @@
 import * as T from "three";
-import {
-  person,
-  face,
-  walk,
-  label,
-  motorbike,
-  PS,
-} from "../../src/blocky/kit.ts";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { person, face, walk, motorbike, PS } from "../../src/blocky/kit.ts";
 import { TONE } from "../../src/blocky/lowpoly.ts";
 import type { CharacterDef } from "../../src/blocky/types.ts";
-const pi = Math.PI,
-  sin = Math.sin,
-  cl = (v: number) => Math.min(1, Math.max(0, v));
-const navy = "#17234b",
-  red = "#ef3048",
-  yellow = "#ffca22",
-  blue = "#1371ce",
-  mint = "#00cc95",
-  white = "#fff9e8",
-  pink = "#ff549d",
-  wood = "#b75a32";
-type O = T.Object3D;
-function put<A extends O>(parent: O, m: A, x = 0, y = 0, z = 0) {
-  parent.add(m);
-  m.position.set(x, y, z);
-  return m;
-}
-const group = (p: O, x = 0, y = 0, z = 0) => put(p, new T.Group(), x, y, z);
-const cube = new T.BoxGeometry(),
-  sphere = new T.IcosahedronGeometry(1, 1),
-  tube = new T.CylinderGeometry(1, 1, 1, 24);
-const materials = new Map<string, T.Material>();
-function mat(c: string) {
-  if (!materials.has(c))
-    materials.set(
-      c,
-      new T.MeshLambertMaterial({ color: c, flatShading: true }),
-    );
-  return materials.get(c)!;
-}
-function shape(
-  p: O,
-  geo: T.BufferGeometry,
-  c: string | T.Material,
-  x: number,
-  y: number,
-  z: number,
-  w: number,
-  h: number,
-  d: number,
-) {
-  const m = put(
-    p,
-    new T.Mesh(geo, typeof c === "string" ? mat(c) : c),
-    x,
-    y,
-    z,
-  );
-  m.scale.set(w, h, d);
-  return m;
-}
-const box = (
-  p: O,
-  c: string | T.Material,
-  x: number,
-  y: number,
-  z: number,
-  w: number,
-  h: number,
-  d: number,
-) => shape(p, cube, c, x, y, z, w, h, d);
-const ball = (p: O, c: string, x: number, y: number, z: number, r: number) =>
-  shape(p, sphere, c, x, y, z, r, r, r);
-function disc(
-  p: O,
-  c: string,
-  x: number,
-  y: number,
-  z: number,
-  r: number,
-  d: number,
-) {
-  const m = shape(p, tube, c, x, y, z, r, d, r);
-  m.rotation.x = pi / 2;
-  return m;
-}
-function sign(
-  p: O,
-  s: string,
-  x: number,
-  y: number,
-  z: number,
-  w: number,
-  h: number,
-  bg = navy,
-  fg = white,
-) {
-  return box(
-    p,
-    label(s, bg, fg, 512, Math.round((512 * h) / w)),
-    x,
-    y,
-    z,
-    w,
-    h,
-    0.06,
-  );
-}
-// Batch the fixed scenery by material, leaving the performers and moving props independent.
-function batch(g: T.Group) {
-  g.updateMatrixWorld(true);
-  const map = new Map<T.Material, T.BufferGeometry[]>();
-  g.traverse((o) => {
-    if (o instanceof T.Mesh) {
-      const a = map.get(o.material) || [];
-      a.push(o.geometry.clone().applyMatrix4(o.matrixWorld));
-      map.set(o.material, a);
-    }
-  });
-  g.clear();
-  for (const [m, a] of map) {
-    const geo = mergeGeometries(a.map((x) => (x.index ? x.toNonIndexed() : x)));
-    if (geo) g.add(new T.Mesh(geo, m));
-  }
-}
-const lime = "#84e326",
-  leaf = "#219c59",
-  grape = "#8443ce",
-  plum = "#482078",
-  cream = "#fff4a1",
-  sky = "#68dcfa",
-  orange = "#ff842c",
-  ink = "#171127";
-const cone = new T.ConeGeometry(1, 1, 9),
-  sides = [-1, 1];
+import {
+  pi,
+  sin,
+  cl,
+  navy,
+  red,
+  yellow,
+  blue,
+  mint,
+  white,
+  pink,
+  wood,
+  type O,
+  put,
+  group,
+  sphere,
+  tube,
+  shape,
+  box,
+  ball,
+  disc,
+  sign,
+  lime,
+  leaf,
+  grape,
+  plum,
+  cream,
+  orange,
+  ink,
+  cone,
+  sides,
+  fleet,
+} from "./scenery.ts";
+import { district } from "./city.ts";
 function bun(g: O) {
   shape(g, sphere, white, 0, 0, 0, 0.36, 0.29, 0.36);
   for (let j = 0; j < 6; j++)
@@ -258,42 +159,6 @@ function creature(kind: "green" | "ape" | "rhino", simple = false) {
   });
   return { g, body, head, mouth, limbs };
 }
-// Consolidate each miniature into one vertex-coloured mesh for 128 simultaneous copies.
-function fleet(parent: O, model: O) {
-  model.updateMatrixWorld(true);
-  const pieces: T.BufferGeometry[] = [];
-  model.traverse((m) => {
-    if (!(m instanceof T.Mesh)) return;
-    const geo = (
-      m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()
-    ).applyMatrix4(m.matrixWorld);
-    geo.deleteAttribute("uv");
-    const colors = new Float32Array(geo.attributes.position.count * 3);
-    for (let i = 0; i < colors.length; i += 3)
-      m.material.color.toArray(colors, i);
-    geo.setAttribute("color", new T.BufferAttribute(colors, 3));
-    pieces.push(geo);
-  });
-  const mesh = new T.InstancedMesh(
-    mergeGeometries(pieces)!,
-    new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }),
-    128,
-  );
-  mesh.frustumCulled = false;
-  parent.add(mesh);
-  const anchor = new T.Object3D();
-  return {
-    mesh,
-    add(x: number, y: number, z: number, size: number, yaw = 0, spin = 0) {
-      anchor.position.set(x, y, z);
-      anchor.rotation.set(0, yaw, spin);
-      anchor.scale.setScalar(size);
-      anchor.updateMatrix();
-      mesh.setMatrixAt(mesh.count++, anchor.matrix);
-      mesh.instanceMatrix.needsUpdate = true;
-    },
-  };
-}
 export function world() {
   const root = new T.Group();
   root.add(new T.HemisphereLight(TONE.hemiSky, "#ffe5ca", 1.84));
@@ -301,123 +166,7 @@ export function world() {
   const gas = group(root),
     home = group(root),
     pitch = group(root);
-  const colors = [blue, orange, red, mint, yellow, pink];
-  box(gas, "#8094a8", 0, -0.18, 0, 90, 0.36, 70);
-  for (let i = -7; i <= 7; i++) {
-    const x = i * 4,
-      h = 4 + ((i * i) % 6);
-    box(gas, colors[i + 7 < 6 ? i + 7 : (i + 7) % 6], x, h / 2, -14, 3.9, h, 5);
-    for (let j = 1; j < h; j += 1.82)
-      box(gas, sky, x, j, -11.43, 3.4, 1.1, 0.24);
-    box(gas, white, x, 0.01, 2.4, 2.4, 0.02, 0.17);
-    box(gas, yellow, x, 0.014, -1.28, 3.99, 0.03, 0.11);
-  }
-  box(gas, red, 0, 6.2, -4, 22, 0.51, 6);
-  box(gas, white, 0, 5.78, -4, 22, 0.34, 6);
-  sign(gas, "POM BENSIN", 0, 6.12, -0.87, 5.3, 0.96, red);
-  for (let i = -2; i <= 2; i++) {
-    const x = i * 5;
-    box(gas, white, x, 2.85, -4, 1, 5.7, 0.87);
-    box(gas, red, x, 1.44, -3.12, 2, 2.88, 1);
-    sign(gas, "0" + (i + 3), x, 2.25, -2.55, 1.29, 0.68);
-    box(gas, navy, x, 1.16, -2.55, 1.48, 0.7, 0.1);
-    put(
-      gas,
-      new T.Mesh(new T.TorusGeometry(0.51, 0.075, 6, 16), mat(ink)),
-      x + 1.12,
-      1.24,
-      -2.73,
-    ).scale.y = 1.56;
-  }
-  batch(gas);
-  // Family kitchen, opening drawer and table set for two.
-  box(home, "#ffe2ac", 0, -0.12, 0, 32, 0.24, 30);
-  box(home, "#ffc478", 0, 5, -3.4, 36, 10, 0.25);
-  for (let i = -9; i <= 9; i++) {
-    box(home, i % 2 ? mint : sky, i * 1.12, 1.7, -3.18, 1.1, 3.4, 0.21);
-    box(home, wood, i * 1.12, 0.012, 0, 0.025, 0.024, 21);
-  }
-  for (const j of sides) {
-    box(home, white, j * 3.81, 4.38, -3.11, 3.34, 2.84, 0.23);
-    box(home, sky, j * 3.81, 4.38, -2.97, 3.07, 2.51, 0.12);
-    box(home, white, j * 3.81, 4.38, -2.85, 0.11, 2.54, 0.12);
-    box(home, white, j * 3.81, 4.38, -2.85, 3.12, 0.13, 0.12);
-  }
-  box(home, wood, 0, 1.03, -2.42, 11, 2.06, 1.45);
-  box(home, white, 0, 2.14, -2.4, 11.33, 0.2, 1.7);
-  for (let i = -3; i <= 3; i++) {
-    box(home, "#f79751", i * 1.5, 0.96, -1.64, 1.42, 1.8, 0.16);
-    ball(home, yellow, i * 1.5, 1.45, -1.47, 0.11);
-  }
-  disc(home, white, 0, 4.65, -3.11, 0.83, 0.23);
-  box(home, navy, 0, 4.96, -2.96, 0.077, 0.62, 0.1);
-  box(home, navy, 0.21, 4.65, -2.96, 0.44, 0.08, 0.1);
-  for (let i = 0; i < 3; i++)
-    shape(home, tube, colors[i], 2.7 + i * 0.6, 2.59, -2.22, 0.26, 0.7, 0.26);
-  batch(home);
-  box(pitch, "#52bf61", 0, -0.18, 0, 100, 0.35, 92);
-  for (let j = -8; j <= 8; j++) {
-    box(pitch, j % 2 ? "#59cb67" : "#64cf76", j * 5, 0, 0, 5, 0.02, 43);
-    box(pitch, blue, j * 5, 0.82, -12, 4.99, 1.6, 0.25);
-    box(pitch, white, j * 5, 1.65, -12, 5, 0.12, 0.35);
-    for (let k = 0; k < 4; k++) {
-      const y = 1.75 + k * 0.97,
-        z = -13 - k * 1.6;
-      box(pitch, "#456498", j * 5, y - 0.67, z, 5, 1.2, 1.6);
-      for (let f = 0; f < 5; f++) {
-        const x = j * 5 + f - 2;
-        box(
-          pitch,
-          colors[(j + 10 + k + f * 3) % 6],
-          x,
-          y + 0.34,
-          z,
-          0.77,
-          0.78,
-          0.59,
-        );
-        box(
-          pitch,
-          f % 2 ? "#ac633c" : "#eeb182",
-          x,
-          y + 1,
-          z,
-          0.59,
-          0.58,
-          0.55,
-        );
-        box(pitch, ink, x, y + 1.31, z, 0.64, 0.19, 0.6);
-      }
-    }
-    if (j % 3 === 0) {
-      box(pitch, white, j * 5, 6, -17, 0.22, 12, 0.22);
-      box(pitch, navy, j * 5, 11.68, -17, 4, 2, 0.3);
-      for (let f = -2; f <= 2; f++)
-        for (const k of sides)
-          box(
-            pitch,
-            cream,
-            j * 5 + 0.74 * f,
-            11.68 + k * 0.42,
-            -16.81,
-            0.6,
-            0.62,
-            0.11,
-          );
-    }
-  }
-  for (const j of sides) {
-    box(pitch, white, 7 * j, 0.026, 0, 0.13, 0.02, 20);
-    box(pitch, white, 0, 0.024, j * 5, 37, 0.02, 0.11);
-  }
-  put(
-    pitch,
-    new T.Mesh(new T.TorusGeometry(4, 0.07, 5, 42), mat(white)),
-    0,
-    0.04,
-    0,
-  ).rotation.x = pi / 2;
-  batch(pitch);
+  const animateCity = district(root, gas, home, pitch);
   const drawer = group(root, 0, 1.42, -1.4),
     lunch = group(root, 0, 1.27, 1.23),
     lid = group(lunch, 0, 0.36, -0.4);
@@ -576,6 +325,23 @@ export function world() {
       0.25,
       2.21,
     ).rotation.x = 0.15;
+  box(cart, white, 0, 1.67, 0, 3.54, 0.12, 1.53);
+  for (const j of sides) {
+    disc(cart, navy, 1.24 * j, 0.54, 0.88, 0.11, 0.08);
+    box(cart, wood, 1.86 * j, 1.48, 0, 0.54, 0.12, 0.17);
+    shape(
+      cart,
+      tube,
+      j === 1 ? red : yellow,
+      j * 1.21,
+      1.94,
+      0.34,
+      0.12,
+      0.42,
+      0.12,
+    );
+    shape(cart, cone, cream, j * 1.21, 2.23, 0.34, 0.1, 0.19, 0.1);
+  }
   const steamer = group(root);
   for (let j = 0; j < 3; j++)
     shape(
@@ -645,13 +411,14 @@ export function world() {
       go = (a: number, b: number, v = 1) => (t >= a && t < b ? v : 0);
     const scene = root.parent;
     if (scene instanceof T.Scene && scene.fog instanceof T.Fog) {
-      scene.fog.near = t >= 52.72 ? 33 : 12;
-      scene.fog.far = t >= 52.72 ? 94 : 46;
+      scene.fog.near = t >= 52.72 ? 24 : 14;
+      scene.fog.far = t >= 52.72 ? 82 : 62;
     }
     for (const o of extras) o.visible = false;
     for (const a of cast) a.root.visible = false;
     for (const m of pets) m.g.visible = false;
     for (const f of fleets) f.mesh.count = 0;
+    animateCity(t);
     function show(
       o: O,
       x: number,
@@ -852,7 +619,14 @@ export function world() {
           -0.37,
           1 - pop,
         );
-        if (t < 4.16) cam(-0.37, 2.2, 11.7, 3.2, 1.56);
+        if (t < 4.16)
+          cam(
+            -0.37,
+            3.6 - 1.3 * u(2.16, 4.16),
+            18 - 5 * u(2.16, 4.16),
+            5 - 3 * u(2.16, 4.16),
+            4 - 2 * u(2.16, 4.16),
+          );
         else if (t < 6.22) cam(-0.14, 2.06, 10.8, -3, 0.38, 0.5);
         else cam(2.72, 1.85, 9.36, 2.6 - 3 * pop, 1.41, 2.36);
       } else {
@@ -894,7 +668,15 @@ export function world() {
           );
           show(banana, pt.x, pt.y, pt.z, 1 - eat * 0.94);
         }
-        if (t < 10.48) cam(other + 0.65, 2.32, 12.7, 3.5, 3.6, 1);
+        if (t < 10.48)
+          cam(
+            other + 0.65,
+            4.9 - 2.5 * u(8.5, 10.48),
+            19 - 6 * u(8.5, 10.48),
+            -4,
+            2,
+            1,
+          );
         else if (t < 12.2) cam(-0.3, 2.44, 12.55, -2.2, 1.5);
         else if (t < 14.32) cam(-0.26, 2.52, 11.8, -3.25, 0.46);
         else if (t < 16) cam(2 + 1.8 * retreat, 2, 12.4, 4.2, 2.43, 1);
@@ -1092,8 +874,7 @@ export function world() {
       };
       function gorillaRows(count: number, stage: number) {
         for (let i = 0; i < count; i++) {
-          const col = (i % 16) - 7.5,
-            row = Math.floor(i / 16),
+          const row = Math.floor(i / 16),
             rise = cl(stage * 1.6 - row * 0.1);
           const x =
             count <= 4
@@ -1178,7 +959,8 @@ export function world() {
           });
           ape.g.rotation.z = 0.14 * sin(t * 8) * leap;
         }
-        if (t < 54.22) cam(0, 2.45, 16, -5, 6.5, 1);
+        if (t < 54.22)
+          cam(0, 4 - 1.5 * u(52.72, 54.22), 24 - 8 * u(52.72, 54.22), -6, 7, 1);
         else if (t < 55.34) cam(0, 2.14, 11.4, 2.87, 0.22, 0);
         else if (t < 56.88) cam(1, 2.52, 11, -1.43, 1.4, 1.22);
         else if (t < 59.34) cam(rt.x + 0.33, 2.31, 9.46, -2.4, 1.55, -0.4);
