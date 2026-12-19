@@ -1,0 +1,153 @@
+{
+  "bible": 1,
+  "question": "Kenapa Bu Yati melarang mencuci ayam mentah?",
+  "titles": [
+    "Bu Yati Melarang Dito Mencuci Ayam Mentah. Kok Lalapannya yang Disita?",
+    "Ayam yang Dicuci, Lalapan yang Kena",
+    "Kenapa Bu Yati Melarang Mencuci Ayam Mentah?"
+  ],
+  "look": "2d",
+  "duration": 40,
+  "theme": "sky",
+  "stage": "round",
+  "captions": true,
+  "thumb": "Ayam *dilarang dicuci*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.5,
+      "narration": "Bu Yati melarang Dito mencuci ayam mentah.",
+      "text": "Ayam dilarang dicuci?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ayam dilarang dicuci?",
+            "fs": 72
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bantah",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Dito protes, “Lho, Bu, nanti ayamnya kotor dong!”",
+      "text": "Protes Dito",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI DAPUR",
+      "headline": "Protes Dito"
+    },
+    {
+      "id": "warung",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Pagi itu, warung sudah penuh. Dito buru-buru membilas ayam saat ibunya melayani pembeli.",
+      "text": "Pesanan menumpuk",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PAGI ITU",
+      "headline": "Pesanan menumpuk"
+    },
+    {
+      "id": "titik",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Cipratan air membasahi celemek Dito. Di sebelah bak, daun kemangi ikut bergoyang.",
+      "text": "Sampai ke kacamata",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PERCIKAN",
+      "headline": "Sampai ke kacamata"
+    },
+    {
+      "id": "tahan",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Bu Yati datang. Dito langsung menutup keran. Tapi yang diambil ibunya justru piring lalapan. “Jangan disajikan!”",
+      "text": "Lalapannya ditahan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "MEJA SAJI",
+      "headline": "Lalapannya ditahan"
+    },
+    {
+      "id": "jawab",
+      "kind": "result",
+      "dur": 7,
+      "narration": "Percikan air saat mencuci ayam mentah bisa membawa bakteri ke daun kemangi di sebelahnya.",
+      "text": "Bakteri bisa ikut",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DIPERBESAR",
+      "headline": "Bakteri bisa ikut"
+    },
+    {
+      "id": "besok",
+      "kind": "tips",
+      "dur": 5,
+      "narration": "Besoknya, Dito yang menjaga keran. “Cuci tangan boleh, ayam jangan!”",
+      "text": "Satpam keran",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "ESOK PAGI",
+      "headline": "Satpam keran"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.5,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Percikan air saat mencuci ayam mentah bisa menyebarkan bakteri ke makanan lain di dekatnya.",
+      "beats": [
+        "jawab"
+      ],
+      "sources": [
+        "https://www.cdc.gov/food-safety/foods/chicken.html"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dito mengira ibunya bakal menyita ayam yang baru dia bilas. Ternyata Bu Yati malah menghentikan sepiring lalapan sebelum sampai ke meja pembeli.\n\nKisah Bu Yati dan Dito adalah dongeng. Percikan air saat mencuci ayam mentah bisa membawa bakteri ke makanan lain di dekatnya.\n\nDi rumahmu, lalapan disiapkan di mana?",
+    "hashtags": [
+      "#IntipYuk",
+      "#AyamMentah",
+      "#Lalapan",
+      "#Dapur",
+      "#Shorts"
+    ]
+  }
+}
