@@ -1,0 +1,168 @@
+{
+  "bible": 1,
+  "question": "Kenapa bagian luar gelas es basah padahal tidak bocor?",
+  "titles": [
+    "Gelas Kosong Kok Bisa Bikin Meja Basah?",
+    "Es Sirupnya Merah, Kok Tetesannya Bening?",
+    "Kenapa Bu Ratih Kasih Tatakan ke Gelas Kosong?"
+  ],
+  "look": "2d",
+  "duration": 40,
+  "theme": "sky",
+  "stage": "round",
+  "captions": true,
+  "thumb": "Gelas kosong bisa *bocor*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Bu Ratih melarang gelas kosong ditaruh tanpa tatakan.",
+      "text": "Gelas kosong pakai tatakan?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gelas kosong pakai tatakan?",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bantah",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Nino tertawa, “Memangnya gelas kosong bisa bocor, Bu?”",
+      "text": "Bisa bocor?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI MEJA",
+      "headline": "Bisa bocor?"
+    },
+    {
+      "id": "sirup",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Kemarin, Nino menaruh es sirup di samping buku gambarnya. Kertasnya basah. “Gelasnya bocor!”",
+      "text": "Buku gambar basah",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "KEMARIN",
+      "headline": "Buku gambar basah"
+    },
+    {
+      "id": "petunjuk",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Anehnya, sirupnya merah. Air di luar gelas bening.",
+      "text": "Kok bening?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "BEKAS AIR",
+      "headline": "Kok bening?"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Bu Ratih mengambil dua gelas kosong. Satu dari rak, satu lagi dari kulkas.",
+      "text": "Dua gelas kosong",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "HARI INI",
+      "headline": "Dua gelas kosong"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Nino mengelap keduanya sampai kering. Eh, yang dingin basah lagi!",
+      "text": "Basah lagi!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SEBENTAR KEMUDIAN",
+      "headline": "Basah lagi!"
+    },
+    {
+      "id": "jawab",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Uap air di udara mengembun jadi tetesan saat menyentuh gelas yang cukup dingin.",
+      "text": "Air dari udara",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "EMBUN",
+      "headline": "Air dari udara"
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Sekarang Nino yang panik. “Bu, tatakannya mana?”",
+      "text": "Selamatkan buku!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "BUKU RAKA",
+      "headline": "Selamatkan buku!"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Uap air di udara dapat mengembun menjadi tetesan pada permukaan gelas yang suhunya di bawah titik embun udara sekitarnya.",
+      "beats": [
+        "jawab"
+      ],
+      "sources": [
+        "https://www.usgs.gov/special-topics/water-science-school/science/condensation-and-water-cycle",
+        "https://en.wikipedia.org/wiki/Dew_point"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Nino yakin es sirupnya merembes ke buku gambar. Bu Ratih malah mengambil dua gelas kosong untuk menguji dugaan itu.\n\nDongeng Bu Ratih dan Nino tentang embun di luar gelas es.\n\nKalau di rumahmu, gelas es dialasi apa?",
+    "hashtags": [
+      "#GelasEs",
+      "#Embun",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  }
+}
