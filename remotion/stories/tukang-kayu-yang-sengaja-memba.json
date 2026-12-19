@@ -1,0 +1,252 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Tukang Kayu yang Sengaja Membakar Papannya",
+  "titles": [
+    "Tukang Kayu yang Sengaja Membakar Papannya",
+    "Pagar Sisik Naga Tanpa Cat",
+    "Papan Mahal Dibakar, Kok Malah Menang?"
+  ],
+  "duration": 61.0,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 2.8,
+      "narration": "Raka sengaja membakar papan kayu mahalnya.",
+      "text": "Papan mahal dibakar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Papan mahal dibakar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "setup",
+      "kind": "normal",
+      "dur": 3.2,
+      "narration": "Raka dan Yus berebut proyek pagar hotel.",
+      "text": "Pesanan pagar hotel",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pesanan pagar hotel",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 3.7,
+      "narration": "Yus ngakak. “Mau bikin pagar apa jualan sate?”",
+      "text": "Jualan sate?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jualan sate?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pesan",
+      "kind": "normal",
+      "dur": 5.5,
+      "narration": "Pemilik hotel minta pagar hitam bersisik kayak kulit naga. Syaratnya, tanpa cat.",
+      "text": "Sisik naga",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sisik naga",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ukir",
+      "kind": "normal",
+      "dur": 5.1,
+      "narration": "Yus mengambil pahat. Satu per satu, dia mengukir sisik di papannya.",
+      "text": "Satu per satu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu per satu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "api",
+      "kind": "normal",
+      "dur": 6.9,
+      "narration": "Baru tiga sisik selesai, permukaan papan Raka mulai menghitam. Garis-garis retak menyambung sampai ke ujung.",
+      "text": "Retakannya menyambung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Retakannya menyambung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 6.0,
+      "narration": "Yus langsung nyengir. “Tuh, retak semua!” Raka membalik papannya. Sisi belakangnya masih mulus.",
+      "text": "Patah?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Patah?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "potong",
+      "kind": "normal",
+      "dur": 9.2,
+      "narration": "Raka mengangkat sepotong papan ke depan hidung Yus. Dari samping, kelihatan lapisan hitam tipis di atas kayu yang masih terang.",
+      "text": "Lihat ujungnya",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lihat ujungnya",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 10.1,
+      "narration": "Di Jepang, teknik ini namanya yakisugi. Panas mengubah permukaan kayu sugi jadi arang. Saat menyusut, lapisan itu retak membentuk pola mirip sisik.",
+      "text": "Yakisugi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Yakisugi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pilih",
+      "kind": "normal",
+      "dur": 3.7,
+      "narration": "Pemilik hotel menunjuk papan Raka. “Nah, ini naganya!”",
+      "text": "Pagar naga",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pagar naga",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 4.1,
+      "narration": "Yus menyodorkan papannya. “Rak, sekalian bakarin punya gue, dong.”",
+      "text": "Pesanan tambahan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pesanan tambahan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Yakisugi adalah teknik Jepang untuk mengarangkan permukaan papan sugi. Lapisan arang dapat membentuk pola retakan mirip sisik.",
+      "beats": [
+        "api",
+        "potong",
+        "rahasia"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yakisugi",
+        "https://doi.org/10.3390/buildings10120239"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Raka membakar papan mahal demi pesanan pagar bermotif sisik naga. Lomba ini fiktif. Teknik mengarangkan permukaan kayu sugi dikenal di Jepang sebagai yakisugi.",
+    "hashtags": [
+      "#yakisugi",
+      "#tukangkayu",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Pagar dari *arang*?",
+  "needs": [],
+  "captions": true,
+  "music": {
+    "track": "bed-campfire"
+  }
+}
