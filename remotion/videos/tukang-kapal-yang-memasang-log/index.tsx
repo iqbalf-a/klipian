@@ -22,7 +22,7 @@ const F = (s: number) => Math.round(s * FPS);
 
 // ---------- the hook claim at frame 0 (B41): 2 to 5 words, big, in the top third; it fades after the first sentence and comes back over the last 0.5 s (the loop) ----------
 const HOOK_LINES = [{ text: "SENG SENGAJA", key: "" }, { text: "", key: "KEROPOS?!" }];
-const hookAlpha = (t: number) => (t < wa(7) - 0.4 ? 1 : t < wa(7) ? 1 - (t - (wa(7) - 0.4)) / 0.4 : t >= TOTAL - 0.5 ? Math.min(1, (t - (TOTAL - 0.5)) / 0.5) : 0);
+const hookAlpha = (t: number) => (t < wa(3) - 0.4 ? 1 : t < wa(3) ? 1 - (t - (wa(3) - 0.4)) / 0.4 : t >= TOTAL - 0.5 ? Math.min(1, (t - (TOTAL - 0.5)) / 0.5) : 0);
 
 // ---------- the number pills on their words (B45): each comes in 0.1 s before its word ----------------------------------------------------------------
 const PILLS = [{text:"7 KAPAL",a:wa(15),b:wa(17)},{text:"11 MINGGU",a:wa(52),b:wa(55)}];

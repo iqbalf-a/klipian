@@ -1,7 +1,7 @@
 import React from "react";
 import {Bevel as Box,Lathe,Tube,Extrude} from "../../src/ricks3/shapes.tsx";
 import {PHGround,House} from "../../src/ricks3/stage.tsx";
-import {MOVERS} from "./cast.ts";
+import {flat,MOVERS} from "./cast.ts";
 const cream="#fff3d3",ink="#15344d",red="#ea4231",gold="#ffb626",seq=(n:number)=>Array.from({length:n},(_,i)=>i);
 function Boat({t,i,x,z}:{t:number;i:number;x:number;z:number}){
  const paint=i%2?"#008a91":"#224c89";
@@ -45,6 +45,7 @@ const Dock=React.memo(function Dock(){return <>
  <Box pos={[0,.372,.88]} size={[2.56,.073,.053]} color={gold}/>
  </>});
 export function Harbor({t}:{t:number}){return <><Dock/>
+ {flat(t)&&<Box pos={[0,.611,.6]} size={[2.54,.215,.65]} ph="planks" color="#af632c"/>}
  {MOVERS.map((m,i)=><Boat key={i} i={i} t={t} x={m.at(t)[0]} z={m.at(t)[1]}/>)}
  {seq(5).map(i=><Boat key={i} i={i} t={t} x={[-8,-4.95,5,8,11][i]} z={-4.5}/>)}
  {seq(50).map(i=><mesh key={i} position={[(i*7.34)%16-8,-.138,-2.72-i%12*.34]} scale={[.31+.21*Math.sin(i+t*2),.008,.049]}><boxGeometry/><meshBasicMaterial color="#97f1ed"/></mesh>)}
