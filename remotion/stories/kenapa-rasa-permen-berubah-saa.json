@@ -1,0 +1,165 @@
+{
+  "bible": 1,
+  "question": "Kenapa rasa permen berubah saat hidung ditutup?",
+  "titles": [
+    "Permennya Sama, Kok Tadi Melon Sekarang Stroberi?",
+    "Kenapa Pak Yuda Menyuruh Peserta Tebak Rasa Tutup Hidung?",
+    "Rangga Baru Tahu Rasa Permennya Setelah Bel Berbunyi"
+  ],
+  "look": "2d",
+  "duration": 41,
+  "captions": true,
+  "thumb": "Permen melon jadi *stroberi*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Pak Yuda mewajibkan peserta tebak rasa menutup hidung.",
+      "text": "Tebak rasa, tutup hidung?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tebak rasa, tutup hidung?",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bantah",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Rangga protes, “Yang nyicip kan lidah, Pak!”",
+      "text": "Lidah saja cukup?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PROTES",
+      "headline": "Lidah saja cukup?"
+    },
+    {
+      "id": "lomba",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Di lomba tujuh belasan, Rangga tinggal menebak satu permen lagi buat menang.",
+      "text": "Satu lagi buat menang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "BABAK FINAL",
+      "headline": "Satu lagi buat menang"
+    },
+    {
+      "id": "tebak",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Matanya sudah ditutup. Rangga memencet hidung, lalu mengunyah permen jeli.",
+      "text": "Waktu berjalan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PERMEN JELI",
+      "headline": "Waktu berjalan"
+    },
+    {
+      "id": "ragu",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "“Manis… melon?” Pak Yuda menggeleng. Bel berbunyi.",
+      "text": "Waktu habis",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "TEBAKAN RANGGA",
+      "headline": "Waktu habis"
+    },
+    {
+      "id": "balik",
+      "kind": "result",
+      "dur": 5,
+      "narration": "Rangga berhenti memencet hidung. “Lho, stroberi!” Padahal permennya masih sama.",
+      "text": "Kok jadi stroberi?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SETELAH BEL",
+      "headline": "Kok jadi stroberi?"
+    },
+    {
+      "id": "jawab",
+      "kind": "result",
+      "dur": 8,
+      "narration": "Saat kita mengunyah, aroma makanan bisa naik dari mulut ke hidung. Itu membantu kita mengenali rasa stroberi.",
+      "text": "Aroma ikut berperan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DARI MULUT",
+      "headline": "Aroma ikut berperan"
+    },
+    {
+      "id": "akhir",
+      "kind": "tips",
+      "dur": 4,
+      "narration": "Rangga minta tanding ulang. “Hidung saya boleh ikut?”",
+      "text": "Minta tanding ulang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "RANGGA",
+      "headline": "Minta tanding ulang"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Saat mengunyah, aroma makanan dapat mencapai reseptor penciuman melalui jalur dari mulut ke rongga hidung dan membantu kita mengenali cita rasa makanan.",
+      "beats": [
+        "jawab"
+      ],
+      "sources": [
+        "https://www.nidcd.nih.gov/health/taste-disorders",
+        "https://www.nidcd.nih.gov/health/smell-disorders"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Rangga tinggal menebak satu permen jeli untuk menang lomba tujuh belasan. Begitu bel berbunyi, jawabannya berubah.\n\nDongeng Pak Yuda dan Rangga tentang peran penciuman saat makan.\n\nKalau ikut lomba ini, rasa apa yang paling gampang kamu tebak?",
+    "hashtags": [
+      "#TebakRasa",
+      "#PermenJeli",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  }
+}
