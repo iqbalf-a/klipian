@@ -1,0 +1,576 @@
+{
+  "bible": 1,
+  "question": "Kenapa rasa permen berubah saat hidung ditutup?",
+  "titles": [
+    "Permennya Sama, Kok Tadi Melon Sekarang Stroberi?",
+    "Kenapa Pak Yuda Menyuruh Peserta Tebak Rasa Tutup Hidung?",
+    "Rangga Baru Tahu Rasa Permennya Setelah Bel Berbunyi"
+  ],
+  "look": "2d",
+  "duration": 36.92,
+  "captions": true,
+  "thumb": "Permen melon jadi *stroberi*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.4,
+      "narration": "Pak Yuda mewajibkan peserta tebak rasa menutup hidung.",
+      "text": "Tebak rasa, tutup hidung?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tebak rasa, tutup hidung?",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pak",
+          "a": 0,
+          "b": 0.21
+        },
+        {
+          "w": "Yuda",
+          "a": 0.21,
+          "b": 0.71
+        },
+        {
+          "w": "mewajibkan",
+          "a": 0.71,
+          "b": 1.31
+        },
+        {
+          "w": "peserta",
+          "a": 1.36,
+          "b": 1.73
+        },
+        {
+          "w": "tebak",
+          "a": 1.73,
+          "b": 1.98
+        },
+        {
+          "w": "rasa",
+          "a": 1.98,
+          "b": 2.34
+        },
+        {
+          "w": "menutup",
+          "a": 2.34,
+          "b": 2.67
+        },
+        {
+          "w": "hidung.",
+          "a": 2.67,
+          "b": 2.96
+        }
+      ]
+    },
+    {
+      "id": "bantah",
+      "kind": "normal",
+      "dur": 3.68,
+      "narration": "Rangga protes, “Yang nyicip kan lidah, Pak!”",
+      "text": "Lidah saja cukup?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PROTES",
+      "headline": "Lidah saja cukup?",
+      "words": [
+        {
+          "w": "Rangga",
+          "a": 0.0,
+          "b": 0.36
+        },
+        {
+          "w": "protes,",
+          "a": 0.36,
+          "b": 0.96
+        },
+        {
+          "w": "“Yang",
+          "a": 1.28,
+          "b": 1.49
+        },
+        {
+          "w": "nyicip",
+          "a": 1.49,
+          "b": 1.81
+        },
+        {
+          "w": "kan",
+          "a": 1.81,
+          "b": 2.07
+        },
+        {
+          "w": "lidah,",
+          "a": 2.07,
+          "b": 2.64
+        },
+        {
+          "w": "Pak!”",
+          "a": 2.64,
+          "b": 2.85
+        }
+      ]
+    },
+    {
+      "id": "lomba",
+      "kind": "normal",
+      "dur": 4.06,
+      "narration": "Di lomba tujuh belasan, Rangga tinggal menebak satu permen lagi buat menang.",
+      "text": "Satu lagi buat menang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "BABAK FINAL",
+      "headline": "Satu lagi buat menang",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.09
+        },
+        {
+          "w": "lomba",
+          "a": 0.09,
+          "b": 0.39
+        },
+        {
+          "w": "tujuh",
+          "a": 0.39,
+          "b": 0.67
+        },
+        {
+          "w": "belasan,",
+          "a": 0.67,
+          "b": 1.06
+        },
+        {
+          "w": "Rangga",
+          "a": 1.06,
+          "b": 1.4
+        },
+        {
+          "w": "tinggal",
+          "a": 1.4,
+          "b": 1.68
+        },
+        {
+          "w": "menebak",
+          "a": 1.68,
+          "b": 2.05
+        },
+        {
+          "w": "satu",
+          "a": 2.05,
+          "b": 2.47
+        },
+        {
+          "w": "permen",
+          "a": 2.47,
+          "b": 2.76
+        },
+        {
+          "w": "lagi",
+          "a": 2.76,
+          "b": 2.94
+        },
+        {
+          "w": "buat",
+          "a": 2.94,
+          "b": 3.09
+        },
+        {
+          "w": "menang.",
+          "a": 3.09,
+          "b": 3.46
+        }
+      ]
+    },
+    {
+      "id": "tebak",
+      "kind": "normal",
+      "dur": 4.67,
+      "narration": "Matanya sudah ditutup. Rangga memencet hidung, lalu mengunyah permen jeli.",
+      "text": "Waktu berjalan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PERMEN JELI",
+      "headline": "Waktu berjalan",
+      "words": [
+        {
+          "w": "Matanya",
+          "a": 0.0,
+          "b": 0.4
+        },
+        {
+          "w": "sudah",
+          "a": 0.4,
+          "b": 0.62
+        },
+        {
+          "w": "ditutup.",
+          "a": 0.62,
+          "b": 1.22
+        },
+        {
+          "w": "Rangga",
+          "a": 1.31,
+          "b": 1.62
+        },
+        {
+          "w": "memencet",
+          "a": 1.62,
+          "b": 2.07
+        },
+        {
+          "w": "hidung,",
+          "a": 2.07,
+          "b": 2.53
+        },
+        {
+          "w": "lalu",
+          "a": 2.53,
+          "b": 2.72
+        },
+        {
+          "w": "mengunyah",
+          "a": 2.72,
+          "b": 3.17
+        },
+        {
+          "w": "permen",
+          "a": 3.17,
+          "b": 3.46
+        },
+        {
+          "w": "jeli.",
+          "a": 3.46,
+          "b": 3.7
+        }
+      ]
+    },
+    {
+      "id": "ragu",
+      "kind": "normal",
+      "dur": 5.33,
+      "narration": "“Manis… melon?” Pak Yuda menggeleng. Bel berbunyi.",
+      "text": "Waktu habis",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "TEBAKAN RANGGA",
+      "headline": "Waktu habis",
+      "words": [
+        {
+          "w": "“Manis…",
+          "a": 0.0,
+          "b": 0.6
+        },
+        {
+          "w": "melon?”",
+          "a": 1.4,
+          "b": 2.0
+        },
+        {
+          "w": "Pak",
+          "a": 2.76,
+          "b": 2.94
+        },
+        {
+          "w": "Yuda",
+          "a": 2.94,
+          "b": 3.15
+        },
+        {
+          "w": "menggeleng.",
+          "a": 3.15,
+          "b": 3.75
+        },
+        {
+          "w": "Bel",
+          "a": 3.84,
+          "b": 4.08
+        },
+        {
+          "w": "berbunyi.",
+          "a": 4.08,
+          "b": 4.64
+        }
+      ]
+    },
+    {
+      "id": "balik",
+      "kind": "result",
+      "dur": 6.1,
+      "narration": "Rangga berhenti memencet hidung. “Lho, stroberi!” Padahal permennya masih sama.",
+      "text": "Kok jadi stroberi?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SETELAH BEL",
+      "headline": "Kok jadi stroberi?",
+      "words": [
+        {
+          "w": "Rangga",
+          "a": 0.0,
+          "b": 0.28
+        },
+        {
+          "w": "berhenti",
+          "a": 0.28,
+          "b": 0.54
+        },
+        {
+          "w": "memencet",
+          "a": 0.54,
+          "b": 0.86
+        },
+        {
+          "w": "hidung.",
+          "a": 0.86,
+          "b": 1.46
+        },
+        {
+          "w": "“Lho,",
+          "a": 2.49,
+          "b": 3.09
+        },
+        {
+          "w": "stroberi!”",
+          "a": 3.11,
+          "b": 3.71
+        },
+        {
+          "w": "Padahal",
+          "a": 4.12,
+          "b": 4.52
+        },
+        {
+          "w": "permennya",
+          "a": 4.52,
+          "b": 4.89
+        },
+        {
+          "w": "masih",
+          "a": 4.89,
+          "b": 5.13
+        },
+        {
+          "w": "sama.",
+          "a": 5.13,
+          "b": 5.37
+        }
+      ]
+    },
+    {
+      "id": "jawab",
+      "kind": "result",
+      "dur": 6.75,
+      "narration": "Saat kita mengunyah, aroma makanan bisa naik dari mulut ke hidung. Itu membantu kita mengenali rasa stroberi.",
+      "text": "Aroma ikut berperan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DARI MULUT",
+      "headline": "Aroma ikut berperan",
+      "words": [
+        {
+          "w": "Saat",
+          "a": 0.0,
+          "b": 0.21
+        },
+        {
+          "w": "kita",
+          "a": 0.21,
+          "b": 0.42
+        },
+        {
+          "w": "mengunyah,",
+          "a": 0.42,
+          "b": 0.93
+        },
+        {
+          "w": "aroma",
+          "a": 0.93,
+          "b": 1.27
+        },
+        {
+          "w": "makanan",
+          "a": 1.27,
+          "b": 1.65
+        },
+        {
+          "w": "bisa",
+          "a": 1.65,
+          "b": 1.91
+        },
+        {
+          "w": "naik",
+          "a": 1.91,
+          "b": 2.22
+        },
+        {
+          "w": "dari",
+          "a": 2.22,
+          "b": 2.47
+        },
+        {
+          "w": "mulut",
+          "a": 2.47,
+          "b": 2.76
+        },
+        {
+          "w": "ke",
+          "a": 2.76,
+          "b": 2.85
+        },
+        {
+          "w": "hidung.",
+          "a": 2.85,
+          "b": 3.28
+        },
+        {
+          "w": "Itu",
+          "a": 3.28,
+          "b": 3.48
+        },
+        {
+          "w": "membantu",
+          "a": 3.48,
+          "b": 3.89
+        },
+        {
+          "w": "kita",
+          "a": 3.89,
+          "b": 4.12
+        },
+        {
+          "w": "mengenali",
+          "a": 4.12,
+          "b": 4.64
+        },
+        {
+          "w": "rasa",
+          "a": 4.64,
+          "b": 4.99
+        },
+        {
+          "w": "stroberi.",
+          "a": 4.99,
+          "b": 5.59
+        }
+      ]
+    },
+    {
+      "id": "akhir",
+      "kind": "tips",
+      "dur": 2.23,
+      "narration": "Rangga minta tanding ulang. “Hidung saya boleh ikut?”",
+      "text": "Minta tanding ulang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "RANGGA",
+      "headline": "Minta tanding ulang",
+      "words": [
+        {
+          "w": "Rangga",
+          "a": 0.0,
+          "b": 0.29
+        },
+        {
+          "w": "minta",
+          "a": 0.29,
+          "b": 0.52
+        },
+        {
+          "w": "tanding",
+          "a": 0.52,
+          "b": 0.82
+        },
+        {
+          "w": "ulang.",
+          "a": 0.82,
+          "b": 1.42
+        },
+        {
+          "w": "“Hidung",
+          "a": 1.48,
+          "b": 1.7
+        },
+        {
+          "w": "saya",
+          "a": 1.7,
+          "b": 1.85
+        },
+        {
+          "w": "boleh",
+          "a": 1.85,
+          "b": 2.01
+        },
+        {
+          "w": "ikut?”",
+          "a": 2.01,
+          "b": 2.23
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Saat mengunyah, aroma makanan dapat mencapai reseptor penciuman melalui jalur dari mulut ke rongga hidung dan membantu kita mengenali cita rasa makanan.",
+      "beats": [
+        "jawab"
+      ],
+      "sources": [
+        "https://www.nidcd.nih.gov/health/taste-disorders",
+        "https://www.nidcd.nih.gov/health/smell-disorders"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Rangga tinggal menebak satu permen jeli untuk menang lomba tujuh belasan. Begitu bel berbunyi, jawabannya berubah.\n\nDongeng Pak Yuda dan Rangga tentang peran penciuman saat makan.\n\nKalau ikut lomba ini, rasa apa yang paling gampang kamu tebak?",
+    "hashtags": [
+      "#TebakRasa",
+      "#PermenJeli",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  }
+}
