@@ -1,0 +1,311 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Setiap Orang Punya Satu Larangan Sejak Lahir",
+  "titles": [
+    "Di Kota Ini, Setiap Orang Punya Satu Larangan Sejak Lahir",
+    "Sejak Lahir Aku Dilarang Membuka Mata Kiri",
+    "Aku Buka Mata Kiri dan Adikku Berhenti di Udara"
+  ],
+  "duration": 120,
+  "thumb": "Jangan *kedip*",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6.08,
+      "narration": "Di kota ini, setiap orang punya satu larangan sejak lahir. Aku dilarang membuka mata sebelah kiri.",
+      "text": "Mata kiri",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mata kiri"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pasar",
+      "kind": "normal",
+      "dur": 7.22,
+      "narration": "Ada yang dilarang berlari, ada yang dilarang berbohong. Bapak dilarang berlari. Kemarin topinya ketiup angin, dia ngejar pakai sepeda.",
+      "text": "Jalan cepat",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jalan cepat"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rambut",
+      "kind": "normal",
+      "dur": 6.84,
+      "narration": "Tukang cukurku dilarang berbohong. Pas aku tanya, “Bang, cocok nggak?” Dia pelan-pelan masang lagi rambutku yang tadi disapu.",
+      "text": "Jujur banget",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jujur banget"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bayi",
+      "kind": "normal",
+      "dur": 14.82,
+      "narration": "Kalau aku? Kata Ibu, waktu aku lahir, dokter yang gendong aku mau bersin. Pas mulutnya kebuka, aku buka dua mata. Tiga jam kemudian, mulutnya masih kebuka. Pas aku merem, baru kedengeran, “Hatsyi!” Sejak itu mata kiriku selalu ditutup kain.",
+      "text": "Tiga jam",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga jam"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bajak",
+      "kind": "normal",
+      "dur": 7.6,
+      "narration": "Tadi malam, adikku bikin teropong dari gulungan kardus. Dia gambar tengkorak, terus bilang, “Sekarang Kakak resmi jadi kapten bajak laut!”",
+      "text": "Kapten",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kapten"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "awak",
+      "kind": "normal",
+      "dur": 11.78,
+      "narration": "Kuintip lewat mata kanan. Dari seluruh pasar malam, yang kelihatan cuma hidung adikku. “Kapalnya mana?” Dia naik ke punggungku. “Ini!” Aku gendong dia keliling pasar malam sampai kami ketemu penjual balon.",
+      "text": "Satu awak",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu awak"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balon",
+      "kind": "normal",
+      "dur": 7.98,
+      "narration": "Abangnya minta tolong pegang satu balon. Adikku malah megang simpul yang nyatuin semua talinya. Sekali angin lewat, sandalnya mendarat di kepalaku.",
+      "text": "Pegang satu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pegang satu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "atas",
+      "kind": "normal",
+      "dur": 7.6,
+      "narration": "Aku mendongak. Adikku udah setinggi bianglala! Balonnya kena ujung bintang di puncaknya. Pecah satu per satu. Tinggal tiga. Dua. Satu.",
+      "text": "Tiga balon",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga balon"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jatuh",
+      "kind": "normal",
+      "dur": 3.8,
+      "narration": "Dor! Dia jatuh. Aku tarik kainku dan kubuka mata kiri.",
+      "text": "Jangan jatuh",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jangan jatuh"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "beku",
+      "kind": "normal",
+      "dur": 7.22,
+      "narration": "Adikku berhenti di udara. Pecahan balon, burung, bahkan air mancur ikut berhenti. Semua yang kulihat dengan mata kiriku membeku.",
+      "text": "Diam semua",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Diam semua"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jaring",
+      "kind": "normal",
+      "dur": 7.98,
+      "narration": "Dua petugas udah siap di bawah. Tapi jaringnya baru kebuka separuh. Mereka juga membeku! Mataku mulai perih. Aku nggak boleh kedip.",
+      "text": "Jangan kedip",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jangan kedip"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lubang",
+      "kind": "normal",
+      "dur": 6.46,
+      "narration": "Tangan kananku meraba saku. Teropong adikku! Sambil terus menatap dia, pelan-pelan kutempelkan teropong itu ke mata kiri.",
+      "text": "Satu lubang",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu lubang"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gerak",
+      "kind": "normal",
+      "dur": 6.84,
+      "narration": "Sekarang yang kelihatan lewat lubangnya cuma adikku. Air mancur langsung muncrat. Burungnya terbang. Kedua petugas menarik jaring lebar-lebar.",
+      "text": "Cuma adikku",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Cuma adikku"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "aman",
+      "kind": "normal",
+      "dur": 7.6,
+      "narration": "Lewat mata kanan, kulihat Bapak mengacungkan jempol. Aku merem. Adikku jatuh ke jaring, mantul sekali, terus meluk aku erat banget.",
+      "text": "Sekarang!",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sekarang!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "result",
+      "dur": 9.48,
+      "narration": "Di taksi, Ibu minta pinjam teropong. Kukira Ibu mau lihat bintang. Dia malah nunjuk angka yang naik terus di depan sopir. “Kapten, tolong berhentiin argonya.”",
+      "text": "Kapten",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kapten"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Sejak lahir aku dilarang membuka mata kiri. Begitu adikku jatuh dari ketinggian bianglala, aku melanggar larangan itu. Sekarang aku nggak boleh berkedip.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "Mulai dengan adik melayang di antara balon pecah. Tarik kamera ke belakang kakak yang mengangkat penutup mata kiri. Potong sebelum kelopaknya terbuka.",
+    "Ikuti topi Bapak melintasi gerbang pasar malam ke kios sepeda. Bapak berjalan cepat, naik sepeda, lalu menyambar topinya.",
+    "Di kios cukur, tatap pantulan rambut cepak. Tukang cukur menyembunyikan sapu, lalu hati-hati menaruh potongan rambut di kepala pelanggan.",
+    "Kilasan ruang bersalin. Dokter menopang bayi dengan aman. Tahan wajah hendak bersin dan tisu di udara saat jarum jam di luar arah tatapan bayi maju. Bayi memejam, tisu jatuh, dokter menyelesaikan bersin ke siku. Potong ke Ibu mengikat kain biru di mata kiri anatomis kakak.",
+    "Di meja kerajinan dekat bianglala, adik berjaket jingga menggambar tengkorak dan menyerahkan tabung. Kakak mengintip dengan mata kanan.",
+    "Perlihatkan hidung adik dalam lingkaran kecil. Kakak memasukkan teropong ke saku depan. Ikuti keduanya melewati loket, lampion, keluarga yang mengantre dan gerobak bergerak.",
+    "Turunkan adik ke tanah dahulu. Tunjukkan perbedaan satu tali dan simpul besar. Bendera tertiup dulu, balon terangkat, sandal lepas.",
+    "Perlihatkan jarak vertikal dalam satu gambar lebar. Operator menghentikan bianglala. Petugas meraih jaring. Hitung balon tersisa lewat tiga potongan rapat.",
+    "Ulangi awal dari arah sama. Tangan menarik kain biru, kelopak kiri membuka, pantulan adik terlihat di pupil.",
+    "Kamera mengitari serpihan dan tetes air yang diam. Lampion dan orang di belakang kakak masih bergerak.",
+    "Jaga garis pandang dari mata kiri ke jaring dan adik. Perlihatkan lipatan jaring, tangan petugas dan mata kiri berair.",
+    "Gerakkan tabung dari samping, sejajarkan lubang sebelum mendekatkan ke mata. Jangan potong garis pandang ke adik.",
+    "Berganti dari lingkaran pandang kiri ke gambar luar. Petugas mundur berlawanan arah, jaring menegang tepat di bawah adik.",
+    "Bapak berdiri di luar bidang teropong. Tunjukkan kain jaring melendut lalu petugas menurunkannya sebelum adik berlari memeluk kakak.",
+    "Ibu membetulkan kain penutup, mengambil tabung lalu mengarahkannya ke argo. Sopir melirik lewat kaca spion. Kakak menyentuh kain seperti di awal.",
+    "Kota hidup dengan kios, trotoar, kendaraan dan kerumunan bergerak. Bianglala berbintang jadi patokan arah. Wajah, busana, letak kain kiri dan sandal yang lepas konsisten. Jaga posisi tegak, kaki menapak, pandangan, kontak tangan, reaksi bergantian dan ruang gerak. Ikuti ritme kamera Jejak Kaki dan interaksi Hujan. Kembali ke gambar pembuka saat outro."
+  ],
+  "music": {
+    "track": "none"
+  }
+}
