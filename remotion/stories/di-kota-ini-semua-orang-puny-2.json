@@ -1,0 +1,311 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Semua Orang Punya Level di Atas Kepalanya",
+  "titles": [
+    "Di Kota Ini, Semua Orang Punya Level di Atas Kepalanya",
+    "Aku Level Nol, tapi Semua Monster Pura-Pura Mati Lihat Aku",
+    "Kenapa Raja Monster Takut Menatap Anak Level Nol?"
+  ],
+  "duration": 120,
+  "thumb": "Aku level *nol*",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 8.25,
+      "narration": "Di kota ini, semua orang punya level di atas kepalanya. Aku level nol. Tapi tiap monster lihat aku, mereka langsung pura-pura mati.",
+      "text": "Level nol",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Level nol"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kota",
+      "kind": "normal",
+      "dur": 9.0,
+      "narration": "Pak Polisi level lima puluh, bisa ngangkat mobil. Pahlawan kita level seribu, bisa ngangkat kereta. Aku mau ngangkat galon aja harus ngeluarin airnya dulu.",
+      "text": "Level seribu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Level seribu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "duel",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Buat naik ke level satu, aku cuma perlu menang sekali lawan monster. Masalahnya, belum sempat kutantang, mereka udah duluan tumbang.",
+      "text": "Menang sekali",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Menang sekali"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ojek",
+      "kind": "normal",
+      "dur": 7.13,
+      "narration": "Kemarin ada monster batu rebahan di tengah jalan. Begitu klakson angkot bunyi, dia minggir ke trotoar, terus mati lagi.",
+      "text": "Masih hidup",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masih hidup"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "suit",
+      "kind": "normal",
+      "dur": 7.88,
+      "narration": "Adikku level nol juga. Tiap pagi kami latihan suit. Dia selalu pilih batu. Katanya, “Kalau udah gugup, tanganku nggak bisa dibuka.”",
+      "text": "Batu lagi",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Batu lagi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sirene",
+      "kind": "normal",
+      "dur": 8.25,
+      "narration": "Siang tadi, sirene kota bunyi. Raja monster turun di atap stasiun. Sekali dia mengepakkan sayap, pahlawan level seribu nyangkut di papan jadwal.",
+      "text": "Raja monster",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Raja monster"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jatuh",
+      "kind": "normal",
+      "dur": 8.25,
+      "narration": "Aku baru turun dari angkot. Mata kami ketemu. Dia langsung melet. Aduh! Kalau dia rebahan di situ, seluruh atap stasiun bisa ambruk!",
+      "text": "Jangan rebah",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jangan rebah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tahan",
+      "kind": "normal",
+      "dur": 8.63,
+      "narration": "“Pak, jangan mati dulu!” Dia nahan badannya pakai satu kuku. Kami saling tatap. Angka di antara kami mulai menghitung mundur. Tiga. Dua. Satu.",
+      "text": "Sepuluh detik",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sepuluh detik"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pemandu",
+      "kind": "normal",
+      "dur": 7.13,
+      "narration": "Ting! Rompi oranye muncul di badannya. Sebuah peluit nyelip di antara taringnya. “Selamat! Anda resmi jadi pemandu pemain baru!”",
+      "text": "Pemandu pemula",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pemandu pemula"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "alasan",
+      "kind": "normal",
+      "dur": 7.13,
+      "narration": "Ternyata, monster yang menatap anak level nol selama sepuluh detik wajib membimbingnya sampai naik level. Pantesan mereka semua merem!",
+      "text": "Sampai naik level",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sampai naik level"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "buku",
+      "kind": "normal",
+      "dur": 7.88,
+      "narration": "Raja monster buka buku setebal kulkas. “Pelajaran pertama, cara berjalan.” Aku bilang, “Pak, saya kelas enam.” Dia balik halaman. “Cara berlari.”",
+      "text": "Halaman pertama",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Halaman pertama"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pulang",
+      "kind": "normal",
+      "dur": 8.25,
+      "narration": "Dia melirik jam. “Lima menit lagi anak saya pulang sekolah. Biasanya saya jemput.” Kulihat cakarnya gemetar, mengepal erat. Tiba-tiba aku ingat adikku.",
+      "text": "Lima menit",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lima menit"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tantang",
+      "kind": "normal",
+      "dur": 5.63,
+      "narration": "“Pak, di aturan cuma tertulis harus menang lawan monster, kan? Saya tantang Bapak main suit!”",
+      "text": "Suit!",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Suit!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "menang",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Satu, dua, tiga! Dia keluarin batu. Aku keluarin kertas. Angkaku naik jadi satu! Rompinya copot. Dia langsung terbang ke sekolah.",
+      "text": "Kertas menang",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kertas menang"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "result",
+      "dur": 10.89,
+      "narration": "Sorenya dia datang lagi. Anak naga kecil duduk di pundaknya. “Makasih, ya. Tadi saya sempat jemput...” Dia mendadak jatuh. Dari belakangku, adikku muncul. “Kak, aku juga mau naik level.”",
+      "text": "Jangan tatap",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jangan tatap"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Buat naik ke level satu, aku harus menang sekali lawan monster. Tapi tiap lihat aku, mereka langsung pura-pura mati. Sampai suatu siang, raja monster gagal merem tepat waktu.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "Buka dengan naga merah raksasa mengintip dari balik kelopak sambil rebah. Mulai dari mata naga yang mengintip lalu potong ke hari sebelumnya dan angka nol kakak berompi kuning. Angka tetap terbaca di bawah judul.",
+    "Ikuti mobil yang dipindahkan dari rel, kereta diangkat di stasiun, lalu anak menguras galon ke ember di depot sebelah. Pertahankan menara air sebagai patokan.",
+    "Di papan arena dekat stasiun perlihatkan syarat MENANG 1 KALI. Anak mengulurkan tangan, monster batu berguling, wasit mengembalikan kartu kosong.",
+    "Monster melirik, berdiri terburu-buru, memberi jalan sambil membungkuk sopan lalu melanjutkan pose yang sama. Sopir dan penumpang bereaksi bergantian.",
+    "Di beranda rumah adik menunjukkan tangan terkepal mungil. Kakak menahan tawa. Peragakan suit dengan simbol batu, gunting dan kertas yang jelas.",
+    "Bentangkan sayap naga merah di atas lengkung stasiun. Gelombang angin mengangkat koran, topi, lalu pahlawan. Buka bidang lebar agar arah gerak jelas.",
+    "Kakak melangkah turun. Potong bolak-balik dari mata raja ke nol. Talang melengkung, debu berjatuhan dan orang berlarian keluar.",
+    "Cakar mengait menara air sambil menahan tubuh di samping atap. Hitungan mengambang mulai sepuluh dan berakhir satu. Mata terbuka terus, air mata menggenang.",
+    "Rompi menyelimuti sisik, peluit jatuh ke mulut. Tampilkan kartu PEMANDU dengan foto naga yang kesal. Lepas musik sesaat.",
+    "Ulang kilat monster batu memejam sebelum waktu habis. Naga turun ke pelataran, menekuk kaki dan membuka buku panduan seukuran kios.",
+    "Kakak berjalan memutari buku, lalu berlari menghindari lembar raksasa. Raja menunjuk diagram jejak sepatu dengan kuku.",
+    "Dekatkan kamera ke jam dan foto anak naga di saku. Tatapan kakak berpindah dari cakar terkepal ke tangannya sendiri.",
+    "Kembali ke papan syarat di arena. Wasit membaca ulang, mengangguk, lalu mengangkat bendera. Naga dan kakak mengambil posisi saling berhadapan.",
+    "Tampilkan kepalan cakar dan telapak terbuka dalam satu bidang. Angka nol berubah satu. Rompi terbang ke tangan wasit. Ikuti naga menuju sekolah.",
+    "Naga mengantar anaknya ke beranda sambil berterima kasih. Anak naga meluncur aman ke kanopi saat ayahnya rebah. Adik level nol muncul dari balik kakak level satu. Kembali ke tatapan pembuka.",
+    "Gunakan satu kota dengan stasiun, rel, menara air, depot galon, rumah dan sekolah yang tersambung. Jaga arah tatapan dan ruang angka di atas kepala. Tunjukkan kontak tangan, reaksi berantai, langkah berpindah dan pose tegak natural. Bedakan kostum kakak dan adik. Akhir kembali ke raja yang rebah di depan adik."
+  ],
+  "music": {
+    "track": "none"
+  }
+}
