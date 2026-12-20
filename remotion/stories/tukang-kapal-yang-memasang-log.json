@@ -1,0 +1,251 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Tukang Kapal yang Memasang Logam agar Sengaja Keropos",
+  "titles": [
+    "Tukang Kapal yang Memasang Logam agar Sengaja Keropos",
+    "Sengnya Keropos, Kok Joko Menang?",
+    "Rahasia di Balik Goresan Lambung Kapal"
+  ],
+  "duration": 62.8,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.3,
+      "narration": "Joko memasang satu balok seng supaya keropos.",
+      "text": "Satu balok seng",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu balok seng",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lomba",
+      "kind": "normal",
+      "dur": 4.7,
+      "narration": "Di galangan, Joko dan Udin berebut kontrak merawat tujuh kapal.",
+      "text": "Tujuh kapal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tujuh kapal",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 4.2,
+      "narration": "Udin ngakak. “Beli karat kok mahal-mahal?” Joko cuma nyengir.",
+      "text": "Beli karat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Beli karat",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 7.0,
+      "narration": "Masing-masing mengecat satu pelat baja dengan cat yang sama. Cuma pelat Joko yang dipasangi seng.",
+      "text": "Dua pelat baja",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dua pelat baja",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gores",
+      "kind": "normal",
+      "dur": 5.1,
+      "narration": "Pemilik kapal menggores kedua pelat pakai paku, lalu merendamnya di laut.",
+      "text": "Goresan paku",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Goresan paku",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "seng",
+      "kind": "normal",
+      "dur": 7.0,
+      "narration": "Sebelas minggu kemudian, kedua pelat diangkat. Pinggiran seng Joko sudah keropos. Cat Udin masih mengilap.",
+      "text": "Sebelas minggu kemudian",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sebelas minggu kemudian",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tertawa",
+      "kind": "normal",
+      "dur": 3.3,
+      "narration": "Udin bersiul. “Laku berapa di tukang loak?”",
+      "text": "Rombengan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rombengan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cek",
+      "kind": "normal",
+      "dur": 7.0,
+      "narration": "Pemilik kapal menyiram kedua pelat. Dari goresan Udin, air cokelat mengalir. Goresan Joko masih kelabu.",
+      "text": "Lihat goresannya",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lihat goresannya",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "menang",
+      "kind": "normal",
+      "dur": 1.4,
+      "narration": "Joko dapat kontraknya.",
+      "text": "Joko menang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Joko menang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 12.6,
+      "narration": "Rahasianya, di air laut, seng lebih gampang melepas elektron daripada besi. Begitu tersambung ke baja, seng yang terkikis duluan, jadi baja di bekas goresan lebih lambat berkarat.",
+      "text": "Anoda korban",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Anoda korban",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Besoknya, Udin datang bawa kapal bajanya sendiri. “Jo, pasangin yang gampang keropos itu, dong.”",
+      "text": "Pesanan Udin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pesanan Udin",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Dalam air laut, seng yang terhubung secara listrik ke baja lebih mudah teroksidasi. Seng menjadi anoda korban dan memperlambat korosi baja yang terbuka.",
+      "beats": [
+        "seng",
+        "cek",
+        "rahasia"
+      ],
+      "sources": [
+        "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Joko dan Udin berebut kontrak perawatan kapal. Tokoh dan lombanya fiktif. Seng yang terhubung ke baja di air laut bisa menjadi anoda korban untuk memperlambat korosi baja.",
+    "hashtags": [
+      "#kapal",
+      "#anodakorban",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Seng *keropos* menang?",
+  "needs": [],
+  "captions": true,
+  "music": {
+    "track": "bed-funk"
+  }
+}
