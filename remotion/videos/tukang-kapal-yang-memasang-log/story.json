@@ -1,0 +1,938 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Tukang Kapal yang Memasang Logam agar Sengaja Keropos",
+  "titles": [
+    "Tukang Kapal yang Memasang Logam agar Sengaja Keropos",
+    "Sengnya Keropos, Kok Joko Menang?",
+    "Rahasia di Balik Goresan Lambung Kapal"
+  ],
+  "duration": 62.71,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.05,
+      "narration": "Joko memasang satu balok seng supaya keropos.",
+      "text": "Satu balok seng",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu balok seng",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Joko",
+          "a": 0,
+          "b": 0.44
+        },
+        {
+          "w": "memasang",
+          "a": 0.45,
+          "b": 1.14
+        },
+        {
+          "w": "satu",
+          "a": 1.3,
+          "b": 1.62
+        },
+        {
+          "w": "balok",
+          "a": 1.63,
+          "b": 1.96
+        },
+        {
+          "w": "seng",
+          "a": 1.97,
+          "b": 2.19
+        },
+        {
+          "w": "supaya",
+          "a": 2.2,
+          "b": 2.63
+        },
+        {
+          "w": "keropos.",
+          "a": 2.64,
+          "b": 3.03
+        }
+      ]
+    },
+    {
+      "id": "lomba",
+      "kind": "normal",
+      "dur": 3.98,
+      "narration": "Di galangan, Joko dan Udin berebut kontrak merawat tujuh kapal.",
+      "text": "Tujuh kapal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tujuh kapal",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.1
+        },
+        {
+          "w": "galangan,",
+          "a": 0.11,
+          "b": 0.64
+        },
+        {
+          "w": "Joko",
+          "a": 0.91,
+          "b": 1.09
+        },
+        {
+          "w": "dan",
+          "a": 1.1,
+          "b": 1.38
+        },
+        {
+          "w": "Udin",
+          "a": 1.39,
+          "b": 1.61
+        },
+        {
+          "w": "berebut",
+          "a": 1.62,
+          "b": 1.95
+        },
+        {
+          "w": "kontrak",
+          "a": 1.96,
+          "b": 2.33
+        },
+        {
+          "w": "merawat",
+          "a": 2.34,
+          "b": 2.71
+        },
+        {
+          "w": "tujuh",
+          "a": 2.88,
+          "b": 3.11
+        },
+        {
+          "w": "kapal.",
+          "a": 3.12,
+          "b": 3.46
+        }
+      ]
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 5.71,
+      "narration": "Udin ngakak. “Beli karat kok mahal-mahal?” Joko cuma nyengir.",
+      "text": "Beli karat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Beli karat",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Udin",
+          "a": 0.0,
+          "b": 0.44
+        },
+        {
+          "w": "ngakak.",
+          "a": 0.45,
+          "b": 1.2
+        },
+        {
+          "w": "“Beli",
+          "a": 1.42,
+          "b": 1.73
+        },
+        {
+          "w": "karat",
+          "a": 1.74,
+          "b": 2.13
+        },
+        {
+          "w": "kok",
+          "a": 2.14,
+          "b": 2.46
+        },
+        {
+          "w": "mahal-mahal?”",
+          "a": 2.47,
+          "b": 3.3
+        },
+        {
+          "w": "Joko",
+          "a": 3.58,
+          "b": 3.8
+        },
+        {
+          "w": "cuma",
+          "a": 3.81,
+          "b": 4.03
+        },
+        {
+          "w": "nyengir.",
+          "a": 4.04,
+          "b": 4.42
+        }
+      ]
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 6.26,
+      "narration": "Masing-masing mengecat satu pelat baja dengan cat yang sama. Cuma pelat Joko yang dipasangi seng.",
+      "text": "Dua pelat baja",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dua pelat baja",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Masing-masing",
+          "a": 0.0,
+          "b": 0.75
+        },
+        {
+          "w": "mengecat",
+          "a": 0.76,
+          "b": 1.16
+        },
+        {
+          "w": "satu",
+          "a": 1.26,
+          "b": 1.41
+        },
+        {
+          "w": "pelat",
+          "a": 1.42,
+          "b": 1.74
+        },
+        {
+          "w": "baja",
+          "a": 1.75,
+          "b": 1.97
+        },
+        {
+          "w": "dengan",
+          "a": 1.98,
+          "b": 2.22
+        },
+        {
+          "w": "cat",
+          "a": 2.23,
+          "b": 2.35
+        },
+        {
+          "w": "yang",
+          "a": 2.36,
+          "b": 2.54
+        },
+        {
+          "w": "sama.",
+          "a": 2.55,
+          "b": 2.8
+        },
+        {
+          "w": "Cuma",
+          "a": 3.28,
+          "b": 3.51
+        },
+        {
+          "w": "pelat",
+          "a": 3.52,
+          "b": 3.75
+        },
+        {
+          "w": "Joko",
+          "a": 3.76,
+          "b": 4.09
+        },
+        {
+          "w": "yang",
+          "a": 4.1,
+          "b": 4.32
+        },
+        {
+          "w": "dipasangi",
+          "a": 4.33,
+          "b": 4.83
+        },
+        {
+          "w": "seng.",
+          "a": 4.84,
+          "b": 5.02
+        }
+      ]
+    },
+    {
+      "id": "gores",
+      "kind": "normal",
+      "dur": 4.45,
+      "narration": "Pemilik kapal menggores kedua pelat pakai paku, lalu merendamnya di laut.",
+      "text": "Goresan paku",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Goresan paku",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pemilik",
+          "a": 0,
+          "b": 0.37
+        },
+        {
+          "w": "kapal",
+          "a": 0.38,
+          "b": 0.77
+        },
+        {
+          "w": "menggores",
+          "a": 0.78,
+          "b": 1.27
+        },
+        {
+          "w": "kedua",
+          "a": 1.35,
+          "b": 1.55
+        },
+        {
+          "w": "pelat",
+          "a": 1.56,
+          "b": 1.79
+        },
+        {
+          "w": "pakai",
+          "a": 1.8,
+          "b": 2.0
+        },
+        {
+          "w": "paku,",
+          "a": 2.01,
+          "b": 2.18
+        },
+        {
+          "w": "lalu",
+          "a": 2.45,
+          "b": 2.66
+        },
+        {
+          "w": "merendamnya",
+          "a": 2.67,
+          "b": 3.13
+        },
+        {
+          "w": "di",
+          "a": 3.14,
+          "b": 3.17
+        },
+        {
+          "w": "laut.",
+          "a": 3.18,
+          "b": 3.4
+        }
+      ]
+    },
+    {
+      "id": "seng",
+      "kind": "normal",
+      "dur": 7.56,
+      "narration": "Sebelas minggu kemudian, kedua pelat diangkat. Pinggiran seng Joko sudah keropos. Cat Udin masih mengilap.",
+      "text": "Sebelas minggu kemudian",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sebelas minggu kemudian",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Sebelas",
+          "a": 0.0,
+          "b": 0.47
+        },
+        {
+          "w": "minggu",
+          "a": 0.48,
+          "b": 0.78
+        },
+        {
+          "w": "kemudian,",
+          "a": 0.79,
+          "b": 1.27
+        },
+        {
+          "w": "kedua",
+          "a": 1.55,
+          "b": 1.78
+        },
+        {
+          "w": "pelat",
+          "a": 1.79,
+          "b": 2.11
+        },
+        {
+          "w": "diangkat.",
+          "a": 2.12,
+          "b": 2.49
+        },
+        {
+          "w": "Pinggiran",
+          "a": 3.12,
+          "b": 3.55
+        },
+        {
+          "w": "seng",
+          "a": 3.56,
+          "b": 3.82
+        },
+        {
+          "w": "Joko",
+          "a": 3.83,
+          "b": 4.03
+        },
+        {
+          "w": "sudah",
+          "a": 4.04,
+          "b": 4.3
+        },
+        {
+          "w": "keropos.",
+          "a": 4.31,
+          "b": 4.66
+        },
+        {
+          "w": "Cat",
+          "a": 5.14,
+          "b": 5.26
+        },
+        {
+          "w": "Udin",
+          "a": 5.27,
+          "b": 5.56
+        },
+        {
+          "w": "masih",
+          "a": 5.57,
+          "b": 5.85
+        },
+        {
+          "w": "mengilap.",
+          "a": 5.86,
+          "b": 6.21
+        }
+      ]
+    },
+    {
+      "id": "tertawa",
+      "kind": "normal",
+      "dur": 4.12,
+      "narration": "Udin bersiul. “Laku berapa di tukang loak?”",
+      "text": "Rombengan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rombengan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Udin",
+          "a": 0.0,
+          "b": 0.29
+        },
+        {
+          "w": "bersiul.",
+          "a": 0.3,
+          "b": 0.63
+        },
+        {
+          "w": "“Laku",
+          "a": 1.34,
+          "b": 1.6
+        },
+        {
+          "w": "berapa",
+          "a": 1.61,
+          "b": 2.03
+        },
+        {
+          "w": "di",
+          "a": 2.04,
+          "b": 2.14
+        },
+        {
+          "w": "tukang",
+          "a": 2.15,
+          "b": 2.47
+        },
+        {
+          "w": "loak?”",
+          "a": 2.48,
+          "b": 2.79
+        }
+      ]
+    },
+    {
+      "id": "cek",
+      "kind": "normal",
+      "dur": 7.51,
+      "narration": "Pemilik kapal menyiram kedua pelat. Dari goresan Udin, air cokelat mengalir. Goresan Joko masih kelabu.",
+      "text": "Lihat goresannya",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lihat goresannya",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pemilik",
+          "a": 0.0,
+          "b": 0.38
+        },
+        {
+          "w": "kapal",
+          "a": 0.39,
+          "b": 0.63
+        },
+        {
+          "w": "menyiram",
+          "a": 0.64,
+          "b": 1.02
+        },
+        {
+          "w": "kedua",
+          "a": 1.03,
+          "b": 1.27
+        },
+        {
+          "w": "pelat.",
+          "a": 1.28,
+          "b": 1.48
+        },
+        {
+          "w": "Dari",
+          "a": 2.15,
+          "b": 2.42
+        },
+        {
+          "w": "goresan",
+          "a": 2.43,
+          "b": 2.79
+        },
+        {
+          "w": "Udin,",
+          "a": 2.8,
+          "b": 3.09
+        },
+        {
+          "w": "air",
+          "a": 3.17,
+          "b": 3.39
+        },
+        {
+          "w": "cokelat",
+          "a": 3.4,
+          "b": 3.86
+        },
+        {
+          "w": "mengalir.",
+          "a": 3.87,
+          "b": 4.38
+        },
+        {
+          "w": "Goresan",
+          "a": 4.79,
+          "b": 5.34
+        },
+        {
+          "w": "Joko",
+          "a": 5.35,
+          "b": 5.63
+        },
+        {
+          "w": "masih",
+          "a": 5.64,
+          "b": 6.05
+        },
+        {
+          "w": "kelabu.",
+          "a": 6.06,
+          "b": 6.45
+        }
+      ]
+    },
+    {
+      "id": "menang",
+      "kind": "normal",
+      "dur": 2.22,
+      "narration": "Joko dapat kontraknya.",
+      "text": "Joko menang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Joko menang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Joko",
+          "a": 0.0,
+          "b": 0.17
+        },
+        {
+          "w": "dapat",
+          "a": 0.18,
+          "b": 0.53
+        },
+        {
+          "w": "kontraknya.",
+          "a": 0.54,
+          "b": 1.02
+        }
+      ]
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 10.75,
+      "narration": "Rahasianya, di air laut, seng lebih gampang melepas elektron daripada besi. Begitu tersambung ke baja, seng yang terkikis duluan, jadi baja di bekas goresan lebih lambat berkarat.",
+      "text": "Anoda korban",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Anoda korban",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Rahasianya,",
+          "a": 0.0,
+          "b": 0.69
+        },
+        {
+          "w": "di",
+          "a": 1.04,
+          "b": 1.14
+        },
+        {
+          "w": "air",
+          "a": 1.15,
+          "b": 1.27
+        },
+        {
+          "w": "laut,",
+          "a": 1.28,
+          "b": 1.53
+        },
+        {
+          "w": "seng",
+          "a": 1.7,
+          "b": 1.86
+        },
+        {
+          "w": "lebih",
+          "a": 1.87,
+          "b": 2.15
+        },
+        {
+          "w": "gampang",
+          "a": 2.16,
+          "b": 2.46
+        },
+        {
+          "w": "melepas",
+          "a": 2.47,
+          "b": 2.8
+        },
+        {
+          "w": "elektron",
+          "a": 2.81,
+          "b": 3.22
+        },
+        {
+          "w": "daripada",
+          "a": 3.23,
+          "b": 3.61
+        },
+        {
+          "w": "besi.",
+          "a": 3.62,
+          "b": 3.84
+        },
+        {
+          "w": "Begitu",
+          "a": 4.3,
+          "b": 4.62
+        },
+        {
+          "w": "tersambung",
+          "a": 4.63,
+          "b": 5.21
+        },
+        {
+          "w": "ke",
+          "a": 5.22,
+          "b": 5.3
+        },
+        {
+          "w": "baja,",
+          "a": 5.31,
+          "b": 5.55
+        },
+        {
+          "w": "seng",
+          "a": 5.69,
+          "b": 5.94
+        },
+        {
+          "w": "yang",
+          "a": 5.95,
+          "b": 6.13
+        },
+        {
+          "w": "terkikis",
+          "a": 6.14,
+          "b": 6.51
+        },
+        {
+          "w": "duluan,",
+          "a": 6.52,
+          "b": 6.88
+        },
+        {
+          "w": "jadi",
+          "a": 7.27,
+          "b": 7.46
+        },
+        {
+          "w": "baja",
+          "a": 7.47,
+          "b": 7.79
+        },
+        {
+          "w": "di",
+          "a": 7.8,
+          "b": 7.9
+        },
+        {
+          "w": "bekas",
+          "a": 7.91,
+          "b": 8.15
+        },
+        {
+          "w": "goresan",
+          "a": 8.16,
+          "b": 8.54
+        },
+        {
+          "w": "lebih",
+          "a": 8.55,
+          "b": 8.79
+        },
+        {
+          "w": "lambat",
+          "a": 8.8,
+          "b": 9.21
+        },
+        {
+          "w": "berkarat.",
+          "a": 9.22,
+          "b": 9.59
+        }
+      ]
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 5.4,
+      "narration": "Besoknya, Udin datang bawa kapal bajanya sendiri. “Jo, pasangin yang gampang keropos itu, dong.”",
+      "text": "Pesanan Udin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pesanan Udin",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Besoknya,",
+          "a": 0.0,
+          "b": 0.5
+        },
+        {
+          "w": "Udin",
+          "a": 0.78,
+          "b": 1.02
+        },
+        {
+          "w": "datang",
+          "a": 1.03,
+          "b": 1.3
+        },
+        {
+          "w": "bawa",
+          "a": 1.31,
+          "b": 1.52
+        },
+        {
+          "w": "kapal",
+          "a": 1.53,
+          "b": 1.82
+        },
+        {
+          "w": "bajanya",
+          "a": 1.83,
+          "b": 2.14
+        },
+        {
+          "w": "sendiri.",
+          "a": 2.15,
+          "b": 2.48
+        },
+        {
+          "w": "“Jo,",
+          "a": 3.23,
+          "b": 3.37
+        },
+        {
+          "w": "pasangin",
+          "a": 3.82,
+          "b": 4.14
+        },
+        {
+          "w": "yang",
+          "a": 4.15,
+          "b": 4.41
+        },
+        {
+          "w": "gampang",
+          "a": 4.42,
+          "b": 4.66
+        },
+        {
+          "w": "keropos",
+          "a": 4.67,
+          "b": 5.08
+        },
+        {
+          "w": "itu,",
+          "a": 5.09,
+          "b": 5.17
+        },
+        {
+          "w": "dong.”",
+          "a": 5.18,
+          "b": 5.4
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Dalam air laut, seng yang terhubung secara listrik ke baja lebih mudah teroksidasi. Seng menjadi anoda korban dan memperlambat korosi baja yang terbuka.",
+      "beats": [
+        "seng",
+        "cek",
+        "rahasia"
+      ],
+      "sources": [
+        "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Joko dan Udin berebut kontrak perawatan kapal. Tokoh dan lombanya fiktif. Seng yang terhubung ke baja di air laut bisa menjadi anoda korban untuk memperlambat korosi baja.",
+    "hashtags": [
+      "#kapal",
+      "#anodakorban",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Seng *keropos* menang?",
+  "needs": [],
+  "captions": true,
+  "music": {
+    "track": "bed-breeze"
+  }
+}
