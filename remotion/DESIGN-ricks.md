@@ -4,6 +4,15 @@
 
 Read and apply this file whenever the selected look is `ricks`, including revisions to an existing video. It governs the Ricks3 set, props, cast, movement, cameras, typography, sound and visual checks. Apply the selected profile’s editorial rules separately. On each visual revision, update the relevant section here. Check the video itself with styleCheck and ricks3Frames, then inspect renders. A kit test alone cannot validate the episode.
 
+### Approved Ricks3 reference for Sebatang Cerita
+
+Use [Penjaga Lapangan yang Melubangi Rumputnya Sendiri](videos/penjaga-lapangan-yang-melubang/) as the visual benchmark for future episodes. Review the finished episode’s `cast.ts` and `world.tsx` before planning shots. Keep the existing Ricks3 kit and worked examples.
+
+- Open on the unusual action. Use a three-quarter view to show who is operating the tool, then move close enough to see contact. Keep handles clear of faces and hands on their grips.
+- Choose camera height for the evidence. In the field episode, the high angle compares both plots, the low angle shows water splashing against shoes, and a 3D cutaway follows water to the roots. Return to eye level for the reaction.
+- When connecting spaces, carry the viewer through a visible threshold in one continuous move. Keep both outer characters and their gestures in frame as the camera settles. Adapt the route and lens to each location.
+- Preserve the bright neighbourhood, distinct silhouettes and readable foreground action. Use `index.tsx` and `sfx.ts` to check how captions, reactions, motion and sound follow the narration. Compare rendered samples of the opening, transition, demonstration and payoff with this reference.
+
 ### Living surroundings (B99, B100, B134, B140, B158)
 
 For a populated outdoor location, establish what happens next door. Frame nearby homes, working buildings and the street as a continuous neighbourhood. Give façades distinct uses through their entrances, signs, shade, planting or goods on display. Carry depth into the sides and foreground of the actual shots. Build these in the Ricks3 world, with flat Person cards for the cast. A full-frame custom 2D canvas does not implement this look.
