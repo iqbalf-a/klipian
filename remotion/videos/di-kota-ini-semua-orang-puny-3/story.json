@@ -1,0 +1,310 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Semua Orang Punya Pintu Rahasia di Dadanya",
+  "titles": [
+    "Di Kota Ini, Semua Orang Punya Pintu Rahasia di Dadanya",
+    "Tiap Malam Ada yang Ngetuk Pintu di Dadaku dari Dalam",
+    "Aku Berhenti Lompat Tali Setelah Lihat Isi Pintuku"
+  ],
+  "duration": 156.68,
+  "thumb": "Siapa yang *ngetuk*?",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 9.72,
+      "narration": "Di kota ini, semua orang punya pintu rahasia di dadanya. Tiap malam, ada yang ngetuk pintuku. Dari dalam.",
+      "text": "Ketukan dari dalam",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ketukan dari dalam"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "emas",
+      "kind": "normal",
+      "dur": 13.26,
+      "narration": "Di balik pintu Bu Ningsih ada gudang emas. Kalau dia beli gorengan, abangnya siap nampung koin pakai ember. Adikku punya pantai kecil. Sekali cegukan, kepiting nyemplung ke bakso Bapak.",
+      "text": "Koin emas",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Koin emas"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "angin",
+      "kind": "normal",
+      "dur": 8.6,
+      "narration": "Punya Pak Bayu isinya angin topan. Sekali buka, jemuran satu gang langsung kering. Celana Bapak sampai sekarang belum ketemu.",
+      "text": "Angin topan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Angin topan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "latihan",
+      "kind": "normal",
+      "dur": 5.28,
+      "narration": "Seminggu ini aku latihan lompat tali di kamar lantai dua buat lomba tujuh belasan.",
+      "text": "Lomba lompat tali",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lomba lompat tali"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kode",
+      "kind": "normal",
+      "dur": 14.06,
+      "narration": "Tadi malam, baru lima lompatan, Ibu udah ngetuk plafon pakai gagang sapu. Tiga ketukan artinya berhenti. Tok, tok, tok. Aku berhenti. Eh, ada yang bales dari dalam dadaku.",
+      "text": "Kode Ibu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kode Ibu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kecil",
+      "kind": "normal",
+      "dur": 10.14,
+      "narration": "Akhirnya kubuka pintuku. Isinya kotaku sendiri, lengkap sama tukang baksonya. Di atas menara air, ada aku versi kecil megang sapu.",
+      "text": "Kotaku versi mini",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kotaku versi mini"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "nenek",
+      "kind": "normal",
+      "dur": 9.84,
+      "narration": "Dia teriak, “Bang, kalau lompat, kasih tahu dulu!” Dia nunjuk ke genteng. Neneknya baru aja mental dari kasur, masih meluk bantal.",
+      "text": "Nenek di genteng",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Nenek di genteng"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "janji",
+      "kind": "normal",
+      "dur": 7.84,
+      "narration": "Kupasang penggaris dari genteng ke balkon. Begitu Nenek turun, aku janji sama si kecil, “Aku pensiun lompat tali.”",
+      "text": "Pensiun lompat tali",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pensiun lompat tali"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lomba",
+      "kind": "normal",
+      "dur": 7.94,
+      "narration": "Besoknya, aku cuma nonton di alun-alun. Tiba-tiba, satu kota berguncang. Padahal aku diam.",
+      "text": "Cuma nonton",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Cuma nonton"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "langit",
+      "kind": "normal",
+      "dur": 15.9,
+      "narration": "Langit kebuka. Ada anak persis aku, segede gunung. Dia ngintip ke bawah, terus nutup pintu di dadanya. Dari luar, kedengeran pengumuman. Si raksasa masuk final lomba lompat tali. Targetnya seribu lompatan!",
+      "text": "Pintu di langit",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pintu di langit"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kejar",
+      "kind": "normal",
+      "dur": 8.84,
+      "narration": "Lompatan pertama, gerobak bakso naik ke pohon. Kedua, menara air mulai miring. Ketiga, Ibu udah nyodorin sapu.",
+      "text": "Tiga lompatan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga lompatan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "payung",
+      "kind": "normal",
+      "dur": 7.06,
+      "narration": "Aku cabut payung gede dari gerobak gorengan. Pak Bayu langsung ngerti. Dia rebahan, terus buka pintunya lebar-lebar.",
+      "text": "Payung jualan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Payung jualan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "terbang",
+      "kind": "normal",
+      "dur": 15.14,
+      "narration": "Anginnya ngangkat payungku. Aku melesat ngelewatin menara air, nembus awan, terus kuketuk langit pakai gagang sapu. Tok, tok, tok. Seketika, satu kota hening. Dari luar, si raksasa nyahut, “Iya, Bu!”",
+      "text": "Kejar langit",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kejar langit"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pulang",
+      "kind": "normal",
+      "dur": 10.48,
+      "narration": "Pas aku turun, Ibu lari meluk aku. Bapak malah nangis lihat sesuatu yang nyangkut di ujung payung. “Celana Bapak!”",
+      "text": "Ada yang nyangkut",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ada yang nyangkut"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ulang",
+      "kind": "result",
+      "dur": 11.88,
+      "narration": "Malamnya, kudengar tiga ketukan lagi. Kubuka pintuku. Si kecil juga lagi buka pintunya. Di dalamnya, ada aku yang lebih kecil lagi, bawa sapu.",
+      "text": "Giliran siapa",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Giliran siapa"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Setiap malam, setelah aku latihan lompat tali, ada tiga ketukan dari balik pintu kecil di dadaku. Tadi malam aku akhirnya berani membukanya.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "hook — Susuri gang dari pintu emas ke pintu biru di kaus jingga anak berponi ikal. Engsel bergetar tiga kali, tangannya terhenti, mata membesar. Pintu mainan pada baju, tanpa detail tubuh.",
+    "emas — Di pasar, Bu Ningsih berkacamata merah membuka pintu kuning. Ikuti satu koin sampai ember yang disodorkan pedagang, gerobak bergoyang, antrean mundur. Di meja warung, adik berkuncir dua memperlihatkan ombak di balik pintu toska. Kepiting mendarat di mangkuk, Bapak menahan sendok, adik mengatupkan mulut.",
+    "angin — Pak Bayu berkumis dan berompi hijau mengarahkan pintu hijau ke tali jemuran. Lacak celana pendek polkadot merah melesat ke atas, Bapak berpeci meraih jepit kosong.",
+    "latihan — Masuk rumah bertingkat lewat umbul-umbul, poster lomba di dinding kamar. Beri jarak tali dari ranjang dan lemari. Pergelangan memutar, kaki menekuk lalu mendarat.",
+    "kode — Turun lewat potongan luar rumah ke kamar bawah. Ibu berbaju ungu menepuk punggung adik, lalu mengangkat gagang sapu berujung kuning ke plafon. Tiga kontak jelas. Naik mengikuti getaran plafon. Tali lemas di lantai, kaki menapak, mata anak mencari sumber bunyi lalu turun ke kait pintu.",
+    "kecil — Dari balik bahu masuk melewati bukaan pintu. Samakan menara air oranye, gang, dan warung dengan kota luar. Naik ke anak mini dengan poni, kaus dan pintu identik.",
+    "nenek — Si kecil melambaikan sapu lalu menunjuk. Ikuti arah tangan ke nenek berkacamata yang mendekap bantal di atap rendah. Perlihatkan keterkejutan si besar lewat lubang langit.",
+    "janji — Letakkan kedua ujung penggaris kayu sebagai jembatan lewat ambang terbuka. Si kecil menyambut nenek di balkon. Anak besar menarik penggaris lalu mengaitkan pintu.",
+    "lomba — Lebar festival, panitia memasang bendera, pedagang melayani, penonton bergerak ke pagar. Gelombang mengangkat benda lepas, anak mencengkeram pagar lalu melihat sepatu.",
+    "langit — Dari pantulan di genangan naik melewati menara sampai engsel langit. Mata dan poni raksasa sama. Balik ke luar saat pintu biru tertutup. Raksasa merapikan tali di lapangan versi besar. Papan target 1000, pengeras suara, peserta lain memberi ruang. Masuk kembali ke lapangan kota lewat padanan bentuk.",
+    "kejar — Hitungan 1, 2, 3 mengikuti dampak. Lacak gerobak kosong ke dahan lalu tangki bergeser di dudukan. Ibu menangkap tatapan anak dan menyerahkan sapu yang sama.",
+    "payung — Pedagang menahan gerobak. Anak mencabut payung dagang terbuka dengan satu tangan, sapu di tangan lain. Pak Bayu berlutut lalu berbaring telentang di tikar, arah pintu ke atas.",
+    "terbang — Angin membentuk pusaran, aura dan garis kecepatan. Naik sejajar anak melampaui tangki dengan jarak aman, tahan gerak di puncak. Payung bergeser ke samping agar gagang sapu mencapai plafon. Tiga sentuhan terpisah dengan riak membesar. Potong suara tepat saat tali jatuh di sepatu raksasa. Wajahnya berubah dari fokus ke patuh, sama seperti tokoh di kamar.",
+    "pulang — Angin mereda, payung mengerem. Anak menapak dan menurunkan perlengkapan sebelum pelukan. Bapak mendekat sambil mengusap mata, pandangan ke rusuk payung. Tarik fokus ke celana polkadot pembuka yang terkait di rusuk luar sejak menembus awan. Bapak mengangkatnya dengan dua tangan, mulut mengikuti seruan.",
+    "ulang — Kamar malam, anak bangkit duduk di kasur lalu membuka pintu. Teruskan kamera ke pintu di kaus si kecil yang membuka ke versi kota lebih mungil, temukan anak ketiga mengangkat sapu. Kembali ke komposisi pembuka."
+  ],
+  "music": {
+    "track": "none"
+  }
+}
