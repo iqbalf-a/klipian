@@ -1,3 +1,4 @@
+import { townAround } from "../../src/blocky/kit.ts";
 import {
   type O,
   group,
@@ -47,15 +48,15 @@ function tree(p: O, x: number, z: number) {
     ball(a, i % 2 ? yellow : red, 0.46 * i, 1.31, 0.49, 0.17);
   }
 }
-export function vehicle(root: O, train: boolean, c: string) {
+export function vehicle(root: O, c: string) {
   const a = group(root),
-    w = train ? 11 : 5.28;
+    w = 5.28;
   box(a, steel, 0, 0.61, 0, w + 0.18, 0.54, 2.54);
   box(a, c, 0, 1.37, 0, w, 1.32, 2.55);
   box(a, navy, 0, 2.39, 0, w - 0.11, 1.28, 2.39);
   box(a, white, 0, 3.09, 0, w + 0.09, 0.24, 2.64);
   box(a, cream, 0, 1.57, 0, w + 0.07, 0.18, 2.59);
-  const n = train ? 8 : 4;
+  const n = 4;
   for (let i = 0; i < n; i++) {
     const x = (i - (n - 1) / 2) * 1.28;
     box(a, sky, x, 2.43, 1.21, 1.12, 0.91, 0.12);
@@ -74,15 +75,41 @@ export function vehicle(root: O, train: boolean, c: string) {
       box(a, cream, (j * w) / 2, 1.14, k * 0.81, 0.11, 0.31, 0.44);
     }
   }
-  if (train) {
-    box(a, steel, 0, 3.41, 0, 4, 0.49, 1.71);
-    sign(a, "EKSPRES", 0, 1.14, 1.3, 3, 0.61, navy);
-  } else if (c === mint)
-    sign(a, "03", 1.85, 1.21, 1.32, 0.83, 0.59, navy, yellow);
+  if (c === mint) sign(a, "03", 1.85, 1.21, 1.32, 0.83, 0.59, navy, yellow);
   batch(a);
   return a;
 }
 export function town(root: O) {
+  const room = group(root);
+  box(room, "#ffdb9b", 0, 3.51, -4.12, 23, 7.12, 0.23);
+  box(room, wood, 0, 0.21, -3.94, 21, 0.48, 0.23);
+  box(room, "#a94152", 0, 0, 0, 5.4, 0.05, 3.46);
+  box(room, "#ffb763", 0, 0.03, 0, 5.06, 0.02, 3.12);
+  box(room, "#bd5261", 0, 0.044, 0, 4.78, 0.01, 2.89);
+  box(room, teal, 0, 0.97, -2.85, 5.31, 1.79, 0.79);
+  for (const j of sides) {
+    box(room, mint, 1.22 * j, 0.65, -2.31, 2.4, 0.62, 1.42);
+    box(room, yellow, j * 1.81, 1.32, -2.18, 0.84, 0.74, 0.29).rotation.z =
+      j * 0.18;
+    box(room, teal, j * 2.57, 0.86, -2.36, 0.41, 1.13, 1.65);
+    box(room, cream, j * 1.14, 3.94, -3.91, 2.36, 2.93, 0.18);
+    box(room, sky, j * 1.14, 3.94, -3.77, 2.12, 2.73, 0.16);
+    box(room, orange, j * 2.4, 3.86, -3.59, 0.62, 3.31, 0.23);
+    box(room, wood, j * 3.76, 1.54, -3.14, 1.56, 3.08, 1.18);
+    for (let k = 0; k < 3; k++)
+      for (let l = 0; l < 5; l++)
+        box(
+          room,
+          [mint, blue, red, cream, orange][(l + k) % 5],
+          j * (3.19 + l * 0.27),
+          0.55 + k,
+          -2.51,
+          0.24,
+          0.72 - 0.06 * (l % 3),
+          0.38,
+        );
+  }
+  batch(room);
   const city = group(root),
     street = group(root),
     station = group(root),
@@ -90,14 +117,19 @@ export function town(root: O) {
     depot = group(root),
     arena = group(root);
   box(city, "#ffe3b8", 0, -0.22, 0, 110, 0.4, 85);
+  root.add(
+    townAround({
+      set: [-31, -19, 31, 28],
+      clear: [[-90, 9, 90, 70]],
+      margin: 4,
+      rise: 0.56,
+      reach: 46,
+      seed: 71,
+    }).g,
+  );
   for (let i = -15; i <= 15; i++) {
     box(city, "#d1a285", 2 * i, -0.011, 0, 0.018, 0.011, 24);
     box(city, "#d1a285", 0, -0.011, i * 2, 60, 0.01, 0.018);
-    const x = i * 4.71,
-      h = 11 + 6 * sin(i * 17.5);
-    box(city, i % 2 ? "#8dbde0" : "#acbfe2", x, h / 2, -28, 4.48, h, 6);
-    for (let k = 3; k < h; k += 1.71)
-      box(city, glass, x, k, -24.91, 3.68, 0.83, 0.21);
   }
   for (let i = -6; i <= 6; i++) {
     const x = i * 7.28,
@@ -236,7 +268,20 @@ export function town(root: O) {
     box(arena, wood, -1.26 + j * 2.5, 2.09, -1.85, 0.19, 4.18, 0.19);
   sign(arena, "MENANG 1 KALI", -1.26, 3.91, -1.82, 5.64, 1.29, navy, yellow);
   for (const m of [city, station, street, depot, arena, home]) batch(m);
-  const vans = [red, blue, yellow].map((c) => vehicle(root, false, c));
+  // Pigeons take off from the eaves in sequence when the siren sounds.
+  const birds = Array.from({ length: 7 }, (_, i) => {
+    const flock = group(root);
+    ball(flock, steel, 0, 0.17, 0, 0.21);
+    ball(flock, teal, 0.11, 0.36, 0, 0.14);
+    box(flock, yellow, 0.25, 0.35, 0, 0.18, 0.08, 0.09);
+    const wings = sides.map((j) => {
+      const wing = group(flock, 0, 0.19, 0);
+      box(wing, i % 2 ? white : glass, 0, 0, j * 0.23, 0.32, 0.07, 0.47);
+      return wing;
+    });
+    return { flock, wings };
+  });
+  const vans = [red, blue, yellow].map((c) => vehicle(root, c));
   const people = Array.from({ length: 8 }, (_, i) => {
     const a = group(root),
       c = [blue, red, mint, orange][i % 4];
@@ -255,14 +300,29 @@ export function town(root: O) {
     return { a, limbs };
   });
   return (t: number) => {
-    home.visible = t < 4.1 || (t >= 38.46 && t < 48.02) || t >= 140.08;
+    room.visible = (t >= 38.46 && t < 48.02) || (t >= 119.24 && t < 121.66);
+    home.visible = t < 1.16 || t >= 140.08;
     depot.visible = t >= 17.12 && t < 20.88;
     arena.visible = (t >= 20.88 && t < 29.08) || (t >= 121.66 && t < 137.86);
     station.visible =
-      (t >= 4.1 && t < 17.12) ||
-      (t >= 48.02 && t < 121.66) ||
+      (t >= 1.16 && t < 17.12) ||
+      (t >= 48.02 && t < 119.24) ||
       (t >= 137.86 && t < 140.08);
     street.visible = (t >= 9.76 && t < 17.12) || (t >= 29.08 && t < 38.46);
+    birds.forEach(({ flock, wings }, i) => {
+      const q = cl((t - 49.26 - i * 0.04) / 2.1),
+        dir = i % 2 ? 1 : -1;
+      flock.visible = station.visible && t < 51.72;
+      flock.position.set(
+        dir * (2.88 + 0.58 * i + q * 3.82),
+        4.79 + q * (5 + i * 0.61),
+        -2.71 + q * 5.81,
+      );
+      flock.rotation.y = dir > 0 ? -0.58 : 3.65;
+      wings.forEach(
+        (w, k) => (w.rotation.x = (k ? 1 : -1) * (q ? sin(21 * t + i) : 0.34)),
+      );
+    });
     vans.forEach((a, i) => {
       a.scale.setScalar(0.81);
       a.position.set(((t * 5 + 17 * i) % 51) - 25, 0, -10.31);
@@ -275,6 +335,7 @@ export function town(root: O) {
         0,
         -5.1 - (i % 2),
       );
+      a.visible = !room.visible;
       a.rotation.y = j * 1.09;
       for (const k of limbs)
         k.leg.rotation.x = -(k.arm.rotation.x = 0.54 * sin(t * 7 + i) * k.j);

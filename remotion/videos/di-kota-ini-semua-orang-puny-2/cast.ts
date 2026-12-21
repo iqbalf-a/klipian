@@ -112,30 +112,72 @@ export function cast(root: O) {
     pitch = 0,
     look = 0,
     spread = 9,
+    brace = 0,
   ) {
     const { a, badge, shadow, up, level } = actors[i],
       h = i === 1 ? 0.72 : i === 3 ? 1.07 : 1;
-    const ph = t * (speed > 1 ? 11 : 7.6) + i * 1.7,
+    const dash = i === 0 && t >= 108.92 && t < 110.28;
+    const sprint = dash || speed > 1,
+      ph = dash ? (t - 109.13) * 18 : t * (sprint ? 14 : 7.6) + i * 1.7,
       swing = sin(ph) * speed,
-      step = walk(ph, speed),
-      bounce = 0.094 * Math.abs(swing);
+      step = walk(ph, dash ? speed * 1.34 : speed),
+      bounce = 0.094 * Math.abs(swing),
+      bend = 42 * brace,
+      dip = 1.34 * (1 - Math.cos((bend * pi) / 180)),
+      lean = (dash ? 18 : sprint ? 12 : 4) * speed + 12 * brace;
+    const pulse = (at: number, width = 0.45) =>
+      Math.sin(pi * Math.min(1, Math.max(0, (t - at) / width)));
+    const flinch =
+      i === 0
+        ? pulse(7.89) + pulse(62.93) + pulse(87.14) + pulse(148.76)
+        : i === 4
+          ? pulse(27.88) + pulse(134.73)
+          : 0;
+    const giggle = m === "laugh" ? Math.abs(sin(10 * t)) : 0;
+    const gasp =
+      (i === 0 &&
+        ((t > 68 && t < 69.71) ||
+          (t > 105.48 && t < 107.12) ||
+          (t > 125.95 && t < 127.58))) ||
+      (i === 1 && ((t > 45.12 && t < 46.93) || (t > 152.1 && t < 153.58)));
+    const speaking = gasp && sin(t * 16) > 0.03;
     pose(a.root, x, y, z, yaw, 0, 0, h * PS);
-    face(a, m);
+    face(a, flinch > 0.44 || speaking ? "shock" : m);
+    const airborne =
+      i === 3 && t > 54.1 && t < 57.88 ? Math.min(1, (t - 54.1) * 4) : 0;
     a.setPose({
-      ...step,
-      "L.knee": speed ? step["L.knee"] : 0,
-      "R.knee": speed ? step["R.knee"] : 0,
-      "L.shoulderPitch": l + 29 * swing,
-      "R.shoulderPitch": r - 29 * swing,
-      "L.shoulderRoll": spread,
-      "R.shoulderRoll": spread,
-      "L.elbow": l > 141 ? 3 : 14,
-      "R.elbow": r > 141 ? 3 : 14,
-      headPitch: pitch,
+      "L.hipPitch": lean + bend + step["L.hipPitch"] + airborne * 54,
+      "R.hipPitch": lean + bend + step["R.hipPitch"] - airborne * 24,
+      "L.knee": 2 * bend + (speed ? step["L.knee"] : 0) + airborne * 39,
+      "R.knee": 2 * bend + (speed ? step["R.knee"] : 0) + airborne * 31,
+      "L.shoulderPitch":
+        (dash ? -9 + 42 * swing : l + 31 * swing) + 24 * flinch,
+      "R.shoulderPitch":
+        (dash ? -14 - 42 * swing : r - 31 * swing) + 48 * flinch,
+      "L.shoulderRoll": spread + 14 * flinch,
+      "R.shoulderRoll": spread + 22 * flinch,
+      "L.elbow":
+        l < 0 && t < 17.12 ? 0 : l > 141 ? 3 : 14 + 19 * brace + 22 * speed,
+      "R.elbow":
+        r < 0 && t < 17.12
+          ? 0
+          : r > 141
+            ? 3
+            : 14 + 19 * brace + 21 * speed + 14 * giggle,
+      torsoPitch: lean + 4 * giggle - 6 * flinch,
+      headPitch:
+        (dash ? 8 : pitch) -
+        lean +
+        5 * giggle -
+        9 * flinch +
+        (gasp ? 5 * sin(t * 8) : 0),
       headYaw: look,
-      rootY: bounce,
+      headRoll: m === "confused" ? -5 : 0,
+      rootY: bounce - dip + 0.11 * flinch + 0.047 * giggle,
     });
-    if (i === 3) cape.rotation.x = 0.31 + 0.13 * sin(t * 9);
+    if (i === 3)
+      cape.rotation.x =
+        0.31 + 0.13 * sin(t * 9) + 0.82 * airborne + 0.39 * brace;
     if (y <= 0.27) {
       pose(shadow, x, 0.062, z);
       shadow.scale.set(0.88 * h, 0.008, 0.53 * h);
@@ -147,7 +189,7 @@ export function cast(root: O) {
     pose(
       badge,
       x,
-      y + h * (4.29 + bounce),
+      y + h * (4.29 + bounce - dip),
       z,
       0,
       0,
@@ -338,13 +380,28 @@ export function dragon(root: O, baby = false) {
     tongue.visible = shut > 0.35;
     tongue.rotation.x = 0.61;
     tail.rotation.y = 0.34 * sin(t * 2.9);
-    head.rotation.set(lean, 0.12 * sin(t * 2.24) - 0.11, 0.035 * sin(t * 3.8));
+    const glance = (t > 110.4 && t < 112.62) || (t > 115.92 && t < 119.24);
+    const nod = talk * 0.065 * sin(t * 8);
+    head.rotation.set(
+      lean + nod + (glance ? 0.25 : 0),
+      glance ? -0.43 : t > 140 && t < 144 ? 0.36 : 0.12 * sin(t * 2.24) - 0.11,
+      0.035 * sin(t * 3.8),
+    );
+    const blink = [
+      52.4, 60.89, 81.6, 87.2, 92.6, 100.6, 107.91, 111.3, 114.34, 117.71,
+      127.25, 134.79, 142.17, 146.4,
+    ].some((x) => t >= x && t < x + 0.1);
+
     body.position.y = 0.054 * sin(t * 3);
     for (const { eye, pupil, brow, closed, arm, wing, j } of limbs) {
-      eye.visible = shut < 0.93;
+      eye.visible = shut < 0.93 && !blink;
       eye.scale.y = Math.max(0.06, 1 - shut);
       closed.visible = !eye.visible;
-      pupil.position.set(-0.084, -0.057 + stress * 0.12 * sin(t * 12), 0);
+      pupil.position.set(
+        glance ? -0.14 : t > 140 && t < 144 ? 0.12 : -0.084,
+        glance ? -0.13 : -0.057 + stress * 0.061 * sin(t * 8),
+        0,
+      );
       brow.rotation.z = j * (0.38 - stress * 0.91);
       brow.position.y = 1.08 + 0.082 * sin(t * 4) + 0.1 * stress;
       wing.rotation.set(0.1, j * (0.92 - flap * 0.83), j * (0.06 + flap * 0.7));

@@ -58,7 +58,9 @@ export function own(_story: StoryT, seconds: number): [Buf, Buf] {
   // Four beats per bar. Leave the stare and the two throws exposed.
   for (const [a, b, step, danger] of [
     [0.08, 7.7, 0.36, 1],
-    [9.76, 28.71, 0.32, 0],
+    [9.76, 13.12, 0.32, 0],
+    [13.12, 16.93, 0.244, 1],
+    [18.1, 28.71, 0.32, 0],
     [29.1, 38.21, 0.35, 0],
     [38.46, 47.9, 0.43, 0],
     [48, 61.38, 0.33, 1],
@@ -72,9 +74,9 @@ export function own(_story: StoryT, seconds: number): [Buf, Buf] {
   ]) {
     for (let i = 0; a + (i + 1) * step < b; i++) {
       const t = a + i * step,
-        n = (danger ? [45, 41, 38, 40] : [48, 43, 45, 41])[
-          Math.floor(i / 4) % 4
-        ];
+        n =
+          (a >= 81 && a < 110 ? 5 : a >= 134 ? 2 : 0) +
+          (danger ? [45, 41, 38, 40] : [48, 43, 45, 41])[Math.floor(i / 4) % 4];
       if (i % 2 === 0) {
         cue(t, bass, 0.071);
         cue(t, tone(n + (i % 4 === 2 ? 7 : 0), step * 0.88), 0.094);
@@ -127,5 +129,27 @@ export function own(_story: StoryT, seconds: number): [Buf, Buf] {
     129.6,
   ])
     cue(t, bass, 0.132);
+  // Engine whistle, accelerating connecting rods, and a short stop for the jug.
+  for (const f of [417, 523]) slide(14.58, f, f + 38, 0.49, 0.042, -0.25);
+  for (const t of [14.67, 15.03, 15.32, 15.53, 15.68]) {
+    cue(t, brush, 0.059);
+    breeze(t, 0.15, 0.081);
+  }
+  slide(15.65, 88, 334, 0.39, 0.118);
+  slide(17.64, 599, 162, 0.31, 0.076);
+  // Siren echoes through the square, followed by the wing and timetable hit.
+  for (let i = 0; i < 2; i++) {
+    slide(49.26 + i * 0.53, 514, 879, 0.31, 0.058);
+    slide(49.56 + i * 0.53, 879, 514, 0.22, 0.058);
+  }
+  slide(54.09, 267, 51, 0.51, 0.134);
+  breeze(55.29, 0.97, 0.21, -0.41);
+  cue(56.32, brush, 0.18, -0.28);
+  for (const f of [306, 459]) slide(56.32, f, f * 0.71, 0.39, 0.059, -0.28);
+  // The run and the skid follow the two phases of the moving camera.
+  breeze(109.14, 0.61, 0.29, 0.26);
+  slide(109.79, 736, 245, 0.18, 0.072, -0.47);
+  slide(132.96, 708, 1344, 0.15, 0.059);
+  slide(134.75, 221, 884, 0.32, 0.083);
   return tr;
 }

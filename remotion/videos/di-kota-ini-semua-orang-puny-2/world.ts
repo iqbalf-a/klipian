@@ -1,3 +1,5 @@
+import { beat, runAt, heroFlight, blowAt } from "./action.ts";
+import { railway, sedan } from "./rail.ts";
 import * as T from "three";
 import {
   type O,
@@ -39,9 +41,9 @@ export function world() {
   const king = dragon(root),
     young = dragon(root, true),
     rocks = [boulder(root), boulder(root)];
-  const bus = vehicle(root, false, mint),
-    car = vehicle(root, false, red),
-    train = vehicle(root, true, white);
+  const bus = vehicle(root, mint),
+    car = sedan(root),
+    { train, track } = railway(root);
   const jug = group(root);
   shape(jug, tube, sky, 0, 0, 0, 0.56, 1.24, 0.56);
   shape(jug, tube, blue, 0, 0.76, 0, 0.18, 0.32, 0.18);
@@ -59,10 +61,6 @@ export function world() {
   for (let j = -1; j <= 1; j++)
     box(paper, blue, 0, 0.21 * j, 0.067, 0.57, 0.055, 0.031);
   const rock = ball(root, "#565472", 0, 0, 0, 0.53);
-  const net = group(root);
-  for (let j = 0; j < 16; j++)
-    box(net, j % 2 ? red : yellow, 0, 0, 0, 0.068, 4.15, 0.074).rotation.z =
-      (pi * j) / 16;
   const dust = Array.from({ length: 27 }, (_, i) =>
     box(root, [white, cream, orange][i % 3], 0, 0, 0, 0.19, 0.29, 0.13),
   );
@@ -119,6 +117,7 @@ export function world() {
     bus,
     car,
     train,
+    track,
     jug,
     bucket,
     stream,
@@ -126,7 +125,6 @@ export function world() {
     card,
     paper,
     rock,
-    net,
     book,
     watch,
     school,
@@ -143,6 +141,16 @@ export function world() {
         return q * q * (3 - 2 * q);
       },
       arc = (a: number, b: number) => 4 * p(a, b) * (1 - p(a, b));
+    const rush = (a: number, b: number) => 1 - (1 - p(a, b)) ** 3;
+    const impact = [
+      beat.train,
+      beat.roof + 0.19,
+      beat.hit,
+      87.16,
+      beat.land + 0.33,
+    ].reduce((n, k) => n + (t >= k ? (1 - p(k, k + 0.39)) ** 2 : 0), 0);
+    const dusk = t >= 140.08 ? u(140.08, 142) : 0;
+    key.color.set("#fff6df").lerp(new T.Color("#ff9a58"), dusk * 0.66);
     reset();
     move(t);
     for (const a of items) a.visible = false;
@@ -152,7 +160,11 @@ export function world() {
     ) => play(t, ...args);
     function cam(x: number, y: number, d: number, side = 0, up = 1.3, z = 0) {
       camera.position.set(x + side, y + up, z + d);
-      camera.lookAt(x, y, z);
+      camera.lookAt(
+        x + 0.12 * impact * sin(59 * t),
+        y + 0.21 * impact * sin(48 * t),
+        z,
+      );
     }
     function place(a: O, pos: T.Vector3, size = 1) {
       pose(a, pos.x, pos.y, pos.z, 0, 0, 0, size);
@@ -212,15 +224,15 @@ export function world() {
         punch = q * 57 + 19 * sin(8 * t) * arc(40.35, 42.9);
       act(
         1,
-        1.04,
+        1.04 + 0.49 * (1 - q),
         0.09,
-        q > 0.87 ? "grimace" : "happy",
+        q > 0.87 ? "grimace" : q > 0.42 ? "confused" : "happy",
         -0.73,
         16,
         19 + punch,
         0,
         0,
-        -14,
+        -14 + 11 * q,
         5,
       );
       act(
@@ -238,15 +250,29 @@ export function world() {
       if (q > 0.91) {
         place(rock, hand(1, "R").add(v(0, 0.16, 0.11)), 0.57);
       }
-      if (t < 40.24) cam(0, 2.14, 12.94, -2.71, 2.34);
+      if (t < 40.24) cam(0, 2.14, 16.19 - 3.4 * u(38.46, 40.24), -4.71, 4.34);
       else if (t < 42.98) cam(-0.21, 2.03, 10.79, 2.4 - 3 * q, 0.72);
       else if (t < 44.08 || recall) {
         const a = hand(1, "R");
-        cam(a.x, a.y + 0.19, 4.07, -1.23, 1.2, a.z);
-      } else cam(0.23, 2, 11.8 - 1.21 * u(44.08, 47.93), 0.71, 0.13);
+        cam(
+          a.x + 0.21,
+          a.y + 0.38,
+          7.37 - 1.48 * rush(recall ? 119.24 : 42.98, recall ? 120.25 : 43.32),
+          -1.93,
+          1.6,
+          a.z,
+        );
+      } else
+        cam(
+          0.23,
+          2,
+          11.8 - 1.21 * u(44.08, 47.93),
+          -2.1 + 4 * u(44.08, 47.93),
+          1.81 - 2.5 * u(44.08, 47.93),
+        );
     }
     // The opening eye is the last gag, before the sibling comes into view.
-    if (t < 4.1) {
+    if (t < 1.16) {
       dino(
         3.1,
         1.52,
@@ -264,21 +290,62 @@ export function world() {
         1.55,
       );
       act(1, -2.58, 0.99, "confused", 1.09, 56, 18);
-      cam(-0.36, 1.96, 6.12 + 7 * u(0.71, 4.1), 1.24, 1.31);
+      cam(
+        -0.24,
+        1.79,
+        17.4 - 9.41 * u(0.17, 0.92),
+        -3 + 4 * u(0.18, 0.99),
+        5.37 - 4 * u(0.17, 0.92),
+      );
+    } else if (t < 4.1) {
+      const q = u(1.16, 4.1);
+      act(2, -2.82 + 0.82 * q, -0.59, "smile", 0.63, 41, 19, 0, 0.54, 0, 14);
+      act(
+        3,
+        2.9 - 0.86 * q,
+        -0.71,
+        "wink",
+        -0.71,
+        20,
+        42,
+        0.6 + arc(1.16, 4.1),
+        0,
+        18,
+      );
+      act(
+        0,
+        -0.41 + 0.37 * q,
+        1.47 * q,
+        "confused",
+        0.19,
+        21,
+        31,
+        0,
+        0.77,
+        -21,
+        37 - 79 * q,
+      );
+      cam(0, 2.79, 21.43 - 5.6 * q, -7 + 9 * q, 10.14 - 10 * q);
     } else if (t < 9.76) {
       const a = u(4.1, 6.61);
       act(
         0,
         -1.28 + 1.12 * a,
         0.88,
-        t < 6 ? "confused" : "shock",
+        t < 5.08
+          ? "smile"
+          : t < 7.92
+            ? "confused"
+            : t < 9
+              ? "shock"
+              : "grimace",
         0.33,
         28 + 56 * arc(4.47, 6.2),
         21 + 47 * u(7.81, 8.51),
         0,
         0.57 * arc(4.1, 6.61),
         -9,
-        28 * sin(t * 2),
+        26 - 52 * u(7.88, 8.43) + 20 * u(8.85, 9.64),
       );
       for (let i = 0; i < 2; i++)
         stone(
@@ -289,49 +356,89 @@ export function world() {
           0,
           i ? -0.55 : 0.77,
         );
-      if (t < 5.96) cam(-1.26 + a, 2.73, 9.52, -0.81, 0.69, 0.8);
-      else if (t < 7.67) cam(0.96, 1.93, 9.97, -2.72, 1);
-      else cam(0, 1.94, 14.17, -1.94 + 3 * u(7.67, 9.58), 4.4);
+      if (t < 5.96)
+        cam(
+          -1.26 + a,
+          2.73,
+          12 - 3.1 * rush(4.74, 5.15),
+          -2.8 + 3 * a,
+          2.8 - 4 * a,
+          0.8,
+        );
+      else if (t < 7.67)
+        cam(0.96, 1.93, 11.74 - 2.7 * rush(6.52, 7.02), -3.72, -0.97);
+      else cam(0, 1.94, 16.97, -5.94 + 9 * u(7.67, 9.58), 8.4);
     } else if (t < 17.12) {
       const hero = t >= 13.12,
-        a = hero ? u(14.99, 16.26) : u(11.32, 12.31);
-      const i = hero ? 3 : 2;
+        i = hero ? 3 : 2,
+        wind = hero ? u(14.19, 15.41) : u(10.64, 11.61),
+        a = hero ? u(beat.raise - 0.19, beat.train + 0.02) : u(11.66, 12.17),
+        brace = wind * (1 - a),
+        settle = hero ? arc(16.06, 16.47) : arc(12.17, 12.5);
       act(
         i,
         0,
-        1.26,
-        a > 0.76 ? "happy" : "angry",
-        0.03,
-        41 + 108 * a,
-        41 + 108 * a,
+        1.41,
+        a > 0.91 ? "happy" : wind > 0.39 ? "grimace" : hero ? "angry" : "smile",
+        -0.55 * (1 - wind),
+        14 - 64 * wind - 130 * a + 6 * settle,
+        26 - 76 * wind - 130 * a + 6 * settle,
         0,
         0,
-        -19 * a,
-        0,
-        17,
+        21 * brace - 23 * a,
+        -22 * (1 - wind),
+        10,
+        brace + 0.21 * settle,
       );
-      const cargo = hero ? train : car;
-      const h = hand(i, "L");
+      const palm = hand(i, "L"),
+        cargo = hero ? train : car;
+      pose(track, 0, 0, -0.4);
+      // Pick up the near lip from behind the shoulders. Keep the load behind
+      // the head until the arms straighten, then bring it over the crown.
+      const above = Math.max(0, (a - 0.74) / 0.26),
+        grip = hero ? 0.76 : 0.35;
+      const height = Math.max(0.18, palm.y - grip + 0.09);
       pose(
         cargo,
-        -3.48 * (1 - a),
-        Math.max(0.08, h.y - 0.24) * a,
-        0.13,
-        0.14 * (1 - a),
-        0.067 * arc(11.32, 12.31),
+        0,
+        0.18 + (height - 0.18) * Math.min(1, a * 5),
+        -0.4 + (palm.z - 0.98 + 0.98 * above + 0.4) * Math.min(1, a * 5),
+        0,
+        0,
         0,
         hero ? 1 : 0.84,
       );
-      if (a < 0.12) cam(0.02, 2.38, 12.28, 3.57, 0.38);
-      else
+      actors[i].badge.visible = a < 0.23;
+      if (hero) {
+        if (t < 14.52)
+          cam(
+            -0.16,
+            2.72,
+            13.13 - 3.51 * u(13.12, 13.85),
+            -5 + 3 * wind,
+            -1.81,
+            1.42,
+          );
+        else if (t < 15.48)
+          cam(0.39, 1.95, 21.59, 10.22 - 6 * wind, 6.82 - 6 * wind);
+        else
+          cam(
+            0.05,
+            3.01 + 1.05 * a,
+            25.37 - 1.48 * settle,
+            7.96 - 10.73 * u(15.48, 17.12),
+            -2.48 - 0.72 * a,
+            1.37,
+          );
+      } else if (t < 11.66)
         cam(
-          -0.34,
-          2.51 + 0.89 * a,
-          12.84 + (hero ? 9 : 4) * a,
-          4.9 - 6.8 * a,
-          -0.56,
+          0,
+          2.34,
+          13.65 - 3.27 * wind,
+          4.65 - 5.27 * wind,
+          2.84 - 4.5 * wind,
         );
-      if (a > 0.73) actors[i].badge.visible = false;
+      else cam(0, 2.95, 14.18 + 1.73 * a, -4 + 6 * a, -1.91, 1);
     } else if (t < 20.88) {
       const tilt = u(18.54, 19.49) * (1 - u(20, 20.68)),
         lift = u(20.03, 20.87);
@@ -339,13 +446,22 @@ export function world() {
         0,
         -0.73,
         0,
-        t < 19.8 ? "grimace" : "laugh",
+        t < 17.68
+          ? "smile"
+          : t < 19.08
+            ? "grimace"
+            : t < 19.94
+              ? "confused"
+              : "laugh",
         0.52,
         62 + lift * 63,
         34 + 31 * tilt,
         0,
         0,
         22 - 41 * lift,
+        0,
+        8,
+        0.55 * arc(17.42, 18.97),
       );
       pose(jug, 0.33, 1.34 + 0.56 * tilt + 1.36 * lift, 0.68, 0, -1.94 * tilt);
       water.scale.y = Math.max(0.012, 1.06 * (1 - u(19.23, 20.04)));
@@ -354,13 +470,15 @@ export function world() {
         pose(stream, 1.13, 1.29, 0.75);
         stream.scale.set(0.145, 1, 0.145);
       }
-      cam(
-        0.13,
-        1.97,
-        11.04 - 1.26 * arc(18.27, 20.23),
-        1.84,
-        2.09 - 1.73 * lift,
-      );
+      if (t >= 19.08 && t < 20.12) cam(0.69, 1.81, 7.78, 2.13, 4.82, 0.68);
+      else
+        cam(
+          0.13,
+          1.97,
+          11.04 - 1.26 * arc(18.27, 20.23),
+          1.84,
+          2.09 - 1.73 * lift,
+        );
     } else if (t < 29.08) {
       const walkIn = u(23.76, 26.76),
         fall = u(27.31, 28.68);
@@ -393,12 +511,20 @@ export function world() {
         place(card, hand(4, "L").add(v(0, 0.38, 0.23)));
       }
       stone(0, 1.31, 0.68, fall, 0, -0.78);
+      actors[4].badge.visible = false;
       if (t < 23.94) {
         actors[4].badge.visible = false;
         actors[0].badge.visible = false;
         cam(-1.27, 3.89, 15.91 - 1.11 * u(21, 23.94), 0, 0.45, -1.62);
-      } else if (t < 26.42) cam(-1.56, 2.07, 15.61, -3.53, 2.51);
-      else cam(0, 1.87, 12.21, 1.2, 2.28 + fall * 2);
+      } else if (t < 26.42)
+        cam(
+          -1.56,
+          2.07,
+          18.61 - 3 * walkIn,
+          -6.53 + 7 * walkIn,
+          6.41 - 7 * walkIn,
+        );
+      else cam(0, 1.87, 13.41, 3.1 - 5 * fall, -0.93 + fall * 8);
     } else if (t < 38.46) {
       const rise = u(33.62, 34.42),
         go = u(34.38, 36.14),
@@ -421,13 +547,21 @@ export function world() {
       );
       act(0, 2.7, -4.72, "confused", -0.56, 36, 14, 0.27, 0, 14);
       if (t < 31.43) cam(0.44, 1.29, 9.52, 1.23, 3.88, 1.11);
-      else if (t < 34.52) cam(-0.89, 1.83, 14.53, -3, 3.4);
+      else if (t < 34.52)
+        cam(
+          -0.89,
+          1.83,
+          16.91 - 3.09 * rush(33.14, 33.66),
+          -5 + 4 * rise,
+          -1.21 + 6 * rise,
+        );
       else
         cam(x, 1.37, 13.24 - 3.87 * go, 4.4, 7.82 - 3 * go, 1.07 - 5.93 * go);
     } else if (t < 48.02) practice();
     else if (t < 57.88) {
       const land = 1 - u(50.53, 52.27),
-        gust = u(53.75, 56.63);
+        gust = blowAt(t);
+      const [hx, hy, hz] = heroFlight(t);
       dino(
         0.79,
         6.78 + land * 8,
@@ -435,7 +569,8 @@ export function world() {
         1.34,
         -0.18,
         0,
-        0.47 + 0.53 * sin(t * 9),
+        land * (0.5 + 0.47 * sin(t * 9)) +
+          u(53.12, 53.76) * (1 - u(54.08, 54.42)),
         1.3,
         1.1,
         false,
@@ -444,24 +579,53 @@ export function world() {
       );
       act(
         3,
-        -0.82 - 3.29 * gust,
-        1.45 - 2.37 * gust,
-        gust > 0.24 ? "shock" : "angry",
+        hx,
+        hz,
+        gust > 0.93
+          ? "grimace"
+          : gust > 0.04
+            ? "shock"
+            : t > 49.53
+              ? "confused"
+              : "angry",
         0.33,
         42 + 94 * gust,
         23 + 109 * gust,
-        2.23 * gust + 3 * arc(53.75, 56.63),
+        hy,
         0,
         -17,
       );
       act(6, 1 + 6 * p(49.32, 52.62), 0.35, "shock", 1.26, 62, 30, 0, 1.2);
       act(5, -1.62 - 5 * p(48.77, 51.77), 1.67, "grimace", -1, 31, 44, 0, 1.13);
       confetti(1, 5.63, 0, p(53.75, 55.89));
-      if (t < 50.62) cam(0.35, 2.42, 15.43, 3.41, 3.1);
-      else if (t < 53.12) cam(1, 10.75, 24.42 - 3.48 * land, 4.6, -2.08, -5.82);
+      if (t < 50.62)
+        cam(
+          0.35,
+          2.42,
+          17.43 - 5 * rush(49.26, 49.73),
+          6.41 - 7 * u(48.02, 50.61),
+          7.1 - 8 * u(48.02, 50.62),
+        );
+      else if (t < 53.12)
+        cam(1, 10.75, 22.42 + 3.48 * land, 7.6 - 14 * land, -6.18, -5.82);
       else if (t < 55.22)
-        cam(0.53, 10.12, 27.52 - 6 * gust, -3.18, 0.41, -5.26);
-      else cam(-0.82 - 3.29 * gust, 4.74, 14.49 - 4 * gust, -2.31, 1.8);
+        cam(
+          0.53,
+          10.12,
+          16.52 + 12 * rush(53.65, 54.19),
+          -6.18 + 8 * gust,
+          -3.41,
+          -5.26,
+        );
+      else
+        cam(
+          hx,
+          hy + 2.13,
+          14.8 - 4 * rush(beat.hit, beat.hit + 0.29),
+          4.72 - 8 * gust,
+          -2.46 + 5 * gust,
+          hz,
+        );
     } else if (t < 60.6) {
       const step = u(58.03, 59.44);
       pose(bus, 1.3, 0, -0.98);
@@ -524,12 +688,12 @@ export function world() {
       )
         cam(-1.15, 2.85, 8.67 + sin(t * 3), -1.7, 3, 1.79);
       else if (t < 67.92) {
-        cam(1.72, 7.18, 27.32 + 4 * tip, -4.58, -2.71);
+        cam(1.72, 7.18, 27.32 + 4 * tip, -8.58 + 12 * tip, 10.72 - 17 * tip);
         confetti(1.64, 6.51, -3, p(65.63, 67.91));
       } else if (t < 72.46) {
         const h = king.limbs[1].paw.getWorldPosition(v());
         cam(h.x - 0.53, h.y + 0.43, 12.41 - 4.23 * grab, 5.2, 1.24, h.z);
-      } else if (t < 73.23) cam(4.61, 11.11, 9.7, 1, -3, -4.99);
+      } else if (t < 73.23) cam(4.61, 11.11, 12.2, 1, -3, -4.99);
       else {
         const i = Math.floor(t - 70.12),
           q = t - 70.12 - i;
@@ -543,7 +707,22 @@ export function world() {
           0,
           2.12 + 0.43 * (1 - q) ** 4,
         );
-        cam(1.48, 6.84, 24.97 - 2.62 * u(74, 80), -5 + 5 * u(74, 80), 1.92);
+        cam(
+          1.48,
+          6.84,
+          27.36 - 4.21 * u(74, 80) - 1.2 * (1 - q) ** 3,
+          -6 + 9 * u(74, 80),
+          6.92 - 11 * u(74, 80),
+        );
+      }
+      // Keep the first four ticks in the inserts before revealing the whole
+      // distance between the two players. Project into open space under the eyes.
+      if (t >= 70.12 && t < 74.1) {
+        camera.updateMatrixWorld(true);
+        const icon = counts[Math.floor(t - 70.12)];
+        const spot = v(-0.66, -0.16, 0.95).unproject(camera);
+        place(icon, spot, 0.31);
+        icon.quaternion.copy(camera.quaternion);
       }
     } else if (t < 96.46) {
       const drop = u(85.95, 87.16),
@@ -582,8 +761,7 @@ export function world() {
         -28,
       );
       if (t < 81.08) {
-        pose(net, 3.38, 10.01, -6.53, t, 0, 0, 3.97);
-        cam(x, 10.41, 22.01, 0, 1, z);
+        cam(x, 10.41, 19.98 - 6 * rush(80.12, 80.53), 0, -2, z);
       } else if (t < 83.34) {
         cam(x, 10.22, 16.68 - 4.34 * vest, 1.17, 0.12, z);
         confetti(x, 10.45, -3.51, p(81.53, 83.23));
@@ -597,7 +775,14 @@ export function world() {
           z + 1,
         );
       else if (t < 89.9) {
-        cam(x - 1.16 * drop, y + 3, 22.72 - 6.52 * drop, 2.77, 0.61, z);
+        cam(
+          x - 1.16 * drop,
+          y + 3,
+          22.72 - 6.52 * drop,
+          6.77 - 9 * drop,
+          -4.61 + 6 * drop,
+          z,
+        );
         confetti(x, 5, 1, p(87.17, 89.88));
       } else if (t < 92.92) cam(-0.55, 3.31, 11.98, -3.61, 1.4);
       else {
@@ -611,7 +796,7 @@ export function world() {
     } else if (t < 110.28) {
       const turn = u(107.71, 108.52),
         walk = u(102.71, 104.56),
-        dash = u(108.93, 110.42),
+        dash = runAt(t),
         open = u(99.25, 100.41);
       dino(
         1.09,
@@ -636,19 +821,49 @@ export function world() {
       book.scale.x = 0.78 * (0.19 + 0.81 * open);
       act(
         0,
-        -4.3 + 2.68 * walk - 4.48 * dash,
+        -4.3 + 2.68 * walk - 8.64 * dash,
         1.23,
-        t < 104 ? "smile" : "angry",
-        1.16 - 0.61 * walk - 1.84 * u(108.76, 109.14),
+        t < 104
+          ? "smile"
+          : t < 105.48
+            ? "confused"
+            : t < 108.92
+              ? "angry"
+              : dash > 0.92
+                ? "wink"
+                : "grimace",
+        1.16 -
+          0.61 * walk -
+          1.98 * u(108.76, 109.11) +
+          0.74 * u(109.87, 110.27),
         24 + 94 * arc(105, 107.55),
         17,
         0,
-        0.87 * arc(102.71, 104.56) + 1.48 * arc(108.93, 110.42),
+        0.87 * arc(102.71, 104.56) + 1.64 * arc(109.08, 109.99),
         -13,
+        0,
+        9,
+        0.74 * arc(108.92, 109.16) + 0.62 * arc(109.8, 110.26),
       );
       if (t < 102.89 || (t >= 107.54 && t < 108.92))
-        cam(0.98, 2.71, 15.48 - 4.33 * open, -0.91, 1.03, 1);
-      else if (t < 104.4 || t >= 108.92)
+        cam(
+          0.98,
+          2.71,
+          15.48 - 3.15 * open,
+          4.53 - 6 * open + 2 * turn,
+          3.71 - 3.78 * open,
+          1,
+        );
+      else if (t >= 108.92)
+        cam(
+          -1.62 - 8.64 * dash,
+          2.01,
+          13.39 - 3.1 * dash,
+          -4.8 + 3 * dash,
+          -1.43,
+          1.23,
+        );
+      else if (t < 104.4)
         cam(-1.37 - 1.86 * dash, 2.16, 21.54 - 4 * walk, -1.84, 2.56);
       else cam(-1.56, 2.33, 10.7 - 1.96 * u(104.4, 107.54), 1.15, 0.52, 1.36);
     } else if (t < 119.24) {
@@ -704,7 +919,7 @@ export function world() {
         act(0, -1.68, 0.46, "sad", 0.84, 24, 23, 0, 0, 6);
         if (t < 112.62) {
           place(watch, h.clone().add(v(0, 0.01, 0.61)), 0.69);
-          cam(0.43, 3.33, 10.48, -2.1, 0.44);
+          cam(0.74, 3.33, 13.14 - 3 * rush(110.6, 111.16), -3.11, 1.91);
         } else
           cam(h.x, 2.59, 10.82 - 5.61 * u(115.92, 118.41), -0.45, 0.39, h.z);
       }
@@ -720,13 +935,24 @@ export function world() {
         0,
         -1.74,
         0.74,
-        won ? "laugh" : t < 128 ? "smile" : "angry",
+        won
+          ? "laugh"
+          : t < 125.8
+            ? "confused"
+            : t < 128
+              ? "smile"
+              : t < 132.76
+                ? "angry"
+                : "wink",
         0.76,
         30 + 76 * wave + 42 * strike + 49 * wind + 76 * won,
         15 + 119 * won,
+        0.49 * arc(134.81, 135.47),
         0,
-        0,
-        -9,
+        -9 + 16 * wind,
+        -13 * wave,
+        9,
+        0.51 * wind,
       );
       dino(
         1.92,
@@ -756,8 +982,8 @@ export function world() {
           0.02,
           2.41,
           16.4 - 2.84 * strike,
-          2.12 - 4.24 * u(125.8, 130.7),
-          1.22,
+          5.12 - 9.74 * u(125.8, 130.7),
+          5.12 - 7.12 * u(125.8, 130.7) - wind * 0.58,
         );
       else if (t < 134.73) {
         if (t > 131.21 && t < 132.4)
@@ -815,7 +1041,14 @@ export function world() {
         -0.29,
         0.22,
       );
-      cam(1.32 - 4 * fly, 2.9 + 11 * fly, 20.68, -1.31, -0.92, -6 * fly);
+      cam(
+        1.32 - 4 * fly,
+        2.9 + 11 * fly,
+        18.68 + 5 * fly,
+        5.31 - 10.61 * fly,
+        -1.92 - 5 * fly,
+        -6 * fly,
+      );
     } else {
       const arrive = 1 - u(140.08, 141.83),
         drop = u(147.98, 149.19),
@@ -885,11 +1118,12 @@ export function world() {
           0.94 * arc(150.01, 151.56),
           -17,
         );
-      if (t < 141.92) cam(0.14, 2.62 + y * 0.63, 18.48, 1, 1.84);
+      if (t < 141.92)
+        cam(0.14, 2.62 + y * 0.63, 20.48, -5 + 8 * arrive, 4.84 - 7 * arrive);
       else if (t < 145.16)
         cam(2.27, 3.39, 10.71 - 1.45 * u(142, 145), 2.27, 0.54);
       else if (t < 149.94)
-        cam(0.21, 2.38, 17.46 + 2 * drop, -1.71, 1.84 + drop);
+        cam(0.21, 2.38, 17.46 + 3 * drop, -4.71 + 8 * drop, 0.21 + 6 * drop);
       else cam(-2.04, 2, 14.29 - 3.37 * reveal, -0.48, 1.35);
     }
   }

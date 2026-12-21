@@ -1,3 +1,6 @@
+import { Effects } from "./effects.tsx";
+import { focusTimes } from "./action.ts";
+import { SpeedLines } from "../../src/ricks3/hyper.tsx";
 import React, { useMemo, useLayoutEffect } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
@@ -13,15 +16,16 @@ import words from "./words.json";
 import { world } from "./world.ts";
 import { tags } from "./tags.ts";
 export const story = json as unknown as StoryT;
-function Stage({ t }: { t: number }) {
+export function Stage({ t }: { t: number }) {
   const state = useMemo(world, []),
     camera = useThree((s) => s.camera);
   useLayoutEffect(() => state.update(t, camera), [t, state, camera]);
   return (
     <>
       <color attach="background" args={["#49bcfa"]} />
-      <fog attach="fog" args={["#b8eaff", 18, 63]} />
+      <fog attach="fog" args={["#b8eaff", 24, 91]} />
       <primitive object={state.root} />
+      <Effects t={t} />
     </>
   );
 }
@@ -36,6 +40,9 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
       >
         <Stage t={t} />
       </ThreeCanvas>
+      {focusTimes.map(([from, to]) => (
+        <SpeedLines key={from} t={t} from={from} to={to} inner={0.18} n={86} />
+      ))}
       <BlockTitle
         rows={[[["AKU LEVEL 0"]], [["MEREKA MATI?!", true]]]}
         t={t}

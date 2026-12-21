@@ -2,8 +2,6 @@ export const tags: [number, number, string][] = [
   [7.9, 9.6, "PURA-PURA?!"],
   [19.27, 20.81, "KOSONG"],
   [36.89, 38.39, "MATI LAGI"],
-  [43.18, 44.07, "BATU"],
-  [49.26, 50.52, "AWAS!"],
   [62.98, 64.3, "JANGAN REBAH!"],
   [81.15, 82.9, "ROMPI?!"],
   [93.18, 94.48, "10 DETIK"],
