@@ -6,21 +6,21 @@ import {makeCast} from "../act.ts";
 import {V} from "../core.ts";
 import {Bevel as Box, Lathe, Tube, Blob} from "../shapes.tsx";
 import {Ceiling, House, PHGround} from "../stage.tsx";
-import {FPS, FRAMES, GATE, sample, tool, track, ease} from "./path.ts";
+import {FPS, FRAMES, GATE, slide, keeper, sample, tool, track, ease} from "./path.ts";
 
 const cream="#ffedc5", iron="#263443", red="#d63b21", gold="#ffb925";
 const row=(n:number)=>Array.from({length:n},(_,i)=>i);
 const actor=makeCast([
-  {name:"danu",at:[1.14,-4.35],seed:63,person:{
+  {name:"danu",at:[keeper.x,keeper.z],seed:63,person:{
     role:"tukang",face:"ricks",skin:"#ffffff",hair:"jabrik",hairColor:"#201719",
     hat:"bandana",hatColor:"#e93721",shirt:"#ffbf25",shirt2:"#207959",
     garment:"vest",pants:"#31505e",shoe:"#4d2819",build:"normal",head:"kotak",brow:"tebal"}},
-  {name:"runner",at:[-4.2,-6.9],seed:85,W:.46,person:{
+  {name:"runner",at:[-1.38,-6.9],seed:85,W:.46,person:{
     role:"warga",face:"ricks",skin:"#ffffff",hair:"keriting",hairColor:"#2d1c10",
     shirt:"#146eca",shirt2:"#ffdf54",garment:"tee",pants:"#192239",shoe:"#ffffff",build:"slim",eyeGap:1.19,lids:.23,brow:"kacang",mark:"bintik"}}
 ],{
-  danu:[{t:0,attend:[.29,.41,-3.65]},{t:2,stance:"hip"},{t:5.25,point:[.29,.48,-3.65],dur:1.66},{t:7.7,stance:"chest"}],
-  runner:[{t:1,walk:[4.52,-6.9],dur:10.3}]
+  danu:[{t:0,attend:[tool[0],.41,tool[2]]},{t:2,stance:"hip"},{t:5.25,point:[tool[0],.48,tool[2]],dur:1.66},{t:7.7,stance:"chest"}],
+  runner:[{t:4.2,walk:[-4.7,-6.9],dur:4.8}]
 });
 
 function Core(){
@@ -32,15 +32,34 @@ function Core(){
   </>;
 }
 
-function Workshop(){
+function Workshop({t}:{t:number}){
   const half=GATE.half;
   return <>
     <Box pos={[0,-.06,2.6]} size={[6,.12,5.2]} ph="planks" color="#cb985b"/>
+    <pointLight position={[-.86,2.33,1.83]} color="#ffdc95" intensity={3.4} distance={4.2}/>
+    <Box pos={[0,-.032,-GATE.porch/2]} size={[2.8,.064,GATE.porch]} color="#aa785e" ph="tiles"/>
+    <Box pos={[0,.013,0]} size={[1.18,.026,.21]} color="#ddb65c" metal={.42}/>
+    <Box pos={[0,2.42,-.70]} size={[2.3,.19,1.44]} color="#246353" ph="planks"/>
+    <Box pos={[0,2.31,-1.38]} size={[2.26,.12,.12]} color="#ffbf49"/>
+    <Box pos={[0,2.39,.198]} size={[3.03,.10,.096]} color={iron}/>
+    <Box pos={[0,2.39,.251]} size={[2.99,.021,.018]} color={gold}/>
     <Ceiling p={[0,3.16,2.6]} size={[6,5.2]}/>
     {[-1,1].map(d=><group key={d}>
+      <group position={[d*(.32+slide(t)),0,.225]}>
+        <Box pos={[0,1.18,0]} size={[.64,2.31,.074]} color="#135854" ph="planks"/>
+        {[-1,1].map(side=><Box key={side} pos={[side*.28,1.18,.047]} size={[.066,2.28,.048]} color="#227367" ph="wood"/>)}
+        {[.14,.84,1.96,2.24].map(h=><Box key={h} pos={[0,h,.046]} size={[.54,.085,.049]} color="#28796d" ph="wood"/>)}
+        <Box pos={[0,1.40,.043]} size={[.063,1.16,.041]} rot={[0,0,d*.415]} color="#267364" ph="wood"/>
+        <Box pos={[-d*.227,1.21,.078]} size={[.093,.39,.041]} color={iron}/>
+        <Tube pts={[[-d*.227,1.08,.095],[-d*.227,1.08,.16],[-d*.227,1.34,.16],[-d*.227,1.34,.095]]} color={gold} r={.021}/>
+      </group>
+      <Box pos={[d*(half+.095),1.135,-1.38]} size={[.19,2.27,.19]} color="#985331" ph="wood"/>
+      {[.13,2.13].map(h=><Box key={h} pos={[d*(half+.095),h,-1.38]} size={[.205,.085,.21]} color={gold}/>)}
+      <Box pos={[d*.79,.33,-.72]} size={[.30,.66,1.1]} color="#bc613e" ph="brick"/>
+      <Box pos={[d*.79,.69,-.72]} size={[.34,.078,1.1]} color={cream}/>
       <Box pos={[d*3,1.6,2.62]} size={[.16,3.2,5.24]} color="#fee3a1" ph="plaster"/>
       <Box pos={[d*(3+half)/2,1.6,0]} size={[3-half,3.2,GATE.depth]} color="#75c3bb" ph="plaster"/>
-      <Box pos={[d*(half+.07),1.26,0]} size={[.14,2.52,.26]} color="#80432a" ph="wood"/>
+      <Box pos={[d*(half+.07),1.16,0]} size={[.14,2.32,.26]} color="#80432a" ph="wood"/>
       <Box pos={[d*1.91,.12,.13]} size={[2,.24,.08]} color="#1b6363" ph="planks"/>
     </group>)}
     <Box pos={[0,(3.2+GATE.height)/2,0]} size={[1.86,3.2-GATE.height,.24]} color="#834321" ph="wood"/>
@@ -51,7 +70,7 @@ function Workshop(){
     <Lathe pos={[-1.19,.86,1.67]} color={red} profile={[[0,0],[.1,0],[.14,.26],[.12,.26],[.09,.02],[0,.02]]}/>
     {row(4).map(i=><Box key={i} pos={[-1.26+i*.043,1.12,1.67]} rot={[0,0,.17*(1-i)]}
       size={[.026,.34,.027]} color={cream} ph="wood"/>)}
-    {row(3).map(i=><Box key={i} pos={[1.53,.19+i*.38,.55]} size={[.77,.37,.71]} color={i===1?gold:"#256864"} ph="planks"/>)}
+    {row(3).map(i=><Box key={i} pos={[1.84,.19+i*.38,.78]} size={[.77,.37,.71]} color={i===1?gold:"#256864"} ph="planks"/>)}
   </>;
 }
 
@@ -84,7 +103,7 @@ function Corer({t}:{t:number}){
 function Grounds({t}:{t:number}){
   return <>
     <PHGround ph="grass" color="#9fca60" y={-.004}/>
-    <Workshop/>
+    <Workshop t={t}/>
     <Corer t={t}/>
     <Box pos={[0,.007,-5.6]} size={[30,.01,.093]} color="#fffcec"/>
     <Box pos={[0,0,-8.55]} size={[34,.04,1.93]} color="#caa775" ph="tiles"/>

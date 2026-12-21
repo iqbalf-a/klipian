@@ -1,7 +1,10 @@
 // Run from remotion with Node 24. Pass --check for the geometry pass only.
-import {FPS, FRAMES, GATE, track} from "../src/ricks3/gate/path.ts";
+import {FPS, FRAMES, GATE, track, keeper, slide} from "../src/ricks3/gate/path.ts";
 import {mkdirSync, existsSync} from "node:fs";
 import path from "node:path";
+import {PerspectiveCamera,Vector3} from "three";
+const camera=new PerspectiveCamera(42,9/16,.05,220);
+let safeBorder=1, tightest=-1, minPorch=Infinity, minDoor=Infinity;
 const dist = (x,y,z) => Math.hypot(x,y,z);
 let previousSpeed=0,peakAccel=0, crossings=0, maxV=0,maxT=0,maxPan=0,minGate=Infinity,at=0,prev,forward,minBench=9,margin=9,minLook=99;
 for(let i=0;i<FRAMES;i++){
@@ -21,10 +24,27 @@ for(let i=0;i<FRAMES;i++){
  if(Math.abs(z)<=GATE.depth/2+.2) minGate=Math.min(minGate,GATE.half-Math.abs(x),y,GATE.height-y);
  minBench=Math.min(minBench,dist(Math.max(x+.24,0),Math.max(y-1.2,0),Math.max(0,z-2.10,1.36-z)));
  if(z>0&&tz<0){const u=z/(z-tz);margin=Math.min(margin,GATE.half-Math.abs(x+(tx-x)*u));}
+ // Sliding leaves run on the inside track. Include the handles and a lens guard.
+ if(Math.abs(z-.30)<.30)minDoor=Math.min(minDoor,slide(i/FPS)-Math.abs(x));
+ if(z<=.18 && z>=-GATE.porch-.20)minPorch=Math.min(minPorch,GATE.half-Math.abs(x));
+ // Conservative envelope around the keeper, including bandana, shoes and resting arms.
+ // Start when the leaves first move. The initial occlusion is part of the reveal.
+ if(slide(i/FPS)>0){
+   camera.fov=p.fov;
+   camera.position.set(x,y,z);
+   camera.lookAt(tx,ty,tz);
+   camera.updateProjectionMatrix();
+   camera.updateMatrixWorld();
+   for(const edge of [-.37,.37])for(const height of [0,1.70]){
+     const q=new Vector3(keeper.x+edge,height,keeper.z).project(camera);
+     const space=(1-Math.max(Math.abs(q.x),Math.abs(q.y)))/2;
+     if(space<safeBorder){safeBorder=space;tightest=i;}
+   }
+ }
  prev=p;forward=dir;
 }
-const metrics={peakAccel,crossings,maxV,maxT,maxPan,minGate,at,minBench,margin,minLook};
-if(!(peakAccel<.65 && crossings===1 && maxV<=.9 && maxT<=.9 && maxPan<35 && minGate>.25 && minBench>.25 && margin>.1 && minLook>1 && at>0))throw Error(JSON.stringify(metrics));
+const metrics={safeBorder,tightest,minPorch,minDoor,peakAccel,crossings,maxV,maxT,maxPan,minGate,at,minBench,margin,minLook};
+if(!(safeBorder>=.05 && minPorch>.25 && minDoor>.25 && peakAccel<.65 && crossings===1 && maxV<=.9 && maxT<=.9 && maxPan<35 && minGate>.25 && minBench>.25 && margin>.1 && minLook>1 && at>0))throw Error(JSON.stringify(metrics));
 console.log(metrics);
 if (!process.argv.includes("--check")) {
  const {bundle}=await import("@remotion/bundler");
@@ -38,7 +58,7 @@ if (!process.argv.includes("--check")) {
    const composition=await selectComposition({...opt,id:"RicksGate"});
    const out=path.resolve("out/ricks3/gate");
    mkdirSync(out,{recursive:true});
-   for(const frame of [0,90,at-3,at,at+3,302,389]){
+   for(const frame of [0,90,145,at-3,at,at+3,302,389]){
      await renderStill({...opt,composition,frame,output:path.join(out,"gate-"+frame+".png")});
    }
    if(!process.argv.includes("--stills")){
