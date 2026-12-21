@@ -7,7 +7,7 @@
     "Adit Yakin Menang, Kok Malah Kebagian Cuci Piring?"
   ],
   "look": "2d",
-  "duration": 42,
+  "duration": 39.23,
   "captions": true,
   "thumb": "Loyang dingin, es *cepat cair*?",
   "needs": [],
@@ -15,7 +15,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 4,
+      "dur": 3.56,
       "narration": "Pak Damar melarang Adit menaruh es di loyang.",
       "text": "Jangan taruh es di loyang!",
       "scene": {
@@ -28,12 +28,54 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pak",
+          "a": 0,
+          "b": 0.2
+        },
+        {
+          "w": "Damar",
+          "a": 0.2,
+          "b": 0.8
+        },
+        {
+          "w": "melarang",
+          "a": 0.86,
+          "b": 1.46
+        },
+        {
+          "w": "Adit",
+          "a": 1.47,
+          "b": 1.78
+        },
+        {
+          "w": "menaruh",
+          "a": 1.78,
+          "b": 2.08
+        },
+        {
+          "w": "es",
+          "a": 2.08,
+          "b": 2.25
+        },
+        {
+          "w": "di",
+          "a": 2.25,
+          "b": 2.35
+        },
+        {
+          "w": "loyang.",
+          "a": 2.35,
+          "b": 2.64
+        }
+      ]
     },
     {
       "id": "bantah",
       "kind": "normal",
-      "dur": 4,
+      "dur": 4.6,
       "narration": "Adit protes, “Lho, loyang aluminium ini dingin, Pak!”",
       "text": "Dingin, kan?",
       "scene": {
@@ -41,13 +83,55 @@
         "items": []
       },
       "sfx": "none",
-      "kicker": "DI DAPUR",
-      "headline": "Dingin, kan?"
+      "kicker": "DI SERAMBI",
+      "headline": "Dingin, kan?",
+      "words": [
+        {
+          "w": "Adit",
+          "a": 0.0,
+          "b": 0.27
+        },
+        {
+          "w": "protes,",
+          "a": 0.27,
+          "b": 0.87
+        },
+        {
+          "w": "“Lho,",
+          "a": 1.06,
+          "b": 1.66
+        },
+        {
+          "w": "loyang",
+          "a": 1.8,
+          "b": 2.11
+        },
+        {
+          "w": "aluminium",
+          "a": 2.11,
+          "b": 2.65
+        },
+        {
+          "w": "ini",
+          "a": 2.65,
+          "b": 2.85
+        },
+        {
+          "w": "dingin,",
+          "a": 2.85,
+          "b": 3.37
+        },
+        {
+          "w": "Pak!”",
+          "a": 3.37,
+          "b": 3.56
+        }
+      ]
     },
     {
       "id": "taruhan",
       "kind": "normal",
-      "dur": 6,
+      "dur": 5.25,
       "narration": "Pak Damar malah memilih talenan kayu. “Yang esnya habis duluan, cuci piring!”",
       "text": "Taruhannya cuci piring",
       "scene": {
@@ -56,12 +140,74 @@
       },
       "sfx": "none",
       "kicker": "TANTANGAN",
-      "headline": "Taruhannya cuci piring"
+      "headline": "Taruhannya cuci piring",
+      "words": [
+        {
+          "w": "Pak",
+          "a": 0.0,
+          "b": 0.2
+        },
+        {
+          "w": "Damar",
+          "a": 0.2,
+          "b": 0.58
+        },
+        {
+          "w": "malah",
+          "a": 0.58,
+          "b": 0.83
+        },
+        {
+          "w": "memilih",
+          "a": 0.83,
+          "b": 1.22
+        },
+        {
+          "w": "talenan",
+          "a": 1.22,
+          "b": 1.63
+        },
+        {
+          "w": "kayu.",
+          "a": 1.63,
+          "b": 2.23
+        },
+        {
+          "w": "“Yang",
+          "a": 2.49,
+          "b": 2.72
+        },
+        {
+          "w": "esnya",
+          "a": 2.72,
+          "b": 3.08
+        },
+        {
+          "w": "habis",
+          "a": 3.08,
+          "b": 3.37
+        },
+        {
+          "w": "duluan,",
+          "a": 3.37,
+          "b": 3.97
+        },
+        {
+          "w": "cuci",
+          "a": 3.97,
+          "b": 4.23
+        },
+        {
+          "w": "piring!”",
+          "a": 4.23,
+          "b": 4.65
+        }
+      ]
     },
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 6,
+      "dur": 5.29,
       "narration": "Keduanya sudah semalaman di meja. Adit mengambil dua es batu seukuran.",
       "text": "Sama besar",
       "scene": {
@@ -70,12 +216,69 @@
       },
       "sfx": "none",
       "kicker": "ES BATU",
-      "headline": "Sama besar"
+      "headline": "Sama besar",
+      "words": [
+        {
+          "w": "Keduanya",
+          "a": 0.0,
+          "b": 0.53
+        },
+        {
+          "w": "sudah",
+          "a": 0.53,
+          "b": 0.79
+        },
+        {
+          "w": "semalaman",
+          "a": 0.79,
+          "b": 1.35
+        },
+        {
+          "w": "di",
+          "a": 1.35,
+          "b": 1.5
+        },
+        {
+          "w": "meja.",
+          "a": 1.5,
+          "b": 2.1
+        },
+        {
+          "w": "Adit",
+          "a": 2.45,
+          "b": 2.73
+        },
+        {
+          "w": "mengambil",
+          "a": 2.73,
+          "b": 3.15
+        },
+        {
+          "w": "dua",
+          "a": 3.15,
+          "b": 3.48
+        },
+        {
+          "w": "es",
+          "a": 3.48,
+          "b": 3.67
+        },
+        {
+          "w": "batu",
+          "a": 3.67,
+          "b": 3.96
+        },
+        {
+          "w": "seukuran.",
+          "a": 3.96,
+          "b": 4.45
+        }
+      ]
     },
     {
       "id": "yakin",
       "kind": "normal",
-      "dur": 5,
+      "dur": 4.85,
       "narration": "Masing-masing dapat satu. Adit langsung menyodorkan spons ke bapaknya.",
       "text": "Sudah yakin menang",
       "scene": {
@@ -84,12 +287,59 @@
       },
       "sfx": "none",
       "kicker": "ADIT",
-      "headline": "Sudah yakin menang"
+      "headline": "Sudah yakin menang",
+      "words": [
+        {
+          "w": "Masing-masing",
+          "a": 0.0,
+          "b": 0.54
+        },
+        {
+          "w": "dapat",
+          "a": 0.54,
+          "b": 0.8
+        },
+        {
+          "w": "satu.",
+          "a": 0.8,
+          "b": 1.4
+        },
+        {
+          "w": "Adit",
+          "a": 1.81,
+          "b": 2.09
+        },
+        {
+          "w": "langsung",
+          "a": 2.09,
+          "b": 2.4
+        },
+        {
+          "w": "menyodorkan",
+          "a": 2.4,
+          "b": 3.0
+        },
+        {
+          "w": "spons",
+          "a": 3.03,
+          "b": 3.29
+        },
+        {
+          "w": "ke",
+          "a": 3.29,
+          "b": 3.42
+        },
+        {
+          "w": "bapaknya.",
+          "a": 3.42,
+          "b": 3.95
+        }
+      ]
     },
     {
       "id": "balik",
       "kind": "result",
-      "dur": 4,
+      "dur": 3.63,
       "narration": "Eh, es di loyangnya malah habis duluan!",
       "text": "Loyang kalah duluan",
       "scene": {
@@ -98,12 +348,49 @@
       },
       "sfx": "none",
       "kicker": "HASILNYA",
-      "headline": "Loyang kalah duluan"
+      "headline": "Loyang kalah duluan",
+      "words": [
+        {
+          "w": "Eh,",
+          "a": 0.0,
+          "b": 0.6
+        },
+        {
+          "w": "es",
+          "a": 0.64,
+          "b": 0.78
+        },
+        {
+          "w": "di",
+          "a": 0.78,
+          "b": 0.9
+        },
+        {
+          "w": "loyangnya",
+          "a": 0.9,
+          "b": 1.23
+        },
+        {
+          "w": "malah",
+          "a": 1.23,
+          "b": 1.48
+        },
+        {
+          "w": "habis",
+          "a": 1.48,
+          "b": 1.73
+        },
+        {
+          "w": "duluan!",
+          "a": 1.73,
+          "b": 2.04
+        }
+      ]
     },
     {
       "id": "jawab",
       "kind": "result",
-      "dur": 8,
+      "dur": 8.15,
       "narration": "Aluminium lebih cepat menghantarkan panas daripada kayu. Tangan Adit cepat kehilangan panas, esnya cepat mendapat panas.",
       "text": "Panas lebih cepat mengalir",
       "scene": {
@@ -112,12 +399,94 @@
       },
       "sfx": "none",
       "kicker": "ALUMINIUM",
-      "headline": "Panas lebih cepat mengalir"
+      "headline": "Panas lebih cepat mengalir",
+      "words": [
+        {
+          "w": "Aluminium",
+          "a": 0.0,
+          "b": 0.6
+        },
+        {
+          "w": "lebih",
+          "a": 0.96,
+          "b": 1.17
+        },
+        {
+          "w": "cepat",
+          "a": 1.17,
+          "b": 1.44
+        },
+        {
+          "w": "menghantarkan",
+          "a": 1.44,
+          "b": 1.88
+        },
+        {
+          "w": "panas",
+          "a": 1.88,
+          "b": 2.22
+        },
+        {
+          "w": "daripada",
+          "a": 2.22,
+          "b": 2.71
+        },
+        {
+          "w": "kayu.",
+          "a": 2.71,
+          "b": 3.31
+        },
+        {
+          "w": "Tangan",
+          "a": 3.76,
+          "b": 4.04
+        },
+        {
+          "w": "Adit",
+          "a": 4.04,
+          "b": 4.31
+        },
+        {
+          "w": "cepat",
+          "a": 4.31,
+          "b": 4.6
+        },
+        {
+          "w": "kehilangan",
+          "a": 4.6,
+          "b": 5.05
+        },
+        {
+          "w": "panas,",
+          "a": 5.05,
+          "b": 5.63
+        },
+        {
+          "w": "esnya",
+          "a": 5.63,
+          "b": 6.23
+        },
+        {
+          "w": "cepat",
+          "a": 6.27,
+          "b": 6.54
+        },
+        {
+          "w": "mendapat",
+          "a": 6.54,
+          "b": 6.9
+        },
+        {
+          "w": "panas.",
+          "a": 6.9,
+          "b": 7.32
+        }
+      ]
     },
     {
       "id": "akhir",
       "kind": "tips",
-      "dur": 4,
+      "dur": 3.2,
       "narration": "Pak Damar mengembalikan spons. “Loyangnya juga, ya!”",
       "text": "Sponsnya kembali",
       "scene": {
@@ -126,12 +495,49 @@
       },
       "sfx": "none",
       "kicker": "GILIRAN ADIT",
-      "headline": "Sponsnya kembali"
+      "headline": "Sponsnya kembali",
+      "words": [
+        {
+          "w": "Pak",
+          "a": 0.0,
+          "b": 0.2
+        },
+        {
+          "w": "Damar",
+          "a": 0.2,
+          "b": 0.56
+        },
+        {
+          "w": "mengembalikan",
+          "a": 0.56,
+          "b": 1.06
+        },
+        {
+          "w": "spons.",
+          "a": 1.06,
+          "b": 1.66
+        },
+        {
+          "w": "“Loyangnya",
+          "a": 1.79,
+          "b": 2.39
+        },
+        {
+          "w": "juga,",
+          "a": 2.43,
+          "b": 2.84
+        },
+        {
+          "w": "ya!”",
+          "a": 2.84,
+          "b": 3.2
+        }
+      ]
     },
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
@@ -155,7 +561,7 @@
     }
   ],
   "post": {
-    "description": "Adit memilih loyang aluminium. Pak Damar memilih talenan kayu. Siapa pun yang esnya mencair duluan harus mencuci piring.\n\nDongeng Adit dan Pak Damar tentang perpindahan panas di dapur.\n\nKalau kamu ikut taruhan ini, pilih loyang atau talenan?",
+    "description": "Adit memilih loyang aluminium. Pak Damar memilih talenan kayu. Siapa pun yang esnya mencair duluan harus mencuci piring.\n\nDongeng Adit dan Pak Damar tentang perpindahan panas di serambi.\n\nKalau kamu ikut taruhan ini, pilih loyang atau talenan?",
     "hashtags": [
       "#EsBatu",
       "#PerpindahanPanas",
