@@ -1,0 +1,940 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Penjaga Lapangan yang Melubangi Rumputnya Sendiri",
+  "titles": [
+    "Penjaga Lapangan yang Melubangi Rumputnya Sendiri",
+    "Rumputnya Bolong, Kok Beni Menang?",
+    "Dua Ember Air Penentu Nasib Lapangan"
+  ],
+  "duration": 58.19,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 2.83,
+      "narration": "Beni sengaja melubangi rumput di depan gawang.",
+      "text": "Rumputnya dilubangi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rumputnya dilubangi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Beni",
+          "a": 0,
+          "b": 0.2
+        },
+        {
+          "w": "sengaja",
+          "a": 0.21,
+          "b": 0.72
+        },
+        {
+          "w": "melubangi",
+          "a": 0.73,
+          "b": 1.18
+        },
+        {
+          "w": "rumput",
+          "a": 1.19,
+          "b": 1.56
+        },
+        {
+          "w": "di",
+          "a": 1.57,
+          "b": 1.68
+        },
+        {
+          "w": "depan",
+          "a": 1.69,
+          "b": 2.02
+        },
+        {
+          "w": "gawang.",
+          "a": 2.03,
+          "b": 2.38
+        }
+      ]
+    },
+    {
+      "id": "lomba",
+      "kind": "normal",
+      "dur": 4.81,
+      "narration": "Beni dan Jalu berebut kontrak merawat lapangan selama satu musim.",
+      "text": "Kontrak satu musim",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kontrak satu musim",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Beni",
+          "a": 0.0,
+          "b": 0.26
+        },
+        {
+          "w": "dan",
+          "a": 0.68,
+          "b": 0.86
+        },
+        {
+          "w": "Jalu",
+          "a": 0.87,
+          "b": 1.11
+        },
+        {
+          "w": "berebut",
+          "a": 1.24,
+          "b": 1.68
+        },
+        {
+          "w": "kontrak",
+          "a": 1.69,
+          "b": 2.26
+        },
+        {
+          "w": "merawat",
+          "a": 2.27,
+          "b": 2.65
+        },
+        {
+          "w": "lapangan",
+          "a": 2.66,
+          "b": 3.27
+        },
+        {
+          "w": "selama",
+          "a": 3.28,
+          "b": 3.73
+        },
+        {
+          "w": "satu",
+          "a": 3.74,
+          "b": 3.96
+        },
+        {
+          "w": "musim.",
+          "a": 3.97,
+          "b": 4.36
+        }
+      ]
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 4.93,
+      "narration": "Jalu ngakak. “Mau main bola apa main kelereng?”",
+      "text": "Main kelereng",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Main kelereng",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Jalu",
+          "a": 0.0,
+          "b": 0.41
+        },
+        {
+          "w": "ngakak.",
+          "a": 0.89,
+          "b": 1.95
+        },
+        {
+          "w": "“Mau",
+          "a": 2.53,
+          "b": 2.85
+        },
+        {
+          "w": "main",
+          "a": 2.86,
+          "b": 3.32
+        },
+        {
+          "w": "bola",
+          "a": 3.33,
+          "b": 3.65
+        },
+        {
+          "w": "apa",
+          "a": 3.66,
+          "b": 4.03
+        },
+        {
+          "w": "main",
+          "a": 4.21,
+          "b": 4.33
+        },
+        {
+          "w": "kelereng?”",
+          "a": 4.34,
+          "b": 4.58
+        }
+      ]
+    },
+    {
+      "id": "petak",
+      "kind": "normal",
+      "dur": 3.75,
+      "narration": "Pelatih memberi mereka dua petak rumput yang sama padatnya.",
+      "text": "Dua petak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dua petak",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pelatih",
+          "a": 0.0,
+          "b": 0.4
+        },
+        {
+          "w": "memberi",
+          "a": 0.41,
+          "b": 0.87
+        },
+        {
+          "w": "mereka",
+          "a": 0.88,
+          "b": 1.29
+        },
+        {
+          "w": "dua",
+          "a": 1.3,
+          "b": 1.42
+        },
+        {
+          "w": "petak",
+          "a": 1.43,
+          "b": 1.77
+        },
+        {
+          "w": "rumput",
+          "a": 1.78,
+          "b": 2.17
+        },
+        {
+          "w": "yang",
+          "a": 2.18,
+          "b": 2.4
+        },
+        {
+          "w": "sama",
+          "a": 2.41,
+          "b": 2.78
+        },
+        {
+          "w": "padatnya.",
+          "a": 2.79,
+          "b": 3.22
+        }
+      ]
+    },
+    {
+      "id": "cara",
+      "kind": "normal",
+      "dur": 5.41,
+      "narration": "Jalu memangkas rumput sampai rata. Beni menancapkan deretan tabung kecil, lalu menariknya.",
+      "text": "Tabung kecil",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tabung kecil",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Jalu",
+          "a": 0.0,
+          "b": 0.26
+        },
+        {
+          "w": "memangkas",
+          "a": 0.27,
+          "b": 0.74
+        },
+        {
+          "w": "rumput",
+          "a": 0.75,
+          "b": 1.18
+        },
+        {
+          "w": "sampai",
+          "a": 1.19,
+          "b": 1.55
+        },
+        {
+          "w": "rata.",
+          "a": 1.56,
+          "b": 1.76
+        },
+        {
+          "w": "Beni",
+          "a": 2.22,
+          "b": 2.4
+        },
+        {
+          "w": "menancapkan",
+          "a": 2.41,
+          "b": 3.03
+        },
+        {
+          "w": "deretan",
+          "a": 3.04,
+          "b": 3.33
+        },
+        {
+          "w": "tabung",
+          "a": 3.34,
+          "b": 3.64
+        },
+        {
+          "w": "kecil,",
+          "a": 3.65,
+          "b": 3.97
+        },
+        {
+          "w": "lalu",
+          "a": 4.14,
+          "b": 4.32
+        },
+        {
+          "w": "menariknya.",
+          "a": 4.33,
+          "b": 4.8
+        }
+      ]
+    },
+    {
+      "id": "tanah",
+      "kind": "normal",
+      "dur": 3.39,
+      "narration": "Puluhan potongan tanah mirip sosis berceceran di kaki Beni.",
+      "text": "Mirip sosis",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mirip sosis",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Puluhan",
+          "a": 0.0,
+          "b": 0.38
+        },
+        {
+          "w": "potongan",
+          "a": 0.39,
+          "b": 0.74
+        },
+        {
+          "w": "tanah",
+          "a": 0.75,
+          "b": 1.1
+        },
+        {
+          "w": "mirip",
+          "a": 1.11,
+          "b": 1.33
+        },
+        {
+          "w": "sosis",
+          "a": 1.34,
+          "b": 1.68
+        },
+        {
+          "w": "berceceran",
+          "a": 1.69,
+          "b": 2.14
+        },
+        {
+          "w": "di",
+          "a": 2.15,
+          "b": 2.31
+        },
+        {
+          "w": "kaki",
+          "a": 2.32,
+          "b": 2.53
+        },
+        {
+          "w": "Beni.",
+          "a": 2.54,
+          "b": 2.76
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "kind": "normal",
+      "dur": 2.89,
+      "narration": "Pelatih menyiram tiap petak dengan seember air.",
+      "text": "Seember air",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Seember air",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pelatih",
+          "a": 0.0,
+          "b": 0.31
+        },
+        {
+          "w": "menyiram",
+          "a": 0.32,
+          "b": 0.77
+        },
+        {
+          "w": "tiap",
+          "a": 0.78,
+          "b": 1.06
+        },
+        {
+          "w": "petak",
+          "a": 1.07,
+          "b": 1.3
+        },
+        {
+          "w": "dengan",
+          "a": 1.31,
+          "b": 1.59
+        },
+        {
+          "w": "seember",
+          "a": 1.6,
+          "b": 2.05
+        },
+        {
+          "w": "air.",
+          "a": 2.06,
+          "b": 2.19
+        }
+      ]
+    },
+    {
+      "id": "beda",
+      "kind": "normal",
+      "dur": 5.51,
+      "narration": "Di petak Jalu, genangan melebar sampai garis gawang. Di petak Beni, airnya meresap.",
+      "text": "Genangan melebar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Genangan melebar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.0,
+          "b": 0.15
+        },
+        {
+          "w": "petak",
+          "a": 0.16,
+          "b": 0.52
+        },
+        {
+          "w": "Jalu,",
+          "a": 0.53,
+          "b": 0.86
+        },
+        {
+          "w": "genangan",
+          "a": 1.03,
+          "b": 1.4
+        },
+        {
+          "w": "melebar",
+          "a": 1.41,
+          "b": 1.87
+        },
+        {
+          "w": "sampai",
+          "a": 1.88,
+          "b": 2.16
+        },
+        {
+          "w": "garis",
+          "a": 2.17,
+          "b": 2.46
+        },
+        {
+          "w": "gawang.",
+          "a": 2.47,
+          "b": 2.8
+        },
+        {
+          "w": "Di",
+          "a": 3.48,
+          "b": 3.65
+        },
+        {
+          "w": "petak",
+          "a": 3.66,
+          "b": 3.97
+        },
+        {
+          "w": "Beni,",
+          "a": 3.98,
+          "b": 4.17
+        },
+        {
+          "w": "airnya",
+          "a": 4.41,
+          "b": 4.72
+        },
+        {
+          "w": "meresap.",
+          "a": 4.73,
+          "b": 4.99
+        }
+      ]
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 5.06,
+      "narration": "Pelatih menginjak kedua petak. Di petak Jalu, air menciprat sampai ke kaus kakinya.",
+      "text": "Kaus kaki",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kaus kaki",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pelatih",
+          "a": 0.0,
+          "b": 0.29
+        },
+        {
+          "w": "menginjak",
+          "a": 0.3,
+          "b": 0.63
+        },
+        {
+          "w": "kedua",
+          "a": 0.64,
+          "b": 0.85
+        },
+        {
+          "w": "petak.",
+          "a": 0.86,
+          "b": 1.09
+        },
+        {
+          "w": "Di",
+          "a": 1.58,
+          "b": 1.79
+        },
+        {
+          "w": "petak",
+          "a": 1.8,
+          "b": 2.02
+        },
+        {
+          "w": "Jalu,",
+          "a": 2.03,
+          "b": 2.35
+        },
+        {
+          "w": "air",
+          "a": 2.57,
+          "b": 2.75
+        },
+        {
+          "w": "menciprat",
+          "a": 2.76,
+          "b": 3.25
+        },
+        {
+          "w": "sampai",
+          "a": 3.26,
+          "b": 3.61
+        },
+        {
+          "w": "ke",
+          "a": 3.62,
+          "b": 3.74
+        },
+        {
+          "w": "kaus",
+          "a": 3.75,
+          "b": 4.0
+        },
+        {
+          "w": "kakinya.",
+          "a": 4.01,
+          "b": 4.37
+        }
+      ]
+    },
+    {
+      "id": "menang",
+      "kind": "normal",
+      "dur": 1.25,
+      "narration": "Beni menang.",
+      "text": "Beni menang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Beni menang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Beni",
+          "a": 0.0,
+          "b": 0.19
+        },
+        {
+          "w": "menang.",
+          "a": 0.2,
+          "b": 0.45
+        }
+      ]
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 11.4,
+      "narration": "Rahasianya, injakan pemain bikin tanah makin padat. Air jadi susah masuk. Saat tabung Beni mencabut sebagian tanah, lubang yang tersisa membuka jalan buat air dan udara mencapai akar.",
+      "text": "Rahasianya",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rahasianya",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Rahasianya,",
+          "a": 0.0,
+          "b": 0.8
+        },
+        {
+          "w": "injakan",
+          "a": 1.04,
+          "b": 1.38
+        },
+        {
+          "w": "pemain",
+          "a": 1.39,
+          "b": 1.76
+        },
+        {
+          "w": "bikin",
+          "a": 1.77,
+          "b": 2.04
+        },
+        {
+          "w": "tanah",
+          "a": 2.05,
+          "b": 2.26
+        },
+        {
+          "w": "makin",
+          "a": 2.27,
+          "b": 2.54
+        },
+        {
+          "w": "padat.",
+          "a": 2.55,
+          "b": 2.81
+        },
+        {
+          "w": "Air",
+          "a": 3.42,
+          "b": 3.58
+        },
+        {
+          "w": "jadi",
+          "a": 3.59,
+          "b": 3.86
+        },
+        {
+          "w": "susah",
+          "a": 3.87,
+          "b": 4.15
+        },
+        {
+          "w": "masuk.",
+          "a": 4.16,
+          "b": 4.46
+        },
+        {
+          "w": "Saat",
+          "a": 5.07,
+          "b": 5.35
+        },
+        {
+          "w": "tabung",
+          "a": 5.36,
+          "b": 5.68
+        },
+        {
+          "w": "Beni",
+          "a": 5.69,
+          "b": 5.93
+        },
+        {
+          "w": "mencabut",
+          "a": 5.94,
+          "b": 6.44
+        },
+        {
+          "w": "sebagian",
+          "a": 6.45,
+          "b": 6.85
+        },
+        {
+          "w": "tanah,",
+          "a": 6.86,
+          "b": 7.16
+        },
+        {
+          "w": "lubang",
+          "a": 7.51,
+          "b": 7.86
+        },
+        {
+          "w": "yang",
+          "a": 7.87,
+          "b": 8.03
+        },
+        {
+          "w": "tersisa",
+          "a": 8.04,
+          "b": 8.48
+        },
+        {
+          "w": "membuka",
+          "a": 8.49,
+          "b": 8.86
+        },
+        {
+          "w": "jalan",
+          "a": 8.87,
+          "b": 9.15
+        },
+        {
+          "w": "buat",
+          "a": 9.16,
+          "b": 9.4
+        },
+        {
+          "w": "air",
+          "a": 9.41,
+          "b": 9.54
+        },
+        {
+          "w": "dan",
+          "a": 9.55,
+          "b": 9.77
+        },
+        {
+          "w": "udara",
+          "a": 9.78,
+          "b": 10.06
+        },
+        {
+          "w": "mencapai",
+          "a": 10.07,
+          "b": 10.43
+        },
+        {
+          "w": "akar.",
+          "a": 10.44,
+          "b": 10.67
+        }
+      ]
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 6.26,
+      "narration": "Jalu mendekat. “Ben, pinjam alatnya, dong.” Beni nyengir. “Buat main kelereng?”",
+      "text": "Buat main kelereng?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Buat main kelereng?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Jalu",
+          "a": 0.0,
+          "b": 0.2
+        },
+        {
+          "w": "mendekat.",
+          "a": 0.21,
+          "b": 0.59
+        },
+        {
+          "w": "“Ben,",
+          "a": 1.33,
+          "b": 1.55
+        },
+        {
+          "w": "pinjam",
+          "a": 1.98,
+          "b": 2.18
+        },
+        {
+          "w": "alatnya,",
+          "a": 2.19,
+          "b": 2.51
+        },
+        {
+          "w": "dong.”",
+          "a": 2.52,
+          "b": 2.72
+        },
+        {
+          "w": "Beni",
+          "a": 3.05,
+          "b": 3.2
+        },
+        {
+          "w": "nyengir.",
+          "a": 3.21,
+          "b": 3.49
+        },
+        {
+          "w": "“Buat",
+          "a": 3.93,
+          "b": 4.07
+        },
+        {
+          "w": "main",
+          "a": 4.36,
+          "b": 4.91
+        },
+        {
+          "w": "kelereng?”",
+          "a": 5.44,
+          "b": 6.25
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Lalu lintas kaki dapat memadatkan tanah. Aerasi dengan tabung berongga mengangkat inti tanah sehingga air dan udara lebih mudah masuk ke zona akar.",
+      "beats": [
+        "cara",
+        "tanah",
+        "beda",
+        "rahasia"
+      ],
+      "sources": [
+        "https://hgic.clemson.edu/factsheet/aerating-lawns/",
+        "https://extension.umn.edu/lawn-care/how-control-thatch-your-lawn"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Beni melubangi rumput di depan gawang. Dua ember air jadi penentu kontrak satu musim. Tokoh dan lomba ini fiktif. Tekniknya disebut aerasi inti dan dapat membantu air meresap pada tanah yang padat.",
+    "hashtags": [
+      "#lapangan",
+      "#aerasi",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Rumput *bolong* menang?",
+  "needs": [],
+  "captions": true,
+  "music": {
+    "track": "bed-train"
+  }
+}
