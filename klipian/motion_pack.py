@@ -201,6 +201,8 @@ def build(out: Path, look: str | None = None, lite: bool = False, extras: bool =
     starts = [(REMOTION / "videos" / s / "index.tsx").resolve() for k in looks for s in EXAMPLES[k]] + [(REMOTION / "src" / f).resolve() for f in ALWAYS]
     with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("HOW-TO.md", _howto(HOWTO.format(looks="/".join(looks), design_iso=_side_designs(looks), **_flow(look)), extras))
+        if "blocky" in looks:
+            z.write(REMOTION / "docs/BLOCKY-CAMERA.md", "docs/BLOCKY-CAMERA.md")
         for name, data in _kit_files():
             z.writestr(name, data)
         if extras:
@@ -230,6 +232,8 @@ def _build_lite(out: Path, look: str | None) -> Path:
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
     with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("HOW-TO.md", _howto(LITE_HOWTO.format(looks="/".join(looks), design_iso="", ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE_BLOCKY if "blocky" in looks else SRC_NOTE, **_flow(look))))
+        if "blocky" in looks:
+            z.write(REMOTION / "docs/BLOCKY-CAMERA.md", "docs/BLOCKY-CAMERA.md")
         for name, data in _kit_files():
             z.writestr(name, data)
         z.writestr("DESIGN-lite.md", _lite_design(look))

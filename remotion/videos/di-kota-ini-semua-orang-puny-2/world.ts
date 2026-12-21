@@ -1,3 +1,14 @@
+import {
+  signX,
+  impactZ,
+  evacuee,
+  roofHeight,
+  minibus,
+  landing,
+  disembark,
+  busZ,
+  busScale,
+} from "./station.ts";
 import { view } from "./camera.ts";
 import { beat, runAt, heroFlight, blowAt } from "./action.ts";
 import { railway, sedan } from "./rail.ts";
@@ -54,9 +65,6 @@ export function world() {
   shape(bucket, tube, orange, 0, 0.48, 0, 0.68, 0.96, 0.68);
   shape(bucket, tube, cream, 0, 0.98, 0, 0.71, 0.12, 0.71);
   const stream = box(root, sky, 0, 0, 0, 0.145, 1, 0.145);
-  const board = group(root);
-  box(board, navy, 1.74, 0, 0, 3.74, 0.23, 0.31);
-  box(board, navy, 3.5, 0, -1.91, 0.24, 0.23, 4);
   const card = sign(root, "0 / 1", 0, 0, 0, 1.13, 0.79, white, ink);
   const paper = group(root);
   box(paper, white, 0, 0, 0, 0.79, 1.03, 0.108);
@@ -124,7 +132,6 @@ export function world() {
     jug,
     bucket,
     stream,
-    board,
     card,
     paper,
     rock,
@@ -219,6 +226,13 @@ export function world() {
     ) {
       pose(king.g, x, y, z, yaw, roll, 0, size);
       king.animate(t, shut, flap, left, right, guide, talk, lean, stress);
+      if (t >= 48.02 && t < 96.46) {
+        // Rotate about the supporting foot and leave both soles on the
+        // deck at rest. Chest movement must not bob the whole skeleton.
+        king.body.position.y = 0;
+        king.g.position.y +=
+          size * (1.244 * Math.abs(Math.sin(roll)) - 0.05 * Math.cos(roll));
+      }
       if (y < 2.6) {
         pose(shade, x, 0.046, z);
         shade.scale.set(2.13 * size, 0.016, 1.24 * size);
@@ -258,19 +272,18 @@ export function world() {
     }
     if (t >= 56.68 && t < 62.8) {
       // Stop the door at the child's mark, then clear the plaza behind him.
-      const busX = 0.36 + 12 * (1 - u(56.68, 57.98)) + 13 * u(59.48, 62.8);
-      pose(boarding.body, busX, 0, -1.61, 0, 0, 0, 1.43);
-      boarding.door.position.x =
-        -0.64 + 2.02 * u(57.89, 58.21) * (1 - u(58.99, 59.42));
+      const busPose = minibus(t);
+      pose(boarding.body, busPose.x, 0, busZ, 0, 0, 0, busScale);
+      boarding.door.position.x = busPose.door;
     }
     if (t >= 57.88 && t < 61.3) {
       const slide = u(58.2, 59.82);
       act(
         3,
-        -4.11 - 4 * u(59.82, 61.3),
-        -0.92,
+        signX - 4 * u(59.82, 61.3),
+        impactZ + 0.84 * slide,
         "grimace",
-        0.33,
+        0.08 - 1.6 * u(59.57, 60.23),
         136 - 93 * slide,
         132 - 84 * slide,
         2.23 * (1 - slide),
@@ -525,7 +538,7 @@ export function world() {
       const [hx, hy, hz] = heroFlight(t);
       dino(
         0.79,
-        6.78 + land * 8,
+        roofHeight + land * 8,
         -6.3,
         1.34,
         -0.18,
@@ -549,40 +562,61 @@ export function world() {
             : t > 49.53
               ? "confused"
               : "angry",
-        0.33,
+        0.33 - 0.25 * gust,
         42 + 94 * gust,
         23 + 109 * gust,
         hy,
         0,
         -17,
       );
-      act(6, 1 + 6 * p(49.32, 52.62), 0.35, "shock", 1.26, 62, 30, 0, 1.2);
-      act(5, -1.62 - 5 * p(48.77, 51.77), 1.67, "grimace", -1, 31, 44, 0, 1.13);
+      for (const id of [5, 6] as const) {
+        const { x, z, yaw, speed, glance, phase, inScene, startled } = evacuee(
+          t,
+          id,
+        );
+        if (inScene)
+          act(
+            id,
+            x,
+            z,
+            id === 6 ? "shock" : "grimace",
+            yaw,
+            13 + 32 * speed + 42 * startled,
+            17 + 24 * speed + 23 * startled,
+            0,
+            speed,
+            -21 * startled,
+            glance,
+            9,
+            0.12 * startled,
+            phase,
+          );
+      }
       confetti(1, 5.63, 0, p(53.75, 55.89));
     } else if (t < 60.6) {
-      const step = u(58.03, 59.44),
-        exit = u(58.18, 58.88),
-        turn = u(59.83, 60.6);
-
+      const { x, y, z, turn, forward, away } = disembark(t);
       act(
         0,
-        -0.56 - 0.59 * u(58.76, 59.44),
-        -1.29 + 2.72 * exit + 0.31 * step,
+        x,
+        z,
         "confused",
-        -0.72 * u(58.75, 59.44) + 0.44 * turn,
-        8 + 33 * exit - 20 * turn,
-        7 + 17 * exit - 6 * turn,
-        0.68 * (1 - u(58.56, 59.01)),
-        0.62 * arc(58.31, 59.44),
+        -0.72 * away + 0.44 * turn,
+        8 + 33 * away - 20 * turn,
+        7 + 17 * away - 6 * turn,
+        y,
+        0.71 * arc(58.18, 58.98) +
+          0.69 * arc(58.98, 59.76) +
+          0.38 * arc(59.94, 60.6),
         -38 * u(59.42, 60.43),
         0,
-        9,
-        1.13 * (1 - u(58.53, 59.02)),
+        5 + 4 * away,
+        1.12 * (1 - u(58.66, 59.05)),
+        (forward * 2 + away * 1.5 + turn * 0.87) * Math.PI,
       );
-      actors[0].badge.scale.multiplyScalar(u(58.71, 59.07));
+      actors[0].badge.scale.multiplyScalar(u(58.89, 59.18));
       dino(
         0.79,
-        6.78,
+        roofHeight,
         -6.3,
         1.34,
         -0.18 + 0.09 * turn,
@@ -599,17 +633,21 @@ export function world() {
       const close = u(61.57, 62.14) * (1 - u(68.71, 69.77)),
         tip = u(64.16, 68.35),
         grab = u(69.93, 71.12);
-      const recover = u(79.88, 80.12);
+      const recover = u(79.65, 80.12);
       const x = 0.79 + 1.32 * tip + 1.27 * recover;
       dino(
         x,
-        6.78,
+        roofHeight,
         -6.3,
         1.34,
         -0.09,
         close,
         0.15 + 0.21 * grab,
-        1.14 + 0.36 * grab,
+        1.14 +
+          0.3661 * grab +
+          0.68 * arc(66.4, 71.12) +
+          0.53 * arc(79.65, 80.12) -
+          1.21 * u(79.93, 80.12),
         0.63,
         false,
         close,
@@ -629,11 +667,7 @@ export function world() {
         0,
         -38,
       );
-      if (grab > 0 && recover < 0.5) {
-        king.limbs[1].paw.rotation.x = 1.5 * grab;
-        const hook = king.limbs[1].paw.getWorldPosition(v());
-        place(board, hook.add(v(0.29, -0.76, 0.34)));
-      }
+      king.limbs[1].paw.rotation.x = 1.5 * grab * (1 - u(79.84, 80.12));
       confetti(1.64, 6.51, -3, p(65.63, 67.91));
       if (t >= 70.12) {
         // Move the counter from the edge to the gap that opens as we withdraw.
@@ -647,41 +681,59 @@ export function world() {
         icon.quaternion.copy(camera.quaternion);
       }
     } else if (t < 96.46) {
-      const drop = u(85.95, 87.16),
-        vest = u(81.42, 81.92),
-        step = u(90.33, 94.55),
+      const { x, y, z, launch, step, scale } = landing(t);
+      const vest = u(81.42, 81.92),
         back = u(80.12, 81.07);
-      const x = 3.38 - 1.93 * drop + 0.73 * step,
-        y = 6.78 * (1 - drop),
-        z = -6.3 + 5.84 * drop;
       dino(
         x,
         y,
         z,
-        1.34 - 0.34 * drop,
-        -0.06 - 0.27 * drop,
+        scale,
+        -0.06 - 0.27 * launch,
         0,
         0.13 + 0.85 * arc(85.93, 87.17),
-        0.29 + 1.25 * arc(81.18, 82.74),
+        0.29 + 1.25 * arc(81.18, 82.74) + 1.3 * arc(85.56, 86.64),
         0.21 + 1.42 * arc(88, 90.28) + step,
         true,
         1,
-        0.04 + 0.18 * drop,
+        0.04 + 0.18 * launch,
         0.82,
       );
       king.vest.visible = vest > 0;
-      king.vest.scale.setScalar(1 + 0.47 * arc(81.42, 81.92));
+      // A small snap at the belly leaves the chin, paws and whistle clear.
+      const snap = arc(81.42, 81.92);
+      king.vest.scale.set(1 + 0.04 * snap, 1, 1 + 0.045 * snap);
+      // Two short shuffles carry the guide to the right. Each foot
+      // stays planted until its own swing starts.
+      for (const { foot, j } of king.limbs) {
+        const swing = j === 1 ? u(90.33, 92.44) : u(92.44, 94.55);
+        const dx = 0.73 * (swing - step);
+        foot.position.set(
+          0.83 * j + dx * Math.cos(0.33),
+          0.65 + 0.21 * Math.sin(Math.PI * swing),
+          0.08 - dx * Math.sin(0.33),
+        );
+      }
+      king.tail.rotation.x = 0.47 * arc(85.74, 86.68);
+      const tuck = u(86.25, 86.61);
+      king.tail.rotation.y = king.tail.rotation.y * (1 - tuck) - 1.24 * tuck;
+      for (const limb of king.limbs) limb.wing.rotation.y *= 1 - 0.62 * launch;
+
       act(
         0,
-        -1.15 - 0.6 * back + 0.98 * step,
-        1.74 - 0.84 * back,
+        -1.15 - 1.2 * back + 0.79 * step,
+        1.74 + 0.39 * back,
         t < 81 ? "shock" : t < 91 ? "laugh" : "confused",
         -0.28 + 1.01 * back,
         27 + 72 * arc(87.1, 90.31),
         17,
         0,
-        0.47 * arc(90.33, 94.55) + 0.54 * arc(80.12, 81.07),
+        0.31 * arc(90.33, 94.55) + 0.57 * arc(80.12, 81.07),
         -28,
+        0,
+        9,
+        0,
+        Math.PI * (2 * back + 2 * step),
       );
       confetti(x, 10.45, -3.51, p(81.53, 83.23));
       confetti(x, 5, 1, p(87.17, 89.88));

@@ -1,3 +1,4 @@
+import { impactZ, signX } from "./station.ts";
 import words from "./words.json";
 export function cue(word: string, near: number) {
   const matches = words.filter(
@@ -29,7 +30,11 @@ export const runAt = (t: number) =>
 export const blowAt = (t: number) => smooth(t, beat.wing - 0.1, beat.hit);
 export const heroFlight = (t: number): [number, number, number] => {
   const q = blowAt(t);
-  return [-0.82 - 3.29 * q, 2.23 * q + 15 * q * (1 - q), 1.45 - 2.37 * q];
+  return [
+    -0.82 + (signX + 0.82) * q,
+    2.23 * q + 15 * q * (1 - q),
+    1.45 + (impactZ - 1.45) * q,
+  ];
 };
 export const focusTimes = [
   [beat.raise - 0.15, beat.train + 0.22],

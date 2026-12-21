@@ -88,6 +88,12 @@ class SkillSync(unittest.TestCase):
         brief = motion_brief.build_brief({"topic": "kekuatan bikin orang kesandung", "duration": 30, "notes": "", "options": {"kind": "khusus"}, "look": "blocky", "agent": True})
         self.assertIn("**Look blocky (B146", brief)
         self.assertIn("section 14", brief)
+        self.assertIn("docs/BLOCKY-CAMERA.md", brief)
+        guide = outgoing.clean((REPO / "remotion/docs/BLOCKY-CAMERA.md").read_text(encoding="utf-8"))
+        for bundle in (self.claude, self.chatgpt, self.instant, self.gpt_instant):
+            guides = [text for name, text in bundle.items() if name.endswith("/pack/docs/BLOCKY-CAMERA.md")]
+            self.assertEqual([text.replace("\r", "") for text in guides], [guide])
+        self.assertIn(guide, self.gemini["knowledge-blocky.md"])
         self.assertIn("BlockCaptions", brief)                                   # B147: its own text and sound, not the ricks captions or the catalogue
         self.assertNotIn("for its hook lines and `Captions` only", brief)
         self.assertIn("Blocky is fiction, no facts (B148)", brief)                # B148: no research, no sources, claims []
@@ -97,6 +103,7 @@ class SkillSync(unittest.TestCase):
         other = motion_brief.build_brief({"topic": "kenapa colokan panas", "duration": 30, "notes": "", "options": {"kind": "khusus"}, "look": "2d", "agent": True})
         self.assertIn("Search the web; do not rely on memory", other)               # the other looks keep their facts
         self.assertNotIn("B148", other)
+        self.assertNotIn("docs/BLOCKY-CAMERA.md", other)
         self.assertIn("BlockCaptions", self.repo)
         for gone in ("**Look ricks (B46", "**The text format is the channel's:**", "**The feed look (B44):**"):
             self.assertNotIn(gone, brief)

@@ -32,3 +32,9 @@ The voice remains the clock. See camera.ts for the 16 takes. Each point sets the
 - 98.66–110.28 s. Move from the open book to the pupil, leave space ahead of the run and brake at the skid. The watch and the school are separate views.
 - 121.66–140.08 s. Match the remembered fist to the duel. Find the stone, cross to the paper, tilt to the new level and ride the takeoff above the same arena.
 - 140.08 s onward. Follow the arrival and fall. As the brother steps aside the sister comes into view. Return to the opening camera for the loop.
+
+## Station contact review
+
+- At the siren the two witnesses plant their feet, turn at different times and run clear. Measure their displacement against the platform tiles. Check the next wide shot for anyone still cycling in place.
+- The hero's cape flattens on the timetable. The minibus has its own stopping lane clear of the posts. Its front wheel sits ahead of the opening. Follow the child's head, hands and soles through the open doorway until the door can slide shut.
+- The roof carries the deck and rail. The king tips onto a foot and catches the fixed rail with one claw. The vest settles below the chin. Check the arc of the wings and tail past the tower and rail, then the gap between the paw and the child on the plaza.

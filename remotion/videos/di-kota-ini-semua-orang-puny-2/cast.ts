@@ -113,18 +113,23 @@ export function cast(root: O) {
     look = 0,
     spread = 9,
     brace = 0,
+    stridePhase?: number,
   ) {
     const { a, badge, shadow, up, level } = actors[i],
       h = i === 1 ? 0.72 : i === 3 ? 1.07 : 1;
     const dash = i === 0 && t >= 108.92 && t < 110.28;
     const sprint = dash || speed > 1,
-      ph = dash ? (t - 109.13) * 18 : t * (sprint ? 14 : 7.6) + i * 1.7,
+      ph =
+        stridePhase ??
+        (dash ? (t - 109.13) * 18 : t * (sprint ? 14 : 7.6) + i * 1.7),
       swing = sin(ph) * speed,
       step = walk(ph, dash ? speed * 1.34 : speed),
       bounce = 0.094 * Math.abs(swing),
       bend = 42 * brace,
       dip = 1.34 * (1 - Math.cos((bend * pi) / 180)),
-      lean = (dash ? 18 : sprint ? 12 : 4) * speed + 12 * brace;
+      lean =
+        (dash ? 18 : stridePhase !== undefined ? 10 : sprint ? 12 : 4) * speed +
+        12 * brace;
     const pulse = (at: number, width = 0.45) =>
       Math.sin(pi * Math.min(1, Math.max(0, (t - at) / width)));
     const flinch =
@@ -144,8 +149,10 @@ export function cast(root: O) {
     pose(a.root, x, y, z, yaw, 0, 0, h * PS);
     face(a, flinch > 0.44 || speaking ? "shock" : m);
     const airborne =
-      i === 3 && t > 54.1 && t < 57.88 ? Math.min(1, (t - 54.1) * 4) : 0;
-    a.setPose({
+      i === 3 && t > 54.1 && t < 57.88
+        ? Math.min(1, (t - 54.1) * 4, (57.88 - t) * 2.2)
+        : 0;
+    const poseAngles = {
       "L.hipPitch": lean + bend + step["L.hipPitch"] + airborne * 54,
       "R.hipPitch": lean + bend + step["R.hipPitch"] - airborne * 24,
       "L.knee": 2 * bend + (speed ? step["L.knee"] : 0) + airborne * 39,
@@ -174,10 +181,38 @@ export function cast(root: O) {
       headYaw: look,
       headRoll: m === "confused" ? -5 : 0,
       rootY: bounce - dip + 0.11 * flinch + 0.047 * giggle,
-    });
-    if (i === 3)
+    };
+    if (t >= 48.02 && t < 96.46 && !airborne) {
+      // Project the R15 sole onto the ground normal. The hip is 2.24
+      // units above ground and the knee joint is .95 below the hip.
+      const sole = (leg: "L" | "R") => {
+        const thigh =
+          ((poseAngles.torsoPitch - poseAngles[`${leg}.hipPitch`]) * pi) / 180;
+        const shin = thigh + (poseAngles[`${leg}.knee`] * pi) / 180;
+        return (
+          0.95 * Math.cos(thigh) +
+          1.18 * Math.cos(shin) +
+          0.12 * sin(shin) +
+          0.01 * Math.abs(Math.cos(shin)) +
+          0.475 * Math.abs(sin(shin)) +
+          0.09
+        );
+      };
+      const support = Math.max(sole("L"), sole("R")) - 2.24;
+      const lift =
+        stridePhase === undefined
+          ? 0
+          : 0.11 * Math.abs(Math.cos(ph)) * Math.max(0, speed - 0.76);
+      poseAngles.rootY = support + lift + 0.024;
+    }
+    a.setPose(poseAngles);
+    if (i === 3) {
+      // The cape flattens against the timetable as the hero hits it.
+      const free = Math.min(1, Math.max(0, (z + 0.66) / 1.6));
       cape.rotation.x =
-        0.31 + 0.13 * sin(t * 9) + 0.82 * airborne + 0.39 * brace;
+        (0.31 + 0.13 * sin(t * 9) + 0.82 * airborne + 0.39 * brace) *
+        (t >= 48.02 && t < 61.3 ? free : 1);
+    }
     if (y <= 0.27) {
       pose(shadow, x, 0.062, z);
       shadow.scale.set(0.88 * h, 0.008, 0.53 * h);
@@ -223,6 +258,11 @@ export function dragon(root: O, baby = false) {
   const tail = group(body, 0, 1.09, -0.64);
   for (let i = 0; i < 7; i++) {
     const r = 0.6 - i * 0.064;
+    if (i > 0) {
+      // Join the taper even when the tail is seen side-on during flight.
+      const point = (j: number) => v(0.39 * j, 0.044 * j * j, -0.52 * j);
+      rod(tail, c, point(i - 1), point(i), 1.43 * r);
+    }
     ball(tail, c, i * 0.39, 0.044 * i * i, -0.52 * i, r);
     shape(
       tail,
@@ -371,6 +411,7 @@ export function dragon(root: O, baby = false) {
     lean: number,
     stress: number,
   ) {
+    for (const { foot, j } of limbs) foot.position.set(0.83 * j, 0.65, 0.08);
     limbs[0].paw.rotation.x = 0;
     limbs[1].paw.rotation.x = 0;
     vest.scale.setScalar(1);
@@ -379,6 +420,7 @@ export function dragon(root: O, baby = false) {
     jaw.rotation.x = 0.09 + talk * (0.18 + 0.19 * sin(t * 19));
     tongue.visible = shut > 0.35;
     tongue.rotation.x = 0.61;
+    tail.rotation.x = 0;
     tail.rotation.y = 0.34 * sin(t * 2.9);
     const glance = (t > 110.4 && t < 112.62) || (t > 115.92 && t < 119.24);
     const nod = talk * 0.065 * sin(t * 8);
@@ -408,7 +450,7 @@ export function dragon(root: O, baby = false) {
       arm.rotation.set(-(j === 1 ? left : right), 0, j * 0.13, "ZXY");
     }
   }
-  return { g, head, body, limbs, animate, vest, whistle, crown };
+  return { g, head, body, limbs, animate, vest, whistle, crown, tail };
 }
 export function boulder(root: O) {
   const g = group(root),

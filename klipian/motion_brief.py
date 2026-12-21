@@ -177,7 +177,7 @@ LOOK_RULES = {
     "blocky": "**Look blocky (B146, only when the person asks for it):** a bright three.js world in 3D built in code, blocky R15 people in a cartoon toon finish with an ink "
               "outline, a low-poly set in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN.md` section 14, and its part g is how a "
               "`-create` video is built in it (the folder, the text, the sound, the render) and part h (B147) is its own pace, text and sound: a fast voice (about 2.9 words a "
-              "second), a new scene about every second, the hook and tags on toy bricks, the subtitles plain text (`BlockCaptions`), its own synthesised effects and music (`own` in `sfx.ts`), never the other "
+              "second), a visible action or reaction about every second, with linked beats in one take, the hook and tags on toy bricks, the subtitles plain text (`BlockCaptions`), its own synthesised effects and music (`own` in `sfx.ts`), never the other "
               "channels' hook boxes, one-word captions, pills or catalogue sounds: read it in full before you write the story and build to it.",
     "text": "**Look text (B28):** no objects: kinetic numbers and words in rounded cards like the caption (a counter that rolls, a number that grows, comparison bars, cards that stack or flip, a timeline). Outfit and DM Mono only (B17), palette tokens, the frame filled by type and boxes (empty at most 35 %), a camera move or a new card about every 3 to 4 s (B25). No set rules.",
 }
@@ -190,7 +190,7 @@ def read_text(look: str | None) -> str:
     if look == "ricks":
         return " Read `remotion/DESIGN.md` and `remotion/DESIGN-ricks.md` in full (the ricks look: its section 13 and the brief's ricks rules), the kit `remotion/src/ricks3/` and its worked examples `remotion/videos/penjual-berondong-yang-memangg/` (camera, acting, words, structure) and `remotion/videos/tukang-cor-yang-menyiram-lanta/` (the set: modelled props and materials made in code, B105, B112; learn HOW its hose gun, crowbar, tap and calendar are modelled, never reuse them, B42/B89); do not read `remotion/DESIGN-iso.md` or `remotion/docs/RULE-LOG.md`."
     if look == "blocky":
-        return " Read `remotion/DESIGN.md` in full, section 14 (the blocky look) most closely, the kit `remotion/src/blocky/`, its worked examples `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), the text kit `remotion/src/blocky/BlockText.tsx` and the sound kit `remotion/src/blocky/synth.ts` (B147); do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
+        return " Read `remotion/DESIGN.md` in full, section 14 (the blocky look) most closely, the camera guide `remotion/docs/BLOCKY-CAMERA.md`, the kit `remotion/src/blocky/`, its worked examples `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), the text kit `remotion/src/blocky/BlockText.tsx` and the sound kit `remotion/src/blocky/synth.ts` (B147); do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
     return " `remotion/DESIGN.md` is all there is to read for this look: do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
 
 
@@ -690,7 +690,7 @@ RICKS_POINTER = ("**The ricks rules (DESIGN-ricks.md):** the feed look of frame 
                  "read them before you write the story and build to every check.")
 BLOCKY_POINTER = ("**The blocky rules (DESIGN.md section 14):** the person, the set, the hyperbole, the beat sync, the sound and the camera are "
                   "section 14 a to f, part g says how a `-create` video is built in the look (the folder, the timing, the loop, the render) and part h (B147) its own "
-                  "pace, text (`BlockTitle`, `BlockCaptions`, `BlockTag`) and sound (`own` in `sfx.ts`, no catalogue): build to every line of it.")
+                  "pace, text (`BlockTitle`, `BlockCaptions`, `BlockTag`) and sound (`own` in `sfx.ts`, no catalogue): build to every line of it. Use `remotion/docs/BLOCKY-CAMERA.md` to plan the camera path and the reaction. Check that strides follow distance travelled and that people and props clear each other in motion.")
 BLOCKY_FICTION = ("**Blocky is fiction, no facts (B148):** the story is absurd and made up, carried by its own logic (each step follows from the one before and "
                   "grows bigger). Do no research and no web search, open no source, write `claims` as `[]`, and present no number or fact as true.")
 BLOCKY_DROP = ("Every claim has at least one source URL", "**A shape with a real form is drawn in that form (B27.16)", "**The sound is written by hand:**",

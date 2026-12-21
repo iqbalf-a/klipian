@@ -1,3 +1,11 @@
+import {
+  frontAxle,
+  wheelRadius,
+  signX,
+  doorCenter,
+  roofHeight,
+  timetableZ,
+} from "./station.ts";
 import { townAround } from "../../src/blocky/kit.ts";
 import {
   type O,
@@ -51,18 +59,18 @@ function tree(p: O, x: number, z: number) {
 export function vehicle(root: O, c: string, boarding = false) {
   const a = group(root),
     w = 5.28;
-  box(a, white, 0, 3.09, 0, w + 0.09, 0.24, 2.64);
+  box(a, white, 0, boarding ? 3.21 : 3.09, 0, w + 0.09, 0.24, 2.64);
   if (boarding) {
     // A recessed step and open aisle behind the sliding door.
     box(a, navy, 0, 1.65, -1.18, w, 2.7, 0.14);
     box(a, steel, 0, 0.41, 0, w + 0.18, 0.14, 2.54);
     for (const [x, width] of [
-      [-2.13, 1.02],
-      [1.49, 2.3],
+      [(doorCenter - 1 - 2.64) / 2, doorCenter - 1 + 2.64],
+      [(doorCenter + 1 + 2.64) / 2, 2.64 - doorCenter - 1],
     ]) {
       box(a, c, x, 1.18, 0, width, 1.46, 2.55);
       box(a, cream, x, 1.57, 0, width, 0.18, 2.59);
-      box(a, navy, x, 2.39, 0, width, 1.28, 2.39);
+      box(a, navy, x, 2.42, 0, width, 1.36, 2.39);
       box(a, sky, x, 2.43, 1.21, width - 0.12, 0.91, 0.12);
       box(a, glass, x, 2.83, 1.28, width - 0.1, 0.14, 0.06);
     }
@@ -86,9 +94,11 @@ export function vehicle(root: O, c: string, boarding = false) {
   }
   for (const j of sides) {
     box(a, sky, j * (w / 2 - 0.018), 2.41, 0, 0.09, 0.95, 2.17);
+    const axle = boarding ? (j < 0 ? frontAxle : 1.97) : j * (w / 2 - 0.88);
+    const radius = boarding ? wheelRadius : 0.54;
     for (const k of sides) {
-      disc(a, ink, j * (w / 2 - 0.88), 0.54, k * 1.17, 0.54, 0.35);
-      disc(a, white, j * (w / 2 - 0.88), 0.54, k * 1.37, 0.27, 0.07);
+      disc(a, ink, axle, radius, k * 1.17, radius, 0.35);
+      disc(a, white, axle, radius, k * 1.37, radius / 2, 0.07);
       box(a, cream, (j * w) / 2, 1.14, k * 0.81, 0.11, 0.31, 0.44);
     }
   }
@@ -99,7 +109,7 @@ export function vehicle(root: O, c: string, boarding = false) {
 export function stationBus(root: O) {
   const body = vehicle(root, mint, true);
   const door = group(body);
-  box(door, navy, 0, 1.72, 1.4, 2, 2.57, 0.12);
+  box(door, navy, 0, 1.78, 1.4, 2, 2.68, 0.12);
   box(door, sky, 0, 2.43, 1.5, 1.73, 0.85, 0.08);
   box(door, white, -0.81, 1.49, 1.52, 0.07, 0.46, 0.07);
   return { body, door };
@@ -198,7 +208,7 @@ export function town(root: O) {
         0.29,
         1.91,
       ).rotation.x = 0.34;
-    if (i % 2) tree(city, x + 3, -11.55);
+    if (i % 2) tree(city, x + 3, -13.25);
   }
   for (let i = 0; i < 7; i++) {
     const a = group(city, 11 * i - 33, 13 + (i % 3) * 3, -21);
@@ -207,7 +217,7 @@ export function town(root: O) {
         1.7 - 0.44 * Math.abs(k);
   }
   // Elevated tank beside the station. Its cross-bracing stays visible from the street.
-  const tank = group(city, 6.14, 0, -7.5);
+  const tank = group(city, 11.8, 0, -7.5);
   for (const j of sides) {
     box(tank, steel, j * 1.39, 5.65, 0, 0.26, 11.3, 0.27);
     for (let i = 0; i < 3; i++)
@@ -256,14 +266,30 @@ export function town(root: O) {
     box(station, tile, 0, 6.34, -7 + j * 1.47, 15.25, 0.29, 3.44).rotation.x =
       j * 0.36;
   box(station, wood, 0, 6.96, -7, 15.32, 0.19, 0.33);
+  // Flat maintenance deck above the ridge, with room for both feet.
+  box(station, tile, 1.75, roofHeight - 0.11, -6.39, 10.6, 0.22, 3.68);
   disc(station, navy, 0, 6.44, -4, 0.89, 0.22);
   disc(station, cream, 0, 6.44, -3.84, 0.76, 0.22);
   box(station, navy, 0, 6.71, -3.69, 0.08, 0.57, 0.12);
   box(station, navy, 0.21, 6.36, -3.69, 0.47, 0.09, 0.1).rotation.z = -0.37;
   for (const j of sides)
-    box(station, steel, -4.1 + j * 1.47, 1.75, -1.69, 0.14, 3.51, 0.26);
-  sign(station, "JADWAL", -4.1, 4.19, -1.69, 3.69, 0.81, blue);
-  sign(station, "15.00    EKSPRES", -4.1, 3.31, -1.69, 3.66, 0.86, navy, cream);
+    box(station, steel, signX + j * 1.47, 1.75, timetableZ, 0.14, 3.51, 0.26);
+  sign(station, "JADWAL", signX, 4.19, timetableZ, 3.69, 0.81, blue);
+  sign(
+    station,
+    "15.00    EKSPRES",
+    signX,
+    3.31,
+    timetableZ,
+    3.66,
+    0.86,
+    navy,
+    cream,
+  );
+  // The maintenance rail is part of the roof, independent of the claw.
+  box(station, steel, 7.02, 8.17, -4.85, 0.19, 2.27, 0.19);
+  box(station, steel, 7.02, 9.29, -4.11, 0.2, 0.18, 1.69);
+  box(station, navy, 5.73, 9.29, -3.36, 2.76, 0.18, 0.26);
   for (const [p, title, c] of [
     [home, "BLOK 7", mint],
     [depot, "DEPOT AIR", blue],
@@ -347,20 +373,27 @@ export function town(root: O) {
     });
     vans.forEach((a, i) => {
       a.scale.setScalar(0.81);
-      a.position.set(((t * 5 + 17 * i) % 51) - 25, 0, -10.31);
+      a.position.set(((t * 5 + 17 * i) % 51) - 25, 0, -11.03);
     });
     people.forEach(({ a, limbs }, i) => {
-      const j = i % 2 ? 1 : -1,
-        run = cl((t - 48) / 2) * (1 - cl((t - 54) / 2));
+      // Stay on the side pavements. Neither path crosses a wall, trees,
+      // the vehicle lane or the boarding area. Turn around outside the set.
+      const side = i % 2 ? 1 : -1,
+        lane = (i >> 1) % 2;
+      const travelled =
+        t * (1.17 + 0.16 * lane) + Math.floor(i / 4) * 12 + side * 2;
+      const along = ((travelled % 24) + 24) % 24;
+      const dir = side * (lane ? -1 : 1);
       a.position.set(
-        j * (((t * 1.35 + run * (t - 48) * 2 + i * 5) % 40) - 20),
+        side * (11.6 + (lane ? 24 - along : along)),
         0,
-        -5.1 - (i % 2),
+        -4.65 - lane * 1.41,
       );
       a.visible = !room.visible;
-      a.rotation.y = j * 1.09;
+      a.rotation.y = (dir * Math.PI) / 2;
       for (const k of limbs)
-        k.leg.rotation.x = -(k.arm.rotation.x = 0.54 * sin(t * 7 + i) * k.j);
+        k.leg.rotation.x = -(k.arm.rotation.x =
+          0.48 * sin(travelled * 4.3 + i) * k.j);
     });
   };
 }

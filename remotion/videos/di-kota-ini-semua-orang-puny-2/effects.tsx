@@ -76,10 +76,10 @@ export function Effects({ t }: { t: number }) {
         len={1.33}
         r={0.33}
       />
-      <Burst t={t} at={b.hit} size={0.72} p={[-1.37, 1.36, -0.51]} />
+      <Burst t={t} at={b.hit} size={0.72} p={[-1.46, 1.36, -0.51]} />
       <Rays p={[1.11, 3.08, -2.46]} t={t} from={80.12} to={81.08} len={4.31} />
       <Twinkle p={[1.14, 3.55, -1.27]} t={t} at={84.48} size={0.51} />
-      <Shockwave p={[0.48, 0.06, -0.15]} t={t} at={87.16} r={1.49} shards={5} />
+      <Shockwave p={[0.48, 0.06, 0.15]} t={t} at={87.16} r={1.49} shards={5} />
       <Trail
         path={sprint}
         t={t}

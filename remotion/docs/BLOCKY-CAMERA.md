@@ -1,4 +1,6 @@
-# Kamera aksi dan drama untuk Blok Town
+# Kamera aksi dan drama untuk Blocky
+
+Panduan ini berlaku untuk pembuatan dan revisi semua video bergaya **Blocky**, apa pun profilnya. Ikuti tempo cerita profil yang dipilih. Catat dalam treatment apa yang memicu gerakan, jalur tokoh dan benda, lintasan kamera, serta reaksi yang perlu terbaca. Bagian 09 memperlihatkan satu studi kasus. Pilih teknik sesuai kebutuhan tiap cerita.
 
 Bagaimana membuat mata penonton berpindah dari satu objek ke objek lain tanpa memotong gambar? **Perlihatkan alasan untuk menoleh, sisakan satu petunjuk ruang yang sama, lalu beri waktu untuk membaca akibatnya.** Di stasiun, sayap naga mulai bergerak. Kamera mundur sampai pahlawan masuk gambar. Pahlawan terlempar, kamera menyusul, lalu papan jadwal menghentikan keduanya. Sesaat sesudah benturan, biarkan tubuh yang melorot menjadi satu-satunya gerakan penting.
 
@@ -180,6 +182,14 @@ Teknik 89–96 membantu merancang ruang dan tempo. Teknik 97–104 melibatkan pe
 - **Pengungkapan dramatis.** Tokoh tampak sendirian. Ia mendengar suara, menoleh, lalu bergerak menutupi pandangan sesaat. Kamera melengkung sedikit hingga tampak seseorang menunggu. Biarkan keduanya diam sesaat. Coba 14 → 78 → 46 → 11 → 96.
 - **Ancaman berbalik lucu.** Mulai rendah di depan sosok besar. Mundur sampai lawan kecil terlihat. Tunggu yang besar mundur dulu. Biarkan kamera tetap di tempat sementara lawan kecil bingung. Coba 18 → 42 → 55 → 96.
 
+### Uji gerak dan kontak sebelum menyetujui kamera
+
+- **Langkah dan jarak.** Tandai posisi pertama dan terakhir setiap pejalan kaki, termasuk figuran. Saat tokoh terkejut, biarkan kaki menapak sampai badannya mulai berpindah. Hubungkan siklus langkah dengan jarak tempuh. Ketika laju nol, hentikan langkah dan teruskan akting lewat mata atau tangan. Periksa lagi ketika kamera kembali melebar.
+- **Gerak relatif.** Rekam ulang sebentar dari kamera diam dengan patokan di lantai. Bandingkan langkah terhadap patokan itu. Dalam gambar bergerak, gunakan perubahan posisi tiang, ubin, atau kendaraan sebagai petunjuk laju.
+- **Jalur yang dilewati.** Periksa dari samping atau atas. Ukur ruang untuk seluruh tubuh dan benda bawaan pada posisi paling lebar. Lihat satu frame sebelum, saat, dan setelah jarak terdekat. Tumpang tindih di gambar dapat menunjukkan kedalaman. Permukaan padat yang ditembus memerlukan perbaikan lintasan atau bentuk objek.
+- **Kontak yang disengaja.** Kunci pegangan pada penyangganya. Saat terjun, lewati tepi bangunan sebelum turun dan jaga bagian tubuh yang terlambat menyusul. Periksa kain, aksesori dan efek perubahan ukuran ketika gerak mencapai puncak.
+- **Kendaraan.** Pisahkan jalur roda, pintu dan langkah penumpang. Berhentikan kendaraan, buka pintu, perlihatkan kaki berpindah dari pijakan ke jalan, lalu tutup pintu dan berangkat setelah semua anggota badan bebas.
+
 ## 09 · Studi penerapan pada Level Nol
 
 Episode *Di Kota Ini, Semua Orang Punya Level di Atas Kepalanya* memakai 16 pengambilan kamera dengan 170 titik pengaturan. Satu titik mengatur posisi sasaran tiga dimensi, jarak, sudut mendatar dan elevasi. Kurva Hermite kubik menyambung kecepatan tiap parameter. Kamera melambat ketika suatu parameter berbalik. Lensa tetap pada 46° vertikal. Perubahan ukuran berasal dari gerak di ruang 3D. Tidak ada rack focus optik, dolly zoom atau orbit penuh dalam versi ini.
@@ -205,12 +215,12 @@ Episode *Di Kota Ini, Semua Orang Punya Level di Atas Kepalanya* memakai 16 peng
 
 ### Bedah satu pengambilan di stasiun
 
-- **48,02–53,78.** Warga membuka jalur pandang. Kamera menengadah dari pahlawan ke naga yang turun. Tangki air dan jam membantu mengukur ketinggian.
+- **48,02–53,78.** Dua warga menoleh, mulai berlari pada waktu berbeda dan meninggalkan jalur pandang. Kamera menengadah dari pahlawan ke naga yang turun. Tangki air dan jam membantu mengukur ketinggian.
 - **53,78–57,12.** Tarik mundur saat sayap terbuka, tampilkan ancaman dan sasaran pada 54,31, lalu ikuti lintasan pahlawan sampai papan jadwal. Tahan setelah kontak.
 - **57,12–60,10.** Turun dari papan ke pintu angkot yang datang. Pintu bergeser dan anak keluar. Lirikan ke atas memberikan alasan untuk meninggalkan kendaraan.
 - **60,10–69,32.** Pindahkan perhatian ke mata naga, lihat reaksi anak, mundur untuk melihat luas atap, lalu kembali ke anak. Jarak lebar memperlihatkan akibat bila raja jatuh.
-- **69,32–80,12.** Amati cakar yang menahan tubuh, lalu mundur. Tempatkan hitungan dalam ruang di antara keduanya. Pada 79,48–80,12 lintasan kamera diam agar pergantian keadaan terbaca.
-- **80,12–87,21.** Naik ke rompi, dekati peluit di taring, lalu mundur sebelum naga turun. Kecepatan vertikal mengikuti pendaratan.
+- **69,32–80,12.** Amati kuku yang menahan tubuh pada pagar tetap di atap, lalu mundur. Tempatkan hitungan dalam ruang di antara keduanya. Pada 79,48–80,12 lintasan kamera diam agar pergantian keadaan terbaca.
+- **80,12–87,21.** Naik ke rompi, dekati peluit di taring, lalu mundur sebelum naga turun. Rompi menyisakan ruang untuk wajah. Naga melampaui tepi atap sebelum turun dan menarik ekornya agar bebas dari pagar.
 - **87,21–96,46.** Dekati anak dan pemandu ketika hubungan berubah, lalu buka ruang untuk keterangan berikutnya.
 
 ### Pemeriksaan yang bisa diulang
@@ -246,7 +256,7 @@ Daftar berikut adalah rekomendasi untuk dibedah saat menonton secara legal. Film
 
 ## 11 · Sumber, metode dan batas riset
 
-Saya membaca dokumentasi teknis, README dan contoh implementasi terbuka melalui GitHub. Beberapa situs sinematografi dan artikel industri menolak akses langsung (HTTP 403). Sumber di bawah mendukung istilah dan metode. Pilihan emosi, tempo latihan, pengelompokan 104 teknik dan penerapan per adegan adalah sintesis untuk Blok Town. Dataset mengelompokkan ciri gambar dan gerakan. Data itu tidak membuktikan bahwa sudut tertentu meningkatkan jumlah penonton.
+Saya membaca dokumentasi teknis, README dan contoh implementasi terbuka melalui GitHub. Beberapa situs sinematografi dan artikel industri menolak akses langsung (HTTP 403). Sumber di bawah mendukung istilah dan metode. Pilihan emosi, tempo latihan, pengelompokan 104 teknik dan penerapan per adegan adalah sintesis untuk style Blocky. Dataset mengelompokkan ciri gambar dan gerakan. Data itu tidak membuktikan bahwa sudut tertentu meningkatkan jumlah penonton.
 
 ### Klasifikasi dan evaluasi
 
