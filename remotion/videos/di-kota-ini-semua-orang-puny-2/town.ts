@@ -48,23 +48,40 @@ function tree(p: O, x: number, z: number) {
     ball(a, i % 2 ? yellow : red, 0.46 * i, 1.31, 0.49, 0.17);
   }
 }
-export function vehicle(root: O, c: string) {
+export function vehicle(root: O, c: string, boarding = false) {
   const a = group(root),
     w = 5.28;
-  box(a, steel, 0, 0.61, 0, w + 0.18, 0.54, 2.54);
-  box(a, c, 0, 1.37, 0, w, 1.32, 2.55);
-  box(a, navy, 0, 2.39, 0, w - 0.11, 1.28, 2.39);
   box(a, white, 0, 3.09, 0, w + 0.09, 0.24, 2.64);
-  box(a, cream, 0, 1.57, 0, w + 0.07, 0.18, 2.59);
-  const n = 4;
-  for (let i = 0; i < n; i++) {
-    const x = (i - (n - 1) / 2) * 1.28;
-    box(a, sky, x, 2.43, 1.21, 1.12, 0.91, 0.12);
-    box(a, glass, x, 2.83, 1.28, 1.14, 0.14, 0.06);
-    if (i === 1) {
-      box(a, navy, x, 1.77, 1.31, 1.13, 2.31, 0.11);
-      box(a, sky, x, 2.43, 1.4, 0.86, 0.82, 0.07);
-      box(a, white, x - 0.32, 1.63, 1.38, 0.07, 0.42, 0.07);
+  if (boarding) {
+    // A recessed step and open aisle behind the sliding door.
+    box(a, navy, 0, 1.65, -1.18, w, 2.7, 0.14);
+    box(a, steel, 0, 0.41, 0, w + 0.18, 0.14, 2.54);
+    for (const [x, width] of [
+      [-2.13, 1.02],
+      [1.49, 2.3],
+    ]) {
+      box(a, c, x, 1.18, 0, width, 1.46, 2.55);
+      box(a, cream, x, 1.57, 0, width, 0.18, 2.59);
+      box(a, navy, x, 2.39, 0, width, 1.28, 2.39);
+      box(a, sky, x, 2.43, 1.21, width - 0.12, 0.91, 0.12);
+      box(a, glass, x, 2.83, 1.28, width - 0.1, 0.14, 0.06);
+    }
+  } else {
+    box(a, steel, 0, 0.61, 0, w + 0.18, 0.54, 2.54);
+    box(a, c, 0, 1.37, 0, w, 1.32, 2.55);
+    box(a, navy, 0, 2.39, 0, w - 0.11, 1.28, 2.39);
+
+    box(a, cream, 0, 1.57, 0, w + 0.07, 0.18, 2.59);
+    const n = 4;
+    for (let i = 0; i < n; i++) {
+      const x = (i - (n - 1) / 2) * 1.28;
+      box(a, sky, x, 2.43, 1.21, 1.12, 0.91, 0.12);
+      box(a, glass, x, 2.83, 1.28, 1.14, 0.14, 0.06);
+      if (i === 1) {
+        box(a, navy, x, 1.77, 1.31, 1.13, 2.31, 0.11);
+        box(a, sky, x, 2.43, 1.4, 0.86, 0.82, 0.07);
+        box(a, white, x - 0.32, 1.63, 1.38, 0.07, 0.42, 0.07);
+      }
     }
   }
   for (const j of sides) {
@@ -78,6 +95,14 @@ export function vehicle(root: O, c: string) {
   if (c === mint) sign(a, "03", 1.85, 1.21, 1.32, 0.83, 0.59, navy, yellow);
   batch(a);
   return a;
+}
+export function stationBus(root: O) {
+  const body = vehicle(root, mint, true);
+  const door = group(body);
+  box(door, navy, 0, 1.72, 1.4, 2, 2.57, 0.12);
+  box(door, sky, 0, 2.43, 1.5, 1.73, 0.85, 0.08);
+  box(door, white, -0.81, 1.49, 1.52, 0.07, 0.46, 0.07);
+  return { body, door };
 }
 export function town(root: O) {
   const room = group(root);
@@ -303,11 +328,8 @@ export function town(root: O) {
     room.visible = (t >= 38.46 && t < 48.02) || (t >= 119.24 && t < 121.66);
     home.visible = t < 1.16 || t >= 140.08;
     depot.visible = t >= 17.12 && t < 20.88;
-    arena.visible = (t >= 20.88 && t < 29.08) || (t >= 121.66 && t < 137.86);
-    station.visible =
-      (t >= 1.16 && t < 17.12) ||
-      (t >= 48.02 && t < 119.24) ||
-      (t >= 137.86 && t < 140.08);
+    arena.visible = (t >= 20.88 && t < 29.08) || (t >= 121.66 && t < 140.08);
+    station.visible = (t >= 1.16 && t < 17.12) || (t >= 48.02 && t < 119.24);
     street.visible = (t >= 9.76 && t < 17.12) || (t >= 29.08 && t < 38.46);
     birds.forEach(({ flock, wings }, i) => {
       const q = cl((t - 49.26 - i * 0.04) / 2.1),
