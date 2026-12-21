@@ -1,0 +1,166 @@
+{
+  "bible": 1,
+  "question": "Kenapa es batu lebih cepat mencair di atas logam daripada kayu?",
+  "titles": [
+    "Loyangnya Terasa Dingin, Kok Esnya Malah Cepat Cair?",
+    "Es Batu di Loyang atau Talenan, Mana yang Cair Duluan?",
+    "Adit Yakin Menang, Kok Malah Kebagian Cuci Piring?"
+  ],
+  "look": "2d",
+  "duration": 42,
+  "captions": true,
+  "thumb": "Loyang dingin, es *cepat cair*?",
+  "needs": [],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Pak Damar melarang Adit menaruh es di loyang.",
+      "text": "Jangan taruh es di loyang!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jangan taruh es di loyang!",
+            "fs": 70
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bantah",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Adit protes, “Lho, loyang aluminium ini dingin, Pak!”",
+      "text": "Dingin, kan?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI DAPUR",
+      "headline": "Dingin, kan?"
+    },
+    {
+      "id": "taruhan",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Pak Damar malah memilih talenan kayu. “Yang esnya habis duluan, cuci piring!”",
+      "text": "Taruhannya cuci piring",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "TANTANGAN",
+      "headline": "Taruhannya cuci piring"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Keduanya sudah semalaman di meja. Adit mengambil dua es batu seukuran.",
+      "text": "Sama besar",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "ES BATU",
+      "headline": "Sama besar"
+    },
+    {
+      "id": "yakin",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Masing-masing dapat satu. Adit langsung menyodorkan spons ke bapaknya.",
+      "text": "Sudah yakin menang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "ADIT",
+      "headline": "Sudah yakin menang"
+    },
+    {
+      "id": "balik",
+      "kind": "result",
+      "dur": 4,
+      "narration": "Eh, es di loyangnya malah habis duluan!",
+      "text": "Loyang kalah duluan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "HASILNYA",
+      "headline": "Loyang kalah duluan"
+    },
+    {
+      "id": "jawab",
+      "kind": "result",
+      "dur": 8,
+      "narration": "Aluminium lebih cepat menghantarkan panas daripada kayu. Tangan Adit cepat kehilangan panas, esnya cepat mendapat panas.",
+      "text": "Panas lebih cepat mengalir",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "ALUMINIUM",
+      "headline": "Panas lebih cepat mengalir"
+    },
+    {
+      "id": "akhir",
+      "kind": "tips",
+      "dur": 4,
+      "narration": "Pak Damar mengembalikan spons. “Loyangnya juga, ya!”",
+      "text": "Sponsnya kembali",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "GILIRAN ADIT",
+      "headline": "Sponsnya kembali"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada suhu ruang yang sama, aluminium menghantarkan panas lebih cepat daripada kayu, baik dari tangan hangat ke aluminium maupun dari aluminium ke es.",
+      "beats": [
+        "balik",
+        "jawab"
+      ],
+      "sources": [
+        "https://www.acs.org/middleschoolchemistry/lessonplans/chapter2/lesson1.html",
+        "https://www.physicsclassroom.com/class/thermalP/Lesson-1/Methods-of-Heat-Transfer"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Adit memilih loyang aluminium. Pak Damar memilih talenan kayu. Siapa pun yang esnya mencair duluan harus mencuci piring.\n\nDongeng Adit dan Pak Damar tentang perpindahan panas di dapur.\n\nKalau kamu ikut taruhan ini, pilih loyang atau talenan?",
+    "hashtags": [
+      "#EsBatu",
+      "#PerpindahanPanas",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  }
+}
