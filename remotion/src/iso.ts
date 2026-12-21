@@ -2,7 +2,7 @@
    part is on the screen. World axes: x runs to the screen's lower right, y to its lower left (towards the viewer's left), z up. One world unit is `u`
    pixels. Three tones per object (the tone rule): a face that looks up is the LIGHT tone, a face that looks to the lower left (+y) the MID tone, a face
    that looks to the lower right (+x) the DARK tone; light from the top-left. A face is visible when it looks towards the viewer, i.e. along (1, 1, 1).
-   A 2D camera (focus + zoom) moves layered groups with parallax: far layers move and grow less. See DESIGN.md, "2.5D isometrik". */
+   A 2D camera (focus + zoom) moves layered groups with parallax: far layers move and grow less. See DESIGN-iso.md, "2.5D isometrik". */
 
 export type P3 = readonly [number, number, number];
 export type P2 = readonly [number, number];

@@ -1,4 +1,4 @@
-/* Channel art for Blok Town (the blocky look, DESIGN.md section 14): avatar 800x800 and banner 2048x1152, stills for YouTube Studio.
+/* Channel art for Blok Town (the blocky look, DESIGN-blocky.md section 14): avatar 800x800 and banner 2048x1152, stills for YouTube Studio.
    "Blok" is the Indonesian play on "block" (ian 2026-12-11). The same kit as the videos: R15 cast at people scale, the low-poly "segar" set. */
 import React, { useLayoutEffect, useMemo } from "react";
 import { ThreeCanvas } from "@remotion/three";

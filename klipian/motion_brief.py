@@ -6,7 +6,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from . import hashtags as hashtags_mod
-from . import outgoing, profiles
+from . import outgoing, paths, profiles
+import os
 import json
 
 
@@ -175,7 +176,7 @@ LOOK_RULES = {
     "ricks": "**Look ricks (B46, only when the person asks for it; the ricks3 kit is the ricks look):** a bright, lit three.js set built in code with flat 2D people "
              "(the kit `remotion/src/ricks3/`). The whole look is `remotion/DESIGN-ricks.md`: section 13 and \"The ricks rules of the brief\" (its first paragraph is this look's rule in full).",
     "blocky": "**Look blocky (B146, only when the person asks for it):** a bright three.js world in 3D built in code, blocky R15 people in a cartoon toon finish with an ink "
-              "outline, a low-poly set in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN.md` section 14, and its part g is how a "
+              "outline, a low-poly set in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN-blocky.md` section 14, and its part g is how a "
               "`-create` video is built in it (the folder, the text, the sound, the render) and part h (B147) is its own pace, text and sound: a fast voice (about 2.9 words a "
               "second), a visible action or reaction about every second, with linked beats in one take, the hook and tags on toy bricks, the subtitles plain text (`BlockCaptions`), its own synthesised effects and music (`own` in `sfx.ts`), never the other "
               "channels' hook boxes, one-word captions, pills or catalogue sounds: read it in full before you write the story and build to it.",
@@ -183,15 +184,42 @@ LOOK_RULES = {
 }
 
 
+GUIDES = Path(__file__).resolve().parents[1] / "remotion"
+
+
+def guide_files(look: str | None, profile: str | None = None) -> tuple[str, ...]:
+    """Resolve the two independent selections. A generic skill never inherits the builder's profile."""
+    look = {"2.5d": "iso", "teks": "text"}.get(look, look)
+    if look not in LOOKS:
+        look = "2d"
+    files = ("DESIGN.md", f"DESIGN-{look}.md")
+    if paths.valid_profile_id(profile) and (GUIDES / "profiles" / f"{profile}.md").is_file():
+        files += (f"profiles/{profile}.md",)
+    return files
+
+
+def _selected_profile(p: dict) -> str | None:
+    if p.get("portable_skill"):
+        return None
+    profile = p.get("profile") or p.get("profile_id") or paths._profile.get() or os.environ.get("KLIPIAN_PROFILE")
+    return profile if paths.valid_profile_id(profile) else None
+
+
+def _reading(p: dict, look: str | None, opts: dict) -> str:
+    files = guide_files(look, _selected_profile(p))
+    prefix = "" if opts.get("maker") == "zip" else "remotion/"
+    names = " and ".join(f"`{prefix}{f}`" for f in files)
+    return f"Before the story, voice timing, build or revision, read {names} in full. Use only the selected look and profile."
+
+
 def read_text(look: str | None) -> str:
-    """What the step 4 reading line adds per look: the iso-only sections and the rule log are in their own files, so a 2d or text video never reads them."""
-    if look == "iso":
-        return " Also read `remotion/DESIGN-iso.md` (the 2.5D iso look: kit, depth order, nature kit, 3D objects, cables) and the kit `remotion/src/components/Iso*.tsx`. Do not read `remotion/DESIGN-ricks.md` (look ricks only) or `remotion/docs/RULE-LOG.md` (history, not needed)."
-    if look == "ricks":
-        return " Read `remotion/DESIGN.md` and `remotion/DESIGN-ricks.md` in full (the ricks look: its section 13 and the brief's ricks rules), the kit `remotion/src/ricks3/` and its worked examples `remotion/videos/penjual-berondong-yang-memangg/` (camera, acting, words, structure) and `remotion/videos/tukang-cor-yang-menyiram-lanta/` (the set: modelled props and materials made in code, B105, B112; learn HOW its hose gun, crowbar, tap and calendar are modelled, never reuse them, B42/B89); do not read `remotion/DESIGN-iso.md` or `remotion/docs/RULE-LOG.md`."
-    if look == "blocky":
-        return " Read `remotion/DESIGN.md` in full, section 14 (the blocky look) most closely, the camera guide `remotion/docs/BLOCKY-CAMERA.md`, the kit `remotion/src/blocky/`, its worked examples `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), the text kit `remotion/src/blocky/BlockText.tsx` and the sound kit `remotion/src/blocky/synth.ts` (B147); do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
-    return " `remotion/DESIGN.md` is all there is to read for this look: do not read `remotion/DESIGN-iso.md`, `remotion/DESIGN-ricks.md` or `remotion/docs/RULE-LOG.md`."
+    """Implementation references after the guide selection at the beginning of the brief."""
+    extras = {
+        "iso": "the kit `remotion/src/components/Iso*.tsx`",
+        "ricks": "the kit `remotion/src/ricks3/` and its worked examples `remotion/videos/penjual-berondong-yang-memangg/` (camera, acting, words, structure) and `remotion/videos/tukang-cor-yang-menyiram-lanta/` (the set: modelled props and materials made in code, B105, B112; learn HOW its hose gun, crowbar, tap and calendar are modelled, never reuse them, B42/B89)",
+        "blocky": "the camera guide `remotion/docs/BLOCKY-CAMERA.md`, the kit `remotion/src/blocky/`, its worked examples `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), the text kit `remotion/src/blocky/BlockText.tsx` and the sound kit `remotion/src/blocky/synth.ts` (B147)",
+    }
+    return f" Inspect {extras[look]}." if look in extras else ""
 
 
 def look_text(look: str | None) -> str:
@@ -454,7 +482,7 @@ Run: `cd remotion` then `npm run new-video {slug} stories/{slug}.json`
 Expected: a line `made videos/{slug} and tests/{slug}.test.ts`, then the folder `remotion/videos/{slug}/` holds `index.tsx`, `plan.ts`, `sfx.ts`, `meta.json` and `story.json`.
 
 {STEP_MARK}4: draw the beats
-Do: read `remotion/DESIGN.md` (section 0b and every rule B1 up to the last one) and `remotion/src/dictionary.ts` first.{READ_MARK} Read the "Animation recipe" section of `remotion/DESIGN.md` (what moves, when, how, per beat). The two finished videos to copy the structure from (copy their structure and style, not their set) are `remotion/videos/kenapa-colokan-panas` and `remotion/videos/cara-kerja-hujan-buatan`. Edit `remotion/videos/{slug}/index.tsx`, `plan.ts` and `sfx.ts` (sfx.ts by hand, with the density of the hard rule on sound): one hero object in its own new set (Own set per video, B27.15), at most three new loose supporting pieces, the story's `theme`, `stage` and `music`. Rule B25 of DESIGN.md: something moves about every second (`IsoLife.tsx` and `alive.ts` move a little all the time), something new comes about every 3 to 4 seconds, and each explain beat is a camera move inside the set (a push, or a pan to another place in it), as the Animation recipe says, not one framing for the whole video; the lens only when the narration goes inside (B27.6), at most one.
+Do: follow the selected guides above and read `remotion/src/dictionary.ts` first.{READ_MARK} Read the "Animation recipe" section of `remotion/DESIGN.md` (what moves, when, how, per beat). The two finished videos to copy the structure from (copy their structure and style, not their set) are `remotion/videos/kenapa-colokan-panas` and `remotion/videos/cara-kerja-hujan-buatan`. Edit `remotion/videos/{slug}/index.tsx`, `plan.ts` and `sfx.ts` (sfx.ts by hand, with the density of the hard rule on sound): one hero object in its own new set (Own set per video, B27.15), at most three new loose supporting pieces, the story's `theme`, `stage` and `music`. Rule B25 of DESIGN.md: something moves about every second (`IsoLife.tsx` and `alive.ts` move a little all the time), something new comes about every 3 to 4 seconds, and each explain beat is a camera move inside the set (a push, or a pan to another place in it), as the Animation recipe says, not one framing for the whole video; the lens only when the narration goes inside (B27.6), at most one.
 Keep `sfx.ts` and `plan.ts` importing only plain `.ts` modules (`../../src/sfx.ts`, `../../src/schema.ts`, `../../src/layout.ts`...), never `../../src/design/index.ts`: render.mjs loads them in plain Node (rule B26). Only `index.tsx` may import the design index, and in `index.tsx` import components ONLY from `../../src/design/index.ts`: never from a file path such as `../../src/components/IsoNature.ts` (a wrong extension passes `npm run check`, the render fails).
 **Before you say an object is missing (`needs`):** search the library for the same single piece (never a whole scene or set): `remotion/src/dictionary.ts`, `remotion/out/assets-sheet*.png` (`npm run assets-sheet`), `node remotion/catalog-export.mjs`, `remotion/src/components/Iso*.tsx`. List in `needs` only what you searched for and did not find.
 Expected: both files exist and are edited (step 5 checks that they compile).
@@ -688,7 +716,7 @@ RICKS_LOOK, RICKS_FEED, RICKS_CHECKS, RICKS_CAST, RICKS_MOVE, RICKS_WALKS, RICKS
 RICKS_POINTER = ("**The ricks rules (DESIGN-ricks.md):** the feed look of frame 0, the checks klipian refuses the zip on (no sting unless asked, the camera, "
                  "the walks), the cast, the acting and the set and text are the last section of `remotion/DESIGN-ricks.md`, \"The ricks rules of the brief\": "
                  "read them before you write the story and build to every check.")
-BLOCKY_POINTER = ("**The blocky rules (DESIGN.md section 14):** the person, the set, the hyperbole, the beat sync, the sound and the camera are "
+BLOCKY_POINTER = ("**The blocky rules (DESIGN-blocky.md section 14):** the person, the set, the hyperbole, the beat sync, the sound and the camera are "
                   "section 14 a to f, part g says how a `-create` video is built in the look (the folder, the timing, the loop, the render) and part h (B147) its own "
                   "pace, text (`BlockTitle`, `BlockCaptions`, `BlockTag`) and sound (`own` in `sfx.ts`, no catalogue): build to every line of it. Use `remotion/docs/BLOCKY-CAMERA.md` to plan the camera path and the reaction. Check that strides follow distance travelled and that people and props clear each other in motion.")
 BLOCKY_FICTION = ("**Blocky is fiction, no facts (B148):** the story is absurd and made up, carried by its own logic (each step follows from the one before and "
@@ -745,8 +773,8 @@ def build_brief(p: dict) -> str:
                 if old not in text:
                     raise _m.MotionError("brief", f"the agent brief lost a part it trims: {old[:40]}")
                 text = text.replace(old, new)
-        return _with_sting(_fiction(text, look), opts)
-    return _with_sting(_fiction(_template_brief(p, cat, d, opts, kind, notes, rules), look), opts)
+        return _reading(p, look, opts) + "\n\n" + _with_sting(_fiction(text, look), opts)
+    return _reading(p, look, opts) + "\n\n" + _with_sting(_fiction(_template_brief(p, cat, d, opts, kind, notes, rules), look), opts)
 
 
 def _custom_brief(p, cat, d, opts, kind, notes, look, rules, slug, mistakes) -> str:
@@ -826,7 +854,8 @@ If something is unclear, choose the safest option, write the choice in `needs` o
 
 def build_revise_brief(p: dict, beat_ids: list[str], note: str = "") -> str:
     """For rejected claims: only the beats that use them go back to the AI, with what was rejected and why."""
-    return _with_sting(_revise_brief(p, beat_ids, note), _m.options_of(p))
+    opts = _m.options_of(p)
+    return _reading(p, p.get("look") or opts["look"], opts) + "\n\n" + _with_sting(_revise_brief(p, beat_ids, note), opts)
 
 
 def _revise_brief(p: dict, beat_ids: list[str], note: str = "") -> str:
@@ -924,6 +953,8 @@ def short_command(p: dict) -> str:
     if look in LOOK_TOKEN and look != "2d":                             # 2d is what no token means (B138)
         parts.append(LOOK_TOKEN[look])
     parts.append(str(p["duration"]))
+    if profile := _selected_profile(p):
+        parts.append(f"profile={profile}")
     if not opts["loop"]:
         parts.append("noloop")
     if opts.get("story") in ("dongeng", "kisah"):

@@ -1,6 +1,6 @@
 # klipian intip: the profile's own rules
 
-These bind only videos for the `klipian-intip` profile (look 2d; some of its older videos are iso). They are not repo-wide rules: `remotion/DESIGN.md` still applies in full, and nothing here applies to Sebatang Cerita or any other profile. Where a rule here narrows a DESIGN.md rule, it says which.
+These bind only videos for the `klipian-intip` profile (look 2d; some of its older videos are iso). They are not repo-wide rules: read `remotion/DESIGN.md` and the selected style guide (`remotion/DESIGN-2d.md` for 2d) in full, and nothing here applies to Sebatang Cerita or any other profile. Where a rule here narrows a DESIGN.md rule, it says which.
 
 ## Look (ian 2026-12-05; 2d only since 2026-12-06)
 

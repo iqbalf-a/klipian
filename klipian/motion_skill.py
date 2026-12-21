@@ -5,7 +5,7 @@ COMPLETE pack of every look (all the code, the full DESIGN.md, the checker, the 
 CSV, PY, TXT and MD, so its zip is SKILL.md, one `knowledge-<look>.md` per look (brief + small pack inline) and the kit as .py.
 All four skills (these three and the repo's .claude/skills/create/SKILL.md) take what `-create` MEANS from klipian/create_contract.py: one source, checked by
 tests/test_skill_sync.py. The briefs carry a snapshot of the recently used sounds, sets and faces: download the skill again now and then.
-Every zip carries remotion/DESIGN.md whole, read from the repo when it is built, so the rules are the repo's (Gemini too, beside its DESIGN-lite summary).
+Every zip carries the complete shared and per-look guides plus the editorial profiles. Gemini also gets the DESIGN-lite summary.
 --instant (Claude, ChatGPT; ian 2026-12-08): the same skill that ends in the MP4 itself, outside the repo and without klipian: it adds
 `references/engine/`, the Remotion project needed to render (src, render.mjs, the sound generators, fonts), and scripts/instant.mjs renders with the voice.
 Gemini has no instant zip: it cannot run Node or Chrome, so it cannot render."""
@@ -15,7 +15,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from . import create_contract, motion_brief, motion_pack, outgoing, paths
+from . import create_contract, motion_brief, motion_brief_cli, motion_pack, outgoing, paths
 
 ROOT = "klipian-create"
 INSTANT_ROOT = "klipian-create-instant"
@@ -50,13 +50,11 @@ def _common() -> str:
             + "\n\n## Design rules\n\n" + create_contract.block("rules") + "\n")
 
 
-RICKS_STEPS = "\n".join(f"{i}. Ricks only: {t}" for i, t in enumerate(motion_brief.RICKS_TEXTS, 1))
-
 ZIP_PLACE = """
 ## Where things are (this skill)
 
 1. Read `references/<look>/brief.md` and follow it exactly. It is the klipian brief: where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the length is the seconds above, the notes are the text after the topic.
-2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the code the look imports under `src/`, the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`. Read ONLY the look chosen. When the example has an MP4 beside its folder (`examples/<look>/<slug>.mp4`, in the ChatGPT zips), that is the approved video of that example (B178): before you build, take at least 6 frames of the first one (ffmpeg, `npx remotion ffmpeg` once the engine is installed, or Python `cv2` or `imageio`) and look at them, then make yours look like it: the same kit, characters, camera, text and density, only the topic changes.
+2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` and `DESIGN-<look>.md` (read both), the code the look imports under `src/`, the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`. Read ONLY the look chosen. When the example has an MP4 beside its folder (`examples/<look>/<slug>.mp4`, in the ChatGPT zips), that is the approved video of that example (B178): before you build, take at least 6 frames of the first one (ffmpeg, `npx remotion ffmpeg` once the engine is installed, or Python `cv2` or `imageio`) and look at them, then make yours look like it: the same kit, characters, camera, text and density, only the topic changes.
 3. There is no `klipian-motion-pack.zip` to ask for: the pack is already the folder `references/<look>/pack/`, open it with your file tools. Where the brief says `remotion/X`, read it as `X` in that folder.
 4. Stage 2: the person attaches the wav. Time the story to it with the kit: `python references/<look>/pack/kit/timewav.py <story.json> <the wav> <out-folder>` writes `<out-folder>/story.voiced.json` (save it as the video's `story.json` and `remotion/stories/<slug>.json`) and `<out-folder>/words.json`. There is no other kit to ask the person for.
 5. Before you zip, RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK. You cannot run `npm` or a render: list each skipped check under "Not checked". A check you cannot run is NEVER a reason to stop in stage 2.
@@ -66,7 +64,7 @@ ZIP_PLACE = """
 GEM_PLACE = """
 ## Where things are (this skill, for Gemini)
 
-Gemini takes only PDF, CSV, PY, TXT and MD, so the files are flat. `knowledge-<look>.md` is the klipian brief of that look (where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the notes are the text after the topic) followed by every pack file as a section that starts `=== FILE: pack/<name> ===` (read `pack/HOW-TO.md` first, where the brief says `remotion/X`, read it as `pack/X`). Read ONLY the file of the chosen look. `timewav.py` and `voicelib.py` are the kit (the same text is in the knowledge file as `pack/kit/`). The section `pack/DESIGN.md` is the repo's full DESIGN.md, the same rules the Claude and ChatGPT skills carry: read all of it (`pack/DESIGN-lite.md` is only its summary; where they differ, DESIGN.md wins).
+Gemini takes only PDF, CSV, PY, TXT and MD, so the files are flat. `knowledge-<look>.md` is the klipian brief of that look (where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the notes are the text after the topic) followed by every pack file as a section that starts `=== FILE: pack/<name> ===` (read `pack/HOW-TO.md` first, where the brief says `remotion/X`, read it as `pack/X`). Read the knowledge file of the chosen look and the selected profile section only. `timewav.py` and `voicelib.py` are the kit (the same text is in the knowledge file as `pack/kit/`). The sections `pack/DESIGN.md` and `pack/DESIGN-<look>.md` are the full guides, the same rules the Claude and ChatGPT skills carry: read all of it (`pack/DESIGN-lite.md` is only its summary; where they differ, DESIGN.md wins).
 
 Stage 2: the person attaches the wav. Time the story to it with the kit when you can run Python (`python timewav.py story.json voice.wav out`, it writes `out/story.voiced.json` and `out/words.json`); when you cannot, spread each beat's words over the wav's length by hand in proportion to the words' lengths and say so under "Not checked". You cannot run npm, a render or the checker: list each skipped check under "Not checked".
 
@@ -80,7 +78,7 @@ INSTANT_PLACE = """
 This skill makes the finished MP4 itself: no klipian app, no import. The person sends the topic, then the wav, and gets the video file.
 
 1. Read `references/<look>/brief.md` and follow it exactly, EXCEPT its hand-back (step 7 below replaces "hand back a zip, the person imports it in klipian"). Where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the length is the seconds above, the notes are the text after the topic.
-2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` (read all of it), the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `design-api.md` and the kit `kit/`; its code is NOT in the pack but once in `references/engine/src/`, the same files for every look: where HOW-TO.md or the brief says `src/X` or `remotion/src/X`, read `references/engine/src/X`. Read ONLY the look chosen. Where the brief says another `remotion/X`, read it as `X` in the pack folder.
+2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` and `DESIGN-<look>.md` (read both), the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `design-api.md` and the kit `kit/`; its code is NOT in the pack but once in `references/engine/src/`, the same files for every look: where HOW-TO.md or the brief says `src/X` or `remotion/src/X`, read `references/engine/src/X`. Read ONLY the look chosen. Where the brief says another `remotion/X`, read it as `X` in the pack folder.
    **No recent-video rules here (B175).** You work outside the klipian repository and cannot see its videos, so every rule about the 10 most recent videos does NOT apply: B42 (no backdrop, set, hero or prop of the recent videos), B48 and B60 (no sound name or music bed of the recent videos), B70 (faces and clothes unlike the recent videos), and every line of the brief, the contract, HOW-TO.md or DESIGN.md that says "recent videos" or "the last 10 videos". Still draw this video's people, props, set and sounds fresh from its topic (B89), and never copy a set, hero, person or prop of the examples.
 3. Stage 2: the person attaches the wav. Time the story to it with the kit: `python references/<look>/pack/kit/timewav.py <story.json> <the wav> <out-folder>` writes `<out-folder>/story.voiced.json` (save it as the video's `story.json`) and `<out-folder>/words.json`.
 4. Build the video folder `<slug>/` as HOW-TO.md says, starting from a copy of the look's FIRST example (`references/<look>/pack/examples/<look>/<first folder>/`, the main model): keep its files, its imports from the kit (`../../src/...`) and its structure, and change the story, people, set, props and sounds to the topic (B177). When the example has an MP4 beside its folder (`examples/<look>/<slug>.mp4`, in the ChatGPT zips), that is the approved video of that example (B178): before you build, take at least 6 frames of the first one (ffmpeg, `npx remotion ffmpeg` once the engine is installed, or Python `cv2` or `imageio`) and look at them, then make yours look like it: the same kit, characters, camera, text and density, only the topic changes. The look IS the kit: never draw people, sets or props as your own SVG, PNG, CSS or canvas, and never invent another drawing style. Then RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK.
@@ -95,7 +93,19 @@ This skill makes the finished MP4 itself: no klipian app, no import. The person 
 
 def skill_text(place: str) -> str:
     """SKILL.md for "zip" (Claude, ChatGPT), "instant" (Claude, ChatGPT, ends in the MP4) or "gemini"."""
-    body = _common() + {"gemini": GEM_PLACE, "instant": INSTANT_PLACE}.get(place, ZIP_PLACE) + "\n## Look ricks\n\n" + RICKS_STEPS + "\n"
+    folder = "pack/" if place == "gemini" else "references/<look>/pack/"
+    selection = (
+        f"\n## Select the guides before either stage or a revision\n\n"
+        f"Read `{folder}DESIGN.md`, `{folder}DESIGN-<look>.md` and, when selected and available, "
+        f"`{folder}profiles/<profile-id>.md` in full. "
+        "Use the profile ID from the request or project, independently of the look. Match a named channel to its guide. "
+        "No selection or missing guide means shared and look rules only. Keep these choices for the WAV. "
+        "Map 2.5d to iso and teks to text. The default look for a new video is 2d. "
+        "For Ricks follow section 13 and the final checklist in `DESIGN-ricks.md`, then inspect the Ricks3 examples. "
+        "For blocky also read `docs/BLOCKY-CAMERA.md` in that pack. "
+        "Use the selected guide for visual decisions and the profile for storytelling and voice pace.\n"
+    )
+    body = _common().replace("## Voice first", selection + "\n## Voice first") + {"gemini": GEM_PLACE, "instant": INSTANT_PLACE}.get(place, ZIP_PLACE)
     if place == "instant":
         return f"---\nname: {INSTANT_ROOT}\ndescription: {INSTANT_DESCRIPTION}\n---\n\n" + body.replace("# klipian-create\n", f"# {INSTANT_ROOT}\n", 1)
     return _frontmatter() + body
@@ -105,7 +115,8 @@ SKILL = skill_text("zip")
 
 
 def _brief(look: str, place: str) -> str:
-    p = {"id": "skill", "topic": "ZZTOPIC", "duration": 40, "options": {"kind": "khusus", "maker": "zip", "look": look, "flow": "voice", "sting": False}}   # opt-in (B132): the contract's `sting="intip yuk"` token adds it
+    duration = motion_brief_cli.RICKS_DURATION if look == "ricks" else motion_brief_cli.DURATION
+    p = {"id": "skill", "portable_skill": True, "topic": "ZZTOPIC", "duration": duration, "options": {"kind": "khusus", "maker": "zip", "look": look, "flow": "voice", "sting": False}}   # opt-in (B132): the contract's `sting="intip yuk"` token adds it
     brief = motion_brief.build_brief(p).replace("zztopic", "<slug>").replace("ZZTOPIC", "<TOPIC>")
     old = "The person gave you `klipian-motion-pack.zip`: unzip it and read `HOW-TO.md` first"
     assert old in brief                                         # in a skill the pack is a folder beside this brief (or the knowledge file): there is no zip to ask for
@@ -156,7 +167,12 @@ def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
                     for n in pk.namelist():
                         if instant and (n.startswith("src/") or n == "recent-used.md"):
                             continue                                    # src/: once in the engine (B173); recent-used.md: no recent-video rules outside the repo (B175)
-                        z.writestr(f"{root}/references/{look}/pack/{n}", pk.read(n))
+                        data = pk.read(n)
+                        if instant and n == "HOW-TO.md":
+                            data = data.decode().replace("`src/`:", "`references/engine/src/`:").replace(
+                                motion_pack.EXTRAS_NOTE, "Run `python check.py <your-video-folder>`. "
+                                "Use `sfx-names.md` and `design-api.md`. The recent-video checks do not apply (B175).").encode()
+                        z.writestr(f"{root}/references/{look}/pack/{n}", data)
             finally:
                 tmp.unlink(missing_ok=True)
         if chatgpt:                                                         # B178: a ChatGPT plugin takes up to 780 MB, so it carries each example's approved MP4
@@ -184,7 +200,7 @@ def build_gemini(out: Path) -> Path:
                             parts.append(f"{FILE_MARK}pack/{n} ===\n{pk.read(n).decode('utf-8')}")
             finally:
                 tmp.unlink(missing_ok=True)
-            for d in ("DESIGN.md",) + motion_pack.side_files([look]):          # the full rules, the same file the Claude and ChatGPT zips carry
+            for d in ("DESIGN.md",):          # the full rules, the same file the Claude and ChatGPT zips carry
                 parts.append(f"{FILE_MARK}pack/{d} ===\n{(motion_pack.REMOTION / d).read_text(encoding='utf-8')}")
             z.writestr(f"knowledge-{look}.md", "\n\n".join(parts))
     return out

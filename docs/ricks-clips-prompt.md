@@ -2,7 +2,7 @@
 
 Reference only (ian, 2026-11-24, found by ian). These are two prompts to paste into ChatGPT to plan a narrated cartoon Short in the style of the RicksClips3000 channel: the story, the style sheet, a reference image and one video prompt per shot (for Google Flow / Nano Banana). They are a separate route from `-create ricks` (B46, built in Remotion with three.js and the stick cast); nothing in the pipeline reads this file.
 
-Its story rules are adopted for the ricks look as B54 in `remotion/DESIGN.md` (applies mainly to ricks, ian 2026-11-24). Useful to compare with B46: the story beats (HOOK, SETUP, DOUBT, ESCALATE, TURN, REVEAL, BUTTON), the hook shape (a person named by role doing a strange act with one number, never a question), one sentence = one shot, and "the narrator reveals the mechanism, the hero never explains".
+Its story rules are adopted for the ricks look as B54 in `remotion/DESIGN-ricks.md` (applies mainly to ricks, ian 2026-11-24). Useful to compare with B46: the story beats (HOOK, SETUP, DOUBT, ESCALATE, TURN, REVEAL, BUTTON), the hook shape (a person named by role doing a strange act with one number, never a question), one sentence = one shot, and "the narrator reveals the mechanism, the hero never explains".
 
 ## Prompt 1: master prompt (v3)
 

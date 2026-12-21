@@ -243,7 +243,7 @@ ${densityText}
 
 ## Rule log rows for this report
 
-Add a row to the rule log in DESIGN.md (section 0b) for every rule this report exposed, and name the revision that changed it.
+Update the shared, look or profile guide as appropriate and add a row to docs/RULE-LOG.md for every rule this report exposed, and name the revision that changed it.
 `;
 writeFileSync(path.join(outDir, "style-report.md"), md);
 console.log(`style-report: ${relOut(path.join(outDir, "style-report.md"))}`);

@@ -269,11 +269,12 @@ class RoundTrip(unittest.TestCase):
             self.assertFalse([n for n in names if n.startswith("src/") and not (look in ("ricks", "blocky") and n.startswith("src/") )])          # no code: the brief carries the catalogue (looks ricks, blocky: their kit and what it imports, to read; B163)
             if look == "ricks":
                 self.assertTrue([n for n in names if n.startswith("src/ricks3/")] and "examples/ricks/penjual-berondong-yang-memangg/cast.ts" in names)
-            self.assertFalse([n for n in names if n.startswith("profiles/")])                         # B138: no channel rules in a pack
+            self.assertIn("profiles/sebatang-cerita.md", names)
+            self.assertIn(f"DESIGN-{look}.md", names)
             self.assertEqual({n.split("/")[1] for n in names if n.startswith("examples/")}, {look})
-            self.assertEqual(len({n.split("/")[2] for n in names if n.startswith("examples/")}), 2, look)      # two samples per look (ricks: berondong for the camera and acting, tukang cor for the modelled set, B105)
+            self.assertEqual(len({n.split("/")[2] for n in names if n.startswith("examples/")}), len(motion_pack.EXAMPLES[look]), look)
             self.assertFalse([n for n in names if n.endswith("TREATMENT.md")])
-            self.assertEqual(look == "2d", "**B75." in zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "d.zip", look, lite=True)).read("DESIGN-lite.md").decode(), look)
+            self.assertEqual(look == "2d", "**B75." in zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "d.zip", look, lite=True)).read(f"DESIGN-{look}.md").decode(), look)
         everything = motion_pack.build(Path(tempfile.mkdtemp()) / "all.zip")
         with zipfile.ZipFile(everything) as z:
             self.assertGreater(sum(i.file_size for i in z.infolist()), max(sizes.values()))

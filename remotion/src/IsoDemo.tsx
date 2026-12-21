@@ -1,4 +1,4 @@
-/* The 2.5D isometric kit on one screen (DESIGN.md, "2.5D isometrik"): the wall socket with its plug on the brand wall, and the contact cutaway in the lab
+/* The 2.5D isometric kit on one screen (DESIGN-iso.md, "2.5D isometrik"): the wall socket with its plug on the brand wall, and the contact cutaway in the lab
    going from tight to loose and heating up, with the current flowing. Not part of a story. */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";

@@ -1,4 +1,4 @@
-// The blocky look's kit (DESIGN.md section 14): set helpers in studs, the people scale PS, the cast maker and the pose helpers.
+// The blocky look's kit (DESIGN-blocky.md section 14): set helpers in studs, the people scale PS, the cast maker and the pose helpers.
 // Worked examples: src/BlockyTown.tsx ("caping") and src/BlockyGorengan.tsx ("gorengan terakhir"). Everything is made in code (B105).
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";

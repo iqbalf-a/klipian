@@ -1,6 +1,6 @@
 # Sebatang Cerita: the profile's own rules
 
-These bind only videos for the `sebatang-cerita` profile (look `ricks`). They are not repo-wide rules: `remotion/DESIGN.md` still applies in full, and nothing here applies to klipian intip or any other profile.
+These bind only videos for the `sebatang-cerita` profile (look `ricks`). They are not repo-wide rules: read `remotion/DESIGN.md` and the selected look guide in full (`remotion/DESIGN-ricks.md` for Ricks), and nothing here applies to klipian intip or any other profile.
 
 ## When this file applies
 

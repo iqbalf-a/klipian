@@ -7,7 +7,7 @@ Rencana-rencana di bawah ini sudah selesai dikerjakan, lalu dihapus dari folder 
 git show <commit>:remotion/<file>
 ```
 
-Aturan yang masih berlaku ada di **`remotion/DESIGN.md`**. Keputusan besar ada di
+Aturan yang masih berlaku ada di **`remotion/DESIGN.md`**, **`remotion/DESIGN-<look>.md`** sesuai style, dan **`remotion/profiles/<id>.md`** jika tersedia untuk profil pilihan. Keputusan besar ada di
 `docs/roadmap.md` (P28). Komentar di kode yang menyebut nama rencana, misalnya
 "PLAN-VARIETY stage 2", merujuk ke daftar ini.
 

@@ -1,4 +1,4 @@
-/* A blocky video's framing by numbers (DESIGN.md 14 m, B154), before any still: for each shot of videos/<slug>/cast.ts (its `shots`, `placeOf`, `PEOPLE`),
+/* A blocky video's framing by numbers (DESIGN-blocky.md 14 m, B154), before any still: for each shot of videos/<slug>/cast.ts (its `shots`, `placeOf`, `PEOPLE`),
    at the shot's middle, every person within 18 studs with the distance and where the body's middle lands on the 9:16 screen (x, y in -1..1).
    "!!" a body within 2.3 studs of the lens (the camera is in a person), "--" out of frame, blank in frame. It does not know who is hidden at that
    moment or what the set covers: the stills sheet still decides. Run: npx tsx scripts/blockyCamCheck.mts <slug> [t ...] (only the shots holding t). */

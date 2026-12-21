@@ -1,4 +1,4 @@
-/* __TITLE__ — a custom video (videos/__SLUG__/). READ remotion/DESIGN.md FIRST.
+/* __TITLE__ — a custom video (videos/__SLUG__/). Read DESIGN.md, DESIGN-<look>.md and the selected profiles/<profile-id>.md if available.
    It reads the CHECKED story (story.json), so the fact-checked words, the beats and their lengths are the ones used; the scenes are yours.
    Draw each beat in `Scene`, from the design system (src/design/index.ts): backgrounds, the hero object, labels, arrows, motion.
    Texts go through the layout manager so nothing overlaps: describe what is on the screen as boxes, `resolve` moves the texts. */

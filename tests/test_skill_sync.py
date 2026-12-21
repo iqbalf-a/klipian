@@ -162,6 +162,50 @@ class SkillSync(unittest.TestCase):
         for look in motion_skill.LOOKS:
             self.assertIn("=== FILE: pack/DESIGN.md ===" + chr(10) + design, self.gemini[f"knowledge-{look}.md"], look)
 
+    def test_each_pack_has_its_own_look_and_intact_profile_guides(self):
+        profiles = {f"profiles/{p.name}": outgoing.clean(motion_pack.profile_text(p)) for p in motion_pack.profile_files()}
+        self.assertTrue({"profiles/sebatang-cerita.md", "profiles/blok-town.md", "profiles/intip-iso.md", "profiles/klipian-intip.md"} <= profiles.keys())
+        for file, text in profiles.items():
+            self.assertNotIn("Google account", text, file)
+            self.assertIn(f"`{Path(file).stem}`", text, file)
+        for look in motion_skill.LOOKS:
+            guide = f"DESIGN-{look}.md"
+            expected = {**profiles, guide: outgoing.clean((REPO / "remotion" / guide).read_text(encoding="utf-8"))}
+            knowledge = self.gemini[f"knowledge-{look}.md"]
+            duration = 60 if look == "ricks" else 40
+            self.assertIn(f"## Structure for {duration} seconds", knowledge.partition("\n=== FILE: pack/")[0])
+            for bundle in (self.claude, self.chatgpt, self.instant, self.gpt_instant):
+                root, = [n.removesuffix("DESIGN.md") for n in bundle if n.endswith(f"/references/{look}/pack/DESIGN.md")]
+                self.assertIn(f"## Structure for {duration} seconds", bundle[root.removesuffix("pack/") + "brief.md"])
+                self.assertEqual([n for n in bundle if n.startswith(root + "DESIGN-")], [root + guide])
+                for file, text in expected.items():
+                    self.assertEqual(bundle[root + file].replace("\r", ""), text, root + file)
+            for file, text in expected.items():
+                marker = f"=== FILE: pack/{file} ===\n"
+                self.assertEqual(knowledge.count(marker), 1, file)
+                self.assertTrue(marker + text in knowledge, file)
+            for other in motion_skill.LOOKS:
+                if other != look:
+                    self.assertNotIn(f"=== FILE: pack/DESIGN-{other}.md ===", knowledge)
+
+    def test_look_and_profile_are_independent(self):
+        for look in motion_skill.LOOKS:
+            for file in motion_pack.profile_files():
+                project = {"topic": "tes", "duration": 60, "profile": file.stem, "look": look, "options": {"kind": "khusus"}, "agent": True}
+                guides = motion_brief.build_brief(project).splitlines()[0]
+                self.assertIn(f"`remotion/DESIGN-{look}.md`", guides)
+                self.assertIn(f"`remotion/profiles/{file.name}`", guides)
+                self.assertEqual(guides.count("profiles/"), 1)
+                self.assertEqual(guides.count("DESIGN-"), 1)
+                self.assertIn(f"profile={file.stem} ", motion_brief.short_command(project))
+        for alias, look in (("teks", "text"), ("2.5d", "iso"), (None, "2d")):
+            self.assertEqual(motion_brief.guide_files(alias, "../DESIGN"), ("DESIGN.md", f"DESIGN-{look}.md"))
+        token = paths.set_profile("sebatang-cerita")
+        try:
+            self.assertNotIn("profiles/sebatang-cerita.md", motion_skill._brief("ricks", "zip").splitlines()[0])
+        finally:
+            paths._profile.reset(token)
+
     def test_every_example_passes_todays_checks(self):
         # B168: the zips teach by their examples, so each one passes the checker the import runs (an old one-place example taught B75 and B106 g wrong)
         beside = Path(tempfile.mkdtemp())                                                              # tokens.ts and sfx-names.md beside it, as in a zip: those checks run too

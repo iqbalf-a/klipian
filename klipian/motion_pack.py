@@ -1,7 +1,7 @@
-"""The pack to give Claude web: python -m klipian.motion_pack [out.zip] [iso|2d|text|ricks]
-It holds the rules (DESIGN.md, DESIGN-iso.md for iso, DESIGN-ricks.md for ricks), ONLY the code the chosen look imports (remotion/src, followed from the example's imports), the video
+"""The pack to give Claude web: python -m klipian.motion_pack [out.zip] [iso|2d|text|ricks|blocky]
+It holds the rules (DESIGN.md, selected look guide, profile guides), ONLY the code the chosen look imports (remotion/src, followed from the example's imports), the video
 template, the approved example of that look, plus HOW-TO.md (the one conversation and the zip to hand back: the format motion_import reads). Without a look
-it holds the four looks (the page always passes one). Upload it with the brief in ONE message."""
+it holds the five looks (the page always passes one). Upload it with the brief in ONE message."""
 import json
 import re
 import subprocess
@@ -17,7 +17,7 @@ REMOTION = paths.ROOT / "remotion"
 # iso: the first is the textured look of DESIGN-iso 10 (ISO_VIVID, makeShade, a busy set, no empty backdrop) and a machine that runs all video long (section 9), revised with ian (B172);
 # the second has four places, a real-size fridge, a thick door (IsoTurned) and an opened cabin (IsoCavity) (B106), drawn in the older flat colours.
 EXAMPLES = {"iso": ("anak-tangga-eskalator-pulang-l", "apa-yang-terjadi-di-dalam-kulk"), "2d": ("minum-air-es-habis-makan-bikin", "habis-makan-permen-anak-jadi-h"),
-            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("penjual-berondong-yang-memangg", "tukang-cor-yang-menyiram-lanta"),
+            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("penjual-berondong-yang-memangg", "tukang-cor-yang-menyiram-lanta", "penjaga-lapangan-yang-melubang"),
             "blocky": ("di-kota-ini-semua-orang-mening", "di-kota-ini-angka-di-atas-kepa")}    # blocky (B146 to B148, B163): the newest two, both made after B147's pace, text and own sound
 SKIP_FILES = {"TREATMENT.md"}                          # the treatment text of a video is not part of the example
 TEXT = {".ts", ".tsx", ".json", ".mjs", ".md", ".txt"}
@@ -33,7 +33,7 @@ HOWTO = """# HOW-TO: make a klipian video outside the repo (look: {looks})
 The person sends the brief as the text of the message that carries this zip. The brief holds the topic, the look, the length and the words, and it is the ONLY brief you get. If you see only the zip and no brief, ask for the brief and do nothing else.
 
 ## What is in this pack
-- `DESIGN.md` (read it in full first){design_iso}, the rules of the channel.
+- `DESIGN.md` and {look_guides}. Read the shared guide and only the chosen look in full before either stage or a revision.
 - `src/`: only the code the look **{looks}** imports (components, kit, schema, catalog). Other looks are not in this pack on purpose.
 - `examples/{looks}/`: the approved video(s) of the look (the first is the main model; a second, where there is one, solves the same job another way). Copy the structure and style, do not invent a new one, and do not copy any one's set, hero, people or props.
 - `templates/video/`: the empty video folder.
@@ -56,7 +56,7 @@ SRC_NOTE = "The code of `src/` is NOT in this pack. Do not invent a component or
 SRC_NOTE_RICKS = "`src/ricks3/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names the kit exports (`Person`, `makeCast`, `Beat`, `RicksScene`, `Captions`, `Shot`, `V`, `RBox`, `PBRMat`, `PHGround`, `Lathe`, `Tube`, `Bevel`, `Extrude`, `Blob`, ...), copy how `examples/ricks/penjual-berondong-yang-memangg/` uses them (and `examples/ricks/tukang-cor-yang-menyiram-lanta/world.tsx` for the B105, B112 set made in code), never edit `src/`; klipian checks the video when it is imported."
 SRC_NOTE_BLOCKY = "`src/blocky/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/blocky/di-kota-ini-semua-orang-mening/` uses them (index.tsx, cast.ts, world.ts, sfx.ts), never edit `src/`; klipian checks the video when it is imported."
 LITE_HOWTO = HOWTO.split("## What is in this pack")[0] + """## What is in this pack (the SMALL pack: made to cost few tokens)
-- `DESIGN-lite.md`: the rules you must follow (the spec table, layout, text, the quality bar, the hand-back checklist). Read all of it, nothing else is needed.
+- `DESIGN-lite.md`: the rules you must follow (the spec table, layout, text, the quality bar, the hand-back checklist). Read it and the selected look guide in full. Available look guides: {look_guides}.
 - `examples/{looks}/`: the approved video(s) of the look. **Read the first one whole (index.tsx, plan.ts, sfx.ts, set.json or cast.ts and world.tsx, story.json) and copy its structure, its imports and its style: it is the main reference.** Where there is a second one, read it for how it differs (another set, another hero, another way to time the parts). Never reuse their set, hero, people or props.
 - `design-api.md`: every name you may import from `../../src/design/index.ts`. Import only names listed there.
 - `sfx-names.md`: the ONLY sound names that exist (and their families). A name that is not in it fails the import (B15): never invent one.
@@ -77,10 +77,19 @@ def _recent_used() -> str:
     keys = re.findall(r'^\s*"([a-z0-9-]+)":\s*\{', t[t.index("export const SFX = {"):t.index("} as const satisfies")], re.M)
     root = REMOTION / "videos"
 
+    # One history walk per pack instead of one git process per video.
+    log = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ct", "--name-only", "--",
+                          "remotion/videos/*/index.tsx"], cwd=paths.ROOT, capture_output=True, text=True)
+    added = {}
+    for line in log.stdout.splitlines():
+        if line.isdigit():
+            timestamp = int(line)
+        elif line.startswith("remotion/videos/"):
+            added[line] = timestamp
+
     def when(d: Path) -> float:
-        r = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ct", "--", f"remotion/videos/{d.name}/index.tsx"], cwd=paths.ROOT, capture_output=True, text=True)
-        c = [x for x in r.stdout.split() if x]
-        return float(c[-1]) if c else (d / "index.tsx").stat().st_mtime
+        return added.get(f"remotion/videos/{d.name}/index.tsx") or (d / "index.tsx").stat().st_mtime
+
     vids = sorted((d for d in root.iterdir() if d.is_dir() and d.name != "selftest-tiny" and (d / "index.tsx").exists()), key=when, reverse=True)[:10]
     sets, tracks, names = set(), set(), set()
     for d in vids:
@@ -115,35 +124,47 @@ def _sfx_names() -> str:
             + ", ".join(names) + "\n\n## Families (sounds that do the same job: spread your events over them)\n\n```\n" + fam + "\n};\n```\n")
 
 
-def side_files(looks) -> tuple:
-    """The look-only rule files beside DESIGN.md: DESIGN-iso.md for iso, DESIGN-ricks.md for ricks (audit-003 #4)."""
-    return (("DESIGN-iso.md",) if "iso" in looks else ()) + (("DESIGN-ricks.md",) if "ricks" in looks else ())
+def side_files(looks) -> tuple[str, ...]:
+    """Exactly the canonical look guides requested, even for a combined pack."""
+    return tuple(motion_brief.guide_files(k)[1] for k in EXAMPLES if k in looks)
+
+
+def profile_files() -> tuple[Path, ...]:
+    return tuple(sorted(f for f in (REMOTION / "profiles").glob("*.md") if paths.valid_profile_id(f.stem)))
+
+
+def profile_text(file: Path) -> str:
+    # Keep editorial guidance. Account ownership stays in the repository.
+    return re.sub(r' (?:The channel is "[^"]+", [^\n]*?Google account, made [0-9-]+\.|\(the channel "[^"]+", [^\n]*?Google account, made [0-9-]+\))', '', file.read_text(encoding="utf-8"))
+
+
+def _guides(z, looks, lite=False):
+    if not lite:
+        z.write(REMOTION / "DESIGN.md", "DESIGN.md")
+    for name in side_files(looks):
+        z.write(REMOTION / name, name)
+    for file in profile_files():
+        z.writestr(f"profiles/{file.name}", profile_text(file))
+    if "blocky" in looks:
+        z.write(REMOTION / "docs/BLOCKY-CAMERA.md", "docs/BLOCKY-CAMERA.md")
 
 
 def _side_designs(looks) -> str:
-    return "".join(f" (and `{f}`, the {f[7:-3]} rules)" for f in side_files(looks))
+    text = ", ".join(f"`{f}`" for f in side_files(looks))
+    if "blocky" in looks:
+        text += ". For blocky also read `docs/BLOCKY-CAMERA.md`"
+    if "ricks" in looks:
+        text += ". For Sebatang Cerita study `examples/ricks/penjaga-lapangan-yang-melubang/` for cameras and group framing"
+    return text
 
 
 def _lite_design(look: str | None = None) -> str:
-    """The rules the AI needs for one look: the spec table, layout, text, the quality bar, the hand-back checklist, and the reuse rules B60 and B61 (the ones
-    the import most often refuses). The B51 to B63 rules of section 12 are about the ricks cast, so only a ricks pack keeps them."""
-    t = (REMOTION / "DESIGN.md").read_text(encoding="utf-8").split("\n")
-    a = next(i for i, ln in enumerate(t) if ln.startswith("## 0b."))
-    b = next(i for i, ln in enumerate(t) if ln.startswith("## 8. Layout"))
-    e = next(i for i, ln in enumerate(t) if ln.startswith("## 12."))
-    checklist = t[b:e + 13]                                              # sections 8 to 11 and the start of 12 (the hand-back checklist)
-    extra = [ln for ln in t[e + 13:e + 40] if ln.startswith(("**B60.", "**B61."))]            # the reuse rules; the old-kit ricks rules (B51 to B63) are not part of a ricks3 pack
-    if look == "ricks":                                                                      # the ricks look (DESIGN-ricks.md, once section 13): the small pack reads DESIGN-lite.md only
-        extra += [""] + (REMOTION / "DESIGN-ricks.md").read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")[1:]
-    if look == "2d":
-        extra += [""] + [ln for ln in t if ln.startswith("**B75.")]                  # several places, not one still set (ian, 2026-11-29)
-    if look == "blocky":                                                                     # the blocky look is DESIGN.md section 14 (B146)
-        s14 = next(i for i, ln in enumerate(t) if ln.startswith("## 14."))
-        extra += [""] + t[s14:next((i for i, ln in enumerate(t) if i > s14 and ln.startswith("## ")), len(t))]
-    if look == "iso":
-        extra += [""] + [ln for ln in t if ln.startswith("**B106 ")]                 # iso: places, real proportions, thick doors, cavities (ian, 2026-12-04)
-    note = ["", "(The full DESIGN.md is not in the small pack. The rules are summarised in the table above and in the brief.)", ""]
-    return "\n".join(t[:a] + note + checklist + [""] + extra)
+    """Summarise shared sections by heading. Each look guide travels intact beside this file."""
+    text = (REMOTION / "DESIGN.md").read_text(encoding="utf-8")
+    summary = text[text.index("## Current spec"):text.index("## 0b.")]
+    checklist = text[text.index("## 8. Layout"):text.index("## Shared workflow")]
+    reuse = [line for line in text.splitlines() if line.startswith("**B138 ")]
+    return "# Shared rules (small pack)\n\n" + summary + checklist + "\n\n".join(reuse) + "\n"
 
 
 FLOW_TWO_PARTS = """You make ONE video for klipian, in ONE conversation with two parts (every look: the picture is built to the voice, never before it, B88):
@@ -157,7 +178,10 @@ EXTRAS_NOTE = """- `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md`
 def _howto(text: str, extras: bool = False) -> str:
     """HOW-TO.md with the kit (and, for the complete pack, the extras) listed before the hard rules."""
     head, rule = text.split("\n## Hard rules", 1)
-    return head.rstrip("\n") + "\n" + KIT_NOTE + ("\n" + EXTRAS_NOTE if extras else "") + "\n\n## Hard rules" + rule
+    editorial = ("Before writing or revising, also read only `profiles/<profile-id>.md` for the selected profile when present. "
+                 "Do not infer a profile from the look or change the look from a profile. Keep both choices for the WAV stage. "
+                 "For a missing guide use shared and selected look rules alone. For included examples read `videos/<slug>/` as `examples/<look>/<slug>/`.")
+    return head.rstrip("\n") + "\n" + editorial + "\n" + KIT_NOTE + ("\n" + EXTRAS_NOTE if extras else "") + "\n\n## Hard rules" + rule
 
 
 def _kit_files() -> list[tuple[str, bytes]]:
@@ -192,17 +216,30 @@ def src_closure(starts: list[Path]) -> set[Path]:
     return {f for f in seen if src in f.parents}
 
 
+def _kit_sources(looks) -> list[Path]:
+    """Include both 3D kits when selected, including modules used only by the examples' sound and set files."""
+    sources = []
+    for look, kit in (("ricks", "ricks3"), ("blocky", "blocky")):
+        if look not in looks:
+            continue
+        sources.extend((REMOTION / "src" / kit).glob("*.ts*"))
+        for slug in EXAMPLES[look]:
+            base = REMOTION / "videos" / slug
+            sources.extend(base / name for name in ("index.tsx", "cast.ts", "world.ts", "world.tsx", "sfx.ts") if (base / name).is_file())
+    return sources
+
+
 def build(out: Path, look: str | None = None, lite: bool = False, extras: bool = False) -> Path:
     """The pack. lite: the small one (few tokens). extras: the complete pack (all the code and DESIGN.md) PLUS the small pack's check.py, sound names, recent
     list and API names, for an AI that takes many files (the Claude and ChatGPT skills)."""
+    look = {"2.5d": "iso", "teks": "text"}.get(look, look)
     if lite:
         return _build_lite(out, look)
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
     starts = [(REMOTION / "videos" / s / "index.tsx").resolve() for k in looks for s in EXAMPLES[k]] + [(REMOTION / "src" / f).resolve() for f in ALWAYS]
     with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("HOW-TO.md", _howto(HOWTO.format(looks="/".join(looks), design_iso=_side_designs(looks), **_flow(look)), extras))
-        if "blocky" in looks:
-            z.write(REMOTION / "docs/BLOCKY-CAMERA.md", "docs/BLOCKY-CAMERA.md")
+        z.writestr("HOW-TO.md", _howto(HOWTO.format(looks="/".join(looks), look_guides=_side_designs(looks), **_flow(look)), extras))
+        _guides(z, looks)
         for name, data in _kit_files():
             z.writestr(name, data)
         if extras:
@@ -211,10 +248,9 @@ def build(out: Path, look: str | None = None, lite: bool = False, extras: bool =
             z.write(REMOTION / "src" / "tokens.ts", "tokens.ts")                    # check.py reads it beside itself: without it the unimported-token check was off (B173)
             z.writestr("sfx-names.md", _sfx_names())
             z.writestr("recent-used.md", _recent_used())
-        for f in ("DESIGN.md", "package.json", "tsconfig.json") + side_files(looks):
+        for f in ("package.json", "tsconfig.json"):
             z.write(REMOTION / f, f)
-        kit = list((REMOTION / "src" / "ricks3").glob("*.ts*")) if "ricks" in looks else []   # the whole ricks3 kit (shapes, stage, alive...), not only what the example imports
-        for f in sorted(src_closure(starts + kit)):
+        for f in sorted(src_closure(starts + _kit_sources(looks))):
             z.write(f, f.relative_to(REMOTION).as_posix())
         for f in sorted((REMOTION / "templates").rglob("*")):
             if f.is_file() and f.suffix in TEXT:
@@ -231,21 +267,16 @@ def _build_lite(out: Path, look: str | None) -> Path:
     """The small pack (a free account has few tokens): the rules summary, the API names, catalog.ts, the template and the example of ONE look. No src/ code."""
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
     with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("HOW-TO.md", _howto(LITE_HOWTO.format(looks="/".join(looks), design_iso="", ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE_BLOCKY if "blocky" in looks else SRC_NOTE, **_flow(look))))
-        if "blocky" in looks:
-            z.write(REMOTION / "docs/BLOCKY-CAMERA.md", "docs/BLOCKY-CAMERA.md")
+        z.writestr("HOW-TO.md", _howto(LITE_HOWTO.format(looks="/".join(looks), look_guides=_side_designs(looks), ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE_BLOCKY if "blocky" in looks else SRC_NOTE, **_flow(look))))
+        _guides(z, looks, lite=True)
         for name, data in _kit_files():
             z.writestr(name, data)
         z.writestr("DESIGN-lite.md", _lite_design(look))
-        if "iso" in looks:
-            z.write(REMOTION / "DESIGN-iso.md", "DESIGN-iso.md")
         z.write(REMOTION / "src" / "design" / "index.ts", "design-api.md")
         z.write(REMOTION / "src" / "tokens.ts", "tokens.ts")
         z.write(Path(__file__).with_name("pack_check.py"), "check.py")
-        for k in [k for k in ("ricks", "blocky") if k in looks]:                                  # the kit to read (not edit): ricks3 or blocky and what it imports
-            starts = [(REMOTION / "videos" / s / f).resolve() for s in EXAMPLES[k] for f in ("index.tsx", "cast.ts", "world.ts", "world.tsx", "sfx.ts") if (REMOTION / "videos" / s / f).exists()]
-            for f in sorted(src_closure(starts) | set((REMOTION / "src" / ("ricks3" if k == "ricks" else "blocky")).glob("*.ts*"))):
-                z.write(f, f.relative_to(REMOTION).as_posix())
+        for f in sorted(src_closure(_kit_sources(looks))):
+            z.write(f, f.relative_to(REMOTION).as_posix())
         z.writestr("sfx-names.md", _sfx_names())
         z.writestr("recent-used.md", _recent_used())
         for f in sorted((REMOTION / "templates").rglob("*")):

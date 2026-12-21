@@ -1,4 +1,4 @@
-"""What leaves klipian for another AI (a brief, a pack, a skill zip) names no person and no channel (audit-005 #14, #19): the rule books in
+"""What leaves klipian for another AI (a brief, a pack, a skill zip) removes provenance and keeps editorial profile IDs intact (audit-005 #14, #19): the rule books in
 the repo keep who decided what and when ("ian, 2026-11-29"), and that provenance stays there and in RULE-LOG.md; the copy that goes out
 drops it. `clean` does it to a text, `Zip` to every text file written into a zip."""
 from __future__ import annotations
@@ -19,7 +19,7 @@ _SUBS = [                                                   # only text around t
     (re.compile(r"\bian's\b"), "the owner's"),
     (re.compile(r"\bhis choice\b"), "the owner's choice"),
     (re.compile(r"\bian\b"), "the owner"),
-    (re.compile(r"klipian[ -]intip"), "klipian"),
+    (re.compile(r"klipian intip|klipian-intip(?!\.md\b|`|/)"), "klipian"),
 ]
 TEXT = (".md", ".ts", ".tsx", ".mjs", ".js", ".json", ".py", ".txt")
 

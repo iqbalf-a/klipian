@@ -791,11 +791,8 @@ def check_motion_brief() -> tuple[str, str]:
                 problems.append(f"the brief for look {look} does not hold only that look's rules")
         for look in ("iso", "2d", "text", "ricks", "blocky"):                        # what to read per look: the iso-only sections and the rule log are in their own files
             one = motion_brief_cli.brief_for("Kenapa colokan panas", look)
-            if ("Also read `remotion/DESIGN-iso.md`" in one) != (look == "iso") or ("do not read `remotion/DESIGN-iso.md`" in one) != (look != "iso") or "RULE-LOG.md" not in one:
-                problems.append(f"the {look} brief tells the wrong files to read (DESIGN-iso.md only for iso, never RULE-LOG.md)")
-            if ("`remotion/DESIGN.md` and `remotion/DESIGN-ricks.md` in full" in one) != (look == "ricks") or ("`remotion/DESIGN-ricks.md` (look ricks only)" in one) != (look == "iso") \
-                    or ("`remotion/DESIGN-ricks.md` or" in one) != (look in ("2d", "text", "blocky")):
-                problems.append(f"the {look} brief tells the wrong files to read (DESIGN-ricks.md only for ricks, audit-003 #4)")
+            if any((f"`remotion/DESIGN-{k}.md`" in one) != (k == look) for k in ("iso", "2d", "text", "ricks", "blocky")) or "`remotion/DESIGN.md`" not in one:
+                problems.append(f"the {look} brief must read the shared guide and only its own look")
         if "**Look 2d (B28):**" not in cli or "**Look iso (B28):**" in cli:
             problems.append("a brief with no look is a 2d brief (B138: the agent never chooses)")
         if any(len(motion_brief_cli.brief_for("Kenapa colokan panas", lk)) >= 40000 for lk in (None, "iso", "2d", "text", "ricks", "blocky")):

@@ -65,7 +65,7 @@ export function libraryChecklist(root = ROOT) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const dest = newVideo(process.argv[2], process.argv[3]);
-    console.log(`made ${path.relative(process.cwd(), dest)} and tests/${path.basename(dest)}.test.ts\nnext: npm run studio, then open the composition "video-${path.basename(dest)}"; read DESIGN.md first; add the test to the npm test script`);
+    console.log(`made ${path.relative(process.cwd(), dest)} and tests/${path.basename(dest)}.test.ts\nnext: npm run studio, then open the composition "video-${path.basename(dest)}"; read DESIGN.md, DESIGN-<look>.md and the selected profiles/<profile-id>.md first; add the test to the npm test script`);
     console.log(`\n${libraryChecklist()}`);
   } catch (e) { console.error(String(e.message ?? e)); process.exit(1); }
 }

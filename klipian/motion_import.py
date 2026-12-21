@@ -1,5 +1,5 @@
 """Import a video made outside this repo (e.g. in Claude web): python -m klipian.motion_import <video.zip> [--wav FILE] [--replace] [--profile ID]
-The zip holds ONE folder remotion/videos/<slug>/ (index.tsx, story.json, meta.json, ...; any look: iso, 2d, text, ricks). It is checked before anything is
+The zip holds ONE folder remotion/videos/<slug>/ (index.tsx, story.json, meta.json, ...; any look: iso, 2d, text, ricks, blocky). It is checked before anything is
 written, copied into remotion/videos/<slug>/ and put on the Motion page like a -create video (motion_register). Build the zip's brief with motion_pack."""
 import argparse
 import json
@@ -8,7 +8,7 @@ import time
 import shutil
 import sys
 import zipfile
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 from . import motion, motion_register
 
