@@ -37,7 +37,7 @@ const face=(x:number)=>lens(x,1.15,-4.26,1.06,.11,-.25*x);
 const pair=lens(0,.85,-4.22,2.3,.33);
 const feet=(x:number)=>lens(x,.14,-3.05,.92,.77);
 const drill=lens(.64,.24,-3.4,.78,.36,-.44);
-const door=Array.from({length:145},(_,i)=>{const {x,y,z,tx,ty,tz,fov}=track(i*13/144);return {pos:V(x,y,z),look:V(tx+.29*ease(i,76,141),ty+.16*ease(i,80,142),tz),fov:fov+12*ease(i,40,109)}});
+const door=Array.from({length:145},(_,i)=>{const {x,y,z,tx,ty,tz,fov}=track(i*13/144);return {pos:V(x,y,z),look:V(tx+.29*ease(i,76,141)-.35*ease(i,80,132),ty+.16*ease(i,80,142),tz),fov:fov+12*ease(i,40,109)+10*ease(i,80,132)}});
 const doorShots=door.slice(0,-1).map((a,i):Shot=>({from:wa(7)+(wa(17)-wa(7))*i/144,target:"ruang alat ke gawang",a,b:door[i+1],ease:"lin"}));
 export const shots:Shot[]=[
 shot(0,"Beni melubangi rumput",lens(.64,.84,-3.97,1.63,.31,-.35),lens(.64,.76,-3.65,1.52,.15,-.27)),shot(3,"tabung",drill),
