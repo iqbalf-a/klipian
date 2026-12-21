@@ -1,0 +1,271 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Penjaga Lapangan yang Melubangi Rumputnya Sendiri",
+  "titles": [
+    "Penjaga Lapangan yang Melubangi Rumputnya Sendiri",
+    "Rumputnya Bolong, Kok Beni Menang?",
+    "Dua Ember Air Penentu Nasib Lapangan"
+  ],
+  "duration": 59.34,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.18,
+      "narration": "Beni sengaja melubangi rumput di depan gawang.",
+      "text": "Rumputnya dilubangi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rumputnya dilubangi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lomba",
+      "kind": "normal",
+      "dur": 4.55,
+      "narration": "Beni dan Jalu berebut kontrak merawat lapangan selama satu musim.",
+      "text": "Kontrak satu musim",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kontrak satu musim",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 3.64,
+      "narration": "Jalu ngakak. “Mau main bola apa main kelereng?”",
+      "text": "Main kelereng",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Main kelereng",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "petak",
+      "kind": "normal",
+      "dur": 4.09,
+      "narration": "Pelatih memberi mereka dua petak rumput yang sama padatnya.",
+      "text": "Dua petak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dua petak",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cara",
+      "kind": "normal",
+      "dur": 5.45,
+      "narration": "Jalu memangkas rumput sampai rata. Beni menancapkan deretan tabung kecil, lalu menariknya.",
+      "text": "Tabung kecil",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tabung kecil",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tanah",
+      "kind": "normal",
+      "dur": 4.09,
+      "narration": "Puluhan potongan tanah mirip sosis berceceran di kaki Beni.",
+      "text": "Mirip sosis",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mirip sosis",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "air",
+      "kind": "normal",
+      "dur": 3.18,
+      "narration": "Pelatih menyiram tiap petak dengan seember air.",
+      "text": "Seember air",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Seember air",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "beda",
+      "kind": "normal",
+      "dur": 5.91,
+      "narration": "Di petak Jalu, genangan melebar sampai garis gawang. Di petak Beni, airnya meresap.",
+      "text": "Genangan melebar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Genangan melebar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 5.91,
+      "narration": "Pelatih menginjak kedua petak. Di petak Jalu, air menciprat sampai ke kaus kakinya.",
+      "text": "Kaus kaki",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kaus kaki",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "menang",
+      "kind": "normal",
+      "dur": 0.91,
+      "narration": "Beni menang.",
+      "text": "Beni menang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Beni menang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 12.73,
+      "narration": "Rahasianya, injakan pemain bikin tanah makin padat. Air jadi susah masuk. Saat tabung Beni mencabut sebagian tanah, lubang yang tersisa membuka jalan buat air dan udara mencapai akar.",
+      "text": "Rahasianya",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rahasianya",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 5.0,
+      "narration": "Jalu mendekat. “Ben, pinjam alatnya, dong.” Beni nyengir. “Buat main kelereng?”",
+      "text": "Buat main kelereng?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Buat main kelereng?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Lalu lintas kaki dapat memadatkan tanah. Aerasi dengan tabung berongga mengangkat inti tanah sehingga air dan udara lebih mudah masuk ke zona akar.",
+      "beats": [
+        "cara",
+        "tanah",
+        "beda",
+        "rahasia"
+      ],
+      "sources": [
+        "https://hgic.clemson.edu/factsheet/aerating-lawns/",
+        "https://extension.umn.edu/lawn-care/how-control-thatch-your-lawn"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Beni melubangi rumput di depan gawang. Dua ember air jadi penentu kontrak satu musim. Tokoh dan lomba ini fiktif. Tekniknya disebut aerasi inti dan dapat membantu air meresap pada tanah yang padat.",
+    "hashtags": [
+      "#lapangan",
+      "#aerasi",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Rumput *bolong* menang?",
+  "needs": [],
+  "captions": true,
+  "music": {
+    "track": "bed-funk"
+  }
+}
