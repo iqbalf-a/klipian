@@ -1,0 +1,297 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Petani Kranberi yang Sengaja Menenggelamkan Kebunnya",
+  "titles": [
+    "Petani Kranberi yang Sengaja Menenggelamkan Kebunnya",
+    "Kebun Kranberi Kebanjiran, Kok Truknya Penuh Duluan?",
+    "Kenapa Air di Kebun Bu Lastri Berubah Merah?"
+  ],
+  "duration": 63.89,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 2.73,
+      "narration": "Bu Lastri menenggelamkan satu kebun kranberi.",
+      "text": "Kebunnya ditenggelamkan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kebunnya ditenggelamkan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kontrak",
+      "kind": "normal",
+      "dur": 5.91,
+      "narration": "Lastri dan Pak Kadir berebut kontrak pabrik jus. Yang truknya penuh duluan menang.",
+      "text": "Kontrak pabrik jus",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kontrak pabrik jus",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lele",
+      "kind": "normal",
+      "dur": 2.73,
+      "narration": "Kadir ngakak. “Sekalian ternak lele, Bu!”",
+      "text": "Kolam lele",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kolam lele",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "unggul",
+      "kind": "normal",
+      "dur": 6.36,
+      "narration": "Lastri cuma senyum. Kadir sudah mengangkut peti ketujuh, sementara sopir truk Lastri masih ngorok.",
+      "text": "Peti ketujuh",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Peti ketujuh",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mesin",
+      "kind": "normal",
+      "dur": 4.55,
+      "narration": "Lastri menyalakan mesin. Bilahnya berputar menyisir tanaman di bawah air.",
+      "text": "Bilah berputar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bilah berputar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "merah",
+      "kind": "normal",
+      "dur": 6.36,
+      "narration": "Satu bintik merah muncul di belakang mesin. Lalu ratusan. Permukaan air pun berubah merah.",
+      "text": "Bintik merah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bintik merah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 3.18,
+      "narration": "Kadir masih sempat meledek. “Jorannya ketinggalan, Bu!”",
+      "text": "Joran",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Joran",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kejar",
+      "kind": "normal",
+      "dur": 5.91,
+      "narration": "Saat truk Kadir hampir penuh, Lastri menarik pelampung panjang melingkari buah yang mengambang.",
+      "text": "Pelampung panjang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pelampung panjang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pompa",
+      "kind": "normal",
+      "dur": 5.0,
+      "narration": "Lastri menyalakan pompa. Kranberi berjatuhan ke bak truk seperti hujan merah.",
+      "text": "Hujan merah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hujan merah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "menang",
+      "kind": "normal",
+      "dur": 2.73,
+      "narration": "Sopir Lastri bangun. Truknya penuh duluan!",
+      "text": "Truk pertama",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Truk pertama",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 9.09,
+      "narration": "Rahasianya, setiap kranberi punya empat rongga udara. Itu yang bikin buahnya mengapung begitu lepas dari tangkai, jadi gampang dikumpulkan sekaligus.",
+      "text": "Empat rongga udara",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Empat rongga udara",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 8.64,
+      "narration": "Besoknya Kadir datang bawa jaring. Lastri nyengir. “Mau nangkap lele, Pak?” Kadir menjawab, “Mau nangkap kontrak tahun depan, Bu.”",
+      "text": "Bawa jaring",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bawa jaring",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Dalam panen basah, petani menggenangi petak kranberi dan memakai mesin berputar untuk melepaskan buah dari tangkainya.",
+      "beats": [
+        "hook",
+        "mesin",
+        "merah"
+      ],
+      "sources": [
+        "https://github.com/closedLoop/steelthumb-almanac/blob/54d2abbe6163d702728c0ed34669741fc1b12677/skills/steelthumb-almanac/references/procedures/harvest-cranberry.md#L150"
+      ]
+    },
+    {
+      "text": "Empat rongga udara di dalam kranberi membantu buahnya mengapung setelah terlepas.",
+      "beats": [
+        "merah",
+        "rahasia"
+      ],
+      "sources": [
+        "https://github.com/predlico/rag-mechanisms-evaluation/blob/6c044465c5caedd62f7a6487213ef15ccd7af0c5/Multihop-RAG/parsed/Cranberries_%20A%20Thanksgiving%20Staple%20With%20a%20Rich%20History%20and%20Unique%20Biology.txt#L35",
+        "https://github.com/closedLoop/steelthumb-almanac/blob/54d2abbe6163d702728c0ed34669741fc1b12677/skills/steelthumb-almanac/references/procedures/harvest-cranberry.md#L150"
+      ]
+    },
+    {
+      "text": "Buah yang terapung dapat dikumpulkan dengan pembatas apung dan dipindahkan memakai pompa untuk diolah, termasuk menjadi jus.",
+      "beats": [
+        "kontrak",
+        "kejar",
+        "pompa",
+        "rahasia"
+      ],
+      "sources": [
+        "https://github.com/closedLoop/steelthumb-almanac/blob/54d2abbe6163d702728c0ed34669741fc1b12677/skills/steelthumb-almanac/references/procedures/harvest-cranberry.md#L150"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Pak Kadir sudah mengangkut peti ketujuh saat sopir Bu Lastri masih tidur. Lalu air di kebun Lastri mulai memerah. Tokoh dan lomba mengisi truk ini fiktif. Teknik panen basah kranberi dan empat rongga udara di dalam buahnya nyata.",
+    "hashtags": [
+      "#kranberi",
+      "#panen",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Kok airnya jadi *merah*?",
+  "needs": [
+    "Petak kranberi bertanggul, pintu air, tanaman merambat rendah, gudang kemas, rumah pekerja dan dermaga muat",
+    "Lastri, Kadir dan sopir, dua truk dengan bak seukuran, peti panen, jaring tangan",
+    "Mesin panen dengan bilah putar, pembatas apung, pompa buah, selang dan pemisah air di atas bak",
+    "Kranberi merah utuh dan potongan melintang dengan empat ruang udara"
+  ],
+  "captions": true,
+  "music": {
+    "track": "bed-picnic"
+  }
+}
