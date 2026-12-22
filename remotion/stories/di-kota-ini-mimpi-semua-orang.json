@@ -1,0 +1,310 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Mimpi Semua Orang Ditayangkan di Langit",
+  "titles": [
+    "Di Kota Ini, Mimpi Semua Orang Ditayangkan di Langit",
+    "Satu Kota Dikejar Monster, Aku Malah Nyari Sandal",
+    "Ibu Punya Tiga Detik Buat Mengganti Mimpi Satu Kota"
+  ],
+  "duration": 120,
+  "thumb": "Siapa *monster* itu?",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 7.53,
+      "narration": "Di kota ini, mimpi semua orang ditayangkan di langit. Semalam, satu kota mimpi dikejar monster. Aku malah mimpi nyari sandal.",
+      "text": "Mimpi di langit",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mimpi di langit"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pasar",
+      "kind": "normal",
+      "dur": 7.53,
+      "narration": "Tiap subuh, pasar udah rame. Ada yang jual bubur, ada yang gelar tikar. Semua nebak mimpi siapa yang lagi tayang.",
+      "text": "Bioskop gratis",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bioskop gratis"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "siaran",
+      "kind": "normal",
+      "dur": 7.9,
+      "narration": "Kalau ada ayam ngejar tukang potong ayam, pasti mimpinya Bang Yanto. Kalau ayamnya naik motor, berarti Bang Yanto udah tidur nyenyak.",
+      "text": "Ketahuan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ketahuan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bisik",
+      "kind": "normal",
+      "dur": 8.28,
+      "narration": "Bisikan bisa masuk ke mimpi. Kalau bosan nonton Bapak nyanyi, adikku tinggal bisik, “Pak, ada kecoak.” Langsung bubar konser dangdut di langit.",
+      "text": "Bisa ganti acara",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bisa ganti acara"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "aturan",
+      "kind": "normal",
+      "dur": 7.9,
+      "narration": "Tiap jam enam pagi, apa pun yang pas di tengah langit bakal jatuh ke alun-alun. Ukurannya sama persis kayak di layar.",
+      "text": "Tepat jam enam",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tepat jam enam"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "durian",
+      "kind": "normal",
+      "dur": 6.4,
+      "narration": "Kemarin, kita kebagian durian segede rumah. Sampai sore, warga masih antre bawa baskom. Pak Lurah bawa gerobak.",
+      "text": "Durian runtuh",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Durian runtuh"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "foto",
+      "kind": "normal",
+      "dur": 10.54,
+      "narration": "Ibu ngajak foto bareng durian. “Ayo, senyum!” Aku langsung nutup muka pakai bantal bebek kesayanganku. Sejak ompong, aku takut difoto. Bantal itu kubawa ke mana-mana, sampai ke mimpi.",
+      "text": "Foto keluarga",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Foto keluarga"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "serbuan",
+      "kind": "normal",
+      "dur": 7.9,
+      "narration": "Tapi subuh tadi, semua layar mimpi nyambung jadi satu. Dari balik gedung, muncul kaki berbulu. Sekali injak, satu blok pertokoan rata.",
+      "text": "Satu mimpi",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu mimpi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kejar",
+      "kind": "normal",
+      "dur": 7.53,
+      "narration": "Warga lari ke jembatan. Monsternya ngejar sambil teriak. Suaranya bikin kaca pecah. Di rumah, Ibu masih bangun, nonton dari jendela.",
+      "text": "Lari ke jembatan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lari ke jembatan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sandal",
+      "kind": "normal",
+      "dur": 7.9,
+      "narration": "Di mimpiku, aku lagi jongkok di antara gedung-gedung kecil. Sandal kiriku hanyut di sungai. Orang sekampung naik sandalku kayak naik rakit!",
+      "text": "Sandal kiri",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sandal kiri"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "teriak",
+      "kind": "normal",
+      "dur": 7.53,
+      "narration": "Aku teriak, “Woi, jangan dibawa! Itu sandalku!” Di langit, monster itu teriak barengan. Terus Ibu lihat gigi depannya. Ompong satu.",
+      "text": "Tunggu dulu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tunggu dulu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sadar",
+      "kind": "normal",
+      "dur": 6.4,
+      "narration": "Lah, monster itu aku! Badanku pas di tengah langit. Kalau aku jatuh, satu kota beneran bisa gepeng.",
+      "text": "Itu aku",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Itu aku"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "waktu",
+      "kind": "normal",
+      "dur": 4.89,
+      "narration": "Tinggal tiga detik. Ibu lari ke kasur. Dua. Ibu mendekat. Satu. “Ayo, senyum!”",
+      "text": "Tiga detik",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga detik"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jatuh",
+      "kind": "normal",
+      "dur": 10.16,
+      "narration": "Di mimpi, aku langsung nutup muka pakai bantal. Tepat jam enam, bantal bebek kuning segede stadion jatuh dari langit. Empuk banget. Menara jam sampai mantul dua kali.",
+      "text": "Tutup muka",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tutup muka"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ulang",
+      "kind": "result",
+      "dur": 10.91,
+      "narration": "Begitu bangun, aku meluk Ibu. Kali ini aku yang ngajak foto. Malam ini, Bapak duduk di samping kasurku sambil megang brosur mobil. Baru aku merem, dia udah mulai bisik-bisik.",
+      "text": "Giliran Bapak",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Giliran Bapak"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Setiap jam enam pagi, apa pun yang ada di tengah layar mimpi jatuh ke alun-alun. Kemarin durian. Pagi ini monster raksasa. Ibu cuma punya tiga detik buat mengganti tayangannya.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "hook — Mulai dengan telapak raksasa di layar awan di atas deretan atap. Ikuti pantulannya di genangan hingga kaki anak dengan satu sandal hijau. Sembunyikan wajah dan ukuran aslinya.",
+    "pasar — Beri kota 4 detik penuh. Dari atas menara jam, perlihatkan beberapa blok rumah, pasar, lampu warung, angkot berbelok, warga menyeberang dan pedagang membuka tenda. Turun mengikuti pengantar bubur ke keluarga di tikar. Setiap orang punya tujuan dan tempo berbeda.",
+    "siaran — Ikuti telunjuk penonton ke petak mimpi di langit ungu. Bang Yanto bercelemek merah lari melewati kios tutup. Ayam berhelm menyusul naik motor di jalur kosong. Potong ke warga tertawa.",
+    "bisik — Di kamar, adik berkuncir bersandar di sisi ranjang Bapak yang berbaring. Bapak memainkan gitar dalam mimpi, kecoak mendekati mikrofon. Pemain dan penonton bubar lewat jalur terpisah.",
+    "aturan — Tunjukkan lingkaran emas di pusat layar tepat di atas ubin bintang alun-alun. Jaga arah pandang dari arloji pedagang ke menara jam merah dan langit. Latar kilas balik pagi sebelumnya.",
+    "durian — Durian mendarat di bintang kosong. Riak debu, tenda berkibar, lalu warga datang bergiliran. Ikuti baskom kecil sampai bak gerobak Pak Lurah yang luar biasa besar.",
+    "foto — Ibu berkerudung toska mengangkat ponsel. Anak berambut two block memakai piyama biru berbintang, sandal hijau dan membawa bantal bebek kuning berparuh jingga. Sisakan satu celah gigi depan. Perlihatkan refleks menutup muka lalu hasil foto.",
+    "serbuan — Kembali ke langit menjelang pagi. Satukan petak dari berbagai sudut ke satu mimpi bersama. Kamera rendah mengikuti kaki berbulu di jalan yang sudah dikosongkan. Toko lipat seperti karton, gelombang menggulung kanopi, warga berlari menjauh.",
+    "kejar — Lacak warga dari samping hingga jembatan lengkung, langkah sesuai perpindahan dan tanpa tabrakan. Gelombang suara meretakkan kaca kios kosong. Sambung ke kaca kamar yang utuh. Ibu menatap layar dari jendela.",
+    "sandal — Mulai dari mata anak, ikuti pandangannya ke sandal kiri hijau bertali putih yang terapung. Warga naik lewat sisi rendah jembatan menuju sandal. Menara jam dan jembatan sama pada kedua skala.",
+    "teriak — Cocokkan gerak mulut pada dua sudut dalam satu teriakan. Pandangan Ibu dari ambang jendela beralih dari celah gigi di layar ke anak yang tidur memeluk bantal. Tahan reaksinya.",
+    "sadar — Mundur dari wajah hingga terlihat tubuh raksasa berbulu dengan motif bintang dan satu sandal kanan. Tampilkan garis pandang langsung ke alun-alun nyata di bawah lingkaran emas.",
+    "waktu — Ikuti Ibu dari jendela ke tempat tidur. Tampilkan detik 57, 58, 59 pada jam digital di meja. Di hitungan terakhir Ibu berbisik, tangan anak mulai menggenggam bantal.",
+    "jatuh — Bantal menutupi badan raksasa dan memenuhi lingkaran. Lacak bantal bebek raksasa turun ke lapangan kosong. Kompresi, gelombang warna dan dua pantulan puncak menara. Ibu memeluk anak yang terbangun di kamar.",
+    "ulang — Anak tersenyum lebar di foto bersama Ibu, gigi ompong terlihat. Larut ke malam di kamar yang sama. Bapak membuka brosur mobil, anak mengintip curiga lalu memejamkan mata. Ikuti pantulan lampu mobil di jendela ke layar mimpi pembuka."
+  ],
+  "music": {
+    "track": "none"
+  }
+}
