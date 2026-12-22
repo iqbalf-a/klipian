@@ -8,18 +8,43 @@ These bind only videos for the `klipian-intip` profile (look 2d; some of its old
 
 Why: one look per channel, and in YouTube Studio (2026-12-06) the 2d videos kept more viewers than the iso ones (median stayed 51.6 % against 47.6 %, views about the same: 1,270 against 1,322).
 
-## Story shape and hook (ian 2026-12-05, after the yt-audit of the channel with YouTube Studio data)
+## Intip Yuk — Sains di Balik Kebiasaan Kita (2026-12-22)
 
-**Every story is a dongeng: a named person holds an everyday rule or myth, someone challenges it, and the true fact settles it near the end.**
+**Default for new Shorts** — Open directly on a familiar habit. Show what people expect it to do, then use one visible mechanism to explain why the result can differ. Speak to the viewer in conversational Indonesian using “kamu” or “kita”. Skip character introductions, invented dialogue and personal backstories. Use the B47 dongeng or kisah format only when explicitly requested.
 
-Why: YouTube Studio, 37 Shorts (2026-11-09 to 12-04), "Stayed to watch" since published. Stayed 55 % or more: median 1,435 views (10 videos); under 40 %: median 789 (9 videos). Channel median 47.7 % stayed, 26 % of each video watched. The two best by stayed and by watch time were the only two dongeng videos: *Minum air es habis makan bikin gemuk?* (66.8 %, 37 s average, first sentence "Bu Sumi melarang pelanggan minum es habis makan.") and *Kenapa pusing saat berdiri tiba-tiba?* (65.9 %, 53 s average, "Kak Laras menyuruh pelanggannya berhitung dulu sebelum berdiri."). The worst opened on the answer ("Charger ini masih makan listrik." 28.9 %, "Bunyi perutmu bukan teriakan minta makan." 31.5 %, "Bukan pertanda. Ini ototmu kelelahan." 36.0 %) or on a question everyone thinks they know ("Kenapa balon helium naik ke atas?" 28.6 %). The retention curve of *Bunyi krek jari* drops hard from 4 s to 10 s, right where the narration turns into a textbook sentence after the sting.
+Choose a habit familiar to viewers in Indonesia, at home, in the kitchen, on a device or in their own body. Check previous uploads for duplicates. Verify the belief and mechanism against reliable sources before scripting. Keep conditions that affect the result, especially for health and safety. If the evidence supports the habit, explain why it works or choose another topic. Never invent a reversal.
 
-1. **Shape:** dongeng (B47), also when the `-create` message has no `dongeng` token; `kisah` still wins when the message gives it.
-2. **First sentence** of the hook narration: a named person and the rule they hold, at most 10 words, with the verb of the rule ("melarang", "menyuruh", "selalu ..."). It never gives the answer, never denies a belief ("Bukan X. Ini Y."), never asks a question most viewers think they can answer. This narrows DESIGN.md B41 (3) for this profile: B41's example "Kakimu bukan tidur. Sarafnya kejepit." is the answer-first shape and is not used here; the rest of B41 holds.
-3. **The beat right after the hook** (after the sting, when the command asks for one: the sting is off by default, DESIGN.md B132) is the challenge: someone doubts or breaks the rule, in a short quoted line. No explanation sentence before the challenge has happened.
-4. **Topic:** something the viewer does or has at home or in their own body. Not gambling or lottery, not a climate or a setting Indonesia does not have.
+### Kebiasaan → anggapan → kejutan → pembuktian → kesimpulan
 
-Re-check these rules against "Stayed to watch" in YouTube Studio after the next 7 videos made with them (target: 60 % or more on average); they rest on 37 videos, of which only two were dongeng.
+Plan **25–35 seconds**, aiming for **30 seconds** when no length is specified. This replaces the general B74 planning default for this profile. Respect explicit durations and let the recorded voice determine the final runtime. The times below illustrate a 30-second Short.
+
+| Time | Beat | What the viewer sees and hears |
+| --- | --- | --- |
+| 0–3 s | Kebiasaan | Show the object in use from frame zero. Pair the action with a short, high-contrast hook readable on mute (B41, B44). Open on the habit and save the explanation for later. |
+| 3–6 s | Anggapan | State what people expect to happen and why they do it. Mark the assumption as a belief. |
+| 6–10 s | Kejutan | Show a surprising result or comparison that raises a specific question. |
+| 10–24 s | Pembuktian | Follow one cause and its effect. Time each change on screen to the words explaining it. |
+| 24–30 s | Kesimpulan | Answer the opening question with one practical takeaway. Return silently to the opening action for the loop (B12, B41). |
+
+For example, open on a remote with an exposed battery. “Remote macet, baterainya kamu putar-putar?” Show the remote working again. “Kok bisa nyala lagi padahal baterainya masih sama?” Zoom in on the contact to explain how moving a loose battery can restore the connection. Make clear that the battery has gained no charge.
+
+Keep any invitation to comment to one short question on the last line of the description. Leave it out of the narration.
+
+### What gets screen time
+
+Keep the object or phenomenon at the centre. Aim for roughly 40% object in use, 30% mechanism and 20% comparison or demonstration. People are optional. Aim for about 10% human presence and keep it within 20% of runtime. A hand pressing a button or a mouth blowing on soup is usually enough. Use any remaining time for the demonstration.
+
+Choose the clearest 2D view for the evidence. A cutaway can expose a hidden contact, a close-up can show particles moving and a side-by-side comparison can isolate one changed condition. Keep the same object recognizable through the explanation.
+
+### Review after five published Shorts
+
+Compare the first five episodes with earlier Shorts at the same age, ideally seven days after publication. Record each video's views, stayed to watch and average percentage viewed. Compare medians and inspect individual results so one large spike cannot hide the typical outcome. Track subscribers per 1,000 views as a secondary measure.
+
+The 24 Nov–21 Dec 2026 Studio screenshots show 65.3% stayed to watch for Shorts overall. *Bayi Digundul* accounted for 41.6% of views in Advanced Mode. These figures predate the new format. They do not establish how an individual episode will perform.
+
+## Historical evidence for the previous format
+
+The November–December audit found that some openings giving away the answer lost viewers early. Only two of the 37 Shorts in the first audit used dongeng. Keep the question open until the demonstration. The earlier named-character rule has been retired.
 
 ## YouTube Studio, 28 days (Gemini in Studio, 2026-11-13 to 12-10; saved by ian 2026-12-12)
 
@@ -31,10 +56,3 @@ What Studio's Gemini reported (the last 2 days still processing; not re-measured
 - The best: *Sentakan jatuh pas mau tidur: ini dugaannya* (`ZZXmJ0manqM`), 39 s, 4,176 views (2,117 engaged), stayed 59.32 %, viewed 73.95 %. The only Short past 4,000 views: short, and watched nearly to the end.
 - 24,416 unique viewers in 3 months, 122 returning; 95.14 % of the traffic from the Shorts feed; +37 subscribers from 51 thousand views.
 - Topics close to daily life (a body phenomenon, a habit, a health myth) did better than general science.
-
-What it changes for this profile (with the rules above):
-
-5. **Plan 30 to 45 s, aim at 70 % viewed.** A `-create` with no length is 40 s (DESIGN.md B74); never plan over 45 s for this profile unless the message names a length. Cut breath pauses, repeated sentences and long explanations from the story; if a voice comes back over 45 s, say so in the stage 2 answer.
-6. **Stayed to watch 60 % or more is the hook's target:** the claim at word one, the big high-contrast text at frame 0 (B41, B44), readable without sound.
-7. **A short question for the comments** goes in the description's last line (and ian may pin it as a comment), never in the narration: the outro stays the silent loop-back (B12, B41).
-8. **Judge every 5 to 10 videos** on stayed to watch and percentage viewed, against this section's numbers; the channel was made on 2026-11-08, so 1K views a Short is the normal start.
