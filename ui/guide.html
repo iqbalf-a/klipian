@@ -59,6 +59,14 @@
       <li><a href="#bulk">Bulk render</a></li>
       <li><a href="#post">Post text for one clip</a></li>
       <li><a href="#motion">Motion video (the Motion page)</a></li>
+      <li lang="id"><a href="#social">Panduan akun media sosial</a>
+        <ol>
+          <li><a href="#tiktok">TikTok</a></li>
+          <li><a href="#facebook">Facebook Page</a></li>
+          <li><a href="#instagram">Instagram Reels</a></li>
+          <li><a href="#social-api">Persiapan API untuk pengembang</a></li>
+        </ol>
+      </li>
     </ol>
   </nav>
 
@@ -74,6 +82,7 @@
         <li><b>Cut clips from a long video:</b> Clips on the left, then <a href="#download">download</a> or add a video, and <a href="#claude">find clips with Claude</a>.</li>
         <li><b>Make a video from a topic:</b> Motion on the left, then <a href="#motion">Motion video</a>.</li>
         <li><b>Post to YouTube:</b> first <a href="#youtube">connect the channel (section A)</a>; it is a one-time setup, and the rest works without it.</li>
+        <li lang="id"><a href="#social">TikTok, Facebook, dan Instagram</a> — siapkan akun, hubungkan Facebook dengan Instagram, dan catat unggahan di Clips.</li>
         <li><b>Several clips at once:</b> <a href="#bulk">Bulk render</a>.</li>
       </ul>
     </div>
@@ -427,6 +436,84 @@
         <i>Template</i> kind (Klipian's template from a pasted AI answer) is hidden under <b>Advanced settings</b> and still works for
         old videos.</p>
       <p class="note">Things that are not in the library yet are not invented by the AI: it lists them in <code>needs</code>.</p>
+    </section>
+
+    <section id="social" lang="id">
+      <h2>I. TikTok, Facebook, dan Instagram</h2>
+      <p class="note"><b>Saat ini hanya YouTube yang bisa terhubung langsung ke Klipian.</b>
+        Kamu bisa menghubungkan Facebook Page dengan Instagram lewat Meta. Untuk TikTok, unggah lewat TikTok sendiri.
+        Kamu tidak perlu membuat aplikasi pengembang untuk mengikuti langkah-langkah ini.</p>
+      <p>Siapkan MP4 hasil render dan salin teks dari <b>Clips</b>. Periksa nama akun tujuan sebelum mengunggah,
+        terutama jika kamu mengelola beberapa profil. Untuk menjadwalkan unggahan, atur waktunya di platform tujuan.
+        Memilih <b>Scheduled</b> di Clips hanya menyimpan catatan.</p>
+
+      <h3 id="tiktok">TikTok</h3>
+      <ol>
+        <li>Masuk ke <a href="https://www.tiktok.com/upload" target="_blank" rel="noopener">TikTok Upload</a>.
+          Pastikan nama pengguna sesuai dengan akun yang akan menerbitkan video.</li>
+        <li>Pilih MP4, tempel caption, lalu periksa sampul, penonton, dan izin interaksi.
+          Pilih <b>Post</b> atau gunakan jadwal jika tersedia untuk akunmu.</li>
+        <li>Periksa video di profil atau daftar unggahan terjadwal di TikTok Studio.
+          Setelah tayang, pilih <b>Bagikan › Salin tautan</b>.</li>
+        <li>Di <b>Clips</b>, klik label <b>TT</b> pada video lalu <a href="#social-track">simpan statusnya</a>.</li>
+      </ol>
+
+      <h3 id="facebook">Facebook Page</h3>
+      <ol>
+        <li>Masuk ke Facebook dan pilih foto profil › <b>Lihat semua profil</b>. Beralih ke Halaman yang kamu kelola.
+          Jika Halaman tidak muncul, minta pengelola memeriksa aksesmu.</li>
+        <li>Buka <a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a>.
+          Pilih Halaman yang sama. Jika ingin mengunggah ke dua akun sekaligus,
+          <a href="#instagram">hubungkan Instagram dulu</a>.</li>
+        <li>Pilih <b>Buat reel</b>, centang tujuan yang diinginkan, unggah MP4, lalu periksa teks dan pratinjau
+          untuk tiap tujuan. Terbitkan atau jadwalkan.</li>
+        <li>Periksa <b>Konten</b> atau <b>Planner</b> di Meta Business Suite. Klipian belum punya label FB.
+          Simpan jadwal atau tautan Facebook di <b>Clips › Detail › Notes</b>.</li>
+      </ol>
+
+      <h3 id="instagram">Instagram Reels dan koneksi ke Facebook Page</h3>
+      <p>Jika hanya ingin mengunggah ke Instagram, buka aplikasi Instagram, pilih <b>+ › Reel</b>,
+        pilih video, tambahkan caption, lalu bagikan. Untuk mengelola kedua akun lewat Meta Business Suite, ikuti langkah berikut.</p>
+      <ol>
+        <li>Di Instagram, buka profil › ☰ › <b>Jenis akun dan fitur</b>. Jika akun masih pribadi,
+          pilih <b>Beralih ke akun profesional</b> lalu pilih <b>Kreator</b> atau <b>Bisnis</b>.
+          Akun profesional bersifat publik. Lewati langkah ini jika ingin menjaga akun tetap privat.</li>
+        <li>Dengan akun profesional, beralih ke <a href="#facebook">Halaman Facebook tujuan</a>.
+          Buka <b>Pengaturan &amp; privasi › Pengaturan › Akun tertaut › Instagram</b>.
+          Pilih <b>Hubungkan akun</b>, masuk ke Instagram, lalu periksa nama akun sebelum menyetujui akses.</li>
+        <li>Di Meta Business Suite, pilih <b>Buat reel</b>. Pastikan nama Halaman dan @Instagram yang benar
+          muncul sebagai tujuan. Jika Instagram belum muncul, periksa akses pengelolaan Halaman dan apakah akun
+          sudah tertaut ke Halaman lain. Nama menu bisa berbeda menurut bahasa dan versi aplikasi.</li>
+        <li>Jika sudah memilih Instagram saat menerbitkan dari Facebook, periksa hasilnya di Instagram sebelum
+          mengunggah lagi agar tidak ganda. Klik <b>IG</b> di Clips untuk mencatat hasilnya.</li>
+      </ol>
+
+      <h3 id="social-track">Mencatat unggahan TikTok dan Instagram</h3>
+      <p>Di dialog <b>Upload status</b>, periksa platform, pilih <b>Scheduled</b> untuk jadwal yang sudah
+        dikonfirmasi platform atau <b>Uploaded</b> untuk video yang sudah tayang. Isi tanggal dan jam,
+        tempel tautan posting di <b>Link (optional)</b> jika ada, lalu pilih <b>Save</b>.
+        Setelah video terjadwal tayang, ubah statusnya secara manual. Status TT dan IG dicatat terpisah.</p>
+
+      <h3 id="social-api">Persiapan API untuk pengembang</h3>
+      <p>Bagian ini untuk menyiapkan integrasi mendatang. Klipian belum menyediakan alamat pengalihan OAuth
+        atau tombol koneksi untuk ketiga platform ini. Jangan memakai alamat pengalihan YouTube,
+        membuka server lokal ke internet, atau menempelkan token dan secret ke Notes.</p>
+      <ul>
+        <li><b>TikTok.</b> Daftarkan aplikasi di <a href="https://developers.tiktok.com/" target="_blank" rel="noopener">TikTok for Developers</a>.
+          Tambahkan Login Kit dan <a href="https://developers.tiktok.com/doc/content-posting-api-get-started/" target="_blank" rel="noopener">Content Posting API</a>.
+          Pilih <code>video.upload</code> jika kreator menyelesaikan posting di TikTok atau <code>video.publish</code>
+          untuk Direct Post. Periksa persyaratan audit sebelum merencanakan publikasi publik.</li>
+        <li><b>Facebook.</b> Buat aplikasi di <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">Meta for Developers</a>.
+          Untuk jalur Facebook Login, siapkan akun penguji dengan akses Halaman. Periksa izin
+          <code>pages_show_list</code>, <code>pages_read_engagement</code> dan <code>pages_manage_posts</code>
+          di <a href="https://developers.facebook.com/docs/pages-api/" target="_blank" rel="noopener">Pages API</a>.</li>
+        <li><b>Instagram.</b> Untuk jalur <a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/" target="_blank" rel="noopener">Instagram API dengan Facebook Login</a>,
+          gunakan akun profesional yang tertaut ke Halaman tadi. Periksa izin <code>instagram_basic</code> dan
+          <code>instagram_content_publish</code> serta akses Halaman. Jalur Instagram Login memiliki izin berbeda.</li>
+      </ul>
+      <p>Setelah integrasi tersedia, daftarkan alamat pengalihan persis sesuai konfigurasi aplikasi.
+        Uji dengan akun penguji, pastikan identitas akun tujuan benar, lalu ikuti proses peninjauan
+        platform untuk izin yang dibutuhkan sebelum membuka akses ke pengguna lain.</p>
     </section>
 
     <footer class="guide-foot">This guide is in <code>ui/guide.html</code>. Keyboard: <kbd>,</kbd> <kbd>.</kbd> back/forward

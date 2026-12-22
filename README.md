@@ -424,6 +424,12 @@ works in every profile, the Guest included, and the file goes into that profile'
   (the dialog shows this command when it is missing). YouTube changes often, so the dialog has an
   **Update yt-dlp** button (it runs `pip install -U yt-dlp` in the `.venv`) and shows the version.
 
+## TikTok, Facebook and Instagram
+
+Open **Guide → Panduan akun media sosial** (`/guide#social`, in Indonesian) to link a Facebook Page
+to Instagram, post manually and record uploads in Clips. Only YouTube currently connects directly
+to Klipian. The [guide source](ui/guide.html) also lists API prerequisites for future integrations.
+
 ## YouTube upload
 
 Each profile can be connected to its own YouTube channel and upload its schedule rows
