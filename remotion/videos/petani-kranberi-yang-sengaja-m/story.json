@@ -1,0 +1,1016 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Petani Kranberi yang Sengaja Menenggelamkan Kebunnya",
+  "titles": [
+    "Petani Kranberi yang Sengaja Menenggelamkan Kebunnya",
+    "Kebun Kranberi Kebanjiran, Kok Truknya Penuh Duluan?",
+    "Kenapa Air di Kebun Bu Lastri Berubah Merah?"
+  ],
+  "duration": 74.8,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.69,
+      "narration": "Bu Lastri menenggelamkan satu kebun kranberi.",
+      "text": "Kebunnya ditenggelamkan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kebunnya ditenggelamkan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Bu",
+          "a": 0,
+          "b": 0.21
+        },
+        {
+          "w": "Lastri",
+          "a": 0.21,
+          "b": 0.75
+        },
+        {
+          "w": "menenggelamkan",
+          "a": 0.75,
+          "b": 1.7
+        },
+        {
+          "w": "satu",
+          "a": 1.7,
+          "b": 2.28
+        },
+        {
+          "w": "kebun",
+          "a": 2.28,
+          "b": 2.74
+        },
+        {
+          "w": "kranberi.",
+          "a": 2.74,
+          "b": 3.31
+        }
+      ]
+    },
+    {
+      "id": "kontrak",
+      "kind": "normal",
+      "dur": 6.81,
+      "narration": "Lastri dan Pak Kadir berebut kontrak pabrik jus. Yang truknya penuh duluan menang.",
+      "text": "Kontrak pabrik jus",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kontrak pabrik jus",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lastri",
+          "a": 0.0,
+          "b": 0.34
+        },
+        {
+          "w": "dan",
+          "a": 0.34,
+          "b": 0.53
+        },
+        {
+          "w": "Pak",
+          "a": 0.53,
+          "b": 0.69
+        },
+        {
+          "w": "Kadir",
+          "a": 0.69,
+          "b": 1.0
+        },
+        {
+          "w": "berebut",
+          "a": 1.0,
+          "b": 1.54
+        },
+        {
+          "w": "kontrak",
+          "a": 1.54,
+          "b": 1.97
+        },
+        {
+          "w": "pabrik",
+          "a": 1.97,
+          "b": 2.41
+        },
+        {
+          "w": "jus.",
+          "a": 2.41,
+          "b": 2.72
+        },
+        {
+          "w": "Yang",
+          "a": 3.0,
+          "b": 3.18
+        },
+        {
+          "w": "truknya",
+          "a": 3.18,
+          "b": 3.58
+        },
+        {
+          "w": "penuh",
+          "a": 3.58,
+          "b": 3.87
+        },
+        {
+          "w": "duluan",
+          "a": 3.87,
+          "b": 4.21
+        },
+        {
+          "w": "menang.",
+          "a": 4.57,
+          "b": 4.82
+        }
+      ]
+    },
+    {
+      "id": "lele",
+      "kind": "normal",
+      "dur": 4.02,
+      "narration": "Kadir ngakak. “Sekalian ternak lele, Bu!”",
+      "text": "Kolam lele",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kolam lele",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kadir",
+          "a": 0.0,
+          "b": 0.52
+        },
+        {
+          "w": "ngakak.",
+          "a": 0.52,
+          "b": 1.04
+        },
+        {
+          "w": "“Sekalian",
+          "a": 1.61,
+          "b": 2.01
+        },
+        {
+          "w": "ternak",
+          "a": 2.01,
+          "b": 2.3
+        },
+        {
+          "w": "lele,",
+          "a": 2.3,
+          "b": 2.62
+        },
+        {
+          "w": "Bu!”",
+          "a": 2.62,
+          "b": 2.97
+        }
+      ]
+    },
+    {
+      "id": "unggul",
+      "kind": "normal",
+      "dur": 7.37,
+      "narration": "Lastri cuma senyum. Kadir sudah mengangkut peti ketujuh, sementara sopir truk Lastri masih ngorok.",
+      "text": "Peti ketujuh",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Peti ketujuh",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lastri",
+          "a": 0.0,
+          "b": 0.39
+        },
+        {
+          "w": "cuma",
+          "a": 0.39,
+          "b": 0.6
+        },
+        {
+          "w": "senyum.",
+          "a": 0.6,
+          "b": 0.98
+        },
+        {
+          "w": "Kadir",
+          "a": 2.07,
+          "b": 2.39
+        },
+        {
+          "w": "sudah",
+          "a": 2.39,
+          "b": 2.6
+        },
+        {
+          "w": "mengangkut",
+          "a": 2.6,
+          "b": 3.03
+        },
+        {
+          "w": "peti",
+          "a": 3.03,
+          "b": 3.33
+        },
+        {
+          "w": "ketujuh,",
+          "a": 3.33,
+          "b": 3.89
+        },
+        {
+          "w": "sementara",
+          "a": 4.4,
+          "b": 4.85
+        },
+        {
+          "w": "sopir",
+          "a": 4.85,
+          "b": 5.1
+        },
+        {
+          "w": "truk",
+          "a": 5.1,
+          "b": 5.27
+        },
+        {
+          "w": "Lastri",
+          "a": 5.27,
+          "b": 5.61
+        },
+        {
+          "w": "masih",
+          "a": 5.61,
+          "b": 5.9
+        },
+        {
+          "w": "ngorok.",
+          "a": 5.9,
+          "b": 6.23
+        }
+      ]
+    },
+    {
+      "id": "mesin",
+      "kind": "normal",
+      "dur": 5.39,
+      "narration": "Lastri menyalakan mesin. Bilahnya berputar menyisir tanaman di bawah air.",
+      "text": "Bilah berputar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bilah berputar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lastri",
+          "a": 0.0,
+          "b": 0.35
+        },
+        {
+          "w": "menyalakan",
+          "a": 0.35,
+          "b": 0.78
+        },
+        {
+          "w": "mesin.",
+          "a": 0.78,
+          "b": 1.1
+        },
+        {
+          "w": "Bilahnya",
+          "a": 1.91,
+          "b": 2.37
+        },
+        {
+          "w": "berputar",
+          "a": 2.37,
+          "b": 2.78
+        },
+        {
+          "w": "menyisir",
+          "a": 2.78,
+          "b": 3.18
+        },
+        {
+          "w": "tanaman",
+          "a": 3.18,
+          "b": 3.59
+        },
+        {
+          "w": "di",
+          "a": 3.59,
+          "b": 3.71
+        },
+        {
+          "w": "bawah",
+          "a": 3.71,
+          "b": 4.04
+        },
+        {
+          "w": "air.",
+          "a": 4.04,
+          "b": 4.27
+        }
+      ]
+    },
+    {
+      "id": "merah",
+      "kind": "normal",
+      "dur": 9.29,
+      "narration": "Satu bintik merah muncul di belakang mesin. Lalu ratusan. Permukaan air pun berubah merah.",
+      "text": "Bintik merah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bintik merah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Satu",
+          "a": 0.0,
+          "b": 0.47
+        },
+        {
+          "w": "bintik",
+          "a": 0.47,
+          "b": 0.76
+        },
+        {
+          "w": "merah",
+          "a": 0.76,
+          "b": 1.05
+        },
+        {
+          "w": "muncul",
+          "a": 1.05,
+          "b": 1.39
+        },
+        {
+          "w": "di",
+          "a": 1.39,
+          "b": 1.47
+        },
+        {
+          "w": "belakang",
+          "a": 1.47,
+          "b": 1.88
+        },
+        {
+          "w": "mesin.",
+          "a": 1.88,
+          "b": 2.2
+        },
+        {
+          "w": "Lalu",
+          "a": 3.21,
+          "b": 3.75
+        },
+        {
+          "w": "ratusan.",
+          "a": 3.75,
+          "b": 4.37
+        },
+        {
+          "w": "Permukaan",
+          "a": 5.29,
+          "b": 5.74
+        },
+        {
+          "w": "air",
+          "a": 5.74,
+          "b": 5.95
+        },
+        {
+          "w": "pun",
+          "a": 5.95,
+          "b": 6.17
+        },
+        {
+          "w": "berubah",
+          "a": 6.17,
+          "b": 6.52
+        },
+        {
+          "w": "merah.",
+          "a": 6.52,
+          "b": 6.88
+        }
+      ]
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 3.78,
+      "narration": "Kadir masih sempat meledek. “Jorannya ketinggalan, Bu!”",
+      "text": "Joran",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Joran",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kadir",
+          "a": 0.0,
+          "b": 0.29
+        },
+        {
+          "w": "masih",
+          "a": 0.29,
+          "b": 0.56
+        },
+        {
+          "w": "sempat",
+          "a": 0.56,
+          "b": 0.84
+        },
+        {
+          "w": "meledek.",
+          "a": 0.84,
+          "b": 1.18
+        },
+        {
+          "w": "“Jorannya",
+          "a": 1.63,
+          "b": 2.11
+        },
+        {
+          "w": "ketinggalan,",
+          "a": 2.11,
+          "b": 2.58
+        },
+        {
+          "w": "Bu!”",
+          "a": 2.58,
+          "b": 2.91
+        }
+      ]
+    },
+    {
+      "id": "kejar",
+      "kind": "normal",
+      "dur": 5.78,
+      "narration": "Saat truk Kadir hampir penuh, Lastri menarik pelampung panjang melingkari buah yang mengambang.",
+      "text": "Pelampung panjang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pelampung panjang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Saat",
+          "a": 0.0,
+          "b": 0.21
+        },
+        {
+          "w": "truk",
+          "a": 0.21,
+          "b": 0.38
+        },
+        {
+          "w": "Kadir",
+          "a": 0.38,
+          "b": 0.69
+        },
+        {
+          "w": "hampir",
+          "a": 0.69,
+          "b": 1.05
+        },
+        {
+          "w": "penuh,",
+          "a": 1.05,
+          "b": 1.37
+        },
+        {
+          "w": "Lastri",
+          "a": 1.8,
+          "b": 2.19
+        },
+        {
+          "w": "menarik",
+          "a": 2.19,
+          "b": 2.48
+        },
+        {
+          "w": "pelampung",
+          "a": 2.48,
+          "b": 2.9
+        },
+        {
+          "w": "panjang",
+          "a": 2.9,
+          "b": 3.23
+        },
+        {
+          "w": "melingkari",
+          "a": 3.23,
+          "b": 3.74
+        },
+        {
+          "w": "buah",
+          "a": 3.74,
+          "b": 3.96
+        },
+        {
+          "w": "yang",
+          "a": 3.96,
+          "b": 4.18
+        },
+        {
+          "w": "mengambang.",
+          "a": 4.18,
+          "b": 4.73
+        }
+      ]
+    },
+    {
+      "id": "pompa",
+      "kind": "normal",
+      "dur": 5.83,
+      "narration": "Lastri menyalakan pompa. Kranberi berjatuhan ke bak truk seperti hujan merah.",
+      "text": "Hujan merah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hujan merah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lastri",
+          "a": 0.0,
+          "b": 0.3
+        },
+        {
+          "w": "menyalakan",
+          "a": 0.3,
+          "b": 0.71
+        },
+        {
+          "w": "pompa.",
+          "a": 0.71,
+          "b": 0.94
+        },
+        {
+          "w": "Kranberi",
+          "a": 1.97,
+          "b": 2.43
+        },
+        {
+          "w": "berjatuhan",
+          "a": 2.43,
+          "b": 2.98
+        },
+        {
+          "w": "ke",
+          "a": 2.98,
+          "b": 3.1
+        },
+        {
+          "w": "bak",
+          "a": 3.1,
+          "b": 3.29
+        },
+        {
+          "w": "truk",
+          "a": 3.29,
+          "b": 3.55
+        },
+        {
+          "w": "seperti",
+          "a": 3.55,
+          "b": 3.93
+        },
+        {
+          "w": "hujan",
+          "a": 3.93,
+          "b": 4.29
+        },
+        {
+          "w": "merah.",
+          "a": 4.29,
+          "b": 4.59
+        }
+      ]
+    },
+    {
+      "id": "menang",
+      "kind": "normal",
+      "dur": 3.65,
+      "narration": "Sopir Lastri bangun. Truknya penuh duluan!",
+      "text": "Truk pertama",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Truk pertama",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Sopir",
+          "a": 0.0,
+          "b": 0.3
+        },
+        {
+          "w": "Lastri",
+          "a": 0.3,
+          "b": 0.63
+        },
+        {
+          "w": "bangun.",
+          "a": 0.63,
+          "b": 1.03
+        },
+        {
+          "w": "Truknya",
+          "a": 1.56,
+          "b": 2.0
+        },
+        {
+          "w": "penuh",
+          "a": 2.0,
+          "b": 2.31
+        },
+        {
+          "w": "duluan!",
+          "a": 2.31,
+          "b": 2.72
+        }
+      ]
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 9.12,
+      "narration": "Rahasianya, setiap kranberi punya empat rongga udara. Itu yang bikin buahnya mengapung begitu lepas dari tangkai, jadi gampang dikumpulkan sekaligus.",
+      "text": "Empat rongga udara",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Empat rongga udara",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Rahasianya,",
+          "a": 0.0,
+          "b": 0.71
+        },
+        {
+          "w": "setiap",
+          "a": 1.07,
+          "b": 1.53
+        },
+        {
+          "w": "kranberi",
+          "a": 1.53,
+          "b": 2.02
+        },
+        {
+          "w": "punya",
+          "a": 2.02,
+          "b": 2.25
+        },
+        {
+          "w": "empat",
+          "a": 2.25,
+          "b": 2.57
+        },
+        {
+          "w": "rongga",
+          "a": 2.57,
+          "b": 2.98
+        },
+        {
+          "w": "udara.",
+          "a": 2.98,
+          "b": 3.41
+        },
+        {
+          "w": "Itu",
+          "a": 3.94,
+          "b": 4.11
+        },
+        {
+          "w": "yang",
+          "a": 4.11,
+          "b": 4.27
+        },
+        {
+          "w": "bikin",
+          "a": 4.27,
+          "b": 4.52
+        },
+        {
+          "w": "buahnya",
+          "a": 4.52,
+          "b": 4.85
+        },
+        {
+          "w": "mengapung",
+          "a": 4.85,
+          "b": 5.25
+        },
+        {
+          "w": "begitu",
+          "a": 5.25,
+          "b": 5.59
+        },
+        {
+          "w": "lepas",
+          "a": 5.59,
+          "b": 5.89
+        },
+        {
+          "w": "dari",
+          "a": 5.89,
+          "b": 6.12
+        },
+        {
+          "w": "tangkai,",
+          "a": 6.12,
+          "b": 6.53
+        },
+        {
+          "w": "jadi",
+          "a": 6.92,
+          "b": 7.11
+        },
+        {
+          "w": "gampang",
+          "a": 7.11,
+          "b": 7.41
+        },
+        {
+          "w": "dikumpulkan",
+          "a": 7.41,
+          "b": 7.94
+        },
+        {
+          "w": "sekaligus.",
+          "a": 7.94,
+          "b": 8.43
+        }
+      ]
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 8.37,
+      "narration": "Besoknya Kadir datang bawa jaring. Lastri nyengir. “Mau nangkap lele, Pak?” Kadir menjawab, “Mau nangkap kontrak tahun depan, Bu.”",
+      "text": "Bawa jaring",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bawa jaring",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Besoknya",
+          "a": 0.0,
+          "b": 0.49
+        },
+        {
+          "w": "Kadir",
+          "a": 0.49,
+          "b": 0.81
+        },
+        {
+          "w": "datang",
+          "a": 0.81,
+          "b": 1.11
+        },
+        {
+          "w": "bawa",
+          "a": 1.11,
+          "b": 1.35
+        },
+        {
+          "w": "jaring.",
+          "a": 1.35,
+          "b": 1.68
+        },
+        {
+          "w": "Lastri",
+          "a": 2.66,
+          "b": 3.0
+        },
+        {
+          "w": "nyengir.",
+          "a": 3.0,
+          "b": 3.33
+        },
+        {
+          "w": "“Mau",
+          "a": 3.93,
+          "b": 4.07
+        },
+        {
+          "w": "nangkap",
+          "a": 4.07,
+          "b": 4.34
+        },
+        {
+          "w": "lele,",
+          "a": 4.34,
+          "b": 4.57
+        },
+        {
+          "w": "Pak?”",
+          "a": 4.57,
+          "b": 4.72
+        },
+        {
+          "w": "Kadir",
+          "a": 5.65,
+          "b": 5.89
+        },
+        {
+          "w": "menjawab,",
+          "a": 5.89,
+          "b": 6.23
+        },
+        {
+          "w": "“Mau",
+          "a": 7.08,
+          "b": 7.24
+        },
+        {
+          "w": "nangkap",
+          "a": 7.24,
+          "b": 7.48
+        },
+        {
+          "w": "kontrak",
+          "a": 7.48,
+          "b": 7.76
+        },
+        {
+          "w": "tahun",
+          "a": 7.76,
+          "b": 7.99
+        },
+        {
+          "w": "depan,",
+          "a": 7.99,
+          "b": 8.23
+        },
+        {
+          "w": "Bu.”",
+          "a": 8.23,
+          "b": 8.37
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Dalam panen basah, petani menggenangi petak kranberi dan memakai mesin berputar untuk melepaskan buah dari tangkainya.",
+      "beats": [
+        "hook",
+        "mesin",
+        "merah"
+      ],
+      "sources": [
+        "https://github.com/closedLoop/steelthumb-almanac/blob/54d2abbe6163d702728c0ed34669741fc1b12677/skills/steelthumb-almanac/references/procedures/harvest-cranberry.md#L150"
+      ]
+    },
+    {
+      "text": "Empat rongga udara di dalam kranberi membantu buahnya mengapung setelah terlepas.",
+      "beats": [
+        "merah",
+        "rahasia"
+      ],
+      "sources": [
+        "https://github.com/predlico/rag-mechanisms-evaluation/blob/6c044465c5caedd62f7a6487213ef15ccd7af0c5/Multihop-RAG/parsed/Cranberries_%20A%20Thanksgiving%20Staple%20With%20a%20Rich%20History%20and%20Unique%20Biology.txt#L35",
+        "https://github.com/closedLoop/steelthumb-almanac/blob/54d2abbe6163d702728c0ed34669741fc1b12677/skills/steelthumb-almanac/references/procedures/harvest-cranberry.md#L150"
+      ]
+    },
+    {
+      "text": "Buah yang terapung dapat dikumpulkan dengan pembatas apung dan dipindahkan memakai pompa untuk diolah, termasuk menjadi jus.",
+      "beats": [
+        "kontrak",
+        "kejar",
+        "pompa",
+        "rahasia"
+      ],
+      "sources": [
+        "https://github.com/closedLoop/steelthumb-almanac/blob/54d2abbe6163d702728c0ed34669741fc1b12677/skills/steelthumb-almanac/references/procedures/harvest-cranberry.md#L150"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Pak Kadir sudah mengangkut peti ketujuh saat sopir Bu Lastri masih tidur. Lalu air di kebun Lastri mulai memerah. Tokoh dan lomba mengisi truk ini fiktif. Teknik panen basah kranberi dan empat rongga udara di dalam buahnya nyata.",
+    "hashtags": [
+      "#kranberi",
+      "#panen",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Kok airnya jadi *merah*?",
+  "needs": [
+    "Petak kranberi bertanggul, pintu air, tanaman merambat rendah, gudang kemas, rumah pekerja dan dermaga muat",
+    "Lastri, Kadir dan sopir, dua truk dengan bak seukuran, peti panen, jaring tangan",
+    "Mesin panen dengan bilah putar, pembatas apung, pompa buah, selang dan pemisah air di atas bak",
+    "Kranberi merah utuh dan potongan melintang dengan empat ruang udara"
+  ],
+  "captions": true,
+  "music": {
+    "track": "bed-picnic"
+  }
+}
