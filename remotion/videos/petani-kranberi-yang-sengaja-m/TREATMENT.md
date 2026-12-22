@@ -29,3 +29,5 @@ Arahan khusus rekaman ini dari pemilik profil, “lanjut audio ini saja”. Pert
 ## Pengecekan pengambilan gambar
 - Ambang gudang. Kamera mulai 3,06 m di belakang pintu geser dengan kedua tokoh dalam bukaan. Sisi daun pintu serta palang atas bergerak keluar bidang sebelum kamera sampai di halaman. Pertahankan ruang kanan saat Kadir mengangkat lengan.
 - Penanda peti ketujuh berada di atas topi Kadir, lalu empat rongga muncul saat kata “empat”. Tangan mengikuti koordinat gagang yang sama pada peti, pintu air, pompa, jaring dan penarik pembatas.
+- Saat kamera naik, Lastri menarik gagang lebih dekat dan lebih tinggi agar jangkauan tangan tepat di sudut atas. Sudut maksimum 58° pada pelampung. Gunakan satu gerakan berkesinambungan untuk menjaga genggaman sampai masuk ke bidikan pompa. Cek frame 1306, 1322, 1344, 1374, 1394, 1412, 1416 dan 1452.
+- Saat jaring muncul, pertahankan topi, wajah, siku dan lingkar jaring dalam bingkai. Kamera bergerak dari kanan Kadir menuju dua truk dan berakhir pada pandangan ke Lastri.

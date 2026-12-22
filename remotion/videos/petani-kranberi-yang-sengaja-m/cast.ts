@@ -30,7 +30,8 @@ const say=(a:number,b:number):Beat=>({t:wa(a),talk:words.slice(a,b+1).map(w=>[w.
 const grip=(t:number,end:number,fn:(t:number,side:number)=>Pt):Beat=>({t,dur:end-t,operate:{grip:t=>fn(t,1),gripL:t=>fn(t,-1),height:()=>1.12,lean:()=>0,stance:.22}});
 export const gateY=(t:number)=>.67+.34*ease(t,0,wa(3));
 export const crateY=(t:number)=>.63+.25*ease(t,wa(29),wa(31))-.07*ease(t,wa(32),wb(32));
-export const boomZ=(t:number)=>.46-.2*ease(t,wa(75),wa(78));
+export const boomZ=(t:number)=>.46-.36*ease(t,wa(75),wa(78));
+export const boomY=(t:number)=>.74+.125*ease(t,wa(75),wa(78));
 export const pumpY=(t:number)=>.98-.24*ease(t,wa(83),wa(85));
 export const netY=(t:number)=>.71+.16*ease(t,wa(121),wa(124))+.055*Math.sin(4*t);
 const tracks:Record<string,Beat[]>={
@@ -40,8 +41,7 @@ const tracks:Record<string,Beat[]>={
  {t:wa(21),face:"surprise",dur:.62},{t:wa(25),face:"laugh",dur:1.63},
  {t:wa(31),attend:[lx,.5,1.15]},grip(wa(39)-.5,wa(49),(t,s)=>[lx+s*.205,.86+.035*Math.sin(t*8),.23]),
  {t:wa(60),attend:"kadir"},{t:wa(65),stance:"chest"},{t:wa(69),face:"laugh",dur:.69},
- {t:wa(71),attend:[lx,.33,1.4]},grip(wa(75)-.6,wa(83),(t,s)=>[lx+.16*s,.74,boomZ(t)]),
- grip(wa(83),wa(86)+.28,(t,s)=>[lx+.15*s,pumpY(t),.23]),
+ {t:wa(71),attend:[lx,.33,1.4]},grip(wa(75)-.6,wa(86)+.28,(t,s)=>t<wa(83)?[lx+.16*s,boomY(t),boomZ(t)]:[lx+.15*s,pumpY(t),.23]),
  {t:wa(115),attend:"kadir"},{t:wa(119),stance:"hip"},{t:wa(125),face:"laugh",dur:1.08},
  say(127,130),{t:wa(128),point:[.87,1.29,.24],dur:.72},{t:wa(137),hop:.092,dur:.69,laugh:true}],
  kadir:[
@@ -66,7 +66,7 @@ export const cast:typeof base={...base,actors(t,c){
   if(t<wa(95)){a.face.eyeL=a.face.eyeR="line";a.face.mouth.shape="o";a.face.tilt=15+4*Math.sin(5*t)}
   return [a];
  }
- if(set==="fill")return [actors[1]];
+ if(set==="fill"||set==="end"&&t<wa(125))return [actors[1]];
  if(set==="gate"||set==="boom"||set==="harvest"||set==="yard"&&t>=wa(28)&&t<wa(33))return [actors[set==="yard"?1:0]];
  return actors.slice(0,2);
 }};
@@ -112,7 +112,7 @@ export const shots:Shot[]=[
  shot(67,"joran",pair,lens(.04,.91,0,2.18,5,6)),
  shot(70,"muatan Kadir",lens(1.56,1.22,-2.69,2.68,25,31),lens(1.57,1.18,-2.53,2.47,19,25)),
  shot(75,"tarik pelampung",lens(lx,.83,.41,1.51,20,20),lens(lx,.74,.39,1.45,15,5)),
- shot(78,"lingkaran",bank,lens(0,.09,1.82,3.65,67,0)),
+ shot(78,"lingkaran",bank,lens(0,.09,1.82,3.84,58,0)),
  shot(83,"tombol pompa",lens(lx,.91,.3,1.15,15,-8),lens(lx,.76,.37,.95,20,-2)),
  shot(86,"pompa ke bak",truckHigh,lens(-.9,1.26,-1.92,2.51,18,-21),-.35),
  shot(90,"hujan merah",lens(-1.12,1.52,-2,.93,6,18),lens(-1.11,1.42,-2,1.02,14,-8)),
@@ -123,7 +123,7 @@ export const shots:Shot[]=[
  shot(107,"buah di tangkai",lens(0,-.22,0,.89,4,-16),lens(0,.07,0,.98,8,8)),
  shot(112,"lepas",lens(0,.03,0,1.13,5,13),lens(.025,.22,0,1.01,8,-7)),
  shot(116,"terkumpul",lens(.03,.24,0,1.27,20,-6),lens(0,.12,0,2.43,48,8)),
- shot(120,"jaring",lens(1.37,1.26,.25,.86,16,8),lens(.91,1.02,.17,2.08,11,3)),
+ shot(120,"jaring",lens(.89,1.12,.25,1.94,14,15),lens(.88,.97,.17,2.15,7,-7)),
  shot(125,"Lastri menyapa",face(lx,9),face(lx,-5)),
  shot(127,"mau lele",lens(.21,1.03,.05,2.92,10,-7),lens(.18,.93,.08,2.84,7,4)),
  shot(131,"Kadir menjawab",lens(.74,1.16,.04,1.55,5,-5),lens(.72,1.15,.06,1.39,6,3)),

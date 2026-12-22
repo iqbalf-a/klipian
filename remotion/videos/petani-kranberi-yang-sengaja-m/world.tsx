@@ -2,7 +2,7 @@ import {Dust,LightPool,Glow} from "../../src/ricks3/alive.tsx";
 import {PHGround} from "../../src/ricks3/stage.tsx";
 import * as THREE from "three";
 import {Bevel as Box,Tube,Lathe} from "../../src/ricks3/shapes.tsx";
-import {wa,wb,lx,kx,place,ease,gateY,crateY,boomZ,pumpY,netY} from "./cast.ts";
+import {wa,wb,lx,kx,place,ease,gateY,crateY,boomY,boomZ,pumpY,netY} from "./cast.ts";
 
 type P=[number,number,number];
 type Item=[P,P,string,P?];
@@ -169,7 +169,7 @@ function Boom({t}:{t:number}){
  <Batch data={series(451,i=>{const rho=(r-.13)*Math.sqrt(i/451),a=2.39996*i;return [[rho*Math.sin(a)+.008*Math.cos(i+3*t),.138+.009*Math.sin(t*5+i),1.92+rho*Math.cos(a)+.008*Math.sin(i+3*t)],[.043,.041,.043],fruit(i)]})}/>
  <Rim p={[0,.148,1.92]} r={r} rot={[pi/2,0,0]} w={.048} c={iron}/>
  <Batch cubes data={series(32,i=>{const a=i*T/32;return [[r*Math.sin(a),.169+.016*Math.sin(t*4+i),1.92+r*Math.cos(a)],[r*.18,.127,.121],i%4?gold:"#ff6726",[0,a,0]]})}/>
- {t<wa(83)?<><Box pos={[lx,.74,z]} size={[.48,.051,.054]} color={wood}/>{sides.map(s=><Tube key={s} pts={[[lx+s*.213,.74,z],[lx+s*.24,.43,z+.083],[lx+s*.16,.17,1.92-Math.sqrt(r*r-(lx+s*.16)**2)]]} r={.021} color={cream}/>)}</>:
+ {t<wa(83)?<><Box pos={[lx,boomY(t),z]} size={[.48,.051,.054]} color={wood}/>{sides.map(s=><Tube key={s} pts={[[lx+s*.213,boomY(t),z],[lx+s*.24,.43,z+.083],[lx+s*.16,.17,1.92-Math.sqrt(r*r-(lx+s*.16)**2)]]} r={.021} color={cream}/>)}</>:
  <group position={[lx,0,0]}>
  <Box pos={[0,.365,.42]} size={[.68,.48,.45]} r={.073} color={teal}/>
  <Box pos={[0,.55,.669]} size={[.4,.069,.04]} color={gold}/>
