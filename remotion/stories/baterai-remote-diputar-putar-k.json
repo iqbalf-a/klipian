@@ -1,0 +1,170 @@
+{
+  "bible": 1,
+  "question": "Baterai Remote Diputar-putar Kok Bisa Hidup Lagi?",
+  "titles": [
+    "Baterai Remote Diputar-putar Kok Bisa Hidup Lagi?",
+    "Remote Macet, Kok Diputar Sedikit Langsung Berfungsi Lagi?",
+    "Apa yang Terjadi di Ujung Baterai Remote?"
+  ],
+  "look": "2d",
+  "duration": 30,
+  "captions": true,
+  "thumb": "Diputar, *hidup lagi*?",
+  "needs": [
+    "Verifikasi sumber sebelum rekaman. Akses referensi kontak listrik dan baterai terblokir saat penyusunan draf."
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Remote macet, baterainya kamu putar-putar?",
+      "text": "Diputar, hidup lagi?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Diputar, hidup lagi?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "duga",
+      "kind": "normal",
+      "dur": 3,
+      "narration": "Padahal, tadi kamu kira baterainya habis.",
+      "text": "Baterai habis?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SEBELUM DIPUTAR",
+      "headline": "Baterai habis?"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Sekali putar, volume TV naik lagi. Kok bisa?",
+      "text": "Baterainya masih sama",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SESUDAH DIPUTAR",
+      "headline": "Baterainya masih sama"
+    },
+    {
+      "id": "per",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Coba lihat per kecil di ujung baterai.",
+      "text": "Ujung per",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI DALAM REMOTE",
+      "headline": "Ujung per",
+      "camera": {
+        "kind": "push",
+        "zoom": 1.45,
+        "dur": 3.6
+      }
+    },
+    {
+      "id": "noda",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Kalau titik sentuhnya kotor, aliran listrik ke remote bisa terhambat.",
+      "text": "Arus terhambat",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "TITIK SENTUH",
+      "headline": "Arus terhambat"
+    },
+    {
+      "id": "geser",
+      "kind": "normal",
+      "dur": 5.8,
+      "narration": "Saat baterai diputar, ujung per bisa menyentuh bagian yang lebih bersih.",
+      "text": "Titik sentuh bergeser",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DIPERBESAR",
+      "headline": "Titik sentuh bergeser"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 4.5,
+      "narration": "Arus bisa mengalir lancar lagi, tanpa mengisi ulang baterai.",
+      "text": "Tanpa isi ulang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SAAT TOMBOL DITEKAN",
+      "headline": "Tanpa isi ulang"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Kotoran pada bidang kontak dapat menaikkan hambatan. Jika putaran memindahkan titik sentuh ke bagian yang lebih bersih, sambungan dapat membaik.",
+      "beats": [
+        "per",
+        "noda",
+        "geser",
+        "hasil"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Contact_resistance",
+        "https://en.wikipedia.org/wiki/Electrical_contact"
+      ]
+    },
+    {
+      "text": "Memutar baterai dalam dudukannya tidak mengisi ulang baterai.",
+      "beats": [
+        "hasil"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Electric_battery"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Remote kembali merespons setelah baterainya diputar sedikit. Salah satu kemungkinan penyebabnya ada di titik kecil tempat per menyentuh baterai.\n\nKalau remote macet, kamu biasanya putar baterainya atau langsung ganti?",
+    "hashtags": [
+      "#RemoteTV",
+      "#Baterai",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  }
+}
