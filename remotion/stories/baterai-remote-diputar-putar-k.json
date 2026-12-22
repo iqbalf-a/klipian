@@ -7,17 +7,17 @@
     "Apa yang Terjadi di Ujung Baterai Remote?"
   ],
   "look": "2d",
-  "duration": 30,
+  "duration": 23.39,
   "captions": true,
   "thumb": "Diputar, *hidup lagi*?",
   "needs": [
-    "Verifikasi sumber sebelum rekaman. Akses referensi kontak listrik dan baterai terblokir saat penyusunan draf."
+    "Verifikasi sumber kontak baterai sebelum publikasi."
   ],
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3,
+      "dur": 2.5,
       "narration": "Remote macet, baterainya kamu putar-putar?",
       "text": "Diputar, hidup lagi?",
       "scene": {
@@ -30,12 +30,39 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Remote",
+          "a": 0,
+          "b": 0.29
+        },
+        {
+          "w": "macet,",
+          "a": 0.29,
+          "b": 0.86
+        },
+        {
+          "w": "baterainya",
+          "a": 0.86,
+          "b": 1.24
+        },
+        {
+          "w": "kamu",
+          "a": 1.24,
+          "b": 1.42
+        },
+        {
+          "w": "putar-putar?",
+          "a": 1.42,
+          "b": 1.86
+        }
+      ]
     },
     {
       "id": "duga",
       "kind": "normal",
-      "dur": 3,
+      "dur": 2.57,
       "narration": "Padahal, tadi kamu kira baterainya habis.",
       "text": "Baterai habis?",
       "scene": {
@@ -44,12 +71,44 @@
       },
       "sfx": "none",
       "kicker": "SEBELUM DIPUTAR",
-      "headline": "Baterai habis?"
+      "headline": "Baterai habis?",
+      "words": [
+        {
+          "w": "Padahal,",
+          "a": 0.0,
+          "b": 0.62
+        },
+        {
+          "w": "tadi",
+          "a": 0.62,
+          "b": 0.82
+        },
+        {
+          "w": "kamu",
+          "a": 0.82,
+          "b": 1.01
+        },
+        {
+          "w": "kira",
+          "a": 1.01,
+          "b": 1.22
+        },
+        {
+          "w": "baterainya",
+          "a": 1.22,
+          "b": 1.6
+        },
+        {
+          "w": "habis.",
+          "a": 1.6,
+          "b": 2.05
+        }
+      ]
     },
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 4,
+      "dur": 4.1,
       "narration": "Sekali putar, volume TV naik lagi. Kok bisa?",
       "text": "Baterainya masih sama",
       "scene": {
@@ -58,12 +117,54 @@
       },
       "sfx": "none",
       "kicker": "SESUDAH DIPUTAR",
-      "headline": "Baterainya masih sama"
+      "headline": "Baterainya masih sama",
+      "words": [
+        {
+          "w": "Sekali",
+          "a": 0.0,
+          "b": 0.34
+        },
+        {
+          "w": "putar,",
+          "a": 0.34,
+          "b": 0.73
+        },
+        {
+          "w": "volume",
+          "a": 0.73,
+          "b": 1.12
+        },
+        {
+          "w": "TV",
+          "a": 1.12,
+          "b": 1.48
+        },
+        {
+          "w": "naik",
+          "a": 1.48,
+          "b": 1.73
+        },
+        {
+          "w": "lagi.",
+          "a": 1.73,
+          "b": 2.71
+        },
+        {
+          "w": "Kok",
+          "a": 2.71,
+          "b": 2.93
+        },
+        {
+          "w": "bisa?",
+          "a": 2.93,
+          "b": 3.25
+        }
+      ]
     },
     {
       "id": "per",
       "kind": "normal",
-      "dur": 4,
+      "dur": 2.46,
       "narration": "Coba lihat per kecil di ujung baterai.",
       "text": "Ujung per",
       "scene": {
@@ -73,16 +174,48 @@
       "sfx": "none",
       "kicker": "DI DALAM REMOTE",
       "headline": "Ujung per",
-      "camera": {
-        "kind": "push",
-        "zoom": 1.45,
-        "dur": 3.6
-      }
+      "words": [
+        {
+          "w": "Coba",
+          "a": 0.0,
+          "b": 0.22
+        },
+        {
+          "w": "lihat",
+          "a": 0.22,
+          "b": 0.6
+        },
+        {
+          "w": "per",
+          "a": 0.6,
+          "b": 0.77
+        },
+        {
+          "w": "kecil",
+          "a": 0.77,
+          "b": 1.04
+        },
+        {
+          "w": "di",
+          "a": 1.04,
+          "b": 1.15
+        },
+        {
+          "w": "ujung",
+          "a": 1.15,
+          "b": 1.42
+        },
+        {
+          "w": "baterai.",
+          "a": 1.42,
+          "b": 1.83
+        }
+      ]
     },
     {
       "id": "noda",
       "kind": "normal",
-      "dur": 5,
+      "dur": 4.1,
       "narration": "Kalau titik sentuhnya kotor, aliran listrik ke remote bisa terhambat.",
       "text": "Arus terhambat",
       "scene": {
@@ -91,12 +224,64 @@
       },
       "sfx": "none",
       "kicker": "TITIK SENTUH",
-      "headline": "Arus terhambat"
+      "headline": "Arus terhambat",
+      "words": [
+        {
+          "w": "Kalau",
+          "a": 0.0,
+          "b": 0.23
+        },
+        {
+          "w": "titik",
+          "a": 0.23,
+          "b": 0.44
+        },
+        {
+          "w": "sentuhnya",
+          "a": 0.44,
+          "b": 0.78
+        },
+        {
+          "w": "kotor,",
+          "a": 0.78,
+          "b": 1.5
+        },
+        {
+          "w": "aliran",
+          "a": 1.5,
+          "b": 1.81
+        },
+        {
+          "w": "listrik",
+          "a": 1.81,
+          "b": 2.14
+        },
+        {
+          "w": "ke",
+          "a": 2.14,
+          "b": 2.25
+        },
+        {
+          "w": "remote",
+          "a": 2.25,
+          "b": 2.46
+        },
+        {
+          "w": "bisa",
+          "a": 2.46,
+          "b": 2.65
+        },
+        {
+          "w": "terhambat.",
+          "a": 2.65,
+          "b": 3.06
+        }
+      ]
     },
     {
       "id": "geser",
       "kind": "normal",
-      "dur": 5.8,
+      "dur": 3.96,
       "narration": "Saat baterai diputar, ujung per bisa menyentuh bagian yang lebih bersih.",
       "text": "Titik sentuh bergeser",
       "scene": {
@@ -105,12 +290,69 @@
       },
       "sfx": "none",
       "kicker": "DIPERBESAR",
-      "headline": "Titik sentuh bergeser"
+      "headline": "Titik sentuh bergeser",
+      "words": [
+        {
+          "w": "Saat",
+          "a": 0.0,
+          "b": 0.18
+        },
+        {
+          "w": "baterai",
+          "a": 0.18,
+          "b": 0.52
+        },
+        {
+          "w": "diputar,",
+          "a": 0.52,
+          "b": 1.09
+        },
+        {
+          "w": "ujung",
+          "a": 1.09,
+          "b": 1.3
+        },
+        {
+          "w": "per",
+          "a": 1.3,
+          "b": 1.44
+        },
+        {
+          "w": "bisa",
+          "a": 1.44,
+          "b": 1.65
+        },
+        {
+          "w": "menyentuh",
+          "a": 1.65,
+          "b": 2.0
+        },
+        {
+          "w": "bagian",
+          "a": 2.0,
+          "b": 2.27
+        },
+        {
+          "w": "yang",
+          "a": 2.27,
+          "b": 2.41
+        },
+        {
+          "w": "lebih",
+          "a": 2.41,
+          "b": 2.65
+        },
+        {
+          "w": "bersih.",
+          "a": 2.65,
+          "b": 3.12
+        }
+      ]
     },
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 4.5,
+      "dur": 3.0,
       "narration": "Arus bisa mengalir lancar lagi, tanpa mengisi ulang baterai.",
       "text": "Tanpa isi ulang",
       "scene": {
@@ -119,7 +361,54 @@
       },
       "sfx": "none",
       "kicker": "SAAT TOMBOL DITEKAN",
-      "headline": "Tanpa isi ulang"
+      "headline": "Tanpa isi ulang",
+      "words": [
+        {
+          "w": "Arus",
+          "a": 0.0,
+          "b": 0.25
+        },
+        {
+          "w": "bisa",
+          "a": 0.25,
+          "b": 0.43
+        },
+        {
+          "w": "mengalir",
+          "a": 0.43,
+          "b": 0.85
+        },
+        {
+          "w": "lancar",
+          "a": 0.85,
+          "b": 1.11
+        },
+        {
+          "w": "lagi,",
+          "a": 1.11,
+          "b": 1.78
+        },
+        {
+          "w": "tanpa",
+          "a": 1.78,
+          "b": 2.08
+        },
+        {
+          "w": "mengisi",
+          "a": 2.08,
+          "b": 2.35
+        },
+        {
+          "w": "ulang",
+          "a": 2.35,
+          "b": 2.63
+        },
+        {
+          "w": "baterai.",
+          "a": 2.63,
+          "b": 3.0
+        }
+      ]
     },
     {
       "id": "outro",
