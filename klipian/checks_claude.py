@@ -641,13 +641,21 @@ def check_guide() -> tuple[str, str]:
     from .server import Handler
 
     problems = []
-    page = (ROOT / "ui" / "guide.html").read_text(encoding="utf-8")
+    from .guide import CHAPTERS, render
+    pages = {key: render(key) for key in ("", *CHAPTERS)}
+    page = "\n".join(pages.values())
+    for key, html in pages.items():
+        if html.count("<article ") != int(bool(key)) or html.count("<h1>") != 1:
+            problems.append(f"unexpected chapter count in /guide/{key}")
+        for route, fragment in re.findall(r'href="/guide/([a-z-]+)(?:#([a-z-]+))?"', html):
+            if route not in pages or (fragment and f'id="{fragment}"' not in pages[route]):
+                problems.append(f"invalid chapter link from {key} to {route}#{fragment}")
     ws = (ROOT / "ui" / "workspace.html").read_text(encoding="utf-8")
     if not all(f'<option value="{u}"' in ws for u in ("minute", "hour", "day")) or 'value="day" selected' not in ws:
         problems.append("the bulk upload gap needs minutes | hours | days, days the default")
     if "Also change clips that already have a date and time" not in ws or "Off: only clips without a schedule" not in ws             or "reschedule rows that already" in ws:
         problems.append("the bulk upload's checkbox label and tooltip are not the agreed words")
-    if "minutes" not in page or "Also change clips that already have a date and time" not in page:
+    if "minutes" not in pages["bulk"] or "Also change clips that already have a date and time" not in pages["bulk"]:
         problems.append("the guide's #bulk part should mention minutes and the renamed option")
     ids = set(re.findall(r'\bid="([^"]+)"', page))
     for must in ("youtube", "youtube-status", "youtube-limits", "claude", "download", "profiles", "bulk", "youtube-client", "youtube-test-user",
@@ -677,7 +685,9 @@ def check_guide() -> tuple[str, str]:
     quiet = contextlib.redirect_stderr(io.StringIO())
     quiet.__enter__()
     try:
-        for path, needle in (("/guide", 'id="youtube"'), ("/guide/", 'id="bulk"'), ("/ui/css/guide.css", ".guide-toc")):
+        routes = [("/guide", 'href="/guide/youtube"'), ("/guide/", 'href="/guide/bulk"'), ("/ui/css/guide.css", ".guide-toc")]
+        routes.extend((f"/guide/{slug}", f'<article id="{slug}"') for slug in CHAPTERS)
+        for path, needle in routes:
             conn = http.client.HTTPConnection("127.0.0.1", port, timeout=15)
             conn.request("GET", path, headers={"Host": f"127.0.0.1:{port}"})
             r = conn.getresponse()
@@ -690,7 +700,7 @@ def check_guide() -> tuple[str, str]:
         srv.shutdown()
     if problems:
         return FAIL, "\n      ".join(problems[:10])
-    return PASS, f"/guide and its stylesheet are served without a profile; the {len(linked)} anchors the interface links to and the table of contents all exist"
+    return PASS, f"Guide index, {len(CHAPTERS)} individual chapters, stylesheet and {len(linked)} app link targets checked"
 
 
 def check_timefield() -> tuple[str, str]:

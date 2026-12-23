@@ -783,8 +783,13 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
             path = "/ui/remotion.html"          # the Motion pages: the videos (a video's steps at #id), a new video, the skill
         if path.rstrip("/") == "/remotion":
             return self._open_studio()          # Remotion's own Studio, in a new page
-        if path.rstrip("/") == "/guide":
-            path = "/ui/guide.html"             # static: no profile needed
+        if path in ("/guide", "/ui/guide.html") or path.startswith("/guide/"):
+            from .guide import render
+            slug = path.removeprefix("/guide/").rstrip("/") if path.startswith("/guide/") else ""
+            page = render(slug)
+            if page is None:
+                return self._send_text('<a href="/guide">Kembali ke daftar isi</a>', "text/html", 404)
+            return self._send_text(page, "text/html")
         # /edit/<video> is the same editor page -- which project it opens is
         # decided in the browser (urlProject() in ui/js/editor/projects.js),
         # not here, so nothing in this path is looked up or trusted: it is

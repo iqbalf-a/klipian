@@ -1,0 +1,26 @@
+<article id="download">
+      <h1>Download from YouTube</h1>
+      <p>On the Assets screen (or Analyze) choose <b>Add from YouTube</b>, paste one video link, <b>Check</b>, then
+        <b>Download</b>. The file goes to the profile's <code>sources</code> folder as “channel - title.mp4” and
+        its credit is filled in automatically.</p>
+      <h2>What it needs</h2>
+      <ol>
+        <li><b>yt-dlp</b>: <code>.venv\Scripts\python.exe -m pip install -r requirements-download.txt</code>
+          (it installs <code>yt-dlp[default]</code>). YouTube changes often: if a download fails, press
+          <b>Update yt-dlp</b> in the dialog.</li>
+        <li><b>Node.js</b> (or deno) on the PATH, from <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a>.
+          Without a JavaScript runtime, YouTube refuses long downloads (HTTP 403). The dialog shows the runtime in use
+          beside the yt-dlp version; if it says “no JS runtime”, install Node.js and then <b>Update yt-dlp</b>.</li>
+        <li><b>ffmpeg</b> (Klipian needs it already) to join the video and the sound.</li>
+      </ol>
+      <h2>Tips</h2>
+      <ul>
+        <li>An 83-minute video at 1080p can be about 1.8 GB. Choose <b>720p (smaller)</b> on the preview card if
+          space or time is short; the size is updated.</li>
+        <li>When it fails, a friendly message is shown with a small line holding the original error and a
+          <b>Copy details</b> button. Copy and send that if you need help. The log is also in <code>ytdl.log</code> in the profile's folder.</li>
+        <li>Private, age-restricted or members-only videos cannot be downloaded: Klipian does not sign in.</li>
+      </ul>
+      <p class="warn"><b>A credit is not a permission.</b> Filling in the source credit only gives attribution; it does not give you the right
+        to reuse someone else's video. Download only content you are allowed to use.</p>
+    </article>

@@ -1,0 +1,39 @@
+<article id="post">
+      <h1>Post text for one clip (no API key)</h1>
+      <p>For a clip you cut yourself (moments typed by hand) or any Result: the Result title, the upload title,
+        the caption, the hashtags and the take can be written by Claude through <b>chat</b>, by copy and paste. No
+        API key and no cost beyond your subscription.</p>
+      <ol>
+        <li>Open the <b>Render</b> screen with that Result, the <b>Post text</b> panel, the
+          <b>Write it with Claude</b> section.</li>
+        <li>Press <b>Copy brief for this Result</b> (or <b>Download</b>). It is short: only this clip's words (with the
+          corrections, timed from the start of the clip), the voice signals in it, the source context, the rubric parts
+          <i>Judul dan hook</i>, <i>Teks posting</i> and <i>Sudut pandang</i>, the profile's hashtag rules, and the answer format.
+          The rubric used: the profile's choice, or the choice on the Analyze screen.</li>
+        <li>Paste it into Claude on the web (a new chat) and send.</li>
+        <li>Copy the answer, then in Klipian press <b>Paste reply…</b> and paste. Claude's whole message is fine: its JSON block
+          is found automatically, and common slips (a trailing comma, <code>.replace</code>) are fixed and reported.</li>
+        <li>The fields filled: the <b>Result title</b> (the name in the list and the file name), <b>Post text</b> (title, caption,
+          hashtags) and <b>Intro &amp; notes</b> (take, intro, notes). If some already have content, Klipian asks
+          <b>Replace what is written?</b> with the list of fields. <b>Undo</b> restores everything.</li>
+      </ol>
+      <p><b>Where the buttons are:</b> in the <b>Post text</b> panel (at the top of the Render screen); on the <b>Clips</b> screen each
+        <b>Results</b> row shows <i>post ✓ title</i> or <i>no post text</i> and has a <b>Post text…</b> button; the
+        <b>Open Result</b> panel has <b>Write post text with Claude</b>; and for several Results at once, tick their rows and press
+        <b>Write post text…</b> in the bar under the list: one brief holds every ticked Result (each clip with its id) and
+        Claude answers with one entry per id. Fields that already have content are asked about per Result, and one Undo restores everything.</p>
+      <p class="note">If the answer lacks a field, the message says which one (for example <code>post.caption</code>): ask
+        Claude to answer again with the complete JSON block. A final title longer than 100 characters gets the usual
+        warning. If that Result was rendered before, its upload schedule row uses the new text at the next render.
+        This panel does not exist for the Guest profile.</p>
+      <p class="note"><b>Thumbnail text:</b> the <b>Find clips</b> brief (pasted, or automatic with Claude/Gemini) asks Claude to write
+        a <code>thumb</code> per clip: 3 to 6 words, one whole phrase, optionally one key word between <code>*stars*</code>.
+        The order of the text on the card: the <b>Thumbnail text</b> you type in Detail, then the AI's <code>thumb</code>, then the hook quote,
+        then the title. If the text is a cut title or hook, the row is marked <i>text cut: check</i>.</p>
+      <p class="note"><b>Thumbnail to YouTube:</b> after an upload, Klipian waits for YouTube to finish processing the video (up to about
+        7 minutes; the upload queue keeps going), then sends the thumbnail. The result is written in the clip's Detail. If
+        it fails, or the thumbnail in Studio is still the automatic frame, press <b>Re-send thumbnail</b> in Detail (50 quota units, only when
+        you press it). Klipian cannot check from YouTube whether the thumbnail changed: "sent" means YouTube answered
+        OK. If the thumbnail picture could not be made during the render (the video is still made), the row is marked <i>no thumbnail: reason</i>,
+        the reason is also in <code>thumbnail.log</code> in the profile's folder; press <b>Make thumbnail</b> in Detail.</p>
+    </article>

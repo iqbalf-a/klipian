@@ -1,0 +1,24 @@
+<article id="claude">
+      <h1>Claude API (Find clips with Claude)</h1>
+      <p>Optional. Everything works without it: <b>Copy brief</b> or <b>Download file</b> on the Analyze screen, paste it
+        into Claude on the web, then paste its answer back into klipian. <b>That manual way needs no key.</b></p>
+      <h2>Setting the key</h2>
+      <ol>
+        <li>Open <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a> ›
+          <b>API Keys</b> › create a key. The account must have <b>credit</b> (top up in <b>Billing</b>), or the calls are refused.</li>
+        <li>Install the package once: <code>.venv\Scripts\python.exe -m pip install -r requirements-claude.txt</code></li>
+        <li>In klipian: <b>Profile settings</b> › <b>Anthropic API</b> › paste the key › <b>Save key</b> › <b>Test</b>.
+          The key is kept on the local server and is never sent to the browser again. Do not paste it into a chat or a repo.</li>
+        <li>Choose the <b>Model</b> (default: the newest Opus on your account) and the <b>Effort</b>. The table below shows the usage per month.</li>
+      </ol>
+      <h2>Using it</h2>
+      <ol>
+        <li>On the <b>Analyze</b> screen, press <b>Find clips with Claude</b>.</li>
+        <li>The dialog shows the model, the number of input tokens and the <b>estimated cost</b> before anything is sent. It is
+          an estimate: the thinking and answer tokens are known only when it is done.</li>
+        <li>Press <b>Send to Claude</b>. The result arrives like a manual import (AI suggestions on the Clips screen). <b>Cancel</b>
+          stops it.</li>
+      </ol>
+      <p class="note">The rubric used (dialog, gameplay, or your own rubric in <code>workspace/rubrics</code>) is chosen in
+        Profile settings, or per brief on the Analyze screen.</p>
+    </article>

@@ -1,0 +1,33 @@
+<article id="tiktok" lang="id">
+      <h1>TikTok</h1>
+      <p class="note">Buka <b>Profile settings › Facebook, IG &amp; TikTok</b>. Di bagian <b>TikTok</b>, pilih <b>App credentials</b>.</p>
+      <ol>
+        <li>Masuk ke <a href="https://developers.tiktok.com/" target="_blank" rel="noopener">TikTok for Developers</a>.
+          Buka <b>Manage apps</b> dan pilih aplikasi atau <b>Connect an app</b>. Isi detail aplikasi dan pilih platform <b>Desktop</b>.</li>
+        <li>Tambahkan <b>Login Kit</b> dan <a href="https://developers.tiktok.com/doc/content-posting-api-get-started/" target="_blank" rel="noopener">Content Posting API</a>.
+          Di pengaturan Login Kit untuk Desktop, daftarkan <a href="/guide/social#social-api">Redirect URI</a>. Klipian menangani PKCE secara otomatis.</li>
+        <li>Di <b>Scopes</b>, aktifkan <code>user.info.basic</code> untuk mengenali akun dan <code>video.upload</code>
+          untuk mengirim ke Inbox. Tambahkan <code>video.publish</code> jika ingin menggunakan Direct Post.
+          Simpan perubahan. Jika memakai Sandbox, tambahkan akun penguji di <b>Target users</b>.</li>
+      </ol>
+      <h2 id="tiktok-connect">Hubungkan akun TikTok ke Klipian</h2>
+      <ol>
+        <li>Buka <b>App details › Credentials</b> untuk lingkungan yang digunakan. Salin <b>Client key</b>
+          dan <b>Client secret</b> ke bagian TikTok di Klipian. Jangan mencampur kredensial Sandbox dan Production.</li>
+        <li>Biarkan <b>Request Direct Post permission too</b> kosong untuk Inbox. Centang hanya jika aplikasi
+          memiliki izin Direct Post. Klik <b>Connect TikTok</b>, masuk ke akun tujuan dan setujui izin.</li>
+        <li>Periksa nama akun pada <b>Connected</b>, lalu klik <b>Check connection</b>.
+          Di <a href="/guide/social-publish">Publish</a>, pilih TikTok. Untuk Inbox, selesaikan posting di aplikasi TikTok.
+          Direct Post aplikasi yang belum diaudit dapat dibatasi ke video privat.</li>
+      </ol>
+      <h2 id="tiktok-manual">Unggah langsung dari TikTok</h2>
+      <ol>
+        <li>Masuk ke <a href="https://www.tiktok.com/upload" target="_blank" rel="noopener">TikTok Upload</a>.
+          Pastikan nama pengguna sesuai dengan akun yang akan menerbitkan video.</li>
+        <li>Pilih MP4, tempel caption, lalu periksa sampul, penonton, dan izin interaksi.
+          Pilih <b>Post</b> atau gunakan jadwal jika tersedia untuk akunmu.</li>
+        <li>Periksa video di profil atau daftar unggahan terjadwal di TikTok Studio.
+          Setelah tayang, pilih <b>Bagikan › Salin tautan</b>.</li>
+        <li>Di <b>Clips</b>, klik label <b>TT</b> pada video lalu <a href="/guide/social-publish#social-track">simpan statusnya</a>.</li>
+      </ol>
+    </article>

@@ -47,6 +47,7 @@ function guideUrl(hash = "") {
   return `/guide?profile=${encodeURIComponent(PROFILE)}${hash}`;
 }
 document.querySelectorAll('a[href^="/guide"]:not([aria-current])').forEach((a) => {
+  if (a.closest(".guide-wrap")) return; // Chapter navigation stays in the current tab.
   a.href = guideUrl(a.getAttribute("href").replace(/^\/guide/, ""));
   a.target = "_blank";
 });

@@ -1,0 +1,27 @@
+<article id="social" lang="id">
+      <h1>Login dan URL pengalihan</h1>
+      <p>Masuk dengan profil Klipian biasa. Klik nama profil di kiri bawah, lalu buka
+        <b>Profile settings › Facebook, IG &amp; TikTok</b>. Pilih panduan sesuai akun tujuan.</p>
+      <ul>
+        <li><a href="/guide/facebook">Facebook Page</a> untuk menerbitkan Reels ke Halaman.</li>
+        <li><a href="/guide/instagram">Instagram profesional</a> melalui Halaman Facebook yang tertaut.</li>
+        <li><a href="/guide/tiktok">TikTok</a> untuk mengirim ke Inbox atau memakai Direct Post.</li>
+      </ul>
+      <p>Jika akun sudah terhubung, langsung ke <a href="/guide/social-publish">Kirim sekarang atau jadwalkan</a>.</p>
+      <h2 id="social-api">Daftarkan alamat pengalihan</h2>
+      <ol>
+        <li>Buka <b>App credentials</b> pada platform pilihan. Salin <b>Registered redirect URL</b>.
+          Contoh untuk port bawaan Klipian adalah <code>http://127.0.0.1:5177/ui/social-return.html</code>.
+          Gunakan nilai yang tampil di perangkatmu. Host, port, jalur, dan garis miring akhir harus sama persis di kedua tempat.</li>
+        <li>Daftarkan URL di aplikasi pengembang sesuai petunjuk platform. Jika penyedia hanya menerima HTTPS,
+          gunakan halaman HTTPS yang kamu kelola tanpa pelacak atau pencatatan parameter kueri. Masukkan URL yang sama
+          di Klipian. Jangan membuka server lokal Klipian ke internet.</li>
+        <li>Setelah mengisi kredensial, klik tombol Connect dan biarkan dialog Klipian terbuka.
+          Jika tab login tidak muncul, klik <b>Open login again</b>. Masuk di halaman resmi penyedia dan setujui izin.</li>
+        <li>Jika respons tidak kembali otomatis, salin alamat lengkap halaman pengalihan setelah login
+          (termasuk <code>code</code> dan <code>state</code>). Tempel hanya ke kolom di bawah tombol Connect
+          dan klik <b>Finish login</b> dalam 10 menit. Jangan kirim alamat tersebut ke orang lain.</li>
+      </ol>
+      <p class="warn">Klipian menyimpan token dan secret tanpa enkripsi di folder profil lokal. Gunakan komputer tepercaya
+        dan jaga folder tersebut tetap privat. Jangan menyimpan secret di Notes.</p>
+    </article>

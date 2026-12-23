@@ -1,0 +1,84 @@
+<article id="youtube">
+      <h1>YouTube: one Google Cloud project per channel</h1>
+      <p><b>Why one project per channel.</b> The YouTube Data API upload quota is counted per Google Cloud project:
+        what we measured is <b>100 uploads a day per project</b>. If every channel uses one project, they share
+        that quota. Separate projects also keep the tokens apart, so one channel in trouble does not
+        disturb the others.</p>
+      <p class="note">Nothing needs to be paid. Do not click <b>Try for free</b> or fill in billing: the YouTube Data API
+        v3 is free inside this quota.</p>
+
+      <h2 id="youtube-project">1. Create a project</h2>
+      <ol>
+        <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a>
+          with the Google account you manage all Klipian projects from. It does not have to be
+          the channel's owner: the owner only needs to be added as a Test user (step 4).</li>
+        <li>Click the project picker in the top bar (<b>Select a project</b>) › <b>New project</b>.</li>
+        <li>Name it, for example <code>klipian-lucu</code>, then <b>Create</b>. Make sure the new project is the one
+          selected in the top bar.</li>
+      </ol>
+
+      <h2 id="youtube-api">2. Enable the YouTube Data API v3</h2>
+      <ol>
+        <li><b>APIs &amp; Services</b> › <b>Library</b>.</li>
+        <li>Search for <b>YouTube Data API v3</b> › <b>Enable</b>.</li>
+        <li>Check the quota: <b>APIs &amp; Services</b> › <b>Enabled APIs &amp; services</b> › YouTube Data API v3 ›
+          <b>Quotas &amp; System Limits</b>, look at the row <b>Video Uploads per day</b>.</li>
+      </ol>
+
+      <h2 id="youtube-consent">3. Consent screen (Google Auth Platform)</h2>
+      <ol>
+        <li>Open <b>Google Auth Platform</b> › <b>Get started</b>.</li>
+        <li><b>App name</b>: anything (for example <code>klipian</code>). <b>User support email</b>: your email.</li>
+        <li><b>Audience</b>: choose <b>External</b>.</li>
+        <li><b>Contact information</b>: your email. Agree to the policy, then <b>Create</b>.</li>
+      </ol>
+      <p>The menu on the left is now: <b>Overview</b>, <b>Branding</b>, <b>Audience</b>, <b>Clients</b>, <b>Data Access</b>.</p>
+
+      <h2 id="youtube-test-user">4. Test user: the account that owns this channel</h2>
+      <ol>
+        <li><b>Audience</b> › the <b>Test users</b> section › <b>Add users</b>.</li>
+        <li>Enter the Google account that <b>owns this channel</b>, then <b>Save</b>.</li>
+      </ol>
+      <p class="warn">If that account is not on the list, Google refuses the sign-in with a “not verified /
+        access blocked” message. Klipian shows it as <b>Not a test user</b> (red).</p>
+
+      <h2 id="youtube-scopes">5. Data Access: the permissions needed</h2>
+      <ol>
+        <li><b>Data Access</b> › <b>Add or remove scopes</b>.</li>
+        <li>Tick <code>…/auth/youtube.upload</code> and <code>…/auth/youtube.readonly</code>
+          (if they are not in the list, paste them into <b>Manually add scopes</b> › <b>Add to table</b>).</li>
+        <li><b>Update</b>, then <b>Save</b>.</li>
+      </ol>
+
+      <h2 id="youtube-client">6. Client (Desktop app) and the JSON file</h2>
+      <ol>
+        <li><b>Clients</b> › <b>Create client</b>.</li>
+        <li><b>Application type</b>: <b>Desktop app</b>. Any name. Leave the <b>AI-powered agent</b> box unticked.</li>
+        <li><b>Create</b>, then click <b>Download JSON</b> <b>right away</b>: the client secret may be
+          shown only once.</li>
+        <li>Keep the file somewhere safe, for example your private folder. Its name is usually <code>client_secret_….json</code>.</li>
+      </ol>
+      <p class="warn"><b>Do not share that JSON file</b> and do not paste it into a chat, an email or a repo. Anyone who
+        holds it can use your project's quota. Klipian keeps it only in this profile's folder.</p>
+
+      <h2 id="youtube-connect">7. Connect in Klipian</h2>
+      <ol>
+        <li>Open the right channel's profile (the profile's name and colour show in the top corner).</li>
+        <li><b>Profile settings</b> › the <b>YouTube account</b> section › <b>Choose client_secret.json…</b> › choose that
+          file. The <b>Client</b> row turns green (<b>Client ✓</b>).</li>
+        <li><b>Connect YouTube</b>. The browser opens: sign in with the account that <b>owns this channel</b>, choose the
+          right channel if asked, then allow.</li>
+        <li>The <b>Account</b> row turns green: <b>Connected ✓</b> with the channel's name. Done.</li>
+      </ol>
+
+      <h2 id="youtube-testing">Testing status and the audit</h2>
+      <ul>
+        <li><b>Testing = reconnect about every 7 days.</b> While the project's status is <b>Testing</b>, the Google token
+          expires after about seven days. Klipian marks it <b>Expired</b> (yellow): press <b>Connect again</b>.</li>
+        <li><b>Uploads from a project that is not audited are locked private.</b> YouTube holds a video uploaded through the API
+          from a project that has not passed the audit as <b>private</b> (“locked private”). So the video
+          arrives, but you have to change its visibility yourself in YouTube Studio, or apply for the
+          <b>YouTube API Services audit</b> so that public uploads are allowed. A publish schedule from Klipian
+          does not change this.</li>
+      </ul>
+    </article>

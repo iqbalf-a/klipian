@@ -1,0 +1,50 @@
+<article id="motion">
+      <h1>Motion video: from a topic to Clips (no API key)</h1>
+      <p>The <b>Motion</b> page (<code>/create-motion</code>) makes an animated fun-fact video (9:16, 30 fps, with sound effects) from
+        one topic. Klipian works on this computer; its AI is <b>Claude Code</b> on this computer, so there is no API key.
+        It needs Node.js and <code>npm install</code> in the <code>remotion/</code> folder (once).</p>
+      <p>The page has eight steps. Steps are folded: only the step being worked on is open, a finished step
+        shows a one-line summary. <b>Next step</b> at the top always names the one thing to do, and
+        its button opens that step.</p>
+      <ol>
+        <li><b>New video</b>: write the topic (e.g. "fakta seru tentang colokan listrik panas"), choose 30, 45 or 60 seconds, and
+          the <b>video options</b>: loop, a sting after the hook (its words are yours), music, and the voice apps you use. These options shape the brief.</li>
+        <li><b>Brief</b>: <b>Copy the full brief</b> (or download it) and paste it into Claude Code opened in the klipian folder. It searches the web, writes
+          the story and makes the video folder in <code>remotion/videos/</code>. <b>Change the video options</b> changes those options and the brief follows.</li>
+        <li><b>Load the story from the Claude Code folder</b>: choose the folder it made, then <b>Load the story from the folder</b>. The story is checked like an AI answer;
+          when something is wrong, Klipian writes a <b>fix message</b> to paste into Claude Code. The storyboard (narration, screen text, the time of each beat)
+          is in this step: edit the texts, <b>Save texts</b>, then <b>Make the storyboard pictures</b> if you want to see them. If
+          <code>story.json</code> in the folder changes, the page asks for the story to be loaded again and no render is offered before that.</li>
+        <li><b>Check the facts and the title</b> (required): open every source, then <b>Correct</b> or <b>Reject</b> (the date is kept), or
+          <b>All correct</b> after you opened all the sources (Klipian asks once: "Did you open the sources?"). A rejected claim
+          makes a <b>revision brief</b> only for the beats that use it. Then choose one of the three titles.</li>
+        <li><b>Voice script</b>: the text for the voice apps you chose, used <i>before</i> the voice is made. <b>VoiceStudio</b> reads every character
+          you paste, so its text is plain: only the narration sentences, with no part titles, pauses or tags. A long text is split into plain parts
+          that can be copied or downloaded one by one (<code>_1.txt</code>, <code>_2.txt</code>). ElevenLabs and Google AI Studio use tags
+          from their own official lists; the settings and notes are beside the text box, not inside it.</li>
+        <li><b>Import the voice and match it</b>: use your own recording (write the file's path, or choose a file) or, if you installed a local
+          text-to-speech engine, <b>Make it with local TTS</b> (its command is in <code>workspace/machine.json</code> as <code>motionTts</code>, e.g.
+          <code>mytts --in "{text}" --out "{out}"</code>). <b>Match with the narration</b> uses faster-whisper on this computer: every word gets
+          its time, every beat lasts as long as its narration, the captions light up word by word, and the sound effects and the music duck under the voice.
+          The video length shown everywhere is the voiced length, not the first plan.</li>
+        <li><b>Preview</b>: a half-size draft with the voice, the effects and the music.</li>
+        <li><b>Render</b>: allowed only when every claim is checked, a title is chosen, the story in the folder is the one that was loaded, and the voice (if any) is
+          matched (the server refuses, not only the button). The render joins the same heavy queue as clip renders, with progress, time left
+          and <b>Cancel</b>. The result becomes a <b>Clips</b> row (the <code>out/motion/</code> folder) with the chosen title, the description, the hashtags and the sources
+          of the checked claims, ready to schedule or upload like any other clip.</li>
+      </ol>
+      <p><b>Voice first, always (B88).</b> Every new video, in every look and on every route, waits for the voice before any drawing, so every shot lands on a word. There is no Order choice any more.
+        The <b>Brief</b> asks only for the story and the narration text (stage 1); you paste the story in the step
+        <b>Paste the story and the storyboard</b>, check the facts, make the voice (a wav) from the script and match it; then the step
+        <b>Build the picture to the voice</b> gives a second brief (stage 2, with the voice-timed story inside it, so any Claude Code session can use it).
+        Choose the folder it made, load the story, press <b>Match with the narration</b> once more (the story file changed), then Preview and Render.
+        Another AI (zip route: Claude, ChatGPT, Gemini) works the same way in one chat, with the skill <code>klipian-create</code> installed in it: you paste a short command,
+        it replies with the narration text, you attach the wav, it times the story to the wav with the kit inside its skill and hands back the zip (Gemini: its reply as text).
+        There is no kit to export from klipian. The <code>-create</code> command also stops after stage 1 and builds with
+        <code>wav=</code>. Videos made before B88 keep the old picture-first order.</p>
+      <p><b>Video kind.</b> The main flow is <i>Custom</i>: the video is built in a Claude Code session (read <code>remotion/DESIGN.md</code>, the selected <code>remotion/DESIGN-&lt;look&gt;.md</code> and, when available, <code>remotion/profiles/&lt;profile-id&gt;.md</code>). The
+        <i>Template</i> kind (Klipian's template from a pasted AI answer) is hidden under <b>Advanced settings</b> and still works for
+        old videos.</p>
+      <p class="note">Things that are not in the library yet are not invented by the AI: it lists them in <code>needs</code>.</p>
+      <p class="note">Editor shortcuts · <kbd>,</kbd> and <kbd>.</kbd> move one frame, <kbd>Shift</kbd> with either key moves five frames, and <kbd>Space</kbd> plays or pauses.</p>
+    </article>

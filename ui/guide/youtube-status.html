@@ -1,0 +1,62 @@
+<article id="youtube-status">
+      <h1>YouTube account status and upload limits</h1>
+      <p><b>Profile settings</b> › <b>YouTube account</b> has two rows, and the small dot beside the profile's name
+        uses the same colours.</p>
+
+      <h2>The <b>Client</b> row (the client_secret.json file)</h2>
+      <dl class="states">
+        <dt><span class="dot green"></span> Client ✓</dt>
+        <dd>The file is valid. The Google Cloud project it belongs to is shown, and whether it comes from this profile or
+          from the shared fallback (<code>workspace/secrets</code>).</dd>
+        <dt><span class="dot red"></span> Client ✕</dt>
+        <dd>Not a client_secret.json that can be used (the wrong kind of client, a broken file). Choose again; it must be
+          <b>Desktop app</b> (section <a href="/guide/youtube#youtube-client">6</a>).</dd>
+        <dt><span class="dot grey"></span> Client</dt>
+        <dd>Not chosen yet. <b>Choose client_secret.json…</b></dd>
+      </dl>
+
+      <h2>The <b>Account</b> row</h2>
+      <dl class="states" id="youtube-expired">
+        <dt><span class="dot green"></span> Connected ✓</dt>
+        <dd>Connected and the token is accepted. Fully green only when the Client row is green too.</dd>
+        <dt><span class="dot grey"></span> Not connected</dt>
+        <dd>No link yet. Choose the client first, then <b>Connect YouTube</b> (section <a href="/guide/youtube#youtube-connect">7</a>).
+          “No client yet” means the client file is not chosen.</dd>
+        <dt><span class="dot yellow"></span> Expired</dt>
+        <dd>The connection expired (a project in Testing: about 7 days). Press <b>Connect again</b>.</dd>
+        <dt><span class="dot yellow"></span> Other channel</dt>
+        <dd>The token is valid but belongs to another channel than the saved one. <b>Connect again</b> to accept the new channel,
+          or sign in with the right account.</dd>
+        <dt><span class="dot red"></span> Not a test user</dt>
+        <dd>Google refused the sign-in: add that account in <b>Google Auth Platform</b> › <b>Audience</b> › <b>Test users</b>
+          (<a href="/guide/youtube#youtube-test-user">section 4</a>), then Connect again.</dd>
+        <dt><span class="dot yellow"></span> Offline</dt>
+        <dd>Google cannot be reached; the last known status is shown. Try again when the internet is back
+          (<b>Check connection</b>).</dd>
+        <dt><span class="dot grey"></span> The YouTube package is not installed</dt>
+        <dd>Run once: <code>.venv\Scripts\python.exe -m pip install -r requirements-youtube.txt</code></dd>
+      </dl>
+
+      <h2 id="youtube-limits">Upload limits</h2>
+      <p>There are two different limits, and Klipian says which one was hit (Google's own reason is shown
+        small under the message, with <b>Copy details</b>; everything is also logged in <code>profiles/&lt;id&gt;/youtube.log</code>):</p>
+      <dl class="states">
+        <dt>Channel limit (<code>uploadLimitExceeded</code>)</dt>
+        <dd>This channel reached its daily upload limit. A new or unverified channel has a
+          lower limit: verify at <b>youtube.com/verify</b>. It usually loosens about 24 hours after the first upload
+          of that run. The bulk queue stops cleanly; the rest is not touched (“not sent”).</dd>
+        <dt>Project quota (<code>quotaExceeded</code>)</dt>
+        <dd>The Google Cloud project's daily quota is used up; the one that counts is <b>Video Uploads per day</b> (100 per project;
+          refused attempts count too). It resets every <b>midnight Pacific time</b>; Klipian gives that hour
+          in your computer's time (e.g. 14:00 WIB during the US summer, 15:00 WIB during the winter).</dd>
+        <dt>“Slow down” (<code>rateLimitExceeded</code>)</dt>
+        <dd>YouTube asks to slow down. In a bulk upload Klipian waits 30–90 seconds and sends that file again a few
+          times; it stops only if the file is still refused.</dd>
+      </dl>
+      <p>To tell them apart, open <b>Google Cloud Console</b> › <b>APIs &amp; Services</b> › <b>YouTube Data API v3</b> ›
+        <b>Quotas &amp; System Limits</b>: if <b>Video Uploads per day</b> is full (e.g. 100/100), it is the project quota.
+        If that row still has room (e.g. 12/100) but uploads are refused, it is the channel limit, which that table does not show.
+        <b>Queries per day</b> is not used by uploads (<code>videos.insert</code> counts only in Video Uploads per day;
+        12 uploads plus the status checks use 15 queries), so that row almost always has room. In the bulk upload dialog, the quota row also shows how many videos this channel
+        uploaded in the last 24 hours; a newly connected channel gets a hint when a day passes about 6 videos.</p>
+    </article>

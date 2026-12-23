@@ -1,0 +1,35 @@
+<article id="bulk">
+      <h1>Bulk render</h1>
+      <p>The <b>Clips</b> screen reads from top to bottom:</p>
+      <ol>
+        <li><b>Choose moments</b>: tick the AI suggestions in the list. Then take <b>one</b> of two ways:
+          <ul>
+            <li><b>One video from these moments</b> (<b>Add N to this Result</b>): the ticked suggestions are joined into
+              the open Result. One render = <b>one file</b>.</li>
+            <li><b>One video per moment</b> (<b>Make N Results, one per moment</b>): each suggestion becomes its own Result
+              and takes the output format of the open Result. Render = <b>N files</b>.</li>
+          </ul></li>
+        <li><b>Results</b>: the list of clips to render. Each row shows the duration, the output format, the framing and
+          when it was last rendered. <b>Tick</b> = included in Output format / Delete / Render; <b>Editing</b> = the Result
+          open below it. Quick picks: <b>Select all from this brief</b>, <b>All</b>, <b>None</b>.</li>
+        <li><b>Output format…</b>: one format (Picture, Background, Position, Resolution, Quality) for every ticked
+          Result, with a preview of one sample clip. “Keep each Result's own” leaves one control as it
+          was, so for example only Picture is changed. The <b>Put each Result's intro…</b> box puts each Result's intro (the one it already has from the JSON import, the Intro &amp; notes panel) on its video for a few seconds.</li>
+        <li><b>Render selected (N)</b>: the plan dialog shows each clip with its format, the estimated time and the
+          AI Framing option for clips without framing. The results are on the <b>History</b> screen.</li>
+      </ol>
+      <p><b>Bulk upload to YouTube</b> (in <b>Workspace</b>, tick the clips, <b>Upload to YouTube</b>) has two modes:
+        <b>Schedule</b> (default: each clip goes public on its date and time) and <b>Publish now</b>: every selected
+        video goes <b>public right away</b>, one after another as each finishes uploading, with no date. This mode always starts
+        from Schedule, warns you and asks for confirmation; it cannot be undone from Klipian once a video is public.
+        Shorts that go public together tend to compete, so scheduling them with a gap is usually better.</p>
+      <p>In Schedule mode, the <b>Schedule</b> section fills the date and time of the clips that have none: the start date and time,
+        then <b>Gap between clips</b> in <b>minutes</b>, <b>hours</b> or <b>days</b> (default days; a whole number, 0 or more,
+        0 = all the same; the start time must be more than 5 minutes ahead, a gap in minutes has no minimum). Clips that
+        already have a date and time keep them, unless <b>Also change clips that already have a date and time</b> is ticked:
+        then every selected clip is rescheduled from that date and time with the same gap, and their old times are replaced.</p>
+      <p><b>Delete selected</b> and the ✕ on each row delete the Result (with Undo for a few seconds). Rendered files
+        and upload schedule rows are <b>never</b> deleted with it.</p>
+      <p class="note">Automatic framing (the 00:00 point you have not touched) uses the full height of the video with the width of
+        the picture shape, centred. Points you set yourself do not change.</p>
+    </article>

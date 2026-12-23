@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klipian – Guide</title>
+<title>{{title}} · Klipian</title>
 <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ui/css/fonts.css">
 <link rel="stylesheet" href="/ui/css/tokens.css">
@@ -24,6 +24,15 @@
   let id = null;
   try { id = sessionStorage.getItem("klipian:profile"); } catch { /* none */ }
   window.GUIDE_HAS_PROFILE = !!id;
+  // Existing app links and bookmarks use /guide#topic. Prefer the longest chapter prefix.
+  if (location.hash && !location.pathname.match(/^\/guide\/[^/]+/)) {
+    const anchor = location.hash.slice(1);
+    const chapters = {{chapters}};
+    const slug = ["social-track", "social-help"].includes(anchor) ? "social-publish"
+      : ["youtube-expired", "youtube-limits"].includes(anchor) ? "youtube-status"
+      : chapters.sort((a, b) => b.length - a.length).find(k => anchor === k || anchor.startsWith(k + "-"));
+    if (slug) location.replace("/guide/" + slug + (anchor === slug ? "" : location.hash));
+  }
 })();
 </script>
 <script src="/ui/js/shared/desktop-gate.js"></script>
@@ -37,616 +46,13 @@
 <div class="guide-wrap">
 
   <nav class="guide-toc" aria-label="Daftar isi" lang="id">
-    <p class="guide-toc-title">Platform</p>
-    <details name="guide-group">
-      <summary>YouTube</summary>
-      <ol>
-        <li><a href="#youtube">Persiapan channel</a></li>
-        <li><a href="#youtube-project">1. Buat proyek Google Cloud</a></li>
-        <li><a href="#youtube-api">2. Aktifkan YouTube Data API</a></li>
-        <li><a href="#youtube-consent">3. Layar persetujuan</a></li>
-        <li><a href="#youtube-test-user">4. Akun penguji</a></li>
-        <li><a href="#youtube-scopes">5. Izin akses</a></li>
-        <li><a href="#youtube-client">6. Unduh file JSON</a></li>
-        <li><a href="#youtube-connect">7. Hubungkan ke Klipian</a></li>
-        <li><a href="#youtube-testing">Pengujian dan audit</a></li>
-        <li><a href="#youtube-status">Status koneksi</a></li>
-        <li><a href="#youtube-limits">Batas unggahan</a></li>
-        <li><a href="#download">Unduh dari YouTube</a></li>
-      </ol>
-    </details>
-    <details name="guide-group">
-      <summary>Facebook</summary>
-      <ol>
-        <li><a href="#facebook">Siapkan Page dan aplikasi Meta</a></li>
-        <li><a href="#facebook-connect">Hubungkan Page</a></li>
-        <li><a href="#facebook-manual">Unggah dari Business Suite</a></li>
-      </ol>
-    </details>
-    <details name="guide-group">
-      <summary>Instagram</summary>
-      <ol>
-        <li><a href="#instagram">Tautkan akun profesional</a></li>
-        <li><a href="#instagram-connect">Hubungkan Instagram</a></li>
-        <li><a href="#instagram-manual">Unggah dari Instagram</a></li>
-      </ol>
-    </details>
-    <details name="guide-group">
-      <summary>TikTok</summary>
-      <ol>
-        <li><a href="#tiktok">Siapkan aplikasi TikTok</a></li>
-        <li><a href="#tiktok-connect">Hubungkan akun</a></li>
-        <li><a href="#tiktok-manual">Unggah dari TikTok</a></li>
-      </ol>
-    </details>
-    <p class="guide-toc-title">Klipian</p>
-    <details name="guide-group">
-      <summary>Koneksi dan publikasi</summary>
-      <ol>
-        <li><a href="#social">Mulai di sini</a></li>
-        <li><a href="#social-api">URL pengalihan dan login</a></li>
-        <li><a href="#social-publish">Kirim atau jadwalkan</a></li>
-        <li><a href="#social-track">Catat unggahan manual</a></li>
-        <li><a href="#social-help">Kendala koneksi</a></li>
-      </ol>
-    </details>
-    <details name="guide-group">
-      <summary>Profil dan pembuatan video</summary>
-      <ol>
-        <li><a href="#profiles">Profil dan Guest</a></li>
-        <li><a href="#claude">Claude API</a></li>
-        <li><a href="#motion">Motion video</a></li>
-        <li><a href="#bulk">Render sekaligus</a></li>
-        <li><a href="#post">Teks posting</a></li>
-      </ol>
-    </details>
+    <a class="guide-home" href="/guide">Daftar isi</a>
+    {{sidebar}}
   </nav>
-
   <main class="guide-main">
-
-    <h1>Klipian guide</h1>
-    <p class="lead">This page is static: it holds no profile data. Menu names are written exactly as they are in the
-      Google Cloud console (2026) and in Klipian, so you can follow them step by step.</p>
-
-    <div class="guide-start">
-      <p><b>Where do I start?</b></p>
-      <ul>
-        <li><b>Cut clips from a long video:</b> Clips on the left, then <a href="#download">download</a> or add a video, and <a href="#claude">find clips with Claude</a>.</li>
-        <li><b>Make a video from a topic:</b> Motion on the left, then <a href="#motion">Motion video</a>.</li>
-        <li><b>Post to YouTube:</b> first <a href="#youtube">connect the channel (section A)</a>; it is a one-time setup, and the rest works without it.</li>
-        <li lang="id"><a href="#social">TikTok, Facebook, dan Instagram</a> — hubungkan akun dan kirim video dari Clips.</li>
-        <li><b>Several clips at once:</b> <a href="#bulk">Bulk render</a>.</li>
-      </ul>
-    </div>
-
-    <!-- ============================================================ A -->
-    <section id="youtube">
-      <h2>A. YouTube: one Google Cloud project per channel</h2>
-      <p><b>Why one project per channel.</b> The YouTube Data API upload quota is counted per Google Cloud project:
-        what we measured is <b>100 uploads a day per project</b>. If every channel uses one project, they share
-        that quota. Separate projects also keep the tokens apart, so one channel in trouble does not
-        disturb the others.</p>
-      <p class="note">Nothing needs to be paid. Do not click <b>Try for free</b> or fill in billing: the YouTube Data API
-        v3 is free inside this quota.</p>
-
-      <h3 id="youtube-project">1. Create a project</h3>
-      <ol>
-        <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a>
-          with the Google account you manage all Klipian projects from. It does not have to be
-          the channel's owner: the owner only needs to be added as a Test user (step 4).</li>
-        <li>Click the project picker in the top bar (<b>Select a project</b>) › <b>New project</b>.</li>
-        <li>Name it, for example <code>klipian-lucu</code>, then <b>Create</b>. Make sure the new project is the one
-          selected in the top bar.</li>
-      </ol>
-
-      <h3 id="youtube-api">2. Enable the YouTube Data API v3</h3>
-      <ol>
-        <li><b>APIs &amp; Services</b> › <b>Library</b>.</li>
-        <li>Search for <b>YouTube Data API v3</b> › <b>Enable</b>.</li>
-        <li>Check the quota: <b>APIs &amp; Services</b> › <b>Enabled APIs &amp; services</b> › YouTube Data API v3 ›
-          <b>Quotas &amp; System Limits</b>, look at the row <b>Video Uploads per day</b>.</li>
-      </ol>
-
-      <h3 id="youtube-consent">3. Consent screen (Google Auth Platform)</h3>
-      <ol>
-        <li>Open <b>Google Auth Platform</b> › <b>Get started</b>.</li>
-        <li><b>App name</b>: anything (for example <code>klipian</code>). <b>User support email</b>: your email.</li>
-        <li><b>Audience</b>: choose <b>External</b>.</li>
-        <li><b>Contact information</b>: your email. Agree to the policy, then <b>Create</b>.</li>
-      </ol>
-      <p>The menu on the left is now: <b>Overview</b>, <b>Branding</b>, <b>Audience</b>, <b>Clients</b>, <b>Data Access</b>.</p>
-
-      <h3 id="youtube-test-user">4. Test user: the account that owns this channel</h3>
-      <ol>
-        <li><b>Audience</b> › the <b>Test users</b> section › <b>Add users</b>.</li>
-        <li>Enter the Google account that <b>owns this channel</b>, then <b>Save</b>.</li>
-      </ol>
-      <p class="warn">If that account is not on the list, Google refuses the sign-in with a “not verified /
-        access blocked” message. Klipian shows it as <b>Not a test user</b> (red).</p>
-
-      <h3 id="youtube-scopes">5. Data Access: the permissions needed</h3>
-      <ol>
-        <li><b>Data Access</b> › <b>Add or remove scopes</b>.</li>
-        <li>Tick <code>…/auth/youtube.upload</code> and <code>…/auth/youtube.readonly</code>
-          (if they are not in the list, paste them into <b>Manually add scopes</b> › <b>Add to table</b>).</li>
-        <li><b>Update</b>, then <b>Save</b>.</li>
-      </ol>
-
-      <h3 id="youtube-client">6. Client (Desktop app) and the JSON file</h3>
-      <ol>
-        <li><b>Clients</b> › <b>Create client</b>.</li>
-        <li><b>Application type</b>: <b>Desktop app</b>. Any name. Leave the <b>AI-powered agent</b> box unticked.</li>
-        <li><b>Create</b>, then click <b>Download JSON</b> <b>right away</b>: the client secret may be
-          shown only once.</li>
-        <li>Keep the file somewhere safe, for example your private folder. Its name is usually <code>client_secret_….json</code>.</li>
-      </ol>
-      <p class="warn"><b>Do not share that JSON file</b> and do not paste it into a chat, an email or a repo. Anyone who
-        holds it can use your project's quota. Klipian keeps it only in this profile's folder.</p>
-
-      <h3 id="youtube-connect">7. Connect in Klipian</h3>
-      <ol>
-        <li>Open the right channel's profile (the profile's name and colour show in the top corner).</li>
-        <li><b>Profile settings</b> › the <b>YouTube account</b> section › <b>Choose client_secret.json…</b> › choose that
-          file. The <b>Client</b> row turns green (<b>Client ✓</b>).</li>
-        <li><b>Connect YouTube</b>. The browser opens: sign in with the account that <b>owns this channel</b>, choose the
-          right channel if asked, then allow.</li>
-        <li>The <b>Account</b> row turns green: <b>Connected ✓</b> with the channel's name. Done.</li>
-      </ol>
-
-      <h3 id="youtube-testing">Testing status and the audit</h3>
-      <ul>
-        <li><b>Testing = reconnect about every 7 days.</b> While the project's status is <b>Testing</b>, the Google token
-          expires after about seven days. Klipian marks it <b>Expired</b> (yellow): press <b>Connect again</b>.</li>
-        <li><b>Uploads from a project that is not audited are locked private.</b> YouTube holds a video uploaded through the API
-          from a project that has not passed the audit as <b>private</b> (“locked private”). So the video
-          arrives, but you have to change its visibility yourself in YouTube Studio, or apply for the
-          <b>YouTube API Services audit</b> so that public uploads are allowed. A publish schedule from Klipian
-          does not change this.</li>
-      </ul>
-    </section>
-
-    <!-- ============================================================ B -->
-    <section id="youtube-status">
-      <h2>B. Statuses and what the colours mean</h2>
-      <p><b>Profile settings</b> › <b>YouTube account</b> has two rows, and the small dot beside the profile's name
-        uses the same colours.</p>
-
-      <h3>The <b>Client</b> row (the client_secret.json file)</h3>
-      <dl class="states">
-        <dt><span class="dot green"></span> Client ✓</dt>
-        <dd>The file is valid. The Google Cloud project it belongs to is shown, and whether it comes from this profile or
-          from the shared fallback (<code>workspace/secrets</code>).</dd>
-        <dt><span class="dot red"></span> Client ✕</dt>
-        <dd>Not a client_secret.json that can be used (the wrong kind of client, a broken file). Choose again; it must be
-          <b>Desktop app</b> (section <a href="#youtube-client">6</a>).</dd>
-        <dt><span class="dot grey"></span> Client</dt>
-        <dd>Not chosen yet. <b>Choose client_secret.json…</b></dd>
-      </dl>
-
-      <h3>The <b>Account</b> row</h3>
-      <dl class="states" id="youtube-expired">
-        <dt><span class="dot green"></span> Connected ✓</dt>
-        <dd>Connected and the token is accepted. Fully green only when the Client row is green too.</dd>
-        <dt><span class="dot grey"></span> Not connected</dt>
-        <dd>No link yet. Choose the client first, then <b>Connect YouTube</b> (section <a href="#youtube-connect">7</a>).
-          “No client yet” means the client file is not chosen.</dd>
-        <dt><span class="dot yellow"></span> Expired</dt>
-        <dd>The connection expired (a project in Testing: about 7 days). Press <b>Connect again</b>.</dd>
-        <dt><span class="dot yellow"></span> Other channel</dt>
-        <dd>The token is valid but belongs to another channel than the saved one. <b>Connect again</b> to accept the new channel,
-          or sign in with the right account.</dd>
-        <dt><span class="dot red"></span> Not a test user</dt>
-        <dd>Google refused the sign-in: add that account in <b>Google Auth Platform</b> › <b>Audience</b> › <b>Test users</b>
-          (<a href="#youtube-test-user">section 4</a>), then Connect again.</dd>
-        <dt><span class="dot yellow"></span> Offline</dt>
-        <dd>Google cannot be reached; the last known status is shown. Try again when the internet is back
-          (<b>Check connection</b>).</dd>
-        <dt><span class="dot grey"></span> The YouTube package is not installed</dt>
-        <dd>Run once: <code>.venv\Scripts\python.exe -m pip install -r requirements-youtube.txt</code></dd>
-      </dl>
-
-      <h3 id="youtube-limits">Upload limits</h3>
-      <p>There are two different limits, and Klipian says which one was hit (Google's own reason is shown
-        small under the message, with <b>Copy details</b>; everything is also logged in <code>profiles/&lt;id&gt;/youtube.log</code>):</p>
-      <dl class="states">
-        <dt>Channel limit (<code>uploadLimitExceeded</code>)</dt>
-        <dd>This channel reached its daily upload limit. A new or unverified channel has a
-          lower limit: verify at <b>youtube.com/verify</b>. It usually loosens about 24 hours after the first upload
-          of that run. The bulk queue stops cleanly; the rest is not touched (“not sent”).</dd>
-        <dt>Project quota (<code>quotaExceeded</code>)</dt>
-        <dd>The Google Cloud project's daily quota is used up; the one that counts is <b>Video Uploads per day</b> (100 per project;
-          refused attempts count too). It resets every <b>midnight Pacific time</b>; Klipian gives that hour
-          in your computer's time (e.g. 14:00 WIB during the US summer, 15:00 WIB during the winter).</dd>
-        <dt>“Slow down” (<code>rateLimitExceeded</code>)</dt>
-        <dd>YouTube asks to slow down. In a bulk upload Klipian waits 30–90 seconds and sends that file again a few
-          times; it stops only if the file is still refused.</dd>
-      </dl>
-      <p>To tell them apart, open <b>Google Cloud Console</b> › <b>APIs &amp; Services</b> › <b>YouTube Data API v3</b> ›
-        <b>Quotas &amp; System Limits</b>: if <b>Video Uploads per day</b> is full (e.g. 100/100), it is the project quota.
-        If that row still has room (e.g. 12/100) but uploads are refused, it is the channel limit, which that table does not show.
-        <b>Queries per day</b> is not used by uploads (<code>videos.insert</code> counts only in Video Uploads per day;
-        12 uploads plus the status checks use 15 queries), so that row almost always has room. In the bulk upload dialog, the quota row also shows how many videos this channel
-        uploaded in the last 24 hours; a newly connected channel gets a hint when a day passes about 6 videos.</p>
-    </section>
-
-    <!-- ============================================================ C -->
-    <section id="claude">
-      <h2>C. Claude API (Find clips with Claude)</h2>
-      <p>Optional. Everything works without it: <b>Copy brief</b> or <b>Download file</b> on the Analyze screen, paste it
-        into Claude on the web, then paste its answer back into klipian. <b>That manual way needs no key.</b></p>
-      <h3>Setting the key</h3>
-      <ol>
-        <li>Open <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a> ›
-          <b>API Keys</b> › create a key. The account must have <b>credit</b> (top up in <b>Billing</b>), or the calls are refused.</li>
-        <li>Install the package once: <code>.venv\Scripts\python.exe -m pip install -r requirements-claude.txt</code></li>
-        <li>In klipian: <b>Profile settings</b> › <b>Anthropic API</b> › paste the key › <b>Save key</b> › <b>Test</b>.
-          The key is kept on the local server and is never sent to the browser again. Do not paste it into a chat or a repo.</li>
-        <li>Choose the <b>Model</b> (default: the newest Opus on your account) and the <b>Effort</b>. The table below shows the usage per month.</li>
-      </ol>
-      <h3>Using it</h3>
-      <ol>
-        <li>On the <b>Analyze</b> screen, press <b>Find clips with Claude</b>.</li>
-        <li>The dialog shows the model, the number of input tokens and the <b>estimated cost</b> before anything is sent. It is
-          an estimate: the thinking and answer tokens are known only when it is done.</li>
-        <li>Press <b>Send to Claude</b>. The result arrives like a manual import (AI suggestions on the Clips screen). <b>Cancel</b>
-          stops it.</li>
-      </ol>
-      <p class="note">The rubric used (dialog, gameplay, or your own rubric in <code>workspace/rubrics</code>) is chosen in
-        Profile settings, or per brief on the Analyze screen.</p>
-    </section>
-
-    <!-- ============================================================ D -->
-    <section id="download">
-      <h2>D. Download from YouTube</h2>
-      <p>On the Assets screen (or Analyze) choose <b>Add from YouTube</b>, paste one video link, <b>Check</b>, then
-        <b>Download</b>. The file goes to the profile's <code>sources</code> folder as “channel - title.mp4” and
-        its credit is filled in automatically.</p>
-      <h3>What it needs</h3>
-      <ol>
-        <li><b>yt-dlp</b>: <code>.venv\Scripts\python.exe -m pip install -r requirements-download.txt</code>
-          (it installs <code>yt-dlp[default]</code>). YouTube changes often: if a download fails, press
-          <b>Update yt-dlp</b> in the dialog.</li>
-        <li><b>Node.js</b> (or deno) on the PATH, from <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a>.
-          Without a JavaScript runtime, YouTube refuses long downloads (HTTP 403). The dialog shows the runtime in use
-          beside the yt-dlp version; if it says “no JS runtime”, install Node.js and then <b>Update yt-dlp</b>.</li>
-        <li><b>ffmpeg</b> (Klipian needs it already) to join the video and the sound.</li>
-      </ol>
-      <h3>Tips</h3>
-      <ul>
-        <li>An 83-minute video at 1080p can be about 1.8 GB. Choose <b>720p (smaller)</b> on the preview card if
-          space or time is short; the size is updated.</li>
-        <li>When it fails, a friendly message is shown with a small line holding the original error and a
-          <b>Copy details</b> button. Copy and send that if you need help. The log is also in <code>ytdl.log</code> in the profile's folder.</li>
-        <li>Private, age-restricted or members-only videos cannot be downloaded: Klipian does not sign in.</li>
-      </ul>
-      <p class="warn"><b>A credit is not a permission.</b> Filling in the source credit only gives attribution; it does not give you the right
-        to reuse someone else's video. Download only content you are allowed to use.</p>
-    </section>
-
-    <!-- ============================================================ E -->
-    <section id="profiles">
-      <h2>E. Profiles and Guest</h2>
-      <ul>
-        <li><b>One profile = one channel.</b> Each has its own sources, projects, renders, upload schedule,
-          YouTube account and settings (watermark, rubric, hashtags). Your own rubrics and the transcript cache
-          are shared by all profiles.</li>
-        <li>The profile is chosen <b>per browser tab</b>: two tabs can use two channels at once. The profile's name and colour
-          always show in the top corner, so you do not work on the wrong channel. There is no password: Klipian runs on your computer and
-          a profile only keeps the data apart.</li>
-        <li>To make a new profile: the profile picker › <b>New profile</b> (name, colour). Then choose the rubric in
-          <b>Profile settings</b> and connect YouTube (section <a href="#youtube">A</a>).</li>
-        <li><b>Guest</b>: for a quick try. It can edit, render, download from YouTube and use Find clips
-          with Claude (its key is kept in the workspace and shared by all profiles; set it from a normal profile). It has no upload schedule, no YouTube account
-          and no settings. <b>Clear guest data</b> in the profile menu moves everything Guest made to the Recycle Bin.</li>
-      </ul>
-    </section>
-
-    <!-- ============================================================ F -->
-    <section id="bulk">
-      <h2>F. Bulk render</h2>
-      <p>The <b>Clips</b> screen reads from top to bottom:</p>
-      <ol>
-        <li><b>Choose moments</b>: tick the AI suggestions in the list. Then take <b>one</b> of two ways:
-          <ul>
-            <li><b>One video from these moments</b> (<b>Add N to this Result</b>): the ticked suggestions are joined into
-              the open Result. One render = <b>one file</b>.</li>
-            <li><b>One video per moment</b> (<b>Make N Results, one per moment</b>): each suggestion becomes its own Result
-              and takes the output format of the open Result. Render = <b>N files</b>.</li>
-          </ul></li>
-        <li><b>Results</b>: the list of clips to render. Each row shows the duration, the output format, the framing and
-          when it was last rendered. <b>Tick</b> = included in Output format / Delete / Render; <b>Editing</b> = the Result
-          open below it. Quick picks: <b>Select all from this brief</b>, <b>All</b>, <b>None</b>.</li>
-        <li><b>Output format…</b>: one format (Picture, Background, Position, Resolution, Quality) for every ticked
-          Result, with a preview of one sample clip. “Keep each Result's own” leaves one control as it
-          was, so for example only Picture is changed. The <b>Put each Result's intro…</b> box puts each Result's intro (the one it already has from the JSON import, the Intro &amp; notes panel) on its video for a few seconds.</li>
-        <li><b>Render selected (N)</b>: the plan dialog shows each clip with its format, the estimated time and the
-          AI Framing option for clips without framing. The results are on the <b>History</b> screen.</li>
-      </ol>
-      <p><b>Bulk upload to YouTube</b> (in <b>Workspace</b>, tick the clips, <b>Upload to YouTube</b>) has two modes:
-        <b>Schedule</b> (default: each clip goes public on its date and time) and <b>Publish now</b>: every selected
-        video goes <b>public right away</b>, one after another as each finishes uploading, with no date. This mode always starts
-        from Schedule, warns you and asks for confirmation; it cannot be undone from Klipian once a video is public.
-        Shorts that go public together tend to compete, so scheduling them with a gap is usually better.</p>
-      <p>In Schedule mode, the <b>Schedule</b> section fills the date and time of the clips that have none: the start date and time,
-        then <b>Gap between clips</b> in <b>minutes</b>, <b>hours</b> or <b>days</b> (default days; a whole number, 0 or more,
-        0 = all the same; the start time must be more than 5 minutes ahead, a gap in minutes has no minimum). Clips that
-        already have a date and time keep them, unless <b>Also change clips that already have a date and time</b> is ticked:
-        then every selected clip is rescheduled from that date and time with the same gap, and their old times are replaced.</p>
-      <p><b>Delete selected</b> and the ✕ on each row delete the Result (with Undo for a few seconds). Rendered files
-        and upload schedule rows are <b>never</b> deleted with it.</p>
-      <p class="note">Automatic framing (the 00:00 point you have not touched) uses the full height of the video with the width of
-        the picture shape, centred. Points you set yourself do not change.</p>
-    </section>
-
-    <!-- ============================================================ G -->
-    <section id="post">
-      <h2>G. Post text for one clip (no API key)</h2>
-      <p>For a clip you cut yourself (moments typed by hand) or any Result: the Result title, the upload title,
-        the caption, the hashtags and the take can be written by Claude through <b>chat</b>, by copy and paste. No
-        API key and no cost beyond your subscription.</p>
-      <ol>
-        <li>Open the <b>Render</b> screen with that Result, the <b>Post text</b> panel, the
-          <b>Write it with Claude</b> section.</li>
-        <li>Press <b>Copy brief for this Result</b> (or <b>Download</b>). It is short: only this clip's words (with the
-          corrections, timed from the start of the clip), the voice signals in it, the source context, the rubric parts
-          <i>Judul dan hook</i>, <i>Teks posting</i> and <i>Sudut pandang</i>, the profile's hashtag rules, and the answer format.
-          The rubric used: the profile's choice, or the choice on the Analyze screen.</li>
-        <li>Paste it into Claude on the web (a new chat) and send.</li>
-        <li>Copy the answer, then in Klipian press <b>Paste reply…</b> and paste. Claude's whole message is fine: its JSON block
-          is found automatically, and common slips (a trailing comma, <code>.replace</code>) are fixed and reported.</li>
-        <li>The fields filled: the <b>Result title</b> (the name in the list and the file name), <b>Post text</b> (title, caption,
-          hashtags) and <b>Intro &amp; notes</b> (take, intro, notes). If some already have content, Klipian asks
-          <b>Replace what is written?</b> with the list of fields. <b>Undo</b> restores everything.</li>
-      </ol>
-      <p><b>Where the buttons are:</b> in the <b>Post text</b> panel (at the top of the Render screen); on the <b>Clips</b> screen each
-        <b>Results</b> row shows <i>post ✓ title</i> or <i>no post text</i> and has a <b>Post text…</b> button; the
-        <b>Open Result</b> panel has <b>Write post text with Claude</b>; and for several Results at once, tick their rows and press
-        <b>Write post text…</b> in the bar under the list: one brief holds every ticked Result (each clip with its id) and
-        Claude answers with one entry per id. Fields that already have content are asked about per Result, and one Undo restores everything.</p>
-      <p class="note">If the answer lacks a field, the message says which one (for example <code>post.caption</code>): ask
-        Claude to answer again with the complete JSON block. A final title longer than 100 characters gets the usual
-        warning. If that Result was rendered before, its upload schedule row uses the new text at the next render.
-        This panel does not exist for the Guest profile.</p>
-      <p class="note"><b>Thumbnail text:</b> the <b>Find clips</b> brief (pasted, or automatic with Claude/Gemini) asks Claude to write
-        a <code>thumb</code> per clip: 3 to 6 words, one whole phrase, optionally one key word between <code>*stars*</code>.
-        The order of the text on the card: the <b>Thumbnail text</b> you type in Detail, then the AI's <code>thumb</code>, then the hook quote,
-        then the title. If the text is a cut title or hook, the row is marked <i>text cut: check</i>.</p>
-      <p class="note"><b>Thumbnail to YouTube:</b> after an upload, Klipian waits for YouTube to finish processing the video (up to about
-        7 minutes; the upload queue keeps going), then sends the thumbnail. The result is written in the clip's Detail. If
-        it fails, or the thumbnail in Studio is still the automatic frame, press <b>Re-send thumbnail</b> in Detail (50 quota units, only when
-        you press it). Klipian cannot check from YouTube whether the thumbnail changed: "sent" means YouTube answered
-        OK. If the thumbnail picture could not be made during the render (the video is still made), the row is marked <i>no thumbnail: reason</i>,
-        the reason is also in <code>thumbnail.log</code> in the profile's folder; press <b>Make thumbnail</b> in Detail.</p>
-    </section>
-
-    <!-- ============================================================ H -->
-    <section id="motion">
-      <h2>H. Motion video: from a topic to Clips (no API key)</h2>
-      <p>The <b>Motion</b> page (<code>/create-motion</code>) makes an animated fun-fact video (9:16, 30 fps, with sound effects) from
-        one topic. Klipian works on this computer; its AI is <b>Claude Code</b> on this computer, so there is no API key.
-        It needs Node.js and <code>npm install</code> in the <code>remotion/</code> folder (once).</p>
-      <p>The page has eight steps. Steps are folded: only the step being worked on is open, a finished step
-        shows a one-line summary. <b>Next step</b> at the top always names the one thing to do, and
-        its button opens that step.</p>
-      <ol>
-        <li><b>New video</b>: write the topic (e.g. "fakta seru tentang colokan listrik panas"), choose 30, 45 or 60 seconds, and
-          the <b>video options</b>: loop, a sting after the hook (its words are yours), music, and the voice apps you use. These options shape the brief.</li>
-        <li><b>Brief</b>: <b>Copy the full brief</b> (or download it) and paste it into Claude Code opened in the klipian folder. It searches the web, writes
-          the story and makes the video folder in <code>remotion/videos/</code>. <b>Change the video options</b> changes those options and the brief follows.</li>
-        <li><b>Load the story from the Claude Code folder</b>: choose the folder it made, then <b>Load the story from the folder</b>. The story is checked like an AI answer;
-          when something is wrong, Klipian writes a <b>fix message</b> to paste into Claude Code. The storyboard (narration, screen text, the time of each beat)
-          is in this step: edit the texts, <b>Save texts</b>, then <b>Make the storyboard pictures</b> if you want to see them. If
-          <code>story.json</code> in the folder changes, the page asks for the story to be loaded again and no render is offered before that.</li>
-        <li><b>Check the facts and the title</b> (required): open every source, then <b>Correct</b> or <b>Reject</b> (the date is kept), or
-          <b>All correct</b> after you opened all the sources (Klipian asks once: "Did you open the sources?"). A rejected claim
-          makes a <b>revision brief</b> only for the beats that use it. Then choose one of the three titles.</li>
-        <li><b>Voice script</b>: the text for the voice apps you chose, used <i>before</i> the voice is made. <b>VoiceStudio</b> reads every character
-          you paste, so its text is plain: only the narration sentences, with no part titles, pauses or tags. A long text is split into plain parts
-          that can be copied or downloaded one by one (<code>_1.txt</code>, <code>_2.txt</code>). ElevenLabs and Google AI Studio use tags
-          from their own official lists; the settings and notes are beside the text box, not inside it.</li>
-        <li><b>Import the voice and match it</b>: use your own recording (write the file's path, or choose a file) or, if you installed a local
-          text-to-speech engine, <b>Make it with local TTS</b> (its command is in <code>workspace/machine.json</code> as <code>motionTts</code>, e.g.
-          <code>mytts --in "{text}" --out "{out}"</code>). <b>Match with the narration</b> uses faster-whisper on this computer: every word gets
-          its time, every beat lasts as long as its narration, the captions light up word by word, and the sound effects and the music duck under the voice.
-          The video length shown everywhere is the voiced length, not the first plan.</li>
-        <li><b>Preview</b>: a half-size draft with the voice, the effects and the music.</li>
-        <li><b>Render</b>: allowed only when every claim is checked, a title is chosen, the story in the folder is the one that was loaded, and the voice (if any) is
-          matched (the server refuses, not only the button). The render joins the same heavy queue as clip renders, with progress, time left
-          and <b>Cancel</b>. The result becomes a <b>Clips</b> row (the <code>out/motion/</code> folder) with the chosen title, the description, the hashtags and the sources
-          of the checked claims, ready to schedule or upload like any other clip.</li>
-      </ol>
-      <p><b>Voice first, always (B88).</b> Every new video, in every look and on every route, waits for the voice before any drawing, so every shot lands on a word. There is no Order choice any more.
-        The <b>Brief</b> asks only for the story and the narration text (stage 1); you paste the story in the step
-        <b>Paste the story and the storyboard</b>, check the facts, make the voice (a wav) from the script and match it; then the step
-        <b>Build the picture to the voice</b> gives a second brief (stage 2, with the voice-timed story inside it, so any Claude Code session can use it).
-        Choose the folder it made, load the story, press <b>Match with the narration</b> once more (the story file changed), then Preview and Render.
-        Another AI (zip route: Claude, ChatGPT, Gemini) works the same way in one chat, with the skill <code>klipian-create</code> installed in it: you paste a short command,
-        it replies with the narration text, you attach the wav, it times the story to the wav with the kit inside its skill and hands back the zip (Gemini: its reply as text).
-        There is no kit to export from klipian. The <code>-create</code> command also stops after stage 1 and builds with
-        <code>wav=</code>. Videos made before B88 keep the old picture-first order.</p>
-      <p><b>Video kind.</b> The main flow is <i>Custom</i>: the video is built in a Claude Code session (read <code>remotion/DESIGN.md</code>, the selected <code>remotion/DESIGN-&lt;look&gt;.md</code> and, when available, <code>remotion/profiles/&lt;profile-id&gt;.md</code>). The
-        <i>Template</i> kind (Klipian's template from a pasted AI answer) is hidden under <b>Advanced settings</b> and still works for
-        old videos.</p>
-      <p class="note">Things that are not in the library yet are not invented by the AI: it lists them in <code>needs</code>.</p>
-    </section>
-
-    <section id="social" lang="id">
-      <h2>I. Facebook, Instagram, dan TikTok</h2>
-      <p>Masuk dengan profil Klipian biasa. Klik nama profil di kiri bawah, lalu buka
-        <b>Profile settings › Facebook, IG &amp; TikTok</b>. Pilih panduan sesuai akun tujuan.</p>
-      <ul>
-        <li><a href="#facebook">Facebook Page</a> untuk menerbitkan Reels ke Halaman.</li>
-        <li><a href="#instagram">Instagram profesional</a> melalui Halaman Facebook yang tertaut.</li>
-        <li><a href="#tiktok">TikTok</a> untuk mengirim ke Inbox atau memakai Direct Post.</li>
-      </ul>
-      <p>Jika akun sudah terhubung, langsung ke <a href="#social-publish">Kirim sekarang atau jadwalkan</a>.</p>
-      <h3 id="social-api">URL pengalihan dan login</h3>
-      <ol>
-        <li>Buka <b>App credentials</b> pada platform pilihan. Salin <b>Registered redirect URL</b>.
-          Contoh untuk port bawaan Klipian adalah <code>http://127.0.0.1:5177/ui/social-return.html</code>.
-          Gunakan nilai yang tampil di perangkatmu. Host, port, jalur, dan garis miring akhir harus sama persis di kedua tempat.</li>
-        <li>Daftarkan URL di aplikasi pengembang sesuai petunjuk platform. Jika penyedia hanya menerima HTTPS,
-          gunakan halaman HTTPS yang kamu kelola tanpa pelacak atau pencatatan parameter kueri. Masukkan URL yang sama
-          di Klipian. Jangan membuka server lokal Klipian ke internet.</li>
-        <li>Setelah mengisi kredensial, klik tombol Connect dan biarkan dialog Klipian terbuka.
-          Jika tab login tidak muncul, klik <b>Open login again</b>. Masuk di halaman resmi penyedia dan setujui izin.</li>
-        <li>Jika respons tidak kembali otomatis, salin alamat lengkap halaman pengalihan setelah login
-          (termasuk <code>code</code> dan <code>state</code>). Tempel hanya ke kolom di bawah tombol Connect
-          dan klik <b>Finish login</b> dalam 10 menit. Jangan kirim alamat tersebut ke orang lain.</li>
-      </ol>
-      <p class="warn">Klipian menyimpan token dan secret tanpa enkripsi di folder profil lokal. Gunakan komputer tepercaya
-        dan jaga folder tersebut tetap privat. Jangan menyimpan secret di Notes.</p>
-    </section>
-
-    <section id="facebook" lang="id">
-      <h2>Facebook Page</h2>
-      <p class="note">Buka <b>Profile settings › Facebook, IG &amp; TikTok</b>. Di bagian <b>Facebook &amp; Instagram</b>, pilih <b>App credentials</b>.</p>
-      <p>Gunakan akun Facebook yang bisa mengelola dan menerbitkan konten di Halaman tujuan.
-        Jika juga ingin menghubungkan Instagram, <a href="#instagram">tautkan akun profesional terlebih dahulu</a>.</p>
-      <ol>
-        <li>Buka <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">Meta for Developers › My Apps</a>.
-          Pilih aplikasi yang kamu kelola atau klik <b>Create App</b>. Isi nama dan email kontak.
-          Pilih kasus penggunaan yang mendukung Facebook Login dan pengelolaan Halaman.</li>
-        <li>Di <b>Use cases</b> atau pengaturan <b>Facebook Login</b>, aktifkan login web.
-          Masukkan <a href="#social-api">URL pengalihan Klipian</a> ke <b>Valid OAuth Redirect URIs</b> dan simpan.</li>
-        <li>Di pengaturan izin aplikasi, periksa <code>pages_show_list</code>, <code>pages_read_engagement</code>
-          dan <code>pages_manage_posts</code>. Klipian juga meminta <code>instagram_basic</code> dan
-          <code>instagram_content_publish</code> dalam login Meta yang sama. Lihat
-          <a href="https://developers.facebook.com/docs/pages-api/" target="_blank" rel="noopener">Pages API</a>.</li>
-        <li>Selama pengembangan, pastikan akun penguji memiliki peran pada aplikasi dan akses ke Halaman.
-          Untuk pengguna lain, ikuti persyaratan App Review dan verifikasi yang ditampilkan Meta.</li>
-      </ol>
-      <h3 id="facebook-connect">Hubungkan Page ke Klipian</h3>
-      <ol>
-        <li>Di dashboard Meta, buka <b>App settings › Basic</b>. Salin <b>App ID</b> dan pilih <b>Show</b>
-          untuk melihat <b>App secret</b>. Isi kedua kolom yang sama di Klipian pada bagian Facebook &amp; Instagram.</li>
-        <li>Klik <b>Connect Facebook &amp; Instagram</b>. Saat login, izinkan akses ke Halaman tujuan.
-          Setelah kembali ke Klipian, klik nama Page yang tepat. Periksa ID jika ada nama yang sama.</li>
-        <li>Pastikan <b>Connected</b> menampilkan Page yang dipilih. Klik <b>Check connection</b> untuk memeriksa akses.
-          Untuk menerbitkan video, pilih <b>Facebook Reels</b> di <a href="#social-publish">Publish</a>.</li>
-      </ol>
-      <h3 id="facebook-manual">Unggah dari Meta Business Suite</h3>
-      <ol>
-        <li>Masuk ke Facebook dan pilih foto profil › <b>Lihat semua profil</b>. Beralih ke Halaman yang kamu kelola.
-          Jika Halaman tidak muncul, minta pengelola memeriksa aksesmu.</li>
-        <li>Buka <a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a>.
-          Pilih Halaman yang sama. Jika ingin mengunggah ke dua akun sekaligus,
-          <a href="#instagram">hubungkan Instagram dulu</a>.</li>
-        <li>Pilih <b>Buat reel</b>, centang tujuan yang diinginkan, unggah MP4, lalu periksa teks dan pratinjau
-          untuk tiap tujuan. Terbitkan atau jadwalkan.</li>
-        <li>Periksa <b>Konten</b> atau <b>Planner</b> di Meta Business Suite. Klik label <b>FB</b> di Clips untuk <a href="#social-track">mencatat unggahan</a>.</li>
-      </ol>
-    </section>
-
-    <section id="instagram" lang="id">
-      <h2>Instagram Reels</h2>
-      <p class="note">Buka <b>Profile settings › Facebook, IG &amp; TikTok</b>. Di bagian <b>Facebook &amp; Instagram</b>, pilih <b>App credentials</b>.</p>
-      <p>Klipian memakai <a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/" target="_blank" rel="noopener">Instagram API dengan Facebook Login</a>.
-        Koneksi ini memerlukan akun Kreator atau Bisnis yang tertaut ke Facebook Page.</p>
-      <ol>
-        <li>Di Instagram, buka profil › ☰ › <b>Jenis akun dan fitur</b>. Jika akun masih pribadi,
-          pilih <b>Beralih ke akun profesional</b> lalu pilih <b>Kreator</b> atau <b>Bisnis</b>.
-          Akun profesional bersifat publik. Jika ingin tetap privat, gunakan <a href="#instagram-manual">unggahan manual</a>.</li>
-        <li>Dengan akun profesional, beralih ke <a href="#facebook">Halaman Facebook tujuan</a>.
-          Buka <b>Pengaturan &amp; privasi › Pengaturan › Akun tertaut › Instagram</b>.
-          Pilih <b>Hubungkan akun</b>, masuk ke Instagram, lalu periksa nama akun sebelum menyetujui akses.</li>
-        <li>Di Meta Business Suite, pilih <b>Buat reel</b>. Pastikan nama Halaman dan @Instagram yang benar
-          muncul sebagai tujuan. Jika Instagram belum muncul, periksa akses pengelolaan Halaman dan apakah akun
-          sudah tertaut ke Halaman lain. Nama menu bisa berbeda menurut bahasa dan versi aplikasi.</li>
-      </ol>
-      <h3 id="instagram-connect">Hubungkan Instagram ke Klipian</h3>
-      <ol>
-        <li>Gunakan <a href="#facebook">aplikasi Meta yang sama</a>. Periksa izin <code>instagram_basic</code>
-          dan <code>instagram_content_publish</code> untuk membaca identitas dan menerbitkan konten.</li>
-        <li>Ikuti <a href="#facebook-connect">login Facebook &amp; Instagram</a>. Jika Page sudah terhubung,
-          klik <b>Reconnect</b> setelah menautkan Instagram. Izinkan akses ke kedua akun.</li>
-        <li>Pilih Page dengan <b>@username</b> yang sesuai. Pastikan nama Page dan @Instagram muncul bersama di
-          <b>Connected</b>. Klik <b>Check connection</b>, lalu pilih <b>Instagram Reels</b> di <a href="#social-publish">Publish</a>.</li>
-      </ol>
-      <h3 id="instagram-manual">Unggah langsung dari Instagram</h3>
-      <p>Jika akunmu privat dan ingin tetap privat, pilih <b>+ › Reel</b> di aplikasi Instagram, pilih video,
-        tambahkan caption, lalu bagikan. Periksa apakah Reel sudah tayang lewat Business Suite agar tidak terunggah dua kali.
-        Klik <b>IG</b> di Clips untuk <a href="#social-track">mencatat hasilnya</a>.</p>
-    </section>
-
-    <section id="tiktok" lang="id">
-      <h2>TikTok</h2>
-      <p class="note">Buka <b>Profile settings › Facebook, IG &amp; TikTok</b>. Di bagian <b>TikTok</b>, pilih <b>App credentials</b>.</p>
-      <ol>
-        <li>Masuk ke <a href="https://developers.tiktok.com/" target="_blank" rel="noopener">TikTok for Developers</a>.
-          Buka <b>Manage apps</b> dan pilih aplikasi atau <b>Connect an app</b>. Isi detail aplikasi dan pilih platform <b>Desktop</b>.</li>
-        <li>Tambahkan <b>Login Kit</b> dan <a href="https://developers.tiktok.com/doc/content-posting-api-get-started/" target="_blank" rel="noopener">Content Posting API</a>.
-          Di pengaturan Login Kit untuk Desktop, daftarkan <a href="#social-api">Redirect URI</a>. Klipian menangani PKCE secara otomatis.</li>
-        <li>Di <b>Scopes</b>, aktifkan <code>user.info.basic</code> untuk mengenali akun dan <code>video.upload</code>
-          untuk mengirim ke Inbox. Tambahkan <code>video.publish</code> jika ingin menggunakan Direct Post.
-          Simpan perubahan. Jika memakai Sandbox, tambahkan akun penguji di <b>Target users</b>.</li>
-      </ol>
-      <h3 id="tiktok-connect">Hubungkan akun TikTok ke Klipian</h3>
-      <ol>
-        <li>Buka <b>App details › Credentials</b> untuk lingkungan yang digunakan. Salin <b>Client key</b>
-          dan <b>Client secret</b> ke bagian TikTok di Klipian. Jangan mencampur kredensial Sandbox dan Production.</li>
-        <li>Biarkan <b>Request Direct Post permission too</b> kosong untuk Inbox. Centang hanya jika aplikasi
-          memiliki izin Direct Post. Klik <b>Connect TikTok</b>, masuk ke akun tujuan dan setujui izin.</li>
-        <li>Periksa nama akun pada <b>Connected</b>, lalu klik <b>Check connection</b>.
-          Di <a href="#social-publish">Publish</a>, pilih TikTok. Untuk Inbox, selesaikan posting di aplikasi TikTok.
-          Direct Post aplikasi yang belum diaudit dapat dibatasi ke video privat.</li>
-      </ol>
-      <h3 id="tiktok-manual">Unggah langsung dari TikTok</h3>
-      <ol>
-        <li>Masuk ke <a href="https://www.tiktok.com/upload" target="_blank" rel="noopener">TikTok Upload</a>.
-          Pastikan nama pengguna sesuai dengan akun yang akan menerbitkan video.</li>
-        <li>Pilih MP4, tempel caption, lalu periksa sampul, penonton, dan izin interaksi.
-          Pilih <b>Post</b> atau gunakan jadwal jika tersedia untuk akunmu.</li>
-        <li>Periksa video di profil atau daftar unggahan terjadwal di TikTok Studio.
-          Setelah tayang, pilih <b>Bagikan › Salin tautan</b>.</li>
-        <li>Di <b>Clips</b>, klik label <b>TT</b> pada video lalu <a href="#social-track">simpan statusnya</a>.</li>
-      </ol>
-    </section>
-
-    <section id="social-publish" lang="id">
-      <h2>Kirim sekarang atau jadwalkan</h2>
-      <ol>
-        <li>Di <b>Clips</b>, pilih <b>Publish · FB / IG / TT</b> pada baris video.
-          Periksa pratinjau, pilih satu tujuan, lalu pastikan nama akun sudah benar. Ulangi untuk tujuan lain.</li>
-        <li>Untuk Facebook dan Instagram, sunting caption Reel. TikTok memakai <b>Inbox</b> secara default.
-          Buka notifikasi TikTok untuk menambahkan teks dan menyelesaikan posting. Untuk <b>Direct Post</b>,
-          pilih privasi dan izin interaksi, lalu konfirmasi persetujuan. Gunakan Inbox jika perlu label iklan atau pengungkapan lain.</li>
-        <li>Kosongkan waktu untuk mengirim sekarang atau isi tanggal dan jam lokal untuk <b>Schedule</b>.
-          Periksa tujuan sebelum mengonfirmasi. <b>Jaga Klipian tetap berjalan.</b> Jika aplikasi ditutup,
-          antrean yang sudah jatuh tempo akan dikirim saat server dijalankan lagi.</li>
-        <li>Buka kembali tombol Publish pada video dan pilih tujuan untuk melihat status atau membatalkan antrean.
-          Perubahan akun atau file dapat menghentikan pengiriman. Jika proses terputus, periksa platform sebelum
-          memilih <b>Clear record</b> dan mencoba lagi. Ini mencegah posting ganda.</li>
-      </ol>
-      <p class="note">Label FB, IG, dan TT mencatat unggahan. Memilih <b>Scheduled</b> pada label hanya
-        membuat catatan. Gunakan tombol <b>Publish</b> untuk pengiriman otomatis. Untuk unggahan manual, kamu tidak perlu aplikasi pengembang.</p>
-
-      <h3 id="social-track">Mencatat unggahan manual</h3>
-      <p>Di dialog <b>Upload status</b>, periksa platform, pilih <b>Scheduled</b> untuk jadwal yang sudah
-        dikonfirmasi platform atau <b>Uploaded</b> untuk video yang sudah tayang. Isi tanggal dan jam,
-        tempel tautan posting di <b>Link (optional)</b> jika ada, lalu pilih <b>Save</b>.
-        Setelah video terjadwal tayang, ubah statusnya secara manual. Status FB, TT dan IG dicatat terpisah.</p>
-
-      <h3 id="social-help">Kendala koneksi</h3>
-      <ul>
-        <li><b>Tab akun tidak terlihat.</b> Gunakan profil biasa, bukan Guest. Pastikan versi Klipian sudah diperbarui.</li>
-        <li><b>Redirect URI ditolak.</b> Cocokkan URL di kedua tempat, termasuk perbedaan antara
-          <code>localhost</code> dan <code>127.0.0.1</code>. Jika izin login habis, ulangi dari Connect.</li>
-        <li><b>No Instagram linked.</b> Periksa tautan Page dan akun profesional, lalu ulangi login Meta
-          dengan memilih Page yang memiliki @Instagram.</li>
-        <li><b>Direct Post tidak bisa dipilih.</b> Periksa izin aplikasi, masukkan kembali kedua kredensial,
-          centang izin Direct Post dan pilih <b>Reconnect</b>. Gunakan Inbox jika izin belum tersedia.</li>
-        <li><b>Connected tetapi gagal mengunggah.</b> Check connection memeriksa identitas akun.
-          Periksa izin publikasi dan status peninjauan aplikasi di dashboard penyedia.</li>
-        <li><b>Ganti akun atau kredensial.</b> Selesaikan atau batalkan antrean, lalu pilih <b>Reconnect</b>.
-          Untuk mengubah konfigurasi, isi ulang kedua kredensial. <b>Disconnect</b> menghapus kredensial lokal.
-          Cabut izin juga di pengaturan penyedia bila diperlukan.</li>
-      </ul>
-    </section>
-
-    <footer class="guide-foot">This guide is in <code>ui/guide.html</code>. Keyboard: <kbd>,</kbd> <kbd>.</kbd> back/forward
-      one frame, <kbd>Shift</kbd> + those for five frames, <kbd>Space</kbd> play/pause (in the editor).</footer>
-
+    <div class="guide-crumb" lang="id">{{breadcrumb}}</div>
+    {{article}}
+    <nav class="guide-pager" aria-label="Navigasi bab" lang="id">{{pager}}</nav>
   </main>
 </div>
 
@@ -657,7 +63,8 @@
   if (window.GUIDE_HAS_PROFILE) return;
   const nav = document.getElementById("areaSwitch");
   nav.removeAttribute("data-area");                       // topbar.js leaves it alone
-  nav.innerHTML = '<a class="rail-item" href="/profiles?next=%2Fguide"><span>Choose profile</span></a>';
+  nav.innerHTML = '<a class="rail-item"><span>Choose profile</span></a>';
+  nav.firstElementChild.href = "/profiles?next=" + encodeURIComponent(location.pathname + location.hash);
   document.getElementById("profileChip").remove();
 })();
 </script>
@@ -671,37 +78,32 @@ if (window.GUIDE_HAS_PROFILE) {
 }
 </script>
 <script>
-/* Follow document order even when the sidebar groups related topics from different sections. */
-(function toc() {
-  const toc = document.querySelector(".guide-toc");
-  const links = new Map([...toc.querySelectorAll("a")].map(a => [a.hash.slice(1), a]));
-  const headings = [...document.querySelectorAll(".guide-main [id]")].filter(h => links.has(h.id));
-  let current;
-  function mark(id, reveal) {
-    const link = links.get(id);
-    if (link === current && !reveal) return;
-    current?.removeAttribute("aria-current");
-    current = link;
-    if (!link) return;
-    link.setAttribute("aria-current", "location");
-    const group = link.closest("details");
-    if (reveal || !toc.contains(document.activeElement)) group.open = true;
-    if (group.open && toc.scrollHeight > toc.clientHeight) {
-      const box = toc.getBoundingClientRect(), item = link.getBoundingClientRect();
-      if (item.top < box.top || item.bottom > box.bottom) toc.scrollTop += item.top - box.top - 56;
-    }
+const article = document.querySelector(".guide-main article");
+if (article) {
+  const headings = article.querySelectorAll("h2");
+  if (headings.length > 1) {
+    const outline = document.createElement("details");
+    outline.className = "guide-outline";
+    outline.innerHTML = '<summary>Dalam bab ini</summary><ol></ol>';
+    headings.forEach((heading, index) => {
+      if (!heading.id) heading.id = "topic-" + (index + 1);
+      const link = document.createElement("a");
+      link.href = "#" + heading.id;
+      link.textContent = heading.textContent.replace(/^\d+\. /, "");
+      const item = document.createElement("li");
+      item.append(link);
+      outline.lastElementChild.append(item);
+    });
+    article.querySelector("h1").after(outline);
   }
-  function followScroll() {
-    const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const heading = headings.findLast(h => h.getBoundingClientRect().top <= 100);
-    mark(atEnd ? headings.at(-1).id : heading?.id, false);
-  }
-  const followHash = () => mark(location.hash.slice(1), true);
-  window.addEventListener("scroll", followScroll, { passive: true });
-  window.addEventListener("hashchange", followHash);
-  if (location.hash) followHash();
-  else followScroll();
-})();
+}
+const activeChapter = document.querySelector(".guide-toc [aria-current]");
+if (activeChapter) {
+  const sidebar = activeChapter.parentElement;
+  sidebar.scrollTop = Math.max(0, activeChapter.offsetTop + activeChapter.offsetHeight - sidebar.clientHeight + 16);
+} else {
+  document.querySelector(".guide-home").setAttribute("aria-current", "page");
+}
 </script>
 </body>
 </html>
