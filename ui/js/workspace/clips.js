@@ -186,7 +186,7 @@ function row(c) {
       </td>
       <td class="${td}"><div class="ws-titlecell">${c.thumbUrl ? `<img class="ws-rowthumb" src="${escapeHTML(c.thumbUrl + "&w=72")}" width="36" height="64" alt="Thumbnail: ${who}" loading="lazy">` : ""}<div class="ws-titletext">${f("title")}${goneTagHTML(c)}${fileLineHTML(c)}${c.thumbError ? `<span class="ws-cutnote" title="${escapeHTML(c.thumbError)}">no thumbnail: ${escapeHTML(c.thumbError.slice(0, 50))}</span>` : ""}${c.thumbCut ? `<span class="ws-cutnote" title="The thumbnail text is a shortened title or hook: open Detail and check it">text cut: check</span>` : ""}</div></div></td>
       <td class="${td}"><select class="ws-input" data-field="platform" aria-label="Platform: ${who}">${opt(PLATFORM, c.platform || "YouTube + TikTok")}</select>
-        <div class="ws-upchips" role="group" aria-label="Status upload: ${who}">${upChipsHTML(c)}</div></td>
+        <div class="ws-upchips" role="group" aria-label="Status upload: ${who}">${upChipsHTML(c)}</div><button class="btn sm" type="button" data-action="social">Publish · FB / IG / TT</button></td>
       <td class="${td}"><div class="ws-when">${f("date", "date")}${f("time", "time")}</div></td>
       <td class="${td}"><span class="data ws-created" title="${escapeHTML(timeAgo(c.createdAt || c.at))}">${fmtCreated(c.createdAt || c.at)}</span></td>
       <td class="${td}"><span class="ws-row-btns">${c.fileUrl ? `<button class="btn sm" data-action="view" type="button" title="Play this clip's video">View</button>` : ""}<button class="btn sm" data-action="detail" type="button">Detail</button><button class="delete-btn" data-action="delete" type="button" title="Delete this clip">✕</button></span></td>
@@ -348,6 +348,10 @@ videoDialog?.addEventListener("close", () => {
 });
 
 $("#clipBody")?.addEventListener("click", async (e) => {
+  if (e.target.closest('[data-action="social"]')) {
+    openSocialPublish(CLIPS.find(c => c.id === e.target.closest("tr").dataset.id));
+    return;
+  }
   const view = e.target.closest('[data-action="view"]');
   if (view) {
     openVideo(view.closest("tr[data-id]")?.dataset.id);

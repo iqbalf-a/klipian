@@ -424,6 +424,20 @@ works in every profile, the Guest included, and the file goes into that profile'
   (the dialog shows this command when it is missing). YouTube changes often, so the dialog has an
   **Update yt-dlp** button (it runs `pip install -U yt-dlp` in the `.venv`) and shows the version.
 
+## TikTok, Facebook and Instagram
+
+Open **Profile settings → Facebook, IG & TikTok** in a regular profile. Follow
+**Guide → Hubungkan akun ke Klipian** (`/guide#social-api`, Indonesian) to register the callback,
+enter your own app credentials and select a Facebook Page with its linked professional Instagram
+account or authorize TikTok Desktop. Provider permissions and review still apply. Credentials
+are stored unencrypted under the profile’s local `secrets/` directory. Keep it private.
+
+In **Clips → Publish · FB / IG / TT**, review one MP4 and destination at a time. TikTok inbox
+requires finishing in the app. Direct Post requires additional access and consent. Local scheduled
+jobs run sequentially while Klipian is open, including overdue jobs on restart. Reopen Publish
+to check or cancel a queued job. Check the provider before retrying an interrupted upload.
+Manual FB/IG/TT status marks do not enqueue uploads.
+
 ## YouTube upload
 
 Each profile can be connected to its own YouTube channel and upload its schedule rows

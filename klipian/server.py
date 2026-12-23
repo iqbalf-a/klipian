@@ -433,7 +433,7 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
             return False
         if pid == _paths.GUEST:
             _profiles.ensure_dirs(pid)             # made on first use (and after "Clear guest data")
-        if pid == _paths.GUEST and (path.startswith("/api/workspace/clips") or path.startswith("/api/youtube")
+        if pid == _paths.GUEST and (path.startswith("/api/workspace/clips") or path.startswith("/api/youtube") or path == "/api/social"
                                       or path.startswith("/api/autopilot")):     # Motion is open: a Guest render is an MP4 only, no Clips row (motion._run_render)
             self._send_json({"error": "not available for the Guest profile"}, 403)
             return False
@@ -1093,7 +1093,19 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         except OSError:
             pass
 
+    @read_json
+    def _post_social(self, req):
+        from . import social, social_jobs
+        try:
+            result = social_jobs.handle(req)
+        except social.Problem as exc:
+            return self._send_json({"error": str(exc)}, 400)
+        except Exception:
+            return self._send_json({"error": "Check the app configuration, provider permissions and local video."}, 400)
+        return self._send_json(result)
+
     POST_ROUTES = {
+        "/api/social": _post_social,
         "/api/aiframe": RenderRoutes._post_aiframe,
         "/api/project": ProjectRoutes._post_project,
         "/api/project/restore": ProjectRoutes._post_project_restore,
@@ -1240,6 +1252,8 @@ def serve(port: int = 5177) -> int:
     print("  Ctrl+C to stop")
     print("")
     try:
+        from .social_jobs import worker
+        threading.Thread(target=worker, daemon=True, name="social-queue").start()
         srv.serve_forever()
     except KeyboardInterrupt:
         print("\n  stopped\n")

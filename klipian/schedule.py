@@ -97,20 +97,19 @@ def file_url(f: Path) -> str | None:
     return "/workspace/out/" + "/".join(quote(p) for p in rel.parts) + f"?profile={quote(current_profile())}"
 
 
-UPLOAD_PLATFORMS = ("youtube", "tiktok", "instagram")
+UPLOAD_PLATFORMS = ("youtube", "tiktok", "instagram", "facebook")
 UPLOAD_STATES = ("none", "scheduled", "done")           # Belum diupload / Terjadwal / Sudah diupload
 
 
 def uploads_of(row: dict) -> dict:
-    """Where a clip is uploaded, per platform: {youtube|tiktok|instagram: {state, date, time, url}}. What was marked (row["uploads"]) wins; a platform
+    """Where a clip is uploaded, per platform: {youtube|tiktok|instagram|facebook: {state, date, time, url}}. What was marked (row["uploads"]) wins; a platform
     never marked is read from the old fields, so rows written before this existed need no migration (the new field is written only when something is marked):
     YouTube is done when the row is Posted and its platform is YouTube alone or it has a video id/link ("YouTube + TikTok" is only a plan), scheduled when Scheduled; TikTok is done with a
     tiktokUrl (or a Posted TikTok-only row); Instagram is not uploaded."""
     saved = row.get("uploads") if isinstance(row.get("uploads"), dict) else {}
     plat, status = str(row.get("platform") or ""), row.get("status")
     yt_url = str(row.get("youtubeUrl") or "")
-    legacy = {"youtube": {"state": "none", "date": "", "time": "", "url": ""}, "tiktok": {"state": "none", "date": "", "time": "", "url": ""},
-              "instagram": {"state": "none", "date": "", "time": "", "url": ""}}
+    legacy = {k: {"state": "none", "date": "", "time": "", "url": ""} for k in UPLOAD_PLATFORMS}
     if status in ("Posted", "Scheduled") and (plat == "YouTube" or row.get("videoId") or yt_url):
         legacy["youtube"] = {"state": "done" if status == "Posted" else "scheduled", "date": str(row.get("date") or ""), "time": str(row.get("time") or ""), "url": yt_url}
     tt_url = str(row.get("tiktokUrl") or "")

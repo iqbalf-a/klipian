@@ -340,3 +340,8 @@ dialog.confirm-dlg:has(.bulk-plan) { width: min(560px, calc(100vw - 32px)); }
   .ws-row.sources { grid-template-columns: 24px minmax(200px, 3fr) 76px 64px 64px 96px minmax(0, 1fr) minmax(0, 1fr) 112px; }
 }
 .ws-row.sources > .btn { justify-self: end; }
+
+.social-publish [hidden] { display: none !important; }
+.social-publish [data-fields] > * + * { margin-top: 12px; }
+.social-publish fieldset { display: flex; flex-wrap: wrap; gap: 12px; }
+.social-publish video { background: #111; border-radius: var(--r-m); }

@@ -165,3 +165,9 @@ html[data-guest="true"] .guest-hidden { display: none !important; }
 html[data-guest="true"] .guest-note { display: block; }
 .guest-note p { margin: 0; font-size: var(--t-13); line-height: 1.5; color: var(--text-muted); }
 .guest-note a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+
+#socialSettings { display: grid; gap: 20px; min-width: 0; }
+#socialSettings [hidden] { display: none !important; }
+#socialSettings summary { cursor: pointer; }
+#socialSettings label { margin-top: 8px; }
+#socialSettings [data-pages] { display: flex; flex-wrap: wrap; gap: 6px; }
