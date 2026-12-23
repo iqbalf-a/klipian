@@ -7,12 +7,12 @@
     "Kenapa Hasan Terus Menyiram Bunga yang Sudah Beku?",
     "Seribu Bunga Terbungkus Es, Siapa yang Panen?"
   ],
-  "duration": 100,
+  "duration": 93.66,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.22,
+      "dur": 3.68,
       "narration": "Pak Hasan sengaja membekukan seribu bunga stroberi.",
       "text": "Bunga berselimut es",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "kontrak",
       "kind": "normal",
-      "dur": 4.14,
+      "dur": 3.32,
       "narration": "Pak Hasan dan Pak Wira berebut kontrak toko kue.",
       "text": "Pesanan toko kue",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 5.98,
+      "dur": 6.04,
       "narration": "Wira tertawa, \"Mau jual es serut, San?\" Hasan cuma memutar keran sampai mentok.",
       "text": "Es serut",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "pita",
       "kind": "normal",
-      "dur": 6.9,
+      "dur": 6.2,
       "narration": "Pemilik toko butuh stroberi untuk ribuan kue pengantin. Yang pertama mengirim sepuluh peti dapat kontraknya.",
       "text": "Panen pertama",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "dingin",
       "kind": "normal",
-      "dur": 5.06,
+      "dur": 3.98,
       "narration": "Malam itu, suhu udara turun sampai tiga derajat di bawah nol.",
       "text": "Malam membeku",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "es",
       "kind": "normal",
-      "dur": 7.82,
+      "dur": 7.58,
       "narration": "Di kebun Hasan, butiran es di tepi kelopak mulai menyatu. Tangkai bunganya mulai menunduk menahan beban es.",
       "text": "Es makin tebal",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "kering",
       "kind": "normal",
-      "dur": 6.44,
+      "dur": 5.68,
       "narration": "Bunga Wira masih putih bersih. Wira bahkan sudah menumpuk sepuluh peti di samping truk.",
       "text": "Kelopak putih",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "macet",
       "kind": "normal",
-      "dur": 5.98,
+      "dur": 5.96,
       "narration": "Tiba-tiba, satu kepala penyiram dekat pagar berhenti berputar. Hasan berlari membawa kunci pas.",
       "text": "Satu penyiram macet",
       "scene": {
@@ -156,7 +156,7 @@
     {
       "id": "teriak",
       "kind": "normal",
-      "dur": 7.82,
+      "dur": 7.64,
       "narration": "Wira berteriak, \"Sudah beku semua, buat apa disiram lagi?\" Begitu airnya menyembur lagi, Hasan baru berani duduk.",
       "text": "Sudah beku",
       "scene": {
@@ -174,7 +174,7 @@
     {
       "id": "pagi",
       "kind": "normal",
-      "dur": 6.9,
+      "dur": 7.2,
       "narration": "Paginya, es terakhir lepas dari bunga Hasan. Wira membungkuk. Bagian tengah bunga itu masih kuning.",
       "text": "Es mencair",
       "scene": {
@@ -192,7 +192,7 @@
     {
       "id": "hitam",
       "kind": "normal",
-      "dur": 6.9,
+      "dur": 7.12,
       "narration": "Wira bergegas memeriksa bunganya sendiri. Di balik kelopak putih itu, bagian tengah bunganya sudah hitam.",
       "text": "Tengahnya hitam",
       "scene": {
@@ -210,7 +210,7 @@
     {
       "id": "gagal",
       "kind": "normal",
-      "dur": 5.06,
+      "dur": 4.86,
       "narration": "Embun beku sudah mematikan bagian tengahnya. Bunga itu tak akan berbuah.",
       "text": "Bunga mati",
       "scene": {
@@ -228,7 +228,7 @@
     {
       "id": "rahasia",
       "kind": "normal",
-      "dur": 11.03,
+      "dur": 9.72,
       "narration": "Rahasianya, setiap tetes air yang berubah jadi es melepaskan panas. Selama air terus membeku, panas itu membantu menjaga suhu bunga di sekitar nol derajat.",
       "text": "Air melepas panas",
       "scene": {
@@ -246,7 +246,7 @@
     {
       "id": "pompa",
       "kind": "normal",
-      "dur": 9.19,
+      "dur": 7.76,
       "narration": "Kalau airnya berhenti, suhu bunga bisa ikut turun lagi. Beberapa minggu kemudian, sepuluh peti stroberi Hasan tiba di toko kue.",
       "text": "Air harus mengalir",
       "scene": {
@@ -264,7 +264,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 6.86,
+      "dur": 6.22,
       "narration": "Malam dingin berikutnya, Wira mengetuk pintu Hasan. Wira bilang, \"San, ajari aku bikin es serut!\"",
       "text": "Giliran Wira",
       "scene": {
@@ -330,6 +330,6 @@
   "needs": [],
   "captions": true,
   "music": {
-    "track": "bed-bounce"
+    "track": "bed-wonder"
   }
 }
