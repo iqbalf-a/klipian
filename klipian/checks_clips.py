@@ -585,7 +585,7 @@ def check_schedule() -> tuple[str, str]:
         got = {k: {p: u["state"] for p, u in U(r).items()} for k, r in old_rows.items()}
         want = {"posted_yt": ("done", "none", "none"), "plan_only": ("none", "none", "none"), "tt_link": ("none", "done", "none"),
                 "sched": ("scheduled", "none", "none"), "tt_only": ("none", "done", "none")}
-        if any(tuple(got[k].values()) != w for k, w in want.items()):
+        if any(tuple(got[k].values()) != w + ("none",) for k, w in want.items()):
             problems.append(f"uploads_of on old rows: {got}")
         if U(old_rows["posted_yt"])["youtube"]["url"] != "https://youtube.com/shorts/v" or "uploads" in old_rows["posted_yt"]:
             problems.append("an old row is read without being changed")

@@ -61,6 +61,93 @@
 
   let lastTab = "general";
 
+  function socialSettings(box, dlg) {
+    const api = (action, fields = {}) => post("/api/social", { action, ...fields });
+    let channel;
+    dlg.addEventListener("close", () => channel?.close());
+    function paint(accounts) {
+      channel?.close();
+      box.replaceChildren();
+      for (const provider of ["meta", "tiktok"]) {
+        const cfg = accounts[provider], tt = provider === "tiktok";
+        const label = tt ? "TikTok" : "Facebook & Instagram";
+        const section = document.createElement("section");
+        section.className = "yt-box";
+        section.innerHTML = `
+          <h3>${label}</h3>
+          <p class="note">${cfg.id ? "Connected · " + esc(cfg.name) + (tt ? "" : cfg.ig ? " · @" + esc(cfg.ig) : " · No Instagram linked") : "Not connected"}</p>
+          <details ${cfg.configured ? "" : "open"}>
+            <summary>App credentials</summary>
+            <label>${tt ? "Client key" : "App ID"}<input data-client type="text" autocomplete="off"></label>
+            <label>${tt ? "Client secret" : "App secret"}<input data-secret type="password" autocomplete="off"></label>
+            <label>Registered redirect URL<input data-redirect type="text" value="${esc(cfg.redirect || location.origin + "/ui/social-return.html")}"></label>
+            ${tt ? '<label><input type="checkbox" data-direct> Request Direct Post permission too</label>' : ""}
+            <p class="note">Enter both credentials to change settings. Saved locally after login. <a href="/guide#social-api" target="_blank" rel="noopener">Setup guide</a></p>
+          </details>
+          <div class="row yt-actions">
+            <button class="btn main" type="button" data-connect>${cfg.id ? "Reconnect" : "Connect"} ${label}</button>
+            ${cfg.id ? '<button class="btn quiet" type="button" data-check>Check connection</button><button class="btn quiet" type="button" data-disconnect>Disconnect</button>' : ""}
+          </div>
+          <div data-login hidden>
+            <a data-link target="_blank" rel="noopener noreferrer">Open login again</a>
+            <label>If login did not return automatically, paste the full redirect URL here
+              <input type="password" data-response autocomplete="off"></label>
+            <button class="btn" type="button" data-finish>Finish login</button>
+          </div>
+          <div data-pages></div><p class="note" role="status"></p>`;
+        box.append(section);
+        const el = key => section.querySelector("[data-" + key + "]");
+        const msg = section.querySelector("[role=status]");
+        if (tt) el("direct").checked = cfg.direct;
+        let state;
+        const fail = e => { msg.textContent = e.message; };
+        async function finish(redirect) {
+          channel?.close();
+          el("response").value = "";
+          msg.textContent = "Checking account…";
+          const result = await api("finish", { provider, redirect });
+          if (!result.pages) return paint(result);
+          el("login").hidden = true;
+          msg.textContent = "Select your Facebook Page and linked Instagram account.";
+          for (const page of result.pages) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "btn";
+            button.textContent = page.name + " · " + page.id + (page.ig_name ? " · @" + page.ig_name : "");
+            button.onclick = () => api("select", { page: page.id, state }).then(paint).catch(fail);
+            el("pages").append(button);
+          }
+        }
+        el("finish").onclick = () => finish(el("response").value.trim()).catch(fail);
+        el("connect").onclick = async () => {
+          try {
+            const j = await api("begin", { provider, client: el("client").value, secret: el("secret").value,
+              redirect: el("redirect").value, direct: !!el("direct")?.checked });
+            el("secret").value = "";
+            el("client").value = "";
+            el("pages").replaceChildren();
+            el("link").href = j.url;
+            el("login").hidden = false;
+            msg.textContent = "Complete login within 10 minutes. If blocked, use the login link above.";
+            state = j.state;
+            channel?.close();
+            channel = new BroadcastChannel("klipian-social-" + state);
+            channel.onmessage = e => { channel.postMessage("received"); finish(e.data).catch(fail); };
+            window.open(j.url, "_blank", "noopener,noreferrer");
+          } catch (e) { fail(e); }
+        };
+        if (cfg.id) el("check").onclick = () => {
+          msg.textContent = "Checking with " + label + "…";
+          api("check", { provider }).then(j => { msg.textContent = j.message; }).catch(fail);
+        };
+        if (cfg.id) el("disconnect").onclick = () => {
+          if (confirm("Remove local credentials for " + label + "?")) api("disconnect", { provider }).then(paint).catch(fail);
+        };
+      }
+    }
+    api("status").then(paint).catch(e => { box.textContent = e.message; });
+  }
+
   function openSettings(tab) {
     closeMenu();
     let dlg = document.getElementById("profileSettings");
@@ -70,7 +157,7 @@
     dlg.className = "profile-settings";
     const d = meta?.defaults || {};
     const canPreset = typeof captionState === "function";
-    const tabs = [["general", "General"], ["clips", "Clips & posts"], ...(isGuest ? [] : [["thumbnail", "Thumbnail"], ["motion", "Motion videos"]]), ["youtube", "YouTube"], ...(isGuest ? [] : [["claude", "Claude API"]]), ["computer", "This computer"]];
+    const tabs = [["general", "General"], ["clips", "Clips & posts"], ...(isGuest ? [] : [["thumbnail", "Thumbnail"], ["motion", "Motion videos"]]), ["youtube", "YouTube"], ...(isGuest ? [] : [["social", "Facebook, IG & TikTok"], ["claude", "Claude API"]]), ["computer", "This computer"]];
     const first = tabs.some(([k]) => k === (tab || lastTab)) ? (tab || lastTab) : "general";
     const panel = (key, html) => `<div class="ps-panel" role="tabpanel" id="pstp-${key}" aria-labelledby="pst-${key}" tabindex="-1"${key === first ? "" : " hidden"}>
 ${html}      </div>`;
@@ -165,6 +252,7 @@ ${html}      </div>`;
           <p class="note" id="ytMsg" role="status"></p>
         </section>
 `)}
+            ${isGuest ? "" : panel("social", '<div id="socialSettings">Checking accounts…</div>')}
             ${isGuest ? "" : panel("claude", `        ${isGuest ? "" : `<section class="yt-box" id="claudeBox" aria-label="Anthropic API">
           <h3>Anthropic API <small>(Find clips with Claude)</small></h3>
           <p class="note" id="claudeState">Checking…</p>
@@ -203,6 +291,7 @@ ${html}      </div>`;
       </form>`;
     dlg.setAttribute("aria-labelledby", "profileSettingsTitle");
     document.body.append(dlg);
+    if (!isGuest) socialSettings(dlg.querySelector("#socialSettings"), dlg);
     lastTab = first;
     const showTab = (key, focus) => {
       for (const b of dlg.querySelectorAll(".ps-tab")) {
@@ -479,7 +568,7 @@ ${html}      </div>`;
 
   /* Other scripts (the bulk upload dialog) can open the settings at the YouTube section. */
   window.openProfileSettings = (opts = {}) => {
-    return openSettings({ rubricBox: "clips", ytBox: "youtube", claudeBox: "claude" }[opts.section]);
+    return openSettings({ rubricBox: "clips", ytBox: "youtube", socialSettings: "social", claudeBox: "claude" }[opts.section]);
   };
 
   /* ---- the YouTube account (P21-C): what the token is, never the token itself ---- */

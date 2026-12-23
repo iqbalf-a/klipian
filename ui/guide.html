@@ -64,7 +64,7 @@
           <li><a href="#tiktok">TikTok</a></li>
           <li><a href="#facebook">Facebook Page</a></li>
           <li><a href="#instagram">Instagram Reels</a></li>
-          <li><a href="#social-api">Persiapan API untuk pengembang</a></li>
+          <li><a href="#social-api">Hubungkan akun ke Klipian</a></li>
         </ol>
       </li>
     </ol>
@@ -82,7 +82,7 @@
         <li><b>Cut clips from a long video:</b> Clips on the left, then <a href="#download">download</a> or add a video, and <a href="#claude">find clips with Claude</a>.</li>
         <li><b>Make a video from a topic:</b> Motion on the left, then <a href="#motion">Motion video</a>.</li>
         <li><b>Post to YouTube:</b> first <a href="#youtube">connect the channel (section A)</a>; it is a one-time setup, and the rest works without it.</li>
-        <li lang="id"><a href="#social">TikTok, Facebook, dan Instagram</a> — siapkan akun, hubungkan Facebook dengan Instagram, dan catat unggahan di Clips.</li>
+        <li lang="id"><a href="#social">TikTok, Facebook, dan Instagram</a> — hubungkan akun dan kirim video dari Clips.</li>
         <li><b>Several clips at once:</b> <a href="#bulk">Bulk render</a>.</li>
       </ul>
     </div>
@@ -440,12 +440,25 @@
 
     <section id="social" lang="id">
       <h2>I. TikTok, Facebook, dan Instagram</h2>
-      <p class="note"><b>Saat ini hanya YouTube yang bisa terhubung langsung ke Klipian.</b>
-        Kamu bisa menghubungkan Facebook Page dengan Instagram lewat Meta. Untuk TikTok, unggah lewat TikTok sendiri.
-        Kamu tidak perlu membuat aplikasi pengembang untuk mengikuti langkah-langkah ini.</p>
-      <p>Siapkan MP4 hasil render dan salin teks dari <b>Clips</b>. Periksa nama akun tujuan sebelum mengunggah,
-        terutama jika kamu mengelola beberapa profil. Untuk menjadwalkan unggahan, atur waktunya di platform tujuan.
-        Memilih <b>Scheduled</b> di Clips hanya menyimpan catatan.</p>
+      <p>Untuk mengirim MP4 dari Klipian, <a href="#social-api">hubungkan akun lewat Profile settings</a>.
+        Gunakan profil biasa. Guest tidak bisa menghubungkan akun atau mengirim video.</p>
+      <h3 id="social-publish">Kirim sekarang atau jadwalkan</h3>
+      <ol>
+        <li>Di <b>Clips</b>, pilih <b>Publish · FB / IG / TT</b> pada baris video.
+          Periksa pratinjau, pilih satu tujuan, lalu pastikan nama akun sudah benar. Ulangi untuk tujuan lain.</li>
+        <li>Untuk Facebook dan Instagram, sunting caption Reel. TikTok memakai <b>Inbox</b> secara default.
+          Buka notifikasi TikTok untuk menambahkan teks dan menyelesaikan posting. Untuk <b>Direct Post</b>,
+          pilih privasi dan izin interaksi, lalu konfirmasi persetujuan. Gunakan Inbox jika perlu label iklan atau pengungkapan lain.</li>
+        <li>Kosongkan waktu untuk mengirim sekarang atau isi tanggal dan jam lokal untuk <b>Schedule</b>.
+          Periksa tujuan sebelum mengonfirmasi. <b>Jaga Klipian tetap berjalan.</b> Jika aplikasi ditutup,
+          antrean yang sudah jatuh tempo akan dikirim saat server dijalankan lagi.</li>
+        <li>Buka kembali tombol Publish pada video dan pilih tujuan untuk melihat status atau membatalkan antrean.
+          Perubahan akun atau file dapat menghentikan pengiriman. Jika proses terputus, periksa platform sebelum
+          memilih <b>Clear record</b> dan mencoba lagi. Ini mencegah posting ganda.</li>
+      </ol>
+      <p class="note">Label FB, IG, dan TT mencatat unggahan. Memilih <b>Scheduled</b> pada label hanya
+        membuat catatan. Gunakan tombol <b>Publish</b> untuk pengiriman otomatis. Kalau memakai alur manual
+        di bawah, kamu tidak perlu aplikasi pengembang.</p>
 
       <h3 id="tiktok">TikTok</h3>
       <ol>
@@ -467,8 +480,7 @@
           <a href="#instagram">hubungkan Instagram dulu</a>.</li>
         <li>Pilih <b>Buat reel</b>, centang tujuan yang diinginkan, unggah MP4, lalu periksa teks dan pratinjau
           untuk tiap tujuan. Terbitkan atau jadwalkan.</li>
-        <li>Periksa <b>Konten</b> atau <b>Planner</b> di Meta Business Suite. Klipian belum punya label FB.
-          Simpan jadwal atau tautan Facebook di <b>Clips › Detail › Notes</b>.</li>
+        <li>Periksa <b>Konten</b> atau <b>Planner</b> di Meta Business Suite. Klik label <b>FB</b> di Clips untuk <a href="#social-track">mencatat unggahan</a>.</li>
       </ol>
 
       <h3 id="instagram">Instagram Reels dan koneksi ke Facebook Page</h3>
@@ -488,16 +500,16 @@
           mengunggah lagi agar tidak ganda. Klik <b>IG</b> di Clips untuk mencatat hasilnya.</li>
       </ol>
 
-      <h3 id="social-track">Mencatat unggahan TikTok dan Instagram</h3>
+      <h3 id="social-track">Mencatat unggahan manual</h3>
       <p>Di dialog <b>Upload status</b>, periksa platform, pilih <b>Scheduled</b> untuk jadwal yang sudah
         dikonfirmasi platform atau <b>Uploaded</b> untuk video yang sudah tayang. Isi tanggal dan jam,
         tempel tautan posting di <b>Link (optional)</b> jika ada, lalu pilih <b>Save</b>.
-        Setelah video terjadwal tayang, ubah statusnya secara manual. Status TT dan IG dicatat terpisah.</p>
+        Setelah video terjadwal tayang, ubah statusnya secara manual. Status FB, TT dan IG dicatat terpisah.</p>
 
-      <h3 id="social-api">Persiapan API untuk pengembang</h3>
-      <p>Bagian ini untuk menyiapkan integrasi mendatang. Klipian belum menyediakan alamat pengalihan OAuth
-        atau tombol koneksi untuk ketiga platform ini. Jangan memakai alamat pengalihan YouTube,
-        membuka server lokal ke internet, atau menempelkan token dan secret ke Notes.</p>
+      <h3 id="social-api">Hubungkan akun ke Klipian</h3>
+      <p>Di <b>Profile settings › Facebook, IG &amp; TikTok</b>, buka <b>App credentials</b>.
+        Gunakan aplikasi pengembang milikmu. Hanya masukkan kredensial di Klipian lokal yang kamu percaya.
+        Simpan folder profil dengan aman karena token dan secret tersimpan sebagai file lokal tanpa enkripsi.</p>
       <ul>
         <li><b>TikTok.</b> Daftarkan aplikasi di <a href="https://developers.tiktok.com/" target="_blank" rel="noopener">TikTok for Developers</a>.
           Tambahkan Login Kit dan <a href="https://developers.tiktok.com/doc/content-posting-api-get-started/" target="_blank" rel="noopener">Content Posting API</a>.
@@ -511,9 +523,26 @@
           gunakan akun profesional yang tertaut ke Halaman tadi. Periksa izin <code>instagram_basic</code> dan
           <code>instagram_content_publish</code> serta akses Halaman. Jalur Instagram Login memiliki izin berbeda.</li>
       </ul>
-      <p>Setelah integrasi tersedia, daftarkan alamat pengalihan persis sesuai konfigurasi aplikasi.
-        Uji dengan akun penguji, pastikan identitas akun tujuan benar, lalu ikuti proses peninjauan
-        platform untuk izin yang dibutuhkan sebelum membuka akses ke pengguna lain.</p>
+      <ol>
+        <li>Daftarkan <b>Registered redirect URL</b> persis seperti yang ditampilkan, termasuk port dan
+          <code>/ui/social-return.html</code>. Untuk TikTok gunakan konfigurasi Desktop dengan PKCE.
+          Jika penyedia mewajibkan HTTPS, gunakan halaman HTTPS milikmu sendiri tanpa pelacak atau pencatatan
+          parameter kueri. Masukkan URL halaman itu di kedua tempat. Jangan membuka server Klipian ke internet.</li>
+        <li>Masukkan App ID dan App Secret Meta atau Client key dan Client secret TikTok.
+          Centang <b>Request Direct Post permission too</b> hanya jika aplikasi memiliki izin tersebut.
+          Untuk mengganti konfigurasi, masukkan ulang kedua kredensial sebelum memilih <b>Reconnect</b>.</li>
+        <li>Pilih <b>Connect</b>. Jika tab tidak terbuka, klik <b>Open login again</b>. Masuk di halaman resmi
+          penyedia dan setujui izin. Biarkan dialog Klipian terbuka. Jika pengalihan tidak kembali otomatis,
+          salin seluruh alamat akhir dari browser ke kolom di bawah tombol Connect lalu pilih <b>Finish login</b>
+          dalam 10 menit. Alamat itu bersifat rahasia.</li>
+        <li>Untuk Meta, pilih tombol nama Page yang sesuai. Periksa nama Page dan @Instagram di status
+          <b>Connected</b>. Jika Instagram belum muncul, <a href="#instagram">tautkan akun profesional</a>
+          lalu hubungkan ulang. Untuk TikTok, pastikan nama akun sesuai. Pilih <b>Check connection</b> untuk memeriksa akses akun.</li>
+        <li>Uji dengan akun penguji sebelum meminta peninjauan platform. TikTok dapat membatasi Direct Post
+          aplikasi yang belum diaudit ke video privat. Jika akses kedaluwarsa, pilih <b>Reconnect</b>.
+          <b>Disconnect</b> menghapus kredensial lokal. Cabut izin juga di pengaturan penyedia jika diperlukan.</li>
+      </ol>
+      <p><a href="#social-publish">Kembali ke cara mengirim video</a></p>
     </section>
 
     <footer class="guide-foot">This guide is in <code>ui/guide.html</code>. Keyboard: <kbd>,</kbd> <kbd>.</kbd> back/forward

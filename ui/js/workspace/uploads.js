@@ -1,8 +1,8 @@
 /* Where a clip is uploaded, per platform (YouTube, TikTok, Instagram), as pure rules (no DOM).
-   The server derives clip.uploadsView = {youtube|tiktok|instagram: {state, date, time, url}} (schedule.uploads_of);
+   The server derives clip.uploadsView = {youtube|tiktok|instagram|facebook: {state, date, time, url}} (schedule.uploads_of);
    used by js/workspace/clips.js and tested by node tests/uploads.test.js. */
 
-const UPLOAD_PLATFORMS = [{ key: "youtube", short: "YT", name: "YouTube" }, { key: "tiktok", short: "TT", name: "TikTok" }, { key: "instagram", short: "IG", name: "Instagram" }];
+const UPLOAD_PLATFORMS = [{ key: "youtube", short: "YT", name: "YouTube" }, { key: "tiktok", short: "TT", name: "TikTok" }, { key: "instagram", short: "IG", name: "Instagram" }, { key: "facebook", short: "FB", name: "Facebook" }];
 const UPLOAD_STATE_TEXT = { none: "Not uploaded", scheduled: "Scheduled", done: "Uploaded" };
 const UPLOAD_STATE_SHORT = { none: "Not yet", scheduled: "Scheduled", done: "Uploaded" };
 
