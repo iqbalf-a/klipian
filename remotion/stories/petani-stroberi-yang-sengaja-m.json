@@ -1,0 +1,335 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Petani Stroberi yang Sengaja Membekukan Bunganya",
+  "titles": [
+    "Petani Stroberi yang Sengaja Membekukan Bunganya",
+    "Kenapa Hasan Terus Menyiram Bunga yang Sudah Beku?",
+    "Seribu Bunga Terbungkus Es, Siapa yang Panen?"
+  ],
+  "duration": 100,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.22,
+      "narration": "Pak Hasan sengaja membekukan seribu bunga stroberi.",
+      "text": "Bunga berselimut es",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bunga berselimut es",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kontrak",
+      "kind": "normal",
+      "dur": 4.14,
+      "narration": "Pak Hasan dan Pak Wira berebut kontrak toko kue.",
+      "text": "Pesanan toko kue",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pesanan toko kue",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 5.98,
+      "narration": "Wira tertawa, \"Mau jual es serut, San?\" Hasan cuma memutar keran sampai mentok.",
+      "text": "Es serut",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Es serut",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pita",
+      "kind": "normal",
+      "dur": 6.9,
+      "narration": "Pemilik toko butuh stroberi untuk ribuan kue pengantin. Yang pertama mengirim sepuluh peti dapat kontraknya.",
+      "text": "Panen pertama",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Panen pertama",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "dingin",
+      "kind": "normal",
+      "dur": 5.06,
+      "narration": "Malam itu, suhu udara turun sampai tiga derajat di bawah nol.",
+      "text": "Malam membeku",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Malam membeku",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "es",
+      "kind": "normal",
+      "dur": 7.82,
+      "narration": "Di kebun Hasan, butiran es di tepi kelopak mulai menyatu. Tangkai bunganya mulai menunduk menahan beban es.",
+      "text": "Es makin tebal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Es makin tebal",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kering",
+      "kind": "normal",
+      "dur": 6.44,
+      "narration": "Bunga Wira masih putih bersih. Wira bahkan sudah menumpuk sepuluh peti di samping truk.",
+      "text": "Kelopak putih",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kelopak putih",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "macet",
+      "kind": "normal",
+      "dur": 5.98,
+      "narration": "Tiba-tiba, satu kepala penyiram dekat pagar berhenti berputar. Hasan berlari membawa kunci pas.",
+      "text": "Satu penyiram macet",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu penyiram macet",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "teriak",
+      "kind": "normal",
+      "dur": 7.82,
+      "narration": "Wira berteriak, \"Sudah beku semua, buat apa disiram lagi?\" Begitu airnya menyembur lagi, Hasan baru berani duduk.",
+      "text": "Sudah beku",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sudah beku",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pagi",
+      "kind": "normal",
+      "dur": 6.9,
+      "narration": "Paginya, es terakhir lepas dari bunga Hasan. Wira membungkuk. Bagian tengah bunga itu masih kuning.",
+      "text": "Es mencair",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Es mencair",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hitam",
+      "kind": "normal",
+      "dur": 6.9,
+      "narration": "Wira bergegas memeriksa bunganya sendiri. Di balik kelopak putih itu, bagian tengah bunganya sudah hitam.",
+      "text": "Tengahnya hitam",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tengahnya hitam",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gagal",
+      "kind": "normal",
+      "dur": 5.06,
+      "narration": "Embun beku sudah mematikan bagian tengahnya. Bunga itu tak akan berbuah.",
+      "text": "Bunga mati",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bunga mati",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 11.03,
+      "narration": "Rahasianya, setiap tetes air yang berubah jadi es melepaskan panas. Selama air terus membeku, panas itu membantu menjaga suhu bunga di sekitar nol derajat.",
+      "text": "Air melepas panas",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Air melepas panas",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pompa",
+      "kind": "normal",
+      "dur": 9.19,
+      "narration": "Kalau airnya berhenti, suhu bunga bisa ikut turun lagi. Beberapa minggu kemudian, sepuluh peti stroberi Hasan tiba di toko kue.",
+      "text": "Air harus mengalir",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Air harus mengalir",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 6.86,
+      "narration": "Malam dingin berikutnya, Wira mengetuk pintu Hasan. Wira bilang, \"San, ajari aku bikin es serut!\"",
+      "text": "Giliran Wira",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Giliran Wira",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Saat air membeku, panas yang dilepaskan dapat menjaga suhu bunga dekat nol derajat Celsius selama pasokan air memadai dan kondisi cuaca sesuai.",
+      "beats": [
+        "hook",
+        "rahasia",
+        "pompa"
+      ],
+      "sources": [
+        "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-841-frost-freeze-protection-in-strawberry.html",
+        "https://extension.unh.edu/resource/growing-fruit-strawberries-fact-sheet"
+      ]
+    },
+    {
+      "text": "Pusat bunga stroberi yang mati akibat embun beku menghitam dan bunga tersebut tidak menghasilkan buah.",
+      "beats": [
+        "pagi",
+        "hitam",
+        "gagal"
+      ],
+      "sources": [
+        "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-841-frost-freeze-protection-in-strawberry.html"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Hasan terus menyiram bunga stroberi yang sudah terbungkus es. Saat es mencair, Wira melihat perbedaannya di tengah bunga. Tokoh dan pesanan toko kue ini fiktif. Perlindungan dengan penyiram bergantung pada cuaca dan pasokan air yang cukup.",
+    "hashtags": [
+      "#stroberi",
+      "#pertanian",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Bunga *dibekukan*?",
+  "needs": [],
+  "captions": true,
+  "music": {
+    "track": "bed-bounce"
+  }
+}
