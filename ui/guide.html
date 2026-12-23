@@ -81,10 +81,12 @@ if (window.GUIDE_HAS_PROFILE) {
 const article = document.querySelector(".guide-main article");
 if (article) {
   const headings = article.querySelectorAll("h2");
-  if (headings.length > 1) {
-    const outline = document.createElement("details");
+  if (headings.length) {
+    const outline = document.createElement("nav");
     outline.className = "guide-outline";
-    outline.innerHTML = '<summary>Dalam bab ini</summary><ol></ol>';
+    outline.lang = "id";
+    outline.setAttribute("aria-labelledby", "outline-title");
+    outline.innerHTML = '<p id="outline-title" class="guide-toc-title">Dalam bab ini</p><ol></ol>';
     headings.forEach((heading, index) => {
       if (!heading.id) heading.id = "topic-" + (index + 1);
       const link = document.createElement("a");
@@ -94,7 +96,27 @@ if (article) {
       item.append(link);
       outline.lastElementChild.append(item);
     });
-    article.querySelector("h1").after(outline);
+    document.querySelector(".guide-wrap").append(outline);
+    const links = outline.querySelectorAll("a");
+    let current;
+    function markHeading() {
+      const top = document.querySelector(".topbar-shared").getBoundingClientRect().bottom + 28;
+      let active;
+      headings.forEach((heading, i) => {
+        if (heading.getBoundingClientRect().top <= top) active = links[i];
+      });
+      if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+        active = links[links.length - 1];
+      }
+      if (current === active) return;
+      current?.removeAttribute("aria-current");
+      current = active;
+      current?.setAttribute("aria-current", "location");
+    }
+    addEventListener("scroll", markHeading, { passive: true });
+    addEventListener("resize", markHeading);
+    addEventListener("load", markHeading);
+    markHeading();
   }
 }
 const activeChapter = document.querySelector(".guide-toc [aria-current]");
