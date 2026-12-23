@@ -427,7 +427,7 @@ works in every profile, the Guest included, and the file goes into that profile'
 ## TikTok, Facebook and Instagram
 
 Open **Profile settings → Facebook, IG & TikTok** in a regular profile. Follow
-**Guide → Hubungkan akun ke Klipian** (`/guide#social-api`, Indonesian) to register the callback,
+**Guide → Koneksi dan publikasi → URL pengalihan dan login** (`/guide#social-api`, Indonesian) to register the callback,
 enter your own app credentials and select a Facebook Page with its linked professional Instagram
 account or authorize TikTok Desktop. Provider permissions and review still apply. Credentials
 are stored unencrypted under the profile’s local `secrets/` directory. Keep it private.

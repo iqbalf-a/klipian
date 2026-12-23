@@ -7,18 +7,39 @@
   display: flex; align-items: center; gap: 16px; height: var(--h-topbar); padding: 0 20px;
   background: var(--bg-1); border-bottom: 1px solid var(--glass-border);
 }
-.guide-wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; padding: 28px 24px 80px; }
-
-.guide-toc { position: sticky; top: 86px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; font-size: var(--t-13); }
-.guide-toc-title { margin: 0 0 8px; font-size: var(--t-12); font-weight: 600; color: var(--text-faint); }
-.guide-toc ol { list-style: none; margin: 0; padding: 0; }
-.guide-toc li { margin: 2px 0; }
-.guide-toc ol ol { margin: 2px 0 6px 12px; padding-left: 10px; border-left: 1px solid var(--glass-border); }
-.guide-toc a { display: block; padding: 4px 8px; border-radius: var(--r-xs); color: var(--text-muted); text-decoration: none; }
-.guide-toc a:hover { background: var(--glass); color: var(--text); }
-.guide-toc a[aria-current="true"] { color: var(--text); background: var(--glass-strong); }
-
-.guide-main { min-width: 0; max-width: 780px; }
+/* Match the width reserved by brand.css, including the rail's padding and border. */
+.guide-body *, .guide-body *::before, .guide-body *::after { box-sizing: border-box; }
+.guide-body [hidden] { display: none !important; }
+.guide-body .rail-item, .guide-body .rail-sub { overflow-wrap: anywhere; }
+.guide-wrap {
+  display: grid; grid-template-columns: clamp(224px, 21vw, 276px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 52px); padding: 26px clamp(20px, 3vw, 56px) 80px;
+}
+.guide-toc {
+  --toc-top: calc(var(--h-topbar) + var(--banner-h, 0px) + 24px);
+  position: sticky; top: var(--toc-top); align-self: start; min-width: 0;
+  max-height: calc(100vh - var(--toc-top) - 20px); overflow: auto; scrollbar-width: thin;
+  padding-right: 10px; font-size: var(--t-13); overflow-wrap: anywhere;
+}
+.guide-toc-title { margin: 0 10px 8px; font-size: var(--t-11); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text-muted); }
+.guide-toc details + .guide-toc-title { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--glass-border); }
+.guide-toc summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px; border-radius: var(--r-s); cursor: pointer; font-weight: 650; line-height: 1.4;
+}
+.guide-toc summary::-webkit-details-marker { display: none; }
+.guide-toc summary::after {
+  content: ""; width: 7px; height: 7px; flex: none; margin-right: 4px;
+  border: solid var(--text-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg);
+}
+.guide-toc details[open] > summary::after { transform: rotate(45deg); }
+.guide-toc details[open] > summary { background: var(--glass); }
+.guide-toc ol { list-style: none; margin: 4px 0 10px 14px; padding: 0; border-left: 1px solid var(--glass-border); }
+.guide-toc a { display: block; margin-left: -1px; padding: 6px 10px 6px 13px; border-left: 2px solid transparent; line-height: 1.45; color: var(--text-muted); text-decoration: none; }
+.guide-toc a:hover, .guide-toc summary:hover { color: var(--text); background: var(--glass); }
+.guide-toc a[aria-current] { border-color: var(--accent); color: var(--text); background: var(--accent-soft); font-weight: 600; }
+.guide-toc :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.guide-main { min-width: 0; max-width: 780px; overflow-wrap: anywhere; }
 .guide-main h1 { margin: 0 0 8px; font-size: 30px; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; }
 .guide-main .lead { margin: 0 0 24px; color: var(--text-muted); }
 .guide-main section { padding: 8px 0 24px; border-top: 1px solid var(--glass-border); margin-top: 24px; scroll-margin-top: 80px; }
@@ -39,8 +60,8 @@
 .guide-main :target { animation: guide-flash 1.6s ease-out; }
 @keyframes guide-flash { from { background: color-mix(in oklab, var(--accent) 22%, transparent); } to { background: transparent; } }
 
-.states { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 10px 0; }
-.states dt { font-weight: 650; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.states { display: grid; grid-template-columns: fit-content(42%) minmax(0, 1fr); gap: 8px 18px; margin: 10px 0; }
+.states dt { font-weight: 650; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .states dd { margin: 0; color: var(--text-muted); }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--yt-grey); flex: none; }
 .dot.green { background: var(--yt-green); }

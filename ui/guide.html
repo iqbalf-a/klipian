@@ -36,38 +36,70 @@
 
 <div class="guide-wrap">
 
-  <nav class="guide-toc" aria-label="Contents">
-    <p class="guide-toc-title">Guide</p>
-    <ol>
-      <li><a href="#youtube">YouTube: one Google Cloud project per channel</a>
-        <ol>
-          <li><a href="#youtube-project">1. Create a project</a></li>
-          <li><a href="#youtube-api">2. Enable the YouTube Data API</a></li>
-          <li><a href="#youtube-consent">3. Consent screen</a></li>
-          <li><a href="#youtube-test-user">4. Test user</a></li>
-          <li><a href="#youtube-scopes">5. Data Access</a></li>
-          <li><a href="#youtube-client">6. Client and JSON file</a></li>
-          <li><a href="#youtube-connect">7. Connect in Klipian</a></li>
-          <li><a href="#youtube-testing">Testing status and the audit</a></li>
-        </ol>
-      </li>
-      <li><a href="#youtube-status">Statuses and what the colours mean</a></li>
-      <li><a href="#youtube-limits">Upload limits</a></li>
-      <li><a href="#claude">Claude API: Find clips with Claude</a></li>
-      <li><a href="#download">Download from YouTube</a></li>
-      <li><a href="#profiles">Profiles and Guest</a></li>
-      <li><a href="#bulk">Bulk render</a></li>
-      <li><a href="#post">Post text for one clip</a></li>
-      <li><a href="#motion">Motion video (the Motion page)</a></li>
-      <li lang="id"><a href="#social">Panduan akun media sosial</a>
-        <ol>
-          <li><a href="#tiktok">TikTok</a></li>
-          <li><a href="#facebook">Facebook Page</a></li>
-          <li><a href="#instagram">Instagram Reels</a></li>
-          <li><a href="#social-api">Hubungkan akun ke Klipian</a></li>
-        </ol>
-      </li>
-    </ol>
+  <nav class="guide-toc" aria-label="Daftar isi" lang="id">
+    <p class="guide-toc-title">Platform</p>
+    <details name="guide-group">
+      <summary>YouTube</summary>
+      <ol>
+        <li><a href="#youtube">Persiapan channel</a></li>
+        <li><a href="#youtube-project">1. Buat proyek Google Cloud</a></li>
+        <li><a href="#youtube-api">2. Aktifkan YouTube Data API</a></li>
+        <li><a href="#youtube-consent">3. Layar persetujuan</a></li>
+        <li><a href="#youtube-test-user">4. Akun penguji</a></li>
+        <li><a href="#youtube-scopes">5. Izin akses</a></li>
+        <li><a href="#youtube-client">6. Unduh file JSON</a></li>
+        <li><a href="#youtube-connect">7. Hubungkan ke Klipian</a></li>
+        <li><a href="#youtube-testing">Pengujian dan audit</a></li>
+        <li><a href="#youtube-status">Status koneksi</a></li>
+        <li><a href="#youtube-limits">Batas unggahan</a></li>
+        <li><a href="#download">Unduh dari YouTube</a></li>
+      </ol>
+    </details>
+    <details name="guide-group">
+      <summary>Facebook</summary>
+      <ol>
+        <li><a href="#facebook">Siapkan Page dan aplikasi Meta</a></li>
+        <li><a href="#facebook-connect">Hubungkan Page</a></li>
+        <li><a href="#facebook-manual">Unggah dari Business Suite</a></li>
+      </ol>
+    </details>
+    <details name="guide-group">
+      <summary>Instagram</summary>
+      <ol>
+        <li><a href="#instagram">Tautkan akun profesional</a></li>
+        <li><a href="#instagram-connect">Hubungkan Instagram</a></li>
+        <li><a href="#instagram-manual">Unggah dari Instagram</a></li>
+      </ol>
+    </details>
+    <details name="guide-group">
+      <summary>TikTok</summary>
+      <ol>
+        <li><a href="#tiktok">Siapkan aplikasi TikTok</a></li>
+        <li><a href="#tiktok-connect">Hubungkan akun</a></li>
+        <li><a href="#tiktok-manual">Unggah dari TikTok</a></li>
+      </ol>
+    </details>
+    <p class="guide-toc-title">Klipian</p>
+    <details name="guide-group">
+      <summary>Koneksi dan publikasi</summary>
+      <ol>
+        <li><a href="#social">Mulai di sini</a></li>
+        <li><a href="#social-api">URL pengalihan dan login</a></li>
+        <li><a href="#social-publish">Kirim atau jadwalkan</a></li>
+        <li><a href="#social-track">Catat unggahan manual</a></li>
+        <li><a href="#social-help">Kendala koneksi</a></li>
+      </ol>
+    </details>
+    <details name="guide-group">
+      <summary>Profil dan pembuatan video</summary>
+      <ol>
+        <li><a href="#profiles">Profil dan Guest</a></li>
+        <li><a href="#claude">Claude API</a></li>
+        <li><a href="#motion">Motion video</a></li>
+        <li><a href="#bulk">Render sekaligus</a></li>
+        <li><a href="#post">Teks posting</a></li>
+      </ol>
+    </details>
   </nav>
 
   <main class="guide-main">
@@ -439,10 +471,140 @@
     </section>
 
     <section id="social" lang="id">
-      <h2>I. TikTok, Facebook, dan Instagram</h2>
-      <p>Untuk mengirim MP4 dari Klipian, <a href="#social-api">hubungkan akun lewat Profile settings</a>.
-        Gunakan profil biasa. Guest tidak bisa menghubungkan akun atau mengirim video.</p>
-      <h3 id="social-publish">Kirim sekarang atau jadwalkan</h3>
+      <h2>I. Facebook, Instagram, dan TikTok</h2>
+      <p>Masuk dengan profil Klipian biasa. Klik nama profil di kiri bawah, lalu buka
+        <b>Profile settings › Facebook, IG &amp; TikTok</b>. Pilih panduan sesuai akun tujuan.</p>
+      <ul>
+        <li><a href="#facebook">Facebook Page</a> untuk menerbitkan Reels ke Halaman.</li>
+        <li><a href="#instagram">Instagram profesional</a> melalui Halaman Facebook yang tertaut.</li>
+        <li><a href="#tiktok">TikTok</a> untuk mengirim ke Inbox atau memakai Direct Post.</li>
+      </ul>
+      <p>Jika akun sudah terhubung, langsung ke <a href="#social-publish">Kirim sekarang atau jadwalkan</a>.</p>
+      <h3 id="social-api">URL pengalihan dan login</h3>
+      <ol>
+        <li>Buka <b>App credentials</b> pada platform pilihan. Salin <b>Registered redirect URL</b>.
+          Contoh untuk port bawaan Klipian adalah <code>http://127.0.0.1:5177/ui/social-return.html</code>.
+          Gunakan nilai yang tampil di perangkatmu. Host, port, jalur, dan garis miring akhir harus sama persis di kedua tempat.</li>
+        <li>Daftarkan URL di aplikasi pengembang sesuai petunjuk platform. Jika penyedia hanya menerima HTTPS,
+          gunakan halaman HTTPS yang kamu kelola tanpa pelacak atau pencatatan parameter kueri. Masukkan URL yang sama
+          di Klipian. Jangan membuka server lokal Klipian ke internet.</li>
+        <li>Setelah mengisi kredensial, klik tombol Connect dan biarkan dialog Klipian terbuka.
+          Jika tab login tidak muncul, klik <b>Open login again</b>. Masuk di halaman resmi penyedia dan setujui izin.</li>
+        <li>Jika respons tidak kembali otomatis, salin alamat lengkap halaman pengalihan setelah login
+          (termasuk <code>code</code> dan <code>state</code>). Tempel hanya ke kolom di bawah tombol Connect
+          dan klik <b>Finish login</b> dalam 10 menit. Jangan kirim alamat tersebut ke orang lain.</li>
+      </ol>
+      <p class="warn">Klipian menyimpan token dan secret tanpa enkripsi di folder profil lokal. Gunakan komputer tepercaya
+        dan jaga folder tersebut tetap privat. Jangan menyimpan secret di Notes.</p>
+    </section>
+
+    <section id="facebook" lang="id">
+      <h2>Facebook Page</h2>
+      <p class="note">Buka <b>Profile settings › Facebook, IG &amp; TikTok</b>. Di bagian <b>Facebook &amp; Instagram</b>, pilih <b>App credentials</b>.</p>
+      <p>Gunakan akun Facebook yang bisa mengelola dan menerbitkan konten di Halaman tujuan.
+        Jika juga ingin menghubungkan Instagram, <a href="#instagram">tautkan akun profesional terlebih dahulu</a>.</p>
+      <ol>
+        <li>Buka <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">Meta for Developers › My Apps</a>.
+          Pilih aplikasi yang kamu kelola atau klik <b>Create App</b>. Isi nama dan email kontak.
+          Pilih kasus penggunaan yang mendukung Facebook Login dan pengelolaan Halaman.</li>
+        <li>Di <b>Use cases</b> atau pengaturan <b>Facebook Login</b>, aktifkan login web.
+          Masukkan <a href="#social-api">URL pengalihan Klipian</a> ke <b>Valid OAuth Redirect URIs</b> dan simpan.</li>
+        <li>Di pengaturan izin aplikasi, periksa <code>pages_show_list</code>, <code>pages_read_engagement</code>
+          dan <code>pages_manage_posts</code>. Klipian juga meminta <code>instagram_basic</code> dan
+          <code>instagram_content_publish</code> dalam login Meta yang sama. Lihat
+          <a href="https://developers.facebook.com/docs/pages-api/" target="_blank" rel="noopener">Pages API</a>.</li>
+        <li>Selama pengembangan, pastikan akun penguji memiliki peran pada aplikasi dan akses ke Halaman.
+          Untuk pengguna lain, ikuti persyaratan App Review dan verifikasi yang ditampilkan Meta.</li>
+      </ol>
+      <h3 id="facebook-connect">Hubungkan Page ke Klipian</h3>
+      <ol>
+        <li>Di dashboard Meta, buka <b>App settings › Basic</b>. Salin <b>App ID</b> dan pilih <b>Show</b>
+          untuk melihat <b>App secret</b>. Isi kedua kolom yang sama di Klipian pada bagian Facebook &amp; Instagram.</li>
+        <li>Klik <b>Connect Facebook &amp; Instagram</b>. Saat login, izinkan akses ke Halaman tujuan.
+          Setelah kembali ke Klipian, klik nama Page yang tepat. Periksa ID jika ada nama yang sama.</li>
+        <li>Pastikan <b>Connected</b> menampilkan Page yang dipilih. Klik <b>Check connection</b> untuk memeriksa akses.
+          Untuk menerbitkan video, pilih <b>Facebook Reels</b> di <a href="#social-publish">Publish</a>.</li>
+      </ol>
+      <h3 id="facebook-manual">Unggah dari Meta Business Suite</h3>
+      <ol>
+        <li>Masuk ke Facebook dan pilih foto profil › <b>Lihat semua profil</b>. Beralih ke Halaman yang kamu kelola.
+          Jika Halaman tidak muncul, minta pengelola memeriksa aksesmu.</li>
+        <li>Buka <a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a>.
+          Pilih Halaman yang sama. Jika ingin mengunggah ke dua akun sekaligus,
+          <a href="#instagram">hubungkan Instagram dulu</a>.</li>
+        <li>Pilih <b>Buat reel</b>, centang tujuan yang diinginkan, unggah MP4, lalu periksa teks dan pratinjau
+          untuk tiap tujuan. Terbitkan atau jadwalkan.</li>
+        <li>Periksa <b>Konten</b> atau <b>Planner</b> di Meta Business Suite. Klik label <b>FB</b> di Clips untuk <a href="#social-track">mencatat unggahan</a>.</li>
+      </ol>
+    </section>
+
+    <section id="instagram" lang="id">
+      <h2>Instagram Reels</h2>
+      <p class="note">Buka <b>Profile settings › Facebook, IG &amp; TikTok</b>. Di bagian <b>Facebook &amp; Instagram</b>, pilih <b>App credentials</b>.</p>
+      <p>Klipian memakai <a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/" target="_blank" rel="noopener">Instagram API dengan Facebook Login</a>.
+        Koneksi ini memerlukan akun Kreator atau Bisnis yang tertaut ke Facebook Page.</p>
+      <ol>
+        <li>Di Instagram, buka profil › ☰ › <b>Jenis akun dan fitur</b>. Jika akun masih pribadi,
+          pilih <b>Beralih ke akun profesional</b> lalu pilih <b>Kreator</b> atau <b>Bisnis</b>.
+          Akun profesional bersifat publik. Jika ingin tetap privat, gunakan <a href="#instagram-manual">unggahan manual</a>.</li>
+        <li>Dengan akun profesional, beralih ke <a href="#facebook">Halaman Facebook tujuan</a>.
+          Buka <b>Pengaturan &amp; privasi › Pengaturan › Akun tertaut › Instagram</b>.
+          Pilih <b>Hubungkan akun</b>, masuk ke Instagram, lalu periksa nama akun sebelum menyetujui akses.</li>
+        <li>Di Meta Business Suite, pilih <b>Buat reel</b>. Pastikan nama Halaman dan @Instagram yang benar
+          muncul sebagai tujuan. Jika Instagram belum muncul, periksa akses pengelolaan Halaman dan apakah akun
+          sudah tertaut ke Halaman lain. Nama menu bisa berbeda menurut bahasa dan versi aplikasi.</li>
+      </ol>
+      <h3 id="instagram-connect">Hubungkan Instagram ke Klipian</h3>
+      <ol>
+        <li>Gunakan <a href="#facebook">aplikasi Meta yang sama</a>. Periksa izin <code>instagram_basic</code>
+          dan <code>instagram_content_publish</code> untuk membaca identitas dan menerbitkan konten.</li>
+        <li>Ikuti <a href="#facebook-connect">login Facebook &amp; Instagram</a>. Jika Page sudah terhubung,
+          klik <b>Reconnect</b> setelah menautkan Instagram. Izinkan akses ke kedua akun.</li>
+        <li>Pilih Page dengan <b>@username</b> yang sesuai. Pastikan nama Page dan @Instagram muncul bersama di
+          <b>Connected</b>. Klik <b>Check connection</b>, lalu pilih <b>Instagram Reels</b> di <a href="#social-publish">Publish</a>.</li>
+      </ol>
+      <h3 id="instagram-manual">Unggah langsung dari Instagram</h3>
+      <p>Jika akunmu privat dan ingin tetap privat, pilih <b>+ › Reel</b> di aplikasi Instagram, pilih video,
+        tambahkan caption, lalu bagikan. Periksa apakah Reel sudah tayang lewat Business Suite agar tidak terunggah dua kali.
+        Klik <b>IG</b> di Clips untuk <a href="#social-track">mencatat hasilnya</a>.</p>
+    </section>
+
+    <section id="tiktok" lang="id">
+      <h2>TikTok</h2>
+      <p class="note">Buka <b>Profile settings › Facebook, IG &amp; TikTok</b>. Di bagian <b>TikTok</b>, pilih <b>App credentials</b>.</p>
+      <ol>
+        <li>Masuk ke <a href="https://developers.tiktok.com/" target="_blank" rel="noopener">TikTok for Developers</a>.
+          Buka <b>Manage apps</b> dan pilih aplikasi atau <b>Connect an app</b>. Isi detail aplikasi dan pilih platform <b>Desktop</b>.</li>
+        <li>Tambahkan <b>Login Kit</b> dan <a href="https://developers.tiktok.com/doc/content-posting-api-get-started/" target="_blank" rel="noopener">Content Posting API</a>.
+          Di pengaturan Login Kit untuk Desktop, daftarkan <a href="#social-api">Redirect URI</a>. Klipian menangani PKCE secara otomatis.</li>
+        <li>Di <b>Scopes</b>, aktifkan <code>user.info.basic</code> untuk mengenali akun dan <code>video.upload</code>
+          untuk mengirim ke Inbox. Tambahkan <code>video.publish</code> jika ingin menggunakan Direct Post.
+          Simpan perubahan. Jika memakai Sandbox, tambahkan akun penguji di <b>Target users</b>.</li>
+      </ol>
+      <h3 id="tiktok-connect">Hubungkan akun TikTok ke Klipian</h3>
+      <ol>
+        <li>Buka <b>App details › Credentials</b> untuk lingkungan yang digunakan. Salin <b>Client key</b>
+          dan <b>Client secret</b> ke bagian TikTok di Klipian. Jangan mencampur kredensial Sandbox dan Production.</li>
+        <li>Biarkan <b>Request Direct Post permission too</b> kosong untuk Inbox. Centang hanya jika aplikasi
+          memiliki izin Direct Post. Klik <b>Connect TikTok</b>, masuk ke akun tujuan dan setujui izin.</li>
+        <li>Periksa nama akun pada <b>Connected</b>, lalu klik <b>Check connection</b>.
+          Di <a href="#social-publish">Publish</a>, pilih TikTok. Untuk Inbox, selesaikan posting di aplikasi TikTok.
+          Direct Post aplikasi yang belum diaudit dapat dibatasi ke video privat.</li>
+      </ol>
+      <h3 id="tiktok-manual">Unggah langsung dari TikTok</h3>
+      <ol>
+        <li>Masuk ke <a href="https://www.tiktok.com/upload" target="_blank" rel="noopener">TikTok Upload</a>.
+          Pastikan nama pengguna sesuai dengan akun yang akan menerbitkan video.</li>
+        <li>Pilih MP4, tempel caption, lalu periksa sampul, penonton, dan izin interaksi.
+          Pilih <b>Post</b> atau gunakan jadwal jika tersedia untuk akunmu.</li>
+        <li>Periksa video di profil atau daftar unggahan terjadwal di TikTok Studio.
+          Setelah tayang, pilih <b>Bagikan › Salin tautan</b>.</li>
+        <li>Di <b>Clips</b>, klik label <b>TT</b> pada video lalu <a href="#social-track">simpan statusnya</a>.</li>
+      </ol>
+    </section>
+
+    <section id="social-publish" lang="id">
+      <h2>Kirim sekarang atau jadwalkan</h2>
       <ol>
         <li>Di <b>Clips</b>, pilih <b>Publish · FB / IG / TT</b> pada baris video.
           Periksa pratinjau, pilih satu tujuan, lalu pastikan nama akun sudah benar. Ulangi untuk tujuan lain.</li>
@@ -457,48 +619,7 @@
           memilih <b>Clear record</b> dan mencoba lagi. Ini mencegah posting ganda.</li>
       </ol>
       <p class="note">Label FB, IG, dan TT mencatat unggahan. Memilih <b>Scheduled</b> pada label hanya
-        membuat catatan. Gunakan tombol <b>Publish</b> untuk pengiriman otomatis. Kalau memakai alur manual
-        di bawah, kamu tidak perlu aplikasi pengembang.</p>
-
-      <h3 id="tiktok">TikTok</h3>
-      <ol>
-        <li>Masuk ke <a href="https://www.tiktok.com/upload" target="_blank" rel="noopener">TikTok Upload</a>.
-          Pastikan nama pengguna sesuai dengan akun yang akan menerbitkan video.</li>
-        <li>Pilih MP4, tempel caption, lalu periksa sampul, penonton, dan izin interaksi.
-          Pilih <b>Post</b> atau gunakan jadwal jika tersedia untuk akunmu.</li>
-        <li>Periksa video di profil atau daftar unggahan terjadwal di TikTok Studio.
-          Setelah tayang, pilih <b>Bagikan › Salin tautan</b>.</li>
-        <li>Di <b>Clips</b>, klik label <b>TT</b> pada video lalu <a href="#social-track">simpan statusnya</a>.</li>
-      </ol>
-
-      <h3 id="facebook">Facebook Page</h3>
-      <ol>
-        <li>Masuk ke Facebook dan pilih foto profil › <b>Lihat semua profil</b>. Beralih ke Halaman yang kamu kelola.
-          Jika Halaman tidak muncul, minta pengelola memeriksa aksesmu.</li>
-        <li>Buka <a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a>.
-          Pilih Halaman yang sama. Jika ingin mengunggah ke dua akun sekaligus,
-          <a href="#instagram">hubungkan Instagram dulu</a>.</li>
-        <li>Pilih <b>Buat reel</b>, centang tujuan yang diinginkan, unggah MP4, lalu periksa teks dan pratinjau
-          untuk tiap tujuan. Terbitkan atau jadwalkan.</li>
-        <li>Periksa <b>Konten</b> atau <b>Planner</b> di Meta Business Suite. Klik label <b>FB</b> di Clips untuk <a href="#social-track">mencatat unggahan</a>.</li>
-      </ol>
-
-      <h3 id="instagram">Instagram Reels dan koneksi ke Facebook Page</h3>
-      <p>Jika hanya ingin mengunggah ke Instagram, buka aplikasi Instagram, pilih <b>+ › Reel</b>,
-        pilih video, tambahkan caption, lalu bagikan. Untuk mengelola kedua akun lewat Meta Business Suite, ikuti langkah berikut.</p>
-      <ol>
-        <li>Di Instagram, buka profil › ☰ › <b>Jenis akun dan fitur</b>. Jika akun masih pribadi,
-          pilih <b>Beralih ke akun profesional</b> lalu pilih <b>Kreator</b> atau <b>Bisnis</b>.
-          Akun profesional bersifat publik. Lewati langkah ini jika ingin menjaga akun tetap privat.</li>
-        <li>Dengan akun profesional, beralih ke <a href="#facebook">Halaman Facebook tujuan</a>.
-          Buka <b>Pengaturan &amp; privasi › Pengaturan › Akun tertaut › Instagram</b>.
-          Pilih <b>Hubungkan akun</b>, masuk ke Instagram, lalu periksa nama akun sebelum menyetujui akses.</li>
-        <li>Di Meta Business Suite, pilih <b>Buat reel</b>. Pastikan nama Halaman dan @Instagram yang benar
-          muncul sebagai tujuan. Jika Instagram belum muncul, periksa akses pengelolaan Halaman dan apakah akun
-          sudah tertaut ke Halaman lain. Nama menu bisa berbeda menurut bahasa dan versi aplikasi.</li>
-        <li>Jika sudah memilih Instagram saat menerbitkan dari Facebook, periksa hasilnya di Instagram sebelum
-          mengunggah lagi agar tidak ganda. Klik <b>IG</b> di Clips untuk mencatat hasilnya.</li>
-      </ol>
+        membuat catatan. Gunakan tombol <b>Publish</b> untuk pengiriman otomatis. Untuk unggahan manual, kamu tidak perlu aplikasi pengembang.</p>
 
       <h3 id="social-track">Mencatat unggahan manual</h3>
       <p>Di dialog <b>Upload status</b>, periksa platform, pilih <b>Scheduled</b> untuk jadwal yang sudah
@@ -506,43 +627,21 @@
         tempel tautan posting di <b>Link (optional)</b> jika ada, lalu pilih <b>Save</b>.
         Setelah video terjadwal tayang, ubah statusnya secara manual. Status FB, TT dan IG dicatat terpisah.</p>
 
-      <h3 id="social-api">Hubungkan akun ke Klipian</h3>
-      <p>Di <b>Profile settings › Facebook, IG &amp; TikTok</b>, buka <b>App credentials</b>.
-        Gunakan aplikasi pengembang milikmu. Hanya masukkan kredensial di Klipian lokal yang kamu percaya.
-        Simpan folder profil dengan aman karena token dan secret tersimpan sebagai file lokal tanpa enkripsi.</p>
+      <h3 id="social-help">Kendala koneksi</h3>
       <ul>
-        <li><b>TikTok.</b> Daftarkan aplikasi di <a href="https://developers.tiktok.com/" target="_blank" rel="noopener">TikTok for Developers</a>.
-          Tambahkan Login Kit dan <a href="https://developers.tiktok.com/doc/content-posting-api-get-started/" target="_blank" rel="noopener">Content Posting API</a>.
-          Pilih <code>video.upload</code> jika kreator menyelesaikan posting di TikTok atau <code>video.publish</code>
-          untuk Direct Post. Periksa persyaratan audit sebelum merencanakan publikasi publik.</li>
-        <li><b>Facebook.</b> Buat aplikasi di <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">Meta for Developers</a>.
-          Untuk jalur Facebook Login, siapkan akun penguji dengan akses Halaman. Periksa izin
-          <code>pages_show_list</code>, <code>pages_read_engagement</code> dan <code>pages_manage_posts</code>
-          di <a href="https://developers.facebook.com/docs/pages-api/" target="_blank" rel="noopener">Pages API</a>.</li>
-        <li><b>Instagram.</b> Untuk jalur <a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/" target="_blank" rel="noopener">Instagram API dengan Facebook Login</a>,
-          gunakan akun profesional yang tertaut ke Halaman tadi. Periksa izin <code>instagram_basic</code> dan
-          <code>instagram_content_publish</code> serta akses Halaman. Jalur Instagram Login memiliki izin berbeda.</li>
+        <li><b>Tab akun tidak terlihat.</b> Gunakan profil biasa, bukan Guest. Pastikan versi Klipian sudah diperbarui.</li>
+        <li><b>Redirect URI ditolak.</b> Cocokkan URL di kedua tempat, termasuk perbedaan antara
+          <code>localhost</code> dan <code>127.0.0.1</code>. Jika izin login habis, ulangi dari Connect.</li>
+        <li><b>No Instagram linked.</b> Periksa tautan Page dan akun profesional, lalu ulangi login Meta
+          dengan memilih Page yang memiliki @Instagram.</li>
+        <li><b>Direct Post tidak bisa dipilih.</b> Periksa izin aplikasi, masukkan kembali kedua kredensial,
+          centang izin Direct Post dan pilih <b>Reconnect</b>. Gunakan Inbox jika izin belum tersedia.</li>
+        <li><b>Connected tetapi gagal mengunggah.</b> Check connection memeriksa identitas akun.
+          Periksa izin publikasi dan status peninjauan aplikasi di dashboard penyedia.</li>
+        <li><b>Ganti akun atau kredensial.</b> Selesaikan atau batalkan antrean, lalu pilih <b>Reconnect</b>.
+          Untuk mengubah konfigurasi, isi ulang kedua kredensial. <b>Disconnect</b> menghapus kredensial lokal.
+          Cabut izin juga di pengaturan penyedia bila diperlukan.</li>
       </ul>
-      <ol>
-        <li>Daftarkan <b>Registered redirect URL</b> persis seperti yang ditampilkan, termasuk port dan
-          <code>/ui/social-return.html</code>. Untuk TikTok gunakan konfigurasi Desktop dengan PKCE.
-          Jika penyedia mewajibkan HTTPS, gunakan halaman HTTPS milikmu sendiri tanpa pelacak atau pencatatan
-          parameter kueri. Masukkan URL halaman itu di kedua tempat. Jangan membuka server Klipian ke internet.</li>
-        <li>Masukkan App ID dan App Secret Meta atau Client key dan Client secret TikTok.
-          Centang <b>Request Direct Post permission too</b> hanya jika aplikasi memiliki izin tersebut.
-          Untuk mengganti konfigurasi, masukkan ulang kedua kredensial sebelum memilih <b>Reconnect</b>.</li>
-        <li>Pilih <b>Connect</b>. Jika tab tidak terbuka, klik <b>Open login again</b>. Masuk di halaman resmi
-          penyedia dan setujui izin. Biarkan dialog Klipian terbuka. Jika pengalihan tidak kembali otomatis,
-          salin seluruh alamat akhir dari browser ke kolom di bawah tombol Connect lalu pilih <b>Finish login</b>
-          dalam 10 menit. Alamat itu bersifat rahasia.</li>
-        <li>Untuk Meta, pilih tombol nama Page yang sesuai. Periksa nama Page dan @Instagram di status
-          <b>Connected</b>. Jika Instagram belum muncul, <a href="#instagram">tautkan akun profesional</a>
-          lalu hubungkan ulang. Untuk TikTok, pastikan nama akun sesuai. Pilih <b>Check connection</b> untuk memeriksa akses akun.</li>
-        <li>Uji dengan akun penguji sebelum meminta peninjauan platform. TikTok dapat membatasi Direct Post
-          aplikasi yang belum diaudit ke video privat. Jika akses kedaluwarsa, pilih <b>Reconnect</b>.
-          <b>Disconnect</b> menghapus kredensial lokal. Cabut izin juga di pengaturan penyedia jika diperlukan.</li>
-      </ol>
-      <p><a href="#social-publish">Kembali ke cara mengirim video</a></p>
     </section>
 
     <footer class="guide-foot">This guide is in <code>ui/guide.html</code>. Keyboard: <kbd>,</kbd> <kbd>.</kbd> back/forward
@@ -572,20 +671,36 @@ if (window.GUIDE_HAS_PROFILE) {
 }
 </script>
 <script>
-/* The table of contents marks the section being read. */
+/* Follow document order even when the sidebar groups related topics from different sections. */
 (function toc() {
-  const links = [...document.querySelectorAll(".guide-toc a")];
-  const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
-  const targets = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
-  if (!("IntersectionObserver" in window)) return;
-  const seen = new Set();
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) { if (e.isIntersecting) seen.add(e.target.id); else seen.delete(e.target.id); }
-    const first = targets.find((t) => seen.has(t.id));
-    links.forEach((a) => a.removeAttribute("aria-current"));
-    if (first) byId.get(first.id)?.setAttribute("aria-current", "true");
-  }, { rootMargin: "-70px 0px -60% 0px" });
-  targets.forEach((t) => io.observe(t));
+  const toc = document.querySelector(".guide-toc");
+  const links = new Map([...toc.querySelectorAll("a")].map(a => [a.hash.slice(1), a]));
+  const headings = [...document.querySelectorAll(".guide-main [id]")].filter(h => links.has(h.id));
+  let current;
+  function mark(id, reveal) {
+    const link = links.get(id);
+    if (link === current && !reveal) return;
+    current?.removeAttribute("aria-current");
+    current = link;
+    if (!link) return;
+    link.setAttribute("aria-current", "location");
+    const group = link.closest("details");
+    if (reveal || !toc.contains(document.activeElement)) group.open = true;
+    if (group.open && toc.scrollHeight > toc.clientHeight) {
+      const box = toc.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top || item.bottom > box.bottom) toc.scrollTop += item.top - box.top - 56;
+    }
+  }
+  function followScroll() {
+    const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const heading = headings.findLast(h => h.getBoundingClientRect().top <= 100);
+    mark(atEnd ? headings.at(-1).id : heading?.id, false);
+  }
+  const followHash = () => mark(location.hash.slice(1), true);
+  window.addEventListener("scroll", followScroll, { passive: true });
+  window.addEventListener("hashchange", followHash);
+  if (location.hash) followHash();
+  else followScroll();
 })();
 </script>
 </body>

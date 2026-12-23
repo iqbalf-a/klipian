@@ -82,7 +82,7 @@
             <label>${tt ? "Client secret" : "App secret"}<input data-secret type="password" autocomplete="off"></label>
             <label>Registered redirect URL<input data-redirect type="text" value="${esc(cfg.redirect || location.origin + "/ui/social-return.html")}"></label>
             ${tt ? '<label><input type="checkbox" data-direct> Request Direct Post permission too</label>' : ""}
-            <p class="note">Enter both credentials to change settings. Saved locally after login. <a href="/guide#social-api" target="_blank" rel="noopener">Setup guide</a></p>
+            <p class="note">Enter both credentials to change settings. Saved locally after login. <a href="${guideUrl(tt ? "#tiktok" : "#facebook")}" target="_blank" rel="noopener">Setup guide</a></p>
           </details>
           <div class="row yt-actions">
             <button class="btn main" type="button" data-connect>${cfg.id ? "Reconnect" : "Connect"} ${label}</button>
