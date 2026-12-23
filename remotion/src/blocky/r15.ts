@@ -78,8 +78,17 @@ const drop = (g: Ctx, S: number, x: number, y: number, r: number) => {
  * The others (ian 2026-12-09) keep that language: flat black, no nose, no outline; brows only where the feeling needs them, a
  * little colour only for tears, sweat, teeth and tongue.
  */
-export const FACES: Record<string, (g: Ctx, S: number) => void> = {
-  smile: (g, S) => { ovals(g, S); smileArc(g, S); },
+// Discrete glances keep the texture cache bounded. Only open eyes move.
+export type Glance = -1 | 0 | 1;
+const eyes = (g: Ctx, S: number, glance: Glance, surprised = false) => {
+  g.save();
+  g.translate(glance * S * 0.052, 0);
+  if (surprised) ovals(g, S, 0.29, 0.04, 0.085);
+  else ovals(g, S);
+  g.restore();
+};
+export const FACES: Record<string, (g: Ctx, S: number, glance?: Glance) => void> = {
+  smile: (g, S, glance = 0) => { eyes(g, S, glance); smileArc(g, S); },
   // open laugh: closed eyes, a wide open mouth with teeth and tongue
   laugh: (g, S) => {
     arches(g, S);
@@ -90,8 +99,8 @@ export const FACES: Record<string, (g: Ctx, S: number) => void> = {
     g.restore();
   },
   happy: (g, S) => { arches(g, S); smileArc(g, S); },
-  shock: (g, S) => {
-    ovals(g, S, 0.29, 0.04, 0.085);
+  shock: (g, S, glance = 0) => {
+    eyes(g, S, glance, true);
     for (const x of EYE_X) inkArc(g, S, 0.035, x, 0.17, 0.06, 0.05, 1.15, 1.85);
     inkArc(g, S, 0.05, 0.5, 0.69, 0.07, 0.095, 0, 2);
   },
@@ -106,8 +115,8 @@ export const FACES: Record<string, (g: Ctx, S: number) => void> = {
     brows(g, S, 0.22, 0.13, 0.045);
     inkArc(g, S, 0.05, 0.5, 0.77, 0.1, 0.06, 1.1, 1.9);
   },
-  confused: (g, S) => {
-    ovals(g, S);
+  confused: (g, S, glance = 0) => {
+    eyes(g, S, glance);
     inkArc(g, S, 0.035, EYE_X[0], 0.16, 0.055, 0.045, 1.15, 1.85);   // one brow up
     ink(g, S, 0.035, [[EYE_X[1] - 0.05, 0.19], [EYE_X[1] + 0.055, 0.17]]);
     ink(g, S, 0.045, Array.from({ length: 13 }, (_, i) => [0.38 + 0.02 * i, 0.69 + 0.025 * Math.sin((i / 12) * Math.PI * 3)] as [number, number]));
@@ -136,8 +145,8 @@ export const FACES: Record<string, (g: Ctx, S: number) => void> = {
 };
 const faceCache = new Map<string, THREE.Texture>();
 /** head texture (1024 x 512, wraps 360 degrees): skin, and the decal projected flat onto the front half (x = sin(angle)) */
-const classicHeadTexture = (skin: string, face: string) => {
-  const key = skin + face;
+const classicHeadTexture = (skin: string, face: string, glance: Glance) => {
+  const key = skin + face + ":" + glance;
   let t = faceCache.get(key);
   if (!t) {
     const draw = FACES[face];
@@ -146,7 +155,7 @@ const classicHeadTexture = (skin: string, face: string) => {
     const g = c.getContext("2d")!;
     g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
     const F = 512, f = document.createElement("canvas"); f.width = f.height = F;
-    draw(f.getContext("2d")!, F);
+    draw(f.getContext("2d")!, F, glance);
     for (let x = 0; x < 1024; x++) {
       const ang = (x / 1024 - 0.5) * Math.PI * 2;
       if (Math.abs(ang) > 1.5) continue;
@@ -160,7 +169,8 @@ const classicHeadTexture = (skin: string, face: string) => {
 const UPPER_TORSO = rbox(1.9, 1.5, 0.95, 0.28, 0.88);
 const LOWER_TORSO = rbox(1.72, 0.5, 0.9, 0.2);
 const SHOE = rbox(0.86, 0.4, 1.12, 0.18), SOLE = rbox(0.87, 0.2, 1.13, 0.09), LACE = rbox(0.42, 0.06, 0.1, 0.03);
-const HIP_Y = 2.24; // sole bottom at y = 0
+export const LEG = { hipY: 2.24, thigh: 0.95, shin: 0.92, sole: 0.36 } as const;
+const HIP_Y = LEG.hipY;
 
 /** one band of a limb, from the previous band's end down to depth `to`: colour, half-width, an optional stripe down the outer side */
 type Band = { to: number; color: string; r: number; stripe?: string };
@@ -404,11 +414,14 @@ export class Avatar15 {
   private shoulder = { L: new THREE.Group(), R: new THREE.Group() };
   private elbow: Record<"L" | "R", THREE.Object3D> = { L: new THREE.Object3D(), R: new THREE.Object3D() };
   private hip = { L: new THREE.Group(), R: new THREE.Group() };
+  private ankle = { L: new THREE.Group(), R: new THREE.Group() };
   private knee: Record<"L" | "R", THREE.Object3D> = { L: new THREE.Object3D(), R: new THREE.Object3D() };
   private hand = { L: new THREE.Object3D(), R: new THREE.Object3D() };
   private headMat = mat({});
 
-  constructor(readonly def: CharacterDef, expression = "smile") {
+  readonly def: CharacterDef;
+  constructor(def: CharacterDef, expression = "smile") {
+    this.def = def;
     const { skin, outfit } = def;
     const shirt = outfit.torso.color, sleeve = outfit.sleeves?.color ?? shirt;
     const sleeveLen = outfit.sleeves?.length ?? 1, legLen = outfit.legs.length ?? 1;
@@ -455,13 +468,16 @@ export class Avatar15 {
       this.lean.add(this.hip[s]);
       const leg = limb(legLen > 0.6 ? [{ to: 2.1, color: outfit.legs.color, r: 0.42, stripe: def.pantsStripe }]
         : [{ to: 0.95, color: outfit.legs.color, r: 0.43 }, { to: 2.1, color: skin, r: 0.37 }], 1.05, sx);
-      leg.mesh.position.y = 0.1;
+      leg.mesh.position.y = 1.05 - LEG.thigh;
       this.hip[s].add(leg.mesh);
       this.knee[s] = leg.lower;
       // sneaker: upper, white sole, laces
-      put(this.knee[s], SHOE, shoe, [0, -1.0, 0.12]);
-      put(this.knee[s], SOLE, white, [0, -1.18, 0.12]);
-      for (let k = 0; k < 3; k++) put(this.knee[s], LACE, white, [0, -0.81, 0.18 + k * 0.16]);
+      const ankle = this.ankle[s];
+      ankle.position.y = -LEG.shin;
+      this.knee[s].add(ankle);
+      put(ankle, SHOE, shoe, [0, LEG.shin - 1, 0.12]);
+      put(ankle, SOLE, white, [0, 0.1 - LEG.sole, 0.12]);
+      for (let k = 0; k < 3; k++) put(ankle, LACE, white, [0, LEG.shin - 0.81, 0.18 + k * 0.16]);
     }
 
     this.head.position.set(0, 1.84, 0);
@@ -476,8 +492,10 @@ export class Avatar15 {
     this.setExpression(expression);
   }
 
-  setExpression(name: string) {
-    this.headMat.map = classicHeadTexture(this.def.skin, name);
+  setExpression(name: string, glance: Glance = 0) {
+    const texture = classicHeadTexture(this.def.skin, name, glance);
+    if (texture === this.headMat.map) return;
+    this.headMat.map = texture;
     this.headMat.needsUpdate = true;
   }
 
@@ -490,6 +508,7 @@ export class Avatar15 {
       this.elbow[s].rotation.x = -v(`${s}.elbow`) * d2r;
       this.hip[s].rotation.x = -v(`${s}.hipPitch`) * d2r;
       this.knee[s].rotation.x = v(`${s}.knee`) * d2r;
+      this.ankle[s].rotation.x = v(`${s}.anklePitch`) * d2r;
     }
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");
     this.lean.rotation.x = v("torsoPitch") * d2r;
@@ -497,4 +516,5 @@ export class Avatar15 {
   }
 
   handAnchor(s: "L" | "R") { return this.hand[s]; }
+  ankleAnchor(s: "L" | "R") { return this.ankle[s]; }
 }

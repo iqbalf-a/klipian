@@ -15,6 +15,9 @@ import { RicksFxTest, RICKS_FX_SECONDS } from "./RicksFxTest.tsx";
 import { BlockyTest } from "./BlockyTest.tsx";
 import { HyperSheet, HYPER_SHEET_SECONDS } from "./blocky/HyperSheet.tsx";
 import { BlockyBase } from "./BlockyBase.tsx";
+import { BlockyActing } from "./BlockyActing.tsx";
+import { BlockyMomentum, BlockyCamera, BlockyRhythm } from "./BlockyMomentum.tsx";
+import { lengthInFrames as cameraFrames } from "./blocky/marketCamera.ts";
 import { BlockyTown } from "./BlockyTown.tsx";
 import { BlockyGorengan } from "./BlockyGorengan.tsx";
 import { ChoreoTest, CHOREO_SECONDS } from "./ChoreoTest.tsx";
@@ -79,6 +82,10 @@ export const Root: React.FC = () => (
   <Composition id="BlockyTest" component={BlockyTest} width={1080} height={1920} fps={FPS} durationInFrames={1} />
   <Composition id="HyperSheet" component={HyperSheet} width={1080} height={1920} fps={30} durationInFrames={HYPER_SHEET_SECONDS * 30} />
   <Composition id="BlockyBase" component={BlockyBase} width={1080} height={1920} fps={FPS} durationInFrames={25} />
+  <Composition id="BlockyActing" component={BlockyActing} width={540} height={960} fps={30} durationInFrames={108} defaultProps={{baseline:false,side:false}} />
+  <Composition id="BlockyMomentum" component={BlockyMomentum} width={540} height={960} fps={30} durationInFrames={162} defaultProps={{baseline:false,side:false}} />
+  <Composition id="BlockyCamera" component={BlockyCamera} width={540} height={960} fps={30} durationInFrames={cameraFrames} defaultProps={{cuts:false}} />
+  <Composition id="BlockyRhythm" component={BlockyRhythm} width={540} height={960} fps={30} durationInFrames={cameraFrames} defaultProps={{shake:true}} />
   <Composition id="BlockyTown" component={BlockyTown} width={1080} height={1920} fps={30} durationInFrames={300} />
   <Composition id="BlockyGorengan" component={BlockyGorengan} width={1080} height={1920} fps={30} durationInFrames={300} />
   <Composition id="RicksFxTest" component={RicksFxTest} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={Math.round(RICKS_FX_SECONDS * FPS)} />
