@@ -1,0 +1,298 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Tukang Roda yang Sengaja Membuat Ban Besi Kekecilan",
+  "titles": [
+    "Tukang Roda yang Sengaja Membuat Ban Besi Kekecilan",
+    "Ban Besi Kekecilan, Kok Malah Bisa Masuk?",
+    "Kenapa Tukang Roda Memanaskan Ban Delman?"
+  ],
+  "duration": 68.44,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.64,
+      "narration": "Pak Wiryo sengaja bikin tiga ban besi kekecilan.",
+      "text": "Bannya kekecilan!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bannya kekecilan!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pesanan",
+      "kind": "normal",
+      "dur": 4.55,
+      "narration": "Wiryo dan Mas Joni berebut pesanan roda buat sebelas delman.",
+      "text": "Sebelas delman",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sebelas delman",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gelang",
+      "kind": "normal",
+      "dur": 3.18,
+      "narration": "Joni ngakak. “Itu ban apa gelang, Pak?”",
+      "text": "Ejekan Joni",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ejekan Joni",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "banding",
+      "kind": "normal",
+      "dur": 5.45,
+      "narration": "Wiryo cuma senyum. Sekali dorong, ban Joni langsung terpasang di roda kayu.",
+      "text": "Sekali dorong",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sekali dorong",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "macet",
+      "kind": "normal",
+      "dur": 4.09,
+      "narration": "Punya Wiryo? Ditekan bertiga pun masih nyangkut di pinggir.",
+      "text": "Tertahan di tepi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tertahan di tepi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bara",
+      "kind": "normal",
+      "dur": 4.09,
+      "narration": "Wiryo malah memanaskan salah satu ban sampai merah membara.",
+      "text": "Besi memerah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Besi memerah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pasang",
+      "kind": "normal",
+      "dur": 4.55,
+      "narration": "Dua pekerja mengangkatnya pakai penjepit panjang. Kali ini, bannya masuk!",
+      "text": "Kok bisa masuk?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok bisa masuk?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "siram",
+      "kind": "normal",
+      "dur": 5.0,
+      "narration": "Begitu kayunya berasap, kedua pekerja langsung mengguyur ban itu dengan air.",
+      "text": "Guyuran air",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Guyuran air",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "asap",
+      "kind": "normal",
+      "dur": 4.55,
+      "narration": "Di balik kepulan uap, Joni nyeletuk, “Roda bakar, satu porsi!”",
+      "text": "Uap mengepul",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Uap mengepul",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 4.09,
+      "narration": "Ketua paguyuban kusir minta kedua roda ditegakkan di halaman.",
+      "text": "Uji di halaman",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Uji di halaman",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lepas",
+      "kind": "normal",
+      "dur": 6.36,
+      "narration": "Ban Joni malah copot dan menggelinding sendiri! Ban Wiryo ditarik berdua pun nggak bergeser.",
+      "text": "Menggelinding sendiri",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Menggelinding sendiri",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 8.64,
+      "narration": "Rahasianya, saat dipanaskan, besi memuai dan lubang di tengah ban ikut membesar. Begitu dingin, besi menyusut dan mencengkeram kayunya.",
+      "text": "Memuai lalu menyusut",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Memuai lalu menyusut",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 9.55,
+      "narration": "Pesanan jatuh ke Wiryo. Besoknya Joni datang lagi. “Pak, bikinin gelang, dong.” Wiryo meraih pergelangan tangan Joni. Joni buru-buru menyodorkan roda.",
+      "text": "Pesanan gelang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pesanan gelang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Ban besi yang dibuat sedikit lebih kecil daripada roda kayu memuai ketika dipanaskan sehingga bisa dipasang, lalu menyusut dan menjepit kayu saat didinginkan dengan air.",
+      "beats": [
+        "hook",
+        "macet",
+        "bara",
+        "pasang",
+        "asap",
+        "siram",
+        "rahasia"
+      ],
+      "sources": [
+        "https://github.com/vishvaRam/Ragas-QA-Generation/blob/28b7c1c5a4fff00c3546ce35aea6e35ce56c342e/Data/Books-MD/Physics/Physics-keph2-MD/keph203.md#L234",
+        "https://github.com/Wavefront-Labs/skills-library/blob/5eee9d0060f370d5bc1e33d10f5d2ae0d28707a4/skills/handcrafts/wheelwrighting/tyring/measuring-and-hot-fitting-an-iron-tyre.md#L48-L65"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Ban besi buatan Pak Wiryo nyangkut di pinggir roda. Mas Joni sampai mengiranya gelang. Teknik memasang ban besi dengan pemuaian dan penyusutan ini nyata. Tokoh, jumlah ban, pesanan delman dan hasil adu roda adalah rekaan.",
+    "hashtags": [
+      "#delman",
+      "#tukangroda",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Bannya sengaja *kekecilan*?",
+  "needs": [
+    "Bengkel roda kayu di dekat pangkalan delman, pintu geser terbuka, jalan pasar, warung dan rumah warga",
+    "Pak Wiryo, Mas Joni, dua pekerja bengkel dan ketua paguyuban kusir",
+    "Tiga lingkar ban besi, roda kayu berjari-jari dengan sambungan pelek, ban longgar milik Joni, pita ukur, delman",
+    "Perapian melingkar, lantai besi, penjepit panjang, pelindung mata, sarung tangan dan celemek kulit, dua ember air",
+    "Detail celah antara besi dan kayu, uap, ban lepas yang menggelinding melewati ambang bengkel"
+  ],
+  "captions": true,
+  "music": {
+    "track": "bed-clockwork"
+  }
+}
