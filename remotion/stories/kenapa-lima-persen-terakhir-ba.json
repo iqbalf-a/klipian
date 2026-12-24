@@ -1,0 +1,158 @@
+{
+  "bible": 1,
+  "question": "Kenapa Lima Persen Terakhir Baterai HP Terasa Lama?",
+  "titles": [
+    "Kenapa Lima Persen Terakhir Baterai HP Terasa Lama?",
+    "Baterai Sudah 95%, Kok Penuhnya Lama Banget?",
+    "Ngecas HP Makin Lambat Menjelang Penuh, Casannya Rusak?"
+  ],
+  "look": "2d",
+  "duration": 30,
+  "captions": true,
+  "thumb": "*5% terakhir* kok lama?",
+  "needs": [
+    "Khusus episode ini, tanpa orang, tangan, wajah atau maskot. Ikuti DESIGN-2d.md dan acuan detail baterai remote. Pertahankan bentuk HP, posisi port dan warna kabel di semua tampilan.",
+    "Perlihatkan detail layar, kisi speaker, lapisan konektor dan jalur menuju baterai dalam potongan 2D. Bandingkan 50–55% dan 95–100% dengan skala waktu sama. Saat tegangan mendatar, kurangi jumlah penanda muatan yang lewat per detik. Angka layar hanya ilustrasi, bukan ambang mulai perlambatan."
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Ngecas HP, kamu tunggu sampai penuh?",
+      "text": "5% terakhir kok lama?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "5% terakhir kok lama?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "duga",
+      "kind": "normal",
+      "dur": 3,
+      "narration": "Tinggal lima persen. Sebentar lagi, kan?",
+      "text": "Tinggal 5%",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "HAMPIR PENUH",
+      "headline": "Tinggal 5%"
+    },
+    {
+      "id": "banding",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Kok lima persen terakhir malah bisa lebih lama?",
+      "text": "50–55% vs 95–100%",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SAMA-SAMA 5%",
+      "headline": "50–55% vs 95–100%"
+    },
+    {
+      "id": "intip",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Coba intip arus yang masuk ke baterai litium-ion.",
+      "text": "Arus pengisian",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DI DALAM HP",
+      "headline": "Arus pengisian"
+    },
+    {
+      "id": "batas",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Begitu tegangan baterai mencapai batasnya, HP menjaganya tetap stabil.",
+      "text": "Sudah di batas",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "TEGANGAN",
+      "headline": "Sudah di batas"
+    },
+    {
+      "id": "arus",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Arusnya pun mengecil. Jadi, tiap detik, muatan yang masuk makin sedikit.",
+      "text": "Lebih sedikit per detik",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "ARUS MENGECIL",
+      "headline": "Lebih sedikit per detik"
+    },
+    {
+      "id": "hasil",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Kalau ngecas melambat menjelang penuh, jangan buru-buru ganti casan.",
+      "text": "Ini bisa normal",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "MENJELANG PENUH",
+      "headline": "Ini bisa normal"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada pengisian litium-ion dengan arus konstan lalu tegangan konstan, arus mengecil selama fase tegangan konstan. Penambahan muatan yang sama dapat memakan waktu lebih lama menjelang penuh. Diuji dengan PyBaMM 26.12.1.0, SPM Chen2020, SOC awal 20%, 0,5 C sampai 4,2 V lalu tahan sampai C/20. Persentase layar hanya ilustrasi.",
+      "beats": [
+        "banding",
+        "intip",
+        "batas",
+        "arus",
+        "hasil"
+      ],
+      "sources": [
+        "https://pypi.org/project/pybamm/26.12.1.0/",
+        "https://doi.org/10.1149/1945-7111/ab9050"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dari 50% ke 55% rasanya cepat. Dari 95% ke 100% kok lama? Saat tegangan baterai dijaga tetap, arus pengisian bisa mengecil. Lima persen terakhir pun bisa makan waktu lebih lama, meski casan yang dipakai sama.\n\nKamu biasanya cabut casan di berapa persen?",
+    "hashtags": [
+      "#BateraiHP",
+      "#NgecasHP",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  }
+}
