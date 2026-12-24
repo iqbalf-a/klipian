@@ -7,12 +7,12 @@
     "Jalan Beton Baru Digergaji, Kok Malah Awet?",
     "Retaknya Disembunyikan di Dalam Alur Gergaji"
   ],
-  "duration": 63.8,
+  "duration": 65.52,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.56,
+      "dur": 3.6,
       "narration": "Mas Dirga menggergaji jalan beton yang baru jadi.",
       "text": "Jalan baru digergaji!",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "saingan",
       "kind": "normal",
-      "dur": 6.22,
+      "dur": 6.98,
       "narration": "Di seberangnya, Bang Kohar mengecor jalur satunya. Yang paling rapi dapat proyek jalan pasar.",
       "text": "Rebutan proyek jalan pasar",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 4.0,
+      "dur": 4.32,
       "narration": "Kohar ngakak. \"Jalan baru kok dipotong, Mas? Mau dibagi-bagi?\"",
       "text": "Ejekan Kohar",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "alur",
       "kind": "normal",
-      "dur": 5.33,
+      "dur": 6.28,
       "narration": "Dirga diam saja. Sebelas alur lurus ia potong, dalamnya sepertiga tebal beton.",
       "text": "Sebelas alur, sepertiga tebal",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "mulus",
       "kind": "normal",
-      "dur": 4.44,
+      "dur": 4.32,
       "narration": "Jalur Kohar mulus tanpa goresan. Warga sampai foto-foto di atasnya.",
       "text": "Jalur Kohar masih mulus",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "retak",
       "kind": "normal",
-      "dur": 7.11,
+      "dur": 6.88,
       "narration": "Dua hari kemudian, garis tipis muncul di jalur Kohar. Makin siang makin panjang, berbelok ke mana-mana.",
       "text": "Dua hari kemudian",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "karpet",
       "kind": "normal",
-      "dur": 3.56,
+      "dur": 4.34,
       "narration": "Kohar buru-buru menggelar karpet merah. \"Biar meriah, Pak!\"",
       "text": "Ditutup karpet merah",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "periksa",
       "kind": "normal",
-      "dur": 4.89,
+      "dur": 5.72,
       "narration": "Pengawas proyek menyingkap karpetnya, lalu menoleh ke jalur Dirga. Permukaannya bersih.",
       "text": "Jalur Dirga tanpa retak?",
       "scene": {
@@ -156,7 +156,7 @@
     {
       "id": "senter",
       "kind": "normal",
-      "dur": 5.33,
+      "dur": 5.24,
       "narration": "Dirga malah menyenter salah satu alurnya. \"Retak juga, Pak. Tuh, di dalam.\"",
       "text": "Retaknya di dalam alur",
       "scene": {
@@ -174,7 +174,7 @@
     {
       "id": "rahasia",
       "kind": "normal",
-      "dur": 10.22,
+      "dur": 8.42,
       "narration": "Rahasianya, beton menyusut saat mengeras dan mengering, lalu bisa retak. Alur gergaji jadi garis lemah, jadi retaknya muncul di situ, lurus dan tersembunyi.",
       "text": "Retaknya diatur",
       "scene": {
@@ -192,7 +192,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 8.44,
+      "dur": 8.72,
       "narration": "Proyek jalan pasar jatuh ke Dirga. Kohar datang menggotong karpetnya. \"Tukar sama gergaji, Mas?\" Dirga cuma menyalakan mesinnya lagi.",
       "text": "Tukar karpet dengan gergaji",
       "scene": {

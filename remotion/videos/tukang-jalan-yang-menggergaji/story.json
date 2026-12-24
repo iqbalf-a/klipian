@@ -1,0 +1,268 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Tukang Jalan yang Menggergaji Jalan Beton Barunya",
+  "titles": [
+    "Tukang Jalan yang Menggergaji Jalan Beton Barunya",
+    "Jalan Beton Baru Digergaji, Kok Malah Awet?",
+    "Retaknya Disembunyikan di Dalam Alur Gergaji"
+  ],
+  "duration": 65.52,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.6,
+      "narration": "Mas Dirga menggergaji jalan beton yang baru jadi.",
+      "text": "Jalan baru digergaji!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jalan baru digergaji!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "saingan",
+      "kind": "normal",
+      "dur": 6.98,
+      "narration": "Di seberangnya, Bang Kohar mengecor jalur satunya. Yang paling rapi dapat proyek jalan pasar.",
+      "text": "Rebutan proyek jalan pasar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan proyek jalan pasar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 4.32,
+      "narration": "Kohar ngakak. \"Jalan baru kok dipotong, Mas? Mau dibagi-bagi?\"",
+      "text": "Ejekan Kohar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ejekan Kohar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "alur",
+      "kind": "normal",
+      "dur": 6.28,
+      "narration": "Dirga diam saja. Sebelas alur lurus ia potong, dalamnya sepertiga tebal beton.",
+      "text": "Sebelas alur, sepertiga tebal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sebelas alur, sepertiga tebal",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mulus",
+      "kind": "normal",
+      "dur": 4.32,
+      "narration": "Jalur Kohar mulus tanpa goresan. Warga sampai foto-foto di atasnya.",
+      "text": "Jalur Kohar masih mulus",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jalur Kohar masih mulus",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "retak",
+      "kind": "normal",
+      "dur": 6.88,
+      "narration": "Dua hari kemudian, garis tipis muncul di jalur Kohar. Makin siang makin panjang, berbelok ke mana-mana.",
+      "text": "Dua hari kemudian",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dua hari kemudian",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "karpet",
+      "kind": "normal",
+      "dur": 4.34,
+      "narration": "Kohar buru-buru menggelar karpet merah. \"Biar meriah, Pak!\"",
+      "text": "Ditutup karpet merah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ditutup karpet merah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "periksa",
+      "kind": "normal",
+      "dur": 5.72,
+      "narration": "Pengawas proyek menyingkap karpetnya, lalu menoleh ke jalur Dirga. Permukaannya bersih.",
+      "text": "Jalur Dirga tanpa retak?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jalur Dirga tanpa retak?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "senter",
+      "kind": "normal",
+      "dur": 5.24,
+      "narration": "Dirga malah menyenter salah satu alurnya. \"Retak juga, Pak. Tuh, di dalam.\"",
+      "text": "Retaknya di dalam alur",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Retaknya di dalam alur",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 8.42,
+      "narration": "Rahasianya, beton menyusut saat mengeras dan mengering, lalu bisa retak. Alur gergaji jadi garis lemah, jadi retaknya muncul di situ, lurus dan tersembunyi.",
+      "text": "Retaknya diatur",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Retaknya diatur",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 8.72,
+      "narration": "Proyek jalan pasar jatuh ke Dirga. Kohar datang menggotong karpetnya. \"Tukar sama gergaji, Mas?\" Dirga cuma menyalakan mesinnya lagi.",
+      "text": "Tukar karpet dengan gergaji",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tukar karpet dengan gergaji",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Beton cenderung menyusut sejak umur muda dan bisa retak tak beraturan; alur potongan membuat bidang lemah yang mengatur letak retaknya.",
+      "beats": [
+        "hook",
+        "retak",
+        "senter",
+        "rahasia"
+      ],
+      "sources": [
+        "https://www.nrmca.org/wp-content/uploads/2021/01/06pr.pdf",
+        "https://ftp.txdot.gov/pub/txdot-info/cst/tips/sawing_concrete.pdf"
+      ]
+    },
+    {
+      "text": "Kedalaman alur gergaji pada jalan beton paling sedikit sepertiga tebal beton (boleh seperempat untuk agregat batu kapur pecah).",
+      "beats": [
+        "alur"
+      ],
+      "sources": [
+        "https://ftp.txdot.gov/pub/txdot-info/cst/tips/sawing_concrete.pdf"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Mas Dirga menggergaji jalan beton yang baru jadi, dan Bang Kohar menertawakannya. Alur gergaji untuk mengatur letak retak beton itu nyata. Tokoh, jumlah alur, waktu retak dan perebutan proyek adalah rekaan. Sumber: NRMCA dan TxDOT.",
+    "hashtags": [
+      "#jalanbeton",
+      "#tukang",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Jalan baru kok *digergaji*?",
+  "needs": [
+    "Jalan kota dua jalur di depan deretan ruko, gedung tinggi, tiang listrik, angkot, pejalan kaki dan warga yang berfoto",
+    "Mas Dirga, Bang Kohar, pengawas proyek dan warga",
+    "Mesin gergaji beton dorong dengan aliran air pendingin, sebelas alur lurus, senter",
+    "Retak tipis yang tumbuh dan berbelok di jalur Kohar, karpet merah penutupnya",
+    "Potongan tiga dimensi beton: alur sedalam sepertiga tebal dan retak yang turun lurus di bawahnya"
+  ],
+  "captions": true,
+  "music": {
+    "track": "bed-march"
+  }
+}
