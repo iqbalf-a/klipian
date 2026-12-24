@@ -1,0 +1,873 @@
+{
+  "bible": 1,
+  "question": "Kenapa Lima Persen Terakhir Baterai HP Terasa Lama?",
+  "titles": [
+    "Kenapa Lima Persen Terakhir Baterai HP Terasa Lama?",
+    "Baterai Sudah 95%, Kok Penuhnya Lama Banget?",
+    "Ngecas HP Makin Lambat Menjelang Penuh, Casannya Rusak?"
+  ],
+  "duration": 50.8,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 2.3,
+      "narration": "Ngecas HP, kamu tunggu sampai penuh?",
+      "words": [
+        {
+          "w": "Ngecas",
+          "a": 0,
+          "b": 0.36
+        },
+        {
+          "w": "HP,",
+          "a": 0.36,
+          "b": 0.69
+        },
+        {
+          "w": "kamu",
+          "a": 1.05,
+          "b": 1.25
+        },
+        {
+          "w": "tunggu",
+          "a": 1.25,
+          "b": 1.45
+        },
+        {
+          "w": "sampai",
+          "a": 1.45,
+          "b": 1.63
+        },
+        {
+          "w": "penuh?",
+          "a": 1.63,
+          "b": 1.82
+        }
+      ],
+      "text": "5% terakhir kok lama?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "5% terakhir kok lama?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "duga",
+      "kind": "normal",
+      "dur": 3.3,
+      "narration": "Tinggal lima persen. Sebentar lagi, kan?",
+      "kicker": "HAMPIR PENUH",
+      "headline": "Sebentar lagi?",
+      "words": [
+        {
+          "w": "Tinggal",
+          "a": 0.43,
+          "b": 0.74
+        },
+        {
+          "w": "lima",
+          "a": 0.74,
+          "b": 1.01
+        },
+        {
+          "w": "persen.",
+          "a": 1.01,
+          "b": 1.58
+        },
+        {
+          "w": "Sebentar",
+          "a": 1.79,
+          "b": 2.13
+        },
+        {
+          "w": "lagi,",
+          "a": 2.13,
+          "b": 2.34
+        },
+        {
+          "w": "kan?",
+          "a": 2.34,
+          "b": 2.55
+        }
+      ],
+      "text": "Sebentar lagi?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "banding",
+      "kind": "normal",
+      "dur": 4.267,
+      "narration": "Tadi, dari lima puluh ke lima puluh lima persen, cepat banget.",
+      "kicker": "MASIH SETENGAH",
+      "headline": "50% ke 55%",
+      "words": [
+        {
+          "w": "Tadi,",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "dari",
+          "a": 0.68,
+          "b": 0.92
+        },
+        {
+          "w": "lima",
+          "a": 0.92,
+          "b": 1.18
+        },
+        {
+          "w": "puluh",
+          "a": 1.18,
+          "b": 1.44
+        },
+        {
+          "w": "ke",
+          "a": 1.44,
+          "b": 1.59
+        },
+        {
+          "w": "lima",
+          "a": 1.59,
+          "b": 1.81
+        },
+        {
+          "w": "puluh",
+          "a": 1.81,
+          "b": 2.02
+        },
+        {
+          "w": "lima",
+          "a": 2.02,
+          "b": 2.24
+        },
+        {
+          "w": "persen,",
+          "a": 2.24,
+          "b": 2.65
+        },
+        {
+          "w": "cepat",
+          "a": 2.65,
+          "b": 2.95
+        },
+        {
+          "w": "banget.",
+          "a": 2.95,
+          "b": 3.37
+        }
+      ],
+      "text": "50% ke 55%",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 3.333,
+      "narration": "Kok dari sembilan puluh lima ke seratus persen malah lama?",
+      "kicker": "HAMPIR PENUH",
+      "headline": "95% ke 100%",
+      "words": [
+        {
+          "w": "Kok",
+          "a": 0.003,
+          "b": 0.213
+        },
+        {
+          "w": "dari",
+          "a": 0.213,
+          "b": 0.403
+        },
+        {
+          "w": "sembilan",
+          "a": 0.403,
+          "b": 0.703
+        },
+        {
+          "w": "puluh",
+          "a": 0.703,
+          "b": 0.913
+        },
+        {
+          "w": "lima",
+          "a": 0.913,
+          "b": 1.133
+        },
+        {
+          "w": "ke",
+          "a": 1.133,
+          "b": 1.253
+        },
+        {
+          "w": "seratus",
+          "a": 1.253,
+          "b": 1.603
+        },
+        {
+          "w": "persen",
+          "a": 1.603,
+          "b": 1.853
+        },
+        {
+          "w": "malah",
+          "a": 2.053,
+          "b": 2.313
+        },
+        {
+          "w": "lama?",
+          "a": 2.313,
+          "b": 2.673
+        }
+      ],
+      "text": "95% ke 100%",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sama",
+      "kind": "normal",
+      "dur": 2.467,
+      "narration": "Padahal kabel dan casannya sama.",
+      "kicker": "MASIH SAMA",
+      "headline": "Kabel dan casan",
+      "words": [
+        {
+          "w": "Padahal",
+          "a": 0,
+          "b": 0.53
+        },
+        {
+          "w": "kabel",
+          "a": 0.53,
+          "b": 0.87
+        },
+        {
+          "w": "dan",
+          "a": 0.87,
+          "b": 1.03
+        },
+        {
+          "w": "casannya",
+          "a": 1.03,
+          "b": 1.46
+        },
+        {
+          "w": "sama.",
+          "a": 1.46,
+          "b": 1.78
+        }
+      ],
+      "text": "Kabel dan casan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "intip",
+      "kind": "normal",
+      "dur": 3.4,
+      "narration": "Yuk, ikuti jalur listrik dari kabel ke baterai.",
+      "kicker": "DI DALAM HP",
+      "headline": "Ikuti jalurnya",
+      "words": [
+        {
+          "w": "Yuk,",
+          "a": 0,
+          "b": 0.433
+        },
+        {
+          "w": "ikuti",
+          "a": 0.433,
+          "b": 0.843
+        },
+        {
+          "w": "jalur",
+          "a": 0.843,
+          "b": 1.223
+        },
+        {
+          "w": "listrik",
+          "a": 1.223,
+          "b": 1.613
+        },
+        {
+          "w": "dari",
+          "a": 1.613,
+          "b": 1.813
+        },
+        {
+          "w": "kabel",
+          "a": 1.813,
+          "b": 2.143
+        },
+        {
+          "w": "ke",
+          "a": 2.143,
+          "b": 2.273
+        },
+        {
+          "w": "baterai.",
+          "a": 2.273,
+          "b": 2.743
+        }
+      ],
+      "text": "Ikuti jalurnya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "awal",
+      "kind": "normal",
+      "dur": 5.333,
+      "narration": "Saat baterai litium-ion dicas, arusnya bisa tetap besar sementara tegangannya naik.",
+      "kicker": "FASE AWAL",
+      "headline": "Tegangan naik",
+      "words": [
+        {
+          "w": "Saat",
+          "a": 0.013,
+          "b": 0.293
+        },
+        {
+          "w": "baterai",
+          "a": 0.293,
+          "b": 0.693
+        },
+        {
+          "w": "litium-ion",
+          "a": 0.693,
+          "b": 1.403
+        },
+        {
+          "w": "dicas,",
+          "a": 1.403,
+          "b": 1.953
+        },
+        {
+          "w": "arusnya",
+          "a": 2.093,
+          "b": 2.413
+        },
+        {
+          "w": "bisa",
+          "a": 2.413,
+          "b": 2.583
+        },
+        {
+          "w": "tetap",
+          "a": 2.583,
+          "b": 2.873
+        },
+        {
+          "w": "besar",
+          "a": 2.873,
+          "b": 3.253
+        },
+        {
+          "w": "sementara",
+          "a": 3.253,
+          "b": 3.713
+        },
+        {
+          "w": "tegangannya",
+          "a": 3.713,
+          "b": 4.203
+        },
+        {
+          "w": "naik.",
+          "a": 4.203,
+          "b": 4.523
+        }
+      ],
+      "text": "Tegangan naik",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "batas",
+      "kind": "normal",
+      "dur": 4.533,
+      "narration": "Begitu tegangannya mencapai batas, sistem pengisian menjaganya tetap stabil.",
+      "kicker": "BATAS TEGANGAN",
+      "headline": "Tegangan stabil",
+      "words": [
+        {
+          "w": "Begitu",
+          "a": 0,
+          "b": 0.31
+        },
+        {
+          "w": "tegangannya",
+          "a": 0.31,
+          "b": 0.89
+        },
+        {
+          "w": "mencapai",
+          "a": 0.89,
+          "b": 1.27
+        },
+        {
+          "w": "batas,",
+          "a": 1.27,
+          "b": 1.74
+        },
+        {
+          "w": "sistem",
+          "a": 1.92,
+          "b": 2.28
+        },
+        {
+          "w": "pengisian",
+          "a": 2.28,
+          "b": 2.79
+        },
+        {
+          "w": "menjaganya",
+          "a": 2.79,
+          "b": 3.28
+        },
+        {
+          "w": "tetap",
+          "a": 3.28,
+          "b": 3.55
+        },
+        {
+          "w": "stabil.",
+          "a": 3.55,
+          "b": 3.92
+        }
+      ],
+      "text": "Tegangan stabil",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "arus",
+      "kind": "normal",
+      "dur": 3.834,
+      "narration": "Nah, di sinilah arus yang masuk mulai mengecil.",
+      "kicker": "MENJELANG PENUH",
+      "headline": "Arus mengecil",
+      "words": [
+        {
+          "w": "Nah,",
+          "a": 0,
+          "b": 0.497
+        },
+        {
+          "w": "di",
+          "a": 0.497,
+          "b": 0.677
+        },
+        {
+          "w": "sinilah",
+          "a": 0.677,
+          "b": 1.137
+        },
+        {
+          "w": "arus",
+          "a": 1.137,
+          "b": 1.447
+        },
+        {
+          "w": "yang",
+          "a": 1.447,
+          "b": 1.587
+        },
+        {
+          "w": "masuk",
+          "a": 1.587,
+          "b": 1.987
+        },
+        {
+          "w": "mulai",
+          "a": 1.987,
+          "b": 2.337
+        },
+        {
+          "w": "mengecil.",
+          "a": 2.337,
+          "b": 2.887
+        }
+      ],
+      "text": "Arus mengecil",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "muatan",
+      "kind": "normal",
+      "dur": 3.866,
+      "narration": "Tiap detik, makin sedikit muatan listrik yang masuk ke baterai.",
+      "kicker": "DALAM SATU DETIK",
+      "headline": "Muatan per detik",
+      "words": [
+        {
+          "w": "Tiap",
+          "a": 0,
+          "b": 0.243
+        },
+        {
+          "w": "detik,",
+          "a": 0.243,
+          "b": 0.543
+        },
+        {
+          "w": "makin",
+          "a": 0.783,
+          "b": 1.093
+        },
+        {
+          "w": "sedikit",
+          "a": 1.093,
+          "b": 1.483
+        },
+        {
+          "w": "muatan",
+          "a": 1.483,
+          "b": 1.803
+        },
+        {
+          "w": "listrik",
+          "a": 1.803,
+          "b": 2.123
+        },
+        {
+          "w": "yang",
+          "a": 2.123,
+          "b": 2.263
+        },
+        {
+          "w": "masuk",
+          "a": 2.263,
+          "b": 2.543
+        },
+        {
+          "w": "ke",
+          "a": 2.543,
+          "b": 2.643
+        },
+        {
+          "w": "baterai.",
+          "a": 2.643,
+          "b": 2.943
+        }
+      ],
+      "text": "Muatan per detik",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 5.167,
+      "narration": "Dalam simulasi ini, dari lima puluh ke lima puluh lima persen butuh sekitar enam menit.",
+      "kicker": "SIMULASI",
+      "headline": "50% ke 55%",
+      "words": [
+        {
+          "w": "Dalam",
+          "a": 0.007,
+          "b": 0.307
+        },
+        {
+          "w": "simulasi",
+          "a": 0.307,
+          "b": 0.827
+        },
+        {
+          "w": "ini,",
+          "a": 0.827,
+          "b": 1.097
+        },
+        {
+          "w": "dari",
+          "a": 1.267,
+          "b": 1.447
+        },
+        {
+          "w": "lima",
+          "a": 1.447,
+          "b": 1.627
+        },
+        {
+          "w": "puluh",
+          "a": 1.627,
+          "b": 1.817
+        },
+        {
+          "w": "ke",
+          "a": 1.817,
+          "b": 1.917
+        },
+        {
+          "w": "lima",
+          "a": 1.917,
+          "b": 2.097
+        },
+        {
+          "w": "puluh",
+          "a": 2.097,
+          "b": 2.287
+        },
+        {
+          "w": "lima",
+          "a": 2.287,
+          "b": 2.507
+        },
+        {
+          "w": "persen",
+          "a": 2.507,
+          "b": 2.817
+        },
+        {
+          "w": "butuh",
+          "a": 2.817,
+          "b": 3.077
+        },
+        {
+          "w": "sekitar",
+          "a": 3.077,
+          "b": 3.547
+        },
+        {
+          "w": "enam",
+          "a": 3.547,
+          "b": 3.937
+        },
+        {
+          "w": "menit.",
+          "a": 3.937,
+          "b": 4.347
+        }
+      ],
+      "text": "50% ke 55%",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 4.833,
+      "narration": "Lima persen terakhir? Sekitar dua puluh lima menit!",
+      "kicker": "SIMULASI",
+      "headline": "5% terakhir?",
+      "words": [
+        {
+          "w": "Lima",
+          "a": 1.03,
+          "b": 1.25
+        },
+        {
+          "w": "persen",
+          "a": 1.25,
+          "b": 1.52
+        },
+        {
+          "w": "terakhir?",
+          "a": 1.52,
+          "b": 1.98
+        },
+        {
+          "w": "Sekitar",
+          "a": 2.64,
+          "b": 3.05
+        },
+        {
+          "w": "dua",
+          "a": 3.05,
+          "b": 3.22
+        },
+        {
+          "w": "puluh",
+          "a": 3.22,
+          "b": 3.42
+        },
+        {
+          "w": "lima",
+          "a": 3.42,
+          "b": 3.67
+        },
+        {
+          "w": "menit!",
+          "a": 3.67,
+          "b": 4.12
+        }
+      ],
+      "text": "5% terakhir?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tips",
+      "kind": "tips",
+      "dur": 3.467,
+      "narration": "Waktunya bisa beda di HP kamu. Jadi, jangan buru-buru ganti casan.",
+      "kicker": "MELAMBAT DI AKHIR",
+      "headline": "Ini bisa normal",
+      "words": [
+        {
+          "w": "Waktunya",
+          "a": 0.007,
+          "b": 0.367
+        },
+        {
+          "w": "bisa",
+          "a": 0.367,
+          "b": 0.567
+        },
+        {
+          "w": "beda",
+          "a": 0.567,
+          "b": 0.777
+        },
+        {
+          "w": "di",
+          "a": 0.777,
+          "b": 0.897
+        },
+        {
+          "w": "HP",
+          "a": 0.897,
+          "b": 1.177
+        },
+        {
+          "w": "kamu.",
+          "a": 1.177,
+          "b": 1.597
+        },
+        {
+          "w": "Jadi,",
+          "a": 1.897,
+          "b": 2.177
+        },
+        {
+          "w": "jangan",
+          "a": 2.177,
+          "b": 2.427
+        },
+        {
+          "w": "buru-buru",
+          "a": 2.427,
+          "b": 2.907
+        },
+        {
+          "w": "ganti",
+          "a": 2.907,
+          "b": 3.127
+        },
+        {
+          "w": "casan.",
+          "a": 3.127,
+          "b": 3.467
+        }
+      ],
+      "text": "Ini bisa normal",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada pengisian litium-ion dengan arus konstan lalu tegangan konstan, arus mengecil selama fase tegangan konstan. Penambahan muatan yang sama dapat memakan waktu lebih lama menjelang penuh. Diuji dengan PyBaMM 26.12.1.0, SPM Chen2020, SOC awal 20%, 0,5 C sampai 4,2 V lalu tahan sampai C/20. Persentase layar hanya ilustrasi.",
+      "beats": [
+        "banding",
+        "akhir",
+        "awal",
+        "batas",
+        "arus",
+        "muatan",
+        "tips"
+      ],
+      "sources": [
+        "https://pypi.org/project/pybamm/26.12.1.0/",
+        "https://doi.org/10.1149/1945-7111/ab9050"
+      ]
+    },
+    {
+      "text": "Pada simulasi yang sama, petakan muatan masuk secara linear dari 20% di awal sampai 100% saat arus turun ke C/20. Interpolasi terhadap waktu (sampel 5 detik) menghasilkan 364,83 detik untuk 50–55% dan 1500,40 detik untuk 95–100%. Waktu ini khusus model, bukan hasil pengukuran HP.",
+      "beats": [
+        "uji",
+        "hasil",
+        "tips"
+      ],
+      "sources": [
+        "https://pypi.org/project/pybamm/26.12.1.0/",
+        "https://doi.org/10.1149/1945-7111/ab9050"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Sama-sama naik lima persen, kok nunggunya beda? Dalam simulasi baterai litium-ion ini, dari 50% ke 55% perlu sekitar 6 menit. Dari 95% ke 100% perlu sekitar 25 menit. Saat tegangan dijaga tetap, arus pengisian mengecil. Waktu di HP kamu bisa berbeda.\n\nKamu biasanya cabut casan di berapa persen?",
+    "hashtags": [
+      "#BateraiHP",
+      "#NgecasHP",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  },
+  "thumb": "*5% terakhir* kok lama?",
+  "needs": [
+    "Khusus episode ini, tanpa orang, tangan, wajah atau maskot. Ikuti DESIGN-2d.md dan acuan detail baterai remote. Pertahankan bentuk HP, posisi port dan warna kabel di semua tampilan.",
+    "Perlihatkan detail layar, kisi speaker, lapisan konektor dan jalur menuju baterai dalam potongan 2D. Bandingkan 50–55% dan 95–100% dengan skala waktu sama. Saat tegangan mendatar, kurangi jumlah penanda muatan yang lewat per detik. Angka layar hanya ilustrasi, bukan ambang mulai perlambatan.",
+    "Versi 60 detik. Saat membandingkan durasi, tampilkan SIMULASI di kedua jalur dan gunakan sumbu waktu identik. Akhiri dengan HP yang sama, lalu kembali ke pembuka tanpa narasi."
+  ],
+  "look": "2d",
+  "captions": true
+}
