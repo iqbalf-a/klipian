@@ -88,6 +88,7 @@ export const FACE = {
   talk: (): Face => ({ ...base(), browL: { angle: -4, lift: 0.03 }, browR: { angle: -4, lift: 0.03 } }),
   laugh: (): Face => ({ ...base(), eyeL: "arc", eyeR: "arc", browL: { angle: -8, lift: 0.06 }, browR: { angle: -8, lift: 0.06 }, mouth: { shape: "grin", x: 0 } }),
   surprise: (): Face => ({ ...base(), eyeL: "ring", eyeR: "ring", browL: { angle: -10, lift: 0.09 }, browR: { angle: -10, lift: 0.09 }, mouth: { shape: "o", x: 0 } }),
+  panic: (): Face => ({ ...base(), eyeL: "wide", eyeR: "wide", browL: { angle: -16, lift: 0.02 }, browR: { angle: -16, lift: 0.02 }, mouth: { shape: "E", x: 0.02, tilt: 180 }, sweat: true }),
   // the reacting faces, drawn for a person who faces the screen's right (act.ts mirrors them for the left): they stay readable in a talk (their brows hold) and ease in and out
   smug: (): Face => ({ ...base(), lidL: 0.42, lidR: 0.42, browL: { angle: -4, lift: 0.02 }, browR: { angle: -14, lift: 0.09 }, mouth: { shape: "smirk", x: 0.06, tilt: -8 }, look: { x: 0.5, y: 0 }, tilt: -5 }),
   doubt: (): Face => ({ ...base(), eyeL: "bar", lidL: 0.45, browL: { angle: 13, lift: -0.02 }, browR: { angle: -14, lift: 0.09 }, mouth: { shape: "line", x: 0.06, tilt: 9 }, look: { x: 0.6, y: 0 }, tilt: 6 }),

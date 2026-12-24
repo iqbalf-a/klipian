@@ -15,7 +15,7 @@ for (const s of process.argv.slice(2)) {
   let shown=0,big=0; const st:Record<string,number>={}; const dt=.1;
   for(let t=0;t<total;t+=dt){const c=core.camAt(S,t,total); const cam=new THREE.PerspectiveCamera(c.fov??40,1080/1920,.05,100);cam.position.copy(c.pos);cam.lookAt(c.look);cam.updateMatrixWorld();
     let best:any=null; for(const a of m.cast.actors(t,c)){const p=new THREE.Vector3(a.x,a.W*2.3*1.05,a.z).project(cam),d=c.pos.distanceTo(new THREE.Vector3(a.x,1.15,a.z)); if(Math.abs(p.x)<.9&&Math.abs(p.y)<.9&&p.z<1){const w=a.W/(2*d*Math.tan((c.fov??40)*Math.PI/360)*1080/1920); if(!best||w>best.w)best={w,a}}}
-    if(best){shown+=dt; if(best.w>=.2){big+=dt; const f=best.a.face; const k=best.a.mood??(f.eyeL==="arc"?"laugh":f.eyeL==="ring"?"surprise":Math.abs(f.browL.angle-9)<2?"focus":f.browL.angle<-2?"talk":"neutral"); st[k]=(st[k]??0)+dt}}}
+    if(best){shown+=dt; if(best.w>=.2){big+=dt; const f=best.a.face; const k=best.a.mood??(f.eyeL==="arc"?"laugh":f.eyeL==="ring"||f.eyeL==="wide"?"surprise":Math.abs(f.browL.angle-9)<2?"focus":f.browL.angle<-2?"talk":"neutral"); st[k]=(st[k]??0)+dt}}}
   const src=(await import("node:fs")).readFileSync(`videos/${s}/cast.ts`,"utf8"), fb=[...src.matchAll(/face:"(\w+)"/g)].map(x=>x[1]).filter(x=>x!=="ricks");
   console.log(s,"\n takes",takes.length,"avg s",(total/takes.length).toFixed(2),"simple push",push,(100*push/takes.length).toFixed(0)+"%","locked",locked,"\n face beats",fb.join(),"\n face in frame s",shown.toFixed(1),"of",total.toFixed(1),"head>=20% s",big.toFixed(1),JSON.stringify(Object.fromEntries(Object.entries(st).map(([k,v])=>[k,+v.toFixed(1)]))));
 }

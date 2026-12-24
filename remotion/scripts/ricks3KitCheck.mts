@@ -7,6 +7,7 @@ import { KID } from "../src/ricks3/bengkelScene.ts";
 import { ARM, armTo, blendArm, FACE, idle, legFront, MOODS } from "../src/ricks3/rig.ts";
 import { fbm, kindOf } from "../src/ricks3/proctex.ts";
 import { blobGeometry, extrudeGeometry } from "../src/ricks3/shapegeo.ts";
+import { block, craft } from "../src/ricks3/craftgeo.ts";
 const m = { name: "a", person: KID, at: [3, 1] as [number, number] };
 const c = makeCast([m], { a: [{ t: 1, walk: [0.5, 1], dur: 3 }] });
 assert.deepEqual(c.place("a", 0), [3, 1]); assert.deepEqual(c.place("a", 5).map((v) => +v.toFixed(6)), [0.5, 1]);
@@ -71,3 +72,16 @@ for (const v of [0.1, 0.5, 0.9]) assert.ok(Math.abs(fbm(0, v, 4, 6, 3) - fbm(1, 
     const tk = f(act(n, 1, [{ t: 2.2, talk: [[2.3, 2.8, "ban"]] }]), 2.6); assert.deepEqual([tk.browL, tk.browR], [m.browL, m.browR], `${n}: a talk takes its brows`); assert.equal(tk.mouth.shape, "talk");
     for (const e of [2, 3]) for (let t = e - 0.1; t < e + 0.2; t += 1 / 30) { const d = Math.abs(f(c, t + 1 / 30).browR.angle - f(c, t).browR.angle); assert.ok(d <= Math.abs(m.browR.angle) * 0.3 + 1e-6, `${n}: the brow jumps ${d.toFixed(1)} degrees in a frame at ${t.toFixed(2)}`); } }
   const s = act("surprise", 1); assert.equal(f(s, 1.999).browL.angle, 0); assert.equal(f(s, 2).browL.angle, -10); }
+// B184: a crafted thing is finite, near its size, the same every time, and two equal pieces come out different
+{ const P = { geo: block(0.3, 0.15, 0.2), color: "#a8977a", kind: "stone" as const }, one = (seed: number) => Array.from(craft([P], seed).attributes.position.array), a = one(1); assert.ok(a.length > 300 && a.every(Number.isFinite), "B184: a vertex is not a number");
+  assert.deepEqual(a, one(1)); assert.notDeepEqual(a, one(2)); const g = craft([P]); g.computeBoundingBox(); const w = g.boundingBox!.max.x - g.boundingBox!.min.x; assert.ok(w > 0.26 && w < 0.34, `B184: a 0.3 m block is ${w.toFixed(3)} m`);
+  assert.ok([...g.attributes.normal.array, ...g.attributes.color.array].every(Number.isFinite), "B184: a normal or colour is not a number"); }
+// B185: a lively person acts every face with the arms, mirrored for the other side; nothing is NaN or jumps, also when a face cuts into an unfinished one; without `lively` the arms do not react
+{ const faces = [...MOODS, "surprise", "panic", "laugh"] as const, act = (lively: boolean, to: number, list: any[]) => makeCast([{ name: "a", person: KID, at: [0, 0], lively }], { a: [{ t: 0, attend: [3 * to, 0.62, 2] }, ...list] });
+  const pose = (c: ReturnType<typeof act>, t: number) => c.actors(t)[0].pose, gap = (p: number[], q: number[], i: number) => Math.hypot(p[i] - q[i], p[i + 1] - q[i + 1]);
+  for (const n of faces) { const list = [{ t: 2, face: n, dur: 2 }], p = pose(act(true, 1, list), 3.5), q = pose(act(true, 1, []), 3.5), l = pose(act(true, -1, list), 3.5);
+    assert.ok(gap(p.lArm, q.lArm, 2) + gap(p.rArm, q.rArm, 2) > 0.15, `B185: the arms ignore ${n}`); assert.ok(gap(p.lArm, l.rArm, 2) < 0.02 && gap(p.rArm, l.lArm, 2) < 0.02, `B185: ${n} is not mirrored`);
+    const o = pose(act(false, 1, list), 3.5); assert.deepEqual(o.lArm, pose(act(false, 1, []), 3.5).lArm); assert.equal(o.drag, undefined); }
+  for (const n of faces) for (const k of faces) { const c = act(true, 1, [{ t: 2, face: n, dur: 0.2 }, { t: 2.2, face: k, dur: 0.5 }]); let was = pose(c, 1.9);
+    for (let f = 58; f < 105; f++) { const p = pose(c, f / 30); assert.ok([...p.lArm, ...p.rArm, ...p.leg!.flat(), ...p.drag!.flat(), p.lean!].every(Number.isFinite), `B185: ${n} to ${k}: not a number`);
+      for (const a of ["lArm", "rArm"] as const) assert.ok(gap(p[a], was[a], 2) < 1, `B185: ${n} to ${k}: a hand jumps ${gap(p[a], was[a], 2).toFixed(2)} W at frame ${f}`); for (const i of [0, 1]) assert.ok(gap(p.leg![i], was.leg![i], 2) < 0.25, `B185: ${n} to ${k}: a foot jumps ${gap(p.leg![i], was.leg![i], 2).toFixed(2)} W`); was = p; } } }
