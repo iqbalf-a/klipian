@@ -7,18 +7,19 @@
     "Ngecas HP Makin Lambat Menjelang Penuh, Casannya Rusak?"
   ],
   "look": "2d",
-  "duration": 30,
+  "duration": 60,
   "captions": true,
   "thumb": "*5% terakhir* kok lama?",
   "needs": [
     "Khusus episode ini, tanpa orang, tangan, wajah atau maskot. Ikuti DESIGN-2d.md dan acuan detail baterai remote. Pertahankan bentuk HP, posisi port dan warna kabel di semua tampilan.",
-    "Perlihatkan detail layar, kisi speaker, lapisan konektor dan jalur menuju baterai dalam potongan 2D. Bandingkan 50–55% dan 95–100% dengan skala waktu sama. Saat tegangan mendatar, kurangi jumlah penanda muatan yang lewat per detik. Angka layar hanya ilustrasi, bukan ambang mulai perlambatan."
+    "Perlihatkan detail layar, kisi speaker, lapisan konektor dan jalur menuju baterai dalam potongan 2D. Bandingkan 50–55% dan 95–100% dengan skala waktu sama. Saat tegangan mendatar, kurangi jumlah penanda muatan yang lewat per detik. Angka layar hanya ilustrasi, bukan ambang mulai perlambatan.",
+    "Versi 60 detik. Saat membandingkan durasi, tampilkan SIMULASI di kedua jalur dan gunakan sumbu waktu identik. Akhiri dengan HP yang sama, lalu kembali ke pembuka tanpa narasi."
   ],
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3,
+      "dur": 3.0,
       "narration": "Ngecas HP, kamu tunggu sampai penuh?",
       "text": "5% terakhir kok lama?",
       "scene": {
@@ -36,85 +37,169 @@
     {
       "id": "duga",
       "kind": "normal",
-      "dur": 3,
+      "dur": 3.0,
       "narration": "Tinggal lima persen. Sebentar lagi, kan?",
-      "text": "Tinggal 5%",
+      "text": "Sebentar lagi?",
       "scene": {
         "bg": "room",
         "items": []
       },
       "sfx": "none",
       "kicker": "HAMPIR PENUH",
-      "headline": "Tinggal 5%"
+      "headline": "Sebentar lagi?"
     },
     {
       "id": "banding",
       "kind": "normal",
-      "dur": 4,
-      "narration": "Kok lima persen terakhir malah bisa lebih lama?",
-      "text": "50–55% vs 95–100%",
+      "dur": 5.5,
+      "narration": "Tadi, dari lima puluh ke lima puluh lima persen, cepat banget.",
+      "text": "50% ke 55%",
       "scene": {
         "bg": "room",
         "items": []
       },
       "sfx": "none",
-      "kicker": "SAMA-SAMA 5%",
-      "headline": "50–55% vs 95–100%"
+      "kicker": "MASIH SETENGAH",
+      "headline": "50% ke 55%"
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 5.0,
+      "narration": "Kok dari sembilan puluh lima ke seratus persen malah lama?",
+      "text": "95% ke 100%",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "HAMPIR PENUH",
+      "headline": "95% ke 100%"
+    },
+    {
+      "id": "sama",
+      "kind": "normal",
+      "dur": 2.5,
+      "narration": "Padahal kabel dan casannya sama.",
+      "text": "Kabel dan casan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "MASIH SAMA",
+      "headline": "Kabel dan casan"
     },
     {
       "id": "intip",
       "kind": "normal",
-      "dur": 4,
-      "narration": "Coba intip arus yang masuk ke baterai litium-ion.",
-      "text": "Arus pengisian",
+      "dur": 4.0,
+      "narration": "Yuk, ikuti jalur listrik dari kabel ke baterai.",
+      "text": "Ikuti jalurnya",
       "scene": {
         "bg": "room",
         "items": []
       },
       "sfx": "none",
       "kicker": "DI DALAM HP",
-      "headline": "Arus pengisian"
+      "headline": "Ikuti jalurnya"
+    },
+    {
+      "id": "awal",
+      "kind": "normal",
+      "dur": 5.5,
+      "narration": "Saat baterai litium-ion dicas, arusnya bisa tetap besar sementara tegangannya naik.",
+      "text": "Tegangan naik",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "FASE AWAL",
+      "headline": "Tegangan naik"
     },
     {
       "id": "batas",
       "kind": "normal",
-      "dur": 5,
-      "narration": "Begitu tegangan baterai mencapai batasnya, HP menjaganya tetap stabil.",
-      "text": "Sudah di batas",
+      "dur": 4.5,
+      "narration": "Begitu tegangannya mencapai batas, sistem pengisian menjaganya tetap stabil.",
+      "text": "Tegangan stabil",
       "scene": {
         "bg": "room",
         "items": []
       },
       "sfx": "none",
-      "kicker": "TEGANGAN",
-      "headline": "Sudah di batas"
+      "kicker": "BATAS TEGANGAN",
+      "headline": "Tegangan stabil"
     },
     {
       "id": "arus",
       "kind": "normal",
-      "dur": 5,
-      "narration": "Arusnya pun mengecil. Jadi, tiap detik, muatan yang masuk makin sedikit.",
-      "text": "Lebih sedikit per detik",
-      "scene": {
-        "bg": "room",
-        "items": []
-      },
-      "sfx": "none",
-      "kicker": "ARUS MENGECIL",
-      "headline": "Lebih sedikit per detik"
-    },
-    {
-      "id": "hasil",
-      "kind": "normal",
-      "dur": 5,
-      "narration": "Kalau ngecas melambat menjelang penuh, jangan buru-buru ganti casan.",
-      "text": "Ini bisa normal",
+      "dur": 4.0,
+      "narration": "Nah, di sinilah arus yang masuk mulai mengecil.",
+      "text": "Arus mengecil",
       "scene": {
         "bg": "room",
         "items": []
       },
       "sfx": "none",
       "kicker": "MENJELANG PENUH",
+      "headline": "Arus mengecil"
+    },
+    {
+      "id": "muatan",
+      "kind": "normal",
+      "dur": 5.0,
+      "narration": "Tiap detik, makin sedikit muatan listrik yang masuk ke baterai.",
+      "text": "Lebih sedikit yang masuk",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DALAM SATU DETIK",
+      "headline": "Lebih sedikit yang masuk"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Dalam simulasi ini, dari lima puluh ke lima puluh lima persen butuh sekitar enam menit.",
+      "text": "Sekitar 6 menit",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SIMULASI",
+      "headline": "Sekitar 6 menit"
+    },
+    {
+      "id": "hasil",
+      "kind": "normal",
+      "dur": 4.0,
+      "narration": "Lima persen terakhir? Sekitar dua puluh lima menit!",
+      "text": "Sekitar 25 menit",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SIMULASI",
+      "headline": "Sekitar 25 menit"
+    },
+    {
+      "id": "tips",
+      "kind": "normal",
+      "dur": 5.5,
+      "narration": "Waktunya bisa beda di HP kamu. Jadi, jangan buru-buru ganti casan.",
+      "text": "Ini bisa normal",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "MELAMBAT DI AKHIR",
       "headline": "Ini bisa normal"
     },
     {
@@ -135,10 +220,24 @@
       "text": "Pada pengisian litium-ion dengan arus konstan lalu tegangan konstan, arus mengecil selama fase tegangan konstan. Penambahan muatan yang sama dapat memakan waktu lebih lama menjelang penuh. Diuji dengan PyBaMM 26.12.1.0, SPM Chen2020, SOC awal 20%, 0,5 C sampai 4,2 V lalu tahan sampai C/20. Persentase layar hanya ilustrasi.",
       "beats": [
         "banding",
-        "intip",
+        "akhir",
+        "awal",
         "batas",
         "arus",
-        "hasil"
+        "muatan",
+        "tips"
+      ],
+      "sources": [
+        "https://pypi.org/project/pybamm/26.12.1.0/",
+        "https://doi.org/10.1149/1945-7111/ab9050"
+      ]
+    },
+    {
+      "text": "Pada simulasi yang sama, petakan muatan masuk secara linear dari 20% di awal sampai 100% saat arus turun ke C/20. Interpolasi terhadap waktu (sampel 5 detik) menghasilkan 364,83 detik untuk 50–55% dan 1500,40 detik untuk 95–100%. Waktu ini khusus model, bukan hasil pengukuran HP.",
+      "beats": [
+        "uji",
+        "hasil",
+        "tips"
       ],
       "sources": [
         "https://pypi.org/project/pybamm/26.12.1.0/",
@@ -147,7 +246,7 @@
     }
   ],
   "post": {
-    "description": "Dari 50% ke 55% rasanya cepat. Dari 95% ke 100% kok lama? Saat tegangan baterai dijaga tetap, arus pengisian bisa mengecil. Lima persen terakhir pun bisa makan waktu lebih lama, meski casan yang dipakai sama.\n\nKamu biasanya cabut casan di berapa persen?",
+    "description": "Sama-sama naik lima persen, kok nunggunya beda? Dalam simulasi baterai litium-ion ini, dari 50% ke 55% perlu sekitar 6 menit. Dari 95% ke 100% perlu sekitar 25 menit. Saat tegangan dijaga tetap, arus pengisian mengecil. Waktu di HP kamu bisa berbeda.\n\nKamu biasanya cabut casan di berapa persen?",
     "hashtags": [
       "#BateraiHP",
       "#NgecasHP",
