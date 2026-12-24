@@ -34,6 +34,10 @@ assert.deepEqual(g.map((x) => x.text), ["Ani", "lari", "ke", "pasar", "Lalu"]); 
 const cam = (x: number) => ({ pos: V(x, 1, 5), look: V(x, 1, 0) });
 const shots = [{ from: 0, a: cam(0), b: cam(1) }, { from: 2, a: cam(5) }];
 assert.equal(camAt(shots, 1.999, 4).pos.x > 0.9, true); assert.equal(camAt(shots, 2, 4).pos.x, 5);   // a cut, no blend
+// B189: a glide leaves from the last shot's end, arrives at `a`, then settles to `b`, and never jumps
+{ const gl = [{ from: 0, a: cam(0), b: cam(1) }, { from: 2, glide: 0.5, a: cam(4), b: cam(4.2) }], x = (t: number) => camAt(gl, t, 4).pos.x;
+  assert.equal(x(2), 1); assert.ok(Math.abs(x(2.5) - 4) < 1e-9); assert.ok(Math.abs(x(4) - 4.2) < 1e-9);
+  for (let t = 1.9; t < 3.9; t += 1 / 30) assert.ok(Math.abs(x(t + 1 / 30) - x(t)) < 0.35, `B189: the glide jumps at ${t.toFixed(2)} s`); }
 // B86 frame(): a 1.7 m person at "close" has its head (0.5 m) 30-47 % of the frame width, "top" looks 80+ degrees down, "low" looks up, orbit keeps the distance
 const dist = (c: { pos: any; look: any }) => c.pos.distanceTo(c.look), pitch = (c: { pos: any; look: any }) => (Math.atan2(c.pos.y - c.look.y, Math.hypot(c.pos.x - c.look.x, c.pos.z - c.look.z)) * 180) / Math.PI;
 const hw = (c: { pos: any; look: any }) => 0.5 / (0.409 * dist(c));

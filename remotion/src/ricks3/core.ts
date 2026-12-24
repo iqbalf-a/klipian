@@ -22,13 +22,15 @@ export function painted(w: number, h: number, draw: (c: CanvasRenderingContext2D
 export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 /** One shot: it starts at `from` seconds, its camera moves from `a` to `b` over the shot (up to the next shot's start, or the end), and the next shot CUTS (no blend).
+   `glide` (B189): no cut, the camera travels from the last shot's end to `a` in this many seconds, then moves a to b (the settle).
    `ease`: "io" (default, gentle both ends), "lin", "out", "in". A hold is a shot whose a and b are equal. */
-export type Shot = { from: number; a: Cam; b?: Cam; ease?: "io" | "lin" | "out" | "in"; target?: string; size?: Size; angle?: Angle };   // target = the word or thing the voice names (B86)
+export type Shot = { from: number; a: Cam; b?: Cam; ease?: "io" | "lin" | "out" | "in"; glide?: number; target?: string; size?: Size; angle?: Angle };   // target = the word or thing the voice names (B86)
 const EZ = { io: (u: number) => u * u * (3 - 2 * u), lin: (u: number) => u, out: (u: number) => 1 - (1 - u) ** 2.2, in: (u: number) => u ** 2.2 };
 export function camAt(shots: Shot[], t: number, total: number): Cam {
   let i = 0; for (let k = 0; k < shots.length; k++) if (t >= shots[k].from) i = k;
-  const s = shots[i], end = i + 1 < shots.length ? shots[i + 1].from : total, k = EZ[s.ease ?? "io"](clamp((t - s.from) / (end - s.from))), b = s.b ?? s.a;
-  return { pos: s.a.pos.clone().lerp(b.pos, k), look: s.a.look.clone().lerp(b.look, k), ...(s.a.fov ?? b.fov ? { fov: (s.a.fov ?? 40) + ((b.fov ?? s.a.fov ?? 40) - (s.a.fov ?? 40)) * k } : {}) };
+  const s = shots[i], end = i + 1 < shots.length ? shots[i + 1].from : total, g = i ? s.glide ?? 0 : 0, gliding = t - s.from < g, prev = shots[i - 1];
+  const a = gliding ? prev.b ?? prev.a : s.a, b = gliding ? s.a : s.b ?? s.a, k = gliding ? EZ.io((t - s.from) / g) : EZ[s.ease ?? "io"](clamp((t - s.from - g) / (end - s.from - g)));
+  return { pos: a.pos.clone().lerp(b.pos, k), look: a.look.clone().lerp(b.look, k), ...(a.fov ?? b.fov ? { fov: (a.fov ?? 40) + ((b.fov ?? a.fov ?? 40) - (a.fov ?? 40)) * k } : {}) };
 }
 
 /* B86: a shot written as intent. `target` is a world point (the soles of a person, the base of a prop) or { pos, h } with h = its height in metres (a person 1.7);

@@ -63,9 +63,9 @@ export async function frameProblems(slug: string): Promise<string[]> {
   }
   for (const k of [...runs.keys()]) flush(k);
   // B134: the middle of every aerial and wide shot
-  (shots as { from: number; size?: string; a: { size?: string } }[]).forEach((s, i) => {
+  (shots as { from: number; glide?: number; size?: string; a: { size?: string } }[]).forEach((s, i) => {
     const size = s.size ?? s.a.size; if (size !== "aerial" && size !== "wide") return;
-    const t = (s.from + (shots[i + 1]?.from ?? TOTAL)) / 2, { cam, seen } = view(t);
+    const t = (s.from + (s.glide ?? 0) + (shots[i + 1]?.from ?? TOTAL)) / 2, { cam, seen } = view(t);
     const moved = (k: string) => { const p = (u: number) => (cast.actors(u, cam) as { key: string; x: number; z: number }[]).find((a) => a.key === k)!; const a = p(t - 0.25), b = p(t + 0.25); return Math.hypot(a.x - b.x, a.z - b.z) > 0.15; };
     const need = size === "aerial" ? AERIAL_MIN : WIDE_MIN, walk = size === "aerial" ? seen.filter((x) => moved(x.a.key)).length : need;
     if (seen.length < need || (size === "aerial" && walk < AERIAL_WALK))
@@ -133,7 +133,7 @@ export function readHouses(slug: string): { houses: HouseBox[]; bad: string[] } 
 
 type Cam = { pos: THREE.Vector3; look: THREE.Vector3; fov?: number };
 async function b140(slug: string, m: Record<string, unknown>, view: (t: number) => { cam: Cam }): Promise<string[]> {
-  const { cast, shots, TOTAL, SOLIDS = [], FILLED = [], MOVERS = [] } = m as { cast: { actors: (t: number, c: Cam) => { x: number; z: number }[] }; shots: { from: number; size?: string; a: { size?: string } }[]; TOTAL: number; SOLIDS?: { x: [number, number]; z: [number, number]; t?: [number, number] }[]; FILLED?: { x: [number, number]; z: [number, number] }[]; MOVERS?: { id: string; at: (t: number) => [number, number] }[] };
+  const { cast, shots, TOTAL, SOLIDS = [], FILLED = [], MOVERS = [] } = m as { cast: { actors: (t: number, c: Cam) => { x: number; z: number }[] }; shots: { from: number; glide?: number; size?: string; a: { size?: string } }[]; TOTAL: number; SOLIDS?: { x: [number, number]; z: [number, number]; t?: [number, number] }[]; FILLED?: { x: [number, number]; z: [number, number] }[]; MOVERS?: { id: string; at: (t: number) => [number, number] }[] };
   const { houses, bad } = readHouses(slug), out = [...bad];
   const pc = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.05, 500), rc = new THREE.Raycaster(), hit = new THREE.Vector3(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const rectD = (x: number, z: number, [x0, x1]: [number, number], [z0, z1]: [number, number]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1));
@@ -158,7 +158,7 @@ async function b140(slug: string, m: Record<string, unknown>, view: (t: number) 
   };
   shots.forEach((s, i) => {
     const size = s.size ?? s.a.size; if (size !== "aerial" && size !== "wide") return;
-    const to = shots[i + 1]?.from ?? TOTAL, ts = [s.from + 0.1, (s.from + to) / 2, to - 0.1], r = ts.map(look);
+    const to = shots[i + 1]?.from ?? TOTAL, t0 = s.from + (s.glide ?? 0), ts = [t0 + 0.1, (t0 + to) / 2, to - 0.1], r = ts.map(look);
     const fore = Math.max(...r.map((x) => x.fore)), bare = Math.max(...r.map((x) => x.bare)), moving = r[1].moving;
     const inside = [...new Set(r.flatMap((x) => x.inside))];
     if (inside.length) out.push(`B140 a the ${size} at ${s.from.toFixed(1)}s: the camera stands inside a house (${inside.join("; ")}): move the camera or the house`);

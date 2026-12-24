@@ -14,7 +14,7 @@ import { Billboard } from "./Billboard.tsx";
 import { underfootBatches, type Batch, type Underfoot } from "./underfoot.ts";
 import { Captions, type CapWord } from "./Captions.tsx";
 import { Post } from "./Post.tsx";
-import { DEFAULT_LOOK, Toonify, type Look } from "./toon.tsx";
+import { DEFAULT_LOOK, Inkify, Toonify, type Look } from "./toon.tsx";
 import { LookCtx, RichEnv, Richify } from "./pbr.tsx";
 import { Barrel, Bike, Clutter, Crate, FarLayer, Ground, NightSky, Plant, SUN, Shed, Sky, Stall, Tyre, useTextures, type Tx } from "./Set.tsx";
 import { V, camAt, type Cam, type Shot } from "./core.ts";
@@ -42,7 +42,7 @@ export type SceneDef = {
   extras?: (t: number, cam: Cam) => React.ReactNode;
   /** ambient occlusion strength of Post (default 0.15) and the billboard resolution (px per head width, default 190) */
   ao?: number; px?: number;
-  /** the set look (toon.tsx): default "rich" (B99, real-looking materials made in code, B105); "toon-line" = the B87 cartoon set (alasan-ilmiah); "v1" = the pre-B87 realistic set (es balok, telur); also read from the render's input props `look` (look tests) */
+  /** the set look (toon.tsx): default "rich" (B99, real-looking materials made in code, B105); "ink" = rich with a thin dark line and stepped light (B190, every new video); "toon-line" = the B87 cartoon set (alasan-ilmiah); "v1" = the pre-B87 realistic set (es balok, telur); also read from the render's input props `look` (look tests) */
   look?: Look;
   /** B114: the video's sounds (`sfx(story)`): the living set (alive.tsx) and any prop that calls useHits() answer them */
   hits?: readonly Hit[];
@@ -87,7 +87,7 @@ const PartView: React.FC<{ p: SetPart; tx: Tx; cam: Cam; t: number; night?: bool
 };
 
 export const RicksScene: React.FC<{ def: SceneDef }> = ({ def }) => {
-  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps, tS = heldTime(t, def.hold), look = def.look ?? (getInputProps().look as Look | undefined) ?? DEFAULT_LOOK, toon = look !== "v1" && look !== "rich", rich = look === "rich", tx = useTextures(toon), cam = shakeCam(camAt(def.shots, tS, def.seconds), def.shake, t), list = def.cast.actors(tS, cam), night = def.time === "night";
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps, tS = heldTime(t, def.hold), look = def.look ?? (getInputProps().look as Look | undefined) ?? DEFAULT_LOOK, ink = look === "ink", rich = look === "rich" || ink, toon = look !== "v1" && !rich, tx = useTextures(toon), cam = shakeCam(camAt(def.shots, tS, def.seconds), def.shake, t), list = def.cast.actors(tS, cam), night = def.time === "night";
   return (
     <AbsoluteFill style={{ background: night ? "#0e1334" : "#d4ebfb" }}>
       <ThreeCanvas shadows width={1080} height={1920} camera={{ fov: 40, near: 0.05, far: 220, position: cam.pos.toArray() as [number, number, number] }}>
@@ -96,8 +96,8 @@ export const RicksScene: React.FC<{ def: SceneDef }> = ({ def }) => {
         {rich && <RichEnv intensity={night ? 0.08 : undefined} />}
         <directionalLight position={SUN.clone().multiplyScalar(14).toArray()} intensity={(toon ? 1.9 : rich ? 3.1 : 2.8) * (night ? 0.15 : 1)} color={night ? "#9db2ff" : "#ffe6b0"} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={1} shadow-camera-far={40} shadow-bias={-0.0004} shadow-normalBias={0.03} />
         <RicksCamera cam={cam} />
-        <Post cam={cam} {...(rich ? { exposure: night ? 1.0 : 1.12, sat: 1.22 } : {})} ao={toon || rich ? 0 : def.ao ?? 0.15} {...(toon ? { toon: true } : {})} />
-        {(() => { const world = <>{def.parts.map((p, i) => <PartView key={i} p={p} tx={tx} cam={cam} t={tS} night={night} />)}{def.extras?.(tS, cam)}{def.underfoot && <UnderfootView u={def.underfoot} cast={def.cast} seconds={def.seconds} />}</>; return <HitsCtx.Provider value={{ hits: def.hits ?? [], t }}><LookCtx.Provider value={look}>{toon ? <Toonify look={look}>{world}</Toonify> : rich ? <Richify>{world}</Richify> : world}</LookCtx.Provider></HitsCtx.Provider>; })()}
+        <Post cam={cam} {...(rich ? { exposure: night ? 1.0 : 1.12, sat: 1.22 } : {})} {...(ink ? { blur: 0.25 } : {})} ao={toon || rich ? 0 : def.ao ?? 0.15} {...(toon ? { toon: true } : {})} />
+        {(() => { const world = <>{def.parts.map((p, i) => <PartView key={i} p={p} tx={tx} cam={cam} t={tS} night={night} />)}{def.extras?.(tS, cam)}{def.underfoot && <UnderfootView u={def.underfoot} cast={def.cast} seconds={def.seconds} />}</>; return <HitsCtx.Provider value={{ hits: def.hits ?? [], t }}><LookCtx.Provider value={look}>{toon ? <Toonify look={look}>{world}</Toonify> : ink ? <Inkify><Richify>{world}</Richify></Inkify> : rich ? <Richify>{world}</Richify> : world}</LookCtx.Provider></HitsCtx.Provider>; })()}
         {list.map((a) => <Billboard key={a.key} pos={V(a.x, a.y - a.drop * a.W, a.z)} person={a.person} face={a.face} pose={a.pose} cam={cam} sun={SUN} W={a.W} px={def.px ?? 190} near={a.near} sole={a.y} night={night} shadow={night ? 0.2 : undefined} grade={toon ? [1.08, 1] : rich ? [1.22, 1.08] : [1.28, 1.08]} />)}
       </ThreeCanvas>
       {/* B98: the corners a little darker so the middle reads lit (soft on the cartoon set) */}

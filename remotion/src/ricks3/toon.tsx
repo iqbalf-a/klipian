@@ -8,7 +8,7 @@
 import React, { useLayoutEffect, useRef } from "react";
 import * as THREE from "three";
 
-export type Look = "v1" | "toon" | "toon-line" | "toon-flat" | "rich";   // "rich": real-looking materials made in code (pbr.tsx, proctex.ts; B99, B105)
+export type Look = "v1" | "toon" | "toon-line" | "toon-flat" | "rich" | "ink";   // "rich": real-looking materials made in code (pbr.tsx, proctex.ts; B99, B105)
 /** B99: the default look of every ricks3 scene is "rich" (materials made in code, pbr.tsx and proctex.ts, B105); "toon-line" is the B87 cartoon set (alasan-ilmiah pins it),
     "v1" the pre-B87 realistic set (es balok, telur pin it) */
 export const DEFAULT_LOOK: Look = "rich";
@@ -80,6 +80,49 @@ export const Toonify: React.FC<{ look: Look; children: React.ReactNode }> = ({ l
       geo.computeBoundingSphere(); if ((geo.boundingSphere?.radius ?? 0) > 30) return;
       const h = new THREE.Mesh(geo, hm!); h.userData.toon = true; h.renderOrder = -1; mesh.add(h);
     });
+  });
+  return <group ref={g}>{children}</group>;
+};
+
+/** "ink" (B190): the rich set (made materials, sun, sky light) with its sunlight in three clear steps and a thin ink line round every solid thing.
+    The line is thinner far away and always thinner than the people's own outline, so the people stay in front. */
+const INK_PX = 3.8;
+const inkHull = () => {
+  const m = new THREE.MeshBasicMaterial({ color: "#2b1d1a", side: THREE.BackSide });
+  m.customProgramCacheKey = () => "ricks3-ink";
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
+      vec2 hn = (projectionMatrix * vec4(normalMatrix * normal, 0.0)).xy; float px = ${INK_PX.toFixed(1)} * clamp(5.0 / gl_Position.w, 0.4, 1.0);
+      gl_Position.xy += normalize(hn + 1e-6) * px * vec2(2.0 / 1080.0, 2.0 / 1920.0) * gl_Position.w;`);
+  };
+  return m;
+};
+const stepped = (m: THREE.MeshStandardMaterial) => {
+  if (m.userData.ink) return; m.userData.ink = true;
+  const before = m.onBeforeCompile, key = m.customProgramCacheKey();
+  m.onBeforeCompile = (s, r) => {
+    before.call(m, s, r);
+    s.fragmentShader = s.fragmentShader.replace("#include <lights_fragment_end>", `#include <lights_fragment_end>
+      { float lit = dot(reflectedLight.directDiffuse, vec3(1.)) / max(dot(diffuseColor.rgb, vec3(1.)) * (1. - metalness), .02);
+        float band = .26 * smoothstep(.06, .20, lit) + .50 * smoothstep(.29, .47, lit);
+        reflectedLight.directDiffuse = diffuseColor.rgb * (1. - metalness) * band * vec3(1.03, .97, .84); }`);
+  };
+  m.customProgramCacheKey = () => key + "|ink"; m.needsUpdate = true;
+};
+let HULL: THREE.Material | null = null;
+export const Inkify: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const g = useRef<THREE.Group>(null);
+  useLayoutEffect(() => {
+    g.current?.traverse((o) => {
+      const mesh = o as THREE.Mesh, m = mesh.material as THREE.MeshStandardMaterial;
+      if (!mesh.isMesh || mesh.userData.inked || !m?.isMeshStandardMaterial) return;
+      stepped(m); const geo = mesh.geometry;
+      if ((mesh as THREE.InstancedMesh).isInstancedMesh || mesh.userData.underfoot || m.transparent || /Plane|Circle|Shape/.test(geo.type)) return;
+      geo.computeBoundingSphere(); if ((geo.boundingSphere?.radius ?? 0) > 30) return;
+      const h = new THREE.Mesh(geo, HULL ??= inkHull()); h.userData.inked = true; mesh.userData.inked = true; mesh.add(h);
+    });
+    // a part whose geometry is rebuilt every frame (the carpet's fold) keeps its line
+    g.current?.traverse((o) => { const h = o as THREE.Mesh, p = o.parent as THREE.Mesh; if (HULL && h.material === HULL) { h.geometry = p.geometry; h.visible = !(p.material as THREE.Material).transparent; } });
   });
   return <group ref={g}>{children}</group>;
 };

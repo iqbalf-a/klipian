@@ -103,6 +103,8 @@ RICKS3_SOLIDS_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-mal
 RICKS3_SFX_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-di", "alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-kelapa-muda-yang-membu"]   # made before B111: sound times as numbers
 RICKS3_UNDERFOOT_V1 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu", "telur-baru-dibeli-kok-malah-di"]   # made before B119: no underfoot (berondong and tukang tahu left it on 2026-12-06: B125 a)
 RICKS3_ROLE_V1 = list(RICKS3_UNDERFOOT_V1)  # made before B120: no role per person
+RICKS3_INK_V1 = ["alasan-ilmiah-di-balik-laranga", "di-kota-ini-angka-di-atas-kepa", "di-kota-ini-bayangan-semua-ora", "di-kota-ini-gedung-pindah-temp", "di-kota-ini-hujan-cuma-turun-d", "di-kota-ini-mimpi-semua-orang", "di-kota-ini-semua-orang-mening", "di-kota-ini-semua-orang-puny-2", "di-kota-ini-semua-orang-puny-3", "di-kota-ini-semuanya-abu-abu-n", "ibu-kos-yang-selalu-memasukkan", "penjaga-lapangan-yang-melubang", "penjual-bakso-yang-mencampur-e", "penjual-berondong-yang-memangg", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu", "petani-cabai-yang-menabur-abu", "petani-kentang-yang-memotong-m", "petani-kranberi-yang-sengaja-m", "petani-semangka-yang-membuang", "petani-stroberi-yang-sengaja-m", "peternak-ayam-yang-memberi-aya", "peternak-bebek-yang-menaburi-p", "peternak-sapi-yang-menyuapkan", "semua-orang-di-kota-ini-punya", "telur-baru-dibeli-kok-malah-di", "tukang-bambu-yang-merendam-bam", "tukang-batu-yang-membakar-batu", "tukang-cor-yang-menyiram-lanta", "tukang-jalan-yang-menggergaji", "tukang-kapal-yang-memasang-log", "tukang-kayu-yang-menutup-ujung", "tukang-kayu-yang-sengaja-memba", "tukang-roti-yang-menggantung-r", "tukang-tahu-yang-menuang-air-a"]   # made before B189 / B190: cuts only, no ink line
+RICKS3_GLIDE = (0.4, 1.0, 0.8, 5.0)   # B189: a glide's shortest and longest time (s), the least hold after it (s), the farthest it goes (m)
 ISO_OVERLAP_V1 = ["apa-yang-terjadi-di-dalam-kulk", "pak-rt-menempel-tulisan-dilara"]   # iso videos made before B127: isoOrder(things, { allowOverlap: true })
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
 RICKS3_ELEV = {"eye": 3, "low": -18, "high": 35, "top": 82, "threeq": 10}                      # degrees above the target (core.ts ELEV)
@@ -330,12 +332,14 @@ def ricks3_shots(r: _R3, total: float) -> tuple[list[tuple], list[str]]:
             bad.append(f"FAIL ricks3 camera: cannot read the shot `{o.strip()[:70]}`: write `from` as a number, T.x or a word time, and the cameras with cam(x, y, z, lx, ly, lz) or V(...) numbers")
             continue
         sz, ag = r.meta(kv.get("a", ""))
-        meta = {"target": kv.get("target", "").strip("\"' "), "size": kv.get("size", sz or "").strip("\"' ") or None, "angle": kv.get("angle", ag or "").strip("\"' ") or None}
+        if "glide" in kv and r.num(kv["glide"]) is None:
+            bad.append(f"FAIL camera (B189): cannot read `glide: {kv['glide']}` at {t:.1f}s: write it as a number of seconds")
+        meta = {"glide": (r.num(kv["glide"]) or 0.0) if "glide" in kv else 0.0, "target": kv.get("target", "").strip("\"' "), "size": kv.get("size", sz or "").strip("\"' ") or None, "angle": kv.get("angle", ag or "").strip("\"' ") or None}
         shots.append((t, kv.get("ease", '"io"').strip("\"' "), a, b, meta))
     shots.sort(key=lambda x: x[0])
     rows = []
     for i, (t, ez, a, b, meta) in enumerate(shots):
-        d = max((shots[i + 1][0] if i + 1 < len(shots) else total) - t, 0.05)
+        d = max((shots[i + 1][0] if i + 1 < len(shots) else total) - t - meta["glide"], 0.05)
         dp = sum((a[q] - b[q]) ** 2 for q in range(3)) ** .5
         dl = sum((a[q] - b[q]) ** 2 for q in range(3, 6)) ** .5
         rows.append((t, ez, dp / d, dl / d, a, b, meta))
@@ -348,13 +352,29 @@ def ricks3_camera(r: _R3, total: float) -> list[str]:
     rows, out = ricks3_shots(r, total)
     if not rows:
         return out
-    moving = [x for x in rows if max(x[2], x[3]) >= 0.06]
+    moving = [x for x in rows if max(x[2], x[3]) >= 0.06 or x[6]["glide"]]
+    lo, hi, hold, far = RICKS3_GLIDE
+    for i, x in enumerate(rows):
+        g = x[6]["glide"]
+        if not g:
+            continue
+        rest = (rows[i + 1][0] if i + 1 < len(rows) else total) - x[0] - g
+        if i == 0:
+            out.append("FAIL camera (B189): the first shot has a `glide`: there is no shot to glide from")
+            continue
+        gone = max(sum((rows[i - 1][5][q] - x[4][q]) ** 2 for q in part) ** .5 for part in (range(3), range(3, 6)))
+        if not lo <= g <= hi:
+            out.append(f"FAIL camera (B189): the glide at {x[0]:.1f}s takes {g:.2f} s: {lo} to {hi} s")
+        if rest < hold - 0.005:
+            out.append(f"FAIL camera (B189): the glide at {x[0]:.1f}s is held only {rest:.2f} s before the next move: at least {hold} s, or it reads as zoom in, zoom out; drop this stop and frame both things in one picture")
+        if gone > far:
+            out.append(f"FAIL camera (B189): the glide at {x[0]:.1f}s goes {gone:.1f} m: at most {far:.0f} m, farther is a cut")
     if len(moving) * 100 < 60 * len(rows):
         out.append(f"FAIL camera (B67, B86): {len(moving)} of {len(rows)} shots move, at least 60 % must (an active camera, 0.06 m/s or more; the rest are inserts held to be read)")
     fast = [f"{x[0]:.1f}s ({max(x[2], x[3]):.2f} m/s)" for x in rows if max(x[2], x[3]) > 0.9]
     if fast:
         out.append(f"FAIL camera (B67): too fast at {', '.join(fast[:6])}: at most 0.9 m/s")
-    kinds = {x[1] for x in moving}
+    kinds = {x[1] for x in moving} | {"glide" for x in moving if x[6]["glide"]}
     if len(kinds) < 2:
         out.append(f"FAIL camera (B69): the moving shots use {len(kinds)} kind of easing ({', '.join(sorted(kinds)) or 'none'}); use at least 2 of io, lin, out, in")
     first, last = rows[0][4], rows[-1][5]
@@ -625,6 +645,11 @@ def ricks3_look_warnings(folder: Path) -> list[str]:
                 out.append(f"WARN set texture (B87): {f.name}:{txt.count(chr(10), 0, m.start()) + 1} a painted() texture loops {max(big)} times (noise): use a material kind made in code (`ph=`, B105) in place of painted noise")
     out += ricks3_smooth(folder)
     src = "\n".join(txt for _, txt in _own_sources(folder))
+    if folder.name not in RICKS3_INK_V1 and re.search(r"<RicksScene\b", src):
+        if not re.search(r"""\blook\s*:\s*["']ink["']""", src):
+            out.append('WARN ink line (B190): no SceneDef sets `look: "ink"`: a new video gives its things the thin dark line and the stepped light')
+        if not re.search(r"\bglide\s*:", (folder / "cast.ts").read_text(encoding="utf-8") if (folder / "cast.ts").exists() else src):
+            out.append("WARN camera (B189): no shot has a `glide`: inside one place the camera glides to the next thing the voice names (`glide: 0.6`) and cuts only to another place, an aerial or a steep insert")
     if re.search(r"<RicksScene\b", src) and not re.search(r"\bhits\s*:", src):
         out.append("WARN sounds move the set (B114): no SceneDef passes `hits: sfx(story)`: the lamps, steam and hanging things (alive.tsx) only answer the sounds when the scene has them")
     return out
