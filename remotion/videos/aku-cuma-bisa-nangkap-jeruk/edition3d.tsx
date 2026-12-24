@@ -4,6 +4,8 @@ import { useThree } from "@react-three/fiber";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { hash, box } from "../../src/blocky/lowpoly.ts";
+import { createCity } from "../../src/blocky/city.ts";
+import { createOutdoor, OutdoorLens, studUv } from "../../src/blocky/outdoor.tsx";
 import { marketStart, bridgeStart } from "./action.ts";
 import { Video, story } from "./index.tsx";
 export { story as jerukStory };
@@ -81,10 +83,12 @@ function texture(kind: Finish) {
 const morning = {
   original: { face: 0.46, hair: 0.32, body: 0.28, sun: 3.25, rim: 2.35 },
   soft: { face: 0.59, hair: 0.49, body: 0.6, sun: 2.85, rim: 1.68 },
+  nyata: { face: 0.59, hair: 0.49, body: 0.6, sun: 2.85, rim: 1.68 },   // Soft 3D light, lived-in houses and leafy trees
 };
 type Lighting = keyof typeof morning;
 
-function dress(scene: T.Scene, market: boolean, lighting: Lighting) {
+function dress(scene: T.Scene, market: boolean, lighting: Lighting, gl: T.WebGLRenderer) {
+  const real = lighting === "nyata" ? createOutdoor(gl, market ? [2, 2, 0] : [10, 4, 0]) : null, faces: T.Object3D[] = [];
   const look = morning[lighting];
   const cleanup: (() => void)[] = [],
     sync: (() => void)[] = [];
@@ -104,7 +108,7 @@ function dress(scene: T.Scene, market: boolean, lighting: Lighting) {
           color: "#" + color,
           // Preserve matte surfaces and give water a narrower highlight than solids.
           roughness:
-            lighting === "soft"
+            lighting !== "original"
               ? Math.max(
                   roughness,
                   kind === "water" ? 0.39 : kind === "peel" ? 0.54 : 0.58,
@@ -143,10 +147,34 @@ function dress(scene: T.Scene, market: boolean, lighting: Lighting) {
     return m;
   }
   const buildings: T.Group[] = [];
+  if (lighting === "nyata") {
+    // the kit's huts (a wall box, a window, a roof) and trees leave; a street at the people's scale takes their place
+    const kit = createCity(), town = new T.Group(), root = scene.children.find((c) => c.visible && c.children.length > 20)!;
+    const gone = root.children.filter((c) => (c instanceof T.Group && c.children.length === 3 && c.children[1] instanceof T.Mesh && c.children[1].geometry.parameters?.width === 1.2)
+      || (c instanceof T.Mesh && !(c.material instanceof T.MeshToonMaterial) && ((c.geometry.type === "CylinderGeometry" && c.geometry.parameters.radialSegments === 5) || (c.geometry.type === "IcosahedronGeometry" && c.geometry.parameters.radius > 1.2))));
+    gone.forEach((c) => (c.visible = false));
+    const put = (list: number[][], ry = 0) => list.forEach(([x, z, floors, w, seed]) => town.add(kit.building([x, 0, z], ry, seed, { floors, w })));
+    if (market) {
+      put([[-16, -15, 3, 10.4, 5], [-5, -15, 1, 10.4, 3], [6, -15, 2, 10.4, 6], [-20, -34, 8, 12, 1], [-3, -36, 9, 11, 7], [12, -34, 7, 12, 4], [27, -30, 8, 12, 3]]);
+      put([[15.5, -4, 2, 10.4, 4], [15.5, 7, 3, 10.4, 2], [34, 2, 7, 12, 1]], -Math.PI / 2);
+      town.add(kit.tree([6.4, 0, -8.4], 1.1, 2));
+    } else if (real) {
+      put([[-14, -17, 3, 10.6, 5], [-2.8, -17, 1, 10.6, 3], [8.4, -17, 2, 10.6, 6], [19.6, -17, 3, 10.6, 4], [30.8, -17, 2, 10.6, 9]]);
+      put([[-26, -36, 8, 12, 4], [-10, -38, 10, 12, 1], [20, -40, 11, 12, 7], [32, -36, 8, 13, 2], [46, -38, 9, 12, 1]]);
+      const slab = (size: [number, number, number], at: [number, number, number], tint: string) => { const m = new T.Mesh(studUv(new T.BoxGeometry(...size), 6), real.surface("concrete", tint)); m.position.set(...at); m.receiveShadow = true; town.add(m); };
+      slab([50, 1.5, 0.34], [7, -0.72, -8.96], "#94897a"); slab([50, 0.16, 3.4], [7, 0.04, -11.7], "#c9c2b4");
+      town.add(real.grass([-14, 36, -10, -9.1], 0, 120)); [-8.4, 14, 25.2].forEach((x, i) => town.add(kit.tree([x, 0, -9.7], 0.85, i)));
+    }
+    scene.add(town);
+    cleanup.push(() => { scene.remove(town); kit.dispose(); gone.forEach((c) => (c.visible = true)); });
+  }
+  const skip = new Set<T.Object3D>(); scene.children.at(-1)?.traverse((o) => { if (lighting === "nyata") skip.add(o); });
   const counters: T.Mesh[] = [];
   scene.traverse((o) => {
+    if (skip.has(o)) return;
     if (
       o instanceof T.Group &&
+      o.visible &&
       o.children.length === 3 &&
       o.children[1] instanceof T.Mesh &&
       o.children[1].geometry.parameters?.width === 1.2 &&
@@ -159,6 +187,7 @@ function dress(scene: T.Scene, market: boolean, lighting: Lighting) {
       geo = o.geometry,
       visible = o.visible;
     if (Array.isArray(old) || old instanceof T.MeshToonMaterial) {
+      if (!Array.isArray(old) && old.map) faces.push(o);
       o.material = Array.isArray(old)
         ? old.map((m) => (m instanceof T.MeshToonMaterial ? cast(m) : m))
         : cast(old);
@@ -170,7 +199,22 @@ function dress(scene: T.Scene, market: boolean, lighting: Lighting) {
     if (!(old instanceof T.MeshStandardMaterial) || old.map) return;
     const c = old.color.getHexString(),
       p = geo.parameters;
-    if (geo instanceof T.BoxGeometry) {
+    if (real && geo instanceof T.BoxGeometry) {
+      const [bw, bh, bd] = [p.width, p.height, p.depth], small = Math.min(bw, bh, bd), at = o.position;
+      const red = ["b33730", "e94934", "96382b"].includes(c), brown = ["984529", "f39940", "73432e", "ad633c", "cd762a", "ffe090", "48312c"].includes(c), cloth = ["e73632", "fff1c4"].includes(c), deck = bd === 3.6;
+      if (c === "dca478" || c === "99eff3") o.visible = false;
+      else if (c === "28b9d7") o.material = real.water;
+      else if (c === "f8d29c") { o.geometry = studUv(geo.clone(), 7); o.material = real.surface("concrete", "#d3c8b4", { normalScale: new T.Vector2(0.25, 0.25) }); }
+      else if (c === "70bc68") { o.geometry = studUv(geo.clone(), 5); o.material = real.surface("grass", "#8b8a62"); }
+      else {
+        o.geometry = small > 0.055 && bw < 30 ? new RoundedBoxGeometry(bw, bh, bd, 2, Math.min(0.035, small * 0.16)) : geo.clone();
+        const seed = Math.round(at.x * 7 + at.z * 3), wood = deck || brown;
+        studUv(o.geometry, wood ? 5 : 3, wood, seed);
+        o.material = deck ? real.surface("wood", ["#a99c8d", "#b8a68f", "#978b7e", "#c0ab90"][Math.abs(Math.round(at.x / 0.55)) % 4]) : red ? real.surface("plaster", c === "96382b" ? "#5d2a20" : "#8e3a2b", { roughness: 0.72 })
+          : brown ? real.surface("wood", c === "f39940" || c === "ffe090" ? "#dcb98c" : "#b58a66") : cloth ? real.surface("plaster", c === "e73632" ? "#b8322b" : "#e9dcc0", { normalScale: new T.Vector2(0.15, 0.15) }) : c === "ffcc56" ? real.surface("plaster", "#c2b08a")
+          : real.surface("plaster", "#" + new T.Color("#" + c).lerp(new T.Color("#8d8a80"), 0.28).getHexString(), { roughness: 0.6 });
+      }
+    } else if (geo instanceof T.BoxGeometry) {
       if (c === "168782" && p.width === 4) counters.push(o);
       if (c === "dca478") {
         o.visible = false;
@@ -298,6 +342,18 @@ function dress(scene: T.Scene, market: boolean, lighting: Lighting) {
       decor.children.forEach((m) => (m as T.Mesh).geometry.dispose());
     });
   }
+  if (real) {
+    const fog0 = scene.fog, env0 = scene.environment, power = scene.environmentIntensity;
+    scene.add(real.rig); scene.fog = new T.FogExp2(real.haze, 0.0095); scene.environment = real.env; scene.environmentIntensity = 0.95;
+    for (const l of scene.children) if (l instanceof T.Light) { const v = l.visible; l.visible = false; cleanup.push(() => { l.visible = v; }); }
+    const at = new T.Vector3(), sc = new T.Vector3();
+    return {
+      /** the kid is the smallest person: the lens stays on him */
+      focus: (camera: T.Camera) => { let best = 9, d = 8; for (const o of faces) { o.updateWorldMatrix(true, false); o.getWorldScale(sc); if (sc.x < best) { best = sc.x; d = o.getWorldPosition(at).distanceTo(camera.position); } } return d; },
+      update(camera: T.Camera, f = 0) { real.update(camera, f / 30); sync.forEach((x) => x()); },
+      dispose() { cleanup.forEach((x) => x()); real.dispose(); scene.fog = fog0; scene.environment = env0; scene.environmentIntensity = power; materials.forEach((m) => m.dispose()); maps.forEach((m) => m.dispose()); },
+    };
+  }
   const sky = new T.Mesh(
     new T.SphereGeometry(68, 32, 16),
     new T.ShaderMaterial({
@@ -372,7 +428,8 @@ function dress(scene: T.Scene, market: boolean, lighting: Lighting) {
       }
   }
   return {
-    update(camera: T.Camera) {
+    focus: (_: T.Camera) => 8,
+    update(camera: T.Camera, _f = 0) {
       sky.position.copy(camera.position);
       sync.forEach((f) => f());
     },
@@ -392,21 +449,24 @@ function dress(scene: T.Scene, market: boolean, lighting: Lighting) {
 }
 function Morning({ lighting }: { lighting: Lighting }) {
   const f = useCurrentFrame(),
-    { scene, camera } = useThree(),
+    { scene, camera, gl } = useThree(),
     market = f >= marketStart && f < bridgeStart;
   const set = useRef<ReturnType<typeof dress> | null>(null);
   useLayoutEffect(() => {
-    set.current = dress(scene, market, lighting);
+    set.current = dress(scene, market, lighting, gl);
     return () => set.current?.dispose();
-  }, [scene, market, lighting]);
+  }, [scene, market, lighting, gl]);
   useLayoutEffect(() => {
-    set.current?.update(camera);
+    set.current?.update(camera, f);
   }, [camera, f, lighting]);
-  return null;
+  return lighting === "nyata" ? <OutdoorLens focus={() => set.current?.focus(camera) ?? 8} /> : null;
 }
 export const Jeruk3D = () => (
   <Video story={story} finish={<Morning lighting="original" />} />
 );
 export const Jeruk3DSoft = () => (
   <Video story={story} finish={<Morning lighting="soft" />} />
+);
+export const Jeruk3DNyata = () => (
+  <Video story={story} finish={<Morning lighting="nyata" />} />
 );

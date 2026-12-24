@@ -18,7 +18,7 @@ import { BlockyBase } from "./BlockyBase.tsx";
 import { BlockyActing } from "./BlockyActing.tsx";
 import { BlockyContact } from "./BlockyContact.tsx";
 import { BlockyJourney } from "./BlockyJourney.tsx";
-import { Jeruk3D, Jeruk3DSoft, jerukStory } from "../videos/aku-cuma-bisa-nangkap-jeruk/edition3d.tsx";
+import { Jeruk3D, Jeruk3DSoft, Jeruk3DNyata, jerukStory } from "../videos/aku-cuma-bisa-nangkap-jeruk/edition3d.tsx";
 import { frames as journeyFrames } from "./blocky/journey.ts";
 import { contactFrames } from "./blocky/marketContact.ts";
 import { BlockyMomentum, BlockyCamera, BlockyRhythm, BlockyMarket, BlockyReaction } from "./BlockyMomentum.tsx";
@@ -97,6 +97,7 @@ export const Root: React.FC = () => (
   <Composition id="BlockyJourney" component={BlockyJourney} width={540} height={960} fps={30} durationInFrames={journeyFrames} defaultProps={{cut:"match"}} />
   <Composition id="Jeruk3D" component={Jeruk3D} width={FRAME.width} height={FRAME.height} fps={FRAME.fps} durationInFrames={totalFrames(jerukStory)} />
   <Composition id="Jeruk3DSoft" component={Jeruk3DSoft} width={FRAME.width} height={FRAME.height} fps={FRAME.fps} durationInFrames={totalFrames(jerukStory)} />
+  <Composition id="Jeruk3DNyata" component={Jeruk3DNyata} width={FRAME.width} height={FRAME.height} fps={FRAME.fps} durationInFrames={totalFrames(jerukStory)} />
   <Composition id="BlockyTown" component={BlockyTown} width={1080} height={1920} fps={30} durationInFrames={300} />
   <Composition id="BlockyGorengan" component={BlockyGorengan} width={1080} height={1920} fps={30} durationInFrames={300} />
   <Composition id="RicksFxTest" component={RicksFxTest} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={Math.round(RICKS_FX_SECONDS * FPS)} />
