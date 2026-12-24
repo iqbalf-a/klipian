@@ -88,7 +88,24 @@ export const FACE = {
   talk: (): Face => ({ ...base(), browL: { angle: -4, lift: 0.03 }, browR: { angle: -4, lift: 0.03 } }),
   laugh: (): Face => ({ ...base(), eyeL: "arc", eyeR: "arc", browL: { angle: -8, lift: 0.06 }, browR: { angle: -8, lift: 0.06 }, mouth: { shape: "grin", x: 0 } }),
   surprise: (): Face => ({ ...base(), eyeL: "ring", eyeR: "ring", browL: { angle: -10, lift: 0.09 }, browR: { angle: -10, lift: 0.09 }, mouth: { shape: "o", x: 0 } }),
+  // the reacting faces, drawn for a person who faces the screen's right (act.ts mirrors them for the left): they stay readable in a talk (their brows hold) and ease in and out
+  smug: (): Face => ({ ...base(), lidL: 0.42, lidR: 0.42, browL: { angle: -4, lift: 0.02 }, browR: { angle: -14, lift: 0.09 }, mouth: { shape: "smirk", x: 0.06, tilt: -8 }, look: { x: 0.5, y: 0 }, tilt: -5 }),
+  doubt: (): Face => ({ ...base(), eyeL: "bar", lidL: 0.45, browL: { angle: 13, lift: -0.02 }, browR: { angle: -14, lift: 0.09 }, mouth: { shape: "line", x: 0.06, tilt: 9 }, look: { x: 0.6, y: 0 }, tilt: 6 }),
+  worried: (): Face => ({ ...base(), browL: { angle: -20, lift: 0.05 }, browR: { angle: -20, lift: 0.05 }, mouth: { shape: "E", x: 0.02, tilt: 180 }, look: { x: 0, y: 0.3 }, sweat: true }),   // upside down: the corners drop, the plain E reads as a grin
+  angry: (): Face => ({ ...base(), lidL: 0.2, lidR: 0.2, browL: { angle: 22, lift: -0.03 }, browR: { angle: 22, lift: -0.03 }, mouth: { shape: "talk", x: 0.02 } }),   // "talk", not "shout": the shout mouth runs past the chin
+  sheepish: (): Face => ({ ...base(), lidL: 0.15, lidR: 0.15, browL: { angle: -18, lift: 0.05 }, browR: { angle: -18, lift: 0.05 }, mouth: { shape: "smirk", x: 0.02, tilt: -4 }, look: { x: -0.7, y: 0.5 }, tilt: 7, sweat: true }),
+  regret: (): Face => ({ ...base(), lidL: 0.4, lidR: 0.4, browL: { angle: -22, lift: 0.03 }, browR: { angle: -22, lift: 0.03 }, mouth: { shape: "line", x: 0.02, tilt: -6 }, look: { x: 0, y: 0.8 }, tilt: 5 }),
+  proud: (): Face => ({ ...base(), eyeL: "arc", eyeR: "arc", browL: { angle: -8, lift: 0.05 }, browR: { angle: -8, lift: 0.05 }, mouth: { shape: "smirk", x: 0.03, tilt: -5 }, tilt: -5 }),
 };
+export type FaceName = keyof typeof FACE;
+/** the reacting faces: the first five keep their old behaviour so the older videos render the same */
+export const MOODS: FaceName[] = ["smug", "doubt", "worried", "angry", "sheepish", "regret", "proud"];
+export const MOOD_EASE = 0.12;   // seconds (3 to 4 frames) for the brows, lids, look and tilt; the eye and mouth shapes change at once
+const mixBrow = (a: Face["browL"], b: Face["browL"], u: number) => ({ angle: lerp(a.angle, b.angle, u), lift: lerp(a.lift, b.lift, u) });
+/** b's shapes with the brows, lids, look and tilt a share u of the way from a to b */
+export const mixFace = (a: Face, b: Face, u: number): Face => ({ ...b, lidL: lerp(a.lidL, b.lidL, u), lidR: lerp(a.lidR, b.lidR, u), browL: mixBrow(a.browL, b.browL, u), browR: mixBrow(a.browR, b.browR, u), look: { x: lerp(a.look.x, b.look.x, u), y: lerp(a.look.y, b.look.y, u) }, tilt: lerp(a.tilt ?? 0, b.tilt ?? 0, u) });
+/** the same face for a person who faces the other way: a sly look stays on the person it is for, an averted one stays averted */
+export const mirrorFace = (f: Face): Face => ({ ...f, eyeL: f.eyeR, eyeR: f.eyeL, lidL: f.lidR, lidR: f.lidL, browL: f.browR, browR: f.browL, mouth: { ...f.mouth, x: -f.mouth.x, tilt: -(f.mouth.tilt ?? 0) }, look: { x: -f.look.x, y: f.look.y }, tilt: -(f.tilt ?? 0) });
 /** a blink = 2 frames at 15 fps (0.13 s): ring, dot and arc eyes become a line */
 export function withBlink(f: Face, on: boolean): Face { return on && f.eyeL !== "arc" ? { ...f, eyeL: "line", eyeR: "line" } : f; }
 

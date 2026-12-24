@@ -33,6 +33,7 @@ import { ROLE_SHEET_SIZE, RicksRoleSheet } from "./ricks3/RoleSheet.tsx";
 import { TURN_SHEET_SIZE, RicksTurnSheet } from "./ricks3/TurnSheet.tsx";
 import { WOMEN_SHEET_SIZE, RicksWomenSheet } from "./ricks3/WomenSheet.tsx";
 import { BROW_SHEET_SIZE, RicksBrowSheet } from "./ricks3/BrowSheet.tsx";
+import { MOOD_SHEET_SIZE, RicksMoodSheet } from "./ricks3/MoodSheet.tsx";
 import { Avatar, Banner, Watermark } from "./ChannelAssets.tsx";
 import { BlokTownAvatar, BlokTownBanner } from "./BlokTownArt.tsx";
 import { IntipIsoAvatar, IntipIsoBanner } from "./IntipIsoArt.tsx";
@@ -104,6 +105,7 @@ export const Root: React.FC = () => (
   <Composition id="ChoreoTest" component={ChoreoTest} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={Math.round(CHOREO_SECONDS * FPS)} />
   <Composition id="ChannelAvatar" component={Avatar} width={800} height={800} fps={FPS} durationInFrames={1} />
   <Composition id="RicksBrowSheet" component={RicksBrowSheet} width={BROW_SHEET_SIZE.width} height={BROW_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
+  <Composition id="RicksMoodSheet" component={RicksMoodSheet} width={MOOD_SHEET_SIZE.width} height={MOOD_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="ChannelBanner" component={Banner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
   <Composition id="ChannelWatermark" component={Watermark} width={300} height={300} fps={FPS} durationInFrames={1} />
   <Composition id="BlokTownAvatar" component={BlokTownAvatar} width={800} height={800} fps={FPS} durationInFrames={1} />

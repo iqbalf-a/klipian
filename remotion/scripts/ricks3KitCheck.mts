@@ -4,7 +4,7 @@ import { makeCast } from "../src/ricks3/act.ts";
 import { captionGroups, captionAt } from "../src/ricks3/captionLogic.ts";
 import { camAt, cardStretch, dolly, frame, orbit, tiltTo, V } from "../src/ricks3/core.ts";
 import { KID } from "../src/ricks3/bengkelScene.ts";
-import { ARM, armTo, blendArm, idle, legFront } from "../src/ricks3/rig.ts";
+import { ARM, armTo, blendArm, FACE, idle, legFront, MOODS } from "../src/ricks3/rig.ts";
 import { fbm, kindOf } from "../src/ricks3/proctex.ts";
 import { blobGeometry, extrudeGeometry } from "../src/ricks3/shapegeo.ts";
 const m = { name: "a", person: KID, at: [3, 1] as [number, number] };
@@ -63,3 +63,11 @@ for (const v of [0.1, 0.5, 0.9]) assert.ok(Math.abs(fbm(0, v, 4, 6, 3) - fbm(1, 
   const g = blobGeometry([0.1, 0.08, 0.1], 0.2, 3); g.computeBoundingBox(); const s = g.boundingBox!.getSize(new (g.boundingBox!.min.constructor as any)());
   assert.ok(s.x > 0.07 && s.x < 0.13 && s.y > 0.05 && s.y < 0.11, `B105: blob size ${s.x} ${s.y}`);
   assert.deepEqual(Array.from(blobGeometry([1, 1, 1], 0.2, 3).attributes.position.array.slice(0, 30)), Array.from(blobGeometry([1, 1, 1], 0.2, 3).attributes.position.array.slice(0, 30))); }
+// the reacting faces: the look and tilt reach the actor, they mirror with the side the person faces, the brows hold in a talk, they ease in and out; the older faces still change in one frame
+{ const near = (x: any) => JSON.parse(JSON.stringify(x), (_, v) => (typeof v === "number" ? +v.toFixed(6) : v)), act = (face: any, to: number, extra: any[] = []) => makeCast([{ name: "a", person: KID, at: [0, 0] }], { a: [{ t: 0, attend: [3 * to, 0.62, 2] }, { t: 2, face, dur: 1 }, ...extra] }), f = (c: ReturnType<typeof act>, t: number) => c.actors(t)[0].face;
+  for (const n of MOODS) { const m = FACE[n](), c = act(n, 1), plain = f(act("neutral", 1), 2.5), r = f(c, 2.5), l = f(act(n, -1), 2.5);
+    assert.ok(Math.abs(r.look.x - plain.look.x - m.look.x) < 1e-9 && Math.abs(r.look.y - plain.look.y - m.look.y) < 1e-9 && Math.abs(r.tilt! - plain.tilt! - (m.tilt ?? 0)) < 1e-9, `${n}: look or tilt lost`);
+    assert.deepEqual(near([l.browL, l.browR, l.lidL, l.lidR, l.eyeL]), near([r.browR, r.browL, r.lidR, r.lidL, r.eyeR]), `${n}: not mirrored to the left`);
+    const tk = f(act(n, 1, [{ t: 2.2, talk: [[2.3, 2.8, "ban"]] }]), 2.6); assert.deepEqual([tk.browL, tk.browR], [m.browL, m.browR], `${n}: a talk takes its brows`); assert.equal(tk.mouth.shape, "talk");
+    for (const e of [2, 3]) for (let t = e - 0.1; t < e + 0.2; t += 1 / 30) { const d = Math.abs(f(c, t + 1 / 30).browR.angle - f(c, t).browR.angle); assert.ok(d <= Math.abs(m.browR.angle) * 0.3 + 1e-6, `${n}: the brow jumps ${d.toFixed(1)} degrees in a frame at ${t.toFixed(2)}`); } }
+  const s = act("surprise", 1); assert.equal(f(s, 1.999).browL.angle, 0); assert.equal(f(s, 2).browL.angle, -10); }

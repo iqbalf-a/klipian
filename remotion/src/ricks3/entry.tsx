@@ -8,6 +8,7 @@ import { RicksSet, SET_SECONDS, type ShotId } from "./SetSheet.tsx";
 import { RicksSculptDemo, SCULPT_DEMO_SECONDS } from "./SculptDemo.tsx";
 import { RicksHyperDemo, HYPER_DEMO_SECONDS } from "./HyperDemo.tsx";
 import { RicksRoadsideStudy, ROADSIDE_STUDY_SECONDS } from "./RoadsideStudy.tsx";
+import { RicksMoodDemo, MOOD_DEMO_SECONDS } from "./MoodDemo.tsx";
 import { RicksHouseStudy, HOUSE_STUDY_SECONDS } from "./HouseStudy.tsx";
 
 const Clip: React.FC<{ shot?: ShotId }> = ({ shot = "d" }) => { const f = useCurrentFrame(); return <RicksSet shot={shot} t={f / 30} />; };
@@ -20,6 +21,7 @@ const Root: React.FC = () => (
     <Composition id="RicksHyperDemo" component={RicksHyperDemo} width={1080} height={1920} fps={30} durationInFrames={Math.round(HYPER_DEMO_SECONDS * 30)} />
     <Composition id="RicksRoadsideStudy" component={RicksRoadsideStudy} width={1080} height={1920} fps={30} durationInFrames={Math.round(ROADSIDE_STUDY_SECONDS * 30)} />
     <Composition id="RicksHouseStudy" component={RicksHouseStudy} width={1080} height={1920} fps={30} durationInFrames={HOUSE_STUDY_SECONDS * 30} />
+    <Composition id="RicksMoodDemo" component={RicksMoodDemo} width={1080} height={1920} fps={30} durationInFrames={Math.round(MOOD_DEMO_SECONDS * 30)} defaultProps={{ moods: true }} />
     <Composition id="RicksCamDemo" component={RicksCamDemo} width={1080} height={1920} fps={30} durationInFrames={Math.round(DEMO_SECONDS * 30)} />
   </>
 );

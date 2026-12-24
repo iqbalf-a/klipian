@@ -14,6 +14,8 @@
      { t, operate: { grip, gripL?, lean, height, bob?, stance? }, dur }   a repeating job with both hands on a moving point: grip(t) = world point (gripL(t): the left hand's own point, e.g. both hands over the ears, B116), lean(t) = degrees, height(t) = hip height in W, bob(t) = the signal the head follows a beat later; fades in and out over 0.4 s
      { t, talk: [[a, b], ...], accents?, beats?, lift?, seed? }     the mouth on the word times (a mouth shape every ~0.15 s), a nod + brow lift + lean on each accent, a free-hand beat at `beats` (default: the accents), the prop hand lifts at `lift`
      { t, face: "laugh"|"surprise"|"focus"|"talk"|"neutral", dur }   a face state held for dur s (and 0.45 s of grin after a laugh)
+     { t, face: "smug"|"doubt"|"worried"|"angry"|"sheepish"|"regret"|"proud", dur }   a reacting face: eases in and out over 0.12 s, turns with the person, keeps its brows while they talk.
+                                                    Of two face beats that overlap the FIRST in the list wins; a hop laughs over it unless laugh: false
      { t, hop: n, dur, laugh? }                     n hops in dur s (a squash before and after each, arms up with an overshoot, a laugh face)
      { t, lean: deg }                               an extra base lean from t on (eased 0.3 s)
      { t, fly: metres, dur, back? }                 B115 hyperbole: a crouch (0.3 s before t), then shot up `metres` in `dur` s, faster and faster, arms up, hair flying, a
@@ -27,7 +29,7 @@ import { cardStretch, type Cam } from "./core.ts";
 import { roleProblems } from "./roles.ts";
 import { faceProblems } from "./faces.ts";
 import type { Leg } from "./draw.ts";
-import { FACE, armTo, blendArm, breath, bump, clamp, idle, kf1, legFront, lerp, mouthAt, reachWorld, rnd, walkPose, withBlink, STEP } from "./rig.ts";
+import { FACE, MOODS, MOOD_EASE, armTo, blendArm, breath, bump, clamp, idle, kf1, legFront, lerp, mirrorFace, mixFace, mouthAt, reachWorld, type FaceName, rnd, walkPose, withBlink, STEP } from "./rig.ts";
 
 export type Pt = [number, number, number];
 export type Target = Pt | string | ((t: number) => Pt);
@@ -41,14 +43,14 @@ export type Beat =
   | { t: number; point: Target; dur: number; hand?: Hand; lean?: number; dip?: number }
   | { t: number; dur: number; operate: { grip: (t: number) => Pt; gripL?: (t: number) => Pt; lean: (t: number) => number; height: (t: number) => number; bob?: (t: number) => number; stance?: number } }
   | { t: number; talk: ([number, number] | [number, number, string])[]; accents?: number[]; beats?: number[]; lift?: number[]; seed?: number }
-  | { t: number; face: "laugh" | "surprise" | "focus" | "talk" | "neutral"; dur: number }
+  | { t: number; face: FaceName; dur: number }
   | { t: number; hop: number; dur: number; laugh?: boolean }
   | { t: number; lean: number }
   | { t: number; fly: number; dur: number; back?: boolean }
   | { t: number; body: BodyKind; dur: number; seat?: number; lean?: number };
 export type BodyKind = "crouch" | "sit" | "stoop" | "fall";
 export type Member = { name: string; person: Person; at: [number, number]; W?: number; seed?: number; tempo?: number; prop?: { hand: Hand; kind: NonNullable<Pose["prop"]> } };
-export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number; near?: Pt; crossed?: Hand[] };
+export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number; near?: Pt; crossed?: Hand[]; /** the reacting face it wears (for ricks3Review) */ mood?: FaceName };
 /** B160: how far (in W) past the body's middle a hand's own grip (an operate with gripL: each hand its own point) may pull it before its arm crosses the chest; one shared grip (both hands on a hoe) may */
 export const CROSS = 0.15;
 
@@ -173,7 +175,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const tk = bs.find((b): b is Extract<Beat, { talk: unknown[] }> => "talk" in b && t >= b.talk[0][0] - 0.05 && t <= b.talk[b.talk.length - 1][1] + 0.1);
     const acc = tk ? (tk.accents ?? []).reduce((mx, a) => Math.max(mx, bump(t, a, 0.07, 0.25)), 0) : 0;
     const beatH = tk ? (tk.beats ?? tk.accents ?? []).reduce((mx, c) => Math.max(mx, bump(t, c - 0.06, 0.12, 0.5)), 0) : 0, liftH = tk ? (tk.lift ?? []).reduce((mx, c) => Math.max(mx, bump(t, c, 0.12, 0.5)), 0) : 0;
-    const fb = bs.find((b): b is Extract<Beat, { face: string }> => "face" in b && t >= b.t && t < b.t + b.dur + (b.face === "laugh" ? 0.45 : 0));
+    const fb = bs.find((b): b is Extract<Beat, { face: FaceName }> => "face" in b && t >= b.t && t < b.t + b.dur + (b.face === "laugh" ? 0.45 : 0));
     const hop = bs.find((b): b is Extract<Beat, { hop: number }> => "hop" in b && t >= b.t - 0.3 && t < b.t + b.dur + 0.5);
     let hy = 0, hd = 0, hair = 0, hArms = 0;
     if (hop) { const p = hop.dur / hop.hop, k = (t - hop.t) / p;
@@ -223,6 +225,15 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     return { m, W, tp, id, P, w, walking, head, headTurn: lerp(headTurn, side * 0.5, bodyW), bodyTurn: lerp(bodyTurn, side * 0.8, bodyW), pt, ptBeat, tk, acc, beatH, liftH, fb, hy, hd, hair, hArms, hop, fl, op, opW, lean, hh, toward, quiet, bd, bodyW, ground, side };
   }
 
+  /** the expression of one moment, before the head's own look and turn */
+  function expression(S: ReturnType<typeof state>): Face {
+    const mood = !!S.fb && MOODS.includes(S.fb.face), f = S.fb ? FACE[S.fb.face]() : S.opW > 0.5 ? FACE.focus() : S.tk ? FACE.talk() : FACE.neutral();
+    if (!mood) { if (S.tk) f.browL = f.browR = { angle: -4, lift: 0.03 + 0.08 * S.acc }; return f; }
+    for (const b of [f.browL, f.browR]) b.lift += 0.08 * S.acc;
+    const left = clamp(-S.headTurn / 0.2); if (!left) return f;   // through the middle of a turn the two sides blend, no flip
+    const g = mirrorFace(f); return left < 0.5 ? mixFace(g, f, 1 - left) : mixFace(f, g, left);
+  }
+
   function actor(m: Member, t: number, cam?: Cam): Actor {
     const S = state(m, t, cam), { W, id, P, w, walking } = S, bs = prepared[m.name];
     // B102: a world target seen through the camera lands on the person's card (a vertical plane at P facing the camera): x along the card (as a world x) and the height,
@@ -257,11 +268,13 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
       return a;
     };
     // the face
-    const f0 = (S.fb ? FACE[S.fb.face]() : S.opW > 0.5 ? FACE.focus() : S.tk ? FACE.talk() : FACE.neutral()); const f = f0;
+    let f = expression(S);
+    const edge = Math.max(...bs.flatMap((b) => ("face" in b && MOODS.includes(b.face) ? [b.t, b.t + b.dur] : [])).filter((e) => e <= t && t < e + MOOD_EASE));
+    if (edge > 0) f = mixFace(expression(state(m, edge - 1e-3, cam)), f, (t - edge) / MOOD_EASE);
+    const mood = f.look, moodTilt = f.tilt ?? 0;
     if (S.tk) f.mouth = mouthAt(t, S.tk.talk, S.tk.seed ?? 5); else if (S.fb?.face === "laugh") f.mouth = { shape: Math.floor((t - S.fb.t) / 0.11) % 2 ? "talk" : "grin", x: 0 };
-    if (S.tk) f.browL = f.browR = { angle: -4, lift: 0.03 + 0.08 * S.acc };
-    f.look = { x: S.head.lx + id.look.x * 0.3 * (S.walking ? 0 : 1), y: S.head.ly + id.look.y }; f.turn = clamp(S.headTurn + (S.walking || S.tk ? 0 : id.headTurn * 0.3), -1, 1); f.hatTilt = hatTilt;
-    const bobS = S.op?.bob; f.tilt = tilt + (S.toward || Math.sign(S.head.turn) || 1) * (5 * S.acc + 4 * Math.abs(S.pt)) + S.hair * -9 + (bobS ? -4 * (bobS(t - 0.1) - bobS(t)) * S.opW : 0);
+    f.look = { x: S.head.lx + id.look.x * 0.3 * (S.walking ? 0 : 1) + mood.x, y: S.head.ly + id.look.y + mood.y }; f.turn = clamp(S.headTurn + (S.walking || S.tk ? 0 : id.headTurn * 0.3), -1, 1); f.hatTilt = hatTilt;
+    const bobS = S.op?.bob; f.tilt = tilt + (S.toward || Math.sign(S.head.turn) || 1) * (5 * S.acc + 4 * Math.abs(S.pt)) + S.hair * -9 + (bobS ? -4 * (bobS(t - 0.1) - bobS(t)) * S.opW : 0) + moodTilt;
     const laughing = !!S.fb && S.fb.face === "laugh" || S.hair > 0 || S.hArms > 0.2;
     if (S.hop && (S.hop.laugh ?? true) && (t >= S.hop.t && t < S.hop.t + S.hop.dur + 0.45)) { f.eyeL = f.eyeR = "arc"; f.mouth = { shape: Math.floor((t - S.hop.t) / 0.11) % 2 ? "talk" : "grin", x: 0 }; }
     if (S.fl && t >= S.fl.t && (!S.fl.back || t < S.fl.t + S.fl.dur)) Object.assign(f, FACE.surprise(), { look: f.look, turn: f.turn, tilt: f.tilt, hatTilt: f.hatTilt });
@@ -270,7 +283,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     // a slow breath (ian 2026-12-04, replaces B80 c's "no breathing"): full when standing, half while talking or pointing, none while walking or hopping
     const br = breath(t, m.seed ?? 1) * (walking || S.hy > 0 ? 0 : S.quiet ? 1 : 0.5);
     const pose: Pose = { bend: S.bodyW, breath: br, legs: S.opW > 0.5 ? "wide" : walking ? "step" : "stand", lean: S.lean, turn: S.bodyTurn, lArm: arm("l") as Pose["lArm"], rArm: arm("r") as Pose["rArm"], leg: legs, prop: m.prop?.hand === "r" ? m.prop.kind : undefined, propL: m.prop?.hand === "l" ? m.prop.kind : undefined };
-    return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose, near: S.op && S.opW > 0.3 ? S.op.grip(t) : undefined, ...(crossed.length ? { crossed } : {}) };
+    return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose, near: S.op && S.opW > 0.3 ? S.op.grip(t) : undefined, ...(crossed.length ? { crossed } : {}), ...(S.fb && MOODS.includes(S.fb.face) ? { mood: S.fb.face } : {}) };
   }
   return { members, place: (name: string, t: number) => { const p = place(name, t); return [p.x, p.z] as [number, number]; }, actors: (t: number, cam?: Cam) => members.map((m) => actor(m, t, cam)) };
 }
