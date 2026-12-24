@@ -1,0 +1,178 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Aku Cuma Bisa Nangkap Jeruk",
+  "titles": [
+    "Di Kota Ini, Aku Cuma Bisa Nangkap Jeruk",
+    "Jeruk Sebesar Rumah Jatuh ke Jembatan",
+    "Kenapa Kurir Terbang Bawa Sedotan Segede Tiang?"
+  ],
+  "duration": 33,
+  "thumb": "Jeruk *raksasa*",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 5,
+      "narration": "Di kota ini, kurir bisa terbang. Aku? Cuma bisa nangkap jeruk.",
+      "text": "Cuma jeruk",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Cuma jeruk"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pasar",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Pagi tadi, semua orang di pasar mendadak ngelihat ke atas.",
+      "text": "Awas",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Awas"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tangkap",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Kutangkap jeruk Pak Udin. Pak Udin malah teriak, “Bukan yang itu!”",
+      "text": "Salah jeruk",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Salah jeruk"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lari",
+      "kind": "normal",
+      "dur": 3.4,
+      "narration": "Dia nunjuk jembatan. Aku langsung lari, lompatin peti.",
+      "text": "Jembatan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jembatan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "seberang",
+      "kind": "normal",
+      "dur": 3.4,
+      "narration": "Ternyata paket si kurir jatuh tepat di atasku.",
+      "text": "Paket jatuh",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Paket jatuh"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "langit",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Satu jeruk. Segede rumah! Untung kekuatanku nggak ada batas ukurannya.",
+      "text": "Sebesar rumah",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sebesar rumah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "berat",
+      "kind": "normal",
+      "dur": 3,
+      "narration": "Ketangkap! Jeruknya di tanganku. Tapi gimana cara nuruninnya?",
+      "text": "Ketangkap",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ketangkap"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sedotan",
+      "kind": "normal",
+      "dur": 5.4,
+      "narration": "Si kurir balik bawa sedotan sepanjang tiang listrik. “Tahan, ya. Aku habisin dulu.”",
+      "text": "Sedotan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sedotan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.8,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Kukira cuma jeruk dagangan Pak Udin yang jatuh. Terus aku lihat ke atas.",
+    "hashtags": [
+      "#animasi",
+      "#ceritalucu",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "langit — jeruk raksasa di jembatan",
+    "sedotan — kurir terbang membawa sedotan merah putih"
+  ],
+  "music": {
+    "track": "none"
+  }
+}

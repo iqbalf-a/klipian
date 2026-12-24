@@ -13,15 +13,26 @@ import {
   fov,
 } from "./blocky/marketCamera.ts";
 
+import { marketView, populate, type Angle } from "./blocky/marketActivity.ts";
+
 type Props = {
+  level?: number;
+  chain?: boolean;
   baseline: boolean;
   side: boolean;
   view?: (t: number) => ReturnType<typeof marketCamera>;
 };
-function Stage({ baseline, side, view, t }: Props & { t: number }) {
+function Stage({
+  baseline,
+  side,
+  view,
+  t,
+  level = 0,
+  chain = false,
+}: Props & { t: number }) {
   const { camera } = useThree();
   const study = view !== undefined;
-  const { scene, kid, vendor, sign } = useMemo(() => {
+  const { scene, kid, vendor, sign, animate } = useMemo(() => {
     const set = market(study, study);
     const { scene, kid, vendor } = set;
     vendor.root.position.set(study ? 0.05 : 1, 0, -0.85);
@@ -37,8 +48,8 @@ function Stage({ baseline, side, view, t }: Props & { t: number }) {
     );
     for (const y of [0.08, 0.3])
       box(scene, [crate.width, 0.11, 0.8], [obstacle, y, 1.15], M("#f39940"));
-    return set;
-  }, [study]);
+    return { ...set, animate: level ? populate(scene, level, chain) : null };
+  }, [study, level, chain]);
   useLayoutEffect(() => {
     if (view) {
       const { eye, target } = view(t);
@@ -51,6 +62,7 @@ function Stage({ baseline, side, view, t }: Props & { t: number }) {
       vendor.setPose(a.vendorPose);
       vendor.setExpression(a.vendorFace);
       sign.rotation.z = a.sign;
+      animate?.(t);
       return;
     }
     camera.position.set(side ? 0 : 8.7, side ? 2.1 : 4.2, side ? 18 : 14.4);
@@ -67,7 +79,7 @@ function Stage({ baseline, side, view, t }: Props & { t: number }) {
             ? "grimace"
             : "smile",
     );
-  }, [t, camera, kid, side, baseline, view, vendor, sign]);
+  }, [t, camera, kid, side, baseline, view, vendor, sign, animate]);
   return (
     <>
       <color attach="background" args={[TONE.sky]} />
@@ -113,5 +125,27 @@ export const BlockyRhythm: React.FC<{ shake: boolean }> = ({ shake }) => (
     baseline={false}
     side={false}
     view={(t) => rhythmCamera(t, shake)}
+  />
+);
+
+export const BlockyMarket: React.FC<{ level: number; angle: Angle }> = ({
+  level,
+  angle,
+}) => (
+  <BlockyMomentum
+    baseline={false}
+    side={false}
+    level={level}
+    view={(t) => marketView(t, angle)}
+  />
+);
+
+export const BlockyReaction: React.FC<{ angle: Angle }> = ({ angle }) => (
+  <BlockyMomentum
+    baseline={false}
+    side={false}
+    level={3}
+    chain
+    view={(t) => marketView(t, angle)}
   />
 );

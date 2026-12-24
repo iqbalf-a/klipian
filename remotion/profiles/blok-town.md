@@ -8,9 +8,7 @@ Where findings go (ian 2026-12-12):
 
 ## Look
 
-The channel's look is **blocky** (DESIGN-blocky.md §14). The kit is `src/blocky/`, and the worked examples are `BlockyTown` and `BlockyGorengan`.
-
-`-create blocky` is wired (B146, 2026-12-12). How the video is built is DESIGN-blocky.md §14 g: voice first, the hook lines and one-word captions, sounds from the catalogue.
+For new episodes using **Blok Town** and **Blocky** together, the channel selects **Soft 3D** by default. Follow [DESIGN-blocky.md §14](../DESIGN-blocky.md#14-the-blocky-look) for implementation and review. Keep the finish of existing episodes when revising or re-rendering them unless a change is explicitly requested. This choice does not select a look for the command.
 
 Every `-create` for this channel names the look: `-create blocky 30 "<topic>"`. A `-create` with no look is 2d (B138 a).
 

@@ -175,8 +175,8 @@ LOOK_RULES = {
     "2d": "**Look 2d (B28):** a flat 2D drawing (front or side view, no iso projection, no `iso.ts` helpers for the hero), palette tokens, two tones per part (base and shade), no outlines except the allow-listed marks, the same light direction. The B27 set rules still apply in 2D (own set, bleed, fill at most 35 %, one scale, no overlap, a camera move per beat). **B75: not one still set with one hero:** at least 3 places (another room, a cross section, another side, a zoom into a lens; a push over the same drawing is not a place), listed in `set.json` as `\"places\": [...]`; every beat draws at least 4 moving things, at least 2 of them not the hero (the cause, something alive in the background, the parts that appear on their word); no beat is only the hero and a caption. The style check FAILs iso helpers used for the hero.",
     "ricks": "**Look ricks (B46, only when the person asks for it; the ricks3 kit is the ricks look):** a bright, lit three.js set built in code with flat 2D people "
              "(the kit `remotion/src/ricks3/`). The whole look is `remotion/DESIGN-ricks.md`: section 13 and \"The ricks rules of the brief\" (its first paragraph is this look's rule in full).",
-    "blocky": "**Look blocky (B146, only when the person asks for it):** a bright three.js world in 3D built in code, blocky R15 people in a cartoon toon finish with an ink "
-              "outline, a low-poly set in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN-blocky.md` section 14, and its part g is how a "
+    "blocky": "**Look blocky (B146, only when the person asks for it):** a bright three.js world in 3D built in code, blocky R15 people with an ink "
+              "outline, an unoutlined low-poly set using the finish selected by the profile for new episodes, in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN-blocky.md` section 14, and its part g is how a "
               "`-create` video is built in it (the folder, the text, the sound, the render) and part h (B147) is its own pace, text and sound: a fast voice (about 2.9 words a "
               "second), a visible action or reaction about every second, with linked beats in one take, the hook and tags on toy bricks, the subtitles plain text (`BlockCaptions`), its own synthesised effects and music (`own` in `sfx.ts`), never the other "
               "channels' hook boxes, one-word captions, pills or catalogue sounds: read it in full before you write the story and build to it.",
@@ -206,10 +206,15 @@ def _selected_profile(p: dict) -> str | None:
 
 
 def _reading(p: dict, look: str | None, opts: dict) -> str:
-    files = guide_files(look, _selected_profile(p))
+    profile = _selected_profile(p)
+    files = guide_files(look, profile)
     prefix = "" if opts.get("maker") == "zip" else "remotion/"
     names = " and ".join(f"`{prefix}{f}`" for f in files)
-    return f"Before the story, voice timing, build or revision, read {names} in full. Use only the selected look and profile."
+    text = f"Before the story, voice timing, build or revision, read {names} in full. Use only the selected look and profile."
+    if look == "blocky" and profile == "blok-town":
+        text += (f" For new episodes use Soft 3D by default with createSoft3D from `{prefix}src/blocky/soft3d.ts`."
+                 " Preserve each existing episode’s finish unless a change is requested.")
+    return text
 
 
 def read_text(look: str | None) -> str:

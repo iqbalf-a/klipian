@@ -188,6 +188,16 @@ class SkillSync(unittest.TestCase):
                 if other != look:
                     self.assertNotIn(f"=== FILE: pack/DESIGN-{other}.md ===", knowledge)
 
+    def test_soft_3d_only_for_blok_town_blocky(self):
+        project = {"topic": "tes", "duration": 30, "profile": "blok-town", "look": "blocky",
+                   "options": {"kind": "khusus"}, "agent": True}
+        brief = motion_brief.build_brief(project)
+        self.assertIn("createSoft3D", brief)
+        self.assertIn("src/blocky/soft3d.ts", brief)
+        self.assertNotIn("cartoon toon finish", brief)
+        for override in ({"profile": "sebatang-cerita"}, {"look": "2d"}, {"portable_skill": True}):
+            self.assertNotIn("createSoft3D", motion_brief.build_brief({**project, **override}))
+
     def test_look_and_profile_are_independent(self):
         for look in motion_skill.LOOKS:
             for file in motion_pack.profile_files():

@@ -1,6 +1,8 @@
 # Handover Blok Town · 24 Desember 2026
 
-**Lanjutkan tahap 5, aktivitas lingkungan pasar.** Tahap 1–4 sudah masuk ke `main` pada commit `c8a5750461e90142f198372954636ac9722105ee`. Tahap 5–8 belum dikerjakan. Pengguna meminta pengerjaan bertahap. Sejauh ini setiap tahap disertai sampel render untuk ditinjau.
+**Episode baru.** Untuk pasangan profil Blok Town dan style Blocky, ikuti pilihan [profil](profiles/blok-town.md#look) dan petunjuk [Soft 3D](DESIGN-blocky.md#soft-3d). Acuan visual yang disetujui adalah `Jeruk3DSoft`. Pertahankan komposisi serta tampilan episode lama.
+
+**Pembaruan setelah tahap 8.** Studi tahap 1–8 selesai di checkout ini. Buka [rencana](PLAN-BLOK-TOWN.md) untuk hasil tahap 5–8, komposisi `BlockyJourney` dan cara render ulang. Sampel gabungan tersedia lokal di `out/journey/`. Episode produksi dan aturan editorial tidak diubah. Catatan tahap 1–4 dan arahan awal tahap 5 di bawah disimpan sebagai rujukan.
 
 ## Lingkup dan rujukan
 
