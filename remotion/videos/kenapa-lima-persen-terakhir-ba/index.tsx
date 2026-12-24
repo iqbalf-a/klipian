@@ -58,7 +58,7 @@ function handset(t:number,p:number){
  {box(-181,-372,23,706,10,w,.07)}
  {txt(0,-201,96,Math.floor(p)+'%')}
  {cell(t,p)}
- <g opacity={t<46?1-e(t,14.5,15.18):1}>{txt(0,310,38,p>=100?'Penuh':'Mengisi daya')}
+ <g opacity={t<46?1-e(t,14.5,15.08):1}>{txt(0,310,38,p>=100?'Penuh':'Mengisi daya')}
  {times(3,i=>dot(i*36-36,354,7+3*sin(t*6-i),w,.68))}</g>
  {box(-73,435,146,9,5,w)}
  {times(2,i=>times(6,j=>dot((i?1:-1)*(100+j*18),486,6,steel)))}
@@ -72,10 +72,10 @@ function handset(t:number,p:number){
 function display(t:number){
  const hook=1-e(t,2.1,2.94),detail=e(t,4.75,5.68)-e(t,12.84,13.68);
  const cable=e(t,13.68,15.76)-e(t,45.9,46.47),end=e(t,46.55,47.2);
- const zoom=.91+hook*1.16+detail*.82+cable*1.83+.048*sin(t*2.56)+end*.14;
+ const zoom=.82+hook*1.25+detail*.91+cable*1.92+.045*sin(t*2.56)+end*.05;
  const p=t<5.47?95:t<9.75?50+5*e(t,6.29,8.24):t<13.18?95+4*e(t,10,12.8):t<46?99:99+e(t,46.78,48.58);
- return <>{backdrop(t,blue)}
- <g transform={focus(0,495*cable-91*detail,zoom,540,997+16*sin(t*3))}>
+ return <>{backdrop(t,sea)}
+ <g transform={focus(0,495*cable-91*detail,zoom,540,997+16*sin(t*3)+50*(1-hook)*(1-cable)*(1-detail))}>
  {handset(t,p)}</g></>
 }
 // Section through the connector. The two tracks join the same control IC.
@@ -134,7 +134,7 @@ function board(t:number){
 function comparison(t:number){
  const now=elapsed(t);
  return <>{backdrop(t,sea)}
- <g transform={focus(540,980,1+.04*sin(t*2.7),540,992)}>
+ <g transform={focus(540,980,.94+.035*sin(t*2.7),540,1035)}>
  {box(90,510,900,912,55,ISO.dark[1])}{box(90,500,900,905,55,ink)}
  {times(4,i=>dot(128+824*(i%2),540+821*Math.floor(i/2),11,steel))}
  {txt(540,616,50,'Waktu pengisian',w)}
@@ -167,21 +167,25 @@ function frame(t:number){
  {times(14,i=>box(-360+i%3*143,i*161,1560,17,8,i%2?sky:gold,.52))}
  </g></>
 }
+// B170: use the scene itself for the title area. Let close-ups fill the frame.
+const titleWindows:Record<string,[number,number]>={
+ duga:[2.98,4.73],uji:[36.69,41.73],hasil:[41.8,46.28],tips:[46.77,49.95]
+};
 function Scene({beat,t}:SceneProps){
  const i=story.beats.findIndex(b=>b.id===beat.id),now=plan.starts[i]+t;
  const loop=beat.kind==='outro',intro=loop||i===0;
  const time=loop?0:now;
+ const title=titleWindows[beat.id];
  const wipe=loop?e(t,0,.53):1;
  return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
  {loop&&frame(now)}
  <g transform={'translate(0 '+(1-wipe)*1920+')'}>
  {frame(time>=41.23&&time<41.8?41.23:time)}
- {intro?<g>
- {box(166,117,748,138,35,ink)}{txt(540,221,98,'5% terakhir')}
+ {intro?<g opacity={1-e(time,1.92,2.1)}>
+ {txt(540,221,98,'5% terakhir')}
  {box(222,269,636,140,35,gold)}{txt(540,373,103,'kok lama?',ink)}
- </g>:<g transform={'translate(0 '+(-18*(1-e(t,0,.2)))+')'}>
- {box(0,0,1080,396,0,ink)}
- <TopText onDark kicker={beat.kicker} headline={beat.headline??beat.text} t={t}/>
+ </g>:title&&now>=title[0]&&now<title[1]&&<g opacity={1-e(now,title[1]-.18,title[1])}>
+ <TopText onDark kicker={beat.kicker} headline={beat.headline??beat.text} t={now-title[0]}/>
  </g>}
  </g>
  {!intro&&<CaptionLayer beat={beat} t={t}/>}
