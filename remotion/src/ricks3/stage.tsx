@@ -12,6 +12,7 @@ import React from "react";
 import { PBRMat } from "./pbr.tsx";
 import { rnd } from "./core.ts";
 import { RumahKampung, RumahMinimalis } from "./rumah.tsx";
+import { RumahKeping } from "./keping.tsx";
 
 type P3 = [number, number, number];
 export const PHGround: React.FC<{ ph: string; size?: number; tile?: number; color?: string; y?: number; p?: [number, number] }> = ({ ph, size = 140, tile = 4, color = "#ffffff", y = -0.06, p = [0, 0] }) => (
@@ -27,8 +28,9 @@ export const Ceiling: React.FC<{ p: P3; size: [number, number]; ph?: string; col
 export const houseKind = (p: P3, kind?: "kampung" | "minimalis", roofStyle?: "limas" | "pelana") =>
   kind ?? (roofStyle === "limas" ? "kampung" : roofStyle === "pelana" ? "minimalis" : rnd(Math.round(p[0] * 3.1 + p[2] * 7.7)) < 0.5 ? "kampung" : "minimalis");
 export const House: React.FC<{ p: P3; size: [number, number, number]; wall?: string; roof?: string; rot?: number; windows?: number; door?: boolean; pitch?: number; tile?: number;
-  roofStyle?: "limas" | "pelana"; storeys?: 1 | 2; porch?: boolean; trim?: string; seed?: number; kind?: "kampung" | "minimalis"; yard?: boolean; fence?: boolean }> =
-  ({ p, size, wall = "#f6d7a7", roof = "#e0613a", rot = 0, windows = 2, door = true, roofStyle, storeys, trim = "#f7f3ea", seed, kind, yard, fence }) => {
+  roofStyle?: "limas" | "pelana"; storeys?: 1 | 2; porch?: boolean; trim?: string; seed?: number; kind?: "kampung" | "minimalis"; yard?: boolean; fence?: boolean; /** built from pieces (keping.tsx) */ craft?: boolean }> =
+  ({ p, size, wall = "#f6d7a7", roof = "#e0613a", rot = 0, windows = 2, door = true, roofStyle, storeys, trim = "#f7f3ea", seed, kind, yard, fence, craft }) => {
   const k = houseKind(p, kind, roofStyle), sd = seed ?? Math.round(Math.abs(p[0] * 5 + p[2] * 3)) + 1, fit = { p, rot, size, windows, door, storeys, wall, roof, seed: sd, yard };
+  if (craft) return <RumahKeping {...fit} trim={trim} kind={k} />;
   return k === "kampung" ? <RumahKampung {...fit} trim={trim} /> : <RumahMinimalis {...fit} fence={fence} />;
 };

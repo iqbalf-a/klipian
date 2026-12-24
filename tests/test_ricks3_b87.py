@@ -64,6 +64,11 @@ class B99(unittest.TestCase):
                 'export const W = () => <group><PHGround ph="grass" /><RBox ph="wood" size={[4, 0.1, 4]} /><Cyl r={0.1} h={0.2} /></group>;\n')
         self.assertEqual(look_lines(video("new-video", **{"world.tsx": made})), [])
 
+    def test_painted_ground_and_places_count(self):   # B187, B188: a Lawn or a PaintedGround is the ground, the parts of places.tsx are modelled shapes
+        mine = 'export const W = () => <group><PaintedGround tones={T} size={[200, 200]} /><Excavator p={[0, 0, -6]} /><Cyl r={0.1} h={0.2} /></group>;\n'
+        self.assertEqual(look_lines(video("new-video", **{"world.tsx": mine})), [])
+        self.assertIn("no off-stage", "\n".join(look_lines(video("new-video", **{"world.tsx": mine.replace("PaintedGround", "Floor")}))))
+
     def test_loaded_file_fails(self):
         out = "\n".join(look_lines(video("new-video", **{"world.tsx": WORLD_OK + 'const t = useTexture("wood.jpg");\n'})))
         self.assertIn("no downloaded assets", out)

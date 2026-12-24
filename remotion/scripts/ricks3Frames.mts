@@ -4,7 +4,7 @@
 // B140: the start, middle and end of every aerial and wide frame, by rays through a 27 x 48 grid of the frame against the houses of the video's .tsx (`<House p={[..]}
 //   size={[..]} />` written with numbers) and the ground: (a) houses nearer than the shot's target cover at most 10 % of the frame; (b) at most 15 % of the frame is bare
 //   ground (ground more than 1.5 m from any house, solid, person, mover (a vehicle: 2 m round its point) or FILLED area: cast.ts `export const FILLED = [{ x: [x0, x1], z: [z0, z1] }]`, beds, stalls, gardens); (c) every aerial shows at least 2 MOVERS (cast.ts `export const MOVERS = [{ id, at: (t) => [x, z] }]`:
-//   a motorbike, a cart, a bicycle passing) moving in frame; (d) every House sets `tile` and has a window every 3 m of front (windows >= w / 3).
+//   a motorbike, a cart, a bicycle passing) moving in frame; (d) every House sets `tile` (a `craft` one has real tiles, B187) and has a window every 3 m of front (windows >= w / 3).
 // B142: every 0.1 s the camera is outside every MOVER's box (2.6 m half length along its heading, 1.1 m half width, 3.2 m high) and, while the mover is
 //   in front of it, 0.5 m clear of it: a passing vehicle never drives through or brushes the lens (the bakso shot at 1:01 went white and blue as the factory
 //   truck passed 25 cm in front of it).
@@ -125,7 +125,7 @@ export function readHouses(slug: string): { houses: HouseBox[]; bad: string[] } 
     if (p.length !== 3 || sz.length !== 3 || ![...p, ...sz, rot, pitch].every(Number.isFinite)) { bad.push(`B140 d cannot read \`${short}\`: write p, size, rot and pitch of a House with numbers (Math.PI allowed)`); continue; }
     const [w, h, d] = sz, turned = Math.abs(Math.sin(rot)) > 0.7, hx = (turned ? d : w) / 2 + EAVES, hz = (turned ? w : d) / 2 + EAVES;   // B159: the eaves of rumah.tsx
     houses.push({ box: new THREE.Box3(new THREE.Vector3(p[0] - hx, p[1], p[2] - hz), new THREE.Vector3(p[0] + hx, p[1] + h + Math.min(w, d) * pitch, p[2] + hz)), w, src: short });
-    if (!tile || !Number.isFinite(tile)) bad.push(`B140 d \`${short}\`: set tile={0.45} (roof tiles at their real size, never a few stretched ones)`);
+    if (!/\scraft\b/.test(tag) && (!tile || !Number.isFinite(tile))) bad.push(`B140 d \`${short}\`: set tile={0.45} (roof tiles at their real size, never a few stretched ones)`);
     if (win < w / WINDOW_EVERY) bad.push(`B140 d \`${short}\`: ${win} windows on a ${w} m front (at least ${Math.ceil(w / WINDOW_EVERY)}, one every ${WINDOW_EVERY} m): a big blank wall reads empty`);
   }
   return { houses, bad };

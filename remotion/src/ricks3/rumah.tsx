@@ -44,7 +44,7 @@ function buildFace(wb: number, wt: number, L: number, o: { base: string; kind?: 
   return g;
 }
 /** the rotation that lays a tileFace on a roof slope: n = the horizontal way the eave faces, pitch in radians */
-const slopeQ = (n: THREE.Vector3, pitch: number) => {
+export const slopeQ = (n: THREE.Vector3, pitch: number) => {
   const Z = v3(-n.x * Math.cos(pitch), Math.sin(pitch), -n.z * Math.cos(pitch)), Y = v3(n.x * Math.sin(pitch), Math.cos(pitch), n.z * Math.sin(pitch)), X = Y.clone().cross(Z);
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
 };
@@ -202,7 +202,7 @@ export const Toren: React.FC<{ pos: P3; color?: string; stand?: number }> = ({ p
     <Tube pts={[[0.35, stand + 0.1, 0.3], [0.5, stand - 0.2, 0.42], [0.5, 0.1, 0.42]]} r={0.022} color="#e8e8e8" rough={0.4} />
   </group>
 );
-const Lampu: React.FC<{ pos: P3 }> = ({ pos }) => (
+export const Lampu: React.FC<{ pos: P3 }> = ({ pos }) => (
   <group position={pos}>
     <Tube pts={[[0, 0, 0], [0, -0.25, 0]]} r={0.008} color="#222" />
     <Lathe profile={[[0.0001, -0.25], [0.04, -0.26], [0.1, -0.33], [0.11, -0.35], [0.0001, -0.34]]} color="#f6f3ea" rough={0.4} />
@@ -233,7 +233,7 @@ export const Sandal: React.FC<{ pos: P3; rot?: number; color?: string }> = ({ po
 );
 
 /* ---------- the houses (B159: the kit House draws one of these two, fitted to its size) ---------- */
-type Fit = { size: [number, number, number]; windows?: number; door?: boolean; storeys?: number; wall?: string; roof?: string; trim?: string; seed?: number; yard?: boolean; fence?: boolean };
+export type Fit = { size: [number, number, number]; windows?: number; door?: boolean; storeys?: number; wall?: string; roof?: string; trim?: string; seed?: number; yard?: boolean; fence?: boolean };
 /** x positions of `n` things spread over a front `w` wide, `edge` kept clear at each end */
 const spread = (n: number, w: number, edge: number) => Array.from({ length: n }, (_, i) => (n === 1 ? 0 : -w / 2 + edge + (i * (w - 2 * edge)) / (n - 1)));
 const rowsOf = (h: number, F: number, storeys?: number) => storeys ?? Math.max(1, Math.round((h - F) / 3.1));

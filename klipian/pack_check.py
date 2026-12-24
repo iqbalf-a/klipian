@@ -541,9 +541,9 @@ def ricks3_look(folder: Path) -> list[str]:
             m = re.search(r"""\blook\s*:\s*["'](v1|toon|toon-line|toon-flat)["']""", code)
             if m:
                 out.append(f"FAIL set look (B99): {f.name}:{n} pins look \"{m.group(1)}\" (an older set): only the videos made before B99 pin it, a new video uses the default \"rich\" set")
-    if not re.search(r"\bph=|<PBRMat\b|<PHGround\b|\brich=\{", src):
+    if not re.search(r"\bph=|<PBRMat\b|<(?:PHGround|Lawn|PaintedGround)\b|\brich=\{", src):
         out.append("FAIL set look (B99): the set uses no real-looking material: floors, walls, wood, ground and roofs are `PBRMat ph=` / `RBox ph=` / `PHGround ph=` materials made in code (B105, `src/ricks3/proctex.ts`: wood, planks, plaster, tiles, terracotta, grass, concrete, roof, brick, fabric)")
-    plain, model = len(re.findall(r"<Cyl\b|cylinderGeometry|sphereGeometry|coneGeometry", src)) + _small_boxes(src), len(re.findall(r"<(?:Lathe|Tube|Bevel|Extrude|Blob|Made|Craft)\b|\b(?:lathe|tube|ext|rbox|sculpt|craft|block)\(", src))
+    plain, model = len(re.findall(r"<Cyl\b|cylinderGeometry|sphereGeometry|coneGeometry", src)) + _small_boxes(src), len(re.findall(r"<(?:Lathe|Tube|Bevel|Extrude|Blob|Made|Craft|" + RICKS_PLACES + r")\b|\b(?:lathe|tube|ext|rbox|sculpt|craft|block)\(", src))
     if not model:
         out.append("FAIL modelled props (B105): no prop is modelled: pots, cups, jars, bottles, bowls, handles, pipes, bars and counters are MADE props (B112: `<Made>` from `src/ricks3/made.tsx`, parts built with `lathe` / `tube` / `ext` / `rbox`, soft ones with `sculpt` from `src/ricks3/sdf.ts` (B113), the worked examples `src/ricks3/madeExample.tsx` and `sculptExample.ts`) or `Lathe` / `Tube` / `Bevel` / `Extrude` / `Blob` from `src/ricks3/shapes.tsx` (a rim, a belly, a curved handle), never a plain box or cylinder")
     elif plain > model:
@@ -551,11 +551,12 @@ def ricks3_look(folder: Path) -> list[str]:
     m = re.search(r"staticFile\(|useGLTF|useTexture|TextureLoader|GLTFLoader|\.(glb|gltf|obj|fbx|jpe?g|png|webp|hdr|exr)[\"']", src)
     if m:
         out.append(f"FAIL no downloaded assets (B105): the world loads a file ({m.group(0)}): every model and texture is made in code, so the video builds outside this repo too")
-    if not re.search(r"<PHGround\b", src):
-        out.append("FAIL no off-stage (B100): the world has no `PHGround`: the ground runs past every frame edge and the set stands among buildings, never in empty sky (`src/ricks3/stage.tsx`)")
+    if not re.search(r"<(?:PHGround|Lawn|PaintedGround)\b", src):
+        out.append("FAIL no off-stage (B100): the world has no `PHGround` (or `Lawn` / `PaintedGround`, B187): the ground runs past every frame edge and the set stands among buildings, never in empty sky (`src/ricks3/stage.tsx`)")
     return out
 
 
+RICKS_PLACES = "Ruko|Tower|Angkot|TiangListrik|Curb|PitWall|Heap|Excavator|DumpTruck|Barrier|Container|HarbourCrane|CargoShip|Bollard|Hall|Conveyor|PressMachine|Tank"   # B188: the parts of src/ricks3/places.tsx
 SMOOTH_SEG, SMOOTH_TUBE, SMOOTH_TUBE_R, SMOOTH_SMALL = 32, 64, 12, 0.5   # B156: round segments, tube length segments, tube round segments, a small prop (m)
 
 

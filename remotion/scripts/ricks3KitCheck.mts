@@ -7,7 +7,7 @@ import { KID } from "../src/ricks3/bengkelScene.ts";
 import { ARM, armTo, blendArm, FACE, idle, legFront, MOODS } from "../src/ricks3/rig.ts";
 import { fbm, kindOf } from "../src/ricks3/proctex.ts";
 import { blobGeometry, extrudeGeometry } from "../src/ricks3/shapegeo.ts";
-import { block, craft } from "../src/ricks3/craftgeo.ts";
+import { bar, block, craft, round } from "../src/ricks3/craftgeo.ts";
 const m = { name: "a", person: KID, at: [3, 1] as [number, number] };
 const c = makeCast([m], { a: [{ t: 1, walk: [0.5, 1], dur: 3 }] });
 assert.deepEqual(c.place("a", 0), [3, 1]); assert.deepEqual(c.place("a", 5).map((v) => +v.toFixed(6)), [0.5, 1]);
@@ -76,6 +76,12 @@ for (const v of [0.1, 0.5, 0.9]) assert.ok(Math.abs(fbm(0, v, 4, 6, 3) - fbm(1, 
 { const P = { geo: block(0.3, 0.15, 0.2), color: "#a8977a", kind: "stone" as const }, one = (seed: number) => Array.from(craft([P], seed).attributes.position.array), a = one(1); assert.ok(a.length > 300 && a.every(Number.isFinite), "B184: a vertex is not a number");
   assert.deepEqual(a, one(1)); assert.notDeepEqual(a, one(2)); const g = craft([P]); g.computeBoundingBox(); const w = g.boundingBox!.max.x - g.boundingBox!.min.x; assert.ok(w > 0.26 && w < 0.34, `B184: a 0.3 m block is ${w.toFixed(3)} m`);
   assert.ok([...g.attributes.normal.array, ...g.attributes.color.array].every(Number.isFinite), "B184: a normal or colour is not a number"); }
+// B187, B188: every kind of piece is finite, a bar runs from a to b, a tower with little wear keeps its size
+{ for (const kind of ["stone", "wood", "bark", "metal", "leaf", "clay", "plaster", "paint"] as const) { const g = craft([{ geo: round(0.2, 0.3, 1), color: "#888888", kind }, bar([0, 0, 0], [0, -2, 0], 0.1, "#888888", kind), bar([0, 0, 0], [-1, 0, 0], 0.1, "#888888", kind)]);
+    for (const k of ["position", "normal", "color", "aP"]) assert.ok(Array.from(g.attributes[k].array).every(Number.isFinite), `B188: ${kind}: a ${k} is not a number`); }
+  const size = (g: ReturnType<typeof craft>) => { g.computeBoundingBox(); const b = g.boundingBox!; return [b.min.x, b.max.x, b.min.y, b.max.y, b.min.z, b.max.z]; };
+  const b = size(craft([bar([1, 0, 2], [1, 3, 5], 0.1, "#888888")])); [0.95, 1.05, 0, 3, 2, 5].forEach((v, i) => assert.ok(Math.abs(b[i] - v) < 0.09, `B188: a bar misses its ends (${b.map((x) => x.toFixed(2))})`));
+  const t = size(craft([{ geo: block(8, 30, 8, 0.1), color: "#888888", kind: "paint", wear: 0.02 }])); [-4, 4, -15, 15, -4, 4].forEach((v, i) => assert.ok(Math.abs(t[i] - v) < 0.1, `B188: a tower is dented (${t.map((x) => x.toFixed(2))})`)); }
 // B185: a lively person acts every face with the arms, mirrored for the other side; nothing is NaN or jumps, also when a face cuts into an unfinished one; without `lively` the arms do not react
 { const faces = [...MOODS, "surprise", "panic", "laugh"] as const, act = (lively: boolean, to: number, list: any[]) => makeCast([{ name: "a", person: KID, at: [0, 0], lively }], { a: [{ t: 0, attend: [3 * to, 0.62, 2] }, ...list] });
   const pose = (c: ReturnType<typeof act>, t: number) => c.actors(t)[0].pose, gap = (p: number[], q: number[], i: number) => Math.hypot(p[i] - q[i], p[i + 1] - q[i + 1]);

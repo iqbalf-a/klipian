@@ -2,7 +2,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import type { Kind } from "./craftgeo.ts";
-export { block, craft, noise3, warp, type Kind, type Piece } from "./craftgeo.ts";
+export { bar, block, craft, noise3, round, warp, type Kind, type Piece } from "./craftgeo.ts";
 
 type P3 = [number, number, number];
 /** the painted surface: two-tone brush strokes and a real relief from the same strokes, in each piece's own space */
@@ -26,9 +26,9 @@ function paintMaterial(rough: number, metal: number, strokes: number) {
   return m;
 }
 const MAT: Partial<Record<Kind, THREE.Material>> = {}, BUILT = new Map<string, THREE.BufferGeometry>();
-const matOf = (k: Kind) => (MAT[k] ??= k === "metal" ? paintMaterial(0.42, 0.75, 0.3) : k === "leaf" ? paintMaterial(0.7, 0, 0.3) : paintMaterial(0.86, 0, k === "stone" ? 0.3 : 0.55));
+const matOf = (k: Kind) => (MAT[k] ??= k === "paint" ? paintMaterial(0.48, 0.1, 0.16) : k === "metal" ? paintMaterial(0.42, 0.75, 0.3) : k === "leaf" ? paintMaterial(0.7, 0, 0.3) : paintMaterial(0.86, 0, k === "stone" ? 0.3 : k === "clay" ? 0.36 : k === "plaster" ? 0.13 : 0.55));
 /** one crafted part, built once per id */
-export const Craft: React.FC<{ id: string; kind: Kind; parts: () => THREE.BufferGeometry; pos?: P3; rot?: P3 }> = ({ id, kind, parts, pos, rot }) => {
+export const Craft: React.FC<{ id: string; kind: Kind; parts: () => THREE.BufferGeometry; pos?: P3; rot?: P3; /** false: casts no shadow (a roof over an indoor set) */ cast?: boolean }> = ({ id, kind, parts, pos, rot, cast = true }) => {
   const g = useMemo(() => { const hit = BUILT.get(id); if (hit) return hit; const b = parts(); BUILT.set(id, b); return b; }, [id]);
-  return <mesh geometry={g} material={matOf(kind)} position={pos} rotation={rot} castShadow receiveShadow />;
+  return <mesh geometry={g} material={matOf(kind)} position={pos} rotation={rot} castShadow={cast} receiveShadow />;
 };
