@@ -1,19 +1,17 @@
 {
   "bible": 1,
-  "look": "blocky",
   "question": "Di Kota Ini, Gedung Pindah Tempat Tiap Malam",
   "titles": [
     "Di Kota Ini, Gedung Pindah Tempat Tiap Malam",
     "Satu Kota Jalan ke Jurang Gara-Gara Aku Matiin Lampu",
     "Cuma Rumahku yang Nggak Pernah Pindah, Ternyata Ini Alasannya"
   ],
-  "duration": 120,
-  "thumb": "Kok *jalan* semua?",
+  "duration": 125.2,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 6.01,
+      "dur": 6.301,
       "narration": "Di kota ini, gedung pindah tempat tiap malam. Cuma rumahku yang nggak pernah gerak.",
       "text": "Gedungnya pindah",
       "scene": {
@@ -30,7 +28,7 @@
     {
       "id": "kantor",
       "kind": "normal",
-      "dur": 11.16,
+      "dur": 11.495,
       "narration": "Tiap pagi, orang-orang nyari kantornya dulu. Kemarin bank nongkrong di pinggir empang. Hari ini dia nyempil di antara dua tukang cukur. Nasabahnya banyak yang pulang botak.",
       "text": "Kantornya ke mana?",
       "scene": {
@@ -47,7 +45,7 @@
     {
       "id": "sekolah",
       "kind": "normal",
-      "dur": 6.87,
+      "dur": 6.891,
       "narration": "Sekolahku malah pernah parkir di sebelah kuburan. Sejak itu, nggak ada yang berani bolos lewat belakang.",
       "text": "Sekolah pindah lagi",
       "scene": {
@@ -64,7 +62,7 @@
     {
       "id": "ojek",
       "kind": "normal",
-      "dur": 9.01,
+      "dur": 8.989,
       "narration": "Bang Jarot, tukang ojek, beli peta baru tiap subuh. Mangkalnya selalu di terasku. Katanya, cuma alamat ini yang nggak pernah bohong.",
       "text": "Alamat paling jujur",
       "scene": {
@@ -81,7 +79,7 @@
     {
       "id": "mogok",
       "kind": "normal",
-      "dur": 6.01,
+      "dur": 6.428,
       "narration": "Tapi di sekolah, aku diledek terus. “Rumahmu mogok, ya?” Satu kelas pura-pura ndorong tembok.",
       "text": "Rumahmu mogok?",
       "scene": {
@@ -98,7 +96,7 @@
     {
       "id": "larangan",
       "kind": "normal",
-      "dur": 9.01,
+      "dur": 8.849,
       "narration": "Ibu cuma punya satu larangan. Lampu teras nggak boleh mati. Kutanya kenapa, Ibu bilang, “Pokoknya jangan.” Kata Nenek dulu juga begitu.",
       "text": "Jangan dimatikan!",
       "scene": {
@@ -115,7 +113,7 @@
     {
       "id": "klik",
       "kind": "normal",
-      "dur": 5.58,
+      "dur": 6.235,
       "narration": "Semalam aku kesal. Kumatikan lampu itu. Siapa tahu rumahku malu, terus ikut jalan.",
       "text": "Klik.",
       "scene": {
@@ -132,7 +130,7 @@
     {
       "id": "hening",
       "kind": "normal",
-      "dur": 7.72,
+      "dur": 7.554,
       "narration": "Rumahku diam aja. Tapi di luar, langkah semua gedung mendadak berhenti. Satu kota kayak orang lupa mau ngapain.",
       "text": "Kok berhenti?",
       "scene": {
@@ -149,7 +147,7 @@
     {
       "id": "baris",
       "kind": "normal",
-      "dur": 10.3,
+      "dur": 10.311,
       "narration": "Terus menara air jalan duluan. Hotel ngekor. Bank ngekor hotel. Satu kota baris rapi, lurus ke arah jurang. Semua warganya masih tidur di dalam.",
       "text": "Lurus ke jurang",
       "scene": {
@@ -166,7 +164,7 @@
     {
       "id": "paham",
       "kind": "normal",
-      "dur": 5.15,
+      "dur": 5.713,
       "narration": "Baru aku ngerti. Sejauh apa pun mereka keliling, patokan pulangnya lampu terasku.",
       "text": "Patokan pulang",
       "scene": {
@@ -183,7 +181,7 @@
     {
       "id": "putus",
       "kind": "normal",
-      "dur": 7.72,
+      "dur": 7.823,
       "narration": "Aku lari ke saklar. Cetek. Nggak nyala. Cetek, cetek. Bohlamnya putus! Menara air tinggal sepuluh langkah dari jurang.",
       "text": "Bohlamnya putus!",
       "scene": {
@@ -200,7 +198,7 @@
     {
       "id": "motor",
       "kind": "normal",
-      "dur": 7.72,
+      "dur": 8.404,
       "narration": "Di teras, Bang Jarot ketiduran di atas motornya. Kuputar kuncinya. Lampunya kuarahkan ke langit. “Woi! Pulangnya ke sini!”",
       "text": "Pulangnya ke sini!",
       "scene": {
@@ -217,7 +215,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 9.87,
+      "dur": 9.166,
       "narration": "Satu kaki menara udah melayang di atas jurang. Dia berhenti. Nengok. Terus satu kota balik badan barengan, lari pulang kayak anak dipanggil makan.",
       "text": "Satu kota balik",
       "scene": {
@@ -234,7 +232,7 @@
     {
       "id": "bohlam",
       "kind": "normal",
-      "dur": 8.15,
+      "dur": 8.501,
       "narration": "Paginya, gedung-gedung duduk rapat mengelilingi rumahku. Teman sekelasku datang bawa tiga puluh bohlam. Nggak ada lagi yang bilang mogok.",
       "text": "Tiga puluh bohlam",
       "scene": {
@@ -251,7 +249,7 @@
     {
       "id": "gantian",
       "kind": "result",
-      "dur": 9.02,
+      "dur": 11.84,
       "narration": "Besoknya aku kebangun kedinginan. Kasurku ada di tengah lapangan. Rumahku hilang! Yang ditinggal cuma lampu terasnya, sama selembar kertas. Tulisannya, “Gantian.”",
       "text": "Gantian!",
       "scene": {
@@ -292,6 +290,7 @@
       "#shorts"
     ]
   },
+  "thumb": "Kok *jalan* semua?",
   "needs": [
     "hook — Senja habis, lampu kota redup. Dari atas, satu blok gedung kotak bangun di atas kaki beton pendek lalu bergeser lewat jalan kosong. Turun ke rumah kecil beratap datar yang diam dengan satu lampu teras kuning. Anak duduk di tangganya.",
     "kantor — Pagi yang ramai. Warga berkemeja menelusuri trotoar sambil membawa tas dan membandingkan alamat. Tampilkan bank di dekat empang, lalu bank yang sama terjepit di antara dua kios cukur. Pakai ciri bank yang tetap: pintu biru dan tiang kuning. Seorang nasabah keluar dengan kepala licin.",
@@ -309,6 +308,7 @@
     "bohlam — Dari atas, lingkaran gedung duduk rapat di sekitar rumah kecil. Turun ke teras: murid datang bergiliran dan menaruh bohlam di keranjang, penanda 30. Teman yang meledek menyerahkan bohlamnya sendiri.",
     "gantian — Subuh berkabut. Anak bangun di kasur di petak kosong bekas rumah, selimut masih menempel. Tiang lampu teras menyala sendirian dengan kertas bertulisan GANTIAN. Di kejauhan rumah kecil berjalan santai di antara gedung. Berakhir pada lampu yang sama dengan pembuka."
   ],
+  "look": "blocky",
   "music": {
     "track": "none"
   }
