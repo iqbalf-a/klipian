@@ -11,9 +11,11 @@
       <h2 id="social-api">Daftarkan alamat pengalihan</h2>
       <ol>
         <li>Buka <b>App credentials</b> pada platform pilihan. Salin <b>Registered redirect URL</b>.
-          Contoh untuk port bawaan Klipian adalah <code>http://127.0.0.1:5177/ui/social-return.html</code>.
+          Contoh untuk port bawaan Klipian: <code>http://127.0.0.1:5177/ui/social-return.html</code> untuk TikTok dan
+          <code>http://localhost:5177/ui/social-return.html</code> untuk Facebook &amp; Instagram.
           Gunakan nilai yang tampil di perangkatmu. Host, port, jalur, dan garis miring akhir harus sama persis di kedua tempat.</li>
-        <li>Daftarkan URL di aplikasi pengembang sesuai petunjuk platform. Jika penyedia hanya menerima HTTPS,
+        <li>Daftarkan URL di aplikasi pengembang sesuai petunjuk platform. Meta menerima
+          <code>http://localhost</code> hanya saat aplikasi masih mode Development. Jika penyedia hanya menerima HTTPS,
           gunakan halaman HTTPS yang kamu kelola tanpa pelacak atau pencatatan parameter kueri. Masukkan URL yang sama
           di Klipian. Jangan membuka server lokal Klipian ke internet.</li>
         <li>Setelah mengisi kredensial, klik tombol Connect dan biarkan dialog Klipian terbuka.

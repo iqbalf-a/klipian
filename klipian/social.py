@@ -3,6 +3,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import secrets
 import tempfile
 import threading
@@ -39,11 +40,33 @@ def save(name, data):
             os.unlink(tmp.name)
 
 
+def reason(data, hide=()):
+    """The provider's own words for a failure (" ..." or ""), with our credentials taken out."""
+    try:
+        obj = json.loads(data)
+    except ValueError:
+        return ""
+    if not isinstance(obj, dict):
+        return ""
+    err = obj.get("error") or obj.get("debug_info")
+    if isinstance(err, dict):
+        parts = [err.get("error_user_msg") or err.get("message"), err.get("code")]
+    else:
+        parts = [err, obj.get("error_description")]
+    text = " · ".join(str(p) for p in parts if p)
+    for value in hide:
+        if value:
+            text = text.replace(value, "[hidden]")
+    return (" " + re.sub(r"EAA\w{10,}", "[hidden]", text)[:300]) if text else ""
+
+
 def call(url, *, method="POST", token="", form=None, body=None, headers=None, raw=None):
     target = urlsplit(url)
     if target.scheme != "https" or not target.hostname or target.username or target.port not in (None, 443):
         raise Problem("Invalid upload destination.")
     headers = dict(headers or {})
+    hide = [token, headers.get("Authorization", "").removeprefix("OAuth "),
+            *((form or {}).get(k) for k in ("client_secret", "code", "code_verifier", "fb_exchange_token", "refresh_token"))]
     if token:
         headers["Authorization"] = "Bearer " + token
     if form is not None:
@@ -58,11 +81,11 @@ def call(url, *, method="POST", token="", form=None, body=None, headers=None, ra
         response = conn.getresponse()
         data = response.read()
         if response.status not in (200, 201, 202, 206):
-            raise Problem(f"Provider HTTP {response.status}. Check permissions, account and video format.")
+            raise Problem(f"Provider HTTP {response.status}. Check permissions, account and video format." + reason(data, hide))
         obj = json.loads(data) if data.strip().startswith(b"{") else {}
         err = obj.get("error")
         if err and (not isinstance(err, dict) or err.get("code") != "ok"):
-            raise Problem("Provider declined the request. Check permissions and account limits.")
+            raise Problem("Provider declined the request. Check permissions and account limits." + reason(data, hide))
         return obj
     except (OSError, http.client.HTTPException, ValueError):
         raise Problem("Provider connection interrupted. Check the platform before retrying.") from None
@@ -114,12 +137,17 @@ def begin(name, req):
     params = dict(redirect_uri=cfg["redirect"], response_type="code", state=state)
     if name == "meta":
         base = "https://www.facebook.com/v23.0/dialog/oauth?"
-        params.update(client_id=cfg["client"], scope="pages_show_list,pages_read_engagement,pages_manage_posts,instagram_basic,instagram_content_publish")
+        params.update(client_id=cfg["client"], scope="pages_show_list,pages_read_engagement,pages_manage_posts,business_management,instagram_basic,instagram_content_publish")
     else:
         base = "https://www.tiktok.com/v2/auth/authorize/?"
         params.update(client_key=cfg["client"], scope="user.info.basic,video.upload" + (",video.publish" if cfg["direct"] else ""),
                       code_challenge=hashlib.sha256(verifier.encode()).hexdigest(), code_challenge_method="S256")
     return {"url": base + urlencode(params), "state": state}
+
+
+def _same_page(url):
+    # The return page hands a localhost login over to 127.0.0.1, where Klipian is usually open.
+    return url.split("?")[0].replace("http://localhost:", "http://127.0.0.1:", 1)
 
 
 def finish(name, redirect):
@@ -130,7 +158,7 @@ def finish(name, redirect):
         if not entry or not isinstance(entry[3], str) or entry[0] < time.monotonic() or not secrets.compare_digest(entry[1], args.get("state", [""])[0]):
             raise Problem("Login expired or wrong profile. Start Connect again.")
         _, state, cfg, verifier = entry
-        if redirect.split("?")[0] != cfg["redirect"] or not args.get("code"):
+        if _same_page(redirect) != _same_page(cfg["redirect"]) or not args.get("code"):
             raise Problem("Login cancelled or callback URL does not match.")
         del _pending[key]
     code = args["code"][0]
@@ -253,22 +281,28 @@ def upload_meta(job, file, a, progress):
         if not result.get("success"):
             raise Problem("Facebook did not accept the Reel.")
     progress("Processing", media)
+    detail = ""
     for _ in range(90):
         time.sleep(5)
-        data = call(GRAPH + media + "?fields=" + ("status" if fb else "status_code"), method="GET", token=token)
+        data = call(GRAPH + media + "?fields=" + ("status" if fb else "status_code,status"), method="GET", token=token)
         if fb:
             info = data["status"]
-            state = info.get("publishing_phase", {}).get("status")
-            if state == "complete":
+            phases = [p for p in info.values() if isinstance(p, dict)]
+            publishing = info.get("publishing_phase", {})
+            # Meta documents "completed", but its own examples say "complete".
+            if publishing.get("status") in ("complete", "completed") or publishing.get("publish_status") == "published":
                 return media
-            if info.get("video_status") == "error" or state == "error":
+            if info.get("video_status") in ("error", "expired", "upload_failed") or any(p.get("status") == "error" for p in phases):
+                errors = [e for p in phases for e in [p.get("error"), *(p.get("errors") or [])] if isinstance(e, dict)]
+                detail = " ".join(str(e["message"]) for e in errors if e.get("message"))
                 break
         else:
             if data["status_code"] == "FINISHED":
                 return call(endpoint + "/media_publish", token=token, form={"creation_id": media})["id"]
             if data["status_code"] in ("ERROR", "EXPIRED"):
+                detail = str(data.get("status") or "")
                 break
-    raise Problem("Meta publication unconfirmed. Check Business Suite before retrying.")
+    raise Problem(("Meta publication unconfirmed. Check Business Suite before retrying. " + detail[:300]).strip())
 
 
 def upload_tiktok(job, file, a, progress):
@@ -301,11 +335,14 @@ def upload_tiktok(job, file, a, progress):
         call(url, method="PUT", raw=file.read(length), headers={"Content-Type": "video/mp4",
              "Content-Range": f"bytes {start}-{start + length - 1}/{size}"})
     progress("Processing", remote)
+    detail = ""
     for _ in range(90):
         time.sleep(5)
-        state = call(TT + "post/publish/status/fetch/", token=token, body={"publish_id": remote})["data"]["status"]
+        data = call(TT + "post/publish/status/fetch/", token=token, body={"publish_id": remote})["data"]
+        state = data["status"]
         if state == "PUBLISH_COMPLETE" or (not job["direct"] and state == "SEND_TO_USER_INBOX"):
             return remote
         if state == "FAILED":
+            detail = str(data.get("fail_reason") or "")
             break
-    raise Problem("Check TikTok for the upload result before retrying.")
+    raise Problem(("Check TikTok for the upload result before retrying. " + detail).strip())

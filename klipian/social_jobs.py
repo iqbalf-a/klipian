@@ -13,6 +13,7 @@ QUEUE = "social-jobs"
 LOCK = threading.RLock()
 RUN = secrets.token_hex(16)
 WAKE = threading.Event()
+SECONDS = {"facebook": (3, 90), "instagram": (3, 900)}      # Reel length each API accepts; TikTok's comes from the account
 
 
 def key(clip, platform):
@@ -43,8 +44,11 @@ def jobs():
 
 def view(clip):
     with LOCK:
+        marks = schedule.uploads_of(schedule.get_row(clip) or {})
+        # A published job whose FB/IG/TT mark was cleared is history: the clip may be sent again.
         return {j["platform"]: {k: j.get(k) for k in ("state", "message", "when", "remote", "target")}
-                for j in jobs().values() if j["clip"] == clip}
+                for j in jobs().values() if j["clip"] == clip
+                and not (j["state"] == "done" and marks[j["platform"]]["state"] == "none")}
 
 
 def enqueue(req):
@@ -59,6 +63,9 @@ def enqueue(req):
     if not media.width or not media.height:
         raise Problem("The MP4 needs a video track.")
     duration = media.duration
+    low, high = SECONDS.get(platform, (0, math.inf))
+    if not low <= duration < high + 1:      # + 1: audio padding makes a 90 s render a little longer
+        raise Problem(f"{platform.capitalize()} Reels must be {low} to {high} seconds. This video is {duration:.0f} seconds.")
     when = float(req.get("when") or 0)
     if when and (not math.isfinite(when) or when <= time.time()):
         raise Problem("Choose a future time.")
@@ -70,7 +77,7 @@ def enqueue(req):
         raise Problem("Check video duration and caption (max 2200 characters).")
     with LOCK:
         items = jobs()
-        if ident in items:
+        if items.get(ident, {}).get("state", "done") != "done":     # done: video() above saw its mark was cleared
             raise Problem("This clip already has a job on that platform.")
         items[ident] = dict(clip=clip, platform=platform, target=target, stamp=stamp, duration=duration,
                             caption=caption, when=when, direct=direct, privacy=req.get("privacy"),

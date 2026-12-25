@@ -80,7 +80,7 @@
             <summary>App credentials</summary>
             <label>${tt ? "Client key" : "App ID"}<input data-client type="text" autocomplete="off"></label>
             <label>${tt ? "Client secret" : "App secret"}<input data-secret type="password" autocomplete="off"></label>
-            <label>Registered redirect URL<input data-redirect type="text" value="${esc(cfg.redirect || location.origin + "/ui/social-return.html")}"></label>
+            <label>Registered redirect URL<input data-redirect type="text" value="${esc(cfg.redirect || (tt ? location.origin : location.origin.replace("//127.0.0.1", "//localhost")) + "/ui/social-return.html")}"></label>
             ${tt ? '<label><input type="checkbox" data-direct> Request Direct Post permission too</label>' : ""}
             <p class="note">Enter both credentials to change settings. Saved locally after login. <a href="${guideUrl(tt ? "#tiktok" : "#facebook")}" target="_blank" rel="noopener">Setup guide</a></p>
           </details>

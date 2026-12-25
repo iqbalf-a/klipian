@@ -9,12 +9,14 @@
           Pilih kasus penggunaan yang mendukung Facebook Login dan pengelolaan Halaman.</li>
         <li>Di <b>Use cases</b> atau pengaturan <b>Facebook Login</b>, aktifkan login web.
           Masukkan <a href="/guide/social#social-api">URL pengalihan Klipian</a> ke <b>Valid OAuth Redirect URIs</b> dan simpan.</li>
-        <li>Di pengaturan izin aplikasi, periksa <code>pages_show_list</code>, <code>pages_read_engagement</code>
-          dan <code>pages_manage_posts</code>. Klipian juga meminta <code>instagram_basic</code> dan
+        <li>Di pengaturan izin aplikasi, periksa <code>pages_show_list</code>, <code>pages_read_engagement</code>,
+          <code>pages_manage_posts</code> dan <code>business_management</code> (untuk Page milik portofolio bisnis). Klipian juga meminta <code>instagram_basic</code> dan
           <code>instagram_content_publish</code> dalam login Meta yang sama. Lihat
           <a href="https://developers.facebook.com/docs/pages-api/" target="_blank" rel="noopener">Pages API</a>.</li>
         <li>Selama pengembangan, pastikan akun penguji memiliki peran pada aplikasi dan akses ke Halaman.
           Untuk pengguna lain, ikuti persyaratan App Review dan verifikasi yang ditampilkan Meta.</li>
+        <li>Selama aplikasi masih mode <b>Development</b>, posting yang dikirim hanya terlihat oleh orang yang punya peran
+          di aplikasi. Agar terlihat publik, ubah aplikasi ke mode <b>Live</b> di dashboard Meta.</li>
       </ol>
       <h2 id="facebook-connect">Hubungkan Page ke Klipian</h2>
       <ol>
@@ -23,7 +25,8 @@
         <li>Klik <b>Connect Facebook &amp; Instagram</b>. Saat login, izinkan akses ke Halaman tujuan.
           Setelah kembali ke Klipian, klik nama Page yang tepat. Periksa ID jika ada nama yang sama.</li>
         <li>Pastikan <b>Connected</b> menampilkan Page yang dipilih. Klik <b>Check connection</b> untuk memeriksa akses.
-          Untuk menerbitkan video, pilih <b>Facebook Reels</b> di <a href="/guide/social-publish">Publish</a>.</li>
+          Untuk menerbitkan video, pilih <b>Facebook Reels</b> di <a href="/guide/social-publish">Publish</a>.
+          Durasi Reel 3 sampai 90 detik.</li>
       </ol>
       <h2 id="facebook-manual">Unggah dari Meta Business Suite</h2>
       <ol>

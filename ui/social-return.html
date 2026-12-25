@@ -8,7 +8,12 @@
 const state = new URLSearchParams(location.search).get("state");
 if (state) {
   const channel = new BroadcastChannel("klipian-social-" + state);
+  // Meta only takes http://localhost, but Klipian is usually open on 127.0.0.1, which cannot hear this page.
+  const hop = location.hostname === "localhost" && setTimeout(() => {
+    location.replace(location.href.replace("//localhost", "//127.0.0.1"));
+  }, 1000);
   channel.onmessage = () => {
+    clearTimeout(hop);
     history.replaceState(null, "", location.pathname);
     document.getElementById("result").textContent = "Response received. Return to Klipian to finish connecting.";
     channel.close();

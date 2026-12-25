@@ -100,6 +100,50 @@ class SocialTest(unittest.TestCase):
         self.assertEqual(row["status"], "Draft")
         self.assertEqual(set(row["uploads"]), {"facebook", "instagram"})
 
+    def test_facebook_completed_and_repost(self):
+        self.meta()
+        start = [dict(video_id="vid", upload_url="https://rupload.facebook.com/video-upload/vid"), {"success": True}, {"success": True}]
+        self.net.side_effect = [*start, {"status": {"publishing_phase": {"status": "completed"}}}]
+        jobs.process(self.queue())
+        self.assertEqual(jobs.view("c")["facebook"]["state"], "done")
+        with self.assertRaises(social.Problem):
+            self.queue()
+        schedule.mark_uploads(["c"], "facebook", "none")
+        self.assertEqual(jobs.view("c"), {})
+        self.net.side_effect = [*start, {"status": {"processing_phase": {"status": "error", "error": {"message": "Bad ratio"}}}}]
+        jobs.process(self.queue())
+        self.assertEqual(jobs.view("c")["facebook"]["state"], "failed")
+        self.assertIn("Bad ratio", jobs.view("c")["facebook"]["message"])
+
+    def test_reel_length(self):
+        self.meta()
+        for seconds, platform, ok in ((2, "facebook", False), (90.4, "facebook", True), (175, "facebook", False),
+                                      (175, "instagram", True), (901, "instagram", False)):
+            jobs.probe.return_value = MediaInfo("sample", seconds, 720, 1280, 30, True)
+            with self.subTest(seconds=seconds, platform=platform):
+                if ok:
+                    self.queue(platform)
+                else:
+                    with self.assertRaisesRegex(social.Problem, "seconds"):
+                        self.queue(platform)
+
+    def test_localhost_login_returns_on_loopback(self):
+        self.redirect = "http://localhost:5177/ui/social-return.html"
+        url = self.login("meta").replace("localhost", "127.0.0.1")
+        with self.assertRaisesRegex(social.Problem, "does not match"):
+            social.finish("meta", url.replace("5177", "9999"))
+        self.net.side_effect = [{"access_token": "u"}, {"access_token": "l"},
+                                {"data": [{"id": "fb", "name": "Page", "access_token": "p"}]}]
+        self.assertEqual(len(social.finish("meta", url)["pages"]), 1)
+        self.assertEqual(self.net.call_args_list[0].kwargs["form"]["redirect_uri"], self.redirect)
+
+    def test_reason_keeps_words_and_hides_credentials(self):
+        meta = json.dumps({"error": {"message": "Bad token tok-1 EAAabcdefghijklmnop", "code": 190}})
+        self.assertEqual(social.reason(meta, ["tok-1", None, ""]), " Bad token [hidden] [hidden] · 190")
+        self.assertEqual(social.reason('{"error":"invalid_grant","error_description":"Expired"}'), " invalid_grant · Expired")
+        self.assertEqual(social.reason("<html>"), "")
+        self.assertEqual(social.reason("[]"), "")
+
     def test_tiktok_inbox_and_refresh(self):
         self.tiktok()
         self.net.side_effect = [dict(access_token="next", refresh_token="new", expires_in=3600),
