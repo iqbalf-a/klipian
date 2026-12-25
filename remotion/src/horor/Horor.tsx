@@ -15,9 +15,9 @@ import { useFonts } from "../FunFact.tsx";
 import { EYE, FOV, PITCH, createLorong, type LookId } from "./lorong.ts";
 import { SAID, drive, glare, story } from "./gerak.ts";
 
-const VERT = "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", RAND = "float rnd(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); } float nz(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+vec2(1,1)),f.x),f.y); }";
+export const VERT = "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", RAND = "float rnd(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); } float nz(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+vec2(1,1)),f.x),f.y); }";
 const LOW = [270, 480];
-const FRAG: Record<LookId, string> = {
+export const FRAG: Record<LookId, string> = {
   // 5 bits a channel with ordered dither, then the tape: colour that lags, a torn band, scan lines
   ps1: `uniform float uT; ${RAND} vec3 px(vec2 u){ vec2 R=vec2(${LOW.join(".,")}.); return texture2D(tDiffuse,(floor(u*R)+.5)/R).rgb; } float bay(vec2 p){ vec2 a=floor(mod(p,4.)); float m=0.; vec2 b=mod(a,2.),c=floor(a/2.); m=(mod(b.x+b.y,2.)*2.+b.y)*4.+(mod(c.x+c.y,2.)*2.+c.y); return m/16.; }
     void main(){ vec2 R=vec2(${LOW.join(".,")}.),u=vUv; float tear=smoothstep(.02,.0,abs(u.y-.115-.03*sin(uT*.7)-step(.86,rnd(vec2(floor(uT*3.),4.)))*.3))+.5*smoothstep(.008,.0,abs(u.y-fract(.79-uT*.1))); u.x+=tear*(.018*nz(vec2(u.y*400.,2.+uT*31.))-.004)+.0016*sin(u.y*60.+uT*5.); vec3 c=vec3(px(u+vec2(.006,0)).r,px(u).g,px(u-vec2(.006,0)).b); c=mix(c,px(u),.45); c=pow(c,vec3(.86))*1.12; float d=bay(floor(u*R))-.47; c=floor(c*31.+d*1.7+.5)/31.; c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.92); c+=vec3(.022,.018,.034); c+=tear*.16*step(.62,rnd(floor(vec2(u.x*90.,u.y*R.y))+fract(uT*7.3)*91.)); c*=.9+.1*sin(vUv.y*1920.*1.0472); c+=(rnd(floor(vUv*R*1.5)+fract(uT*3.7)*57.)-.5)*.05; vec2 q=vUv-.5; c*=1.-dot(q,q)*.75; gl_FragColor=vec4(c,1.); }`,
@@ -30,7 +30,7 @@ const FRAG: Record<LookId, string> = {
   lempung: `${RAND} void main(){ vec2 q=vUv-.5; vec3 c=texture2D(tDiffuse,vUv).rgb; vec3 b=vec3(0.); float n=0.; float k=smoothstep(.5,.12,vUv.y)*0.+smoothstep(.76,.95,vUv.y); for(int i=0;i<16;i++){ float a=float(i)*2.4; b+=texture2D(tDiffuse,vUv+vec2(cos(a),sin(a)*.5625)*sqrt(float(i)/16.)*.007*k).rgb; n+=1.; } c=b/n; c*=1.-dot(q,q)*.85; c+=(rnd(vUv*vec2(1080.,1920.))-.5)*.025; gl_FragColor=vec4(c,1.); }`,
 };
 /** the shutter stays open for half a frame: the scene is drawn at several moments and averaged, so fast turns smear as on a real camera */
-class Shutter extends Pass {
+export class Shutter extends Pass {
   private quad = new FullScreenQuad(new T.ShaderMaterial({ uniforms: { tD: { value: null }, k: { value: 1 } }, vertexShader: VERT, fragmentShader: "varying vec2 vUv; uniform sampler2D tD; uniform float k; void main(){ gl_FragColor=vec4(texture2D(tD,vUv).rgb*k,k); }", blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, depthTest: false, depthWrite: false }));
   private one: T.WebGLRenderTarget; moments: (() => void)[] = [];
   constructor(private scene: T.Scene, private camera: T.Camera, w: number, h: number) { super(); this.needsSwap = false; this.one = new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: 4 }); }

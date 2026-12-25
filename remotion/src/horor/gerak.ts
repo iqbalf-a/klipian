@@ -17,12 +17,12 @@ export const SAID: { cut: [number, number]; at: number; db: number; say?: string
   { cut: [9.86, 10.6], at: 6.33, db: 1, say: ["Nyala, dong..."], until: 7.1 }, { cut: [8.55, 9.5], at: 7.25, db: 11 },
 ];
 
-const ss = (t: number, a: number, b: number) => T.MathUtils.smootherstep(t, a, b), hump = (t: number, a: number, b: number) => (t > a && t < b ? Math.sin((Math.PI * (t - a)) / (b - a)) : 0);
+export const ss = (t: number, a: number, b: number) => T.MathUtils.smootherstep(t, a, b), hump = (t: number, a: number, b: number) => (t > a && t < b ? Math.sin((Math.PI * (t - a)) / (b - a)) : 0);
 /** smooth noise, about -1..1: no beat the eye can learn, unlike sums of sines */
-const noise = (t: number, k: number) => { const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f), h = (n: number) => hash(n + 400, k, 17) * 2 - 1; return h(i) + (h(i + 1) - h(i)) * u; };
+export const noise = (t: number, k: number) => { const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f), h = (n: number) => hash(n + 400, k, 17) * 2 - 1; return h(i) + (h(i + 1) - h(i)) * u; };
 /** goals that a mass follows: [when, speed, ...values]. It starts softly, passes the goal a little and settles, as a head or an arm does */
 const RATE = 480, FROM = -1.2;
-const follow = (damp: number, start: number[], keys: number[][]) => { const n = Math.ceil((LOOP - FROM) * RATE), rows: number[][] = [], x = [...start], v = start.map(() => 0), g = [...start]; let goal = start, w = 8, k = 0; for (let i = 0; i <= n; i++) { rows.push([...x]); const t = FROM + i / RATE; while (k < keys.length && keys[k][0] <= t) { [, w] = keys[k]; goal = keys[k].slice(2); k++; } for (let j = 0; j < x.length; j++) { g[j] += (goal[j] - g[j]) * (w * 2.6) / RATE; v[j] += (w * w * (g[j] - x[j]) - 2 * damp * w * v[j]) / RATE; x[j] += v[j] / RATE; } }
+export const follow = (damp: number, start: number[], keys: number[][], end = LOOP) => { const n = Math.ceil((end - FROM) * RATE), rows: number[][] = [], x = [...start], v = start.map(() => 0), g = [...start]; let goal = start, w = 8, k = 0; for (let i = 0; i <= n; i++) { rows.push([...x]); const t = FROM + i / RATE; while (k < keys.length && keys[k][0] <= t) { [, w] = keys[k]; goal = keys[k].slice(2); k++; } for (let j = 0; j < x.length; j++) { g[j] += (goal[j] - g[j]) * (w * 2.6) / RATE; v[j] += (w * w * (g[j] - x[j]) - 2 * damp * w * v[j]) / RATE; x[j] += v[j] / RATE; } }
   return (t: number) => { const p = T.MathUtils.clamp((t - FROM) * RATE, 0, n - 1), i = Math.floor(p), f = p - i; return rows[i].map((a, j) => a + (rows[i + 1][j] - a) * f); }; };
 
 // where the eyes want to go: when, speed, yaw, pitch. The body turns after the head and less, the torch comes last

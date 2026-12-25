@@ -224,6 +224,8 @@ The left hand's sleeve, the trousers and the footwear may stay the same for one 
 node scripts/hororTubuh.test.mjs                      # wrists, reach, planted feet, speed of the head (about 1 s)
 node scripts/hororVideo.mjs bodycam sheet 0,40,142    # stills of these frames on one sheet
 node scripts/hororVideo.mjs bodycam audio             # the mix only
+node scripts/hororIbu.test.mjs; node scripts/hororGenggam.test.mjs   # Ibu's body, the grip
+node scripts/hororIbu.mjs [genggam] sheet 60 120 5 420:760:330:430   # frames from, to, step, crop; then: video (no sound yet)
 node scripts/hororVideo.mjs bodycam video             # sound and picture: out/horor/bodycam/horor-bodycam.mp4
 ```
 
@@ -232,11 +234,47 @@ Look at stills first; the full render takes minutes because every frame is drawn
 ### p. Not done yet
 
 - `-create horor` is not wired. It needs the same places as blocky did (B146): the contract, the brief, the schema, `pack_check`, `styleCheck`, the Motion render, the skill zips with an example.
-- Seeing another living person (Ibu, a brother) is new: only hands, feet and a black shape exist in the kit. Start with a person far away, from behind or in weak light.
-- Tried only at 10 s, in one place, with one voice. Lengths of 30 to 60 s, stairs, outdoors, a phone light in place of the torch and a second speaker are untested.
+- One living person exists (Ibu, 15 q), only as an outline from about 2.5 m. Closer, her toes, hair from the front and grip on a candle are not good enough yet.
+- Approved at 10 s and at 36 s with two speakers. Longer videos, stairs, outdoors and a phone light in place of the torch are untested.
 - The skin still looks slightly like a game. Pores and small creases are the next thing to improve.
 - The subtitle's place is inside the measured YouTube area. TikTok and Instagram are not checked on a phone.
 - PS1 + VHS, ink and clay were tried and not chosen. Their materials stay in the code as samples. Do not mix them into this look.
+
+### q. Another living person on screen
+
+(ian 2026-12-25, choosing the outline from three versions of Ibu, then on its 8 s motion test: "Sudah pas".) **[approved]** Code: `src/horor/ibu.ts`, `src/horor/ibuGerak.ts`, composition `gerak`.
+
+1. **A living person is a dark outline in front of a lit room.** A candle or lamp stands behind them, so hair, shoulders and sleeves get a bright edge and the face stays unreadable. They must feel safe and real: the wrong thing is somewhere else.
+2. **Keep the other two versions for other uses [proposal]:** a lit body with the face lost in the dark reads as the ghost itself, so use it only when the person is not who they seem. A soft visible face looks most like a doll: under a second, never the main shot.
+3. **The body tells what the face cannot.** Stopping, a head that turns to one spot and stays, a hand to the chest, half a step back.
+4. **Order of a turn:** eyes and head, then the chest, then the hips; the feet step one at a time and the skirt trails behind. Never spin a figure on the spot.
+5. **Feet first.** Write the footfalls (`FALLS`); the hips follow from them, the knees and elbows are solved. One foot is always on the floor, a planted foot does not slide, a swinging foot goes round the other one.
+6. A raised arm shows its elbow outside the outline. A forearm folded in front of a dark body looks cut off.
+7. Standing is not still: breath, weight on one leg, a small drift of the head.
+8. Everyday details make the outline a person: a crooked bun, loose hairs, a sloping shoulder, a house dress with folds.
+9. The flame answers the body: it leans when someone passes, and a light goes out once, not in flickers.
+
+### r. A touch out of the dark
+
+(ian 2026-12-25 on the second 9 s test: "Sudah pas".) **[approved]** Code: `src/horor/genggam.ts`, composition `genggam`.
+
+1. **The grip is solved, not posed.** The palm comes up until it touches, then every finger joint closes until it touches (about 1 mm deep). Your own fingers close together while they are held.
+2. **The arm needs a dark place to come from,** such as the open door of an unlit room. An arm that ends in the air or goes into a wall is the first thing people see.
+3. Contact first, fright 0.15 s later: the hand is pulled, then the head turns to it.
+4. The held hand comes nearer to the eyes for the second look. A tug that does not get free says more than a squeeze.
+5. Cold skin: grey-green, wet shine, dark nails, no sleeve. It needs its own soft light, or it turns black beside warm skin. Light the side that faces the camera too, or the thumb goes dark.
+6. A small gesture must read on a phone: the stroking thumb crosses the back of the hand in about 0.8 s, starts only when the eyes have arrived, and is solved again along the way so it never leaves the skin.
+7. In a dark room nothing glows by itself. An unlit candle gets no light of its own.
+
+### s. Found while building the first 36 s story
+
+(ian 2026-12-26 on the finished video: "Sudah pas".) **[approved]** Code: `src/horor/mati.ts`.
+
+1. **The light must not find somebody before the story does.** Look at every still in which the torch passes a place where a person waits.
+2. **A hand that wants something shows the hold.** Raka reaches for a drawer and is stopped; a tug without a goal says less.
+3. **A mark on the body beats an empty place.** When the lamp comes on, four wet stripes on his hand prove what the darkness hid. Draw such marks in the skin itself; drops laid on top look like burns or lumps.
+4. **Silence is part of the mix.** After the sentence that turns the story nothing sounds for about 0.7 s (only the heart follows). That sentence is louder than everything until the lamp.
+5. **Measure the bed without the voices** for every half second. One bad value made all effects silent while the voices played on; `done()` in `hororSuara.mjs` now stops with an error.
 
 ## The worked example: sandal, 10 s
 

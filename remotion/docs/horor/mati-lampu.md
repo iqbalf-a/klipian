@@ -1,6 +1,17 @@
 # Mati lampu (Tadi Apa? #1), draft script, 2026-12-25
 
-Look horor, profile tadi-apa, about 36 s. The voice comes first (B88); the times below are a plan.
+Look horor, profile tadi-apa, about 36 s. The voice comes first (B88); the times below are a plan. Fitted on the same day to the two approved tests (DESIGN-horor.md 15 q, r).
+
+**Built 2026-12-26** (approved by ian the same day: "Sudah pas"): `src/horor/mati.ts` holds the real times (`AT`, `SAID`), 36 s. From `remotion/`:
+
+```bash
+node scripts/hororMati.test.mjs          # body, grip, lines
+node scripts/hororIbu.mjs mati sheet     # stills
+node scripts/hororIbu.mjs mati video     # silent picture
+node scripts/hororMati.mjs               # sound, then out/horor/ibu/mati-lampu.mp4
+```
+
+Voices: `mati-raka.wav`, `mati-ibu.wav` beside this file.
 
 **Judul:** Mati Lampu, Tangan Ibu Dingin Banget
 
@@ -8,27 +19,27 @@ Look horor, profile tadi-apa, about 36 s. The voice comes first (B88); the times
 
 | Detik | Gambar | Suara lain | Ucapan |
 |---|---|---|---|
-| 0–3 | Senter HP di tangan kanan baru menyala. Lorong rumah gelap. | Hujan pelan di atap | Raka: "Bu? Mati lampu, ya?" |
+| 0–3 | Senter di tangan kanan baru menyala. Lorong rumah gelap. | Hujan pelan di atap | Raka: "Bu? Mati lampu, ya?" |
 | 3–5 | Senter menyapu foto keluarga dan pintu kamar. | Suara Ibu jauh, dari kanan | Ibu: "Iya. Ibu lagi nyari lilin." |
-| 5–8 | Tangan kiri yang terayun tiba-tiba digenggam dari gelap. Kamera tersentak, lalu tenang. Hanya jari yang tampak. | Kain bergesek, hujan mengecil | Raka: "Ih, kaget. Kirain apa." |
-| 8–13 | Berjalan bergandengan. Tetesan air di lantai sebelah kiri. | Langkah Raka saja, tanpa langkah kedua | Raka: "Tangan Ibu dingin banget." |
-| 13–18 | Berhenti di laci. Tangan kiri mau membuka, tetapi genggaman tidak lepas. | Satu tetes air | Raka: "Lepas bentar, Bu." |
-| 18–20 | Jari pucat itu malah menggenggam lebih rapat. | Hujan berhenti | |
-| 20–24 | Cahaya kuning muncul di ujung kanan. Kamera naik: Ibu berdiri jauh di pintu dapur, memegang lilin. | Korek, lalu hening | Ibu: "Nah, ketemu, Ka." |
-| 24–28 | Ibu melihat ke sebelah kiri Raka. Senyumnya hilang. | Hening total | Ibu: "Ka... itu siapa yang kamu gandeng?" |
+| 5–8 | Tangan kiri yang terayun tiba-tiba digenggam dari gelap. Kamera tersentak, lalu tenang. Hanya jari dan lengan yang tampak, keluar dari pintu kamar yang gelap. | Kain bergesek, hujan mengecil | Raka: "Ih, kaget. Kirain apa." |
+| 8–13 | Berjalan bergandengan. Senter mengarah ke depan, jari pucat hanya di tepi bawah gambar, lengannya tidak tampak. Tetesan air di lantai sebelah kiri. | Langkah Raka saja, tanpa langkah kedua | Raka: "Tangan Ibu dingin banget." |
+| 13–18 | Berhenti di laci, tepat di samping pintu gelap yang kedua. Tangan kiri mau membuka, tetapi genggaman tidak lepas. | Satu tetes air | Raka: "Lepas bentar, Bu." |
+| 18–20 | Tangan ditarik, tetapi tidak lepas. | Hujan berhenti | |
+| 20–24 | Cahaya kuning muncul di ujung kanan. Kamera naik: Ibu berdiri jauh di pintu dapur sebagai siluet, lilinnya menyala di meja di belakangnya. | Korek, lalu hening | Ibu: "Nah, ketemu, Ka." |
+| 24–28 | Kepala Ibu menoleh ke sebelah kiri Raka dan berhenti di sana. Tangannya naik ke dada, ia mundur setengah langkah. | Hening total | Ibu: "Ka... itu siapa yang kamu gandeng?" |
 | 28–32 | Kamera tidak langsung menoleh. Pelan-pelan turun ke tangan. Jempol pucat mengusap tangan Raka sekali. | Napas Raka berhenti | |
 | 32–34 | Lampu menyala. Tidak ada siapa-siapa. Di tangan kiri ada bekas basah empat jari. | Kulkas menyala, TV dari kamar | |
-| 34–36 | Lampu mati lagi. Dalam gelap terdengar kain bergesek di sebelah kiri, lalu senter HP menyala. | Klik | kembali ke "Bu? Mati lampu, ya?" |
+| 34–36 | Lampu mati lagi. Dalam gelap terdengar kain bergesek di sebelah kiri, lalu senter menyala. | Klik | kembali ke "Bu? Mati lampu, ya?" |
 
 **Tanda yang bisa ditemukan saat menonton ulang**
 1. Ibu menjawab dari dapur dua detik sebelum tangan itu datang.
 2. Hanya ada satu suara langkah.
 3. Tetesan air hanya di sebelah kiri.
-4. Ibu memegang lilin dengan kedua tangan kering dan lengan baju panjang; tangan yang menggandeng tidak berlengan baju.
+4. Saat Ibu terlihat, kedua tangannya kosong dan ia jauh dari Raka, sementara tangan kiri Raka masih digenggam.
 
 **Batas:** wajah, badan, atau siluet utuh makhluk itu tidak pernah tampak. Ibu hanya terlihat dari jauh. Lampu berganti sekali-sekali, tidak berkedip cepat (15 m).
 
-**Yang perlu dibuat:** lorong rumah, laci, Ibu dengan lilin dari jauh, genggaman dua tangan, tangan pucat basah.
+**Yang perlu dibuat:** laci, pintu gelap kedua, berjalan sambil digandeng, bekas basah empat jari, lampu rumah menyala, suara. Sudah ada dan disetujui: lorong, siluet Ibu, genggaman, elusan jempol.
 
 ## Teks suara (Google AI Studio, dua rekaman terpisah)
 
@@ -81,3 +92,31 @@ Nah, ketemu, Ka.
 
 Ka... itu siapa yang kamu gandeng?
 ```
+
+## Teks unggahan (YouTube Shorts)
+
+Judul
+
+```
+Mati Lampu, Tangan Ibu Dingin Banget
+```
+
+Deskripsi
+
+```
+Mati lampu, hujan, dan Ibu lagi nyari lilin di dapur.
+
+Coba tonton dua kali. Tandanya sudah ada sejak awal.
+
+Cerita ini fiksi.
+
+#ceritahoror #horor #matilampu
+```
+
+Komentar pertama
+
+```
+Di detik berapa kamu mulai ngerasa ada yang aneh?
+```
+
+Sampul: detik 13, lorong dengan jari pucat di tepi kiri. Jangan pakai adegan Ibu di pintu dapur, karena itu membocorkan ceritanya. Bukan untuk anak-anak.

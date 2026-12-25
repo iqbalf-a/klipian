@@ -1,0 +1,14 @@
+// Ibu in the bodycam look: node scripts/hororIbu.mjs still [A B C] | sheet [from to step crop] | video. Add "genggam" first for the 9 s grip test, "mati" for Mati lampu (sound: hororMati.mjs). Writes out/horor/ibu/ (stills A outline, B soft face, C hands and candle; the 8 s motion test of A, silent).
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { bundle } from "@remotion/bundler";
+import { openBrowser, renderFrames, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
+
+const args = process.argv.slice(2), clip = ["genggam", "mati"].includes(args[0]) ? args.shift() : "gerak", [mode = "sheet", ...rest] = args, OUT = "out/horor/ibu", chromiumOptions = { gl: "angle" }, log = (l) => l.type === "error" && !l.text.includes("THREE.") && console.log(l.text.slice(0, 600)); fs.mkdirSync(OUT, { recursive: true });
+const serveUrl = await bundle({ entryPoint: path.resolve("src/horor/ibuEntry.tsx"), publicDir: path.resolve("public") }), jobs = async (list, go) => { const todo = [...list.entries()]; await Promise.all([0, 1, 2].map(async () => { const puppeteerInstance = await openBrowser("chrome", { chromiumOptions }); for (let j; (j = todo.shift()); ) await go(j[1], j[0], puppeteerInstance); await puppeteerInstance.close({ silent: true }).catch(() => {}); })); }, pick = (id) => selectComposition({ serveUrl, id, chromiumOptions });
+if (mode === "still") await jobs(rest.length ? rest : [..."ABC"], async (id, _i, puppeteerInstance) => renderStill({ composition: await pick(id), serveUrl, puppeteerInstance, output: `${OUT}/${id}.png`, onBrowserLog: log }));
+else { const composition = await pick(clip);
+  if (mode === "sheet") { const [from = 0, to = composition.durationInFrames - 1, step = 12, crop = ""] = rest, tmp = `${OUT}/lembar`; fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp); await renderFrames({ composition, serveUrl, inputProps: {}, outputDir: tmp, imageFormat: "jpeg", frameRange: [+from, +to], everyNthFrame: +step, concurrency: 3, scale: crop ? 1 : 0.4, chromiumOptions, logLevel: "error", onStart: () => {}, onFrameUpdate: () => {} }); const n = fs.readdirSync(tmp).sort(); n.forEach((f, i) => fs.renameSync(`${tmp}/${f}`, `${tmp}/${String(i).padStart(3, "0")}.jpg`)); execFileSync("ffmpeg", ["-v", "error", "-y", "-i", `${tmp}/%03d.jpg`, "-vf", `${crop ? `crop=${crop},` : ""}scale=380:-1,tile=5x${Math.ceil(n.length / 5)}:padding=6`, "-frames:v", "1", `${OUT}/lembar.png`]); fs.rmSync(tmp, { recursive: true }); } // sheet <from> <to> <step> <w:h:x:y>
+  else await renderMedia({ composition, serveUrl, codec: "h264", crf: 20, imageFormat: "jpeg", jpegQuality: 95, concurrency: 3, chromiumOptions, outputLocation: `${OUT}/${clip === "gerak" ? "ibu-siluet" : clip}.mp4`, onBrowserLog: log }); }
+fs.rmSync(serveUrl, { recursive: true, force: true }); console.log(mode, "ok"); process.exit(0);

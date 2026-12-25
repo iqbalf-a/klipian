@@ -13,7 +13,7 @@ const v3 = (p: P3) => new T.Vector3(...p), W = 0.95, H = 2.75, FAR = -10.5, NEAR
 
 type Surf = { color: string; rough?: number; metal?: number; paint?: (g: CanvasRenderingContext2D, s: number) => void; rep?: [number, number]; danger?: boolean; skin?: boolean; glow?: number; dead?: boolean };
 /** the look decides what a surface is made of */
-function material(id: LookId, o: Surf, prints?: T.Texture): T.Material {
+export function material(id: LookId, o: Surf, prints?: T.Texture): T.Material {
   const size = id === "ps1" ? 64 : 1024; let map: T.Texture | null = null;
   if (o.paint && id !== "lempung") { const c = document.createElement("canvas"); c.width = c.height = size; const g = c.getContext("2d")!; g.fillStyle = o.color; g.fillRect(0, 0, size, size); g.scale(size / 256, size / 256); o.paint(g, 256); if (id === "tinta") { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "saturation"; g.fillStyle = "#808080"; g.fillRect(0, 0, size, size); } map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.wrapS = map.wrapT = T.RepeatWrapping; if (o.rep) map.repeat.set(...o.rep); map.anisotropy = 8; if (id === "ps1") { map.magFilter = map.minFilter = T.NearestFilter; map.generateMipmaps = false; } }
   const color = map ? "#ffffff" : o.color, emissive = o.glow ? o.color : "#000000", emissiveIntensity = o.glow ?? 0;
@@ -22,7 +22,7 @@ function material(id: LookId, o: Surf, prints?: T.Texture): T.Material {
   if (id === "tinta") { const c = new T.Color(color), l = c.r * 0.3 + c.g * 0.6 + c.b * 0.1; return new T.MeshStandardMaterial({ map, color: o.danger ? "#ff1408" : new T.Color(l, l, l), roughness: 0.9, emissive: o.danger ? "#ff1408" : emissive, emissiveIntensity: o.danger ? 0.5 : emissiveIntensity, side: T.DoubleSide }); }
   return new T.MeshPhysicalMaterial({ map, bumpMap: map, bumpScale: o.skin ? 0 : 1.5, color, roughness: o.rough ?? 0.7, metalness: o.metal ?? 0, vertexColors: !!o.skin, emissive, emissiveIntensity, side: T.DoubleSide, ...(o.skin && !o.dead ? { sheen: 0.4, sheenColor: new T.Color("#d8765a"), sheenRoughness: 0.5 } : {}) });
 }
-const stains = (g: CanvasRenderingContext2D, seed: number, n: number, dark = "20,16,8") => { for (let i = 0; i < n; i++) { const x = hash(i, 1, seed) * 256, y = hash(i, 2, seed) * 256, r = 6 + 44 * hash(i, 3, seed), d = g.createRadialGradient(x, y, 0, x, y, r); d.addColorStop(0, `rgba(${dark},${0.1 + 0.22 * hash(i, 4, seed)})`); d.addColorStop(1, `rgba(${dark},0)`); g.fillStyle = d; g.fillRect(x - r, y - r, 2 * r, 2 * r); } for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${i % 2 ? "255,255,240" : "0,0,0"},.05)`; g.fillRect(hash(i, 5, seed) * 256, hash(i, 6, seed) * 256, 1.5, 1.5); } };
+export const stains = (g: CanvasRenderingContext2D, seed: number, n: number, dark = "20,16,8") => { for (let i = 0; i < n; i++) { const x = hash(i, 1, seed) * 256, y = hash(i, 2, seed) * 256, r = 6 + 44 * hash(i, 3, seed), d = g.createRadialGradient(x, y, 0, x, y, r); d.addColorStop(0, `rgba(${dark},${0.1 + 0.22 * hash(i, 4, seed)})`); d.addColorStop(1, `rgba(${dark},0)`); g.fillStyle = d; g.fillRect(x - r, y - r, 2 * r, 2 * r); } for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${i % 2 ? "255,255,240" : "0,0,0"},.05)`; g.fillRect(hash(i, 5, seed) * 256, hash(i, 6, seed) * 256, 1.5, 1.5); } };
 
 /* hands: bones as tapered capsules melted into one skin */
 const finger = (base: P3, yaw: number, lens: number[], bends: number[], r: number) => { let p = v3(base), pitch = 0; const parts: Sdf[] = [], pts = [p.clone()]; lens.forEach((l, i) => { pitch += bends[i]; const q = p.clone().add(new T.Vector3(Math.sin(yaw) * Math.cos(pitch) * l, -Math.sin(pitch) * l, -Math.cos(yaw) * Math.cos(pitch) * l)); parts.push(cap(p.toArray() as P3, q.toArray() as P3, r * (1 - 0.13 * i), r * (0.93 - 0.13 * i))); pts.push(q); p = q; }); return { f: U(...parts), pts, pitch, yaw }; };
@@ -59,7 +59,7 @@ export function fist() {
   return { skin: SU(0.008, SU(0.018, ...meta, cap([0.05, -0.002, 0.1], [0.1, -0.075, 0.37], 0.0245, 0.043)), ...fs, th), hot, thumb: t, sleeve: cap([0.071, -0.033, 0.213], [0.097, -0.071, 0.355], 0.043, 0.052), tips };
 }
 /** a right foot on the floor, toes to -z, with its shin */
-const foot = (shin: P3 = [0, 0.33, 0.21], ankle = 0.045) => { const x = [-0.026, -0.006, 0.011, 0.026, 0.039], z = [-0.212, -0.21, -0.2, -0.187, -0.171], r = [0.0135, 0.0098, 0.0092, 0.0088, 0.0082]; return { skin: SU(0.007, SU(0.025, cap([0, 0.045, 0.03], [0.004, 0.037, -0.09], 0.034, 0.031), ell([0.005, 0.034, -0.14], [0.044, 0.02, 0.045]), cap([0, 0.062, 0.022], shin, 0.031, ankle)), ...x.map((a, i) => cap([a * 0.9, 0.032, -0.165], [a, 0.03, z[i]], r[i], r[i] * 0.95))), x, z, r }; };
+export const foot = (shin: P3 = [0, 0.33, 0.21], ankle = 0.045) => { const x = [-0.026, -0.006, 0.011, 0.026, 0.039], z = [-0.212, -0.21, -0.2, -0.187, -0.171], r = [0.0135, 0.0098, 0.0092, 0.0088, 0.0082]; return { skin: SU(0.007, SU(0.025, cap([0, 0.045, 0.03], [0.004, 0.037, -0.09], 0.034, 0.031), ell([0.005, 0.034, -0.14], [0.044, 0.02, 0.045]), cap([0, 0.062, 0.022], shin, 0.031, ankle)), ...x.map((a, i) => cap([a * 0.9, 0.032, -0.165], [a, 0.03, z[i]], r[i], r[i] * 0.95))), x, z, r }; };
 
 export function createLorong(id: LookId) {
   const root = new T.Group(), ps1 = id === "ps1", clay = id === "lempung", fine = ps1 ? 54 : 150, seg = ps1 ? 6 : 28;
