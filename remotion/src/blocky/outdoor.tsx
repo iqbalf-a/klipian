@@ -7,6 +7,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { BokehPass } from "three/examples/jsm/postprocessing/BokehPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { fbm, materialMaps, type MaterialKind } from "../ricks3/proctex.ts";
 import { canvasTex, hash } from "./lowpoly.ts";
@@ -132,20 +133,21 @@ export function createSky(gl: T.WebGLRenderer, hour: keyof typeof HOURS) {
 }
 
 /** the lens: 4x antialiasing, shade where surfaces meet, a slight blur behind the subject, film tone. `focus()` gives the subject's distance;
- *  `hide` lists the glows, light cones and mist: they are left out of the depth passes, or they print dark shapes into the shade and the blur. */
-export const OutdoorLens: React.FC<{ focus: () => number; blur?: number; ao?: number; exposure?: number; hide?: T.Object3D[] }> = ({ focus, blur = 1, ao = 0.85, exposure = 1.02, hide }) => {
+ *  `hide` lists the glows, light cones and mist: they are left out of the depth passes, or they print dark shapes into the shade and the blur.
+ *  `bloom` = [strength, radius, threshold] lets a flame or a lamp bleed light; off when not given. */
+export const OutdoorLens: React.FC<{ focus: () => number; blur?: number; ao?: number; exposure?: number; hide?: T.Object3D[]; maxblur?: number; bloom?: [number, number, number] }> = ({ focus, blur = 1, ao = 0.85, exposure = 1.02, hide, maxblur = 0.006, bloom }) => {
   const { gl, scene, camera, size } = useThree();
   const fx = useMemo(() => {
     const r = gl.getPixelRatio(), composer = new EffectComposer(gl, new T.WebGLRenderTarget(size.width * r, size.height * r, { type: T.HalfFloatType, samples: 4 }));
     const g = new GTAOPass(scene, camera, size.width, size.height); g.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.4, thickness: 1.4, scale: 1.15, samples: 16 }); g.blendIntensity = ao;
-    const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.001, maxblur: 0.006 });
+    const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.001, maxblur });
     if (hide) for (const p of [g, bokeh]) {
       const render = p.render.bind(p) as (...a: unknown[]) => void;
       (p as { render: unknown }).render = (...a: unknown[]) => { const was = hide.map((o) => o.visible); hide.forEach((o) => (o.visible = false)); render(...a); hide.forEach((o, i) => (o.visible = was[i])); };
     }
-    for (const p of [new RenderPass(scene, camera), g, bokeh, new OutputPass()]) composer.addPass(p);
+    for (const p of [new RenderPass(scene, camera), g, bokeh, ...(bloom ? [new UnrealBloomPass(new T.Vector2(size.width, size.height), ...bloom)] : []), new OutputPass()]) composer.addPass(p);
     composer.setPixelRatio(r); composer.setSize(size.width, size.height); return { composer, bokeh };
-  }, [gl, scene, camera, size.width, size.height, ao, hide]);
+  }, [gl, scene, camera, size.width, size.height, ao, hide, maxblur, bloom]);
   useLayoutEffect(() => { const was = [gl.toneMapping, gl.toneMappingExposure] as const; gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = exposure; return () => { [gl.toneMapping, gl.toneMappingExposure] = was; }; }, [gl, exposure]);
   useLayoutEffect(() => () => { fx.composer.passes.forEach((p) => p.dispose()); fx.composer.dispose(); }, [fx]);
   useFrame(() => { const d = focus(), u = fx.bokeh.uniforms as Record<string, { value: number }>; u.focus.value = d; u.aperture.value = (0.0009 / Math.max(1, d / 6)) * blur; fx.composer.render(); }, 1);
