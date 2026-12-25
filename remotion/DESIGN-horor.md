@@ -19,7 +19,7 @@ Contents: [Current spec](#current-spec-by-topic) · [Shared rules that change](#
 | Speech | No narrator. The character whispers now and then, and is silent when the thing appears (15 h) |
 | Text | One small line under the torch light, only what is spoken. Never a title at the top (15 i) |
 | Sound | Made in code per video, on the same times as the picture (15 j) |
-| Fear | A rule, a sign, a broken rule, a consequence. Suggest first, show late, show little (15 k) |
+| Fear | The story leads. The ghost shows only in parts, never a clear face or a whole body (15 k) |
 | Loop | The picture resets in the dark (15 l) |
 | Safety | At most 3 flashes in any second. No gore, no real victims (15 m) |
 
@@ -101,7 +101,7 @@ Still binding as written: B24 (safe area), B42, B61, B70 and B89 (nothing taken 
 3. **Light that comes back glares** for about a quarter of a second (`glare`), as a camera needs time to adapt.
 4. **Red** is for one far lamp and for danger, never decoration. Eyes and pale skin are the only other bright accents.
 5. Everyday colours elsewhere: green oil paint below, cream wall above, brown doors, checked tiles. Saturated enough to read on a phone.
-6. **The apparition is a black shape in front of a lighter background.** It is read by its outline, so there must be something brighter behind it.
+6. **A part of the ghost must be readable in one second:** a pale hand on a dark ground, a dark shape in front of something lighter.
 
 ### g. The place and the first second
 
@@ -123,6 +123,7 @@ Still binding as written: B24 (safe area), B42, B61, B70 and B89 (nothing taken 
 6. **Lines finish before a loud event,** or are cut by it on purpose. The rule ends at 2.55 s, the knock comes at 2.62 s.
 7. A line may be answered by the world: "Nyala, dong" ends and the torch comes on.
 8. Everyday spoken Indonesian: "nggak", "dong", short, unfinished. The profile sets the person, the age and the dialect.
+9. **Other people may talk with them** in a story of 30 s and more. Each speaker is a separate take, has a place in the room (side, distance, echo) and is heard from there. Subtitles stay the same for everybody; who speaks is clear from the picture or the sound. The one who films speaks normally at first and whispers only with a reason. **[proposal]**
 
 **The voice text** (voice first, B88) goes out as separate copy blocks, each with its label above it. The voice comes from the profile; the test used `Enceladus` in Google AI Studio. Style instructions that worked:
 
@@ -141,7 +142,7 @@ Change the person and the place for each story, and add one short note per line 
 1. **Only what is spoken,** at the time it is spoken. No title, no hook text, no label, no "part 2". The hook line for the feed belongs in the upload title.
 2. One line, Outfit 600, 62 px, off-white `#f4f1e6`, a soft black glow, no box and no coloured word. Sentence case with the pauses written: "Kata Ibu kos..." then "jangan hitung sandalnya."
 3. **Place:** centred at y 1420, in the dark just under the torch circle and between the hands. It stays there for the whole video. At most about 24 characters; a longer line is split in time, not in two rows.
-4. The line leaves when the next one starts or within 0.2 s of its last word. **No text while the apparition is on screen.**
+4. The line leaves when the next one starts or within 0.2 s of its last word. **No text while a part of the ghost is the subject of the shot,** unless someone speaks.
 5. **The camera overlay** (a blinking REC, a date and a running clock) is DM Mono 34 px and stays inside the safe area (B24: x 60 to 930, y 120 to 1730). It never carries story text. The clock runs in real seconds and starts again with the loop.
 6. Check the subtitle on a still of every line: it must not lie on a finger, the torch or the bright floor.
 
@@ -162,18 +163,27 @@ Half of the fear is here. `scripts/hororSuara.mjs` makes everything from noise a
 
 ### k. How the fear is built
 
+(ian 2026-12-25: "konten horor nantinya tidak melihatkan hantu yang jelas depan muka, tapi lebih ke cerita dengan hantu muncul sedikit sedikit ... jadi viewer lebih mengikuti ceritanya".) **This binds every new video:**
+- **The viewer follows a small story:** a chore, a question, a talk between two people. The fear is in what does not fit, not in a figure that jumps up.
+- **The ghost is seen only in parts:** a hand, a back, feet, a shadow, a reflection, a voice. Never a clear face to the camera, never the whole body in the light. The whole outline at the end of the 10 s test is the past, not the model.
+- **Each part has an excuse at first** ("tangan Ibu dingin banget"). The excuse breaks later.
+- **The turn is a sentence or a detail** that changes the first scene, about 65 to 80 % in, followed by two or three seconds of near silence. A loud hit is optional.
+- **Play fair:** at least two signs are on screen or in the sound from the start, and a second viewing finds them. The side a voice comes from is a sign too.
+
+Two shapes work. *The talk* (the first choice): a normal line, a sign with an excuse, a sign without one, the sentence that turns it, silence, the loop. *The rule* (the 10 s test):
+
 1. **The rule.** One short, odd, everyday prohibition in the first 2.5 s. It names the object to watch.
 2. **A normal look** at that object, without comment.
 3. **A distraction** (a sound on the other side), and the world changes behind the viewer's back.
 4. **The first sign:** the object is wrong. The character doubts, does not explain.
 5. **It comes closer** while the light is gone: only sound.
 6. **Partial view:** a hand, two eyes, footprints. Wrong but not whole.
-7. **The consequence,** using the same object: the sandals are filled. Then look up: the outline, about one second.
+7. **The consequence,** using the same object: the sandals are filled. (The test then looked up at the whole outline; a new video stops before that.)
 8. **Dark, and round again.** Nothing is solved, nothing is explained.
 
-Rules for it:
-- One idea per video. All signs belong to the one object and the one rule.
-- Show the apparition whole at most once, late (after about 80 % of the time), and shortly. Its movement is slow or none. It does not run at the camera.
+Rules for both:
+- One idea per video. All signs belong to the one oddity.
+- A part of the ghost stays about a second, moves slowly or not at all, and never runs at the camera.
 - Each sign is a little nearer than the one before.
 - For 30 to 60 s use the same shape with two or three signs between steps 4 and 6, each in a new part of the place, and a quieter stretch before the end **[proposal]**. Do not stretch the 10 s events.
 - The person acts as a person would: turns to a sound, hits a dead torch, steps back. If a viewer asks "why does he not just leave", the story needs a reason in the picture.
@@ -222,6 +232,7 @@ Look at stills first; the full render takes minutes because every frame is drawn
 ### p. Not done yet
 
 - `-create horor` is not wired. It needs the same places as blocky did (B146): the contract, the brief, the schema, `pack_check`, `styleCheck`, the Motion render, the skill zips with an example.
+- Seeing another living person (Ibu, a brother) is new: only hands, feet and a black shape exist in the kit. Start with a person far away, from behind or in weak light.
 - Tried only at 10 s, in one place, with one voice. Lengths of 30 to 60 s, stairs, outdoors, a phone light in place of the torch and a second speaker are untested.
 - The skin still looks slightly like a game. Pores and small creases are the next thing to improve.
 - The subtitle's place is inside the measured YouTube area. TikTok and Instagram are not checked on a phone.
