@@ -221,7 +221,7 @@ def read_text(look: str | None) -> str:
     """Implementation references after the guide selection at the beginning of the brief."""
     extras = {
         "iso": "the kit `remotion/src/components/Iso*.tsx`",
-        "ricks": "the kit `remotion/src/ricks3/` and its worked examples `remotion/videos/penjual-berondong-yang-memangg/` (camera, acting, words, structure) and `remotion/videos/tukang-cor-yang-menyiram-lanta/` (the set: modelled props and materials made in code, B105, B112; learn HOW its hose gun, crowbar, tap and calendar are modelled, never reuse them, B42/B89)",
+        "ricks": "the kit `remotion/src/ricks3/` and its worked examples `remotion/videos/tukang-jalan-yang-menggergaji/` (the gliding camera, the ink line, the lively acting, the pieces of its props, the loop, B184 to B191) and `remotion/videos/penjaga-lapangan-yang-melubang/` (camera heights, group framing); learn HOW they are made, never reuse their set, people or props (B42/B89)",
         "blocky": "the camera guide `remotion/docs/BLOCKY-CAMERA.md`, the kit `remotion/src/blocky/`, its worked examples `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), the text kit `remotion/src/blocky/BlockText.tsx` and the sound kit `remotion/src/blocky/synth.ts` (B147)",
     }
     return f" Inspect {extras[look]}." if look in extras else ""

@@ -3,6 +3,8 @@ What `-create` means is written once in klipian/create_contract.py. If this fail
 (the repo skill) and rebuild the zips. Also checks the kit (word times from a wav) works from the zip alone."""
 import json
 import math
+import posixpath
+import re
 import struct
 import subprocess
 import sys
@@ -216,6 +218,17 @@ class SkillSync(unittest.TestCase):
         finally:
             paths._profile.reset(token)
 
+    def test_the_instructions_name_only_what_the_pack_holds(self):
+        # B192: each pack carries DESIGN.md and its own look's guide, and an example video the brief or HOW-TO.md names is in it
+        for bundle, z in ((self.claude, self.claude_zip), (self.chatgpt, self.chatgpt_zip), (self.instant, self.instant_zip), (self.gpt_instant, self.gpt_instant_zip)):
+            for look in motion_skill.LOOKS:
+                base = next(n for n in bundle if n.endswith(f"/references/{look}/brief.md"))[:-len("brief.md")]
+                have = {n[len(base) + 5:] for n in z.namelist() if n.startswith(base + "pack/")}
+                self.assertEqual({n for n in have if re.fullmatch(r"DESIGN[\w-]*\.md", n)}, {"DESIGN.md", f"DESIGN-{look}.md"})
+                for text in (bundle[base + "brief.md"], bundle[base + "pack/HOW-TO.md"]):
+                    for slug in re.findall(r"(?:videos|examples/\w+)/([a-z0-9-]{12,})/", text):
+                        self.assertTrue(any(n.startswith(f"examples/{look}/{slug}/") for n in have), f"{look}: {slug}")
+
     def test_every_example_passes_todays_checks(self):
         # B168: the zips teach by their examples, so each one passes the checker the import runs (an old one-place example taught B75 and B106 g wrong)
         beside = Path(tempfile.mkdtemp())                                                              # tokens.ts and sfx-names.md beside it, as in a zip: those checks run too
@@ -229,9 +242,15 @@ class SkillSync(unittest.TestCase):
             self.assertTrue([f for f in pack_check.check(flat) if "B177" in f])
             for look, slugs in motion_pack.EXAMPLES.items():
                 for slug in slugs:
-                    self.assertEqual(pack_check.check(REPO / "remotion" / "videos" / slug), [], f"{look}: {slug}")
+                    copy = Path(tempfile.mkdtemp()) / "video-baru"                                       # B192: under a new name, as an AI copies it: no exemption list for old videos covers for it
+                    shutil.copytree(REPO / "remotion" / "videos" / slug, copy)
+                    self.assertEqual(pack_check.check(copy), [], f"{look}: {slug}")
+                    if slug == motion_pack.EXAMPLES["ricks"][0]:
+                        warns = pack_check.ricks3_look_warnings(copy)
+                        self.assertFalse([w for w in warns if re.search(r"B1(89|90|91)", w)], warns)     # the main ricks model glides, has the ink line and the loop
         finally:
             pack_check.HERE = here
+        self.assertIn("createSoft3D", "".join(f.read_text(encoding="utf-8") for f in (REPO / "remotion" / "videos" / motion_pack.EXAMPLES["blocky"][0]).glob("*.ts*")))
         main_iso = REPO / "remotion" / "videos" / motion_pack.EXAMPLES["iso"][0]                  # B172: the main iso model shows the textured look of DESIGN-iso 10
         self.assertTrue(any("ISO_VIVID" in f.read_text(encoding="utf-8") for f in main_iso.glob("*.tsx")), main_iso.name)
 
@@ -264,6 +283,11 @@ class SkillSync(unittest.TestCase):
             for f in ("render.mjs", "scripts/instant.mjs", "src/Root.tsx", "src/videoRegistry.ts", "sfx/synth.mjs", "sfx/music.mjs", "package-lock.json", "public/fonts/Outfit-Bold.ttf", "templates/video/story.json"):
                 self.assertIn(f"{root}/references/engine/{f}", names, f)
             self.assertFalse([n for n in names if n.endswith(".wav")], "the sounds are made by sfx/synth.mjs, not shipped")
+            engine = {n.split("/references/engine/")[1] for n in names if "/references/engine/" in n}     # B192: one import that is not shipped and no video renders
+            for n in sorted(e for e in engine if e.startswith(("src/", "videos/")) and e.endswith((".ts", ".tsx"))):
+                for spec in re.findall(r"""^\s*(?:import|export)\b[^;"']*?["'](\.{1,2}/[^"']+)["']""", z.read(f"{root}/references/engine/{n}").decode("utf-8"), re.M):
+                    target = posixpath.normpath(posixpath.join(posixpath.dirname(n), spec))
+                    self.assertTrue(any(target + x in engine for x in motion_pack.SUFFIXES), f"{n} imports {spec}, not in the engine")
             skill = texts[f"{root}/SKILL.md"]
             self.assertIn("name: klipian-create-instant", skill)
             self.assertIn("node scripts/instant.mjs", skill)

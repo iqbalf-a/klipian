@@ -12,13 +12,14 @@ from pathlib import Path
 from . import motion_brief, outgoing, paths
 
 REMOTION = paths.ROOT / "remotion"
-# approved videos per look (ricks: the ricks3 kit since 2026-12-01; since 2026-12-06 the first, berondong, is made to every rule up to B125 and the second, tukang cor, is the newest set made in code (B105, B112); telur and ibu-kos were made before B107 to B125), the FIRST is the main model: they differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
-# 2d: the first has several places (B75); the second, the newest 2d video, passes every check of today (B168: an older one-place video failed B75).
+# approved videos per look, two each, the FIRST is the main model: it follows the newest rules of its DESIGN-<look>.md (B192). They differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
+# ricks: the first has the gliding camera, ink line, lively people and the loop before frame 0 (B184 to B191); the second is the camera benchmark DESIGN-ricks.md names.
+# 2d: the first is the battery video (ian 2026-12-25: three places, a cut-open remote, no people); the second has the people, in the B131 build (cast.tsx).
 # iso: the first is the textured look of DESIGN-iso 10 (ISO_VIVID, makeShade, a busy set, no empty backdrop) and a machine that runs all video long (section 9), revised with ian (B172);
-# the second has four places, a real-size fridge, a thick door (IsoTurned) and an opened cabin (IsoCavity) (B106), drawn in the older flat colours.
-EXAMPLES = {"iso": ("anak-tangga-eskalator-pulang-l", "apa-yang-terjadi-di-dalam-kulk"), "2d": ("minum-air-es-habis-makan-bikin", "habis-makan-permen-anak-jadi-h"),
-            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("penjual-berondong-yang-memangg", "tukang-cor-yang-menyiram-lanta", "penjaga-lapangan-yang-melubang"),
-            "blocky": ("di-kota-ini-semua-orang-mening", "di-kota-ini-angka-di-atas-kepa")}    # blocky (B146 to B148, B163): the newest two, both made after B147's pace, text and own sound
+# the second is the textured look over several places (section 12); the fridge video left the list: a copy of it is refused (allowOverlap, B127) and its colours are the old flat ones.
+EXAMPLES = {"iso": ("anak-tangga-eskalator-pulang-l", "perjalanan-koper-di-bandara"), "2d": ("baterai-remote-diputar-putar-k", "habis-makan-permen-anak-jadi-h"),
+            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("tukang-jalan-yang-menggergaji", "penjaga-lapangan-yang-melubang"),
+            "blocky": ("di-kota-ini-gedung-pindah-temp", "di-kota-ini-semua-orang-mening")}    # blocky: the first is Soft 3D (the simple city, createSoft3D, B186), the second the classic finish
 SKIP_FILES = {"TREATMENT.md"}                          # the treatment text of a video is not part of the example
 TEXT = {".ts", ".tsx", ".json", ".mjs", ".md", ".txt"}
 ALWAYS = ("schema.ts", "catalog.ts")                  # the story schema and the lists of what exists: every video is written against them
@@ -53,8 +54,8 @@ Then say: look, slug, and which DESIGN.md rules you could not check without a re
 
 RICKS_RULES = "".join(f"- Look ricks: {t}\n" for t in motion_brief.RICKS_TEXTS)       # one source (motion_brief.py): the brief, this pack and the skill say the same
 SRC_NOTE = "The code of `src/` is NOT in this pack. Do not invent a component or a prop the example does not use; klipian checks the video when it is imported."
-SRC_NOTE_RICKS = "`src/ricks3/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names the kit exports (`Person`, `makeCast`, `Beat`, `RicksScene`, `Captions`, `Shot`, `V`, `RBox`, `PBRMat`, `PHGround`, `Lathe`, `Tube`, `Bevel`, `Extrude`, `Blob`, ...), copy how `examples/ricks/penjual-berondong-yang-memangg/` uses them (and `examples/ricks/tukang-cor-yang-menyiram-lanta/world.tsx` for the B105, B112 set made in code), never edit `src/`; klipian checks the video when it is imported."
-SRC_NOTE_BLOCKY = "`src/blocky/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/blocky/di-kota-ini-semua-orang-mening/` uses them (index.tsx, cast.ts, world.ts, sfx.ts), never edit `src/`; klipian checks the video when it is imported."
+SRC_NOTE_RICKS = "`src/ricks3/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names the kit exports (`Person`, `makeCast`, `Beat`, `RicksScene`, `Captions`, `Shot`, `V`, `RBox`, `PBRMat`, `PHGround`, `Lathe`, `Tube`, `Bevel`, `Extrude`, `Blob`, ...), copy how `examples/ricks/tukang-jalan-yang-menggergaji/` uses them (the gliding camera, the ink line, the lively people, the loop: B184 to B191), never edit `src/`; klipian checks the video when it is imported."
+SRC_NOTE_BLOCKY = "`src/blocky/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/blocky/di-kota-ini-gedung-pindah-temp/` uses them (Soft 3D: index.tsx, cast.ts, world.ts, lens.tsx, sfx.ts; `examples/blocky/di-kota-ini-semua-orang-mening/` is the classic finish), never edit `src/`; klipian checks the video when it is imported."
 LITE_HOWTO = HOWTO.split("## What is in this pack")[0] + """## What is in this pack (the SMALL pack: made to cost few tokens)
 - `DESIGN-lite.md`: the rules you must follow (the spec table, layout, text, the quality bar, the hand-back checklist). Read it and the selected look guide in full. Available look guides: {look_guides}.
 - `examples/{looks}/`: the approved video(s) of the look. **Read the first one whole (index.tsx, plan.ts, sfx.ts, set.json or cast.ts and world.tsx, story.json) and copy its structure, its imports and its style: it is the main reference.** Where there is a second one, read it for how it differs (another set, another hero, another way to time the parts). Never reuse their set, hero, people or props.
