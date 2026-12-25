@@ -7,7 +7,7 @@
     "Apa yang Terjadi di Ujung Pulpen Saat Dicoret-coret?"
   ],
   "look": "2d",
-  "duration": 61.2,
+  "duration": 56.88,
   "captions": true,
   "thumb": "Dicoret, *keluar lagi*?",
   "music": {
@@ -17,7 +17,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3,
+      "dur": 3.26,
       "narration": "Pulpen macet, langsung kamu coret-coret?",
       "text": "Dicoret, keluar lagi?",
       "scene": {
@@ -30,12 +30,39 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pulpen",
+          "a": 0.0,
+          "b": 0.34
+        },
+        {
+          "w": "macet,",
+          "a": 0.34,
+          "b": 0.92
+        },
+        {
+          "w": "langsung",
+          "a": 1.22,
+          "b": 1.58
+        },
+        {
+          "w": "kamu",
+          "a": 1.58,
+          "b": 1.78
+        },
+        {
+          "w": "coret-coret?",
+          "a": 1.78,
+          "b": 2.4
+        }
+      ]
     },
     {
       "id": "duga",
       "kind": "normal",
-      "dur": 4,
+      "dur": 4.78,
       "narration": "Kamu kira tintanya habis. Padahal, isinya masih setengah.",
       "text": "Tintanya habis?",
       "scene": {
@@ -44,12 +71,54 @@
       },
       "sfx": "none",
       "kicker": "DUGAAN PERTAMA",
-      "headline": "Tintanya habis?"
+      "headline": "Tintanya habis?",
+      "words": [
+        {
+          "w": "Kamu",
+          "a": 0.0,
+          "b": 0.68
+        },
+        {
+          "w": "kira",
+          "a": 0.68,
+          "b": 1.04
+        },
+        {
+          "w": "tintanya",
+          "a": 1.04,
+          "b": 1.44
+        },
+        {
+          "w": "habis.",
+          "a": 1.44,
+          "b": 1.96
+        },
+        {
+          "w": "Padahal,",
+          "a": 2.42,
+          "b": 3.1
+        },
+        {
+          "w": "isinya",
+          "a": 3.42,
+          "b": 3.58
+        },
+        {
+          "w": "masih",
+          "a": 3.58,
+          "b": 3.8
+        },
+        {
+          "w": "setengah.",
+          "a": 3.8,
+          "b": 4.36
+        }
+      ]
     },
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 8.1,
       "narration": "Coretan pertama, kosong. Kedua, masih kosong. Eh, coretan kelima, tintanya keluar lagi!",
       "text": "Coretan ke-5",
       "scene": {
@@ -58,12 +127,74 @@
       },
       "sfx": "none",
       "kicker": "DICORET TERUS",
-      "headline": "Coretan ke-5"
+      "headline": "Coretan ke-5",
+      "words": [
+        {
+          "w": "Coretan",
+          "a": 0.0,
+          "b": 0.32
+        },
+        {
+          "w": "pertama,",
+          "a": 0.32,
+          "b": 0.72
+        },
+        {
+          "w": "kosong.",
+          "a": 1.16,
+          "b": 1.62
+        },
+        {
+          "w": "Kedua,",
+          "a": 2.48,
+          "b": 3.16
+        },
+        {
+          "w": "masih",
+          "a": 3.7,
+          "b": 3.96
+        },
+        {
+          "w": "kosong.",
+          "a": 3.96,
+          "b": 4.6
+        },
+        {
+          "w": "Eh,",
+          "a": 4.98,
+          "b": 5.1
+        },
+        {
+          "w": "coretan",
+          "a": 5.4,
+          "b": 5.68
+        },
+        {
+          "w": "kelima,",
+          "a": 5.68,
+          "b": 6.16
+        },
+        {
+          "w": "tintanya",
+          "a": 6.48,
+          "b": 6.84
+        },
+        {
+          "w": "keluar",
+          "a": 6.84,
+          "b": 7.04
+        },
+        {
+          "w": "lagi!",
+          "a": 7.04,
+          "b": 7.48
+        }
+      ]
     },
     {
       "id": "tanya",
       "kind": "normal",
-      "dur": 4,
+      "dur": 2.8,
       "narration": "Nggak ada yang kamu isi ulang. Kok bisa?",
       "text": "Tanpa isi ulang",
       "scene": {
@@ -72,12 +203,54 @@
       },
       "sfx": "none",
       "kicker": "PULPENNYA SAMA",
-      "headline": "Tanpa isi ulang"
+      "headline": "Tanpa isi ulang",
+      "words": [
+        {
+          "w": "Nggak",
+          "a": 0.0,
+          "b": 0.42
+        },
+        {
+          "w": "ada",
+          "a": 0.42,
+          "b": 0.56
+        },
+        {
+          "w": "yang",
+          "a": 0.56,
+          "b": 0.66
+        },
+        {
+          "w": "kamu",
+          "a": 0.66,
+          "b": 0.82
+        },
+        {
+          "w": "isi",
+          "a": 0.82,
+          "b": 1.0
+        },
+        {
+          "w": "ulang.",
+          "a": 1.0,
+          "b": 1.34
+        },
+        {
+          "w": "Kok",
+          "a": 1.6,
+          "b": 1.84
+        },
+        {
+          "w": "bisa?",
+          "a": 1.84,
+          "b": 2.28
+        }
+      ]
     },
     {
       "id": "bola",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 4.52,
       "narration": "Coba lihat ujungnya dari dekat. Ada bola logam kecil yang bisa berputar.",
       "text": "Ada bola kecil",
       "scene": {
@@ -86,12 +259,74 @@
       },
       "sfx": "none",
       "kicker": "UJUNG PULPEN",
-      "headline": "Ada bola kecil"
+      "headline": "Ada bola kecil",
+      "words": [
+        {
+          "w": "Coba",
+          "a": 0.0,
+          "b": 0.54
+        },
+        {
+          "w": "lihat",
+          "a": 0.54,
+          "b": 0.72
+        },
+        {
+          "w": "ujungnya",
+          "a": 0.72,
+          "b": 1.04
+        },
+        {
+          "w": "dari",
+          "a": 1.04,
+          "b": 1.18
+        },
+        {
+          "w": "dekat.",
+          "a": 1.18,
+          "b": 1.46
+        },
+        {
+          "w": "Ada",
+          "a": 1.76,
+          "b": 2.26
+        },
+        {
+          "w": "bola",
+          "a": 2.26,
+          "b": 2.62
+        },
+        {
+          "w": "logam",
+          "a": 2.62,
+          "b": 2.96
+        },
+        {
+          "w": "kecil",
+          "a": 2.96,
+          "b": 3.34
+        },
+        {
+          "w": "yang",
+          "a": 3.34,
+          "b": 3.46
+        },
+        {
+          "w": "bisa",
+          "a": 3.46,
+          "b": 3.64
+        },
+        {
+          "w": "berputar.",
+          "a": 3.64,
+          "b": 4.18
+        }
+      ]
     },
     {
       "id": "kerja",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 5.72,
       "narration": "Waktu kamu menulis, bola itu menggelinding. Tinta dari dalam ikut terbawa ke kertas.",
       "text": "Bola membawa tinta",
       "scene": {
@@ -100,12 +335,79 @@
       },
       "sfx": "none",
       "kicker": "SAAT MENULIS",
-      "headline": "Bola membawa tinta"
+      "headline": "Bola membawa tinta",
+      "words": [
+        {
+          "w": "Waktu",
+          "a": 0.0,
+          "b": 0.46
+        },
+        {
+          "w": "kamu",
+          "a": 0.46,
+          "b": 0.66
+        },
+        {
+          "w": "menulis,",
+          "a": 0.66,
+          "b": 1.14
+        },
+        {
+          "w": "bola",
+          "a": 1.4,
+          "b": 1.62
+        },
+        {
+          "w": "itu",
+          "a": 1.62,
+          "b": 1.94
+        },
+        {
+          "w": "menggelinding.",
+          "a": 1.94,
+          "b": 2.68
+        },
+        {
+          "w": "Tinta",
+          "a": 3.14,
+          "b": 3.58
+        },
+        {
+          "w": "dari",
+          "a": 3.58,
+          "b": 3.78
+        },
+        {
+          "w": "dalam",
+          "a": 3.78,
+          "b": 4.12
+        },
+        {
+          "w": "ikut",
+          "a": 4.12,
+          "b": 4.68
+        },
+        {
+          "w": "terbawa",
+          "a": 4.68,
+          "b": 5.16
+        },
+        {
+          "w": "ke",
+          "a": 5.16,
+          "b": 5.3
+        },
+        {
+          "w": "kertas.",
+          "a": 5.3,
+          "b": 5.72
+        }
+      ]
     },
     {
       "id": "kering",
       "kind": "normal",
-      "dur": 7,
+      "dur": 5.46,
       "narration": "Kalau lama nggak dipakai, tinta di sekitar bola bisa mengering dan menyumbat jalan keluarnya.",
       "text": "Ujungnya tersumbat",
       "scene": {
@@ -114,12 +416,84 @@
       },
       "sfx": "none",
       "kicker": "LAMA NGGAK DIPAKAI",
-      "headline": "Ujungnya tersumbat"
+      "headline": "Ujungnya tersumbat",
+      "words": [
+        {
+          "w": "Kalau",
+          "a": 0.0,
+          "b": 0.9
+        },
+        {
+          "w": "lama",
+          "a": 0.9,
+          "b": 1.12
+        },
+        {
+          "w": "nggak",
+          "a": 1.12,
+          "b": 1.22
+        },
+        {
+          "w": "dipakai,",
+          "a": 1.22,
+          "b": 1.82
+        },
+        {
+          "w": "tinta",
+          "a": 2.14,
+          "b": 2.4
+        },
+        {
+          "w": "di",
+          "a": 2.4,
+          "b": 2.52
+        },
+        {
+          "w": "sekitar",
+          "a": 2.52,
+          "b": 2.8
+        },
+        {
+          "w": "bola",
+          "a": 2.8,
+          "b": 3.04
+        },
+        {
+          "w": "bisa",
+          "a": 3.04,
+          "b": 3.28
+        },
+        {
+          "w": "mengering",
+          "a": 3.28,
+          "b": 3.66
+        },
+        {
+          "w": "dan",
+          "a": 3.66,
+          "b": 3.82
+        },
+        {
+          "w": "menyumbat",
+          "a": 3.82,
+          "b": 4.28
+        },
+        {
+          "w": "jalan",
+          "a": 4.28,
+          "b": 4.54
+        },
+        {
+          "w": "keluarnya.",
+          "a": 4.54,
+          "b": 4.92
+        }
+      ]
     },
     {
       "id": "gesek",
       "kind": "result",
-      "dur": 7.5,
+      "dur": 7.4,
       "narration": "Nah, saat kamu coret-coret, gesekan kertas memutar bolanya. Tinta kering yang menyumbat bisa ikut terlepas.",
       "text": "Sumbatannya lepas",
       "scene": {
@@ -128,12 +502,89 @@
       },
       "sfx": "none",
       "kicker": "SAAT DICORET",
-      "headline": "Sumbatannya lepas"
+      "headline": "Sumbatannya lepas",
+      "words": [
+        {
+          "w": "Nah,",
+          "a": 0.0,
+          "b": 0.56
+        },
+        {
+          "w": "saat",
+          "a": 0.74,
+          "b": 1.08
+        },
+        {
+          "w": "kamu",
+          "a": 1.08,
+          "b": 1.3
+        },
+        {
+          "w": "coret-coret,",
+          "a": 1.3,
+          "b": 2.16
+        },
+        {
+          "w": "gesekan",
+          "a": 2.34,
+          "b": 2.82
+        },
+        {
+          "w": "kertas",
+          "a": 2.82,
+          "b": 3.14
+        },
+        {
+          "w": "memutar",
+          "a": 3.14,
+          "b": 3.58
+        },
+        {
+          "w": "bolanya.",
+          "a": 3.58,
+          "b": 4.04
+        },
+        {
+          "w": "Tinta",
+          "a": 4.5,
+          "b": 4.84
+        },
+        {
+          "w": "kering",
+          "a": 4.84,
+          "b": 5.1
+        },
+        {
+          "w": "yang",
+          "a": 5.1,
+          "b": 5.22
+        },
+        {
+          "w": "menyumbat",
+          "a": 5.22,
+          "b": 5.7
+        },
+        {
+          "w": "bisa",
+          "a": 5.7,
+          "b": 6.12
+        },
+        {
+          "w": "ikut",
+          "a": 6.12,
+          "b": 6.38
+        },
+        {
+          "w": "terlepas.",
+          "a": 6.38,
+          "b": 6.96
+        }
+      ]
     },
     {
       "id": "alir",
       "kind": "normal",
-      "dur": 4,
+      "dur": 3.86,
       "narration": "Jalannya terbuka, tinta di belakangnya mengalir lagi.",
       "text": "Jalannya terbuka",
       "scene": {
@@ -142,12 +593,49 @@
       },
       "sfx": "none",
       "kicker": "TINTA MENGALIR",
-      "headline": "Jalannya terbuka"
+      "headline": "Jalannya terbuka",
+      "words": [
+        {
+          "w": "Jalannya",
+          "a": 0.0,
+          "b": 0.64
+        },
+        {
+          "w": "terbuka,",
+          "a": 0.64,
+          "b": 1.1
+        },
+        {
+          "w": "tinta",
+          "a": 1.52,
+          "b": 1.78
+        },
+        {
+          "w": "di",
+          "a": 1.78,
+          "b": 1.9
+        },
+        {
+          "w": "belakangnya",
+          "a": 1.9,
+          "b": 2.38
+        },
+        {
+          "w": "mengalir",
+          "a": 2.38,
+          "b": 3.0
+        },
+        {
+          "w": "lagi.",
+          "a": 3.0,
+          "b": 3.32
+        }
+      ]
     },
     {
       "id": "kardus",
       "kind": "tips",
-      "dur": 6.5,
+      "dur": 6.1,
       "narration": "Masih bandel? Coba coret di kardus. Permukaannya lebih kasar, bolanya lebih gampang berputar.",
       "text": "Coba di kardus",
       "scene": {
@@ -156,12 +644,79 @@
       },
       "sfx": "none",
       "kicker": "MASIH MACET",
-      "headline": "Coba di kardus"
+      "headline": "Coba di kardus",
+      "words": [
+        {
+          "w": "Masih",
+          "a": 0.0,
+          "b": 0.62
+        },
+        {
+          "w": "bandel?",
+          "a": 0.62,
+          "b": 0.98
+        },
+        {
+          "w": "Coba",
+          "a": 1.34,
+          "b": 1.6
+        },
+        {
+          "w": "coret",
+          "a": 1.6,
+          "b": 1.84
+        },
+        {
+          "w": "di",
+          "a": 1.84,
+          "b": 1.92
+        },
+        {
+          "w": "kardus.",
+          "a": 1.92,
+          "b": 2.32
+        },
+        {
+          "w": "Permukaannya",
+          "a": 2.66,
+          "b": 3.14
+        },
+        {
+          "w": "lebih",
+          "a": 3.14,
+          "b": 3.32
+        },
+        {
+          "w": "kasar,",
+          "a": 3.32,
+          "b": 3.82
+        },
+        {
+          "w": "bolanya",
+          "a": 4.12,
+          "b": 4.5
+        },
+        {
+          "w": "lebih",
+          "a": 4.5,
+          "b": 4.7
+        },
+        {
+          "w": "gampang",
+          "a": 4.7,
+          "b": 5.08
+        },
+        {
+          "w": "berputar.",
+          "a": 5.08,
+          "b": 5.6
+        }
+      ]
     },
     {
       "id": "habis",
       "kind": "tips",
-      "dur": 5,
+      "dur": 4.18,
       "narration": "Tapi kalau isinya memang kosong, dicoret sampai sobek pun percuma.",
       "text": "Kalau kosong, ganti",
       "scene": {
@@ -170,7 +725,59 @@
       },
       "sfx": "none",
       "kicker": "CEK ISINYA",
-      "headline": "Kalau kosong, ganti"
+      "headline": "Kalau kosong, ganti",
+      "words": [
+        {
+          "w": "Tapi",
+          "a": 0.0,
+          "b": 0.62
+        },
+        {
+          "w": "kalau",
+          "a": 0.62,
+          "b": 0.94
+        },
+        {
+          "w": "isinya",
+          "a": 0.94,
+          "b": 1.24
+        },
+        {
+          "w": "memang",
+          "a": 1.24,
+          "b": 1.44
+        },
+        {
+          "w": "kosong,",
+          "a": 1.44,
+          "b": 1.94
+        },
+        {
+          "w": "dicoret",
+          "a": 2.26,
+          "b": 2.76
+        },
+        {
+          "w": "sampai",
+          "a": 2.76,
+          "b": 3.0
+        },
+        {
+          "w": "sobek",
+          "a": 3.0,
+          "b": 3.32
+        },
+        {
+          "w": "pun",
+          "a": 3.32,
+          "b": 3.54
+        },
+        {
+          "w": "percuma.",
+          "a": 3.54,
+          "b": 4.18
+        }
+      ]
     },
     {
       "id": "outro",
@@ -252,7 +859,7 @@
     ]
   },
   "needs": [
-    "Formula Sains di Balik Kebiasaan Kita: tanpa tokoh, tanpa dialog. Kehadiran manusia hanya tangan yang memegang pulpen, digambar utuh (B56).",
+    "Formula Sains di Balik Kebiasaan Kita: tanpa tokoh, tanpa dialog, tanpa tangan. Hanya benda yang tampil, seperti episode baterai remote.",
     "Bola di ujung pulpen, tabung tinta dan sumbatan digambar sebagai potongan 2D. Pulpen, warna dan tinggi tintanya sama di semua tampilan.",
     "Beat uji: hitungan coretan 1, 2 dan 5 tampil di layar. Isi setengah di beat duga hanya contoh."
   ]
