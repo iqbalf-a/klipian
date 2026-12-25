@@ -36,6 +36,7 @@ import { BROW_SHEET_SIZE, RicksBrowSheet } from "./ricks3/BrowSheet.tsx";
 import { MOOD_SHEET_SIZE, RicksMoodSheet } from "./ricks3/MoodSheet.tsx";
 import { Avatar, Banner, Watermark } from "./ChannelAssets.tsx";
 import { BlokTownAvatar, BlokTownBanner } from "./BlokTownArt.tsx";
+import { TadiApaAvatar, TadiApaBanner, TadiApaWatermark } from "./TadiApaArt.tsx";
 import { IntipIsoAvatar, IntipIsoBanner } from "./IntipIsoArt.tsx";
 import { StageDemo, HeroStageFixture } from "./StageDemo.tsx";
 import templateStory from "../templates/video/story.json";
@@ -110,6 +111,9 @@ export const Root: React.FC = () => (
   <Composition id="ChannelWatermark" component={Watermark} width={300} height={300} fps={FPS} durationInFrames={1} />
   <Composition id="BlokTownAvatar" component={BlokTownAvatar} width={800} height={800} fps={FPS} durationInFrames={1} />
   <Composition id="BlokTownBanner" component={BlokTownBanner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
+  <Composition id="TadiApaAvatar" component={TadiApaAvatar} width={800} height={800} fps={FPS} durationInFrames={1} />
+  <Composition id="TadiApaBanner" component={TadiApaBanner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
+  <Composition id="TadiApaWatermark" component={TadiApaWatermark} width={300} height={300} fps={FPS} durationInFrames={1} />
   <Composition id="IntipIsoAvatar" component={IntipIsoAvatar} width={800} height={800} fps={FPS} durationInFrames={1} />
   <Composition id="IntipIsoBanner" component={IntipIsoBanner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
   <Composition id="RicksHairSheet" component={RicksHairSheet} width={HAIR_SHEET_SIZE.width} height={HAIR_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
