@@ -74,8 +74,8 @@ function well(t:number){
 function tv(t:number){
  const volume=e(t,6.5,6.78)*(1-e(t,8.52,8.93))+e(t,20.52,20.82),push=press(t);
  return <g transform={focus(540,970,1+.016*Math.sin(t*2))}>
- {box(0,1000,1080,920,0,ISO.soil[1])}
- {times(9,i=>box(0,1010+i*143,1080,5,0,ISO.soil[2],.45))}
+ {box(-40,1000,1160,980,0,ISO.soil[1])}
+ {times(9,i=>box(-40,1010+i*143,1160,5,0,ISO.soil[2],.45))}
  {box(207,975,666,39,20,ink,.22)}
  {[-1,1].map(i=><g key={i}>{wire('M'+(540+265*i)+' 894 l'+i*65+' 98',ink,25)}</g>)}
  {box(92,420,896,514,38,ink)}{box(114,441,852,451,17,sky)}
@@ -140,11 +140,12 @@ function contact(t:number){
  <path d="M540 886 V914 C245 914 256 993 596 1038 S970 1130 560 1175 S157 1272 540 1315 S946 1407 512 1460" stroke={w} strokeWidth={15} strokeLinecap="round" fill="none" strokeDasharray="13 69" strokeDashoffset={t*242}/></g>}
  </g>
 }
+// B170: the title sits on the scene itself, so every place is dark behind it and the zoom waits until the title is gone.
 function frame(t:number){
  const macro=t>=11.63&&t<20.3,screen=(t>=2.5&&t<5.07)||(t>=5.83&&t<9.17)||t>=20.3;
- const zoom=e(t,9.33,11.57);
+ const zoom=e(t,10.05,11.57);
  return <>
- {box(0,0,1080,1920,0,macro?ISO.dark[1]:screen?ISO.sand[0]:sea)}
+ {box(0,0,1080,1920,0,macro?ISO.dark[1]:sea)}
  {times(19,i=>box(0,i*114-60,1080,3,0,w,.09))}
  {times(17,i=>box(i*72,0,3,1920,0,w,.09))}
  {screen?tv(t):macro?contact(t):<g transform={focus(124*zoom,310*zoom,.96+.035*Math.sin(t*3)+2.15*zoom,540,1108-168*zoom)}>
@@ -165,8 +166,7 @@ function Scene({beat,t}:SceneProps){
  {intro?<g>
  {txt(540,243,99,'Baterai diputar,')}
  {box(149,277,782,145,44,gold)}{txt(540,385,106,'hidup lagi?',ink)}
- </g>:<g transform={'translate(0 '+(-18*(1-e(t,0,.2)))+')'}>
- {box(0,0,1080,396,0,ink)}
+ </g>:<g transform={'translate(0 '+(-18*(1-e(t,0,.2)))+')'} opacity={now<11.63?1-e(now,9.95,10.15):1}>
  <TopText onDark kicker={beat.kicker} headline={beat.headline??beat.text} t={t}/>
  </g>}
  </g>
