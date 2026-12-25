@@ -1,0 +1,259 @@
+{
+  "bible": 1,
+  "question": "Pulpen Macet Dicoret-coret Kok Bisa Keluar Lagi?",
+  "titles": [
+    "Pulpen Macet Dicoret-coret Kok Bisa Keluar Lagi?",
+    "Pulpen Mati Padahal Tintanya Masih Setengah, Kok Bisa?",
+    "Apa yang Terjadi di Ujung Pulpen Saat Dicoret-coret?"
+  ],
+  "look": "2d",
+  "duration": 61.2,
+  "captions": true,
+  "thumb": "Dicoret, *keluar lagi*?",
+  "music": {
+    "track": "bed-bounce"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Pulpen macet, langsung kamu coret-coret?",
+      "text": "Dicoret, keluar lagi?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dicoret, keluar lagi?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "duga",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Kamu kira tintanya habis. Padahal, isinya masih setengah.",
+      "text": "Tintanya habis?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DUGAAN PERTAMA",
+      "headline": "Tintanya habis?"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Coretan pertama, kosong. Kedua, masih kosong. Eh, coretan kelima, tintanya keluar lagi!",
+      "text": "Coretan ke-5",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DICORET TERUS",
+      "headline": "Coretan ke-5"
+    },
+    {
+      "id": "tanya",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Nggak ada yang kamu isi ulang. Kok bisa?",
+      "text": "Tanpa isi ulang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "PULPENNYA SAMA",
+      "headline": "Tanpa isi ulang"
+    },
+    {
+      "id": "bola",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Coba lihat ujungnya dari dekat. Ada bola logam kecil yang bisa berputar.",
+      "text": "Ada bola kecil",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "UJUNG PULPEN",
+      "headline": "Ada bola kecil"
+    },
+    {
+      "id": "kerja",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Waktu kamu menulis, bola itu menggelinding. Tinta dari dalam ikut terbawa ke kertas.",
+      "text": "Bola membawa tinta",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SAAT MENULIS",
+      "headline": "Bola membawa tinta"
+    },
+    {
+      "id": "kering",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Kalau lama nggak dipakai, tinta di sekitar bola bisa mengering dan menyumbat jalan keluarnya.",
+      "text": "Ujungnya tersumbat",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "LAMA NGGAK DIPAKAI",
+      "headline": "Ujungnya tersumbat"
+    },
+    {
+      "id": "gesek",
+      "kind": "result",
+      "dur": 7.5,
+      "narration": "Nah, saat kamu coret-coret, gesekan kertas memutar bolanya. Tinta kering yang menyumbat bisa ikut terlepas.",
+      "text": "Sumbatannya lepas",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SAAT DICORET",
+      "headline": "Sumbatannya lepas"
+    },
+    {
+      "id": "alir",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Jalannya terbuka, tinta di belakangnya mengalir lagi.",
+      "text": "Jalannya terbuka",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "TINTA MENGALIR",
+      "headline": "Jalannya terbuka"
+    },
+    {
+      "id": "kardus",
+      "kind": "tips",
+      "dur": 6.5,
+      "narration": "Masih bandel? Coba coret di kardus. Permukaannya lebih kasar, bolanya lebih gampang berputar.",
+      "text": "Coba di kardus",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "MASIH MACET",
+      "headline": "Coba di kardus"
+    },
+    {
+      "id": "habis",
+      "kind": "tips",
+      "dur": 5,
+      "narration": "Tapi kalau isinya memang kosong, dicoret sampai sobek pun percuma.",
+      "text": "Kalau kosong, ganti",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "CEK ISINYA",
+      "headline": "Kalau kosong, ganti"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Di ujung pulpen ada bola kecil yang berputar saat menulis dan membawa tinta dari tabung ke kertas.",
+      "beats": [
+        "bola",
+        "kerja"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ballpoint_pen",
+        "https://www.iit.edu/news/wetting-ball-improving-ballpoint-performance",
+        "https://goldspot.com/pages/why-is-my-pen-not-working-how-to-get-a-ballpoint-pen-to-work"
+      ]
+    },
+    {
+      "text": "Pulpen yang lama tidak dipakai bisa macet karena tinta di ujungnya mengering dan menyumbat.",
+      "beats": [
+        "duga",
+        "kering"
+      ],
+      "sources": [
+        "https://goldspot.com/pages/why-is-my-pen-not-working-how-to-get-a-ballpoint-pen-to-work",
+        "https://www.ifixit.com/Wiki/Pen_Not_Working"
+      ]
+    },
+    {
+      "text": "Mencoret-coret menambah gesekan pada bola yang berputar sehingga tinta yang macet bisa terlepas dan mengalir lagi.",
+      "beats": [
+        "uji",
+        "tanya",
+        "gesek",
+        "alir"
+      ],
+      "sources": [
+        "https://goldspot.com/pages/why-is-my-pen-not-working-how-to-get-a-ballpoint-pen-to-work",
+        "https://www.ifixit.com/Wiki/Pen_Not_Working"
+      ]
+    },
+    {
+      "text": "Permukaan yang lebih kasar seperti kardus membantu bola lebih mudah berputar.",
+      "beats": [
+        "kardus"
+      ],
+      "sources": [
+        "https://goldspot.com/pages/why-is-my-pen-not-working-how-to-get-a-ballpoint-pen-to-work"
+      ]
+    },
+    {
+      "text": "Pulpen yang isinya memang habis perlu diganti isinya; mencoret tidak menolong.",
+      "beats": [
+        "habis"
+      ],
+      "sources": [
+        "https://goldspot.com/pages/why-is-my-pen-not-working-how-to-get-a-ballpoint-pen-to-work",
+        "https://www.ifixit.com/Wiki/Pen_Not_Working"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Pulpen macet belum tentu habis. Tinta di ujungnya bisa mengering dan menyumbat bola kecil yang membawa tinta ke kertas. Gesekan saat dicoret-coret memutar bola itu, jadi sumbatannya bisa lepas. Penyebab lain juga ada, misalnya gelembung udara di dalam isi pulpen.\n\nPulpen kamu paling sering macet pas lagi ngapain?",
+    "hashtags": [
+      "#Pulpen",
+      "#Sains",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Formula Sains di Balik Kebiasaan Kita: tanpa tokoh, tanpa dialog. Kehadiran manusia hanya tangan yang memegang pulpen, digambar utuh (B56).",
+    "Bola di ujung pulpen, tabung tinta dan sumbatan digambar sebagai potongan 2D. Pulpen, warna dan tinggi tintanya sama di semua tampilan.",
+    "Beat uji: hitungan coretan 1, 2 dan 5 tampil di layar. Isi setengah di beat duga hanya contoh."
+  ]
+}
