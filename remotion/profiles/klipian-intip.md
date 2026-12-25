@@ -55,6 +55,17 @@ The ages differ, so this is a first signal, not the seven-day review above. *Lim
 
 *Baterai Remote* has a habit done by hand, a result visible at once and a single cause. Use that shape for the next episodes. Named-character stories stay off unless requested.
 
+### Second check, 2026-12-25 22:06 (public view counts, no Studio data)
+
+*Baterai Remote* reached 35,783 views at 51 hours and was still gaining about 1,600 an hour. The channel stands at 138,787 views and 88 subscribers, with the median Short outside the two hits at 1,303.
+
+| Length | Shorts | Median views | Above 5,000 |
+| --- | --- | --- | --- |
+| Up to 35 s | 6 | 1,663 | 2 (*Baterai Remote* 24 s, *Bayi Digundul* 33 s) |
+| Over 35 s | 52 | 1,294 | 0 (highest 4,178) |
+
+Six short ones are a small sample, and four of them stayed at 1,106 to 1,670, so a short runtime does not make a hit by itself. **Until the five-Short review is done, plan 25 to 30 seconds and cut the narration in stage 1 when it runs past 35.** Go longer only when ian names the duration. *Lima Persen Baterai* (51 s) and *Pulpen Macet* (58 s) broke this, so they do not test the format cleanly.
+
 ## Historical evidence for the previous format
 
 The November–December audit found that some openings giving away the answer lost viewers early. Only two of the 37 Shorts in the first audit used dongeng. Keep the question open until the demonstration. The earlier named-character rule has been retired.
