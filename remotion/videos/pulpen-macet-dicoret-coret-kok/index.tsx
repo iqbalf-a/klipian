@@ -146,6 +146,9 @@ function lamaScene(t: number) {
 const CX = 540, CY = 1010, R = 190, GAP = 24, LIP = 88, GROUND = CY + R;
 const on = (r: number, d: number): Pt => [CX + r * Math.cos(d * rad), CY + r * Math.sin(d * rad)];
 const arc = (r: number, a: number, b: number) => { const [x0, y0] = on(r, a), [x1, y1] = on(r, b); return `M${x0} ${y0} A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 1 : 0} ${x1} ${y1}`; };
+// B170: no plain band for the title. The pen's own grip fills the top, cut open like the nib, and the title sits on it.
+const GRIP = `M${CX - 760} -300 L${CX - 600} 120 Q${CX - 504} 300 ${CX - 474} 372 Q${CX - 468} 410 ${CX - 430} 410 H${CX + 430} Q${CX + 468} 410 ${CX + 474} 372 Q${CX + 504} 300 ${CX + 600} 120 L${CX + 760} -300Z`;
+const gripSide = (s: number, fill: string) => <path d={`M${CX + s * 760} -300 L${CX + s * 600} 120 Q${CX + s * 504} 300 ${CX + s * 474} 372 Q${CX + s * 468} 410 ${CX + s * 430} 410 L${CX + s * 442} 366 Q${CX + s * 476} 290 ${CX + s * 570} 112 L${CX + s * 730} -300Z`} fill={fill} />;
 const NIB = `M${CX - 400} 380 L${CX - 392} 600 L${CX - 292} ${CY + LIP} Q${CX - 280} ${CY + LIP + 14} ${CX - 262} ${CY + LIP + 14} H${CX + 262} Q${CX + 280} ${CY + LIP + 14} ${CX + 292} ${CY + LIP} L${CX + 392} 600 L${CX + 400} 380Z`;
 function ground(P: number, cardboard = false) {
   if (!cardboard) return <>{box(-200, GROUND, 1500, 1000, 0, paper)}{box(-200, GROUND, 1500, 9, 0, WHITE)}
@@ -171,9 +174,11 @@ function inside(o: Inside) {
     <clipPath id="nib-cut"><path d={NIB} /></clipPath>
     <g clipPath="url(#nib-cut)">{reps(26, (i) => line(`M${60 + i * 44} 380 l-260 760`, brassD, 4, .35))}
       <path d={`M${CX - 112} 380 V${CY - 172} H${CX + 112} V380Z`} fill={ink} />{dot(CX, CY, R + GAP + 8, brassD)}{dot(CX, CY, R + GAP, ink)}
-      {box(CX - 100, 380, 18, 440, 9, inkM)}{box(CX + 84, 380, 16, 440, 8, matD, .25)}
-      {reps(5, (i) => <ellipse key={i} cx={CX - 60 + (i * 53) % 130} cy={440 + mod(i * 97 + flow * 170, 400)} rx={12} ry={17} fill={inkL} opacity={.75} />)}
+            
     </g>
+    <path d={GRIP} fill={dark} />{gripSide(-1, G2)}{gripSide(1, BLACK)}
+    {box(CX - 134, -300, 268, 712, 0, BLACK, .45)}{box(CX - 112, -300, 224, 760, 0, ink)}{box(CX - 100, -300, 18, 1120, 9, inkM)}{box(CX + 84, -300, 16, 1120, 8, matD, .25)}
+    {reps(5, (i) => { const y = 440 + mod(i * 97 + flow * 170, 400); return <ellipse key={i} cx={CX - 60 + (i * 53) % 130} cy={y} rx={12} ry={17} fill={inkL} opacity={.75 * lin(y, 440, 500) * (1 - lin(y, 790, 835))} />; })}
     {dot(CX, CY, R, steel)}
     <clipPath id="ball-cut"><circle cx={CX} cy={CY} r={R} /></clipPath>
     <g clipPath="url(#ball-cut)">{dot(CX - 26, CY - 30, R - 18, steelL)}
@@ -191,9 +196,8 @@ function inside(o: Inside) {
     {arrow > 0 && <g opacity={arrow}>{line(arc(R - 72, 170, 340), BLACK, 26)}{line(arc(R - 72, 170, 340), YELLOW, 15)}{(() => { const [x, y] = on(R - 72, 346); return <g transform={`translate(${x} ${y}) rotate(80)`}><path d="M-6 -40 L44 0 L-6 40Z" fill={YELLOW} stroke={BLACK} strokeWidth={6} strokeLinejoin="round" /></g>; })()}</g>}
     {shell < 1 && <><clipPath id="shell-off"><path clipRule="evenodd" d={`M-300 -300 H1400 V2300 H-300Z M${CX - 760 * shell} ${CY} a${760 * shell} ${760 * shell} 0 1 0 ${1520 * shell} 0 a${760 * shell} ${760 * shell} 0 1 0 ${-1520 * shell} 0Z`} /></clipPath>
       <g clipPath="url(#shell-off)"><path d={NIB} fill={brass} /><path d={`M${CX - 400} 380 L${CX - 392} 600 L${CX - 292} ${CY + LIP} L${CX - 170} ${CY + LIP + 14} L${CX - 236} 600 L${CX - 240} 380Z`} fill={brassL} /><path d={`M${CX + 400} 380 L${CX + 392} 600 L${CX + 292} ${CY + LIP} L${CX + 140} ${CY + LIP + 14} L${CX + 200} 600 L${CX + 204} 380Z`} fill={brassD} />
-        {box(CX - 396, 556, 792, 13, 6, brassD)}{box(CX - 340, 860, 680, 10, 5, brassD, .6)}</g>
+        <path d={GRIP} fill={dark} />{gripSide(-1, G2)}{gripSide(1, BLACK)}{reps(5, (i) => box(CX - 420 - i * 16, 318 - i * 74, 840 + i * 32, 20, 10, BLACK, .6))}{box(CX - 396, 556, 792, 13, 6, brassD)}{box(CX - 340, 860, 680, 10, 5, brassD, .6)}</g>
       {shell > 0 && <circle cx={CX} cy={CY} r={760 * shell} fill="none" stroke={WHITE} strokeWidth={9} opacity={1 - shell} />}</>}
-    <path d="M-300 -300 H1400 V372 Q540 432 -300 372Z" fill={dark} /><path d="M-300 356 Q540 416 1400 356 V372 Q540 432 -300 372Z" fill={G2} />
   </>;
 }
 const lead = (x: number, y: number, x2: number, y2: number, s: string, o: number) => o > 0 && <g opacity={o}>{line(`M${x} ${y} L${x2} ${y2}`, WHITE, 6)}{dot(x2, y2, 11, WHITE)}{pill(x, y, s, 1)}</g>;
@@ -235,7 +239,7 @@ function duel(t: number, x: number, rough: boolean, a: number) {
   return up > 0 && <g opacity={Math.min(1, up * 2)} transform={`translate(${x + 200 * (1 - up) * .3} ${470 + 475 * (1 - up) * .3}) scale(${.7 + .3 * up})`}>{box(-6, 8, 412, 960, 34, COFFEE)}
     <clipPath id={id}><rect width={400} height={950} rx={30} /></clipPath><g clipPath={`url(#${id})`}>{box(0, 0, 400, 950, 0, LAB.slate)}{reps(8, (i) => box(0, i * 74, 400, 3, 0, LAB.gridMajor))}
       <g transform={`translate(${200 - CX * k} ${560 - CY * k}) scale(${k})`}>{ground(P, rough)}
-        <g transform={`translate(0 ${bob})`}><path d={NIB} fill={brass} /><path d={`M${CX - 400} 380 L${CX - 392} 600 L${CX - 292} ${CY + LIP} L${CX - 236} ${CY + LIP + 14} L${CX - 330} 600 L${CX - 336} 380Z`} fill={brassL} />{line(arc(R + 11, 158, 382), ink, 24)}{dot(CX, CY, R, steel)}{dot(CX - 24, CY - 28, R - 22, steelL)}
+        <g transform={`translate(0 ${bob})`}><path d={GRIP} fill={dark} />{gripSide(-1, G2)}{gripSide(1, BLACK)}<path d={NIB} fill={brass} /><path d={`M${CX - 400} 380 L${CX - 392} 600 L${CX - 292} ${CY + LIP} L${CX - 236} ${CY + LIP + 14} L${CX - 330} 600 L${CX - 336} 380Z`} fill={brassL} />{box(CX - 134, -300, 268, 712, 0, BLACK, .45)}{box(CX - 112, -300, 224, 1130, 0, ink)}{box(CX - 100, -300, 18, 1120, 9, inkM)}{line(arc(R + 11, 158, 382), ink, 24)}{dot(CX, CY, R, steel)}{dot(CX - 24, CY - 28, R - 22, steelL)}
           <g transform={`rotate(${(rough ? P / R / rad : 9 * Math.sin(s * 6) + s * 9)} ${CX} ${CY})`}>{reps(13, (i) => { const [px, py] = on(40 + (i * 67) % 130, i * 137.5); return dot(px, py, 16 + i % 3 * 5, steelD); })}</g>{line(arc(R - 28, 200, 262), WHITE, 18)}
           {rough && line(arc(R + 6, -60, 90), ink, 20)}</g>
         {rough && box(-200, GROUND - 4, CX + 200, 22, 8, ink)}</g></g>

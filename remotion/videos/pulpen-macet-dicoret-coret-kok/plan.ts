@@ -34,7 +34,7 @@ export const topsOf = (T: Times) => [
   { beat: "duga", a: T.habisDuga - .3, b: T.padahal, dark: true },
   { beat: "uji", a: T.lima - .2, b: T.tanya - .1, dark: false },
   { beat: "tanya", a: T.tanya + .15, b: T.kok, dark: true },
-  { beat: "bola", a: T.bola - .3, b: T.tulis, dark: true },
+  { beat: "bola", a: T.bola + .5, b: T.tulis, dark: true },
   { beat: "kerja", a: T.gelinding - .3, b: T.lama, dark: true },
   { beat: "kering", a: T.sumbat, b: T.gesek, dark: true },
   { beat: "gesek", a: T.lepas, b: T.alir, dark: true },
