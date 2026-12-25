@@ -944,7 +944,7 @@ async function openYtBulk(ids, what) {
   ytBulk.confirmed = false;
   const tomorrow = new Date(Date.now() + 24 * 3600 * 1000);
   $("#ytAfDate").value = localDate(tomorrow);
-  $("#ytAfTime").value = "18:30";
+  $("#ytAfTime").value = "19:00";
   $("#ytAfEvery").value = "0";                         // 0: every clip at the same date and time
   $("#ytAfUnit").value = "day";
   $("#ytAfAll").checked = false;
