@@ -22,7 +22,8 @@ It starts the server from `.venv` and prints its address,
 another port; if klipian is already running on that port it just says so. It checks for `.venv` and ffmpeg
 first and says what to do when either is missing. Type `start.cmd` (or let
 Tab complete it), not plain `start`, which is cmd's own command. Ctrl+C
-stops the server.
+stops the server. After an update the pages show a banner with **Restart now**: it restarts
+the server in the same window and reloads the page (not while a render or an upload is running).
 
 Without the script, the same thing is:
 

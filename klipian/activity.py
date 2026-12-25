@@ -5,7 +5,7 @@ It only reads the job registries the work already writes to: jobs.JOBS (render, 
 copied under its own lock, so a worker thread changing it cannot break the summary."""
 from __future__ import annotations
 
-from . import claude_api, jobs, motion, paths, ytdl
+from . import claude_api, jobs, motion, paths, profiles, social_jobs, youtube, ytdl
 
 LIVE = ("queued", "running", "waiting")
 MOTION_KIND = {"render": "Motion render", "preview": "Motion stills", "preview-video": "Motion preview", "voice": "Motion voice"}
@@ -60,4 +60,20 @@ def running(profile: str | None = None) -> list[dict]:
         cl = [dict(t) for t in claude_api._JOBS.values() if t.get("state") in LIVE and t.get("profile") == pid]
     for t in cl:
         out.append({"kind": "Claude", "label": t.get("message") or "finding clips", "state": t["state"], "percent": None, "href": "/"})
+    return out
+
+
+def busy() -> list[str]:
+    """What a restart would cut off, in EVERY profile, uploads included (["Render", "YouTube upload", ...]); empty when it is safe."""
+    out: list[str] = []
+    before = paths._profile.get()
+    try:
+        for pid in [p["id"] for p in profiles.list_profiles()] + [paths.GUEST]:
+            paths.set_profile(pid)
+            out += [j["kind"] for j in running(pid)]
+            out += ["Social upload" for j in social_jobs.jobs().values() if j["state"] == "running"]
+    finally:
+        paths.set_profile(before)
+    with youtube._UPLOAD_LOCK:
+        out += ["YouTube upload"] * len(youtube._BUSY_ROWS | {(p, "") for p in youtube._BULK_ACTIVE})
     return out

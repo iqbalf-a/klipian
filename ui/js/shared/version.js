@@ -8,10 +8,12 @@
        when the tab is shown again, and every minute), or
      - the server does not have /api/version at all (it is older than this check), or
      - any API reply is "unknown endpoint".
-   It only ever shows a message; nothing is restarted from here.
+   "Restart now" asks the server to restart itself (POST /api/restart: refused while work
+   is running, or when it was not started by start.cmd), then reloads the page.
    ========================================================================== */
 
-const STALE_MESSAGE = "klipian was updated. Restart the server (Ctrl+C, then start.cmd) to use it.";
+const STALE_MESSAGE = "Klipian was updated. Restart the server to use it.";
+const nativeFetch = window.fetch.bind(window);
 
 function showStaleBanner() {
   if (document.getElementById("staleBanner")) return;
@@ -19,9 +21,40 @@ function showStaleBanner() {
   bar.id = "staleBanner";
   bar.className = "stale-banner";
   bar.setAttribute("role", "alert");
-  bar.textContent = STALE_MESSAGE;
+  const text = document.createElement("span"), button = document.createElement("button");
+  text.textContent = STALE_MESSAGE + " ";
+  button.type = "button";
+  button.textContent = "Restart now";
+  button.onclick = async () => {
+    button.disabled = true;
+    text.textContent = "Restarting… ";
+    try { await restartServer(); }
+    catch (e) { text.textContent = e.message + " "; button.disabled = false; }
+    fitBanners();
+  };
+  bar.append(text, button);
   document.body.prepend(bar);
   fitBanners();
+}
+
+async function restartServer() {
+  const manual = "Press Ctrl+C in the server's window, then run start.cmd.";
+  let reply;
+  try {
+    reply = await nativeFetch("/api/restart", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+  } catch { throw new Error("The server does not answer. " + manual); }
+  if (!reply.ok) {
+    const j = await reply.json().catch(() => ({}));
+    throw new Error(reply.status === 409 && j.error ? j.error : "This server is too old to restart itself. " + manual);
+  }
+  for (let i = 0; i < 60; i++) {
+    await new Promise((r) => setTimeout(r, 1000));
+    try {
+      const v = await (await nativeFetch("/api/version", { cache: "no-store" })).json();
+      if (!v.stale) { location.reload(); return; }
+    } catch { /* not up again yet */ }
+  }
+  throw new Error("The server did not come back. Look at its window, then run start.cmd.");
 }
 
 /* The server has no such profile (deleted, or this tab is from before profiles). */
@@ -52,7 +85,6 @@ function apiErrorText(message) {
 }
 
 (function watchServerVersion() {
-  const nativeFetch = window.fetch.bind(window);
   window.fetch = async (...args) => {
     const reply = await nativeFetch(...args);
     if (reply.status === 404 || reply.status === 400) {
@@ -69,6 +101,7 @@ function apiErrorText(message) {
       if (reply.status === 404) { showStaleBanner(); return; }       // a server from before this check
       const v = await reply.json();
       if (v.stale) showStaleBanner();
+      else if (document.getElementById("staleBanner")) { document.getElementById("staleBanner").remove(); fitBanners(); }   // restarted from another tab
     } catch { /* no server to ask: the pages say so elsewhere */ }
   }
   check();

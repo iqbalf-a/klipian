@@ -23,6 +23,7 @@ import mimetypes
 import os
 import re
 import shutil
+import subprocess
 import sys
 import threading
 import uuid
@@ -414,7 +415,7 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         media = len(parts) >= 2 and parts[0] == "workspace" and parts[1] in ("sources", "out")
         if not path.startswith("/api/") and not media:
             return True
-        if path.startswith("/api/profiles") or path == "/api/version":
+        if path.startswith("/api/profiles") or path in ("/api/version", "/api/restart"):
             return True
         pid = (self.headers.get("X-Klipian-Profile")
                or (parse_qs(parsed.query).get("profile") or [""])[0])
@@ -547,6 +548,26 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         disk = buildid.current()
         return self._send_json({"running": buildid.STARTED, "disk": disk,
                                 "stale": buildid.STARTED != disk})
+
+    @read_json
+    def _post_restart(self, req):
+        """Stop with RESTART_CODE so that start.cmd starts the server again with the code on disk.
+        Refused (409, and nothing stops) when nobody would start it again, when work is running, or when the new code does not load."""
+        if not os.environ.get("KLIPIAN_CAN_RESTART"):
+            return self._send_json({"error": "This server cannot restart itself. Press Ctrl+C in its window, then run start.cmd."}, 409)
+        busy = _activity.busy()
+        if busy:
+            return self._send_json({"error": f"Still running: {', '.join(sorted(set(busy)))}. Restart when it is finished."}, 409)
+        try:
+            check = subprocess.run([sys.executable, "-c", "import klipian.cli, klipian.server"], cwd=ROOT, capture_output=True, timeout=60)
+            loads = check.returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            loads = False
+        if not loads:
+            return self._send_json({"error": "The new code does not load yet, so the server was left running. Try again in a moment."}, 409)
+        self._send_json({"ok": True})
+        self.server.restart = True
+        threading.Thread(target=self.server.shutdown, daemon=True).start()
 
     # ---- the profile's YouTube account (youtube.py; the Guest is refused in _set_profile) ----
 
@@ -1111,6 +1132,7 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
 
     POST_ROUTES = {
         "/api/social": _post_social,
+        "/api/restart": _post_restart,
         "/api/aiframe": RenderRoutes._post_aiframe,
         "/api/project": ProjectRoutes._post_project,
         "/api/project/restore": ProjectRoutes._post_project_restore,
@@ -1237,6 +1259,9 @@ def _sweep_temp() -> int:
     return n
 
 
+RESTART_CODE = 75                    # start.cmd starts the server again on this exit code
+
+
 def serve(port: int = 5177) -> int:
     # a crash inside native code (OpenCV, torch) leaves a trace in the log instead of the process just vanishing
     faulthandler.enable()
@@ -1249,6 +1274,7 @@ def serve(port: int = 5177) -> int:
     _profiles.ensure_dirs(_paths.GUEST)
     _autopilot.resume_all(_autopilot_deps.RealDeps)       # runs that were going when the server stopped go on
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    srv.restart = False
     print("")
     print(f"  klipian  ->  http://127.0.0.1:{port}")
     print(f"  serving {ROOT}")
@@ -1262,4 +1288,7 @@ def serve(port: int = 5177) -> int:
         srv.serve_forever()
     except KeyboardInterrupt:
         print("\n  stopped\n")
+    if srv.restart:
+        print("\n  restarting\n")
+        return RESTART_CODE
     return 0

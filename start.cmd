@@ -52,5 +52,9 @@ echo.
 echo   klipian: open %URL% in your browser
 echo.
 
+rem Exit code 75 = "Restart now" was pressed in the page: start again, with the new code.
+set "KLIPIAN_CAN_RESTART=1"
+:serve
 "%PY%" -m klipian serve --port %PORT%
+if "%ERRORLEVEL%"=="75" goto serve
 endlocal
