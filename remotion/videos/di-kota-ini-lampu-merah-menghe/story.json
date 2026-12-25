@@ -1,0 +1,315 @@
+{
+ "bible": 1,
+ "question": "Di Kota Ini, Lampu Merah Menghentikan Semuanya",
+ "titles": [
+  "Di Kota Ini, Lampu Merah Menghentikan Semuanya",
+  "Lampunya Macet di Merah, Satu Kota Ikut Membeku",
+  "Satu Kota Membeku Gara-Gara Jempol Kakiku"
+ ],
+ "duration": 143.91999999999996,
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 6.32,
+   "narration": "Di kota ini, kalau lampu merah nyala, semuanya berhenti. Cuma aku yang masih bisa gerak.",
+   "text": "Semuanya berhenti",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Semuanya berhenti"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "beku",
+   "kind": "normal",
+   "dur": 9.26,
+   "narration": "Bukan cuma mobil. Burung nyangkut di udara. Air keran jadi kayak kaca. Abang cilok lagi ngelempar cilok, ciloknya nggak turun-turun.",
+   "text": "Burung pun berhenti",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Burung pun berhenti"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "berdoa",
+   "kind": "normal",
+   "dur": 12.5,
+   "narration": "Orang-orang udah biasa. Yang belum ngerjain PR, berdoa lampunya cepat merah. Yang lagi dimarahin istrinya juga. Maling yang paling benci. Kemarin ada yang beku pas lagi manjat pagar kantor polisi.",
+   "text": "Cepat merah, dong!",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Cepat merah, dong!"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tugas",
+   "kind": "normal",
+   "dur": 13.24,
+   "narration": "Aku dari kecil nggak pernah ikut berhenti. Jadi tiap merah, aku keliling beresin kota. Pak Wasis mau nginjek paku, kugeser pakunya. Ada piring jatuh, kutangkap. Tali sepatu satu kelas, kuikat.",
+   "text": "Tugasku tiap merah",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Tugasku tiap merah"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "garis",
+   "kind": "normal",
+   "dur": 9.58,
+   "narration": "Kalau udah beres, aku balik berdiri di belakang garis putih. Nggak lama, lampunya hijau. Dari teras, Ibu melambai. “Pulang, Nak!”",
+   "text": "Di belakang garis",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Di belakang garis"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tuduh",
+   "kind": "normal",
+   "dur": 4.77,
+   "narration": "Tapi nggak ada yang pernah tahu. Pak Wasis malah nuduh aku nyolong pakunya.",
+   "text": "Malah dituduh",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Malah dituduh"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "ngambek",
+   "kind": "normal",
+   "dur": 10.21,
+   "narration": "Jadi sore itu, pas lampunya merah, aku nggak mau kerja. Kumakan cilok yang melayang. Kupakai topi polisi. Aku joget di tengah perempatan.",
+   "text": "Hari ini libur",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Hari ini libur"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "macet",
+   "kind": "normal",
+   "dur": 12.54,
+   "narration": "Satu jam. Dua jam. Lampunya masih merah. Mataharinya juga nyangkut, nggak jadi tenggelam. Kupencet tombolnya. Kutiup. Kubujuk pakai cilok. Tetap merah.",
+   "text": "Kok masih merah?",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kok masih merah?"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "ibu",
+   "kind": "normal",
+   "dur": 9.06,
+   "narration": "Aku lari pulang. Ibu beku di teras, tangannya lagi melambai. Kubilang, “Bu, aku udah pulang.” Ibu nggak jawab.",
+   "text": "Ibu nggak jawab",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Ibu nggak jawab"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "beresin",
+   "kind": "normal",
+   "dur": 11.6,
+   "narration": "Baru kali itu, kota rasanya sepi banget. Aku keliling lagi. Paku kugeser. Topi kukembalikan. Ciloknya udah kumakan, jadi kuganti tahu.",
+   "text": "Kubereskan lagi",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kubereskan lagi"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "jempol",
+   "kind": "normal",
+   "dur": 9.1,
+   "narration": "Terus aku berdiri di belakang garis, kayak biasa. Masih merah. Aku nunduk. Jempol kakiku kelewat garis.",
+   "text": "Kelewat garis",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kelewat garis"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "hijau",
+   "kind": "normal",
+   "dur": 6.58,
+   "narration": "Kutarik pelan-pelan. Aku diam. Benar-benar diam. Klik. Hijau!",
+   "text": "Klik. Hijau.",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Klik. Hijau."
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "paham",
+   "kind": "normal",
+   "dur": 6.96,
+   "narration": "Ternyata lampunya nggak rusak. Dia nunggu semuanya berhenti. Dan dari tadi, yang belum berhenti cuma aku.",
+   "text": "Nunggu aku",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Nunggu aku"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "makasih",
+   "kind": "normal",
+   "dur": 11.7,
+   "narration": "Satu kota ramai lagi. Pak Wasis lihat paku di tanganku, terus lihat sepatunya. “Oh, itu kamu.” Dari teras, Ibu bilang, “Kok lama, Nak?”",
+   "text": "Oh, itu kamu",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Oh, itu kamu"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "ungu",
+   "kind": "result",
+   "dur": 9.8,
+   "narration": "Besoknya, aku udah siap di belakang garis. Tapi lampunya nyala ungu. Satu kota mendadak joget. Cuma aku yang nggak bisa gerak.",
+   "text": "Lampunya ungu!",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Lampunya ungu!"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 0.7,
+   "narration": "",
+   "text": "Semuanya berhenti",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Semuanya berhenti"
+     }
+    ]
+   },
+   "sfx": "none"
+  }
+ ],
+ "claims": [],
+ "post": {
+  "description": "Tiap lampu merah, satu kota ikut membeku dan cuma aku yang bisa gerak. Sampai suatu sore aku ngambek, dan lampunya nggak mau hijau lagi.",
+  "hashtags": [
+   "#animasi",
+   "#ceritalucu",
+   "#shorts"
+  ]
+ },
+ "thumb": "Kok *berhenti* semua?",
+ "needs": [
+  "hook — Perempatan ramai dari atas: angkot, motor, warga menyeberang. Lampu berganti merah, seluruh gerak berhenti dalam satu bingkai, termasuk daun dan debu. Hanya anak berjalan santai di antara mobil.",
+  "beku — Tiga benda beku dari dekat, tiap kali anak lewat atau menyentuhnya: burung dengan sayap terbuka, aliran air keran yang kaku, cilok menggantung di atas mangkuk.",
+  "berdoa — Kelas berperabot dengan jendela ke lampu jalan: murid menangkupkan tangan menatap lampu. Potong ke warung, suami yang dimarahi melirik lampu yang sama. Potong. Maling membeku dengan satu kaki di atas pagar kantor polisi. Dua polisi beku tepat di bawahnya, menatap ke atas.",
+  "tugas — Kota beku, anak bergerak lincah. Sepatu Pak Wasis tinggal sejengkal di atas paku, paku diambil. Piring di udara dipetik. Barisan murid beku dengan tali sepatu yang diikat satu per satu.",
+  "garis — Anak berdiri dengan kedua kaki rapi di belakang garis putih, garis dan kaki terlihat jelas. Lampu hijau, kota bergerak lagi. Di seberang jalan Ibu melambai dari teras.",
+  "tuduh — Pak Wasis menunjuk paku di tangan anak. Tahan wajah anak yang kaget lalu tersinggung.",
+  "ngambek — Matahari rendah. Anak memetik cilok dari udara, memakai topi polisi yang kebesaran, lalu joget sendirian di antara kendaraan dan warga yang beku.",
+  "macet — Anak duduk di kap angkot, bergantian menatap lampu dan matahari yang menempel di garis atap. Bayangan kota tidak bergeser sama sekali. Potong. Tiga usaha cepat dari kamera yang sama di kaki tiang: memencet tombol, meniup ke arah lampu, mengangkat cilok. Lampu tetap merah.",
+  "ibu — Lari ke teras. Ibu beku tersenyum dengan tangan terangkat. Anak membalas lambaian, menunggu, lalu tangannya turun pelan. Tahan dua wajah dalam satu bingkai.",
+  "beresin — Kota beku yang luas dengan anak kecil sendirian. Paku baru di bawah sepatu Pak Wasis dipindahkan, topi kembali ke kepala polisi, tahu goreng digantung hati-hati di udara.",
+  "jempol — Anak kembali ke tempatnya. Menatap lampu, lalu menunduk. Dekat ke sandal: ujungnya melewati garis putih sedikit.",
+  "hijau — Ujung sandal mundur ke belakang garis. Wajah anak menahan napas. Hening penuh, lalu lampu hijau menyala besar di layar.",
+  "paham — Gambar terbesar: gerak menyebar dari perempatan ke seluruh kota, kendaraan, burung, daun, dan matahari yang akhirnya turun. Anak di tengah bingkai menyadari.",
+  "makasih — Abang cilok bingung melihat tahu di mangkuknya. Pak Wasis melihat paku, sepatunya, lalu wajah anak, dan mengangguk. Ibu menyelesaikan lambaiannya dari teras.",
+  "ungu — Pagi yang ramai seperti pembuka. Lampu menyala ungu, semua warga joget dengan gerak berbeda di trotoar. Anak kaku di belakang garis, hanya matanya melirik. Kembali ke perempatan dan sudut kamera pembuka."
+ ],
+ "look": "blocky",
+ "music": {
+  "track": "none"
+ }
+}

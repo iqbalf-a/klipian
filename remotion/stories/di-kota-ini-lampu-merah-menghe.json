@@ -6,12 +6,12 @@
   "Lampunya Macet di Merah, Satu Kota Ikut Membeku",
   "Satu Kota Membeku Gara-Gara Jempol Kakiku"
  ],
- "duration": 125.4,
+ "duration": 143.91999999999996,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 6.4,
+   "dur": 6.32,
    "narration": "Di kota ini, kalau lampu merah nyala, semuanya berhenti. Cuma aku yang masih bisa gerak.",
    "text": "Semuanya berhenti",
    "scene": {
@@ -28,7 +28,7 @@
   {
    "id": "beku",
    "kind": "normal",
-   "dur": 8.5,
+   "dur": 9.26,
    "narration": "Bukan cuma mobil. Burung nyangkut di udara. Air keran jadi kayak kaca. Abang cilok lagi ngelempar cilok, ciloknya nggak turun-turun.",
    "text": "Burung pun berhenti",
    "scene": {
@@ -45,7 +45,7 @@
   {
    "id": "berdoa",
    "kind": "normal",
-   "dur": 12.8,
+   "dur": 12.5,
    "narration": "Orang-orang udah biasa. Yang belum ngerjain PR, berdoa lampunya cepat merah. Yang lagi dimarahin istrinya juga. Maling yang paling benci. Kemarin ada yang beku pas lagi manjat pagar kantor polisi.",
    "text": "Cepat merah, dong!",
    "scene": {
@@ -62,7 +62,7 @@
   {
    "id": "tugas",
    "kind": "normal",
-   "dur": 12.8,
+   "dur": 13.24,
    "narration": "Aku dari kecil nggak pernah ikut berhenti. Jadi tiap merah, aku keliling beresin kota. Pak Wasis mau nginjek paku, kugeser pakunya. Ada piring jatuh, kutangkap. Tali sepatu satu kelas, kuikat.",
    "text": "Tugasku tiap merah",
    "scene": {
@@ -79,7 +79,7 @@
   {
    "id": "garis",
    "kind": "normal",
-   "dur": 8.5,
+   "dur": 9.58,
    "narration": "Kalau udah beres, aku balik berdiri di belakang garis putih. Nggak lama, lampunya hijau. Dari teras, Ibu melambai. “Pulang, Nak!”",
    "text": "Di belakang garis",
    "scene": {
@@ -96,7 +96,7 @@
   {
    "id": "tuduh",
    "kind": "normal",
-   "dur": 5.5,
+   "dur": 4.77,
    "narration": "Tapi nggak ada yang pernah tahu. Pak Wasis malah nuduh aku nyolong pakunya.",
    "text": "Malah dituduh",
    "scene": {
@@ -113,7 +113,7 @@
   {
    "id": "ngambek",
    "kind": "normal",
-   "dur": 9.4,
+   "dur": 10.21,
    "narration": "Jadi sore itu, pas lampunya merah, aku nggak mau kerja. Kumakan cilok yang melayang. Kupakai topi polisi. Aku joget di tengah perempatan.",
    "text": "Hari ini libur",
    "scene": {
@@ -130,7 +130,7 @@
   {
    "id": "macet",
    "kind": "normal",
-   "dur": 8.9,
+   "dur": 12.54,
    "narration": "Satu jam. Dua jam. Lampunya masih merah. Mataharinya juga nyangkut, nggak jadi tenggelam. Kupencet tombolnya. Kutiup. Kubujuk pakai cilok. Tetap merah.",
    "text": "Kok masih merah?",
    "scene": {
@@ -147,7 +147,7 @@
   {
    "id": "ibu",
    "kind": "normal",
-   "dur": 7.7,
+   "dur": 9.06,
    "narration": "Aku lari pulang. Ibu beku di teras, tangannya lagi melambai. Kubilang, “Bu, aku udah pulang.” Ibu nggak jawab.",
    "text": "Ibu nggak jawab",
    "scene": {
@@ -164,7 +164,7 @@
   {
    "id": "beresin",
    "kind": "normal",
-   "dur": 8.5,
+   "dur": 11.6,
    "narration": "Baru kali itu, kota rasanya sepi banget. Aku keliling lagi. Paku kugeser. Topi kukembalikan. Ciloknya udah kumakan, jadi kuganti tahu.",
    "text": "Kubereskan lagi",
    "scene": {
@@ -181,7 +181,7 @@
   {
    "id": "jempol",
    "kind": "normal",
-   "dur": 6.8,
+   "dur": 9.1,
    "narration": "Terus aku berdiri di belakang garis, kayak biasa. Masih merah. Aku nunduk. Jempol kakiku kelewat garis.",
    "text": "Kelewat garis",
    "scene": {
@@ -198,7 +198,7 @@
   {
    "id": "hijau",
    "kind": "normal",
-   "dur": 3.4,
+   "dur": 6.58,
    "narration": "Kutarik pelan-pelan. Aku diam. Benar-benar diam. Klik. Hijau!",
    "text": "Klik. Hijau.",
    "scene": {
@@ -215,7 +215,7 @@
   {
    "id": "paham",
    "kind": "normal",
-   "dur": 6.8,
+   "dur": 6.96,
    "narration": "Ternyata lampunya nggak rusak. Dia nunggu semuanya berhenti. Dan dari tadi, yang belum berhenti cuma aku.",
    "text": "Nunggu aku",
    "scene": {
@@ -232,7 +232,7 @@
   {
    "id": "makasih",
    "kind": "normal",
-   "dur": 9.8,
+   "dur": 11.7,
    "narration": "Satu kota ramai lagi. Pak Wasis lihat paku di tanganku, terus lihat sepatunya. “Oh, itu kamu.” Dari teras, Ibu bilang, “Kok lama, Nak?”",
    "text": "Oh, itu kamu",
    "scene": {
@@ -249,7 +249,7 @@
   {
    "id": "ungu",
    "kind": "result",
-   "dur": 8.9,
+   "dur": 9.8,
    "narration": "Besoknya, aku udah siap di belakang garis. Tapi lampunya nyala ungu. Satu kota mendadak joget. Cuma aku yang nggak bisa gerak.",
    "text": "Lampunya ungu!",
    "scene": {
