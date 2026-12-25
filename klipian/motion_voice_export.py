@@ -180,6 +180,17 @@ def narration_export(story: dict, target: str, options: dict | None = None) -> d
     fields. The tags exist only in this export: the story has none."""
     if target not in _m.VOICE_TARGETS:
         raise _m.MotionError("voice", f"Voice app: choose one of {', '.join(_m.VOICE_TARGETS)}.")
+    if story.get("look") == "horor":                                  # no narrator (B201): every person is a recording of their own, so the text is one part per person
+        said: dict[str, list[str]] = {}
+        for beat in story["beats"]:
+            for line in filter(str.strip, str(beat.get("narration") or "").split("\n")):
+                who, _, words = line.partition(": ")
+                said.setdefault(who, []).append(words)
+        rows = [{"no": n, "words": (k := len(" ".join(v).split())), "low": round(k / WPS_HIGH, 1), "high": round(k / WPS_LOW, 1), "beats": [], "text": "\n\n".join(v)}
+                for n, v in enumerate(said.values(), 1)]
+        return {"target": target, "label": _m.VOICE_TARGETS[target], "total": {k: round(sum(r[k] for r in rows), 1) for k in ("low", "high")}, "parts": rows,
+                "status": "plain text: the lines of each person", "style": None, "styleLong": None, "script": "\n\n".join(r["text"] for r in rows), "tags": [], "text": "\n\n".join(r["text"] for r in rows),
+                "info": "One recording per person, never all in one: " + "; ".join(f"part {n} is {who}" for n, who in enumerate(said, 1)) + ". The voice and the style text of each person come from stage 1 of -create horor."}
     parts = narration_parts(story)
     total_low = round(sum(p["low"] for p in parts), 1)
     total_high = round(sum(p["high"] for p in parts), 1)

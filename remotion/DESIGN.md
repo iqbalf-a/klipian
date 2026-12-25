@@ -13,7 +13,7 @@ For each story, voice pass, build and revision read this shared guide, then the 
 | iso / 2.5d | [DESIGN-iso.md](DESIGN-iso.md) | Isometric sets and machines |
 | ricks | [DESIGN-ricks.md](DESIGN-ricks.md) | Ricks3, section 13 |
 | blocky | [DESIGN-blocky.md](DESIGN-blocky.md) | Section 14 and [camera guide](docs/BLOCKY-CAMERA.md) |
-| horor | [DESIGN-horor.md](DESIGN-horor.md) | First-person bodycam horror, section 15. Approved as a 10 s test, not a `-create` look yet (B196) |
+| horor | [DESIGN-horor.md](DESIGN-horor.md) | First-person bodycam horror, section 15. Part 15 t says how a `-create horor` video is built (B201) (B196) |
 
 Apply shared rules within their stated scope. The selected look governs visual implementation and overrides incompatible legacy defaults, including stock template and mascot instructions. The profile governs the audience, storytelling, pacing and review within that look. Record revisions in the responsible file. Keep shared rules here. B138(c) now requires the selected profile guide when available. Portable copies include the editorial guides, with account details excluded.
 

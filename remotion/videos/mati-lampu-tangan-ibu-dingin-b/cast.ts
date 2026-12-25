@@ -1,17 +1,18 @@
 /* Mati lampu (Tadi Apa? #1), 36 s loop: something takes Raka's hand in a power cut while Ibu is still in the kitchen (docs/horor/mati-lampu.md).
-   Everything is a pure function of time; scripts/hororMati.mjs hangs the sounds on AT and SAID. */
+   Everything is a pure function of time; sfx.ts hangs the sounds on AT and SAID.
+   signature-moment: siapa | the thumb strokes his hand */
 import * as T from "three";
-import { hash } from "../blocky/lowpoly.ts";
-import { material } from "./lorong.ts";
-import { follow, noise, ss } from "./gerak.ts";
-import type { createDapur } from "./ibu.ts";
-import { flameTo, ibuAt, you } from "./ibuGerak.ts";
-import { createGenggam } from "./genggam.ts";
+import type { Line } from "../../src/horor/suara.ts";
+import { hash } from "../../src/blocky/lowpoly.ts";
+import { material } from "../../src/horor/lorong.ts";
+import { follow, noise, ss } from "../../src/horor/gerak.ts";
+import type { createDapur } from "../../src/horor/ibu.ts";
+import { flameTo, ibuAt, you } from "../../src/horor/ibuGerak.ts";
+import { createGenggam } from "../../src/horor/genggam.ts";
 
 export const PANJANG = 36;
 /** the moments that the sound must hit too; ibu: when her own movement (ibuGerak) starts */
 export const AT = { grab: 6.3, tug: 16.45, pull: 18.2, dry: 19.2, match: 20.35, ibu: 20.45, rub: [31.35, 32.25], out: 32.7, lamp: 33.1, click: 34.0, dark: 35.15, rustle: 35.4 };
-type Line = { who: "raka" | "ibu"; cut: [number, number]; at: number; db: number; say: string; until: number };
 export const SAID: Line[] = [
   { who: "raka", cut: [0, 1.74], at: 0.2, db: 0, say: "Bu? Mati lampu, ya?", until: 2.2 }, { who: "ibu", cut: [0.1, 3.2], at: 2.6, db: -9, say: "Iya. Ibu lagi nyari lilin.", until: 5.7 },
   { who: "raka", cut: [3.36, 4.7], at: 7.0, db: 1, say: "Ih, kaget.", until: 8.4 }, { who: "raka", cut: [5.0, 6.2], at: 8.5, db: 0, say: "Kirain apa.", until: 9.8 }, { who: "raka", cut: [7.32, 8.8], at: 12.0, db: 0, say: "Tangan Ibu dingin banget.", until: 13.7 }, { who: "raka", cut: [9.68, 10.62], at: 17.0, db: 0, say: "Lepas bentar, Bu.", until: 18.1 },

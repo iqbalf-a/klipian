@@ -2,7 +2,7 @@
 
 Read with DESIGN.md for a horror video only. The selected profile says who the character is, what the stories are about and how long they run. This file says how the picture and the sound are made.
 
-**Status (2026-12-25).** The look was chosen from four stills and two 10 s tests and approved by ian on one 10 s video: the look, the camera ("sudah pas"), the subtitle and the voice ("cocok"). It is **not a `-create` look yet**: the command, the schema and the checkers do not know `horor`. Build with the kit in `src/horor/` until it is wired (15 p).
+**Status (2026-12-25).** The look was chosen from four stills and two 10 s tests and approved by ian on one 10 s video: the look, the camera ("sudah pas"), the subtitle and the voice ("cocok"). A 36 s story followed on 2026-12-26. It is a `-create` look (B201): 15 t says how a video is built.
 
 How to read the marks: **[approved]** ian saw it and agreed. **[measured]** taken from the code or the render of the approved video. **[proposal]** the builder's advice, not tried in a longer video yet; change it when a video shows better.
 
@@ -30,7 +30,7 @@ The shared guide was written for fact videos. For this look read these lines so:
 | Shared rule | In a horror video |
 |---|---|
 | B7, B8 beat formula, B9 verdict, B10 sources, B27.16 source check | Do not apply. The story is fiction: `claims` is `[]`, no source card, no number presented as true (as B148 for blocky) |
-| B12, B29 outro of about 4 s that eases home | Replaced by the reset in the dark, under half a second (15 l). There is no separate silent outro beat |
+| B12, B29 outro of about 4 s that eases home | Replaced by the reset in the dark, under half a second (15 l). The story JSON still ends with a short `outro` beat with no words: it holds the reset and the seconds after the last line |
 | B13, B15, B48, B60 sound names and music beds of the catalogue | The catalogue mood is "nothing dark or harsh", so nothing is taken from it. Sound is synthesised per video (15 j). Its density target does not apply: quiet is part of the look |
 | B17, B22, B23 caption box, yellow spoken word, box at y 1720 | Replaced by the subtitle of 15 i. Font stays Outfit, the overlay DM Mono |
 | B27.8, B44 wide opening, hero at 70 to 80 % of the width, huge hook text | Replaced by 15 g and 15 i. The hook is the place, the whisper and the wrong detail |
@@ -148,7 +148,7 @@ Change the person and the place for each story, and add one short note per line 
 
 ### j. Sound
 
-Half of the fear is here. `scripts/hororSuara.mjs` makes everything from noise and sines; the times come from `AT` in `gerak.ts`, so picture and sound cannot drift apart.
+Half of the fear is here. The kit `src/horor/suara.ts` makes everything from noise and sines; the times come from `AT` in the video's `cast.ts`, so picture and sound cannot drift apart.
 
 1. **Layers:** the room (air that never holds one note), the own body (steps, breath, heart), the world (knock, rattle, hinge, wet feet), the dread (low tones that beat against each other) and one hit at the apparition.
 2. **Sound tells it before the picture does.** Knock, then the turn. Creak, then the door. Wet steps in the dark, then the footprints.
@@ -158,7 +158,7 @@ Half of the fear is here. `scripts/hororSuara.mjs` makes everything from noise a
 6. **Before that hit, half a second with no new event** (B71 a) **[proposal]**. The test still has two torch clicks and a breath there. In the next video let the bed fall away in the black and let one breath stop.
 7. **The whisper is close:** cleaned below 90 Hz, compressed, almost no echo. The corridor drops a little under it, about 3 to 1 with a slow release. After the mix run faster-whisper on the final sound: every line must be recognised. "Tadi" was lost under the creak until it was raised by 4 dB.
 8. A person does not breathe in while they speak. Remove made breaths that overlap a line.
-9. **Level:** the whole video about -16 LUFS, true peak under -1 dBTP. The approved file measures -16.5 LUFS and -1.3 dBFS **[measured]**. It must also work on a phone speaker: a low tone alone is not heard there, so every fright has a part above 500 Hz.
+9. **Level:** the render brings the whole video to about -14 LUFS, its peak as in ricks and blocky (measured -14.2 LUFS, -0.5 dBTP on Mati lampu, B201); the mix itself is about -16. The approved file measures -16.5 LUFS and -1.3 dBFS **[measured]**. It must also work on a phone speaker: a low tone alone is not heard there, so every fright has a part above 500 Hz.
 10. No sound rings over the loop as a click; tails that pass the end continue at the start.
 
 ### k. How the fear is built
@@ -209,9 +209,11 @@ Rules for both:
 |---|---|---|
 | `src/horor/gerak.ts` | `follow`, `noise`, `drive` (body, camera, hands, gait); `AT`, `GAZE`, `LEFT`, `RIGHT`, `SAID` | Keep the body. Write new times, looks and hand poses |
 | `src/horor/lorong.ts` | `NECK`, `openHand`, `fist`, `foot`, `rigHand`, `step`, `elbows`, the torch and the `ps1`, `bodycam`, `tinta`, `lempung` materials, **and** the corridor, sandals and apparition | Keep the body parts. The place, objects and apparition are new |
-| `src/horor/Horor.tsx` | the bodycam lens, `Shutter`, the overlay, the subtitle | Keep |
-| `scripts/hororSuara.mjs` | the sounds of the test | Keep the filters, echo and mix; write new events |
-| `scripts/hororVideo.mjs` | stills, sound, voice cut and mix, render | Keep |
+| `src/horor/Rekam.tsx` | the bodycam lens, the overlay, the subtitle (`Shutter` and the lens shader are in `Horor.tsx`) | Keep |
+| `src/horor/suara.ts` | filters, `alat()` (the effects and their echo), `campur()` (the voices and the mix) | Keep; write new events in the video's `sfx.ts` |
+| `src/horor/ibu.ts`, `ibuGerak.ts`, `genggam.ts` | the house, Ibu as an outline, `you()` (the body that films), the solved grip | Keep the people and the grip; the place is new |
+| `scripts/hororSuara.mjs` | the sounds of the 10 s test | Example only |
+| `scripts/hororVideo.mjs` | renders the 10 s test | Example only |
 | `scripts/hororTubuh.test.mjs` | the body check | Run after every change of movement |
 
 The body kit and the test's place sit in the same files today. The first work of the second video is to separate them, so that a new place does not mean a copy of the body.
@@ -233,7 +235,7 @@ Look at stills first; the full render takes minutes because every frame is drawn
 
 ### p. Not done yet
 
-- `-create horor` is not wired. It needs the same places as blocky did (B146): the contract, the brief, the schema, `pack_check`, `styleCheck`, the Motion render, the skill zips with an example.
+- `-create horor` is wired (15 t), but no video was made with it from the start yet. Outside the repository (the skill zips) it was never tried.
 - One living person exists (Ibu, 15 q), only as an outline from about 2.5 m. Closer, her toes, hair from the front and grip on a candle are not good enough yet.
 - Approved at 10 s and at 36 s with two speakers. Longer videos, stairs, outdoors and a phone light in place of the torch are untested.
 - The skin still looks slightly like a game. Pores and small creases are the next thing to improve.
@@ -268,13 +270,34 @@ Look at stills first; the full render takes minutes because every frame is drawn
 
 ### s. Found while building the first 36 s story
 
-(ian 2026-12-26 on the finished video: "Sudah pas".) **[approved]** Code: `src/horor/mati.ts`.
+(ian 2026-12-26 on the finished video: "Sudah pas".) **[approved]** Code: `videos/mati-lampu-tangan-ibu-dingin-b/cast.ts`.
 
 1. **The light must not find somebody before the story does.** Look at every still in which the torch passes a place where a person waits.
 2. **A hand that wants something shows the hold.** Raka reaches for a drawer and is stopped; a tug without a goal says less.
 3. **A mark on the body beats an empty place.** When the lamp comes on, four wet stripes on his hand prove what the darkness hid. Draw such marks in the skin itself; drops laid on top look like burns or lumps.
 4. **Silence is part of the mix.** After the sentence that turns the story nothing sounds for about 0.7 s (only the heart follows). That sentence is louder than everything until the lamp.
-5. **Measure the bed without the voices** for every half second. One bad value made all effects silent while the voices played on; `done()` in `hororSuara.mjs` now stops with an error.
+5. **Measure the bed without the voices** for every half second. One bad value made all effects silent while the voices played on; `done()` in `suara.ts` now stops with an error.
+
+### t. How a `-create horor` video is built
+
+(B201, ian 2026-12-26: "Ya, sambungkan".) The command is `-create horor "<topic>"`, first without and then with the voices: `-create horor wav="<path>, <path>" "<topic>"`. The worked example is `videos/mati-lampu-tangan-ibu-dingin-b/`.
+
+**Stage 1, the story and the voice texts.**
+1. Write the story by 15 h and 15 k and the profile. First a table (seconds, picture, sound, line) with the signs a second viewing finds; it goes into `docs/horor/<topic>.md`, committed with the story.
+2. The story JSON: `"look": "horor"`, `"music": {"track": "none"}`, `claims` `[]`. A beat is one step of the story. Its `narration` holds the spoken lines, one per row, each with the name of who says it: `Raka: Bu? Mati lampu, ya?`. The name is one word. Every beat but the outro has a line; a silent stretch belongs to the beat before it. The beat of the turn has kind `result`, the last is the `outro` (the reset, 15 l).
+3. The answer holds one section per person: voice, style instructions, script (SKILL stage 1).
+
+**Stage 2, the picture to the voices.**
+1. `new-video` makes the folder; delete its `plan.ts` (the times are in `cast.ts`) and write the test of step 7 in place of the made one. Save each wav as `videos/<slug>/<name>.wav`, the name in lower case. They are committed: `sfx.ts` cuts the lines out of them at every render.
+2. Find the words of each wav with `scripts/ricksWords.py`, once per person, with only that person's lines as the text. Outside the repository: `kit/timewav.py` with a small story of that person's lines. If the recognised words belong to another person, the files were given in another order: swap them and say so.
+3. `cast.ts`: `PANJANG` (whole seconds), `AT` (the moments picture and sound share), `SAID` (who, cut, at, level, words, until), the world and one function that puts everything at the second t. The recording's own pauses are not kept (15 h). Then give the beats of story.json these times, in both copies.
+4. `sfx.ts`: `sfx` returns `[]`, `own` makes the effects with `alat()` and mixes the voices with `campur()` of `src/horor/suara.ts`. `DEKAT` is the one who films, `jauh(left, right)` is somebody in another room.
+5. `index.tsx`: `<Rekam make said start>`. It draws the lens, the overlay and the subtitle. Nothing else is written on the screen.
+6. No `set.json`: the place is built in the video's own files. B42 still applies.
+7. A test like the example's: wrists, reach, head speed, contact, the lines of the story are the lines that are heard, no FAIL in the style check.
+8. Look at it in the order of "Before you hand it back". `node scripts/ricksRender.mjs <slug>` (no wav) makes the quick look at about -14 LUFS; the Motion page gives the same. Outside the repository: `node scripts/instant.mjs <your-folder>` (no wav), and the zip you hand back holds the wavs in the video's folder.
+
+**On the Motion page** a horror video has no voice to import or match: the voices are in its folder, and the page refuses a wav.
 
 ## The worked example: sandal, 10 s
 
@@ -312,7 +335,7 @@ Look at stills first; the full render takes minutes because every frame is drawn
 
 ## Before you hand it back
 
-1. `hororTubuh.test.mjs` passes, `npx tsc --noEmit` shows nothing in `src/horor`.
+1. `hororTubuh.test.mjs` passes, `npx tsc --noEmit` shows nothing in `src/horor`, and the video's own test passes.
 2. One sheet with a frame every third of a second, opened and read as a story without sound: is it clear what is wrong and when?
 3. A strip of every frame through each fast turn, the torch hit, the blink before the apparition, and the loop (last five and first five frames).
 4. On stills: every subtitle, every sign, every look down. Hands whole, feet planted, no skin through cloth.

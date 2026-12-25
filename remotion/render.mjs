@@ -133,7 +133,7 @@ async function soundPlan(compId, story) {
   return planSfx(mod?.sfx ? mod.sfx(story) : defaultBeatSfx(story), totalFrames(story) / FPS);
 }
 /** A custom video's sfx.ts module, or null. It may also export `music` ({ track, level }): the bed used when the story names none, and `own(story, seconds)`:
-    the video's own synthesised sound as [left, right] Float32Arrays at 48 kHz (look blocky, B147), mixed under the voice like a bed. */
+    the video's own synthesised sound as [left, right] Float32Arrays at 48 kHz (looks blocky and horor, B147, B201; horor's holds the voices too), mixed under the voice like a bed. */
 async function videoSfx(compId) {
   const file = path.join(ROOT, "videos", compId.replace(/^video-/, ""), "sfx.ts");
   return compId.startsWith("video-") && existsSync(file) ? import(pathToFileURL(file).href) : null;

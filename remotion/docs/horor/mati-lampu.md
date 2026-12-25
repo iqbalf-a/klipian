@@ -2,16 +2,15 @@
 
 Look horor, profile tadi-apa, about 36 s. The voice comes first (B88); the times below are a plan. Fitted on the same day to the two approved tests (DESIGN-horor.md 15 q, r).
 
-**Built 2026-12-26** (approved by ian the same day: "Sudah pas"): `src/horor/mati.ts` holds the real times (`AT`, `SAID`), 36 s. From `remotion/`:
+**Built 2026-12-26** (approved by ian the same day: "Sudah pas"): `videos/mati-lampu-tangan-ibu-dingin-b/cast.ts` holds the real times (`AT`, `SAID`), 36 s. From `remotion/`:
 
 ```bash
-node scripts/hororMati.test.mjs          # body, grip, lines
-node scripts/hororIbu.mjs mati sheet     # stills
-node scripts/hororIbu.mjs mati video     # silent picture
-node scripts/hororMati.mjs               # sound, then out/horor/ibu/mati-lampu.mp4
+node tests/mati-lampu-tangan-ibu-dingin-b.test.ts                               # body, grip, lines, style check
+node scripts/frames.mjs video-mati-lampu-tangan-ibu-dingin-b sheet-mati 1 7 13 24 32 --sheet
+node scripts/ricksRender.mjs mati-lampu-tangan-ibu-dingin-b                     # picture and sound, or Render on the Motion page
 ```
 
-Voices: `mati-raka.wav`, `mati-ibu.wav` beside this file.
+Voices: `raka.wav`, `ibu.wav` in the video's folder.
 
 **Judul:** Mati Lampu, Tangan Ibu Dingin Banget
 

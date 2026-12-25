@@ -169,7 +169,7 @@ def _options_text(opts: dict) -> str:
 # the lists come from the catalogue (cat), and the examples are real stories that pass the validator.
 LOOK_MARK = "{LOOK}"            # replaced in build_brief by the rules of the look (2d when none is named, B138)
 READ_MARK = "[[READ]]"          # replaced in build_brief by what to read per look (the design files)
-LOOKS = ("iso", "2d", "text", "ricks", "blocky")
+LOOKS = ("iso", "2d", "text", "ricks", "blocky", "horor")
 LOOK_RULES = {
     "iso": "**Look iso (B28):** build a set, not a specimen: read `remotion/DESIGN.md` B27 and the Animation recipe first, then `remotion/DESIGN-iso.md` (the iso kit, depth order, nature kit, 3D objects, cables); open on a wide shot of the set, one scale per set, no overlap, hero in the centre third, then the establishing push to the main shot (hero 60 to 70 % of the width); 2 to 4 kinds of dressing at real scale, cut by the frame; the empty background at most 35 %. Every set and hero is drawn in the kit's 2.5D iso camera (`remotion/src/iso.ts`, VIEW [1,1,1], three tones, light from the top left) and reuses `remotion/src/design/index.ts`; a new asset is an iso kit piece (faces from `iso.ts`), never a flat side-view SVG. Copy from `kenapa-colokan-panas` (IsoWallSocket, IsoRoomWall). **B106: 3 to 4 places** (another room, the object cut in half, the object from behind, where the effect lands), listed in `set.json` as `\"places\": [...]`, each its own iso frame on one strip with a 0.4 to 0.6 s whip between them (pattern: `apa-yang-terjadi-di-dalam-kulk`); the hero in its REAL measures and parts (metres as named constants, nothing thinner than the real thing); a door, lid or drawer is a slab with a thickness on its hinge (`IsoTurned`), and an opened thing is a cavity with depth (`IsoCavity`: back wall, inner side wall, floor, the contents standing inside), never contents painted on a front face; furniture stands side by side with a real gap, boxes never intersect, and every object of a place is drawn through `isoOrder(things)` (each `{ id, a, b, node }` with the box that holds all of it), never in an order written by hand (a counter nearer the viewer drawn before the fridge makes the fridge pass through it); a container (bin, tray, shelf, drawer, pot) is its parts, never one solid box over its contents: floor, far walls, the contents standing ON the floor, near walls, a low or clear lip last, so every held thing shows its upper two thirds; a hinge pin sits on the door's OUTER corner (the hinge side stays flush with the body at every angle, shut edges line up), the parts of one object go through `isoOrder` too, and a state the story ends on (a door shut on \"tutup\") is held to the last frame and is the state of frame 0 (the loop seam), changing on the hook's own word; check both moves on a strip of frames. The style check FAILs a video with no iso geometry.",
     "2d": "**Look 2d (B28):** a flat 2D drawing (front or side view, no iso projection, no `iso.ts` helpers for the hero), palette tokens, two tones per part (base and shade), no outlines except the allow-listed marks, the same light direction. The B27 set rules still apply in 2D (own set, bleed, fill at most 35 %, one scale, no overlap, a camera move per beat). **B75: not one still set with one hero:** at least 3 places (another room, a cross section, another side, a zoom into a lens; a push over the same drawing is not a place), listed in `set.json` as `\"places\": [...]`; every beat draws at least 4 moving things, at least 2 of them not the hero (the cause, something alive in the background, the parts that appear on their word); no beat is only the hero and a caption. The style check FAILs iso helpers used for the hero.",
@@ -180,6 +180,9 @@ LOOK_RULES = {
               "`-create` video is built in it (the folder, the text, the sound, the render) and part h (B147) is its own pace, text and sound: a fast voice (about 2.9 words a "
               "second), a visible action or reaction about every second, with linked beats in one take, the hook and tags on toy bricks, the subtitles plain text (`BlockCaptions`), its own synthesised effects and music (`own` in `sfx.ts`), never the other "
               "channels' hook boxes, one-word captions, pills or catalogue sounds: read it in full before you write the story and build to it.",
+    "horor": "**Look horor (B201, only when the person asks for it):** found footage in first person from a camera worn on the head, in three.js: the viewer is the one who films and sees "
+             "only their own hands and feet, one torch, one take without cuts (the kit `remotion/src/horor/`). There is no narrator: the people in the story speak now and then, each a recording of their own. "
+             "The whole look is `remotion/DESIGN-horor.md`: 15 k (the story leads, the ghost shows only in parts) before you write, 15 t (how a `-create` video is built: the story's lines, the voices, the folder, the render) before you build.",
     "text": "**Look text (B28):** no objects: kinetic numbers and words in rounded cards like the caption (a counter that rolls, a number that grows, comparison bars, cards that stack or flip, a timeline). Outfit and DM Mono only (B17), palette tokens, the frame filled by type and boxes (empty at most 35 %), a camera move or a new card about every 3 to 4 s (B25). No set rules.",
 }
 
@@ -223,6 +226,7 @@ def read_text(look: str | None) -> str:
         "iso": "the kit `remotion/src/components/Iso*.tsx`",
         "ricks": "the kit `remotion/src/ricks3/` and its worked examples `remotion/videos/tukang-jalan-yang-menggergaji/` (the gliding camera, the ink line, the lively acting, the pieces of its props, the loop, B184 to B191) and `remotion/videos/penjaga-lapangan-yang-melubang/` (camera heights, group framing); learn HOW they are made, never reuse their set, people or props (B42/B89)",
         "blocky": "the camera guide `remotion/docs/BLOCKY-CAMERA.md`, the kit `remotion/src/blocky/`, its worked example for the profile's finish: Soft 3D `remotion/videos/di-kota-ini-gedung-pindah-temp/`, classic `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), the text kit `remotion/src/blocky/BlockText.tsx` and the sound kit `remotion/src/blocky/synth.ts` (B147)",
+        "horor": "the kit `remotion/src/horor/` (`Rekam.tsx` the lens, the overlay and the subtitle; `gerak.ts` and `ibuGerak.ts` the body that films; `lorong.ts` the hands, feet, torch and materials; `ibu.ts` another person as an outline; `genggam.ts` a solved grip; `suara.ts` the sound and the voices) and its worked example `remotion/videos/mati-lampu-tangan-ibu-dingin-b/` (index.tsx, cast.ts, sfx.ts); copy none of its place, objects, story or sounds (B42)",
     }
     return f" Inspect {extras[look]}." if look in extras else ""
 
@@ -728,6 +732,12 @@ BLOCKY_FICTION = ("**Blocky is fiction, no facts (B148):** the story is absurd a
                   "grows bigger). Do no research and no web search, open no source, write `claims` as `[]`, and present no number or fact as true.")
 BLOCKY_DROP = ("Every claim has at least one source URL", "**A shape with a real form is drawn in that form (B27.16)", "**The sound is written by hand:**",
                "`sfx.ts` exports `music` and the function")    # B150: a source check and the catalogue sound rules clash with B148 and the own sound of 14 h
+HOROR_POINTER = ("**The horror rules (DESIGN-horor.md):** build to section 15 and its closing checklist. **The narration field holds the spoken lines, one per row, each with the name of who says it** "
+                 "(`Raka: Bu? Mati lampu, ya?`); nobody tells the story and nothing explains it. Every beat but the outro has at least one line; at most about one word a second, silence before and after the turn. "
+                 "Each person is a separate wav `<name>.wav` in the video's folder, cut and placed by `cast.ts` and mixed by `own` in `sfx.ts`. The only text on screen is the subtitle. Where the steps and the reference below speak of a hook claim, facts, tips, `TopText`, captions, `plan.ts`, themes, stages, music or sound names, they are for the other looks: DESIGN-horor.md 15 t wins, and `music` is `{\"track\": \"none\"}`.")
+HOROR_FICTION = ("**Horror is fiction, no facts (B148, B201):** do no research and no web search, open no source, write `claims` as `[]`, name no real case, victim or place, never say that it happened, "
+                 "and say in `post.description` that the story is fiction. The title never gives the turn away.")
+HOROR_DROP = ("**The narration fits its beat:**", "**The hook (B41):**", "**Words and picture split the work (B45):**", "The hero is the topic's object.")   # no narrator, no big text: DESIGN-horor.md, "Shared rules that change here"
 _BLOCKY_SWAPS = ((FACT_RULES, "- " + BLOCKY_FICTION),
                  ("(a comparison is from a source or plain arithmetic on sourced numbers)", "(a comparison is the story's own made-up one: blocky is fiction, B148)"),
                  ("Every claim lists existing beat ids and has at least one URL you opened.", "`claims` is `[]`: blocky is fiction (B148)."),
@@ -738,10 +748,10 @@ _BLOCKY_SWAPS = ((FACT_RULES, "- " + BLOCKY_FICTION),
 
 def _fiction(text: str, look: str | None) -> str:
     """Look blocky (B148, ian 2026-12-12: "tidak perlu riset fakta ... kan absurd dan fiksi"): every research, source and claim line becomes the fiction rule."""
-    if look != "blocky":
+    if look not in ("blocky", "horor"):
         return text
     for old, new in _BLOCKY_SWAPS:
-        text = text.replace(old, new)
+        text = text.replace(old, new if look == "blocky" else new.replace(BLOCKY_FICTION, HOROR_FICTION).replace("blocky", "horror"))
     return text
 
 
@@ -750,10 +760,12 @@ RICKS_TEXTS = (RICKS_CHECKS, RICKS_CAST, RICKS_MOVE, RICKS_WALKS, RICKS_FRAMING)
 
 def _rules_for_look(rules: list[str], look: str | None) -> list[str]:
     """The hard rules for a look: ricks (B46) has its own cast, text and set, so the B43, B44, B27.15 set-kind and TopText rules are swapped for its own."""
-    if look not in ("ricks", "blocky"):
+    if look not in ("ricks", "blocky", "horor"):
         return rules                                                                # blocky (B146) also has its own cast, text and set: the same rules go
     if look == "blocky":                                                            # and it is fiction: no sources (B148)
         return [r for r in rules if not r.startswith(RICKS_DROP + BLOCKY_DROP)] + [BLOCKY_POINTER, BLOCKY_FICTION]
+    if look == "horor":
+        return [r for r in rules if not r.startswith(RICKS_DROP + BLOCKY_DROP + HOROR_DROP)] + [HOROR_POINTER, HOROR_FICTION]
     return [r for r in rules if not r.startswith(RICKS_DROP)] + [RICKS_POINTER]       # the ricks rules themselves are in DESIGN-ricks.md, read in full
 
 
@@ -945,7 +957,7 @@ def build_fix_message(errors: list[dict], kind: str = "main", options: dict | No
 # the short command (-create) the page offers next to the full brief
 # --------------------------------------------------------------------------
 
-LOOK_TOKEN = {"iso": "2.5d", "2d": "2d", "text": "teks", "ricks": "ricks", "blocky": "blocky"}
+LOOK_TOKEN = {"iso": "2.5d", "2d": "2d", "text": "teks", "ricks": "ricks", "blocky": "blocky", "horor": "horor"}
 
 
 def short_command(p: dict) -> str:

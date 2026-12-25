@@ -47,7 +47,7 @@ An ordinary moment at home in which one thing is not right. The viewer follows a
 
 | Order | Topic | The sign | The turn |
 |---|---|---|---|
-| 1 | **Mati lampu** (chosen by ian; script in `docs/horor/mati-lampu.md`) | The hand is cold and wet; Ibu's voice comes from elsewhere | "Itu siapa yang kamu gandeng?" |
+| 1 | **Mati lampu** (chosen by ian; made; script in `docs/horor/mati-lampu.md`, video in `videos/mati-lampu-tangan-ibu-dingin-b/`) | The hand is cold and wet; Ibu's voice comes from elsewhere | "Itu siapa yang kamu gandeng?" |
 | 2 | Ganti galon | The bottle suddenly weighs nothing | Two pairs of wet handprints |
 | 3 | Setrika | One child's shirt nobody knows | Ibu treats it as normal |
 | 4 | Nasi goreng | The seller prepares two plates | "Buat yang di belakang Mas." |

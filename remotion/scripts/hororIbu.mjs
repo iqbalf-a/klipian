@@ -1,11 +1,11 @@
-// Ibu in the bodycam look: node scripts/hororIbu.mjs still [A B C] | sheet [from to step crop] | video. Add "genggam" first for the 9 s grip test, "mati" for Mati lampu (sound: hororMati.mjs). Writes out/horor/ibu/ (stills A outline, B soft face, C hands and candle; the 8 s motion test of A, silent).
+// Ibu in the bodycam look: node scripts/hororIbu.mjs still [A B C] | sheet [from to step crop] | video. Add "genggam" first for the 9 s grip test. Writes out/horor/ibu/ (stills A outline, B soft face, C hands and candle; the 8 s motion test of A, silent).
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderFrames, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 
-const args = process.argv.slice(2), clip = ["genggam", "mati"].includes(args[0]) ? args.shift() : "gerak", [mode = "sheet", ...rest] = args, OUT = "out/horor/ibu", chromiumOptions = { gl: "angle" }, log = (l) => l.type === "error" && !l.text.includes("THREE.") && console.log(l.text.slice(0, 600)); fs.mkdirSync(OUT, { recursive: true });
+const args = process.argv.slice(2), clip = args[0] === "genggam" ? args.shift() : "gerak", [mode = "sheet", ...rest] = args, OUT = "out/horor/ibu", chromiumOptions = { gl: "angle" }, log = (l) => l.type === "error" && !l.text.includes("THREE.") && console.log(l.text.slice(0, 600)); fs.mkdirSync(OUT, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/horor/ibuEntry.tsx"), publicDir: path.resolve("public") }), jobs = async (list, go) => { const todo = [...list.entries()]; await Promise.all([0, 1, 2].map(async () => { const puppeteerInstance = await openBrowser("chrome", { chromiumOptions }); for (let j; (j = todo.shift()); ) await go(j[1], j[0], puppeteerInstance); await puppeteerInstance.close({ silent: true }).catch(() => {}); })); }, pick = (id) => selectComposition({ serveUrl, id, chromiumOptions });
 if (mode === "still") await jobs(rest.length ? rest : [..."ABC"], async (id, _i, puppeteerInstance) => renderStill({ composition: await pick(id), serveUrl, puppeteerInstance, output: `${OUT}/${id}.png`, onBrowserLog: log }));
 else { const composition = await pick(clip);

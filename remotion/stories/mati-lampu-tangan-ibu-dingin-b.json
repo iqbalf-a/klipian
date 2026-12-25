@@ -1,0 +1,141 @@
+{
+  "bible": 1,
+  "question": "Mati Lampu, Tangan Ibu Dingin Banget",
+  "titles": [
+    "Mati Lampu, Tangan Ibu Dingin Banget",
+    "Mati Lampu Jam Sebelas Malam",
+    "Bu, Kok Tangannya Dingin?"
+  ],
+  "duration": 36,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6.25,
+      "narration": "Raka: Bu? Mati lampu, ya?\nIbu: Iya. Ibu lagi nyari lilin.",
+      "text": "Mati lampu, ya?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mati lampu, ya?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "genggam",
+      "kind": "normal",
+      "dur": 5.25,
+      "narration": "Raka: Ih, kaget. Kirain apa.",
+      "text": "Digandeng di gelap",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Digandeng di gelap"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "dingin",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Raka: Tangan Ibu dingin banget.",
+      "text": "Tangannya dingin",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tangannya dingin"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lepas",
+      "kind": "normal",
+      "dur": 3.75,
+      "narration": "Raka: Lepas bentar, Bu.",
+      "text": "Lepas bentar, Bu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lepas bentar, Bu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ketemu",
+      "kind": "normal",
+      "dur": 4.75,
+      "narration": "Ibu: Nah, ketemu, Ka.",
+      "text": "Ibu di dapur",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ibu di dapur"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "siapa",
+      "kind": "result",
+      "dur": 8,
+      "narration": "Ibu: Ka... itu siapa yang kamu gandeng?",
+      "text": "Itu siapa?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Itu siapa?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 3,
+      "narration": "",
+      "text": "Mati lampu, ya?",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Mati lampu, hujan, dan Ibu lagi nyari lilin di dapur.\n\nCoba tonton dua kali. Tandanya sudah ada sejak awal.\n\nCerita ini fiksi.",
+    "hashtags": [
+      "#ceritahoror",
+      "#horor",
+      "#matilampu"
+    ]
+  },
+  "thumb": "Tangan Ibu *dingin banget*",
+  "needs": [],
+  "look": "horor",
+  "music": {
+    "track": "none"
+  }
+}

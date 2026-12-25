@@ -1,17 +1,21 @@
-// Sound of Mati lampu: node scripts/hororMati.mjs writes out/horor/ibu/mati.wav and, when mati.mp4 (hororIbu.mjs mati video) is there, mati-lampu.mp4. The moments come from src/horor/mati.ts.
-import { execFileSync } from "node:child_process";
-import fs from "node:fs";
-import { alat } from "./hororSuara.mjs";
-import { AT, PANJANG, SAID, STEPS } from "../src/horor/mati.ts";
+/* The sound of Mati lampu: every effect is made here and hangs on the moments of cast.ts; the voices are raka.wav and ibu.wav beside this file. No music. */
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { DEKAT, alat, campur, jauh } from "../../src/horor/suara.ts";
+import type { SfxEvent } from "../../src/sfx.ts";
+import { AT, PANJANG, SAID, STEPS } from "./cast.ts";
 
-const OUT = "out/horor/ibu", { R, TAU, rnd, filt, add, hitAt, done } = alat(PANJANG), ss = (t, a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+/** nothing from the catalogue: the whole sound is `own` (B201) */
+export function sfx(): SfxEvent[] { return []; }
+
+const { R, TAU, rnd, filt, add, hitAt, done } = alat(PANJANG), ss = (t: number, a: number, b: number) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 // rain on the roof: it thins out while the hand holds yours and stops with the second tug; it is back in the dark, so the loop closes
-const level = (t) => (t > 30 ? ss(t, AT.dark, PANJANG) : (1 - 0.45 * ss(t, 6.4, 8)) * (1 - ss(t, AT.pull + 0.2, AT.dry)));
+const level = (t: number) => (t > 30 ? ss(t, AT.dark, PANJANG) : (1 - 0.45 * ss(t, 6.4, 8)) * (1 - ss(t, AT.pull + 0.2, AT.dry)));
 for (const pan of [-0.6, 0.6]) { const a = filt("bp", 900, 0.5), b = filt("hp", 3200), g = filt("lp", 240); add(0, PANJANG, (t) => { const n = rnd(), gust = 0.8 + 0.2 * Math.sin(t * 0.7 + pan * 3) + 0.1 * Math.sin(t * 1.9); return level(t) * gust * (0.5 * a(n) + 0.12 * b(n) + 0.7 * g(n)); }, { gain: 0.2, pan, room: 0.04 }); }
 for (let t = 0; t < PANJANG; t += 0.03 + 0.09 * Math.abs(rnd())) { const f = 700 + 1500 * Math.abs(rnd()), g = level(t) * 0.035 * Math.abs(rnd()); if (g > 0.002) add(t, 0.04, (u) => Math.sin(TAU * f * u) * Math.exp(-u / 0.006), { gain: g, pan: 0.8 * rnd(), room: 0.1 }); }
 // the house: a low room that is never one note, gone when Ibu asks
 { const l = filt("lp", 130), r = filt("bp", 360, 2); add(0, AT.lamp, (t) => (0.5 + 0.3 * Math.sin(t * 0.9) + 0.2 * Math.sin(t * 2.3 + 1)) * (1 - 0.85 * ss(t, 25.8, 26.4)) * (l(rnd()) + 0.14 * r(rnd(), 340 + 120 * Math.sin(t * 0.6))) * Math.min(1, (AT.lamp - t) * 30), { gain: 0.3, room: 0.2 }); }
-const click = (at, gain = 0.4, pan = 0.3) => { const n = filt("hp", 2600); add(at, 0.05, (t) => n(rnd()) * Math.exp(-t / 0.004) + 0.5 * Math.sin(TAU * 2300 * t) * Math.exp(-t / 0.007), { gain, pan }); }, rustle = (at, len, gain, pan) => { const n = filt("bp", 2600, 0.7); add(at, len, (t) => n(rnd(), 2000 + 1200 * Math.sin(t * 13)) * Math.abs(Math.sin((Math.PI * t) / len)) ** 1.5 * (0.6 + 0.4 * Math.sin(t * 47)), { gain, pan, room: 0.12 }); }, drip = (at, gain, pan = -0.6) => add(at, 0.25, (t) => Math.sin(TAU * (900 * t + 2600 * t * t)) * Math.exp(-t / 0.035) * Math.min(1, t * 800), { gain, pan, room: 0.5 }), breath = (at, len, f, gain) => { const n = filt("bp", f, 1.3); add(at, len, (t) => n(rnd(), f * (1 + 0.25 * Math.sin((Math.PI * t) / len))) * Math.abs(Math.sin((Math.PI * t) / len)) ** 1.6, { gain, room: 0.04 }); };
+const click = (at: number, gain = 0.4, pan = 0.3) => { const n = filt("hp", 2600); add(at, 0.05, (t) => n(rnd()) * Math.exp(-t / 0.004) + 0.5 * Math.sin(TAU * 2300 * t) * Math.exp(-t / 0.007), { gain, pan }); }, rustle = (at: number, len: number, gain: number, pan: number) => { const n = filt("bp", 2600, 0.7); add(at, len, (t) => n(rnd(), 2000 + 1200 * Math.sin(t * 13)) * Math.abs(Math.sin((Math.PI * t) / len)) ** 1.5 * (0.6 + 0.4 * Math.sin(t * 47)), { gain, pan, room: 0.12 }); }, drip = (at: number, gain: number, pan = -0.6) => add(at, 0.25, (t) => Math.sin(TAU * (900 * t + 2600 * t * t)) * Math.exp(-t / 0.035) * Math.min(1, t * 800), { gain, pan, room: 0.5 }), breath = (at: number, len: number, f: number, gain: number) => { const n = filt("bp", f, 1.3); add(at, len, (t) => n(rnd(), f * (1 + 0.25 * Math.sin((Math.PI * t) / len))) * Math.abs(Math.sin((Math.PI * t) / len)) ** 1.6, { gain, room: 0.04 }); };
 click(0, 0.5); click(AT.click, 0.5);
 // one pair of feet, although two should be walking
 STEPS.forEach((s, i) => { hitAt(s, { f: 74, click: 800, gain: 0.3, pan: i % 2 ? 0.15 : -0.15 }); rustle(s + 0.08, 0.12, 0.12, i % 2 ? 0.2 : -0.2); });
@@ -32,10 +36,6 @@ const on = AT.dark - AT.lamp; hitAt(AT.lamp, { f: 130, body: 0.05, click: 1900, 
 { const a = filt("bp", 620, 5), b = filt("bp", 1450, 6); let ph = 0; add(AT.lamp + 0.3, on - 0.3, (t) => { ph += (150 + 35 * Math.sin(t * 5.1) + 20 * Math.sin(t * 13)) / R; const v = (ph % 1) * 2 - 1, talk = Math.max(0, Math.sin(t * 21 + 2 * Math.sin(t * 6))) ** 0.6; return talk * (a(v, 560 + 220 * Math.sin(t * 11)) + 0.6 * b(v, 1350 + 400 * Math.sin(t * 8))); }, { gain: 0.16, pan: -0.6, room: 0.6 }); }
 hitAt(AT.dark, { f: 82, body: 0.12, click: 900, noise: 0.8, gain: 1, room: 0.6 }); rustle(AT.rustle, 0.45, 0.7, -0.75);
 
-fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(`${OUT}/mentah.wav`, done());
-const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a], { stdio: "inherit" }), line = ({ who, cut: [a, b], at, db }, i) => `[${who === "raka" ? 1 : 2}:a]atrim=${a}:${b},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.012,afade=t=out:st=${(b - a - 0.06).toFixed(3)}:d=0.06,volume=${db}dB,adelay=${Math.round(at * 1000)}[l${i}]`, group = (who, out) => { const k = SAID.map((s, i) => [s, i]).filter(([s]) => s.who === who).map(([, i]) => `[l${i}]`); return `${k.join("")}amix=${k.length}:normalize=0:duration=longest,${out}`; };
-// Raka close to the ear; Ibu from the kitchen: thinner, to the right, with the passage around her
-const filter = [...SAID.map(line), group("raka", `highpass=f=85,acompressor=threshold=-24dB:ratio=3:attack=4:release=90:makeup=1.6,aecho=1:0.7:38|61:0.08|0.05,pan=stereo|c0=c0|c1=c0,apad=whole_dur=${PANJANG},atrim=0:${PANJANG}[raka]`), group("ibu", `highpass=f=190,lowpass=f=5200,acompressor=threshold=-24dB:ratio=2.5:attack=4:release=120:makeup=1.6,aecho=0.9:0.8:47|83|131:0.2|0.14|0.09,pan=stereo|c0=0.62*c0|c1=0.95*c0,apad=whole_dur=${PANJANG},atrim=0:${PANJANG}[ibu]`), "[raka][ibu]amix=2:normalize=0[v0]", "[v0]asplit[v][key]", "[0:a]volume=-3dB[bed]", "[bed][key]sidechaincompress=threshold=0.04:ratio=2.5:attack=12:release=260[low]", `[low][v]amix=2:normalize=0:duration=first,volume=9.5dB,alimiter=limit=0.84:level=0:latency=1,atrim=0:${PANJANG}`].join(";");
-ff("-i", `${OUT}/mentah.wav`, "-i", "docs/horor/mati-raka.wav", "-i", "docs/horor/mati-ibu.wav", "-filter_complex", filter, "-ar", "48000", `${OUT}/mati.wav`); fs.rmSync(`${OUT}/mentah.wav`);
-if (fs.existsSync(`${OUT}/mati.mp4`)) ff("-i", `${OUT}/mati.mp4`, "-i", `${OUT}/mati.wav`, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", String(PANJANG), "-movflags", "+faststart", `${OUT}/mati-lampu.mp4`);
-console.log("steps", STEPS.join(" "));
+let made: [Float32Array, Float32Array] | null = null;
+/** Raka close to the ear; Ibu from the kitchen: thinner, to the right, with the passage around her */
+export const own = () => (made ??= campur(path.dirname(fileURLToPath(import.meta.url)), PANJANG, done(), SAID, { raka: DEKAT, ibu: jauh(0.62, 0.95) }));

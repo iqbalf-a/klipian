@@ -249,6 +249,8 @@ def next_step(f: dict) -> dict:
     def folder_step() -> dict | None:
         state = f.get("folder")
         if state in (None, "not-chosen"):
+            if f.get("ownVoice") and not zip_route:
+                return {"key": "folder", "text": "Give the wav of each person to Claude Code (-create horor wav=...), then choose the folder it made", "action": "brief"}
             if voice_first:
                 return {"key": "folder", "text": "Copy the build brief into the other AI, then import the zip it hands back" if zip_route else "Copy the build brief into Claude Code, then choose the folder it made", "action": "brief"}
             if f.get("story"):                                          # the story was pasted by an agent that could not make the folder (the fallback)
@@ -483,12 +485,13 @@ def _gather(pid: str, p: dict, deep: bool = True) -> dict:
     preview = _preview_state(pid, story) if deep else None
     render_now = _render_now(p, render_story(pid) if story is not None else None)
     problems = render_problems(pid)
+    own_voice = (story or {}).get("look") == "horor"                    # its voices are in the video's folder, one wav a person (B201): nothing to import or match
     f = {"story": story is not None, "pending": sum(1 for x in facts if x.get("status") not in ("checked", "rejected")),
          "rejected": sum(1 for x in facts if x.get("status") == "rejected"), "title": bool(p.get("title")), "custom": kind_of(p) == "custom",
          "folder": folder["state"] if folder else None, "composition": bool(p.get("composition")), "slug": _slug(p.get("topic", ""))[:39],
-         "flow": options_of(p)["flow"], "maker": options_of(p)["maker"], "voice": bool(voice and voice.get("name")), "aligned": bool(voice and voice.get("aligned")), "voiceStale": bool(voice and voice.get("stale")),
+         "flow": options_of(p)["flow"], "maker": options_of(p)["maker"], "voice": own_voice or bool(voice and voice.get("name")), "aligned": own_voice or bool(voice and voice.get("aligned")), "voiceStale": bool(voice and voice.get("stale")),
          "render": "none" if not render_now else "current" if render_now["current"] else "stale", "gate": problems,
-         "briefed": bool(p.get("briefAt")), "storyPath": str(project_dir(pid) / "story.json"),
+         "ownVoice": own_voice, "briefed": bool(p.get("briefAt")), "storyPath": str(project_dir(pid) / "story.json"),
          "stills": "none" if not stills.get("files") else "stale" if stills.get("stale") else "ok",
          "preview": "none" if not preview else "stale" if preview.get("stale") else "current"}
     return {"story": story, "facts": facts, "voice": voice, "folder": folder, "stills": stills, "preview": preview, "render_now": render_now, "problems": problems, "f": f,
@@ -786,10 +789,16 @@ def _voice_meta(pid: str) -> dict | None:
     return v if isinstance(v, dict) else None
 
 
+def _no_own_voice(pid: str) -> None:
+    if (story_of(pid) or {}).get("look") == "horor":
+        raise MotionError("voice", "A horror video has its voices in its own folder, one wav for each person: nothing is imported here. Give the wavs to Claude Code with -create horor wav=...")
+
+
 def import_voice(pid: str, *, source: Path | None = None, data: bytes | None = None, name: str = "") -> dict:
     """Takes the narration: a file on this computer (`source`) or uploaded bytes (`data`), keeps the original, and makes narration.wav (48 kHz mono)
     next to it, which is what is rendered. A new voice clears the old alignment."""
     from .ffmpeg_tools import _require, probe, run
+    _no_own_voice(pid)
     p = load(pid)
     name = Path(name or (source.name if source else "narration.wav")).name
     ext = Path(name).suffix.lower()
@@ -917,6 +926,7 @@ def import_voice_parts(pid: str, sources: list[Path], gap: float = voicelib.GAP)
     the same as import_voice. The warnings (a missing number, another prefix, the loudness) are kept in the voice's notes."""
     if not sources:
         raise MotionError("voice", "Choose the narration file first.")
+    _no_own_voice(pid)
     if len(sources) == 1:
         return import_voice(pid, source=sources[0])
     for s in sources:
@@ -1330,7 +1340,7 @@ MUSIC_USE = {
 }
 KINDS = {"otomatis": "Template (klipian's template, the fastest)", "khusus": "Custom (a video built by the agent, the best look)"}
 # the look of a Khusus video (B28): the person's choice, 2d when none (B138: the agent never chooses); the story's `look`
-LOOK_CHOICES = {"iso": "2.5D isometric", "2d": "2D", "text": "Text", "ricks": "Ricks (3D diorama + stick cast)", "blocky": "Blocky (3D block people)"}
+LOOK_CHOICES = {"iso": "2.5D isometric", "2d": "2D", "text": "Text", "ricks": "Ricks (3D diorama + stick cast)", "blocky": "Blocky (3D block people)", "horor": "Horror (first-person bodycam)"}
 # what the video tells (B47, B49): a fact explained, a made-up everyday story carried by one true fact, or a real sourced story with a twist
 STORY_KINDS = {"fakta": "Fact (explain it)", "dongeng": "Story + fact (a made-up story carried by one true fact)",
                "kisah": "True story (a sourced real event with a twist, B49)"}
@@ -1821,7 +1831,7 @@ def _run_render(pid: str, key, ev: threading.Event, to: str | None = None) -> No
         made = Path(done.get("out") or (project_dir(pid) / "out" / work))
         if not made.is_file():
             raise MotionError("render", "The render finished but the video file is missing.")
-        if story.get("look") in ("ricks", "blocky"):                    # both mix their sfx.ts and bed in the 3D render (B146)
+        if story.get("look") in ("ricks", "blocky", "horor"):           # all mix their sfx.ts and bed in the 3D render (B146)
             _set(key, percent=99, stage="sound", eta=None, message="Leveling the sound…")
             shorts_loudness(made)
         to = to or paths.current_profile()

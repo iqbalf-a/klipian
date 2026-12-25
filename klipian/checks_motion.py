@@ -783,21 +783,21 @@ def check_motion_brief() -> tuple[str, str]:
                 problems.append(f"the {d} s structure does not end with a loop-back outro")
         from . import motion_brief_cli
         cli = motion_brief_cli.brief_for("Kenapa colokan panas")      # what /create prints: the channel defaults, nothing written to the workspace
-        marks = (("iso", "**Look iso (B28):**"), ("2d", "**Look 2d (B28):**"), ("text", "**Look text (B28):**"), ("ricks", "**Look ricks (B46"), ("blocky", "**Look blocky (B146"))
+        marks = (("iso", "**Look iso (B28):**"), ("2d", "**Look 2d (B28):**"), ("text", "**Look text (B28):**"), ("ricks", "**Look ricks (B46"), ("blocky", "**Look blocky (B146"), ("horor", "**Look horor (B201"))
         for look, mark in marks:
             one = motion_brief_cli.brief_for("Kenapa colokan panas", look)      # a chosen look keeps only its own rules
             others = [m for _, m in marks if m != mark]
             if mark not in one or any(o in one for o in others) or "Choose the look" in one:
                 problems.append(f"the brief for look {look} does not hold only that look's rules")
-        for look in ("iso", "2d", "text", "ricks", "blocky"):                        # what to read per look: the iso-only sections and the rule log are in their own files
+        for look in ("iso", "2d", "text", "ricks", "blocky", "horor"):                        # what to read per look: the iso-only sections and the rule log are in their own files
             one = motion_brief_cli.brief_for("Kenapa colokan panas", look)
-            if any((f"`remotion/DESIGN-{k}.md`" in one) != (k == look) for k in ("iso", "2d", "text", "ricks", "blocky")) or "`remotion/DESIGN.md`" not in one:
+            if any((f"`remotion/DESIGN-{k}.md`" in one) != (k == look) for k in ("iso", "2d", "text", "ricks", "blocky", "horor")) or "`remotion/DESIGN.md`" not in one:
                 problems.append(f"the {look} brief must read the shared guide and only its own look")
         if "**Look 2d (B28):**" not in cli or "**Look iso (B28):**" in cli:
             problems.append("a brief with no look is a 2d brief (B138: the agent never chooses)")
-        if any(len(motion_brief_cli.brief_for("Kenapa colokan panas", lk)) >= 40000 for lk in (None, "iso", "2d", "text", "ricks", "blocky")):
+        if any(len(motion_brief_cli.brief_for("Kenapa colokan panas", lk)) >= 40000 for lk in (None, "iso", "2d", "text", "ricks", "blocky", "horor")):
             problems.append("a brief for a look is 40000 characters or more")
-        for lk in (None, "iso", "ricks", "blocky"):                     # what goes out names no person, PC path or channel (audit-005 #14, #19)
+        for lk in (None, "iso", "ricks", "blocky", "horor"):                     # what goes out names no person, PC path or channel (audit-005 #14, #19)
             got = __import__("re").findall(r"\bian\b|\bian's|[A-Z]:\\|klipian[ -]intip|Intip yuk", motion_brief_cli.brief_for("Kenapa colokan panas", lk))
             if got:
                 problems.append(f"the {lk or 'default'} brief names a person, a PC path or a channel: {sorted(set(got))}")

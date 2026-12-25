@@ -23,17 +23,18 @@ INSTANT_ROOT = "klipian-create-instant"
 ENGINE_FILES = ("package.json", "package-lock.json", "tsconfig.json", "render.mjs", "scripts/cleanCache.mjs", "scripts/instant.mjs", "scripts/ricksRender.mjs",
                 "scripts/ricksFog.mjs", "stories/colokan-panas.json")
 ENGINE_DIRS = ("src", "public", "templates")                            # plus every video folder src/ imports from (engine_files, B192)
+ENGINE_SKIP = ("src/rakit/", "src/ricks3/gate/", "src/horor/entry.tsx", "src/horor/ibuEntry.tsx")   # style studies with their own entry: no video imports them
 ENGINE_SFX = {".mjs", ".mts", ".md"}                                    # the sounds are made by sfx/synth.mjs and sfx/music.mjs, not shipped (77 MB)
 LOOKS = motion_pack.EXAMPLES
 GEM_LOOKS = list(LOOKS)                                                 # every look: the wav is attached in the chat, no zip comes back to the AI
 GEM_TEXT = {".md", ".ts", ".tsx", ".json", ".txt"}                      # check.py is left out: Gemini cannot run it (the kit .py files are added by name)
 FILE_MARK = "=== FILE: "
 
-DESCRIPTION = ('Make one klipian short vertical explainer video (looks iso, 2d, text, ricks, blocky), voice first: the story and the narration text, then the wav '
+DESCRIPTION = ('Make one klipian short vertical explainer video (looks iso, 2d, text, ricks, blocky, horor), voice first: the story and the narration text, then the wav '
                'the person attaches, then the video folder. Use when the person writes `-create` (for example `-create ricks 60 "topic"`) or asks for a klipian video.')
 
 
-INSTANT_DESCRIPTION = ('Make one klipian short vertical explainer video and render the finished MP4 yourself (looks iso, 2d, text, ricks, blocky), voice first: '
+INSTANT_DESCRIPTION = ('Make one klipian short vertical explainer video and render the finished MP4 yourself (looks iso, 2d, text, ricks, blocky, horor), voice first: '
                        'the story and the narration text, then the wav the person attaches, then the video rendered to it. Use when the person writes `-create` '
                        '(for example `-create 2d 40 "topic"`) or asks for a klipian video or MP4.')
 
@@ -54,8 +55,8 @@ ZIP_PLACE = """
 ## Where things are (this skill)
 
 1. Read `references/<look>/brief.md` and follow it exactly. It is the klipian brief: where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the length is the seconds above, the notes are the text after the topic.
-2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` and `DESIGN-<look>.md` (read both), the code the look imports under `src/`, the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`. Read ONLY the look chosen. When the example has an MP4 beside its folder (`examples/<look>/<slug>.mp4`, in the ChatGPT zips), that is the approved video of that example (B178): before you build, take at least 6 frames of the first one (ffmpeg, `npx remotion ffmpeg` once the engine is installed, or Python `cv2` or `imageio`) and look at them, then make yours look like it: the same kit, characters, camera, text and density, only the topic changes.
-3. There is no `klipian-motion-pack.zip` to ask for: the pack is already the folder `references/<look>/pack/`, open it with your file tools. Where the brief says `remotion/X`, read it as `X` in that folder.
+2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` and `DESIGN-<look>.md` (read both), the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `recent-used.md`, `design-api.md` and the kit `kit/`; the code is NOT in the pack but once in `references/src/`, the same files for every look: where HOW-TO.md or the brief says `src/X` or `remotion/src/X`, read `references/src/X`. Read ONLY the look chosen. When the example has an MP4 beside its folder (`examples/<look>/<slug>.mp4`, in the ChatGPT zips), that is the approved video of that example (B178): before you build, take at least 6 frames of the first one (ffmpeg, `npx remotion ffmpeg` once the engine is installed, or Python `cv2` or `imageio`) and look at them, then make yours look like it: the same kit, characters, camera, text and density, only the topic changes.
+3. There is no `klipian-motion-pack.zip` to ask for: the pack is already the folder `references/<look>/pack/`, open it with your file tools. Where the brief says another `remotion/X`, read it as `X` in that folder.
 4. Stage 2: the person attaches the wav. Time the story to it with the kit: `python references/<look>/pack/kit/timewav.py <story.json> <the wav> <out-folder>` writes `<out-folder>/story.voiced.json` (save it as the video's `story.json` and `remotion/stories/<slug>.json`) and `<out-folder>/words.json`. There is no other kit to ask the person for.
 5. Before you zip, RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK. You cannot run `npm` or a render: list each skipped check under "Not checked". A check you cannot run is NEVER a reason to stop in stage 2.
 6. Hand back ONE zip: the folder `<slug>/` with story.json, meta.json, index.tsx and the rest, as HOW-TO.md says. Nothing else to paste: the person imports the zip in klipian, then imports the wav in its Voice step.
@@ -129,7 +130,7 @@ def engine_files() -> list[tuple[str, Path]]:
     """The files of references/engine/: what render.mjs and Root.tsx need, read from remotion/ now (so the engine is always the repo's)."""
     rem = motion_pack.REMOTION
     files = [(f, rem / f) for f in ENGINE_FILES]
-    files += [(p.relative_to(rem).as_posix(), p) for d in ENGINE_DIRS for p in sorted((rem / d).rglob("*")) if p.is_file()]
+    files += [(p.relative_to(rem).as_posix(), p) for d in ENGINE_DIRS for p in sorted((rem / d).rglob("*")) if p.is_file() and not p.relative_to(rem).as_posix().startswith(ENGINE_SKIP)]
     used = {s for p in (rem / "src").rglob("*.ts*") for s in re.findall(r"""from\s+["'](?:\.\./)+videos/([a-z0-9-]+)/""", p.read_text(encoding="utf-8"))}
     files += [(p.relative_to(rem).as_posix(), p) for s in sorted(used) for p in sorted((rem / "videos" / s).iterdir()) if p.is_file() and p.name not in motion_pack.SKIP_FILES]
     files += [(f"sfx/{p.name}", p) for p in sorted((rem / "sfx").iterdir()) if p.is_file() and p.suffix in ENGINE_SFX]
@@ -161,6 +162,7 @@ def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
         if instant:
             for n, p in engine_files():
                 z.write(p, f"{root}/references/engine/{n}")
+        code = set()
         for look in LOOKS:
             z.writestr(f"{root}/references/{look}/brief.md", _brief(look, "zip"))
             tmp = Path(out).with_suffix(f".{look}.tmp")
@@ -168,9 +170,16 @@ def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
                 motion_pack.build(tmp, look, extras=True)
                 with zipfile.ZipFile(tmp) as pk:
                     for n in pk.namelist():
-                        if instant and (n.startswith("src/") or n == "recent-used.md"):
-                            continue                                    # src/: once in the engine (B173); recent-used.md: no recent-video rules outside the repo (B175)
+                        if n.startswith("src/"):                        # the code is in the zip once (at most 500 files): in the engine (B173) or in references/src/ (B201)
+                            if not instant and n not in code:
+                                code.add(n)
+                                z.writestr(f"{root}/references/{n}", pk.read(n))
+                            continue
+                        if instant and n in ("recent-used.md", "package.json", "tsconfig.json"):
+                            continue                                    # no recent-video rules outside the repo (B175); the other two are in the engine
                         data = pk.read(n)
+                        if not instant and n == "HOW-TO.md":
+                            data = data.decode().replace("`src/`:", "`references/src/` (one copy for every look):").encode()
                         if instant and n == "HOW-TO.md":
                             data = data.decode().replace("`src/`:", "`references/engine/src/`:").replace(
                                 motion_pack.EXTRAS_NOTE, "Run `python check.py <your-video-folder>`. "

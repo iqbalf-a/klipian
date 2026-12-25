@@ -57,7 +57,7 @@ eq(S.lengthText({ planned: 45, voiced: 53.3, seconds: 53.3 }), "53.3 s (voice)",
 eq(S.lengthText({ planned: 45, voiced: null, seconds: 45 }), "45 s", "the planned length when there is no voice");
 
 // the names the page shows for the story's words
-eq(["hook", "sting", "loose", "result", "tips", "normal"].map(S.kindLabel), ["Hook", "Intip yuk!", "Loose case", "Result", "Tips", "Explanation"], "the beat kinds");
+eq(["hook", "sting", "loose", "result", "tips", "normal"].map(S.kindLabel), ["Hook", "Sting", "Loose case", "Result", "Tips", "Explanation"], "the beat kinds");
 eq(["banner", "badge", "pill", "label"].map(S.itemLabel), ["Banner", "Badge", "Pill", "Label"], "the item types");
 eq(S.kindLabel("nonsense"), "nonsense", "an unknown word is shown as it is");
 for (const raw of ["banner", "badge", "pill", "hook", "sting", "loose", "result"]) eq([...Object.values(S.BEAT_KIND_LABEL), ...Object.values(S.ITEM_LABEL)].includes(raw), false, `the raw word ${raw} is not a label`);

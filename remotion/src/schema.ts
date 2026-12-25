@@ -172,7 +172,7 @@ export const Story = z.object({
   needs: z.array(z.string()),
   stage: z.enum(STAGE_SHAPES).optional(),                              // the stage shape the hero stands on (missing = slab; PLAN-VARIETY stage 3)
   theme: z.enum(THEME_NAMES).optional(),                                 // the background theme of the whole video (missing = cream; PLAN-VARIETY stage 2)
-  look: z.enum(["iso", "2d", "text", "ricks", "blocky"]).optional(),                        // the look of the video: iso (missing = the 2.5D iso kit, B27), 2d (flat drawing) or text (kinetic numbers and words); set from the command, 2d when none is named (B138); ricks (three.js diorama + stick cast, B46) only when the person asks for it
+  look: z.enum(["iso", "2d", "text", "ricks", "blocky", "horor"]).optional(),                        // the look of the video: iso (missing = the 2.5D iso kit, B27), 2d (flat drawing) or text (kinetic numbers and words); set from the command, 2d when none is named (B138); ricks (three.js diorama + stick cast, B46) only when the person asks for it
   captions: z.boolean().optional(),                                       // the karaoke caption layer at the bottom (the words come from `words`, else an even estimate)
   platforms: z.array(z.enum(PLATFORM_NAMES)).min(1).optional(),            // where the video is posted (missing = youtube): with several, the layout obeys the strictest safe area (PLAN-SAFE-AREA, B24)
   captionStyle: z.enum(CAPTION_STYLE_NAMES).optional(),                   // the caption look: classic (missing = classic), wide or punch (PLAN-CAPTION-OPTIONS, B23)
@@ -182,6 +182,8 @@ export const Story = z.object({
   const dup = ids.find((id, i) => ids.indexOf(id) !== i);
   if (dup) ctx.addIssue({ code: "custom", message: `two beats are called "${dup}"`, path: ["beats"] });
   s.beats.forEach((b, bi) => { if (b.kind !== "outro" && b.narration.trim() === "") ctx.addIssue({ code: "custom", message: `beat "${b.id}" needs a narration (only the outro may be empty)`, path: ["beats", bi, "narration"] }); });
+  // look horor has no narrator (B201): every line says who speaks, because each person is a separate voice
+  if (s.look === "horor") s.beats.forEach((b, bi) => b.narration.split("\n").filter((l) => l.trim()).forEach((l) => { if (!/^\p{L}+: \S/u.test(l)) ctx.addIssue({ code: "custom", message: `look horor: "${l}" does not say who speaks; write one line per person, e.g. "Raka: Bu?"`, path: ["beats", bi, "narration"] }); }));
   const total = s.beats.reduce((a, b) => a + b.dur, 0);
   if (Math.abs(total - s.duration) > 0.01) ctx.addIssue({ code: "custom", message: `the beats last ${total} s but duration says ${s.duration}`, path: ["duration"] });
   s.beats.forEach((b, bi) => b.scene.items.forEach((item, ii) => {
@@ -276,6 +278,7 @@ export const BLOCKY_WPS = 2.9;
  *  wrong (the voice, and so the video, ends early): a beat with a narration (the hook excepted) under
  *  80 % of its floor(dur x WPS) words, and a total under 90 % of the voiced seconds x WPS (the hook counts in the total). */
 export const paceWarnings = (s: { look?: string; beats: { kind: string; dur: number; narration: string }[] }): { path: (string | number)[]; message: string }[] => {
+  if (s.look === "horor") return [];                            // about one word a second and long silences on purpose (B201)
   const NARRATION_WPS = s.look === "ricks" ? RICKS_WPS : s.look === "blocky" ? BLOCKY_WPS : DEFAULT_WPS;
   const out: { path: (string | number)[]; message: string }[] = [];
   let words = 0, seconds = 0;
