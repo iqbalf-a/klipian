@@ -176,7 +176,7 @@ LOOK_RULES = {
     "ricks": "**Look ricks (B46, only when the person asks for it; the ricks3 kit is the ricks look):** a bright, lit three.js set built in code with flat 2D people "
              "(the kit `remotion/src/ricks3/`). The whole look is `remotion/DESIGN-ricks.md`: section 13 and \"The ricks rules of the brief\" (its first paragraph is this look's rule in full).",
     "blocky": "**Look blocky (B146, only when the person asks for it):** a bright three.js world in 3D built in code, blocky R15 people with an ink "
-              "outline, an unoutlined low-poly set using the finish selected by the profile for new episodes, in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN-blocky.md` section 14, and its part g is how a "
+              "outline, an unoutlined set in the finish the profile selects for new episodes: Soft 3D (a textured city of simple blocks filled with `createCityLife`, B193) or classic low-poly in the tone \"segar\" (the kit `remotion/src/blocky/`). The whole look is `remotion/DESIGN-blocky.md` section 14, and its part g is how a "
               "`-create` video is built in it (the folder, the text, the sound, the render) and part h (B147) is its own pace, text and sound: a fast voice (about 2.9 words a "
               "second), a visible action or reaction about every second, with linked beats in one take, the hook and tags on toy bricks, the subtitles plain text (`BlockCaptions`), its own synthesised effects and music (`own` in `sfx.ts`), never the other "
               "channels' hook boxes, one-word captions, pills or catalogue sounds: read it in full before you write the story and build to it.",
@@ -222,7 +222,7 @@ def read_text(look: str | None) -> str:
     extras = {
         "iso": "the kit `remotion/src/components/Iso*.tsx`",
         "ricks": "the kit `remotion/src/ricks3/` and its worked examples `remotion/videos/tukang-jalan-yang-menggergaji/` (the gliding camera, the ink line, the lively acting, the pieces of its props, the loop, B184 to B191) and `remotion/videos/penjaga-lapangan-yang-melubang/` (camera heights, group framing); learn HOW they are made, never reuse their set, people or props (B42/B89)",
-        "blocky": "the camera guide `remotion/docs/BLOCKY-CAMERA.md`, the kit `remotion/src/blocky/`, its worked examples `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), the text kit `remotion/src/blocky/BlockText.tsx` and the sound kit `remotion/src/blocky/synth.ts` (B147)",
+        "blocky": "the camera guide `remotion/docs/BLOCKY-CAMERA.md`, the kit `remotion/src/blocky/`, its worked example for the profile's finish: Soft 3D `remotion/videos/di-kota-ini-gedung-pindah-temp/`, classic `remotion/src/BlockyTown.tsx` and `remotion/src/BlockyGorengan.tsx` (the set, the cast, the poses, the hyperbole; copy none of their set, people, props or sounds, B42/B89), the text kit `remotion/src/blocky/BlockText.tsx` and the sound kit `remotion/src/blocky/synth.ts` (B147)",
     }
     return f" Inspect {extras[look]}." if look in extras else ""
 

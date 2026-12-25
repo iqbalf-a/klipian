@@ -59,6 +59,14 @@ export function createCity() {
   const pane = mat("pane", () => ({ color: "#8fa6b0", roughness: 0.05, metalness: 0.25, envMap: maps.mirror, envMapIntensity: 1.1, transparent: true, opacity: 0.55 }));
   const solid = (kind: MaterialKind, tint: string) => mat(kind + tint, () => ({ ...materialMaps(kind), color: tint, roughness: 1, normalScale: new T.Vector2(0.5, 0.5) }));
 
+  /** which rooms have a light on; `lights(k)` turns them up at night (1.15) and off by day (0) */
+  let glowing = 0; const roomMaps: T.Texture[] = [];
+  const rooms = (bays: number, floors: number, seed: number) => {
+    const t = canvasTex(bays * 16, floors * 16, (g) => { for (let i = 0; i < bays; i++) for (let j = 0; j < floors; j++) { const h = hash(i, j, seed); g.fillStyle = h > 0.62 ? (h > 0.85 ? "#ffd48a" : "#e79a4c") : "#07090f"; g.fillRect(i * 16, j * 16, 16, 16); } });
+    t.magFilter = T.NearestFilter; roomMaps.push(t); return t;
+  };
+  const lights = (k: number) => { glowing = k; mats.forEach((m, key) => { if (key.startsWith("room")) m.emissiveIntensity = k; }); };
+
   const leafGeo = (() => {
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute([0, 0, 0, -0.22, 0.32, 0.05, 0, 0.36, -0.03, 0.22, 0.32, 0.05, 0, 0.82, 0.1], 3));
@@ -105,7 +113,7 @@ export function createCity() {
   function building(at: [number, number, number], ry = 0, seed = 1, o: { w?: number; d?: number; floors?: number; shop?: boolean } = {}) {
     const g = new T.Group(); g.position.set(...at); g.rotation.y = ry; g.name = "building";
     const b = bag(g), w = o.w ?? 10.4, d = o.d ?? 8, floors = o.floors ?? 3, S = CITY.storey, h = floors * S, top = h + 1.1, look = seed % 3, brick = look === 2 && floors > 1, shop = o.shop ?? floors > 2;
-    const skin = brick ? solid("brick", "#a8a293") : wall(PAINT[seed % PAINT.length]), trim = solid("concrete", "#d2cdc2"), frame = plain(["#2f3336", "#e9e6de", "#3b3a37"][look], 0.45, 0.2), dark = plain("#24272a", 1), blind = plain("#d9d3c5", 0.95);
+    const skin = brick ? solid("brick", "#a8a293") : wall(PAINT[seed % PAINT.length]), trim = solid("concrete", "#d2cdc2"), frame = plain(["#2f3336", "#e9e6de", "#3b3a37"][look], 0.45, 0.2), bays0 = Math.max(2, Math.round(w / 3.4)), dark = mat(`room${bays0}/${floors}/${seed}`, () => ({ color: "#24272a", roughness: 1, emissive: "#ffffff", emissiveIntensity: glowing, emissiveMap: rooms(bays0, floors, seed) })), blind = plain("#d9d3c5", 0.95);
     const glazed = (x: number, y: number, a: number, k: number, id: number, bars: number) => {
       for (const s of [-1, 1]) { b.box([0.12, k, 0.14], [x + a / 2 + s * (a / 2 - 0.06), y + k / 2, -0.26], frame); b.box([a, 0.12, 0.14], [x + a / 2, y + k / 2 + s * (k / 2 - 0.06), -0.26], frame); }
       for (let i = 1; i <= bars; i++) b.box([0.08, k, 0.12], [x + (a * i) / (bars + 1), y + k / 2, -0.26], frame);
@@ -158,5 +166,5 @@ export function createCity() {
     }
     instances(g, leafGeo, leafMat, items); b.done(); return g;
   }
-  return { building, tree, dispose: () => { geos.forEach((x) => x.dispose()); mats.forEach((m) => m.dispose()); Object.values(maps).forEach((t) => t.dispose()); } };
+  return { building, tree, lights, plain, solid, dispose: () => { roomMaps.forEach((t) => t.dispose()); geos.forEach((x) => x.dispose()); mats.forEach((m) => m.dispose()); Object.values(maps).forEach((t) => t.dispose()); } };
 }

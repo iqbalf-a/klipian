@@ -92,16 +92,60 @@ export function createOutdoor(gl: T.WebGLRenderer, center: [number, number, numb
   };
 }
 
-/** the lens: 4x antialiasing, shade where surfaces meet, a slight blur behind the subject, film tone. `focus()` gives the subject's distance. */
-export const OutdoorLens: React.FC<{ focus: () => number; blur?: number; ao?: number; exposure?: number }> = ({ focus, blur = 1, ao = 0.85, exposure = 1.02 }) => {
+/** a soft additive glow for a lamp or a headlight; list it in the lens's `hide` */
+export const glow = (color: string, power = 1) => new T.Sprite(new T.SpriteMaterial({ color, map: canvasTex(128, 128, (g) => {
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.18, "rgba(255,255,255,.5)"); r.addColorStop(0.5, "rgba(255,255,255,.12)"); r.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+}), blending: T.AdditiveBlending, transparent: true, depthWrite: false, opacity: power, fog: false }));
+
+/** the hours without the sun of `createOutdoor`. `env`, `envPower`, `exposure`, `haze` and `fog` go to the scene and the lens, `fill` to `look.fill.value` (the people's own light). */
+export const HOURS = {
+  night: { top: "#050b22", mid: "#122251", low: "#2c4272", stars: 1, sun: "#a9c2ff", power: 1.7, dir: [-13, 20, 16], hemi: ["#7c98e6", "#2c2a38", 1.05], haze: "#22355f", fog: 0.0075, envPower: 0.75, exposure: 1.5, bounce: 0.5, fill: 0.24 },
+  dawn: { top: "#3d6fae", mid: "#e8a78e", low: "#ffd9a8", stars: 0, sun: "#ffc08a", power: 2.6, dir: [-17, 9, 15], hemi: ["#ffdcc8", "#7a6a66", 0.95], haze: "#f0c3a8", fog: 0.008, envPower: 0.6, exposure: 1.05, bounce: 0.25, fill: 0.14 },
+} as const;
+export function createSky(gl: T.WebGLRenderer, hour: keyof typeof HOURS) {
+  const o = HOURS[hour], rig = new T.Group(), dir = new T.Vector3(...o.dir).normalize();
+  const dome = new T.Mesh(new T.SphereGeometry(70, 48, 32), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new T.Color(o.top) }, mid: { value: new T.Color(o.mid) }, low: { value: new T.Color(o.low) }, stars: { value: o.stars }, moon: { value: new T.Vector3(0.42, 0.4, -0.82).normalize() }, t: { value: 0 } },
+    vertexShader: "varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: `varying vec3 d; uniform vec3 top,mid,low,moon; uniform float stars,t;
+      float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+      float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+      void main(){ vec3 v=normalize(d); float y=max(v.y,0.); vec3 c=mix(low,mid,smoothstep(0.,.22,y)); c=mix(c,top,smoothstep(.15,.8,y));
+        vec2 s=vec2(atan(v.x,v.z)*44.,v.y*60.),g=fract(s)-.5; float r=h(floor(s)); c+=stars*step(.93,r)*smoothstep(.16,.0,length(g-(vec2(h(floor(s)+3.),h(floor(s)+7.))-.5)*.6))*smoothstep(.06,.3,y)*(.7+.3*sin(t*2.+r*90.));
+        float m=distance(v,moon); c+=stars*(vec3(1.,.95,.82)*smoothstep(.075,.068,m)*(.82+.18*n(v.xy*34.))+vec3(.34,.42,.7)*.42*exp(-m*7.));
+        vec2 p=v.xz/(y+.2)*1.3+t*.006; float cl=smoothstep(.52,.86,.6*n(p)+.4*n(p*2.3)); c=mix(c,mix(low,vec3(1.),.12+.2*(1.-stars)),cl*.4*smoothstep(.03,.25,y)); gl_FragColor=vec4(c,1.); }` }));
+  dome.frustumCulled = false; dome.renderOrder = -10; rig.add(dome);                  // first, so a block further off than the dome is never painted over
+  const pm = new T.PMREMGenerator(gl), probe = new T.Scene(); probe.add(dome.clone()); const env = pm.fromScene(probe, 0.02, 0.1, 100); pm.dispose();
+  const target = new T.Object3D(), sun = new T.DirectionalLight(o.sun, o.power); sun.target = target; sun.castShadow = true; sun.shadow.mapSize.setScalar(4096); sun.shadow.normalBias = 0.05; sun.shadow.bias = -0.0003;
+  const bounce = new T.DirectionalLight("#ffe2c8", o.bounce); bounce.target = target;   // warm light from high above the lens: walls keep their paint, and no window shines back
+  rig.add(target, sun, bounce, new T.HemisphereLight(...(o.hemi as unknown as [string, string, number])));
+  return {
+    ...o, rig, env: env.texture,
+    /** `at` is what the lens looks at, `reach` half the width of the ground whose shadows it sees (26 for a street, 100 from the air) */
+    update(camera: T.Camera, t: number, at: [number, number, number] = [0, 0, 0], reach = 26) {
+      camera.getWorldPosition(dome.position); dome.material.uniforms.t.value = t; target.position.set(at[0], 0, at[2]); camera.getWorldPosition(bounce.position); bounce.position.y += 9; sun.position.copy(dir).multiplyScalar(110).add(target.position);
+      Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 240 }); sun.shadow.camera.updateProjectionMatrix();
+    },
+    dispose() { rig.removeFromParent(); sun.shadow.dispose(); env.dispose(); dome.geometry.dispose(); dome.material.dispose(); },
+  };
+}
+
+/** the lens: 4x antialiasing, shade where surfaces meet, a slight blur behind the subject, film tone. `focus()` gives the subject's distance;
+ *  `hide` lists the glows, light cones and mist: they are left out of the depth passes, or they print dark shapes into the shade and the blur. */
+export const OutdoorLens: React.FC<{ focus: () => number; blur?: number; ao?: number; exposure?: number; hide?: T.Object3D[] }> = ({ focus, blur = 1, ao = 0.85, exposure = 1.02, hide }) => {
   const { gl, scene, camera, size } = useThree();
   const fx = useMemo(() => {
     const r = gl.getPixelRatio(), composer = new EffectComposer(gl, new T.WebGLRenderTarget(size.width * r, size.height * r, { type: T.HalfFloatType, samples: 4 }));
     const g = new GTAOPass(scene, camera, size.width, size.height); g.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.4, thickness: 1.4, scale: 1.15, samples: 16 }); g.blendIntensity = ao;
     const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.001, maxblur: 0.006 });
+    if (hide) for (const p of [g, bokeh]) {
+      const render = p.render.bind(p) as (...a: unknown[]) => void;
+      (p as { render: unknown }).render = (...a: unknown[]) => { const was = hide.map((o) => o.visible); hide.forEach((o) => (o.visible = false)); render(...a); hide.forEach((o, i) => (o.visible = was[i])); };
+    }
     for (const p of [new RenderPass(scene, camera), g, bokeh, new OutputPass()]) composer.addPass(p);
     composer.setPixelRatio(r); composer.setSize(size.width, size.height); return { composer, bokeh };
-  }, [gl, scene, camera, size.width, size.height, ao]);
+  }, [gl, scene, camera, size.width, size.height, ao, hide]);
   useLayoutEffect(() => { const was = [gl.toneMapping, gl.toneMappingExposure] as const; gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = exposure; return () => { [gl.toneMapping, gl.toneMappingExposure] = was; }; }, [gl, exposure]);
   useLayoutEffect(() => () => { fx.composer.passes.forEach((p) => p.dispose()); fx.composer.dispose(); }, [fx]);
   useFrame(() => { const d = focus(), u = fx.bokeh.uniforms as Record<string, { value: number }>; u.focus.value = d; u.aperture.value = (0.0009 / Math.max(1, d / 6)) * blur; fx.composer.render(); }, 1);

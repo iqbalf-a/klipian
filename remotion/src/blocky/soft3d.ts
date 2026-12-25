@@ -77,6 +77,8 @@ export function createSoft3D(center: V3 = [0, 2, 0]) {
   const updates: (() => void)[] = [];
   const restore: (() => void)[] = [];
   const converted = new WeakSet<Avatar15>();
+  /** warm light on the people only (0 by day, about 0.45 at night): it cannot shine back from a window, as a lamp at the lens does */
+  const fill = { value: 0 };
   function actor(avatar: Avatar15) {
     if (converted.has(avatar)) return avatar;
     converted.add(avatar);
@@ -91,6 +93,13 @@ export function createSoft3D(center: V3 = [0, 2, 0]) {
         vertexColors: old.vertexColors,
         roughness: old.map ? 0.59 : hair ? 0.49 : 0.6,
       });
+      m.onBeforeCompile = (s) => {
+        s.uniforms.fill = fill;
+        s.fragmentShader = `uniform float fill;\n${s.fragmentShader}`.replace(
+          "#include <opaque_fragment>",
+          "outgoingLight += fill * vec3(1., .84, .68) * diffuseColor.rgb * (.4 + .6 * saturate(normal.z));\n#include <opaque_fragment>",
+        );
+      };
       materials.add(m);
       if (old.map)
         updates.push(() => {
@@ -190,6 +199,7 @@ export function createSoft3D(center: V3 = [0, 2, 0]) {
 
   return {
     rig,
+    fill,
     person,
     actor,
     paint,

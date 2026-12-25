@@ -10,6 +10,8 @@ Where findings go (ian 2026-12-12):
 
 For new episodes using **Blok Town** and **Blocky** together, the channel selects **Soft 3D** by default. Follow [DESIGN-blocky.md §14](../DESIGN-blocky.md#14-the-blocky-look) for implementation and review. Keep the finish of existing episodes when revising or re-rendering them unless a change is explicitly requested. This choice does not select a look for the command.
 
+**The standard for every new episode since 2026-12-25** (ian on the before and after picture: "sudah bagus, terapkan di design dan untuk topik selanjutnya"): the living Soft 3D city of DESIGN-blocky.md 14 w (B193). Wide shots are filled with `createCityLife`, night and dawn come from `createSky`, and the people carry their own warm light at night. Only a story that needs an empty or sleeping town turns the people and traffic off.
+
 Every `-create` for this channel names the look: `-create blocky 30 "<topic>"`. A `-create` with no look is 2d (B138 a).
 
 ## Niche (ian 2026-12-12, a trial: judge after the first 5 videos)
@@ -85,6 +87,10 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
 22. **Character continuity.** Follow DESIGN-blocky.md section 14a. In Tiga Nyawa, Bang Darto sells durian in yellow, wakes up in striped pajamas and collects payment in those pajamas. Keep his skin, face, hair and build the same. Give the barber’s customer a distinct appearance. Verify the sequence with the sound off.
 
 23. **Natural acting.** Keep idle characters upright and grounded. In a conversation between an adult and a child, aim the gaze toward the other person and move closer with a step when needed. Vary expressions, gestures and listening pauses by character. Avoid a constant tilt or identical looping movement across the cast. Review a side view for planted feet and a wide view for each reaction.
+
+## Published
+
+- *Di Kota Ini, Gedung Pindah Tempat Tiap Malam* (`di-kota-ini-gedung-pindah-temp`): published, told by ian 2026-12-25. Do not re-render it with the newer city; its numbers belong here once ian shares them. Its topic (buildings that walk) is used.
 
 ## Not decided yet
 
