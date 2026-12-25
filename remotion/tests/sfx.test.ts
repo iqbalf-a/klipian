@@ -193,6 +193,11 @@ const bare = mixTrack([], 8, { voice });
 const diff = maxAbs(duckedSpoken.channels[0].slice(Math.round(5.05 * SR), Math.round(5.45 * SR)).map((v, i) => v - bare.channels[0][Math.round(5.05 * SR) + i]));
 yes(diff < 0.55 * peakAt(duckedAlone, 5, 5.4), `an effect under the voice is about 9 dB lower (${diff.toFixed(3)} against ${peakAt(duckedAlone, 5, 5.4).toFixed(3)})`);
 yes(peakAt(mixTrack([hit(3.6), hit(5)], 8, { voice }), 0, 8) <= FINAL_CEILING + 1e-6, "voice and effects together stay under the final ceiling");
+// B191: a looped bed keeps its level to both ends and the last sample runs into the first
+{ const rms = (x: Float32Array) => Math.sqrt(x.reduce((q, v) => q + v * v, 0) / x.length), k = SR / 4, raw = musicBed("bed-march"), on = mixTrack([], 8, { voice: null, music: { name: "bed-march", loop: true } }).channels[0];
+  const want = (rms(on.slice(0, k)) / rms(raw.slice(0, k))) * rms(raw.slice(-k)), got = rms(on.slice(-k));                 // the end plays the bed's own last bar, at the start's level
+  yes(got > 0.8 * want && got < 1.25 * want, `a looped bed does not fade (${got.toFixed(4)}, want ${want.toFixed(4)})`);
+  yes(Math.abs(on[0] - on[on.length - 1]) < 0.02, "a looped bed has no click at the loop"); }
 // the bed: 12 dB under the voice, louder alone, and ducked a little more while the voice speaks
 for (const track of ["bed-calm", "bed-tech"] as const) {
   const bed = musicBed(track);

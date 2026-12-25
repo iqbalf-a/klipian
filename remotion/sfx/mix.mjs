@@ -126,7 +126,9 @@ export function mixTrack(events, totalSeconds, opts = {}) {
     const gain = (voice ? spec.level : spec.solo) * (opts.music.level ?? 1), fade = Math.round(1.2 * SR);
     const env = duckEnvelope(n, segments, { db: -4, attack: 0.1, release: 0.5 });
     for (let i = 0; i < n; i++) {
-      const v = bed[i % bed.length] * gain * env[i] * Math.min(1, i / fade, (n - i) / fade);
+      // loop (B191): no fades; over the last 1.2 s the bed crosses to the part that leads into its own first sample, so the end runs into the start
+      const k = opts.music.loop ? Math.max(0, 1 - (n - i) / fade) : 0, tail = k ? bed[(((i - n) % bed.length) + bed.length) % bed.length] : 0;
+      const v = (bed[i % bed.length] * (1 - k) + tail * k) * gain * env[i] * (opts.music.loop ? 1 : Math.min(1, i / fade, (n - i) / fade));
       left[i] += v; right[i] += v;
     }
   }

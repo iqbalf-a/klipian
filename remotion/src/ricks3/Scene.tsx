@@ -38,6 +38,8 @@ export type SetPart =
   | { part: "crate"; at: P2; s?: number; rot?: number }
   | { part: "plant"; at: P2 };
 export type SceneDef = {
+  /** B191: the scene's time at its first frame (default 0); negative = the seconds before the hook, so the video ends one frame before it begins */
+  start?: number;
   seconds: number; cast: Cast; shots: Shot[]; parts: SetPart[]; words?: CapWord[];
   extras?: (t: number, cam: Cam) => React.ReactNode;
   /** ambient occlusion strength of Post (default 0.15) and the billboard resolution (px per head width, default 190) */
@@ -87,7 +89,7 @@ const PartView: React.FC<{ p: SetPart; tx: Tx; cam: Cam; t: number; night?: bool
 };
 
 export const RicksScene: React.FC<{ def: SceneDef }> = ({ def }) => {
-  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps, tS = heldTime(t, def.hold), look = def.look ?? (getInputProps().look as Look | undefined) ?? DEFAULT_LOOK, ink = look === "ink", rich = look === "rich" || ink, toon = look !== "v1" && !rich, tx = useTextures(toon), cam = shakeCam(camAt(def.shots, tS, def.seconds), def.shake, t), list = def.cast.actors(tS, cam), night = def.time === "night";
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps + (def.start ?? 0), tS = heldTime(t, def.hold), look = def.look ?? (getInputProps().look as Look | undefined) ?? DEFAULT_LOOK, ink = look === "ink", rich = look === "rich" || ink, toon = look !== "v1" && !rich, tx = useTextures(toon), cam = shakeCam(camAt(def.shots, tS, def.seconds), def.shake, t), list = def.cast.actors(tS, cam), night = def.time === "night";
   return (
     <AbsoluteFill style={{ background: night ? "#0e1334" : "#d4ebfb" }}>
       <ThreeCanvas shadows width={1080} height={1920} camera={{ fov: 40, near: 0.05, far: 220, position: cam.pos.toArray() as [number, number, number] }}>

@@ -7,13 +7,17 @@
    All times come from the voice (words.json) by word through wa/wb. */
 import type { Person } from "../../src/ricks3/draw.ts";
 import { makeCast, type Beat, type Member, type Pt, type Solid } from "../../src/ricks3/act.ts";
-import { V, dolly, orbit, type Cam, type Shot } from "../../src/ricks3/core.ts";
+import { V, dolly, type Cam, type Shot } from "../../src/ricks3/core.ts";
 import WORDS from "./words.json";
 
 /** the start / the end of the n-th time the voice says a word (words.json) */
 const said = (w: string, n: number) => { const hit = WORDS.filter((x) => x.w === w)[n]; if (!hit) throw new Error(`the voice does not say ${w} (${n})`); return hit; };
 export const wa = (w: string, n = 0) => said(w, n).a, wb = (w: string, n = 0) => said(w, n).b;
 export const LOOP_AT = wb("lagi."), TOTAL = LOOP_AT + 0.7;
+/** the loop: from here to the end the picture is the hook's own street in the seconds BEFORE frame 0 (time runs up to 0), so the last frame is the one before the first */
+export const LOOP_IN = wa("Dirga", 3) - 0.1;
+const PUSH = -0.6;   // he is already walking when the video begins, so no step starts on the seam
+const IGNITE = wa("menyalakan") - TOTAL;   // the engine catches on "menyalakan"
 const c01 = (v: number) => Math.min(1, Math.max(0, v));
 export const sm = (u: number) => { const k = c01(u); return k * k * (3 - 2 * k); };
 export const span = (t: number, a: number, b: number) => c01((t - a) / (b - a));
@@ -74,8 +78,8 @@ export const FILLED = [{ x: LANE.d, z: LANE.z }, { x: LANE.k, z: LANE.z }, { x: 
 // ---------- moving things, shared with world.tsx ----------
 /** the blade's x: it creeps along the first groove in the hook, waits while Kohar laughs, cuts the edge through on "potong"; from the second day it is back for the loop */
 const S0 = -1.75, S1 = -1.2, S2 = -0.42, SAW_A = T.sebelas - 1.6, SAW_B = T.dalam + 0.1;
-export const sawX = (t: number) => t >= DAY3 ? S0 : t < 3.5 ? S0 + (S1 - S0) * (t / 3.5) : S1 + (S2 - S1) * span(t, SAW_A, SAW_B);
-export const sawOn = (t: number) => t < 9.6 || (t > SAW_A - 0.5 && t < SAW_B + 0.3) || t > T.nyala - 0.05, sawCuts = (t: number) => t < 3.5 || (t > SAW_A && t < SAW_B) || t > T.nyala + 0.1;
+export const sawX = (t: number) => t >= DAY3 || t < PUSH ? S0 : t < 3.5 ? S0 + (S1 - S0) * ((t - PUSH) / (3.5 - PUSH)) : S1 + (S2 - S1) * span(t, SAW_A, SAW_B);
+export const sawOn = (t: number) => (t > IGNITE - 0.05 && t < 9.6) || (t > SAW_A - 0.5 && t < SAW_B + 0.3), sawCuts = (t: number) => (t > IGNITE + 0.1 && t < 3.5) || (t > SAW_A && t < SAW_B);
 export const SAW_Z = GROOVE_Z[0] - 0.16, HANDLE = -0.72, BODY = -1.08;
 /** how far groove i is cut (0..1 of the lane): the first with the saw, the other ten one after another on "sebelas alur lurus" */
 export const cutTo = (i: number, t: number) => i === 0 ? c01((t >= DAY3 ? 1 : (sawX(t) - LANE.d[0]) / (LANE.d[1] - LANE.d[0]))) : sm(span(t, T.sebelas + 0.02 + (10 - i) * 0.165, T.sebelas + 0.3 + (10 - i) * 0.165));
@@ -122,7 +126,7 @@ export const PLAN = (t: number): Pt | null => t < T.jatuh - 0.2 ? null : t < HAN
 
 const tracks: Record<string, Beat[]> = {
   dirga: [
-    op(-1, SAW_B + 1.6, HANDLES, undefined, 7), { t: -1, attend: [0, 0.2, GROOVE_Z[0]], amt: 0.9 }, { t: 0, face: "focus", dur: 3.4 }, { t: 0, walk: D1, dur: 3.5 },
+    op(-5, SAW_B + 5.6, HANDLES, undefined, 7), { t: -5, attend: [0, 0.2, GROOVE_Z[0]], amt: 0.9 }, { t: LOOP_IN - TOTAL, face: "smug", dur: 1.7 }, { t: LOOP_IN - TOTAL + 1.7, face: "focus", dur: 3.4 + TOTAL - LOOP_IN - 1.7 }, { t: PUSH, walk: D1, dur: 3.5 - PUSH },
     { t: 5.2, glance: "kohar", dur: 1.2 }, { t: T.proyek + 0.1, attend: "pengawas", amt: 0.7 }, { t: T.proyek + 1.0, face: "smug", dur: 1.0 },
     { t: T.ngakak + 0.35, attend: "kohar", amt: 0.8 }, { t: T.q1 + 0.8, face: "doubt", dur: 1.5 }, { t: T.dirga1 + 0.15, face: "neutral", dur: 0.7 }, { t: T.dirga1 + 0.9, attend: [0, 0.2, GROOVE_Z[0]], amt: 0.9 }, { t: T.dirga1 + 1.0, face: "smug", dur: 0.85 },
     { t: SAW_A, walk: D2, dur: SAW_B - SAW_A }, { t: T.sebelas, face: "focus", dur: 2.0 },
@@ -134,7 +138,7 @@ const tracks: Record<string, Beat[]> = {
     ...route(DT, [[-2.35, 1.35], D0], 1.0, T.kohar3 - 0.1), { t: T.gotong + 0.6, attend: "kohar", amt: 0.8 }, { t: T.q4 + 0.7, face: "doubt", dur: 0.8 }, { t: T.dirga3 - 0.1, face: "smug", dur: 1.6 }, op(T.q4e - 0.1, 9, HANDLES, undefined, 7), { t: T.nyala - 0.15, attend: [0, 0.2, GROOVE_Z[0]], amt: 0.9 },
   ],
   kohar: [
-    op(-1, T.rapi + 2.6, FGRIP, undefined, 5), { t: -1, attend: [2, 0, 1.7], amt: 0.7 }, { t: T.kohar1, face: "proud", dur: 1.6 }, { t: T.rapi, face: "focus", dur: 1.4 }, { t: T.proyek - 0.1, attend: "pengawas", amt: 0.8 }, { t: T.proyek + 0.4, face: "smug", dur: 1.1 },
+    op(-5, T.rapi + 6.6, FGRIP, undefined, 5), { t: -5, attend: [2, 0, 1.7], amt: 0.7 }, { t: T.kohar1, face: "proud", dur: 1.6 }, { t: T.rapi, face: "focus", dur: 1.4 }, { t: T.proyek - 0.1, attend: "pengawas", amt: 0.8 }, { t: T.proyek + 0.4, face: "smug", dur: 1.1 },
     { t: T.proyek + 0.9, walk: KB, dur: 1.0 }, { t: T.proyek + 1.9, attend: [-0.9, 0.1, 2.4], amt: 0.9 },
     { t: T.ngakak - 0.1, face: "laugh", dur: 1.15 }, { t: T.ngakak + 0.1, hop: 0.12, dur: 0.75, laugh: true }, ...say(24, 28, 7), { t: T.q1 + 0.1, point: [-0.9, 0.1, 2.4], dur: 1.6, hand: "l", lean: 8, dip: 0.03 },
     { t: T.mau - 0.15, attend: "dirga", amt: 0.8 }, ...say(29, 30, 9), { t: T.q1e + 0.05, face: "laugh", dur: 1.2 },
@@ -148,7 +152,7 @@ const tracks: Record<string, Beat[]> = {
     { t: LUG0 + 2.4, attend: "dirga", amt: 0.8 }, { t: T.q4 - 0.2, face: "sheepish", dur: 3.6 }, ...say(133, 136, 17, null),
   ],
   pengawas: [
-    { t: 0, attend: "kohar", amt: 0.6 }, op(-1, T.pengawas, () => [IA[0] + 0.18, 0.78, IA[1] + 0.16], () => [IA[0] - 0.16, 0.72, IA[1] + 0.16]), { t: T.rapi, attend: [1.8, 0, 1.6], amt: 0.7 }, { t: T.proyek - 0.1, attend: [-1.5, 0.3, 2.2], amt: 0.8 }, { t: T.proyek, face: "proud", dur: 1.3 }, { t: T.ngakak + 0.3, attend: "kohar", amt: 0.6 },
+    { t: 0, attend: "kohar", amt: 0.6 }, op(-5, T.pengawas + 4, () => [IA[0] + 0.18, 0.78, IA[1] + 0.16], () => [IA[0] - 0.16, 0.72, IA[1] + 0.16]), { t: T.rapi, attend: [1.8, 0, 1.6], amt: 0.7 }, { t: T.proyek - 0.1, attend: [-1.5, 0.3, 2.2], amt: 0.8 }, { t: T.proyek, face: "proud", dur: 1.3 }, { t: T.ngakak + 0.3, attend: "kohar", amt: 0.6 },
     { t: ROLL1 - 0.6, attend: [1.7, 0, 1.6], amt: 0.8 }, { t: T.q2 + 0.5, face: "doubt", dur: 1.2 }, { t: T.pengawas - 0.35, walk: IB, dur: 0.9 },
     { t: T.singkap - 0.35, body: "stoop", dur: 1.55, lean: 20 }, op(T.singkap - 0.4, 2.3, () => [IB[0] + 0.24, 0.7, IB[1] + 0.05], (t) => [2.66, 0.12 + 0.36 * sm(span(t, T.singkap, T.singkap + 0.8)), CARPET.front - foldBy(t) * 0.72]), { t: T.singkap - 0.4, attend: [1.9, 0, 1.9], amt: 0.9 }, { t: T.singkap + 0.45, face: "surprise", dur: 0.95 },
     { t: T.toleh, attend: [-1.7, 0.5, 0.6], amt: 1 }, { t: T.toleh + 0.5, face: "doubt", dur: 1.0 }, ...route(IB, [[0.62, 0.52], IC], 1.05, T.jalurD + 0.35),
@@ -156,13 +160,13 @@ const tracks: Record<string, Beat[]> = {
     { t: T.jatuh - 0.4, attend: "dirga", amt: 0.8 }, { t: T.jatuh, face: "proud", dur: 2.2 }, op(T.jatuh - 0.5, HAND - T.jatuh + 0.9, () => [-0.48, 0.7, 0.68], (t) => t < HAND ? PLAN(t) ?? GIVE : GIVE), { t: HAND + 0.8, walk: ID, dur: 1.4 }, { t: HAND + 2.3, attend: "kohar", amt: 0.6 }, { t: T.q4 + 0.5, face: "laugh", dur: 1.2 },
   ],
   sopir: [{ t: 0, attend: "kohar", amt: 0.5 }, { t: 0, stance: "hip" }, { t: T.ngakak + 0.4, face: "laugh", dur: 1.2 }, ...route([4.15, 0.35], [[4.45, 1.4]], 0.8, T.mulus - 3)],
-  kuli: [op(-1, T.mulus - 2.8, (t) => [2.98 + 0.06 * Math.sin(t * 2.4), 0.6 + 0.12 * Math.sin(t * 2.4), -2.3], undefined, 9), { t: 0, attend: [3.1, 0, -2], amt: 0.7 }, ...route([2.75, -2.6], [[1.2, -4.2], [1.2, -11]], 1.05, T.mulus - 3.4)],
+  kuli: [op(-5, T.mulus + 1.2, (t) => [2.98 + 0.06 * Math.sin(t * 2.4), 0.6 + 0.12 * Math.sin(t * 2.4), -2.3], undefined, 9), { t: 0, attend: [3.1, 0, -2], amt: 0.7 }, ...route([2.75, -2.6], [[1.2, -4.2], [1.2, -11]], 1.05, T.mulus - 3.4)],
   foto1: [...route([3.42, -1.9], [[1.95, -0.7]], 1.0, T.mulus + 0.15), op(T.warga - 0.3, 1.9, () => [2.04, 1.0, -0.4], () => [1.8, 1.0, -0.4]), { t: T.warga, face: "laugh", dur: 1.5 }, { t: 0, attend: "kohar", amt: 0.6 }, { t: T.warga - 0.3, attend: [1.6, 0.2, 1.4], amt: 0.7 }, ...route([1.95, -0.7], [[3.5, -2.6], [3.6, -6.4]], 1.05, T.dua - 0.3)],
   foto2: [...route([3.42, -5.2], [[3.0, -3.0], [1.32, -1.1]], 1.08, T.mulus - 2.6), op(T.warga - 0.3, 1.9, () => [1.42, 0.98, -0.8], () => [1.18, 0.98, -0.8]), { t: 0, attend: "foto1", amt: 0.6 }, { t: T.warga - 0.3, attend: [1.6, 0, 0.6], amt: 0.7 }, { t: T.warga + 0.2, face: "surprise", dur: 1.2 }, ...route([1.32, -1.1], [[2.6, -4.2]], 1.05, T.dua - 0.3)],
   foto3: [...route([3.42, -7.6], [[2.4, -5.0], [0.82, -1.75]], 1.05, T.mulus - 4.3), { t: T.warga, hop: 0.12, dur: 1.2, laugh: true }, { t: 0, attend: "foto2", amt: 0.6 }, { t: T.warga - 0.4, attend: "foto1", amt: 0.6 }, ...route([0.82, -1.75], [[1.6, -5.9]], 1.05, T.dua - 0.3)],
-  pedagang: [{ t: 0, attend: [-3.2, 0.6, -1.4], amt: 0.6 }, op(-1, 80, (t) => [-4.08, 0.86 + 0.05 * Math.sin(t * 3.2), -1.55 + 0.05 * Math.cos(t * 3.2)], () => [-4.5, 0.84, -1.6]), { t: T.ngakak + 0.4, face: "laugh", dur: 1.0 }, { t: T.keDirga, face: "laugh", dur: 1.4 }],
+  pedagang: [{ t: 0, attend: [-3.2, 0.6, -1.4], amt: 0.6 }, op(-5, 84, (t) => [-4.08, 0.86 + 0.05 * Math.sin(t * 3.2), -1.55 + 0.05 * Math.cos(t * 3.2)], () => [-4.5, 0.84, -1.6]), { t: T.ngakak + 0.4, face: "laugh", dur: 1.0 }, { t: T.keDirga, face: "laugh", dur: 1.4 }],
   jalan1: pace([-3.55, -8.6], [-3.55, -13.4], 0.95, 0.1, TOTAL, 0.6), jalan2: pace([3.55, -12.5], [3.55, -8.4], 0.9, 0.3, TOTAL, 0.8), jalan3: pace([-3.5, -3.6], [-3.5, -7.4], 0.8, 0.4, TOTAL, 0.5), jalan4: pace([4.1, -7.6], [4.1, -6.0], 0.7, 0.2, 14, 0.6),
-  kakek: [{ t: -1, body: "sit", dur: 80, seat: 0.4 }, { t: 0, attend: [-2, 0.5, -3], amt: 0.7 }, { t: T.ngakak + 0.5, face: "laugh", dur: 1.0 }],
+  kakek: [{ t: -5, body: "sit", dur: 84, seat: 0.4 }, { t: 0, attend: [-2, 0.5, -3], amt: 0.7 }, { t: T.ngakak + 0.5, face: "laugh", dur: 1.0 }],
 };
 const box = (id: string, x0: number, x1: number, z0: number, z1: number, t?: [number, number]): Solid => ({ id, x: [x0, x1], z: [z0, z1], t });
 /** the shop-houses' centres: the left row along the pavement, the right row behind the site */
@@ -187,7 +191,7 @@ const SAWN = cam(-2.3, 7.2, 8.8, -0.9, 0, -4.0, 54);
 const DAY = cam(-1.9, 7.0, 9.6, 0.3, 0.1, -3.4, 54);
 /** B189: on one street the camera glides to the next thing named and stays at least 0.8 s; it cuts only to and from the aerials, the hidden edge and the card */
 export const shots: Shot[] = [
-  { from: 0, target: "Mas Dirga menggergaji", size: "medium", a: HOOK_CAM, b: dolly(HOOK_CAM, 0.03), ease: "lin" },
+  { from: 0, target: "Mas Dirga menggergaji", size: "medium", a: HOOK_CAM, b: dolly(HOOK_CAM, 0.03), ease: "in" },
   { from: T.beton - 0.45, glide: 0.8, target: "jalan beton yang baru jadi (insert: the blade)", size: "insert", a: cam(-2.5, 0.8, 3.95, -1.6, 0.15, 2.4), b: cam(-2.25, 0.62, 3.7, -1.42, 0.13, 2.4), ease: "lin" },
   { from: T.seberang - 0.1, target: "di seberangnya (aerial, the two lanes)", size: "aerial", a: AIR, b: cam(0.7, 7.2, 10.1, 0.15, 0.2, -2.6, 52), ease: "io" },
   { from: T.kohar1 - 0.12, target: "Bang Kohar mengecor (low)", size: "medium", a: cam(0.95, 0.28, 4.6, 1.75, 0.98, 0.6), b: cam(1.2, 0.32, 4.5, 1.8, 0.96, 0.6), ease: "io" },
@@ -219,6 +223,5 @@ export const shots: Shot[] = [
   { from: T.keDirga + 0.45, glide: 0.5, target: "Dirga", size: "close", a: cam(-1.05, 1.0, 3.05, -1.75, 1.0, 0.62), b: cam(-1.12, 1.02, 2.92, -1.75, 1.0, 0.62), ease: "lin" },
   { from: T.kohar3 - 0.12, glide: 0.7, target: "Kohar menggotong karpetnya", size: "wide", a: cam(1.4, 1.38, 6.2, -0.1, 0.66, 0.65, 44), b: cam(1.0, 1.32, 6.1, -0.6, 0.68, 0.8, 44), ease: "lin" },
   { from: T.q4 - 0.1, glide: 0.5, target: "Tukar sama gergaji, Mas?", size: "close", a: cam(-1.4, 1.06, 3.1, -0.55, 0.92, 0.55), b: cam(-1.35, 1.04, 2.95, -0.54, 0.93, 0.55), ease: "lin" },
-  { from: T.dirga3 - 0.1, glide: 0.7, target: "Dirga menyalakan mesinnya lagi (the hook framing)", size: "medium", a: orbit(dolly(HOOK_CAM, 0.08), -8), b: HOOK_CAM, ease: "io" },
+  { from: T.dirga3 - 0.1, target: "Dirga menyalakan mesinnya lagi (a cut to the hook framing, held to the loop)", size: "medium", a: HOOK_CAM },
 ];
-export const outroShots: Shot[] = [{ from: 0, target: "Mas Dirga menggergaji", size: "medium", a: HOOK_CAM }];

@@ -650,6 +650,12 @@ def ricks3_look_warnings(folder: Path) -> list[str]:
             out.append('WARN ink line (B190): no SceneDef sets `look: "ink"`: a new video gives its things the thin dark line and the stepped light')
         if not re.search(r"\bglide\s*:", (folder / "cast.ts").read_text(encoding="utf-8") if (folder / "cast.ts").exists() else src):
             out.append("WARN camera (B189): no shot has a `glide`: inside one place the camera glides to the next thing the voice names (`glide: 0.6`) and cuts only to another place, an aerial or a steep insert")
+        if len(re.findall(r"<RicksScene\b", src)) > 1:
+            sound = (folder / "sfx.ts").read_text(encoding="utf-8") if (folder / "sfx.ts").exists() else ""
+            if not re.search(r"\bstart\s*:", src):
+                out.append("WARN loop (B191): the last RicksScene has no `start`: it replays the hook and frame 0 jumps back; give it `start: (F(LOOP_IN) - end) / FPS`, so the last frame is the one before the first")
+            if not re.search(r"\bloop\s*:\s*true\b", sound):
+                out.append("WARN loop (B191): `music` in sfx.ts has no `loop: true`: the bed fades to silence at the end and the loop is heard")
     if re.search(r"<RicksScene\b", src) and not re.search(r"\bhits\s*:", src):
         out.append("WARN sounds move the set (B114): no SceneDef passes `hits: sfx(story)`: the lamps, steam and hanging things (alive.tsx) only answer the sounds when the scene has them")
     return out

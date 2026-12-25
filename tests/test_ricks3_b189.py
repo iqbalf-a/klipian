@@ -29,6 +29,16 @@ class B189(unittest.TestCase):
             out = "\n".join(pc.ricks3_look_warnings(d))
             self.assertEqual([b for b in ("B189", "B190") if b in out], want)
 
+    def test_the_loop_runs_into_frame_0(self):
+        def said(name, start, sound):
+            d = folder(name, CAST)
+            (d / "index.tsx").write_text("export const V = () => <><RicksScene def={def} /><RicksScene def={{ ...def" + start + " }} /></>;\n", encoding="utf-8")
+            (d / "sfx.ts").write_text("export const music = { track: 'x'" + sound + " };\n", encoding="utf-8")
+            return "\n".join(pc.ricks3_look_warnings(d)).count("B191")
+        self.assertEqual(said("new-video", "", ""), 2)
+        self.assertEqual(said("new-video", ", start: -2", ", loop: true"), 0)
+        self.assertEqual(said(pc.RICKS3_INK_V1[0], "", ""), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -257,7 +257,7 @@ async function main() {
   }
   const bed = story?.music ?? (await videoSfx(compId))?.music ?? null;     // the story's bed wins; else the video's own choice
   const secs = composition.durationInFrames / composition.fps, ownOf = (await videoSfx(compId))?.own;
-  if (withSound) await addSoundEffects(silent, out, await soundPlan(compId, story), secs, { voice: job.voice, music: bed && bed.track !== "none" ? { name: bed.track, level: bed.level } : null, own: ownOf ? ownOf(story, secs) : null });
+  if (withSound) await addSoundEffects(silent, out, await soundPlan(compId, story), secs, { voice: job.voice, music: bed && bed.track !== "none" ? { name: bed.track, level: bed.level, loop: (await videoSfx(compId))?.music?.loop } : null, own: ownOf ? ownOf(story, secs) : null });
   pruneOld();
   emit({ type: "done", out, bytes: statSync(out).size, ms: Date.now() - t0, frames: composition.durationInFrames });
 }

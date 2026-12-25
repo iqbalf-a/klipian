@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { makeCast } from "../src/ricks3/act.ts";
 import { captionGroups, captionAt } from "../src/ricks3/captionLogic.ts";
-import { camAt, cardStretch, dolly, frame, orbit, tiltTo, V } from "../src/ricks3/core.ts";
+import { camAt, cardStretch, dolly, frame, mod, orbit, tiltTo, V } from "../src/ricks3/core.ts";
 import { KID } from "../src/ricks3/bengkelScene.ts";
 import { ARM, armTo, blendArm, FACE, idle, legFront, MOODS } from "../src/ricks3/rig.ts";
 import { fbm, kindOf } from "../src/ricks3/proctex.ts";
@@ -86,6 +86,9 @@ for (const v of [0.1, 0.5, 0.9]) assert.ok(Math.abs(fbm(0, v, 4, 6, 3) - fbm(1, 
   const size = (g: ReturnType<typeof craft>) => { g.computeBoundingBox(); const b = g.boundingBox!; return [b.min.x, b.max.x, b.min.y, b.max.y, b.min.z, b.max.z]; };
   const b = size(craft([bar([1, 0, 2], [1, 3, 5], 0.1, "#888888")])); [0.95, 1.05, 0, 3, 2, 5].forEach((v, i) => assert.ok(Math.abs(b[i] - v) < 0.09, `B188: a bar misses its ends (${b.map((x) => x.toFixed(2))})`));
   const t = size(craft([{ geo: block(8, 30, 8, 0.1), color: "#888888", kind: "paint", wear: 0.02 }])); [-4, 4, -15, 15, -4, 4].forEach((v, i) => assert.ok(Math.abs(t[i] - v) < 0.1, `B188: a tower is dented (${t.map((x) => x.toFixed(2))})`)); }
+// B191: time runs through 0: a remainder has no jump there, the camera before 0 is the first shot's start
+{ assert.ok(Math.abs(mod(-0.25, 1) - 0.75) < 1e-9 && mod(2.5, 1) === 0.5, "B191: mod");
+  const a = { pos: V(0, 1, 5), look: V(0, 1, 0), fov: 30 } as any, shots = [{ from: 0, a, b: dolly(a, 0.1) }, { from: 3, a: orbit(a, 40) }] as any[]; assert.deepEqual(camAt(shots, -2, 5), camAt(shots, 0, 5), "B191: the camera before 0"); }
 // B185: a lively person acts every face with the arms, mirrored for the other side; nothing is NaN or jumps, also when a face cuts into an unfinished one; without `lively` the arms do not react
 { const faces = [...MOODS, "surprise", "panic", "laugh"] as const, act = (lively: boolean, to: number, list: any[]) => makeCast([{ name: "a", person: KID, at: [0, 0], lively }], { a: [{ t: 0, attend: [3 * to, 0.62, 2] }, ...list] });
   const pose = (c: ReturnType<typeof act>, t: number) => c.actors(t)[0].pose, gap = (p: number[], q: number[], i: number) => Math.hypot(p[i] - q[i], p[i + 1] - q[i + 1]);

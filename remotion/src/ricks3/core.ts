@@ -18,6 +18,8 @@ export function painted(w: number, h: number, draw: (c: CanvasRenderingContext2D
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t;
 }
+/** a remainder that also runs through negative time (B191: the loop's scene plays the seconds before 0) */
+export const mod = (v: number, n: number) => { const r = v % n; return r < 0 ? r + n : r; };
 /** deterministic noise for painted strokes (no Math.random: every render is identical) */
 export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -28,7 +30,7 @@ export type Shot = { from: number; a: Cam; b?: Cam; ease?: "io" | "lin" | "out" 
 const EZ = { io: (u: number) => u * u * (3 - 2 * u), lin: (u: number) => u, out: (u: number) => 1 - (1 - u) ** 2.2, in: (u: number) => u ** 2.2 };
 export function camAt(shots: Shot[], t: number, total: number): Cam {
   let i = 0; for (let k = 0; k < shots.length; k++) if (t >= shots[k].from) i = k;
-  const s = shots[i], end = i + 1 < shots.length ? shots[i + 1].from : total, g = i ? s.glide ?? 0 : 0, gliding = t - s.from < g, prev = shots[i - 1];
+  const s = shots[i], end = i + 1 < shots.length ? shots[i + 1].from : total, g = i ? s.glide ?? 0 : 0, gliding = g > 0 && t - s.from < g, prev = shots[i - 1];
   const a = gliding ? prev.b ?? prev.a : s.a, b = gliding ? s.a : s.b ?? s.a, k = gliding ? EZ.io((t - s.from) / g) : EZ[s.ease ?? "io"](clamp((t - s.from - g) / (end - s.from - g)));
   return { pos: a.pos.clone().lerp(b.pos, k), look: a.look.clone().lerp(b.look, k), ...(a.fov ?? b.fov ? { fov: (a.fov ?? 40) + ((b.fov ?? a.fov ?? 40) - (a.fov ?? 40)) * k } : {}) };
 }

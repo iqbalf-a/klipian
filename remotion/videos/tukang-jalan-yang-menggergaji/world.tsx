@@ -9,7 +9,7 @@ import { PaintedGround, PaintedSky } from "../../src/ricks3/yard.tsx";
 import { Bike } from "../../src/ricks3/Set.tsx";
 import { Beam, Bevel, Blob, Lathe, Tube } from "../../src/ricks3/shapes.tsx";
 import { Dust, Glow, LightPool, Steam, Sway } from "../../src/ricks3/alive.tsx";
-import { rnd } from "../../src/ricks3/core.ts";
+import { mod, rnd } from "../../src/ricks3/core.ts";
 import { BEAM_TO, BOARD, CARPET, DAY3, FLOAT, FLOAT_ON, GROOVE_H, GROOVE_W, GROOVE_Z, HANDLE, LANE, LUG0, MOVERS, PLAN, ROLL0, ROLL1, RUKO_L, RUKO_R, SAW_Z, SIGN, SLAB_H, T, TORCH_AT, TRUCK, carpetOn, cast, crackAt, cutTo, foldBy, foldUp, lugAt, rollZ, sawCuts, sawOn, sawX, sm, span, torchOn } from "./cast.ts";
 
 type P3 = [number, number, number];
@@ -99,7 +99,7 @@ const Saw: React.FC<{ t: number }> = ({ t }) => {
     <Craft id="saw-guard" kind="paint" parts={() => { const s = new THREE.Shape(); s.absarc(0, 0, 0.222, 0.42, Math.PI - 0.1, false); s.absarc(0, 0, 0.12, Math.PI - 0.1, 0.42, true); const g = new THREE.ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.005, bevelSegments: 2, curveSegments: 36 }); g.deleteAttribute("uv"); return craft([{ geo: g, color: "#e8641c", kind: "paint", at: [0, 0.125, bz + 0.02] }], 9); }} />
     <Tube pts={[[-0.36, 0.5, 0.05], [-0.26, 0.6, 0.12], [-0.08, 0.5, 0.19], [0.02, 0.36, bz + 0.05]]} r={0.013} color="#2fae6a" rough={0.4} />
     {/* the cooling water: a fan of drops thrown back from the blade's foot, and a mist */}
-    {cut && <>{Array.from({ length: 90 }, (_, i) => { const u = (t * (2.1 + 0.9 * rnd(i)) + rnd(i + 40)) % 1, v = 0.5 + 0.8 * rnd(i + 80), px = -0.1 - u * v * 0.75, py = 0.02 + u * (0.55 + 0.5 * rnd(i + 3)) - u * u * 0.75, pz = bz + 0.05 + (rnd(i + 120) - 0.3) * 0.34 * u; return py < 0 ? null : <mesh key={i} userData={{ noLine: true }} position={[px, py, pz]} scale={[1.9, 1, 1]} rotation={[0, 0, 0.8 - 2.2 * u]}><sphereGeometry args={[0.004 + 0.005 * rnd(i + 9), 32, 16]} /><meshStandardMaterial color="#dff3ff" roughness={0.08} emissive="#9fd0ea" emissiveIntensity={0.35} /></mesh>; })}
+    {cut && <>{Array.from({ length: 90 }, (_, i) => { const u = mod(t * (2.1 + 0.9 * rnd(i)) + rnd(i + 40), 1), v = 0.5 + 0.8 * rnd(i + 80), px = -0.1 - u * v * 0.75, py = 0.02 + u * (0.55 + 0.5 * rnd(i + 3)) - u * u * 0.75, pz = bz + 0.05 + (rnd(i + 120) - 0.3) * 0.34 * u; return py < 0 ? null : <mesh key={i} userData={{ noLine: true }} position={[px, py, pz]} scale={[1.9, 1, 1]} rotation={[0, 0, 0.8 - 2.2 * u]}><sphereGeometry args={[0.004 + 0.005 * rnd(i + 9), 32, 16]} /><meshStandardMaterial color="#dff3ff" roughness={0.08} emissive="#9fd0ea" emissiveIntensity={0.35} /></mesh>; })}
       <Steam p={[-0.12, 0.02, bz + 0.06]} t={t * 2.2} n={8} h={0.45} w={0.35} color="#f2fafd" /></>}
     {on && <Steam p={[-0.02, 0.5, -0.08]} t={t * 1.4 + 3} n={5} h={0.7} w={0.16} color="#c9cdd2" />}
   </group>;
@@ -115,7 +115,7 @@ const Truck: React.FC<{ t: number }> = ({ t }) => <group position={TRUCK}>
   <group position={[0, 1.72, 0.45]} rotation={[-0.2, 0, 0]}><group rotation={[0, 0, t * 1.5]}><Craft id="molen-drum" kind="paint" parts={() => { const g = new THREE.LatheGeometry(([[0.02, -1.55], [0.55, -1.5], [0.86, -0.9], [0.98, -0.2], [0.9, 0.5], [0.6, 1.25], [0.44, 1.55], [0.4, 1.55]] as [number, number][]).map(([r, y]) => new THREE.Vector2(r, y)), 48); g.deleteAttribute("uv"); return craft([{ geo: g, color: "#f4efe2", kind: "paint", rot: [UP, 0, 0], wear: 0.2 }, drum(0.38, 0.38, 0.04, [0, 0, 1.5], "#3a3d46", [UP, 0, 0]), ...Array.from({ length: 34 }, (_, i): Piece => { const u = i / 33, z = -0.95 + 1.9 * u, r = z < -0.2 ? 0.86 + (z + 0.9) * 0.17 : z < 0.5 ? 0.98 - (z + 0.2) * 0.114 : 0.9 - (z - 0.5) * 0.4, a = u * Math.PI * 3.2; return box(0.22, 0.03, 0.16, [Math.cos(a) * (r + 0.0), Math.sin(a) * (r + 0.005), z], "#2f8fd8", "paint", [0, 0, a + UP]); })], 13); }} /></group></group>
   {/* the chute and the concrete sliding down it */}
   <Craft id="molen-chute" kind="paint" parts={() => craft([...Array.from({ length: 5 }, (_, i): Piece => bar([-0.1 - 0.02 * i, 1.72 - 0.0 * i, 2.55 + (i - 2) * 0.09], [-1.85, 0.72, 3.95 + (i - 2) * 0.075], 0.035, i === 0 || i === 4 ? "#e86a1f" : "#a9aeb4", "paint", 0.1)), bar([-0.9, 0.0, 3.2], [-0.95, 1.12, 3.25], 0.05, "#3a3d46")], 14)} />
-  {t < 9.8 && <><Tube pts={[[-0.2, 1.78, 2.6], [-1.0, 1.32, 3.24], [-1.85, 0.82, 3.94], [-2.02, 0.55, 4.05], [-2.08, 0.18, 4.1]]} r={0.085 + 0.008 * Math.sin(t * 13)} color="#83817c" rough={0.35} />{Array.from({ length: 9 }, (_, i) => { const u = (t * 1.5 + i / 9) % 1; return <Blob key={i} size={[0.13, 0.1, 0.12]} lumpy={0.25} seed={i + 2} seg={32} pos={[-1.8 - 0.28 * u, 0.86 - 0.66 * u * u, 3.94 + 0.16 * u + 0.05 * (rnd(i) - 0.5)]} color="#8f8d88" rough={0.4} />; })}</>}
+  {t < 9.8 && <><Tube pts={[[-0.2, 1.78, 2.6], [-1.0, 1.32, 3.24], [-1.85, 0.82, 3.94], [-2.02, 0.55, 4.05], [-2.08, 0.18, 4.1]]} r={0.085 + 0.008 * Math.sin(t * 13)} color="#83817c" rough={0.35} />{Array.from({ length: 9 }, (_, i) => { const u = mod(t * 1.5 + i / 9, 1); return <Blob key={i} size={[0.13, 0.1, 0.12]} lumpy={0.25} seed={i + 2} seg={32} pos={[-1.8 - 0.28 * u, 0.86 - 0.66 * u * u, 3.94 + 0.16 * u + 0.05 * (rnd(i) - 0.5)]} color="#8f8d88" rough={0.4} />; })}</>}
 </group>;
 const LongFloat: React.FC<{ t: number }> = ({ t }) => {
   if (t > T.q1 + 1) return null;

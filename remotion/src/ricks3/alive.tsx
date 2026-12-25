@@ -9,7 +9,7 @@
    and settles. `react` scales it (default 1, 0 = deaf), `on` limits it to some sound names (a fire answers only "fire-crackle" and "pan-sizzle"). */
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { painted } from "./core.ts";
+import { mod, painted } from "./core.ts";
 import { hitEnv, hitRing, useHits } from "./hits.ts";
 import type { SfxName } from "../catalog.ts";
 
@@ -37,7 +37,7 @@ export const Glow: React.FC<{ p: P3; r: number; color?: string; t?: number; flic
 export const Dust: React.FC<{ box: [P3, P3]; t: number; n?: number; size?: number; color?: string }> = ({ box, t, n = 40, size = 0.022, color = "#fff6d8" }) => {
   const map = useSpot(), [a, b] = box;
   return <>{Array.from({ length: n }, (_, i) => {
-    const w = (k: number, sp: number) => (rnd(i * 7 + k) + t * sp * (0.5 + rnd(i * 13 + k)) + 0.03 * Math.sin(t * 0.9 + i)) % 1;
+    const w = (k: number, sp: number) => mod(rnd(i * 7 + k) + t * sp * (0.5 + rnd(i * 13 + k)) + 0.03 * Math.sin(t * 0.9 + i), 1);
     const x = a[0] + (b[0] - a[0]) * w(1, 0.012), y = a[1] + (b[1] - a[1]) * w(2, 0.008), z = a[2] + (b[2] - a[2]) * w(3, 0.01), tw = 0.55 + 0.45 * Math.sin(t * (1.5 + rnd(i)) + i * 2.1);
     return <sprite key={i} position={[x, y, z]} scale={[size * (0.6 + rnd(i * 3)), size * (0.6 + rnd(i * 3)), 1]}><spriteMaterial map={map} color={color} transparent opacity={0.85 * tw} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></sprite>;
   })}</>;
@@ -46,7 +46,7 @@ export const Dust: React.FC<{ box: [P3, P3]; t: number; n?: number; size?: numbe
 export const Steam: React.FC<{ p: P3; t: number; n?: number; h?: number; w?: number; color?: string } & Ears> = ({ p, t, n = 7, h = 0.9, w = 0.18, color = "#ffffff", ...ears }) => {
   const map = useSpot(), life = 2.6, puff = useHeard(ears, 0.45);
   return <>{Array.from({ length: n }, (_, i) => {
-    const u = ((t + (i * life) / n) % life) / life, x = p[0] + Math.sin(u * 5 + i * 1.7) * w * u * (1 + 0.5 * puff), y = p[1] + u * h * (1 + 0.25 * puff), s = (0.12 + 0.3 * u) * (1 + 0.5 * puff);
+    const u = mod(t + (i * life) / n, life) / life, x = p[0] + Math.sin(u * 5 + i * 1.7) * w * u * (1 + 0.5 * puff), y = p[1] + u * h * (1 + 0.25 * puff), s = (0.12 + 0.3 * u) * (1 + 0.5 * puff);
     return <sprite key={i} position={[x, y, p[2] + 0.04 * Math.cos(i * 2.3)]} scale={[s, s, 1]}><spriteMaterial map={map} color={color} transparent opacity={Math.min(0.9, 0.55 * Math.sin(Math.PI * u) ** 1.5 * (1 + 0.6 * puff))} depthWrite={false} /></sprite>;
   })}</>;
 };
