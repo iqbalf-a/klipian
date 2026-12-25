@@ -42,6 +42,19 @@ Compare the first five episodes with earlier Shorts at the same age, ideally sev
 
 The 24 Nov–21 Dec 2026 Studio screenshots show 65.3% stayed to watch for Shorts overall. *Bayi Digundul* accounted for 41.6% of views in Advanced Mode. These figures predate the new format. They do not establish how an individual episode will perform.
 
+### First check, 2026-12-25 (public view counts, no Studio data)
+
+| Group | Shorts | Median views | Highest |
+| --- | --- | --- | --- |
+| Older formats (to 12-11) | 43 | 1,285 | 4,178 |
+| Myth checks (12-11 to 12-18) | 8 | 1,660 | 29,088 (*Bayi Digundul*) |
+| Named-character stories (12-19 to 12-23) | 4 | 658 | 1,600 |
+| New format | 2 | too few | 21,273 (*Baterai Remote*, 23 s, 42 hours old) |
+
+The ages differ, so this is a first signal, not the seven-day review above. *Lima Persen Baterai* (51 s) had 1,516 views after 18 hours. Two Shorts made 41% of all 122,653 views, and the channel has 80 subscribers. *Ayam Mentah* (9 views) and *Permen Melon* (6 views) are public and playable; why they stalled is unknown.
+
+*Baterai Remote* has a habit done by hand, a result visible at once and a single cause. Use that shape for the next episodes. Named-character stories stay off unless requested.
+
 ## Historical evidence for the previous format
 
 The November–December audit found that some openings giving away the answer lost viewers early. Only two of the 37 Shorts in the first audit used dongeng. Keep the question open until the demonstration. The earlier named-character rule has been retired.
