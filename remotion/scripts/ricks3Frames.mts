@@ -90,7 +90,8 @@ export async function frameProblems(slug: string): Promise<string[]> {
       const f = c.look.clone().sub(c.pos).normalize(), pts = sg.corners.map((q) => new THREE.Vector3(...q)), front = pts.every((q) => q.clone().sub(c.pos).dot(f) > 0.05);
       const n = pts.map((q) => q.clone().project(pc)), inside = n.map((q) => Math.abs(q.x) <= SIGN_EDGE && Math.abs(q.y) <= SIGN_EDGE);   // a margin: a banner sways, and words touching the edge read as cut
       const xs = n.map((q) => q.x), ys = n.map((q) => q.y), wide = (Math.max(...xs) - Math.min(...xs)) / 2, overlaps = Math.max(...xs) > -1 && Math.min(...xs) < 1 && Math.max(...ys) > -1 && Math.min(...ys) < 1;
-      const cut = t < TOTAL && front && overlaps && wide >= SIGN_MIN && !inside.every(Boolean);
+      const travelling = (shots as { from: number; glide?: number }[]).some((q) => t >= q.from && t < q.from + (q.glide ?? 0));   // B189: a sign may cross the edge while the camera glides past it
+      const cut = !travelling && t < TOTAL && front && overlaps && wide >= SIGN_MIN && !inside.every(Boolean);
       if (cut && from < 0) from = t;
       if (!cut && from >= 0) { out.push(`B153 the sign ${sg.id} is cut by the frame edge at ${from.toFixed(1)}-${(t - 0.1).toFixed(1)}s: turn or move the shot so the whole sign is in frame, or keep it out`); from = -1; }
     }

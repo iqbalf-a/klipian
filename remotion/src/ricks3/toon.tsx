@@ -117,7 +117,7 @@ export const Inkify: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       const mesh = o as THREE.Mesh, m = mesh.material as THREE.MeshStandardMaterial;
       if (!mesh.isMesh || mesh.userData.inked || !m?.isMeshStandardMaterial) return;
       stepped(m); const geo = mesh.geometry;
-      if ((mesh as THREE.InstancedMesh).isInstancedMesh || mesh.userData.underfoot || m.transparent || /Plane|Circle|Shape/.test(geo.type)) return;
+      if ((mesh as THREE.InstancedMesh).isInstancedMesh || mesh.userData.underfoot || mesh.userData.noLine || m.transparent || /Plane|Circle|Shape/.test(geo.type)) return;
       geo.computeBoundingSphere(); if ((geo.boundingSphere?.radius ?? 0) > 30) return;
       const h = new THREE.Mesh(geo, HULL ??= inkHull()); h.userData.inked = true; mesh.userData.inked = true; mesh.add(h);
     });

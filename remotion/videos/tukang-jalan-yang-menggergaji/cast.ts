@@ -32,7 +32,9 @@ export const T = {
 export const DAY3 = T.dua - 0.1;
 /** the cut-away covers the frame between these times */
 export const CUT: [number, number] = [T.rahasia - 0.1, T.lurus - 0.09];
-export const inCut = (t: number) => t >= CUT[0] && t < CUT[1];
+/** the crack in the cut splits the picture open and the card is inside it */
+export const RIFT = [T.rahasia - 0.45, T.rahasia + 0.05] as const;
+export const inCut = (t: number) => t >= RIFT[0] && t < CUT[1];
 
 // ---------- the people (new for this video) ----------
 const base = { skin: "#ffffff", face: "ricks", detail: true } as const;
@@ -88,7 +90,7 @@ export const foldBy = (t: number) => 1.5 * sm(span(t, T.singkap - 0.05, T.singka
 export const carpetOn = (t: number) => t > ROLL0 - 0.8 && t < T.jatuh - 0.2;
 /** the torch: Dirga crouches behind the second groove and leans the beam into it */
 export const TORCH_AT: Pt = [-1.42, 0.36, 0.86], BEAM_TO: Pt = [-0.98, -0.07, 0.9];
-export const torchOn = (t: number) => t >= T.dirga2 - 0.3 && t < CUT[0] + 0.05;
+export const torchOn = (t: number) => t >= T.dirga2 - 0.3 && t < RIFT[1];
 /** the plan roll the inspector hands to Dirga */
 const GIVE: Pt = [-1.17, 0.86, 0.62], HAND = T.keDirga + 0.1;
 
@@ -177,49 +179,46 @@ export const cast = makeCast(members, tracks, SOLIDS);
 export const SIGN = { w: 1.08, h: 0.62, y: 1.18 };
 export const SIGNS = [{ id: "PROYEK JALAN PASAR", corners: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [BOARD[0] + (a * SIGN.w) / 2, SIGN.y + (b * SIGN.h) / 2, BOARD[2] + 0.04]) as [number, number, number][] }];
 
-// ---------- the camera (one take per thing the voice names) ----------
+// ---------- the camera (one stop per thing the voice names) ----------
 const cam = (px: number, py: number, pz: number, lx: number, ly: number, lz: number, fov = 40): Cam => ({ pos: V(px, py, pz), look: V(lx, ly, lz), fov });
 export const HOOK_CAM = cam(-1.5, 2.1, 6.95, -2.2, 0.95, 2.2);
 const AIR = cam(1.5, 7.6, 10.4, -0.1, 0.2, -2.6, 52);
 const SAWN = cam(-2.3, 7.2, 8.8, -0.9, 0, -4.0, 54);
 const DAY = cam(-1.9, 7.0, 9.6, 0.3, 0.1, -3.4, 54);
+/** B189: on one street the camera glides to the next thing named and stays at least 0.8 s; it cuts only to and from the aerials, the hidden edge and the card */
 export const shots: Shot[] = [
-  { from: 0, target: "Mas Dirga menggergaji", size: "medium", a: HOOK_CAM, b: cam(-1.75, 1.95, 6.5, -2.12, 0.92, 2.25), ease: "lin" },
-  { from: T.beton - 0.35, target: "jalan beton (insert: the blade)", size: "insert", a: cam(-2.55, 0.72, 3.65, -1.62, 0.13, 2.4), b: cam(-2.2, 0.55, 3.55, -1.38, 0.13, 2.4), ease: "lin" },
-  { from: 2.35, target: "yang baru jadi (low, the whole new lane and the city)", size: "wide", a: cam(-1.0, 0.7, 7.4, -1.5, 1.6, -2, 58), b: cam(-0.5, 0.95, 7.2, -1.2, 1.5, -2, 58), ease: "io" },
+  { from: 0, target: "Mas Dirga menggergaji", size: "medium", a: HOOK_CAM, b: dolly(HOOK_CAM, 0.03), ease: "lin" },
+  { from: T.beton - 0.45, glide: 0.8, target: "jalan beton yang baru jadi (insert: the blade)", size: "insert", a: cam(-2.5, 0.8, 3.95, -1.6, 0.15, 2.4), b: cam(-2.25, 0.62, 3.7, -1.42, 0.13, 2.4), ease: "lin" },
   { from: T.seberang - 0.1, target: "di seberangnya (aerial, the two lanes)", size: "aerial", a: AIR, b: cam(0.7, 7.2, 10.1, 0.15, 0.2, -2.6, 52), ease: "io" },
-  { from: T.kohar1 - 0.12, target: "Bang Kohar mengecor (low)", size: "medium", a: cam(0.75, 0.28, 4.6, 1.75, 0.98, 0.6), b: cam(1.25, 0.32, 4.45, 1.8, 0.96, 0.6), ease: "io" },
-  { from: T.rapi - 0.1, target: "paling rapi (insert: the float on the wet concrete)", size: "insert", a: cam(1.05, 0.95, 2.95, 2.02, 0.05, 1.55), b: cam(1.4, 0.85, 2.85, 2.05, 0.05, 1.5), ease: "io" },
-  { from: T.proyek - 0.42, target: "proyek jalan pasar (the inspector and the board)", size: "medium", a: cam(3.3, 1.35, 7.9, 3.85, 1.0, 2.6), b: cam(3.62, 1.25, 7.5, 3.88, 1.0, 2.6), ease: "io" },
-  { from: 9.0, target: "jalan pasar (both rivals)", size: "wide", a: cam(2.0, 1.8, 8.9, -0.85, 0.95, 1.2, 50), b: cam(1.4, 1.7, 8.7, -0.88, 0.95, 1.2, 50), ease: "lin" },
-  { from: T.ngakak - 0.1, target: "Kohar ngakak", size: "close", a: dolly(cam(0.0, 1.05, 2.75, 0.72, 1.02, 0.62), -0.14), b: dolly(cam(0.12, 1.02, 2.55, 0.72, 1.03, 0.62), -0.14), ease: "out" },
-  { from: T.q1 - 0.1, target: "Jalan baru kok dipotong (from Kohar to the cut)", size: "medium", a: cam(1.7, 1.5, 5.3, 0.45, 0.9, 0.7), b: cam(1.4, 1.7, 5.7, -0.35, 0.65, 1.4, 44), ease: "io" },
-  { from: T.mau - 0.1, target: "Mau dibagi-bagi?", size: "close", a: dolly(cam(1.5, 1.2, 2.5, 0.7, 1.04, 0.62), -0.14), b: dolly(cam(1.36, 1.12, 2.4, 0.7, 1.04, 0.62), -0.14), ease: "io" },
-  { from: T.dirga1 - 0.08, target: "Dirga diam saja", size: "close", a: dolly(cam(-1.55, 1.1, 4.25, -2.24, 0.98, 2.18), -0.14), b: dolly(cam(-1.75, 1.05, 4.0, -2.22, 0.98, 2.18), -0.14), ease: "io" },
+  { from: T.kohar1 - 0.12, target: "Bang Kohar mengecor (low)", size: "medium", a: cam(0.95, 0.28, 4.6, 1.75, 0.98, 0.6), b: cam(1.2, 0.32, 4.5, 1.8, 0.96, 0.6), ease: "io" },
+  { from: 6.05, glide: 0.5, target: "satunya, paling rapi (insert: the float on the wet concrete)", size: "insert", a: cam(1.15, 0.98, 3.05, 2.02, 0.05, 1.55), b: cam(1.35, 0.9, 2.95, 2.05, 0.05, 1.5), ease: "lin" },
+  { from: T.proyek - 0.37, glide: 0.6, target: "proyek jalan pasar (the inspector and the board)", size: "medium", a: cam(3.3, 1.35, 7.3, 3.95, 1.0, 2.6, 43), b: cam(3.38, 1.32, 7.15, 3.92, 1.0, 2.6, 43), ease: "lin" },
+  { from: 8.85, glide: 0.65, target: "jalan pasar (both rivals)", size: "wide", a: cam(1.3, 1.7, 8.0, -0.85, 0.95, 1.6, 56), b: cam(1.15, 1.65, 7.8, -0.85, 0.95, 1.6, 56), ease: "lin" },
+  { from: T.ngakak - 0.23, glide: 0.5, target: "Kohar ngakak", size: "close", a: cam(-0.05, 1.05, 3.1, 0.72, 1.02, 0.62), b: cam(0.0, 1.04, 3.0, 0.72, 1.02, 0.62), ease: "lin" },
+  { from: T.q1 - 0.1, glide: 0.6, target: "Jalan baru kok dipotong (from Kohar to the cut)", size: "medium", a: cam(1.4, 1.55, 5.4, 0.25, 0.82, 0.95, 44), b: cam(1.3, 1.62, 5.7, 0.08, 0.74, 1.1, 46), ease: "io" },
+  { from: T.mau - 0.55, glide: 0.5, target: "Mas? Mau dibagi-bagi?", size: "close", a: cam(1.5, 1.18, 2.85, 0.7, 1.04, 0.62), b: cam(1.45, 1.15, 2.75, 0.7, 1.04, 0.62), ease: "lin" },
+  { from: T.dirga1 - 0.08, glide: 0.6, target: "Dirga diam saja", size: "close", a: cam(-1.5, 1.1, 4.5, -2.23, 0.98, 2.18), b: cam(-1.6, 1.07, 4.35, -2.22, 0.98, 2.18), ease: "lin" },
   { from: T.sebelas - 0.1, target: "sebelas alur lurus (aerial, line after line)", size: "aerial", a: SAWN, b: cam(-2.42, 5.5, 8.0, -1.5, -0.2, -2.9, 54), ease: "lin" },
   { from: T.dalam - 0.1, target: "dalamnya sepertiga tebal beton (the sawn edge and the ruler)", size: "insert", a: cam(0.3, 0.36, 1.62, -0.36, -0.1, 0.93), b: cam(0.3, 0.12, 1.36, -0.36, -0.11, 0.94), ease: "io" },
-  { from: T.mulus - 0.1, target: "jalur Kohar mulus (skimming the slab)", size: "wide", a: cam(1.0, 0.22, 4.9, 1.75, 0.55, -0.6, 48), b: cam(1.75, 0.3, 4.1, 1.8, 0.6, -0.6, 48), ease: "io" },
-  { from: T.warga - 0.12, target: "warga foto-foto di atasnya", size: "medium", a: cam(0.9, 1.4, 4.6, 1.78, 0.85, -0.9), b: cam(1.9, 1.35, 4.4, 1.8, 0.86, -0.9), ease: "io" },
+  { from: T.mulus - 0.1, glide: 0.7, target: "jalur Kohar mulus (skimming the slab)", size: "wide", a: cam(1.2, 0.24, 4.7, 2.1, 0.55, -0.6, 50), b: cam(1.7, 0.3, 4.2, 2.15, 0.6, -0.6, 50), ease: "io" },
+  { from: T.warga - 0.12, glide: 0.6, target: "warga foto-foto di atasnya", size: "medium", a: cam(1.6, 1.38, 4.4, 2.12, 0.85, -0.9, 44), b: cam(1.8, 1.35, 4.15, 2.14, 0.86, -0.9, 44), ease: "lin" },
   { from: T.dua - 0.1, target: "dua hari kemudian (aerial)", size: "aerial", a: DAY, b: cam(-1.35, 6.35, 9.05, 0.55, 0.1, -2.8, 54), ease: "lin" },
   { from: T.garis - 0.1, target: "garis tipis muncul (insert)", size: "insert", a: cam(0.5, 0.75, 2.75, 0.72, 0, 1.62), b: cam(0.85, 0.75, 2.62, 1.18, 0, 1.45), ease: "lin" },
-  { from: T.makin - 0.1, target: "makin siang makin panjang (Kohar)", size: "medium", a: cam(1.2, 1.0, 4.4, 2.15, 0.7, 0.4), b: dolly(cam(1.75, 1.05, 2.6, 2.28, 1.0, 0.2), -0.14), ease: "io" },
-  { from: T.belok - 0.1, target: "berbelok ke mana-mana (high, over the cracks)", size: "insert", a: cam(1.4, 2.5, 2.9, 1.65, 0, 0.9), b: cam(1.2, 2.9, 2.5, 1.75, 0, 0.3), ease: "lin" },
-  { from: T.kohar2 - 0.1, target: "menggelar karpet merah", size: "wide", a: cam(0.4, 0.75, 6.4, 1.7, 0.6, -0.6, 44), b: cam(0.9, 0.6, 5.6, 1.75, 0.5, 0.2, 44), ease: "io" },
-  { from: T.q2 - 0.12, target: "Biar meriah, Pak!", size: "close", a: dolly(cam(0.85, 1.1, 1.75, 1.45, 1.0, -0.4), -0.14), b: dolly(cam(1.0, 1.08, 1.5, 1.45, 1.02, -0.4), -0.14), ease: "out" },
-  { from: T.pengawas - 0.1, target: "pengawas menyingkap karpetnya", size: "medium", a: cam(1.9, 1.55, 6.5, 2.75, 0.8, 1.75), b: cam(1.6, 1.45, 6.2, 2.6, 0.75, 1.75), ease: "io" },
-  { from: T.singkap + 0.42, target: "karpetnya (the cracks under it)", size: "insert", a: cam(1.3, 1.9, 4.1, 1.75, 0.1, 1.95), b: cam(1.5, 1.6, 4.0, 1.75, 0.1, 1.9), ease: "out" },
-  { from: T.toleh - 0.08, target: "menoleh ke jalur Dirga", size: "close", a: dolly(cam(2.2, 1.15, 4.1, 2.98, 1.05, 1.75), -0.14), b: dolly(cam(2.35, 1.15, 4.0, 2.82, 1.05, 1.72), -0.14), ease: "io" },
-  { from: T.jalurD - 0.1, target: "ke jalur Dirga, permukaannya bersih", size: "wide", a: cam(0.35, 1.6, 5.8, -1.3, 0.65, 0.2, 48), b: cam(-0.6, 1.9, 5.6, -1.6, 0.5, 0.0, 48), ease: "io" },
-  { from: T.dirga2 - 0.1, target: "Dirga menyenter", size: "medium", a: cam(-0.4, 0.85, 3.75, -1.45, 0.5, 0.75), b: cam(-0.75, 0.75, 3.35, -1.4, 0.48, 0.8), ease: "io" },
-  { from: 43.7, target: "salah satu alurnya (the beam)", size: "insert", a: cam(-0.45, 0.85, 1.95, -1.15, 0.08, 0.88), b: cam(-0.62, 0.7, 1.8, -1.1, 0.05, 0.9), ease: "io" },
-  { from: T.q3 - 0.1, target: "Retak juga, Pak.", size: "medium", a: cam(-0.9, 1.1, 4.8, -1.15, 0.85, 0.6), b: cam(-1.05, 1.05, 4.5, -1.17, 0.85, 0.6), ease: "out" },
-  { from: T.tuh - 0.08, target: "di dalam (diving into the cut)", size: "insert", a: cam(-0.42, 0.44, 1.02, -1.05, -0.05, 0.9), b: cam(-0.66, 0.17, 0.915, -1.05, -0.08, 0.9), ease: "io" },
-  { from: T.rahasia - 0.1, target: "(cut-away)", size: "medium", a: cam(0, 1.2, 6, 0, 0.8, 0.5) },
+  { from: T.makin - 0.1, glide: 0.6, target: "makin siang makin panjang (Kohar)", size: "medium", a: cam(1.45, 1.02, 3.7, 2.2, 0.85, 0.3), b: cam(1.6, 1.05, 3.15, 2.26, 0.95, 0.22), ease: "io" },
+  { from: T.belok - 0.1, glide: 0.6, target: "berbelok ke mana-mana (high, over the cracks)", size: "insert", a: cam(1.4, 2.5, 2.9, 1.65, 0, 0.9), b: cam(1.25, 2.85, 2.6, 1.72, 0, 0.4), ease: "lin" },
+  { from: T.kohar2 - 0.1, glide: 0.7, target: "menggelar karpet merah", size: "wide", a: cam(0.5, 0.75, 6.3, 1.7, 0.6, -0.6, 44), b: cam(0.9, 0.62, 5.6, 1.75, 0.5, 0.2, 44), ease: "io" },
+  { from: T.q2 - 0.12, glide: 0.5, target: "Biar meriah, Pak!", size: "close", a: cam(0.85, 1.1, 2.05, 1.45, 1.0, -0.4), b: cam(0.9, 1.09, 1.9, 1.45, 1.01, -0.4), ease: "lin" },
+  { from: T.pengawas - 0.1, glide: 0.7, target: "pengawas menyingkap karpetnya (his face, the carpet and the cracks in one picture)", size: "medium", a: cam(2.15, 1.42, 5.75, 2.76, 0.76, 1.78, 42), b: cam(2.35, 1.36, 5.0, 2.86, 0.7, 1.8, 42), ease: "io" },
+  { from: T.jalurD - 0.1, glide: 0.6, target: "ke jalur Dirga, permukaannya bersih", size: "wide", a: cam(-0.75, 1.55, 5.3, -1.6, 0.68, 0.4, 42), b: cam(-0.8, 1.52, 5.1, -1.6, 0.67, 0.4, 42), ease: "lin" },
+  { from: T.dirga2 - 0.1, glide: 0.5, target: "Dirga menyenter salah satu alurnya", size: "close", a: cam(-0.7, 0.85, 3.8, -1.45, 0.55, 0.78, 42), b: cam(-0.72, 0.84, 3.7, -1.45, 0.55, 0.78, 42), ease: "lin" },
+  { from: T.q3 - 0.9, glide: 0.6, target: "Retak juga, Pak.", size: "medium", a: cam(-0.95, 1.1, 4.7, -1.14, 0.84, 0.6, 42), b: cam(-0.96, 1.09, 4.55, -1.14, 0.84, 0.6, 42), ease: "lin" },
+  { from: T.tuh - 0.2, glide: 0.5, target: "di dalam (diving into the cut)", size: "insert", a: cam(-0.68, 0.34, 1.06, -1.05, -0.05, 0.9, 42), b: cam(-0.93, 0.03, 0.905, -1.05, -0.07, 0.9, 42), ease: "in" },
+  { from: T.rahasia + 0.05, target: "(cut-away)", size: "medium", a: cam(0, 1.2, 6, 0, 0.8, 0.5) },
   { from: T.lurus - 0.09, target: "lurus dan tersembunyi (the edge: the crack under the cut)", size: "insert", a: cam(0.28, 0.3, 1.5, -0.36, -0.1, 0.93), b: cam(0.26, 0.0, 1.25, -0.36, -0.13, 0.92), ease: "io" },
-  { from: T.jatuh - 0.08, target: "proyek jalan pasar jatuh ke Dirga", size: "medium", a: cam(-0.1, 1.4, 5.0, -1.22, 0.86, 0.6), b: cam(-0.95, 1.3, 4.7, -1.25, 0.86, 0.6), ease: "io" },
-  { from: T.keDirga + 0.45, target: "Dirga", size: "close", a: dolly(cam(-1.1, 1.0, 2.75, -1.75, 1.0, 0.62), -0.14), b: dolly(cam(-1.35, 1.05, 2.6, -1.74, 1.0, 0.62), -0.14), ease: "io" },
-  { from: T.kohar3 - 0.12, target: "Kohar menggotong karpetnya", size: "wide", a: cam(2.0, 1.4, 6.3, 0.35, 0.65, 0.6, 44), b: cam(0.9, 1.3, 6.1, -0.75, 0.68, 0.8, 44), ease: "lin" },
-  { from: T.q4 - 0.1, target: "Tukar sama gergaji, Mas?", size: "close", a: dolly(cam(-1.35, 1.05, 2.85, -0.55, 0.92, 0.55), -0.14), b: dolly(cam(-1.2, 1.0, 2.6, -0.54, 0.93, 0.55), -0.14), ease: "io" },
-  { from: T.dirga3 - 0.1, target: "Dirga menyalakan mesinnya lagi (the hook framing)", size: "medium", a: orbit(dolly(HOOK_CAM, 0.12), -14), b: HOOK_CAM, ease: "io" },
+  { from: T.jatuh - 0.08, glide: 0.6, target: "proyek jalan pasar jatuh ke Dirga", size: "medium", a: cam(-0.6, 1.35, 4.95, -1.22, 0.86, 0.6), b: cam(-0.9, 1.3, 4.7, -1.25, 0.86, 0.6), ease: "io" },
+  { from: T.keDirga + 0.45, glide: 0.5, target: "Dirga", size: "close", a: cam(-1.05, 1.0, 3.05, -1.75, 1.0, 0.62), b: cam(-1.12, 1.02, 2.92, -1.75, 1.0, 0.62), ease: "lin" },
+  { from: T.kohar3 - 0.12, glide: 0.7, target: "Kohar menggotong karpetnya", size: "wide", a: cam(1.4, 1.38, 6.2, -0.1, 0.66, 0.65, 44), b: cam(1.0, 1.32, 6.1, -0.6, 0.68, 0.8, 44), ease: "lin" },
+  { from: T.q4 - 0.1, glide: 0.5, target: "Tukar sama gergaji, Mas?", size: "close", a: cam(-1.4, 1.06, 3.1, -0.55, 0.92, 0.55), b: cam(-1.35, 1.04, 2.95, -0.54, 0.93, 0.55), ease: "lin" },
+  { from: T.dirga3 - 0.1, glide: 0.7, target: "Dirga menyalakan mesinnya lagi (the hook framing)", size: "medium", a: orbit(dolly(HOOK_CAM, 0.08), -8), b: HOOK_CAM, ease: "io" },
 ];
 export const outroShots: Shot[] = [{ from: 0, target: "Mas Dirga menggergaji", size: "medium", a: HOOK_CAM }];

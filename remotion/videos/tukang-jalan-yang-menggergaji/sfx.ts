@@ -1,7 +1,7 @@
 /* The sounds, each on the frame of its picture (times from cast.ts). No name of the last ten videos. */
 import type { SfxEvent } from "../../src/sfx.ts";
 import type { StoryT } from "../../src/schema.ts";
-import { CUT, ROLL0, ROLL1, T, shots } from "./cast.ts";
+import { RIFT, ROLL0, ROLL1, T, shots } from "./cast.ts";
 
 export const music = { track: "bed-march", level: 0.8 } as const;
 /** the silence before the turn: nothing sounds from here to "Tuh, di dalam" */
@@ -18,9 +18,9 @@ export function sfx(_story: StoryT): SfxEvent[] {
   add(ROLL0, "bag-rustle", 0.24, "the carpet drops"); add((ROLL0 + ROLL1) / 2, "tiptoe-plucks", 0.2, "it rolls"); add(ROLL1, "stomp", 0.24, "flat"); add(T.q2, "tambourine", 0.18, "festive");
   add(T.singkap, "velcro-rip", 0.26, "the carpet comes up"); add(T.singkap + 0.5, "suspense-sting", 0.22, "the cracks under it"); add(T.toleh + 0.2, "squeak", 0.14, "he turns"); add(T.bersih, "chime-bright", 0.18, "clean");
   add(T.senter, "toggle-on", 0.3, "the torch clicks on"); add(T.senter + 0.6, "hum", 0.14, "the beam slides"); add(T.q3, "tick-soft", 0.12, "he admits it"); add(T.tuh, "reveal-chord", 0.4, "the crack inside the cut"); add(T.tuh + 0.9, "heartbeat", 0.2, "held on it");
-  add(CUT[0], "bubble-rise", 0.2, "the water leaves"); add(T.susut, "rubber-squeak", 0.22, "the block pulls in"); add(T.retak, "wood-crack", 0.32, "it breaks crooked"); add(T.alur, "marker-squeak", 0.2, "the cut goes in"); add(T.lemah, "vibraphone", 0.2, "the weak line"); add(T.situ, "snare-hit", 0.3, "it breaks under the cut"); add(T.lurus, "kalimba-a", 0.18, "straight and hidden");
+  add(RIFT[0], "crunch", 0.26, "the crack splits the picture"); add(RIFT[1] + 0.1, "bubble-rise", 0.2, "the water leaves"); add(T.susut, "rubber-squeak", 0.22, "the block pulls in"); add(T.retak, "wood-crack", 0.32, "it breaks crooked"); add(T.alur, "marker-squeak", 0.2, "the cut goes in"); add(T.lemah, "vibraphone", 0.2, "the weak line"); add(T.situ, "snare-hit", 0.3, "it breaks under the cut"); add(T.lurus, "kalimba-a", 0.18, "straight and hidden");
   add(T.jatuh + 0.3, "paper-slap", 0.22, "the plan roll"); add(T.keDirga + 0.1, "level-up", 0.24, "the job is his"); add(T.keDirga + 0.5, "clap-hands", 0.18, "the street claps"); add(T.kohar3, "sad-trombone", 0.18, "Kohar and his carpet"); add(T.q4, "marimba", 0.16, "the swap"); add(T.dirga3 + 0.2, "switch", 0.22, "the engine's switch"); add(T.nyala, "engine-rev", 0.36, "running again");
   const busy = (t: number) => out.some((e) => Math.abs(e.t - t) < 0.22);
-  shots.slice(1).forEach((s, i) => { if (!busy(s.from) && (s.from < T.toleh || s.from > T.tuh)) add(s.from, i % 2 ? "zip-up" : "leaf-rustle", 0.07, `cut: ${s.target}`); });
+  shots.slice(1).forEach((s, i) => { if (!busy(s.from) && (s.from < T.toleh || s.from > T.tuh)) add(s.from, i % 2 ? "zip-up" : "leaf-rustle", s.glide ? 0.05 : 0.07, `${s.glide ? "glide" : "cut"}: ${s.target}`); });
   return out.sort((a, b) => a.t - b.t);
 }

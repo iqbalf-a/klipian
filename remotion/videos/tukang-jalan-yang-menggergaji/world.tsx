@@ -16,7 +16,7 @@ type P3 = [number, number, number];
 const UP = Math.PI / 2;
 const box = (w: number, h: number, d: number, at: P3, color: string, kind: Kind = "paint", rot: P3 = [0, 0, 0], o: Partial<Piece> & { r?: number; n?: P3 } = {}): Piece => { const { r, n, ...q } = o; return { geo: block(w, h, d, r, n ?? [6, 5, 4]), color, kind, at, rot, ...q }; };
 const drum = (r1: number, r0: number, h: number, at: P3, color: string, rot: P3 = [0, 0, 0], kind: Kind = "paint"): Piece => ({ geo: round(r1, r0, h, 36), color, kind, at, rot });
-const CONCRETE = "#b5afa2";
+const CONCRETE = "#989182";   // B190 d: under the stepped light a pale slab comes out white and empty; each sawn block has its own tint
 
 // ================= the two slabs =================
 const slabPiece = (x: [number, number], y: [number, number], z: [number, number], color: string): Piece => box(x[1] - x[0], y[1] - y[0], z[1] - z[0], [(x[0] + x[1]) / 2, (y[0] + y[1]) / 2, (z[0] + z[1]) / 2], color, "plaster", [0, 0, 0], { r: 0.006, n: [14, 3, Math.max(3, Math.round((z[1] - z[0]) * 5))], vary: 0, wear: 0.04 });
@@ -24,10 +24,10 @@ const EDGES = [LANE.z[1], ...GROOVE_Z.flatMap((z) => [z + GROOVE_W / 2, z - GROO
 /** Dirga's slab: a whole lower two thirds, the upper third in blocks between the grooves; a groove not cut yet is filled flush */
 const DirgaSlab: React.FC<{ t: number }> = ({ t }) => <>
   <Craft id="slab-d-low" kind="plaster" parts={() => craft([slabPiece(LANE.d, [-SLAB_H, -GROOVE_H], LANE.z, CONCRETE)], 2)} />
-  <Craft id="slab-d-top" kind="plaster" parts={() => craft(Array.from({ length: 12 }, (_, i) => slabPiece(LANE.d, [-GROOVE_H, 0], [EDGES[2 * i + 1], EDGES[2 * i]], CONCRETE)), 3)} />
+  <Craft id="slab-d-top" kind="plaster" parts={() => craft(Array.from({ length: 12 }, (_, i) => slabPiece(LANE.d, [-GROOVE_H, 0], [EDGES[2 * i + 1], EDGES[2 * i]], [CONCRETE, "#a39b8a", "#8f897c"][(i * 2) % 3])), 3)} />
   {GROOVE_Z.map((z, i) => { const k = cutTo(i, t), x0 = LANE.d[0] + (LANE.d[1] - LANE.d[0]) * k, w = LANE.d[1] - x0;
     return <group key={z}>
-      {w > 0.01 && <mesh position={[x0 + w / 2, -GROOVE_H / 2 - 0.0015, z]} receiveShadow><boxGeometry args={[w, GROOVE_H, GROOVE_W + 0.004]} /><meshStandardMaterial color="#b0aa9d" roughness={0.9} /></mesh>}
+      {w > 0.01 && <mesh position={[x0 + w / 2, -GROOVE_H / 2 - 0.0015, z]} receiveShadow><boxGeometry args={[w, GROOVE_H, GROOVE_W + 0.004]} /><meshStandardMaterial color="#989182" roughness={0.9} /></mesh>}
       {k > 0.02 && <mesh position={[(LANE.d[0] + x0) / 2, -GROOVE_H + 0.002, z]} rotation={[-UP, 0, 0]}><planeGeometry args={[x0 - LANE.d[0], GROOVE_W]} /><meshStandardMaterial color={torchOn(t) && i === 1 ? "#6a5e4e" : "#2a2521"} roughness={1} /></mesh>}
       {/* the stain on both lips, so a cut reads from afar */}
       {k > 0.02 && [-1, 1].map((s) => <mesh key={s} position={[(LANE.d[0] + x0) / 2, 0.005, z + s * (GROOVE_W / 2 + 0.022)]} rotation={[-UP, 0, 0]}><planeGeometry args={[x0 - LANE.d[0], 0.044]} /><meshStandardMaterial color="#6f685d" roughness={1} transparent opacity={0.75} /></mesh>)}
@@ -41,7 +41,7 @@ const DirgaSlab: React.FC<{ t: number }> = ({ t }) => <>
 const KoharSlab: React.FC<{ t: number }> = ({ t }) => {
   const wet = 1 - sm(span(t, T.mulus - 2.5, T.mulus - 0.6));
   return <>
-    <Craft id="slab-k" kind="plaster" parts={() => craft([slabPiece(LANE.k, [-SLAB_H, 0], LANE.z, "#bdb9b0")], 4)} />
+    <Craft id="slab-k" kind="plaster" parts={() => craft([slabPiece(LANE.k, [-SLAB_H, 0], LANE.z, "#9f9a90")], 4)} />
     {/* the skin: a smooth sheen while it is new, dull after two days */}
     {t < DAY3 && <mesh position={[1.7, 0.003, -5.2]} rotation={[-UP, 0, 0]} receiveShadow><planeGeometry args={[2.66, 17.5]} /><meshStandardMaterial color="#c6c6c2" roughness={0.16} metalness={0.05} transparent opacity={0.55} /></mesh>}
     {wet > 0.02 && t < T.mulus - 0.2 && <group>
@@ -99,7 +99,7 @@ const Saw: React.FC<{ t: number }> = ({ t }) => {
     <Craft id="saw-guard" kind="paint" parts={() => { const s = new THREE.Shape(); s.absarc(0, 0, 0.222, 0.42, Math.PI - 0.1, false); s.absarc(0, 0, 0.12, Math.PI - 0.1, 0.42, true); const g = new THREE.ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.005, bevelSegments: 2, curveSegments: 36 }); g.deleteAttribute("uv"); return craft([{ geo: g, color: "#e8641c", kind: "paint", at: [0, 0.125, bz + 0.02] }], 9); }} />
     <Tube pts={[[-0.36, 0.5, 0.05], [-0.26, 0.6, 0.12], [-0.08, 0.5, 0.19], [0.02, 0.36, bz + 0.05]]} r={0.013} color="#2fae6a" rough={0.4} />
     {/* the cooling water: a fan of drops thrown back from the blade's foot, and a mist */}
-    {cut && <>{Array.from({ length: 90 }, (_, i) => { const u = (t * (2.1 + 0.9 * rnd(i)) + rnd(i + 40)) % 1, v = 0.5 + 0.8 * rnd(i + 80), px = -0.1 - u * v * 0.75, py = 0.02 + u * (0.55 + 0.5 * rnd(i + 3)) - u * u * 0.75, pz = bz + 0.05 + (rnd(i + 120) - 0.3) * 0.34 * u; return py < 0 ? null : <mesh key={i} position={[px, py, pz]} scale={[1.9, 1, 1]} rotation={[0, 0, 0.8 - 2.2 * u]}><sphereGeometry args={[0.004 + 0.005 * rnd(i + 9), 32, 16]} /><meshStandardMaterial color="#dff3ff" roughness={0.08} emissive="#9fd0ea" emissiveIntensity={0.35} /></mesh>; })}
+    {cut && <>{Array.from({ length: 90 }, (_, i) => { const u = (t * (2.1 + 0.9 * rnd(i)) + rnd(i + 40)) % 1, v = 0.5 + 0.8 * rnd(i + 80), px = -0.1 - u * v * 0.75, py = 0.02 + u * (0.55 + 0.5 * rnd(i + 3)) - u * u * 0.75, pz = bz + 0.05 + (rnd(i + 120) - 0.3) * 0.34 * u; return py < 0 ? null : <mesh key={i} userData={{ noLine: true }} position={[px, py, pz]} scale={[1.9, 1, 1]} rotation={[0, 0, 0.8 - 2.2 * u]}><sphereGeometry args={[0.004 + 0.005 * rnd(i + 9), 32, 16]} /><meshStandardMaterial color="#dff3ff" roughness={0.08} emissive="#9fd0ea" emissiveIntensity={0.35} /></mesh>; })}
       <Steam p={[-0.12, 0.02, bz + 0.06]} t={t * 2.2} n={8} h={0.45} w={0.35} color="#f2fafd" /></>}
     {on && <Steam p={[-0.02, 0.5, -0.08]} t={t * 1.4 + 3} n={5} h={0.7} w={0.16} color="#c9cdd2" />}
   </group>;
