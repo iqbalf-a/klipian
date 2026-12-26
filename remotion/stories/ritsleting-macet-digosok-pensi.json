@@ -7,7 +7,7 @@
     "Apa yang Terjadi Saat Ritsleting Digosok Pensil?"
   ],
   "look": "2d",
-  "duration": 48.2,
+  "duration": 45.66,
   "captions": true,
   "thumb": "Digosok pensil, *lancar lagi*?",
   "music": {
@@ -17,7 +17,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.0,
+      "dur": 2.9,
       "narration": "Ritsleting macet, kamu gosok pakai pensil?",
       "text": "Digosok pensil, lancar lagi?",
       "scene": {
@@ -30,12 +30,44 @@
           }
         ]
       },
-      "sfx": "none"
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Ritsleting",
+          "a": 0,
+          "b": 0.48
+        },
+        {
+          "w": "macet,",
+          "a": 0.48,
+          "b": 0.78
+        },
+        {
+          "w": "kamu",
+          "a": 1.1,
+          "b": 1.34
+        },
+        {
+          "w": "gosok",
+          "a": 1.34,
+          "b": 1.62
+        },
+        {
+          "w": "pakai",
+          "a": 1.62,
+          "b": 1.8
+        },
+        {
+          "w": "pensil?",
+          "a": 1.8,
+          "b": 2.26
+        }
+      ]
     },
     {
       "id": "duga",
       "kind": "normal",
-      "dur": 4.0,
+      "dur": 5.18,
       "narration": "Kamu kira giginya rusak. Padahal, masih rapi semua.",
       "text": "Giginya rusak?",
       "scene": {
@@ -44,12 +76,54 @@
       },
       "sfx": "none",
       "kicker": "DUGAAN PERTAMA",
-      "headline": "Giginya rusak?"
+      "headline": "Giginya rusak?",
+      "words": [
+        {
+          "w": "Kamu",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "kira",
+          "a": 0.68,
+          "b": 0.9
+        },
+        {
+          "w": "giginya",
+          "a": 0.9,
+          "b": 1.34
+        },
+        {
+          "w": "rusak.",
+          "a": 1.34,
+          "b": 1.86
+        },
+        {
+          "w": "Padahal,",
+          "a": 2.14,
+          "b": 2.78
+        },
+        {
+          "w": "masih",
+          "a": 3.12,
+          "b": 3.18
+        },
+        {
+          "w": "rapi",
+          "a": 3.18,
+          "b": 3.44
+        },
+        {
+          "w": "semua.",
+          "a": 3.44,
+          "b": 3.74
+        }
+      ]
     },
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 4.5,
+      "dur": 5.4,
       "narration": "Ditarik, masih seret. Giginya digosok pensil, eh, meluncur lagi!",
       "text": "Eh, meluncur lagi",
       "scene": {
@@ -58,12 +132,59 @@
       },
       "sfx": "none",
       "kicker": "DIGOSOK PENSIL",
-      "headline": "Eh, meluncur lagi"
+      "headline": "Eh, meluncur lagi",
+      "words": [
+        {
+          "w": "Ditarik,",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "masih",
+          "a": 0.8,
+          "b": 1.04
+        },
+        {
+          "w": "seret.",
+          "a": 1.04,
+          "b": 1.46
+        },
+        {
+          "w": "Giginya",
+          "a": 1.92,
+          "b": 2.56
+        },
+        {
+          "w": "digosok",
+          "a": 2.56,
+          "b": 2.86
+        },
+        {
+          "w": "pensil,",
+          "a": 2.86,
+          "b": 3.2
+        },
+        {
+          "w": "eh,",
+          "a": 3.46,
+          "b": 3.72
+        },
+        {
+          "w": "meluncur",
+          "a": 4.06,
+          "b": 4.34
+        },
+        {
+          "w": "lagi!",
+          "a": 4.34,
+          "b": 4.7
+        }
+      ]
     },
     {
       "id": "tanya",
       "kind": "normal",
-      "dur": 3.0,
+      "dur": 2.72,
       "narration": "Nggak ada yang diganti. Kok bisa?",
       "text": "Tanpa ganti apa pun",
       "scene": {
@@ -72,12 +193,44 @@
       },
       "sfx": "none",
       "kicker": "RITSLETINGNYA SAMA",
-      "headline": "Tanpa ganti apa pun"
+      "headline": "Tanpa ganti apa pun",
+      "words": [
+        {
+          "w": "Nggak",
+          "a": 0,
+          "b": 0.46
+        },
+        {
+          "w": "ada",
+          "a": 0.46,
+          "b": 0.68
+        },
+        {
+          "w": "yang",
+          "a": 0.68,
+          "b": 0.76
+        },
+        {
+          "w": "diganti.",
+          "a": 0.76,
+          "b": 1.3
+        },
+        {
+          "w": "Kok",
+          "a": 1.8,
+          "b": 2
+        },
+        {
+          "w": "bisa?",
+          "a": 2,
+          "b": 2.28
+        }
+      ]
     },
     {
       "id": "kepala",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 5.2,
       "narration": "Coba lihat kepala ritsletingnya. Di dalamnya ada jalur huruf Y yang merapatkan giginya.",
       "text": "Ada jalur Y",
       "scene": {
@@ -86,12 +239,79 @@
       },
       "sfx": "none",
       "kicker": "ISI KEPALANYA",
-      "headline": "Ada jalur Y"
+      "headline": "Ada jalur Y",
+      "words": [
+        {
+          "w": "Coba",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "lihat",
+          "a": 0.68,
+          "b": 0.84
+        },
+        {
+          "w": "kepala",
+          "a": 0.84,
+          "b": 1.12
+        },
+        {
+          "w": "ritsletingnya.",
+          "a": 1.12,
+          "b": 1.62
+        },
+        {
+          "w": "Di",
+          "a": 1.96,
+          "b": 2.24
+        },
+        {
+          "w": "dalamnya",
+          "a": 2.24,
+          "b": 2.7
+        },
+        {
+          "w": "ada",
+          "a": 2.7,
+          "b": 3.02
+        },
+        {
+          "w": "jalur",
+          "a": 3.02,
+          "b": 3.38
+        },
+        {
+          "w": "huruf",
+          "a": 3.38,
+          "b": 3.7
+        },
+        {
+          "w": "Y",
+          "a": 3.7,
+          "b": 3.86
+        },
+        {
+          "w": "yang",
+          "a": 3.86,
+          "b": 4.28
+        },
+        {
+          "w": "merapatkan",
+          "a": 4.28,
+          "b": 4.78
+        },
+        {
+          "w": "giginya.",
+          "a": 4.78,
+          "b": 5.2
+        }
+      ]
     },
     {
       "id": "seret",
       "kind": "normal",
-      "dur": 6.0,
+      "dur": 6.74,
       "narration": "Tiap ditarik, logam menggesek logam. Kena karat atau kotoran, jalannya makin seret.",
       "text": "Logam gesek logam",
       "scene": {
@@ -100,12 +320,74 @@
       },
       "sfx": "none",
       "kicker": "KENAPA SERET",
-      "headline": "Logam gesek logam"
+      "headline": "Logam gesek logam",
+      "words": [
+        {
+          "w": "Tiap",
+          "a": 0,
+          "b": 0.98
+        },
+        {
+          "w": "ditarik,",
+          "a": 0.98,
+          "b": 1.46
+        },
+        {
+          "w": "logam",
+          "a": 1.74,
+          "b": 2.16
+        },
+        {
+          "w": "menggesek",
+          "a": 2.16,
+          "b": 2.62
+        },
+        {
+          "w": "logam.",
+          "a": 2.62,
+          "b": 2.98
+        },
+        {
+          "w": "Kena",
+          "a": 3.24,
+          "b": 3.68
+        },
+        {
+          "w": "karat",
+          "a": 3.68,
+          "b": 4.04
+        },
+        {
+          "w": "atau",
+          "a": 4.04,
+          "b": 4.22
+        },
+        {
+          "w": "kotoran,",
+          "a": 4.22,
+          "b": 4.76
+        },
+        {
+          "w": "jalannya",
+          "a": 4.92,
+          "b": 5.38
+        },
+        {
+          "w": "makin",
+          "a": 5.38,
+          "b": 5.62
+        },
+        {
+          "w": "seret.",
+          "a": 5.62,
+          "b": 6.04
+        }
+      ]
     },
     {
       "id": "grafit",
       "kind": "result",
-      "dur": 6.5,
+      "dur": 5.62,
       "narration": "Nah, isi pensil itu mengandung grafit. Lapisannya tipis, gampang bergeser satu sama lain.",
       "text": "Lapisannya mudah bergeser",
       "scene": {
@@ -114,12 +396,79 @@
       },
       "sfx": "none",
       "kicker": "ISI PENSIL",
-      "headline": "Lapisannya mudah bergeser"
+      "headline": "Lapisannya mudah bergeser",
+      "words": [
+        {
+          "w": "Nah,",
+          "a": 0,
+          "b": 0.2
+        },
+        {
+          "w": "isi",
+          "a": 0.56,
+          "b": 0.72
+        },
+        {
+          "w": "pensil",
+          "a": 0.72,
+          "b": 1
+        },
+        {
+          "w": "itu",
+          "a": 1,
+          "b": 1.2
+        },
+        {
+          "w": "mengandung",
+          "a": 1.2,
+          "b": 1.84
+        },
+        {
+          "w": "grafit.",
+          "a": 1.84,
+          "b": 2.26
+        },
+        {
+          "w": "Lapisannya",
+          "a": 2.56,
+          "b": 3.1
+        },
+        {
+          "w": "tipis,",
+          "a": 3.1,
+          "b": 3.52
+        },
+        {
+          "w": "gampang",
+          "a": 3.72,
+          "b": 4.08
+        },
+        {
+          "w": "bergeser",
+          "a": 4.08,
+          "b": 4.56
+        },
+        {
+          "w": "satu",
+          "a": 4.56,
+          "b": 4.76
+        },
+        {
+          "w": "sama",
+          "a": 4.76,
+          "b": 4.94
+        },
+        {
+          "w": "lain.",
+          "a": 4.94,
+          "b": 5.2
+        }
+      ]
     },
     {
       "id": "licin",
       "kind": "normal",
-      "dur": 5.0,
+      "dur": 4.02,
       "narration": "Waktu digosok, grafitnya menempel di gigi dan jadi pelumas kering.",
       "text": "Jadi pelumas kering",
       "scene": {
@@ -128,12 +477,64 @@
       },
       "sfx": "none",
       "kicker": "NEMPEL DI GIGI",
-      "headline": "Jadi pelumas kering"
+      "headline": "Jadi pelumas kering",
+      "words": [
+        {
+          "w": "Waktu",
+          "a": 0,
+          "b": 0.64
+        },
+        {
+          "w": "digosok,",
+          "a": 0.64,
+          "b": 1.14
+        },
+        {
+          "w": "grafitnya",
+          "a": 1.38,
+          "b": 1.76
+        },
+        {
+          "w": "menempel",
+          "a": 1.76,
+          "b": 2.14
+        },
+        {
+          "w": "di",
+          "a": 2.14,
+          "b": 2.26
+        },
+        {
+          "w": "gigi",
+          "a": 2.26,
+          "b": 2.6
+        },
+        {
+          "w": "dan",
+          "a": 2.6,
+          "b": 2.86
+        },
+        {
+          "w": "jadi",
+          "a": 2.86,
+          "b": 3.18
+        },
+        {
+          "w": "pelumas",
+          "a": 3.18,
+          "b": 3.46
+        },
+        {
+          "w": "kering.",
+          "a": 3.46,
+          "b": 3.7
+        }
+      ]
     },
     {
       "id": "logam",
       "kind": "tips",
-      "dur": 5.5,
+      "dur": 4.7,
       "narration": "Ini paling cocok buat gigi logam. Awas, kain terang bisa bernoda.",
       "text": "Cocok buat logam",
       "scene": {
@@ -142,12 +543,69 @@
       },
       "sfx": "none",
       "kicker": "SEBELUM DICOBA",
-      "headline": "Cocok buat logam"
+      "headline": "Cocok buat logam",
+      "words": [
+        {
+          "w": "Ini",
+          "a": 0,
+          "b": 0.62
+        },
+        {
+          "w": "paling",
+          "a": 0.62,
+          "b": 0.84
+        },
+        {
+          "w": "cocok",
+          "a": 0.84,
+          "b": 1.22
+        },
+        {
+          "w": "buat",
+          "a": 1.22,
+          "b": 1.4
+        },
+        {
+          "w": "gigi",
+          "a": 1.4,
+          "b": 1.68
+        },
+        {
+          "w": "logam.",
+          "a": 1.68,
+          "b": 2.06
+        },
+        {
+          "w": "Awas,",
+          "a": 2.26,
+          "b": 2.9
+        },
+        {
+          "w": "kain",
+          "a": 3.08,
+          "b": 3.22
+        },
+        {
+          "w": "terang",
+          "a": 3.22,
+          "b": 3.52
+        },
+        {
+          "w": "bisa",
+          "a": 3.52,
+          "b": 3.82
+        },
+        {
+          "w": "bernoda.",
+          "a": 3.82,
+          "b": 4.22
+        }
+      ]
     },
     {
       "id": "jepit",
       "kind": "tips",
-      "dur": 3.5,
+      "dur": 2.48,
       "narration": "Kalau ada kain terjepit, lepaskan dulu kainnya.",
       "text": "Lepas kainnya dulu",
       "scene": {
@@ -156,7 +614,44 @@
       },
       "sfx": "none",
       "kicker": "CEK KAINNYA",
-      "headline": "Lepas kainnya dulu"
+      "headline": "Lepas kainnya dulu",
+      "words": [
+        {
+          "w": "Kalau",
+          "a": 0,
+          "b": 0.5
+        },
+        {
+          "w": "ada",
+          "a": 0.5,
+          "b": 0.64
+        },
+        {
+          "w": "kain",
+          "a": 0.64,
+          "b": 0.84
+        },
+        {
+          "w": "terjepit,",
+          "a": 0.84,
+          "b": 1.28
+        },
+        {
+          "w": "lepaskan",
+          "a": 1.56,
+          "b": 1.9
+        },
+        {
+          "w": "dulu",
+          "a": 1.9,
+          "b": 2.06
+        },
+        {
+          "w": "kainnya.",
+          "a": 2.06,
+          "b": 2.48
+        }
+      ]
     },
     {
       "id": "outro",

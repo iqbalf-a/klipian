@@ -1,0 +1,756 @@
+{
+  "bible": 1,
+  "question": "Ritsleting Macet Digosok Pensil Kok Bisa Lancar Lagi?",
+  "titles": [
+    "Ritsleting Macet Digosok Pensil Kok Bisa Lancar Lagi?",
+    "Ritsleting Seret Padahal Giginya Masih Rapi, Kok Bisa?",
+    "Apa yang Terjadi Saat Ritsleting Digosok Pensil?"
+  ],
+  "look": "2d",
+  "duration": 45.66,
+  "captions": true,
+  "thumb": "Digosok pensil, *lancar lagi*?",
+  "music": {
+    "track": "bed-groove"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 2.9,
+      "narration": "Ritsleting macet, kamu gosok pakai pensil?",
+      "text": "Digosok pensil, lancar lagi?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Digosok pensil, lancar lagi?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Ritsleting",
+          "a": 0,
+          "b": 0.48
+        },
+        {
+          "w": "macet,",
+          "a": 0.48,
+          "b": 0.78
+        },
+        {
+          "w": "kamu",
+          "a": 1.1,
+          "b": 1.34
+        },
+        {
+          "w": "gosok",
+          "a": 1.34,
+          "b": 1.62
+        },
+        {
+          "w": "pakai",
+          "a": 1.62,
+          "b": 1.8
+        },
+        {
+          "w": "pensil?",
+          "a": 1.8,
+          "b": 2.26
+        }
+      ]
+    },
+    {
+      "id": "duga",
+      "kind": "normal",
+      "dur": 5.18,
+      "narration": "Kamu kira giginya rusak. Padahal, masih rapi semua.",
+      "text": "Giginya rusak?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DUGAAN PERTAMA",
+      "headline": "Giginya rusak?",
+      "words": [
+        {
+          "w": "Kamu",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "kira",
+          "a": 0.68,
+          "b": 0.9
+        },
+        {
+          "w": "giginya",
+          "a": 0.9,
+          "b": 1.34
+        },
+        {
+          "w": "rusak.",
+          "a": 1.34,
+          "b": 1.86
+        },
+        {
+          "w": "Padahal,",
+          "a": 2.14,
+          "b": 2.78
+        },
+        {
+          "w": "masih",
+          "a": 3.12,
+          "b": 3.18
+        },
+        {
+          "w": "rapi",
+          "a": 3.18,
+          "b": 3.44
+        },
+        {
+          "w": "semua.",
+          "a": 3.44,
+          "b": 3.74
+        }
+      ]
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 5.4,
+      "narration": "Ditarik, masih seret. Giginya digosok pensil, eh, meluncur lagi!",
+      "text": "Eh, meluncur lagi",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DIGOSOK PENSIL",
+      "headline": "Eh, meluncur lagi",
+      "words": [
+        {
+          "w": "Ditarik,",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "masih",
+          "a": 0.8,
+          "b": 1.04
+        },
+        {
+          "w": "seret.",
+          "a": 1.04,
+          "b": 1.46
+        },
+        {
+          "w": "Giginya",
+          "a": 1.92,
+          "b": 2.56
+        },
+        {
+          "w": "digosok",
+          "a": 2.56,
+          "b": 2.86
+        },
+        {
+          "w": "pensil,",
+          "a": 2.86,
+          "b": 3.2
+        },
+        {
+          "w": "eh,",
+          "a": 3.46,
+          "b": 3.72
+        },
+        {
+          "w": "meluncur",
+          "a": 4.06,
+          "b": 4.34
+        },
+        {
+          "w": "lagi!",
+          "a": 4.34,
+          "b": 4.7
+        }
+      ]
+    },
+    {
+      "id": "tanya",
+      "kind": "normal",
+      "dur": 2.72,
+      "narration": "Nggak ada yang diganti. Kok bisa?",
+      "text": "Tanpa ganti apa pun",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "RITSLETINGNYA SAMA",
+      "headline": "Tanpa ganti apa pun",
+      "words": [
+        {
+          "w": "Nggak",
+          "a": 0,
+          "b": 0.46
+        },
+        {
+          "w": "ada",
+          "a": 0.46,
+          "b": 0.68
+        },
+        {
+          "w": "yang",
+          "a": 0.68,
+          "b": 0.76
+        },
+        {
+          "w": "diganti.",
+          "a": 0.76,
+          "b": 1.3
+        },
+        {
+          "w": "Kok",
+          "a": 1.8,
+          "b": 2
+        },
+        {
+          "w": "bisa?",
+          "a": 2,
+          "b": 2.28
+        }
+      ]
+    },
+    {
+      "id": "kepala",
+      "kind": "normal",
+      "dur": 5.2,
+      "narration": "Coba lihat kepala ritsletingnya. Di dalamnya ada jalur huruf Y yang merapatkan giginya.",
+      "text": "Ada jalur Y",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "ISI KEPALANYA",
+      "headline": "Ada jalur Y",
+      "words": [
+        {
+          "w": "Coba",
+          "a": 0,
+          "b": 0.68
+        },
+        {
+          "w": "lihat",
+          "a": 0.68,
+          "b": 0.84
+        },
+        {
+          "w": "kepala",
+          "a": 0.84,
+          "b": 1.12
+        },
+        {
+          "w": "ritsletingnya.",
+          "a": 1.12,
+          "b": 1.62
+        },
+        {
+          "w": "Di",
+          "a": 1.96,
+          "b": 2.24
+        },
+        {
+          "w": "dalamnya",
+          "a": 2.24,
+          "b": 2.7
+        },
+        {
+          "w": "ada",
+          "a": 2.7,
+          "b": 3.02
+        },
+        {
+          "w": "jalur",
+          "a": 3.02,
+          "b": 3.38
+        },
+        {
+          "w": "huruf",
+          "a": 3.38,
+          "b": 3.7
+        },
+        {
+          "w": "Y",
+          "a": 3.7,
+          "b": 3.86
+        },
+        {
+          "w": "yang",
+          "a": 3.86,
+          "b": 4.28
+        },
+        {
+          "w": "merapatkan",
+          "a": 4.28,
+          "b": 4.78
+        },
+        {
+          "w": "giginya.",
+          "a": 4.78,
+          "b": 5.2
+        }
+      ]
+    },
+    {
+      "id": "seret",
+      "kind": "normal",
+      "dur": 6.74,
+      "narration": "Tiap ditarik, logam menggesek logam. Kena karat atau kotoran, jalannya makin seret.",
+      "text": "Logam gesek logam",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "KENAPA SERET",
+      "headline": "Logam gesek logam",
+      "words": [
+        {
+          "w": "Tiap",
+          "a": 0,
+          "b": 0.98
+        },
+        {
+          "w": "ditarik,",
+          "a": 0.98,
+          "b": 1.46
+        },
+        {
+          "w": "logam",
+          "a": 1.74,
+          "b": 2.16
+        },
+        {
+          "w": "menggesek",
+          "a": 2.16,
+          "b": 2.62
+        },
+        {
+          "w": "logam.",
+          "a": 2.62,
+          "b": 2.98
+        },
+        {
+          "w": "Kena",
+          "a": 3.24,
+          "b": 3.68
+        },
+        {
+          "w": "karat",
+          "a": 3.68,
+          "b": 4.04
+        },
+        {
+          "w": "atau",
+          "a": 4.04,
+          "b": 4.22
+        },
+        {
+          "w": "kotoran,",
+          "a": 4.22,
+          "b": 4.76
+        },
+        {
+          "w": "jalannya",
+          "a": 4.92,
+          "b": 5.38
+        },
+        {
+          "w": "makin",
+          "a": 5.38,
+          "b": 5.62
+        },
+        {
+          "w": "seret.",
+          "a": 5.62,
+          "b": 6.04
+        }
+      ]
+    },
+    {
+      "id": "grafit",
+      "kind": "result",
+      "dur": 5.62,
+      "narration": "Nah, isi pensil itu mengandung grafit. Lapisannya tipis, gampang bergeser satu sama lain.",
+      "text": "Lapisannya mudah bergeser",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "ISI PENSIL",
+      "headline": "Lapisannya mudah bergeser",
+      "words": [
+        {
+          "w": "Nah,",
+          "a": 0,
+          "b": 0.2
+        },
+        {
+          "w": "isi",
+          "a": 0.56,
+          "b": 0.72
+        },
+        {
+          "w": "pensil",
+          "a": 0.72,
+          "b": 1
+        },
+        {
+          "w": "itu",
+          "a": 1,
+          "b": 1.2
+        },
+        {
+          "w": "mengandung",
+          "a": 1.2,
+          "b": 1.84
+        },
+        {
+          "w": "grafit.",
+          "a": 1.84,
+          "b": 2.26
+        },
+        {
+          "w": "Lapisannya",
+          "a": 2.56,
+          "b": 3.1
+        },
+        {
+          "w": "tipis,",
+          "a": 3.1,
+          "b": 3.52
+        },
+        {
+          "w": "gampang",
+          "a": 3.72,
+          "b": 4.08
+        },
+        {
+          "w": "bergeser",
+          "a": 4.08,
+          "b": 4.56
+        },
+        {
+          "w": "satu",
+          "a": 4.56,
+          "b": 4.76
+        },
+        {
+          "w": "sama",
+          "a": 4.76,
+          "b": 4.94
+        },
+        {
+          "w": "lain.",
+          "a": 4.94,
+          "b": 5.2
+        }
+      ]
+    },
+    {
+      "id": "licin",
+      "kind": "normal",
+      "dur": 4.02,
+      "narration": "Waktu digosok, grafitnya menempel di gigi dan jadi pelumas kering.",
+      "text": "Jadi pelumas kering",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "NEMPEL DI GIGI",
+      "headline": "Jadi pelumas kering",
+      "words": [
+        {
+          "w": "Waktu",
+          "a": 0,
+          "b": 0.64
+        },
+        {
+          "w": "digosok,",
+          "a": 0.64,
+          "b": 1.14
+        },
+        {
+          "w": "grafitnya",
+          "a": 1.38,
+          "b": 1.76
+        },
+        {
+          "w": "menempel",
+          "a": 1.76,
+          "b": 2.14
+        },
+        {
+          "w": "di",
+          "a": 2.14,
+          "b": 2.26
+        },
+        {
+          "w": "gigi",
+          "a": 2.26,
+          "b": 2.6
+        },
+        {
+          "w": "dan",
+          "a": 2.6,
+          "b": 2.86
+        },
+        {
+          "w": "jadi",
+          "a": 2.86,
+          "b": 3.18
+        },
+        {
+          "w": "pelumas",
+          "a": 3.18,
+          "b": 3.46
+        },
+        {
+          "w": "kering.",
+          "a": 3.46,
+          "b": 3.7
+        }
+      ]
+    },
+    {
+      "id": "logam",
+      "kind": "tips",
+      "dur": 4.7,
+      "narration": "Ini paling cocok buat gigi logam. Awas, kain terang bisa bernoda.",
+      "text": "Cocok buat logam",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SEBELUM DICOBA",
+      "headline": "Cocok buat logam",
+      "words": [
+        {
+          "w": "Ini",
+          "a": 0,
+          "b": 0.62
+        },
+        {
+          "w": "paling",
+          "a": 0.62,
+          "b": 0.84
+        },
+        {
+          "w": "cocok",
+          "a": 0.84,
+          "b": 1.22
+        },
+        {
+          "w": "buat",
+          "a": 1.22,
+          "b": 1.4
+        },
+        {
+          "w": "gigi",
+          "a": 1.4,
+          "b": 1.68
+        },
+        {
+          "w": "logam.",
+          "a": 1.68,
+          "b": 2.06
+        },
+        {
+          "w": "Awas,",
+          "a": 2.26,
+          "b": 2.9
+        },
+        {
+          "w": "kain",
+          "a": 3.08,
+          "b": 3.22
+        },
+        {
+          "w": "terang",
+          "a": 3.22,
+          "b": 3.52
+        },
+        {
+          "w": "bisa",
+          "a": 3.52,
+          "b": 3.82
+        },
+        {
+          "w": "bernoda.",
+          "a": 3.82,
+          "b": 4.22
+        }
+      ]
+    },
+    {
+      "id": "jepit",
+      "kind": "tips",
+      "dur": 2.48,
+      "narration": "Kalau ada kain terjepit, lepaskan dulu kainnya.",
+      "text": "Lepas kainnya dulu",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "CEK KAINNYA",
+      "headline": "Lepas kainnya dulu",
+      "words": [
+        {
+          "w": "Kalau",
+          "a": 0,
+          "b": 0.5
+        },
+        {
+          "w": "ada",
+          "a": 0.5,
+          "b": 0.64
+        },
+        {
+          "w": "kain",
+          "a": 0.64,
+          "b": 0.84
+        },
+        {
+          "w": "terjepit,",
+          "a": 0.84,
+          "b": 1.28
+        },
+        {
+          "w": "lepaskan",
+          "a": 1.56,
+          "b": 1.9
+        },
+        {
+          "w": "dulu",
+          "a": 1.9,
+          "b": 2.06
+        },
+        {
+          "w": "kainnya.",
+          "a": 2.06,
+          "b": 2.48
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Di dalam kepala ritsleting ada jalur berbentuk Y yang merapatkan atau memisahkan dua baris gigi saat kepalanya digeser.",
+      "beats": [
+        "kepala"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Zipper"
+      ]
+    },
+    {
+      "text": "Ritsleting bisa seret atau macet karena karat, sisa kotoran, atau kotoran yang tersangkut di kepalanya, bukan hanya karena giginya rusak.",
+      "beats": [
+        "duga",
+        "seret"
+      ],
+      "sources": [
+        "https://www.bobvila.com/articles/how-to-fix-a-stuck-zipper",
+        "https://www.ifixit.com/Guide/Zipper+Maintenance%3A+Lubrication/19450"
+      ]
+    },
+    {
+      "text": "Menggosokkan pensil ke gigi ritsleting mengurangi gesekan, sehingga kepalanya bisa bergerak lebih lancar.",
+      "beats": [
+        "uji",
+        "tanya",
+        "licin"
+      ],
+      "sources": [
+        "https://www.bobvila.com/articles/how-to-fix-a-stuck-zipper",
+        "https://cleaning.tips.net/T004097_Unstick_Metal_Zippers_with_a_Pencil.html"
+      ]
+    },
+    {
+      "text": "Grafit di dalam pensil tersusun dari lapisan-lapisan karbon dengan ikatan lemah antarlapisan, sehingga mudah bergeser dan dipakai sebagai pelumas kering.",
+      "beats": [
+        "grafit",
+        "licin"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Graphite",
+        "https://en.wikipedia.org/wiki/Dry_lubricant"
+      ]
+    },
+    {
+      "text": "Grafit yang digesekkan dapat berpindah dan membentuk lapisan di permukaan lawannya.",
+      "beats": [
+        "licin"
+      ],
+      "sources": [
+        "https://publikationen.bibliothek.kit.edu/1000151774/149515567"
+      ]
+    },
+    {
+      "text": "Cara pensil lebih cocok untuk ritsleting logam daripada plastik, dan grafitnya yang gelap bisa menodai ritsleting berwarna terang.",
+      "beats": [
+        "logam"
+      ],
+      "sources": [
+        "https://cleaning.tips.net/T004097_Unstick_Metal_Zippers_with_a_Pencil.html"
+      ]
+    },
+    {
+      "text": "Kalau penyebabnya kain yang terjepit, kainnya perlu dilepas dulu dengan hati-hati.",
+      "beats": [
+        "jepit"
+      ],
+      "sources": [
+        "https://www.bobvila.com/articles/how-to-fix-a-stuck-zipper"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Ritsleting seret belum tentu rusak. Karat atau kotoran bisa membuat kepalanya susah bergeser di atas gigi logam. Isi pensil mengandung grafit, pelumas kering yang lapisannya mudah bergeser. Gosok tipis di kedua sisi gigi, lalu gerakkan kepalanya pelan-pelan. Kurang cocok untuk gigi plastik, dan bisa menodai kain berwarna terang.\n\nRitsleting apa di rumahmu yang paling sering macet?",
+    "hashtags": [
+      "#Ritsleting",
+      "#Sains",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Formula Sains di Balik Kebiasaan Kita: tanpa tokoh dan tanpa dialog. Hanya benda yang tampil, seperti episode baterai remote dan pulpen.",
+    "Objek 2D sedetail mungkin (B203). Ritsleting logam: pita kain dan jahitan, dua baris gigi dengan tonjolan dan lekukan, kepala, jembatan, gagang tarik, jalur Y, penahan atas dan bawah, serat kain. Pensil: kayu, cat bersegi, cincin logam, penghapus, ujung serutan, isi grafit.",
+    "Bentuk gigi dan jalur Y dicek ke foto atau gambar teknis sebelum digambar. Ritsleting yang sama, warna dan jumlah giginya, dipakai di semua tampilan.",
+    "Beat uji: kepala terlihat berhenti, pensil menggosok gigi di kedua sisi, lalu kepala meluncur. Perubahannya harus terlihat jelas."
+  ]
+}
