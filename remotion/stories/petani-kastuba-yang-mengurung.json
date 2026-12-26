@@ -7,12 +7,12 @@
     "Bunga Natal Dikurung Gelap, Kok Malah Merah?",
     "Kenapa Kastuba Galih Merah, Punya Tigor Hijau?"
   ],
-  "duration": 65.58,
+  "duration": 71.46,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.11,
+      "dur": 2.56,
       "narration": "Mas Galih mengurung bunga Natalnya dalam gelap.",
       "text": "Bunga Natal dikurung!",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "saingan",
       "kind": "normal",
-      "dur": 6.22,
+      "dur": 6.8,
       "narration": "Bang Tigor juga menanam kastuba. Yang paling merah dapat pesanan hotel, tiga ratus pot.",
       "text": "Rebutan pesanan 300 pot",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 3.56,
+      "dur": 5.38,
       "narration": "Tigor ngakak. \"Bunga kok dihukum, Mas? Salah apa?\"",
       "text": "Ejekan Tigor",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "kain",
       "kind": "normal",
-      "dur": 7.11,
+      "dur": 6.88,
       "narration": "Galih diam saja. Tiap sore, kain hitam ia tarik rapat. Empat belas jam, baru dibuka pagi.",
       "text": "Gelap 14 jam",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "lampu",
       "kind": "normal",
-      "dur": 4.44,
+      "dur": 4.4,
       "narration": "Kebun Tigor malah terang. Lampunya menyala semalaman, biar cepat besar.",
       "text": "Lampu menyala semalaman",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "beda",
       "kind": "normal",
-      "dur": 6.22,
+      "dur": 7.9,
       "narration": "Sebulan kemudian, pucuk kastuba Galih mulai merah. Punya Tigor subur, tinggi, tapi hijau semua.",
       "text": "Merah lawan hijau",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "tambah",
       "kind": "normal",
-      "dur": 4.0,
+      "dur": 4.34,
       "narration": "Tigor panik. Lampunya malah ia tambah. \"Kurang terang, nih!\"",
       "text": "Lampunya ditambah",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "senter",
       "kind": "normal",
-      "dur": 7.11,
+      "dur": 7.14,
       "narration": "Suatu malam, ia mengintip ke balik kain Galih sambil menyalakan senter. \"Matikan, Bang!\" Galih sampai melompat.",
       "text": "Senter di kebun gelap",
       "scene": {
@@ -156,7 +156,7 @@
     {
       "id": "rahasia",
       "kind": "normal",
-      "dur": 8.89,
+      "dur": 10.74,
       "narration": "Rahasianya, kastuba mengukur panjang malam. Kalau gelapnya panjang tanpa terputus, daun atasnya berubah merah. Cahaya sedikit saja bisa menundanya berminggu-minggu.",
       "text": "Kastuba mengukur malam",
       "scene": {
@@ -174,7 +174,7 @@
     {
       "id": "hotel",
       "kind": "normal",
-      "dur": 7.11,
+      "dur": 8.3,
       "narration": "Hari pengiriman tiba. Orang hotel melirik pot Tigor. \"Ini kastuba atau bayam?\" Pesanannya jatuh ke Galih.",
       "text": "Kastuba atau bayam?",
       "scene": {
@@ -192,7 +192,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 7.11,
+      "dur": 6.32,
       "narration": "Sorenya, Tigor datang membawa sarung. \"Cukup buat satu kebun, Mas?\" Galih cuma menarik kain hitamnya lagi.",
       "text": "Tigor membawa sarung",
       "scene": {
