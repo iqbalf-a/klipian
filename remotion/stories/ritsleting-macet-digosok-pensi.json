@@ -1,0 +1,261 @@
+{
+  "bible": 1,
+  "question": "Ritsleting Macet Digosok Pensil Kok Bisa Lancar Lagi?",
+  "titles": [
+    "Ritsleting Macet Digosok Pensil Kok Bisa Lancar Lagi?",
+    "Ritsleting Seret Padahal Giginya Masih Rapi, Kok Bisa?",
+    "Apa yang Terjadi Saat Ritsleting Digosok Pensil?"
+  ],
+  "look": "2d",
+  "duration": 48.2,
+  "captions": true,
+  "thumb": "Digosok pensil, *lancar lagi*?",
+  "music": {
+    "track": "bed-groove"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.0,
+      "narration": "Ritsleting macet, kamu gosok pakai pensil?",
+      "text": "Digosok pensil, lancar lagi?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Digosok pensil, lancar lagi?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "duga",
+      "kind": "normal",
+      "dur": 4.0,
+      "narration": "Kamu kira giginya rusak. Padahal, masih rapi semua.",
+      "text": "Giginya rusak?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DUGAAN PERTAMA",
+      "headline": "Giginya rusak?"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 4.5,
+      "narration": "Ditarik, masih seret. Giginya digosok pensil, eh, meluncur lagi!",
+      "text": "Eh, meluncur lagi",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "DIGOSOK PENSIL",
+      "headline": "Eh, meluncur lagi"
+    },
+    {
+      "id": "tanya",
+      "kind": "normal",
+      "dur": 3.0,
+      "narration": "Nggak ada yang diganti. Kok bisa?",
+      "text": "Tanpa ganti apa pun",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "RITSLETINGNYA SAMA",
+      "headline": "Tanpa ganti apa pun"
+    },
+    {
+      "id": "kepala",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Coba lihat kepala ritsletingnya. Di dalamnya ada jalur huruf Y yang merapatkan giginya.",
+      "text": "Ada jalur Y",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "ISI KEPALANYA",
+      "headline": "Ada jalur Y"
+    },
+    {
+      "id": "seret",
+      "kind": "normal",
+      "dur": 6.0,
+      "narration": "Tiap ditarik, logam menggesek logam. Kena karat atau kotoran, jalannya makin seret.",
+      "text": "Logam gesek logam",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "KENAPA SERET",
+      "headline": "Logam gesek logam"
+    },
+    {
+      "id": "grafit",
+      "kind": "result",
+      "dur": 6.5,
+      "narration": "Nah, isi pensil itu mengandung grafit. Lapisannya tipis, gampang bergeser satu sama lain.",
+      "text": "Lapisannya mudah bergeser",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "ISI PENSIL",
+      "headline": "Lapisannya mudah bergeser"
+    },
+    {
+      "id": "licin",
+      "kind": "normal",
+      "dur": 5.0,
+      "narration": "Waktu digosok, grafitnya menempel di gigi dan jadi pelumas kering.",
+      "text": "Jadi pelumas kering",
+      "scene": {
+        "bg": "lab",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "NEMPEL DI GIGI",
+      "headline": "Jadi pelumas kering"
+    },
+    {
+      "id": "logam",
+      "kind": "tips",
+      "dur": 5.5,
+      "narration": "Ini paling cocok buat gigi logam. Awas, kain terang bisa bernoda.",
+      "text": "Cocok buat logam",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "SEBELUM DICOBA",
+      "headline": "Cocok buat logam"
+    },
+    {
+      "id": "jepit",
+      "kind": "tips",
+      "dur": 3.5,
+      "narration": "Kalau ada kain terjepit, lepaskan dulu kainnya.",
+      "text": "Lepas kainnya dulu",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "kicker": "CEK KAINNYA",
+      "headline": "Lepas kainnya dulu"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Di dalam kepala ritsleting ada jalur berbentuk Y yang merapatkan atau memisahkan dua baris gigi saat kepalanya digeser.",
+      "beats": [
+        "kepala"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Zipper"
+      ]
+    },
+    {
+      "text": "Ritsleting bisa seret atau macet karena karat, sisa kotoran, atau kotoran yang tersangkut di kepalanya, bukan hanya karena giginya rusak.",
+      "beats": [
+        "duga",
+        "seret"
+      ],
+      "sources": [
+        "https://www.bobvila.com/articles/how-to-fix-a-stuck-zipper",
+        "https://www.ifixit.com/Guide/Zipper+Maintenance%3A+Lubrication/19450"
+      ]
+    },
+    {
+      "text": "Menggosokkan pensil ke gigi ritsleting mengurangi gesekan, sehingga kepalanya bisa bergerak lebih lancar.",
+      "beats": [
+        "uji",
+        "tanya",
+        "licin"
+      ],
+      "sources": [
+        "https://www.bobvila.com/articles/how-to-fix-a-stuck-zipper",
+        "https://cleaning.tips.net/T004097_Unstick_Metal_Zippers_with_a_Pencil.html"
+      ]
+    },
+    {
+      "text": "Grafit di dalam pensil tersusun dari lapisan-lapisan karbon dengan ikatan lemah antarlapisan, sehingga mudah bergeser dan dipakai sebagai pelumas kering.",
+      "beats": [
+        "grafit",
+        "licin"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Graphite",
+        "https://en.wikipedia.org/wiki/Dry_lubricant"
+      ]
+    },
+    {
+      "text": "Grafit yang digesekkan dapat berpindah dan membentuk lapisan di permukaan lawannya.",
+      "beats": [
+        "licin"
+      ],
+      "sources": [
+        "https://publikationen.bibliothek.kit.edu/1000151774/149515567"
+      ]
+    },
+    {
+      "text": "Cara pensil lebih cocok untuk ritsleting logam daripada plastik, dan grafitnya yang gelap bisa menodai ritsleting berwarna terang.",
+      "beats": [
+        "logam"
+      ],
+      "sources": [
+        "https://cleaning.tips.net/T004097_Unstick_Metal_Zippers_with_a_Pencil.html"
+      ]
+    },
+    {
+      "text": "Kalau penyebabnya kain yang terjepit, kainnya perlu dilepas dulu dengan hati-hati.",
+      "beats": [
+        "jepit"
+      ],
+      "sources": [
+        "https://www.bobvila.com/articles/how-to-fix-a-stuck-zipper"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Ritsleting seret belum tentu rusak. Karat atau kotoran bisa membuat kepalanya susah bergeser di atas gigi logam. Isi pensil mengandung grafit, pelumas kering yang lapisannya mudah bergeser. Gosok tipis di kedua sisi gigi, lalu gerakkan kepalanya pelan-pelan. Kurang cocok untuk gigi plastik, dan bisa menodai kain berwarna terang.\n\nRitsleting apa di rumahmu yang paling sering macet?",
+    "hashtags": [
+      "#Ritsleting",
+      "#Sains",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Formula Sains di Balik Kebiasaan Kita: tanpa tokoh dan tanpa dialog. Hanya benda yang tampil, seperti episode baterai remote dan pulpen.",
+    "Objek 2D sedetail mungkin (B203). Ritsleting logam: pita kain dan jahitan, dua baris gigi dengan tonjolan dan lekukan, kepala, jembatan, gagang tarik, jalur Y, penahan atas dan bawah, serat kain. Pensil: kayu, cat bersegi, cincin logam, penghapus, ujung serutan, isi grafit.",
+    "Bentuk gigi dan jalur Y dicek ke foto atau gambar teknis sebelum digambar. Ritsleting yang sama, warna dan jumlah giginya, dipakai di semua tampilan.",
+    "Beat uji: kepala terlihat berhenti, pensil menggosok gigi di kedua sisi, lalu kepala meluncur. Perubahannya harus terlihat jelas."
+  ]
+}
