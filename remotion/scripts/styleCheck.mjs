@@ -341,6 +341,7 @@ if (look === "iso" && !/^selftest/.test(slug)) add(/isoOrder\(/.test(sources) ? 
 if (look === "text") add("INFO", "B27.15: look text has no set, so no set.json is needed");
 else if (look === "blocky") add("INFO", "B27.15: look blocky builds its set in three.js in the video's own files (no iso set kind, no set.json); B42 still applies");
 else if (look === "horor") add("INFO", "B27.15: look horor builds its place in three.js in the video's own files (no iso set kind, no set.json); B42 still applies");
+else if (look === "mini") add("INFO", "B27.15: look mini builds its place in three.js in the video's own files (no iso set kind, no set.json); B42 still applies");
 else if (look === "ricks") add("INFO", "B27.15: look ricks builds its set in three.js in the video's own files (no iso set kind, no set.json); B42 still applies");
 else if (!/^selftest/.test(slug)) {
   const mine = declaredKind(slug, SO.owners);
@@ -372,7 +373,7 @@ for (const { f, src } of sourceFiles) {
   const hits = [...new Set(rest.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|\brgba?\(|\bhsla?\(|linearGradient|radialGradient/g) ?? [])];
   if (hits.length) literals.push(`${f} (${hits.join(", ")})`);
 }
-add(literals.length === 0 || ["ricks", "blocky", "horor"].includes(story.look) ? "PASS" : "FAIL", `${story.look === "ricks" ? "[look ricks: the diorama has its own colours, B46] " : story.look === "blocky" ? "[look blocky: the 3D world has its own colours, B146] " : story.look === "horor" ? "[look horor: the 3D world has its own colours, B201] " : ""}must 3 (a): every colour comes from the tokens (${literals.length ? `literal colours: ${literals.join("; ")}` : `none${exceptions.length ? `, except ${exceptions.length} registered exception(s)` : ""}`})`);
+add(literals.length === 0 || ["ricks", "blocky", "horor", "mini"].includes(story.look) ? "PASS" : "FAIL", `${story.look === "ricks" ? "[look ricks: the diorama has its own colours, B46] " : story.look === "blocky" ? "[look blocky: the 3D world has its own colours, B146] " : story.look === "horor" ? "[look horor: the 3D world has its own colours, B201] " : story.look === "mini" ? "[look mini: the 3D world has its own colours, B207] " : ""}must 3 (a): every colour comes from the tokens (${literals.length ? `literal colours: ${literals.join("; ")}` : `none${exceptions.length ? `, except ${exceptions.length} registered exception(s)` : ""}`})`);
 if (exceptions.length) add("INFO", `registered colour exceptions: ${exceptions.map((e) => `${e.match}: ${e.reason}`).join(" | ")}`);
 
 // B17 (the text style is locked, DESIGN.md section 0b): the fonts are the tokens' (Outfit bold for the text, DM Mono for the labels); a literal font
@@ -393,6 +394,7 @@ if (look === "2d") add(isoKit.length === 0 && !isoCalls ? "PASS" : "FAIL", `must
 else if (look === "text") add("INFO", 'must 3 (e): look "text": kinetic numbers and words in boxes, no iso geometry needed');
 else if (look === "blocky") add(/from\s+"[^"]*src\/blocky\//.test(sources) && /\bThreeCanvas\b/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "blocky" builds its people and set on the blocky kit (src/blocky/, in a ThreeCanvas, B146)');
 else if (look === "horor") add(/from\s+"[^"]*src\/horor\//.test(sources) && /<Rekam\b/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "horor" is filmed with the body and lens of its kit (src/horor/, <Rekam>, B201)');
+else if (look === "mini") add(/from\s+"[^"]*src\/mini\//.test(sources) && /<Mini\b/.test(sources) && /\bbuilder\(/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "mini" is drawn with its kit (src/mini/: <Mini> for the lens, the tag and the caption, builder() for the men, B207)');
 else if (look === "ricks" && isRicks3) add(/ricks3\/Scene/.test(sources) && /\bRicksScene\b/.test(sources) && /\bmakeCast\b/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "ricks" (ricks3) uses the ricks3 kit (RicksScene for the set, the camera and the post pass; makeCast for the cast, B46)');
 else if (look === "ricks") add(/ricks\/kit/.test(sources) && /\bRicksPost\b/.test(sources) && /\bStickHero\b/.test(sources) ? "PASS" : "FAIL", 'must 3 (e): look "ricks" uses the ricks kit (RicksPost for DOF + bloom + the sharp cast, StickHero for the cast, B46)');
 else add(isoOk ? "PASS" : "FAIL", `must 3 (e): the set and the hero are drawn in the iso kit (${isoOk ? `${isoKit.length} Iso* component(s)${isoCalls ? ", iso.ts geometry" : ""}` : `${isoKit.length} Iso* component(s) and no iso.ts geometry: a flat side view is not the kit; build the asset from src/iso.ts block/extrude/cylinder and reuse src/design components`})`);
@@ -406,6 +408,9 @@ const textMiss = look === "blocky"      // B147: blocky has its own text (bricks
   ? [/\b(TopText|CaptionLayer|BlockCaptions)\b|<Banner\b/.test(allSrc) && "another look's text (horor shows only the subtitle of <Rekam>, DESIGN-horor.md 15 i)",
      !/export (function|const) own\b/.test(allSrc) && "its own sound: sfx.ts exports own() made with src/horor/suara.ts (B201)",
      ...[...new Set(beats.flatMap((b) => [...(b.narration ?? "").matchAll(/^(\p{L}+): /gmu)].map((m) => m[1].toLowerCase())))].filter((w) => !existsSync(path.join(dir, `${w}.wav`))).map((w) => `the voice ${w}.wav in the folder`)].filter(Boolean)
+  : look === "mini"      // B207: the tag and the caption are drawn by <Mini>
+  ? [/\bTopText\b|<Banner\b/.test(allSrc) && "another look's top text (mini has only the small tag, DESIGN-mini.md 16 h)",
+     !/export (function|const) own\b/.test(allSrc) && "its own sound: sfx.ts exports own() made with src/mini/suara.ts (B207)"].filter(Boolean)
   : (look === "ricks" && isRicks3)
   ? [!/\bCaptions\b/.test(allSrc) && "Captions (ricks: 1 word at a time, B46)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean)
   : look === "ricks"      // B46: the ricks look has its own text: one word at a time (WordCaption) and number pills, no TopText
@@ -413,7 +418,7 @@ const textMiss = look === "blocky"      // B147: blocky has its own text (bricks
   : [!/\bTopText\b/.test(allSrc) && "TopText (kicker + headline)", !/\bCaptionLayer\b/.test(allSrc) && "CaptionLayer (bottom caption, spoken word yellow)", /<Banner\b/.test(allSrc) && "a <Banner> box at the top"].filter(Boolean);
 add(textMiss.length === 0 ? "PASS" : "FAIL", `must 3 (f): the channel's text format (${textMiss.length ? `missing or wrong: ${textMiss.join("; ")}` : "TopText + CaptionLayer, no banner box"})`);
 
-add(fontLits.length === 0 || ["ricks", "blocky", "horor"].includes(look) ? "PASS" : "FAIL", `${["ricks", "blocky", "horor"].includes(look) ? `[look ${look}: its own caption font, ${{ ricks: "B46", blocky: "B146", horor: "B201" }[look]}] ` : ""}B17: every font is the locked text style's (${fontLits.length ? `literal font names in ${fontLits.join(", ")}` : "the tokens' fonts, or the registered exceptions only"})`);
+add(fontLits.length === 0 || ["ricks", "blocky", "horor", "mini"].includes(look) ? "PASS" : "FAIL", `${["ricks", "blocky", "horor", "mini"].includes(look) ? `[look ${look}: its own caption font, ${{ ricks: "B46", blocky: "B146", horor: "B201", mini: "B207" }[look]}] ` : ""}B17: every font is the locked text style's (${fontLits.length ? `literal font names in ${fontLits.join(", ")}` : "the tokens' fonts, or the registered exceptions only"})`);
 
 const planSrc = existsSync(planFile) ? readFileSync(planFile, "utf8") : "";
 const planExceptions = [...planSrc.matchAll(/motion-exception:\s*([^\n*]+)/g)].map((m) => m[1].trim());
@@ -486,7 +491,7 @@ if (existsSync(sfxFile)) {
   const total = beats.reduce((a, b) => a + (b.dur ?? 0), 0);
   let events = null, mod = null;
   try { mod = await import(pathToFileURL(sfxFile).href); events = mod.sfx(story); } catch (e) { add("FAIL", `B13: sfx.ts does not run (${String(e.message).slice(0, 100)})`); }
-  if (events && ["blocky", "horor"].includes(story.look) && typeof mod?.own === "function") {      // B147: blocky synthesises its own sound; the track itself is checked, the per-object sounds are heard in the quick look
+  if (events && ["blocky", "horor", "mini"].includes(story.look) && typeof mod?.own === "function") {      // B147: blocky synthesises its own sound; the track itself is checked, the per-object sounds are heard in the quick look
     let tr = null; try { tr = mod.own(story, total); } catch (e) { add("FAIL", `B13/B147: own() in sfx.ts does not run (${String(e.message).slice(0, 100)})`); }
     if (tr) {
       const L = tr[0] ?? [], secs = L.length / 48000; let pk = 0, q = 0; for (const c of tr) for (const v of c) { pk = Math.max(pk, Math.abs(v)); q += v * v; }
@@ -516,7 +521,7 @@ if (existsSync(sfxFile)) {
   if (turnId && existsSync(sfxF)) {
     try {
       const mod = await import(pathToFileURL(sfxF).href), t0 = starts[turnId];
-      if (["blocky", "horor"].includes(story.look) && typeof mod.own === "function") {        // B147: the silence is measured in the own track: the 0.5 s before the beat against its first 0.25 s
+      if (["blocky", "horor", "mini"].includes(story.look) && typeof mod.own === "function") {        // B147: the silence is measured in the own track: the 0.5 s before the beat against its first 0.25 s
         const tr = mod.own(story, beats.reduce((a, b) => a + (b.dur ?? 0), 0)), rmsOf = (a, b) => { const i0 = Math.max(0, Math.round(a * 48000)), i1 = Math.round(b * 48000); let q = 0, n = 0; for (const c of tr) for (let i = i0; i < Math.min(i1, c.length); i++) { q += c[i] * c[i]; n++; } return Math.sqrt(q / Math.max(1, n)); };
         const gap = rmsOf(t0 - 0.5, t0), hit = rmsOf(t0, t0 + 0.25), quiet = gap < 0.003 || gap < hit / 6;
         add(quiet && hit > 0.003 ? "PASS" : "FLAG", `B71 silence before the turn (own sound, B147): beat ${turnId} starts at ${t0.toFixed(1)} s; the 0.5 s before it ${quiet ? "is quiet" : "is not quiet"} (rms ${gap.toFixed(3)}), its first 0.25 s rms ${hit.toFixed(3)}${quiet ? "" : ": hush the music and effects there"}${hit > 0.003 ? "" : "; no sound on the beat"}`);

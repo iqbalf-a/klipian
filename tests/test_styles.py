@@ -19,6 +19,6 @@ class StylesTest(unittest.TestCase):
 
     def test_drafts_and_samples_exist(self):
         files = re.findall(r'file: "([^"]+)"', PAGE)
-        self.assertEqual(sum(f.startswith("draft-") for f in files), 4)
+        self.assertEqual(sum(f.startswith("draft-") for f in files), 3)
         for name in files:
             self.assertTrue((ROOT / "ui/img/looks" / name).is_file(), name)

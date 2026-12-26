@@ -1,26 +1,16 @@
 /* Samples A and B of the "Rakit Berirama" style test: a lit 3D set with a real lens (OutdoorLens), and each look's own lettering over it. */
-import React, { useLayoutEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { ThreeCanvas } from "@remotion/three";
-import { useThree } from "@react-three/fiber";
 import * as T from "three";
-import { OutdoorLens } from "../blocky/outdoor.tsx";
 import { useFonts } from "../FunFact.tsx";
 import { CATCH, DONE, FPS, GUST, HANDLE, POLE, RIBS, STUCK, TOTAL } from "./beats.ts";
+import { wordAt } from "./clock20.ts";
 import { LABELS, createB, shotB } from "./belah.ts";
 import { createA } from "./nyata.ts";
+import { View, type Lens } from "../mini/Layar.tsx";
+import type { World } from "../mini/alat.ts";
 
-export type World = { root: T.Object3D; hide: T.Object3D[]; update: (t: number, c: T.PerspectiveCamera) => void; env: T.Texture; envPower: number; fog: T.FogExp2; focus: (t: number, c: T.Camera) => number };
-type Lens = { blur: number; maxblur: number; ao: number; exposure: number; bloom?: [number, number, number] };
-export const Stage: React.FC<{ t: number; make: (gl: T.WebGLRenderer) => World; lens: Lens }> = ({ t, make, lens }) => {
-  const { gl, scene, camera } = useThree(), world = useMemo(() => make(gl), [gl, make]);
-  useLayoutEffect(() => { gl.localClippingEnabled = true; scene.environment = world.env; scene.environmentIntensity = world.envPower; scene.fog = world.fog; }, [gl, scene, world]);
-  useLayoutEffect(() => world.update(t, camera as T.PerspectiveCamera), [t, camera, world]);
-  return <><primitive object={world.root} /><OutdoorLens focus={() => world.focus(t, camera)} hide={world.hide} {...lens} /></>;
-};
-export const View: React.FC<{ make: (gl: T.WebGLRenderer) => World; lens: Lens; t: number }> = (p) => (
-  <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 40, near: 0.1, far: 160 }} gl={{ antialias: false }} style={{ position: "absolute", inset: 0 }}><Stage {...p} /></ThreeCanvas>
-);
+export { View, type World };
 
 const LENS_A: Lens = { blur: 2.2, maxblur: 0.011, ao: 0.6, exposure: 1.25, bloom: [0.3, 0.5, 1.05] };
 const TEXT_A: [number, number, string, boolean?][] = [[0, POLE - 0.1, "CUMA ADA KAIN"], [POLE, 3, "+ TONGKAT", true], [3, RIBS - 0.03, "MASIH BASAH"], [RIBS, STUCK - 0.2, "+ JARI-JARI", true], [STUCK - 0.2, HANDLE - 0.28, "TAPI GOYANG"], [HANDLE, DONE - 0.03, "+ GAGANG", true], [DONE, GUST - 0.1, "JADI PAYUNG"], [GUST, 11.1, "SAMPAI ANGIN DATANG"], [CATCH, TOTAL + 1, "CUMA ADA KAIN"]];
@@ -37,10 +27,9 @@ export const SampleA: React.FC = () => {
 };
 
 const LENS_B: Lens = { blur: 1.3, maxblur: 0.009, ao: 0, exposure: 0.95 };
-const TEXT_B: [number, number, string, boolean?][] = [[0, POLE - 0.05, "KAIN SAJA TEMBUS"], [POLE, 3, "+ TONGKAT", true], [3, RIBS - 0.03, "KAINNYA KUNCUP"], [RIBS, 5.87, "+ JARI-JARI", true], [5.9, HANDLE - 0.05, "LICIN DIPEGANG"], [HANDLE, DONE - 0.03, "+ GAGANG", true], [DONE, GUST - 0.15, "JADI PAYUNG"], [GUST - 0.12, GUST + 0.16, "LALU ANGIN..."], [GUST + 0.16, 10.9, "KREK!"], [CATCH, TOTAL + 1, "KAIN SAJA TEMBUS"]];
 /** museum plates: the name of the step on a painted board, leader lines from every part to its label */
 export const SampleB: React.FC = () => {
-  useFonts(); const t = useCurrentFrame() / FPS, w = TEXT_B.find((x) => t >= x[0] && t < x[1]), age = w ? t - w[0] : 0, still = w?.[0] === 0 || w?.[0] === CATCH, slide = still ? 1 : 1 - (1 - Math.min(1, age / 0.16)) ** 3, fs = w ? Math.min(124, 1250 / w[2].length) : 0, part = !!w?.[3] || w?.[2] === "KREK!";
+  useFonts(); const t = useCurrentFrame() / FPS, w = wordAt(t), slide = 1 - (1 - Math.min(1, w.age / 0.16)) ** 3, fs = Math.min(124, 1250 / w.text.length), part = w.part;
   const cam = useMemo(() => new T.PerspectiveCamera(40, 1080 / 1920, 0.1, 160), []), s = shotB(t); cam.fov = s.fov; cam.position.set(...s.eye); cam.lookAt(...s.at); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   return (
     <AbsoluteFill style={{ background: "#9fc4dc" }}>
@@ -50,7 +39,7 @@ export const SampleB: React.FC = () => {
           return <g key={l.text} opacity={out}><path d={`M${x},${y} L${x + (lx - x) * e},${y + (ly - y) * e}`} stroke="#fff" strokeWidth={5} /><circle cx={x} cy={y} r={11} fill="#d3202b" stroke="#fff" strokeWidth={5} />
             <g opacity={e} transform={`translate(${lx},${ly})`}><rect x={-wide / 2} y={-34} width={wide} height={68} fill="#fff" /><rect x={-wide / 2} y={-34} width={10} height={68} fill="#d3202b" /><text x={5} y={13} textAnchor="middle" fontFamily="DM Mono, monospace" fontSize={37} fill="#16232e">{l.text}</text></g></g>; })}
       </svg>
-      {w && <div style={{ position: "absolute", left: 0, right: 0, top: 215, display: "flex", justifyContent: "center" }}><div style={{ clipPath: `inset(-30px ${100 - 100 * slide}% -30px 0)` }}><div style={{ background: part ? "#d3202b" : "#16232e", color: "#fff", fontFamily: "Outfit, sans-serif", fontWeight: 700, fontSize: fs, lineHeight: 1, padding: "26px 44px 30px", whiteSpace: "nowrap", borderBottom: `12px solid ${part ? "#8e1119" : "#f3ae17"}` }}>{w[2]}</div></div></div>}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 215, display: "flex", justifyContent: "center" }}><div style={{ clipPath: `inset(-30px ${100 - 100 * slide}% -30px 0)` }}><div style={{ background: part ? "#d3202b" : "#16232e", color: "#fff", fontFamily: "Outfit, sans-serif", fontWeight: 700, fontSize: fs, lineHeight: 1, padding: "26px 44px 30px", whiteSpace: "nowrap", borderBottom: `12px solid ${part ? "#8e1119" : "#f3ae17"}` }}>{w.text}</div></div></div>
     </AbsoluteFill>
   );
 };

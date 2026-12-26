@@ -30,11 +30,11 @@ GEM_LOOKS = list(LOOKS)                                                 # every 
 GEM_TEXT = {".md", ".ts", ".tsx", ".json", ".txt"}                      # check.py is left out: Gemini cannot run it (the kit .py files are added by name)
 FILE_MARK = "=== FILE: "
 
-DESCRIPTION = ('Make one klipian short vertical explainer video (looks iso, 2d, text, ricks, blocky, horor), voice first: the story and the narration text, then the wav '
+DESCRIPTION = ('Make one klipian short vertical explainer video (looks iso, 2d, text, ricks, blocky, horor, mini), voice first: the story and the narration text, then the wav '
                'the person attaches, then the video folder. Use when the person writes `-create` (for example `-create ricks 60 "topic"`) or asks for a klipian video.')
 
 
-INSTANT_DESCRIPTION = ('Make one klipian short vertical explainer video and render the finished MP4 yourself (looks iso, 2d, text, ricks, blocky, horor), voice first: '
+INSTANT_DESCRIPTION = ('Make one klipian short vertical explainer video and render the finished MP4 yourself (looks iso, 2d, text, ricks, blocky, horor, mini), voice first: '
                        'the story and the narration text, then the wav the person attaches, then the video rendered to it. Use when the person writes `-create` '
                        '(for example `-create 2d 40 "topic"`) or asks for a klipian video or MP4.')
 
@@ -79,7 +79,7 @@ INSTANT_PLACE = """
 This skill makes the finished MP4 itself: no klipian app, no import. The person sends the topic, then the wav, and gets the video file.
 
 1. Read `references/<look>/brief.md` and follow it exactly, EXCEPT its hand-back (step 7 below replaces "hand back a zip, the person imports it in klipian"). Where it says `<TOPIC>` use the person's topic, `<slug>` is the folder name it describes, the length is the seconds above, the notes are the text after the topic.
-2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` and `DESIGN-<look>.md` (read both), the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, `design-api.md` and the kit `kit/`; its code is NOT in the pack but once in `references/engine/src/`, the same files for every look: where HOW-TO.md or the brief says `src/X` or `remotion/src/X`, read `references/engine/src/X`. Read ONLY the look chosen. Where the brief says another `remotion/X`, read it as `X` in the pack folder.
+2. Read `references/<look>/pack/HOW-TO.md`. The pack is COMPLETE: the full `DESIGN.md` and `DESIGN-<look>.md` (read both), the approved examples, the empty template, the checker `check.py`, `sfx-names.md`, the importable names in `references/engine/src/design/index.ts` and the kit `kit/`; its code is NOT in the pack but once in `references/engine/src/`, the same files for every look: where HOW-TO.md or the brief says `src/X` or `remotion/src/X`, read `references/engine/src/X`. Read ONLY the look chosen. Where the brief says another `remotion/X`, read it as `X` in the pack folder.
    **No recent-video rules here (B175).** You work outside the klipian repository and cannot see its videos, so every rule about the 10 most recent videos does NOT apply: B42 (no backdrop, set, hero or prop of the recent videos), B48 and B60 (no sound name or music bed of the recent videos), B70 (faces and clothes unlike the recent videos), and every line of the brief, the contract, HOW-TO.md, DESIGN.md, `DESIGN-<look>.md` or a profile that says "recent videos" or "the last 10 videos". Still draw this video's people, props, set and sounds fresh from its topic (B89), and never copy a set, hero, person or prop of the examples.
 3. Stage 2: the person attaches the wav. Time the story to it with the kit: `python references/<look>/pack/kit/timewav.py <story.json> <the wav> <out-folder>` writes `<out-folder>/story.voiced.json` (save it as the video's `story.json`) and `<out-folder>/words.json`.
 4. Build the video folder `<slug>/` as HOW-TO.md says, starting from a copy of the look's FIRST example (`references/<look>/pack/examples/<look>/<first folder>/`, the main model): keep its files, its imports from the kit (`../../src/...`) and its structure, and change the story, people, set, props and sounds to the topic (B177). When the example has an MP4 beside its folder (`examples/<look>/<slug>.mp4`, in the ChatGPT zips), that is the approved video of that example (B178): before you build, take at least 6 frames of the first one (ffmpeg, `npx remotion ffmpeg` once the engine is installed, or Python `cv2` or `imageio`) and look at them, then make yours look like it: the same kit, characters, camera, text and density, only the topic changes. The look IS the kit: never draw people, sets or props as your own SVG, PNG, CSS or canvas, and never invent another drawing style. Then RUN `python references/<look>/pack/check.py <your-folder>` and fix every FAIL until it prints OK.
@@ -131,7 +131,7 @@ def engine_files() -> list[tuple[str, Path]]:
     rem = motion_pack.REMOTION
     files = [(f, rem / f) for f in ENGINE_FILES]
     files += [(p.relative_to(rem).as_posix(), p) for d in ENGINE_DIRS for p in sorted((rem / d).rglob("*")) if p.is_file() and not p.relative_to(rem).as_posix().startswith(ENGINE_SKIP)]
-    used = {s for p in (rem / "src").rglob("*.ts*") for s in re.findall(r"""from\s+["'](?:\.\./)+videos/([a-z0-9-]+)/""", p.read_text(encoding="utf-8"))}
+    used = {s for p in (rem / "src").rglob("*.ts*") if not p.relative_to(rem).as_posix().startswith(ENGINE_SKIP) for s in re.findall(r"""from\s+["'](?:\.\./)+videos/([a-z0-9-]+)/""", p.read_text(encoding="utf-8"))}
     files += [(p.relative_to(rem).as_posix(), p) for s in sorted(used) for p in sorted((rem / "videos" / s).iterdir()) if p.is_file() and p.name not in motion_pack.SKIP_FILES]
     files += [(f"sfx/{p.name}", p) for p in sorted((rem / "sfx").iterdir()) if p.is_file() and p.suffix in ENGINE_SFX]
     return files
@@ -175,15 +175,15 @@ def build(out: Path, chatgpt: bool = False, instant: bool = False) -> Path:
                                 code.add(n)
                                 z.writestr(f"{root}/references/{n}", pk.read(n))
                             continue
-                        if instant and n in ("recent-used.md", "package.json", "tsconfig.json"):
-                            continue                                    # no recent-video rules outside the repo (B175); the other two are in the engine
+                        if instant and (n in ("recent-used.md", "package.json", "tsconfig.json", "design-api.md") or n.startswith("templates/")):
+                            continue                                    # no recent-video rules outside the repo (B175); the others are in the engine
                         data = pk.read(n)
                         if not instant and n == "HOW-TO.md":
                             data = data.decode().replace("`src/`:", "`references/src/` (one copy for every look):").encode()
                         if instant and n == "HOW-TO.md":
-                            data = data.decode().replace("`src/`:", "`references/engine/src/`:").replace(
+                            data = data.decode().replace("`src/`:", "`references/engine/src/`:").replace("`templates/video/`:", "`references/engine/templates/video/`:").replace(
                                 motion_pack.EXTRAS_NOTE, "Run `python check.py <your-video-folder>`. "
-                                "Use `sfx-names.md` and `design-api.md`. The recent-video checks do not apply (B175).").encode()
+                                "Use `sfx-names.md`, and for every name you may import `references/engine/src/design/index.ts`. The recent-video checks do not apply (B175).").encode()
                         z.writestr(f"{root}/references/{look}/pack/{n}", data)
             finally:
                 tmp.unlink(missing_ok=True)

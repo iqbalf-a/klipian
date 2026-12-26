@@ -14,7 +14,7 @@ REPO_SKILL = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "cr
 
 OPTIONS = """| Token | Meaning |
 |---|---|
-| `iso` (or `2.5d`) / `2d` / `teks` (or `text`) / `ricks` / `blocky` / `horor` | force the look. Missing: 2d, whatever the channel (B138); you never choose iso, text, `ricks`, `blocky` or `horor` yourself (B46, B146, B201) |
+| `iso` (or `2.5d`) / `2d` / `teks` (or `text`) / `ricks` / `blocky` / `horor` / `mini` | force the look. Missing: 2d, whatever the channel (B138); you never choose iso, text, `ricks`, `blocky`, `horor` or `mini` yourself (B46, B146, B201, B207) |
 | a number: `30` `40` `45` `60` `100`, or any whole number 15 to 180 | the duration in seconds, a plan the voice may miss by a few seconds (missing: 40; look `ricks`: 60 and never under 45; B50, B74) |
 | `profile=<id>` | editorial profile, also selectable in the conversation or project. Read only its guide if present. Keep the look independent. |
 | `noloop` | no loop-back ending (missing: loop) |

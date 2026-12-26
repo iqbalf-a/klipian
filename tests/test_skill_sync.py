@@ -55,7 +55,7 @@ class SkillSync(unittest.TestCase):
             base = f"klipian-create/references/{look}/"
             for f in ("brief.md", "pack/HOW-TO.md", "pack/DESIGN.md", "pack/check.py", "pack/sfx-names.md", "pack/recent-used.md", "pack/design-api.md", "pack/kit/timewav.py", "pack/kit/voicelib.py"):
                 self.assertIn(base + f, names, f"{look}: {f}")
-        for f in ("catalog.ts", "design/index.ts", "ricks3/Scene.tsx", "blocky/synth.ts", "horor/suara.ts"):              # the code of every look, once (B201)
+        for f in ("catalog.ts", "design/index.ts", "ricks3/Scene.tsx", "blocky/synth.ts", "horor/suara.ts", "mini/suara.ts"):              # the code of every look, once (B201)
             self.assertIn(f"klipian-create/references/src/{f}", names)
         self.assertFalse([n for n in names if "/pack/src/" in n])
         self.assertNotIn("klipian-create/references/2d/pack/DESIGN-lite.md", names)                # the complete pack, not the small one
@@ -71,7 +71,7 @@ class SkillSync(unittest.TestCase):
 
     def test_iso_and_25d_are_one_look(self):
         # B145: `-create iso` and `-create 2.5d` both force the iso look, in CLAUDE.md as in every skill
-        self.assertIn("`-create [iso|2.5d|2d|teks|ricks|blocky|horor] ", (REPO / "CLAUDE.md").read_text(encoding="utf-8"))
+        self.assertIn("`-create [iso|2.5d|2d|teks|ricks|blocky|horor|mini] ", (REPO / "CLAUDE.md").read_text(encoding="utf-8"))
         for text in (self.repo, self.claude["klipian-create/SKILL.md"]):
             self.assertIn("| `iso` (or `2.5d`) /", text)
         self.assertEqual(motion_brief.LOOK_TOKEN["iso"], "2.5d")
@@ -79,7 +79,7 @@ class SkillSync(unittest.TestCase):
     def test_blocky_is_a_look(self):
         # B146: `-create blocky` is a look of its own: the contract, the brief CLI, the Motion project, the story schema and the page all know it
         for text in (self.repo, self.claude["klipian-create/SKILL.md"]):
-            self.assertIn("/ `blocky` / `horor` | force the look.", text)
+            self.assertIn("/ `blocky` / `horor` / `mini` | force the look.", text)
             self.assertNotIn("blocky hanya di repo klipian", text)              # B163: the zips carry blocky like every look
         self.assertIn("blocky", motion_brief.LOOKS)
         for look in motion_brief.LOOKS:                                          # B163: every look of the repo is in every zip
@@ -88,7 +88,7 @@ class SkillSync(unittest.TestCase):
             self.assertIn(f"knowledge-{look}.md", self.gemini_zip.namelist(), look)
         self.assertEqual(motion_brief.LOOK_TOKEN["blocky"], "blocky")
         self.assertIn("blocky", motion.LOOK_CHOICES)
-        self.assertIn('"ricks", "blocky", "horor"]', (REPO / "remotion" / "src" / "schema.ts").read_text(encoding="utf-8"))
+        self.assertIn('"ricks", "blocky", "horor", "mini"]', (REPO / "remotion" / "src" / "schema.ts").read_text(encoding="utf-8"))
         self.assertIn('value="blocky"', (REPO / "ui" / "remotion.html").read_text(encoding="utf-8"))
         brief = motion_brief.build_brief({"topic": "kekuatan bikin orang kesandung", "duration": 30, "notes": "", "options": {"kind": "khusus"}, "look": "blocky", "agent": True})
         self.assertIn("**Look blocky (B146", brief)
@@ -113,6 +113,19 @@ class SkillSync(unittest.TestCase):
         for gone in ("**Look ricks (B46", "**The text format is the channel's:**", "**The feed look (B44):**"):
             self.assertNotIn(gone, brief)
         self.assertIn("-create blocky 30", motion_brief.short_command({"topic": "x", "duration": 30, "look": "blocky", "options": {"kind": "khusus"}}))
+
+    def test_mini_is_a_look(self):
+        # B207: `-create mini`: one narrator and one wav like blocky, but true facts with sources, its own kit and sound
+        self.assertEqual(motion_brief.LOOK_TOKEN["mini"], "mini")
+        self.assertIn("mini", motion.LOOK_CHOICES)
+        self.assertIn('value="mini"', (REPO / "ui" / "remotion.html").read_text(encoding="utf-8"))
+        brief = motion_brief.build_brief({"topic": "gedung bengkok", "duration": 60, "notes": "", "options": {"kind": "khusus"}, "look": "mini", "agent": True})
+        for want in ("**Look mini (B207", "16 k", "Every claim has at least one source URL", "remotion/src/mini/", "Padahal niatmu cuma"):
+            self.assertIn(want, brief)
+        for bad in ("is fiction, no facts", "**The text format is the channel's:**", "**The sound is written by hand:**"):
+            self.assertNotIn(bad, brief)
+        for slug in motion_pack.EXAMPLES["mini"]:
+            self.assertIn(f"klipian-create/references/mini/pack/examples/mini/{slug}/scene.ts", self.claude_zip.namelist())
 
     def test_horor_is_a_look(self):
         # B201: `-create horor`: no narrator, one wav per person in the video's folder, nothing imported on the Motion page

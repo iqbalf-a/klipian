@@ -1,32 +1,19 @@
-/* One still per look (D to I) for the style list: the same moment as samples A, B and C at 9 s, "JADI PAYUNG", an open umbrella in the rain. */
+/* One still each for looks D, E, F and I of the style list, and the studio and the rain that G and H share: the same moment as samples A, B and C at 9 s, "JADI PAYUNG", an open umbrella in the rain. */
 import * as T from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { canvasTex, hash } from "../blocky/lowpoly.ts";
 import { createOutdoor } from "../blocky/outdoor.tsx";
 import { createCity } from "../blocky/city.ts";
 import { materialMaps } from "../ricks3/proctex.ts";
 import { N, TAU, TOP, clothAt, clothPoint, mix, type Cloth } from "./cloth.ts";
 import { createUmbrella } from "./umbrella.ts";
-import type { World } from "./Film.tsx";
+import { COAT, LAUNCH, over } from "./clock20.ts";
+import { V, aim, std, studio, tube, type P3, type View, type World } from "../mini/alat.ts";
 
-type P3 = [number, number, number];
+export { V, std, studio, tube, type P3 };
 export const AT = 9, OPENED: Cloth = { ...clothAt(AT), cx: 0 };
-export const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), onCloth = (r: number, th: number) => clothPoint(OPENED, r, th, AT, V(0, 0, 0));
-type View = { eye: P3; at: P3; fov: number };
-const aim = (c: T.PerspectiveCamera, v: View) => { c.fov = v.fov; c.position.set(...v.eye); c.lookAt(...v.at); c.updateProjectionMatrix(); c.updateMatrixWorld(); };
+export const onCloth = (r: number, th: number) => clothPoint(OPENED, r, th, AT, V(0, 0, 0));
 
-/** a studio: soft room light for reflections, one key light with shadows, a fill, a backdrop that shades from `top` to `low` */
-function studio(gl: T.WebGLRenderer, o: { top: string; low: string; key?: number; keyColor?: string; keyAt?: P3; fill?: number; env?: number; view: View; far?: number }) {
-  const root = new T.Group(), key = new T.DirectionalLight(o.keyColor ?? "#fff1dc", o.key ?? 2.4), pm = new T.PMREMGenerator(gl); key.position.set(...(o.keyAt ?? [-5, 9, 7])); key.target.position.set(0, 2, 0); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 5; key.shadow.normalBias = 0.02; key.shadow.bias = -0.0004;
-  Object.assign(key.shadow.camera, { left: -7, right: 7, top: 8, bottom: -7, near: 0.5, far: 30 }); root.add(key, key.target, new T.HemisphereLight("#ffffff", o.low, o.fill ?? 0.7));
-  const back = new T.Mesh(new T.SphereGeometry(70, 32, 24), new T.MeshBasicMaterial({ side: T.BackSide, fog: false, depthWrite: false, map: canvasTex(4, 512, (g) => { const d = g.createLinearGradient(0, 130, 0, 330); d.addColorStop(0, o.top); d.addColorStop(1, o.low); g.fillStyle = d; g.fillRect(0, 0, 4, 512); }) })); root.add(back);
-  const mesh = (g: T.BufferGeometry, m: T.Material | T.Material[], at: P3 = [0, 0, 0], p: T.Object3D = root) => { const x = new T.Mesh(g, m); x.castShadow = x.receiveShadow = true; x.position.set(...at); p.add(x); return x; };
-  const world = (hide: T.Object3D[] = [], each?: () => void): World => ({ root, hide, env: pm.fromScene(new RoomEnvironment(), 0.04).texture, envPower: o.env ?? 0.5, fog: new T.FogExp2(o.low, 0), focus: (_, c) => c.position.distanceTo(V(0, 2.4, o.far ?? 0.6)), update: (_, c) => { aim(c, o.view); each?.(); } });
-  return { root, mesh, world };
-}
 const FRONT: View = { eye: [0.35, 1.55, 10.5], at: [0.05, 2.35, 0], fov: 37 };
-const tube = (ps: T.Vector3[], r: number, closed = false, n = 10) => new T.TubeGeometry(new T.CatmullRomCurve3(ps, closed), ps.length * 6, r, n, closed);
-const std = (color: string, roughness = 0.7, more: T.MeshPhysicalMaterialParameters = {}) => new T.MeshPhysicalMaterial({ color, roughness, ...more });
 /** rain that never falls through the open cloth */
 const rainAt = (n: number, seed: number, w = 7, d = 6) => Array.from({ length: n }, (_, i) => V((hash(i, 1, seed) - 0.5) * w, hash(i, 2, seed) * 7.4 - 0.4, (hash(i, 3, seed) - 0.6) * d)).filter((p) => { const r = Math.hypot(p.x, p.z) / 1.95; return r > 1 || p.y > onCloth(Math.min(1, r), Math.atan2(p.z, p.x)).y + 0.15; });
 
@@ -99,52 +86,18 @@ export function createF(gl: T.WebGLRenderer) {
   return s.world();
 }
 
-/* G. Small world: the umbrella is a building site for people the size of a thumb */
-export function createG(gl: T.WebGLRenderer) {
-  const s = studio(gl, { top: "#6f95ad", low: "#dfe5e2", key: 2.7, keyAt: [-6, 8, 6], fill: 0.8, env: 0.6, view: { eye: [2.0, 1.75, 10.2], at: [0.1, 2.5, 0], fov: 39 } });
-  const u = createUmbrella({ cloth: ["#e2452f", "#c8331f"], hem: "#7c1c12", metal: "#cfd5db", rib: "#aeb8c0", grip: "#c98a50", weave: 7 }, 0); u.update(AT, OPENED, [-0.25, 0.98]); u.group.position.y = -0.4; s.root.add(u.group);
-  const rubber = std("#ffc21a", 0.25, { clearcoat: 1 }), sole = std("#7a4a16", 0.6); for (const [x, z, r] of [[-3.0, -5.2, 0.25], [-1.0, -5.9, 0.1]]) { const b = new T.Group(); b.position.set(x, 0, z); b.rotation.y = r; s.root.add(b); s.mesh(new T.LatheGeometry([[0.62, 0.3], [0.66, 1], [0.64, 2], [0.78, 3.6], [0.84, 3.62], [0.84, 3.8], [0.7, 3.8], [0.6, 2]].map(([p, q]) => new T.Vector2(p, q)), 48), rubber, [0, 0, 0], b); const toe = s.mesh(new T.SphereGeometry(1, 40, 28), rubber, [0, 0.42, 0.75], b); toe.scale.set(0.72, 0.6, 1.25); s.mesh(new T.CapsuleGeometry(0.7, 1.5, 8, 30), sole, [0, 0.08, 0.65], b).rotation.x = Math.PI / 2; b.children[2].scale.set(1.06, 1, 0.22); }
-  const con = materialMaps("concrete"), floor = s.mesh(new T.PlaneGeometry(40, 40), new T.MeshPhysicalMaterial({ map: con.map, color: "#a9b1b4", roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25 })); floor.rotation.x = -Math.PI / 2; const skins = ["#e3b18a", "#b97a50", "#8a5636"], vest = [std("#ff7a12", 0.7), std("#d4ef22", 0.7)], pants = std("#28415f", 0.8), hat = [std("#ffd21f", 0.3, { clearcoat: 1 }), std("#ffffff", 0.3, { clearcoat: 1 })], skin = skins.map((c) => std(c, 0.6)), boot = std("#2a221d", 0.7), strip = std("#f4f7f8", 0.3), steel = std("#f2b51c", 0.4, { metalness: 0.2 }), pipe = std("#9aa4ab", 0.35, { metalness: 0.8 }), plank = new T.MeshStandardMaterial({ map: materialMaps("planks").map, color: "#c79a62" });
-  /** a worker about 0.46 tall; `arms`: where each hand is, from the shoulders */
-  let id = 0; const man = (at: P3, turn: number, arms: [P3, P3], step = 0.05, lean = 0) => { const g = new T.Group(), i = id++; g.position.set(...at); g.rotation.set(0, turn, lean); s.root.add(g); const cap = (a: T.Vector3, b: T.Vector3, r: number, m: T.Material) => { const d = b.clone().sub(a), x = s.mesh(new T.CapsuleGeometry(r, d.length(), 6, 14), m, [0, 0, 0], g); x.position.copy(a).lerp(b, 0.5); x.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); };
-    for (const x of [-1, 1]) { cap(V(x * 0.035, 0.2, 0), V(x * 0.042, 0.045, x * step), 0.03, pants); const b = s.mesh(new T.CapsuleGeometry(0.026, 0.04, 4, 10), boot, [x * 0.042, 0.022, x * step + 0.018], g); b.rotation.x = Math.PI / 2; const h = arms[x < 0 ? 0 : 1], sh = V(x * 0.075, 0.325, 0), hand = V(sh.x + h[0], sh.y + h[1], h[2]), el = sh.clone().lerp(hand, 0.5).add(V(x * 0.025, -0.02, -0.01)); cap(sh, el, 0.021, vest[i % 2]); cap(el, hand, 0.018, skin[i % 3]); }
-    const body = s.mesh(new T.CapsuleGeometry(0.066, 0.1, 8, 18), vest[i % 2], [0, 0.275, 0], g); body.scale.z = 0.78; const st = s.mesh(new T.CylinderGeometry(0.0685, 0.0685, 0.018, 20), strip, [0, 0.26, 0], g); st.scale.z = 0.8; s.mesh(new T.SphereGeometry(0.054, 20, 16), skin[i % 3], [0, 0.42, 0.004], g); const h = s.mesh(new T.SphereGeometry(0.064, 22, 12, 0, TAU, 0, Math.PI / 2), hat[i % 5 === 4 ? 1 : 0], [0, 0.432, 0], g); h.scale.y = 0.95; const br = s.mesh(new T.CylinderGeometry(0.076, 0.078, 0.009, 24), hat[i % 5 === 4 ? 1 : 0], [0, 0.432, 0.012], g); br.scale.z = 1.12; return g; };
-  const bar = (a: T.Vector3, b: T.Vector3, r: number, m: T.Material) => s.mesh(tube([a, b], r, false, 8), m);
-  // scaffold against the shaft
-  const X = [-1.15, -0.32], Z = [-0.3, 0.32], H = [0, 0.85, 1.7, 2.45]; for (const x of X) for (const z of Z) { bar(V(x, 0, z), V(x, 2.95, z), 0.018, pipe); } for (const y of H.slice(1)) { s.mesh(new T.BoxGeometry(0.95, 0.035, 0.68), plank, [-0.735, y, 0.01]); for (const z of Z) { bar(V(X[0], y + 0.33, z), V(X[1], y + 0.33, z), 0.012, pipe); } } H.slice(0, 3).forEach((y, i) => { const k = i % 2; bar(V(X[k], y, 0.32), V(X[1 - k], y + 0.82, 0.32), 0.011, pipe); });
-  for (let i = 0; i < 10; i++) bar(V(-1.32, 0.1 + i * 0.085, 0.42), V(-1.16, 0.1 + i * 0.085, 0.42), 0.008, steel); for (const x of [-1.32, -1.16]) bar(V(x, 0, 0.42), V(x, 0.98, 0.42), 0.01, steel);
-  man([-0.48, 0.87, 0.1], 1.3, [[0.02, 0.05, 0.16], [-0.02, 0.0, 0.17]]); man([-0.85, 0.87, 0.12], 0.5, [[-0.08, -0.14, 0.03], [0.1, 0.1, 0.08]]); man([-0.5, 1.72, 0.1], 1.4, [[0.02, 0.15, 0.13], [0, 0.1, 0.16]]); man([-0.52, 2.47, 0.12], 1.1, [[0, 0.2, 0.06], [0, 0.21, 0.08]]); man([-0.93, 2.47, 0.08], -0.4, [[0, 0.22, 0.03], [0, 0.2, 0.06]]); man([-1.24, 0.38, 0.47], Math.PI, [[0.02, 0.13, 0.08], [-0.02, 0.05, 0.08]]);
-  // the crane lifts a brass bolt
-  const cx = 1.62, mast = 3.0; for (const x of [-1, 1]) for (const z of [-1, 1]) bar(V(cx + x * 0.09, 0.1, z * 0.09 - 0.5), V(cx + x * 0.09, mast, z * 0.09 - 0.5), 0.014, steel); for (let i = 0; i < 16; i++) { const y = 0.1 + i * 0.18, k = i % 2 ? 1 : -1; bar(V(cx + k * 0.09, y, -0.41), V(cx - k * 0.09, y + 0.18, -0.41), 0.009, steel); bar(V(cx - 0.09, y, -0.5 + k * 0.09), V(cx - 0.09, y + 0.18, -0.5 - k * 0.09), 0.009, steel); } s.mesh(new T.BoxGeometry(0.62, 0.14, 0.62), steel, [cx, 0.07, -0.5]);
-  const jib = (y: number, a: number, b: number) => bar(V(a, y, -0.3), V(b, y, -0.3), 0.014, steel); jib(2.62, 0.5, 2.15); jib(2.76, 0.62, 2.1); for (let i = 0; i < 10; i++) bar(V(0.55 + i * 0.16, i % 2 ? 2.62 : 2.76, -0.3), V(0.71 + i * 0.16, i % 2 ? 2.76 : 2.62, -0.3), 0.008, steel); s.mesh(new T.BoxGeometry(0.3, 0.24, 0.26), std("#5b636a", 0.6), [2.1, 2.52, -0.3]); s.mesh(new T.BoxGeometry(0.24, 0.26, 0.24), std("#bfe2f2", 0.1, { clearcoat: 1 }), [cx - 0.1, 2.45, -0.28]);
-  bar(V(0.72, 2.62, -0.1), V(0.72, 1.62, 0.1), 0.007, boot); const bolt = new T.Group(); bolt.position.set(0.72, 1.45, 0.1); bolt.rotation.z = 0.2; s.root.add(bolt); const br = std("#d9a441", 0.25, { metalness: 0.9 }); s.mesh(new T.CylinderGeometry(0.17, 0.17, 0.11, 6), br, [0, 0.08, 0], bolt); s.mesh(new T.CylinderGeometry(0.075, 0.075, 0.34, 20), br, [0, -0.13, 0], bolt);
-  man([0.62, 0, 0.75], 0.2, [[-0.06, 0.2, 0.05], [0.08, 0.2, 0.05]]); man([1.1, 0, 0.95], -0.7, [[-0.03, -0.1, 0.1], [0.03, -0.09, 0.1]]); man([-0.35, 0, 1.1], 1.2, [[0, 0.0, 0.15], [0, 0.0, 0.15]], 0.09); man([1.62, 0.02, 0.35], -1.2, [[0, 0.1, 0.14], [0.08, -0.14, 0]]);
-  // two on the roof, on ropes
-  for (const [r, th, turn] of [[0.45, 1.25, 0.2], [0.72, 0.75, 0.7], [0.6, 2.25, -0.5]]) { const p = onCloth(r, th); const g = man([p.x, p.y - 0.42, p.z], turn, [[0.03, 0.12, 0.1], [-0.02, 0.05, 0.13]], 0.05); g.rotation.x = 0.12; bar(V(0, TOP - 0.15, 0), V(p.x, p.y - 0.1, p.z + 0.05), 0.007, hat[1]); }
-  for (let i = 0; i < 6; i++) { const x = -1.85 + i * 0.36 + (i > 2 ? 1.4 : 0), z = 1.75 - (i % 2) * 0.12; const c = s.mesh(new T.ConeGeometry(0.06, 0.19, 20), std("#ff5a14", 0.5), [x, 0.11, z]); c.castShadow = true; s.mesh(new T.CylinderGeometry(0.036, 0.046, 0.04, 20), strip, [x, 0.12, z]); s.mesh(new T.BoxGeometry(0.15, 0.015, 0.15), std("#ff5a14", 0.5), [x, 0.01, z]); }
-  const wat = new T.MeshPhysicalMaterial({ color: "#8fc0dc", roughness: 0.02, clearcoat: 1, transparent: true, opacity: 0.55, envMapIntensity: 2 }), dg = new T.SphereGeometry(1, 28, 20); for (const p of rainAt(34, 11, 6, 5).filter((q) => q.y > 0.3)) s.mesh(dg, wat, [p.x, p.y, p.z]).scale.set(0.075, 0.1, 0.075); for (const [x, z, r] of [[-1.7, 0.95, 0.3], [0.1, 1.75, 0.2], [1.95, 1.2, 0.34], [-0.75, 1.65, 0.14]]) s.mesh(dg, wat, [x, 0, z]).scale.set(r, r * 0.42, r * 0.8);
-  return s.world();
-}
-
-/* H. Chain reaction: the rain is glass marbles; they bounce off the cloth, ring the coloured bars and start the dominoes */
-export function createH(gl: T.WebGLRenderer) {
-  const s = studio(gl, { top: "#f6d9c8", low: "#fbeee2", key: 2.3, keyAt: [-5, 9, 6], fill: 0.95, env: 0.65, view: { eye: [0.7, 3.3, 10.4], at: [0.05, 2.1, 0], fov: 37 } });
-  const floor = s.mesh(new T.PlaneGeometry(60, 60), std("#f7e3d3", 0.32, { clearcoat: 0.5, clearcoatRoughness: 0.3 })); floor.rotation.x = -Math.PI / 2;
-  const u = createUmbrella({ cloth: ["#ffffff", "#2b6de0"], hem: "#173f8f", metal: "#e3c27a", rib: "#d8b566", grip: "#e0a868", weave: 5 }, 0); u.update(AT, OPENED, [-0.25, 0.98]); u.group.position.y = -0.38; s.root.add(u.group);
-  const wood = materialMaps("wood"), oak = new T.MeshPhysicalMaterial({ map: wood.map, normalMap: wood.normalMap, color: "#f0c48c", roughness: 0.5 }), brass = std("#e0b04a", 0.22, { metalness: 0.9 }), hue = ["#ef3f4f", "#ff8a1f", "#ffc91f", "#38b86a", "#1f9fd8", "#6a56d8", "#d84fa8"], paint = hue.map((c) => std(c, 0.22, { clearcoat: 1, clearcoatRoughness: 0.08 })), glass = hue.map((c) => std(c, 0.03, { clearcoat: 1, metalness: 0.15, envMapIntensity: 1.8 })), dot = std("#ffffff", 0.5, { transparent: true, opacity: 0.9 });
-  const marble = (p: T.Vector3, i: number, r = 0.13) => s.mesh(new T.SphereGeometry(r, 36, 26), glass[i % 7], [p.x, p.y, p.z]);
-  // the bars, on an arc in front; two of them have just been struck
-  const at = (i: number) => { const a = Math.PI * (0.86 - 0.12 * i); return V(Math.cos(a) * 2.05, 0, Math.sin(a) * 1.75 + 0.15); };
-  for (let i = 0; i < 7; i++) { const p = at(i), g = new T.Group(), hit = i === 1 || i === 5; g.position.copy(p); g.rotation.y = Math.atan2(p.x, p.z); s.root.add(g); s.mesh(new T.BoxGeometry(0.5, 0.16, 0.5), oak, [0, 0.08, 0], g); const b = s.mesh(new T.BoxGeometry(0.43, 0.07, 0.95 - i * 0.055), paint[i], [0, hit ? 0.23 : 0.27, 0], g); b.rotation.x = hit ? 0.06 : 0; for (const z of [-1, 1]) s.mesh(new T.CylinderGeometry(0.028, 0.028, 0.03, 16), brass, [0, hit ? 0.27 : 0.31, z * (0.38 - i * 0.022)], g); if (hit) for (const r of [0.3, 0.44]) { const w = new T.Mesh(new T.TorusGeometry(r, 0.012, 8, 48), dot); w.rotation.x = Math.PI / 2; w.position.set(0, 0.36 + r * 0.35, 0); g.add(w); } }
-  // flights: from the sky to the cloth, off the cloth to a bar, and up again
-  const fly = (a: T.Vector3, b: T.Vector3, h: number, u0: number, u1: number, i: number) => { const f = (q: number) => a.clone().lerp(b, q).add(V(0, 4 * h * q * (1 - q), 0)); for (let q = u0; q < u1 - 0.05; q += 0.055) s.mesh(new T.SphereGeometry(0.02 + 0.018 * q, 10, 8), dot, f(q).toArray() as P3).castShadow = false; marble(f(u1), i); };
-  const top = (r: number, th: number) => onCloth(r, th).add(V(0, -0.25, 0)), bar = (i: number) => at(i).add(V(0, 0.45, 0));
-  fly(top(0.5, 2.3), top(0.96, 2.35), 0.55, 0, 0.62, 0); fly(top(0.98, 2.2), bar(1), 0.35, 0, 0.98, 1); fly(top(0.98, 0.95), bar(5), 0.4, 0, 0.72, 4); fly(bar(5), at(6).add(V(0.35, 0.3, 0)), 0.55, 0, 0.55, 5); fly(V(-0.55, 6.2, 0.3), top(0.3, 1.9), 0, 0, 0.55, 2); fly(V(1.0, 6.4, 0.2), top(0.55, 0.7), 0, 0, 0.7, 6); fly(top(0.45, 0.9), top(0.95, 0.6), 0.6, 0, 0.45, 3);
-  for (const [i, p] of rainAt(22, 21, 5.6, 3).filter((q) => q.y > 3.6).entries()) marble(p, i, 0.1);
-  // a helter-skelter of brass round the shaft
-  const hel = (r: number, y = 0) => Array.from({ length: 90 }, (_, i) => { const a = (i / 89) * TAU * 3 + 0.6, k = i / 89; return V(Math.cos(a) * r, mix(2.75, 0.85, k) + y, Math.sin(a) * r); }); s.mesh(new T.TubeGeometry(new T.CatmullRomCurve3(hel(0.37)), 400, 0.018, 8), brass); s.mesh(new T.TubeGeometry(new T.CatmullRomCurve3(hel(0.56, 0.03)), 400, 0.018, 8), brass); hel(0.465, 0.09).forEach((p, i) => { if (i % 15 === 7) marble(p, i / 15 | 0, 0.1); if (i % 9 === 0) s.mesh(tube([V(0, p.y - 0.1, 0), V(p.x * 1.2, p.y - 0.09, p.z * 1.2)], 0.012, false, 6), brass); });
-  for (let i = 0; i < 15; i++) { const a = -0.35 + i * 0.115, p = V(Math.cos(a + 1.05) * 0.98, 0, Math.sin(a + 1.05) * 0.95 + 0.1), fall = Math.max(0, 1.15 - i * 0.2), g = new T.Group(); g.position.copy(p); g.rotation.y = -(a + 1.05); s.root.add(g); const d = new T.Group(); d.rotation.x = Math.min(1.1, fall); g.add(d); s.mesh(new T.BoxGeometry(0.17, 0.32, 0.045), paint[i % 7], [0, 0.16, 0], d); }
-  return s.world();
+/** drops that land on the cloth and jump off it; before the wax, and after the wind took it, they go straight through */
+export function rainOver(mesh: T.InstancedMesh, o: { w: number; d: number; high: number; size: [number, number]; seed: number; bounce: number; color?: T.Color[] }) {
+  const M = new T.Matrix4(), Q = new T.Quaternion(), n = mesh.count, h = (i: number, k: number) => hash(i, k, o.seed); mesh.frustumCulled = false; mesh.castShadow = true; o.color?.length && Array.from({ length: n }, (_, i) => mesh.setColorAt(i, o.color![i % o.color!.length]));
+  return { mesh, update(t: number, c: Cloth, dy: number) {
+    const leak = t < COAT + 0.3 || t >= LAUNCH;
+    for (let i = 0; i < n; i++) {
+      const u = (t + h(i, 1)) % 1, y = o.high * (1 - u), x = (h(i, 2) - 0.5) * o.w, z = (h(i, 3) - 0.6) * o.d, top = over(c, x, z, t) + dy, a = (top - y) / o.high, s = mix(o.size[0], o.size[1], h(i, 4));
+      let p = V(x, y, z), k = s;
+      if (top > -50 && y < top) { if (leak) k = s * 0.65; else { const T0 = 2.2 * Math.sqrt(o.bounce / 5), r = Math.hypot(x, z) || 1; k = a < T0 ? s * (1 - 0.6 * (a / T0)) : 0; p = V(x + (x / r) * a * 1.6, top + s + 4 * o.bounce * (a / T0) * (1 - a / T0), z + (z / r) * a * 1.6); } }
+      mesh.setMatrixAt(i, M.compose(p, Q, V(k, k * (y < top && !leak ? 1 : 1.25), k)));
+    }
+    mesh.instanceMatrix.needsUpdate = true; } };
 }
 
 /* I. Living blueprint: the finished half of the frame. The drawn half is laid over it in 2D with the same camera, so the lines meet the real thing */

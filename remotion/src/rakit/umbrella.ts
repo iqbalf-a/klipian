@@ -39,7 +39,7 @@ export function createUmbrella(o: UmbrellaLook, px: number) {
   /** a solid that shows a red face where it is sliced: its back faces, seen through the cut, are painted flat */
   const solid = (g: T.BufferGeometry, m: T.Material, p: T.Object3D = parts) => { const x = mesh(g, m, p); if (o.cut) { const y = new T.Mesh(g, inside); p.add(y); } return x; };
 
-  const cloth = o.cloth.map((color) => { const m = new T.MeshPhysicalMaterial({ color, map: fab.map, normalMap: fab.normalMap, normalScale: new T.Vector2(0.5, 0.5), roughness: 0.52, clearcoat: 0.35, clearcoatRoughness: 0.4, side: T.DoubleSide, sheen: 0.3 }); return o.lamp ? translucent(m, o.lamp, o.power!) : m; });
+  const cloth = o.cloth.map((color) => { const m = new T.MeshPhysicalMaterial({ color, map: fab.map, normalMap: fab.normalMap, normalScale: new T.Vector2(0.5, 0.5), roughness: 0.52, clearcoat: 0.35, clearcoatRoughness: 0.4, side: T.DoubleSide, sheen: 0.3 }); if (o.lamp) translucent(m, o.lamp, o.power!); return m; });
   const glass = new T.MeshPhysicalMaterial({ color: "#dff3ff", transparent: true, opacity: 0.16, roughness: 0.05, clearcoat: 1, side: T.DoubleSide, depthWrite: false });
   const front = (k: number) => !!o.cut && (k === 1 || k === 2), weave = o.weave ?? 5;
   const panels = Array.from({ length: N }, (_, k) => {
@@ -76,26 +76,26 @@ export function createUmbrella(o: UmbrellaLook, px: number) {
   solid(lathe([[R, 0.38], [gr * 1.12, 0.38], [gr * 1.12, 0.5], [gr * 0.9, 0.56], [R, 0.56], [R, 0.38]]), brass, handle);
 
   const strain = new T.Color(), cool = new T.Color(o.rib);
-  /** `foot`: where the shaft stands before and after the handle is on */
-  function update(t: number, c: Cloth, foot: [number, number]) {
+  /** `foot`: where the shaft stands before and after the handle is on; `locked`: the spring and the latch are in (else on the 12 s clock); `wave`: the clock of the moving cloth */
+  function update(t: number, c: Cloth, foot: [number, number], locked?: boolean, wave = t) {
     panels.forEach((p, k) => { const pos = p.geometry.attributes.position as T.BufferAttribute; let i = 0;
-      for (let y = 0; y <= RAD; y++) for (let x = 0; x <= ANG; x++) { point(c, y / RAD, ((k + x / ANG) / N) * TAU, t, tmp); pos.setXYZ(i++, tmp.x, tmp.y, tmp.z); }
+      for (let y = 0; y <= RAD; y++) for (let x = 0; x <= ANG; x++) { point(c, y / RAD, ((k + x / ANG) / N) * TAU, wave, tmp); pos.setXYZ(i++, tmp.x, tmp.y, tmp.z); }
       pos.needsUpdate = true; p.geometry.computeVertexNormals(); });
-    hem.set(Array.from({ length: 128 }, (_, i) => point(c, 1, (i / 128) * TAU, t, new T.Vector3())));
-    edges.forEach((e, i) => e.set(Array.from({ length: 16 }, (_, j) => point(c, 0.03 + 0.97 * (j / 15), ((i ? 3 : 1) / N) * TAU, t, new T.Vector3()))));
+    hem.set(Array.from({ length: 128 }, (_, i) => point(c, 1, (i / 128) * TAU, wave, new T.Vector3())));
+    edges.forEach((e, i) => e.set(Array.from({ length: 16 }, (_, j) => point(c, 0.03 + 0.97 * (j / 15), ((i ? 3 : 1) / N) * TAU, wave, new T.Vector3()))));
     const go = Math.max(0, t - LAUNCH); parts.visible = t >= POLE - 0.13 && go < 0.9;
     parts.position.set(go * 6 + go * go * 3, go * 6 - go * go, -go * 2.5); parts.rotation.set(go * 1.2, go * 2, -go * 3.2);
     const up = land(t, POLE), topY = mix(0, TOP, up), bottom = mix(foot[0], foot[1], seg(t, HANDLE - 0.13, HANDLE)); shaft.scale.y = Math.max(0.01, topY - bottom); shaft.position.set(px, (topY + bottom) / 2, 0);
-    ferrule.position.set(px, topY + 0.05, 0); parts.children.filter((x) => x !== ferrule && (x as T.Mesh).geometry === ferrule.geometry).forEach((x) => x.position.copy(ferrule.position)); crown.position.set(px, topY - 0.08, 0);
+    ferrule.position.set(px, topY + (o.cut ? 0.05 : 0.01), 0); parts.children.filter((x) => x !== ferrule && (x as T.Mesh).geometry === ferrule.geometry).forEach((x) => x.position.copy(ferrule.position)); crown.position.set(px, topY - 0.08, 0);
     const ry = runnerY(c), showRib = t > RIBS - 0.14; runner.position.set(px, ry, 0); runner.visible = t > POLE + 0.05;
-    spring.position.set(px, bottom + 0.6, 0); spring.scale.y = Math.max(0.1, ry - bottom - 0.92); latch.position.set(px + R * 1.05, ry - 0.42, 0); latch.visible = clamp(seg(t, 4.93, 5)) > 0.5 || !o.cut; latch.scale.x = 1 + ring(t, 5, 2);
+    spring.position.set(px, bottom + 0.6, 0); spring.scale.y = Math.max(0.1, ry - bottom - 0.92); latch.position.set(px + R * 1.05, ry - 0.42, 0); latch.visible = locked ?? (clamp(seg(t, 4.93, 5)) > 0.5 || !o.cut); if (o.cut) spring.visible = locked ?? true; latch.scale.x = 1 + ring(t, 5, 2);
     const cr: Cloth = { ...c, cx: px, lift: 0, held: 0, flutter: 0 }, stress = clamp(seg(t, GUST - 0.3, GUST + 0.15)) * (o.cut ? 1 : 0); ribMat.color.copy(cool).lerp(strain.set("#ff2a12"), stress * 0.9); ribMat.emissive.set("#ff2200").multiplyScalar(stress * 0.7);
     for (let k = 0; k < N; k++) { const th = (k / N) * TAU, on = showRib, tx = -Math.sin(th), tz = Math.cos(th); [tips[k], hinges[k], pins[k], ...ribs[k].map((r) => r.mesh), ...stays[k].map((r) => r.mesh)].forEach((x) => (x.visible = on)); if (!on) continue;
-      const line = Array.from({ length: 13 }, (_, i) => clothPoint(cr, 0.1 + 0.9 * (i / 12), th, t, new T.Vector3()).add(new T.Vector3(0, -0.05, 0))), mid = line[6], root = new T.Vector3(px + Math.cos(th) * 0.27 * (o.cut ? 1 : 0.62), ry + 0.1, Math.sin(th) * 0.27 * (o.cut ? 1 : 0.62));
+      const line = Array.from({ length: 13 }, (_, i) => clothPoint(cr, 0.1 + 0.9 * (i / 12), th, wave, new T.Vector3()).add(new T.Vector3(0, -0.05, 0))), mid = line[6], root = new T.Vector3(px + Math.cos(th) * 0.27 * (o.cut ? 1 : 0.62), ry + 0.1, Math.sin(th) * 0.27 * (o.cut ? 1 : 0.62));
       rails.forEach((s, j) => { const off = new T.Vector3(tx * s, 0, tz * s); ribs[k][j].set(line.map((p) => p.clone().add(off))); stays[k][j].set([root.clone().add(off), root.clone().lerp(mid, 0.5).add(off), mid.clone().add(off).add(new T.Vector3(0, -0.03, 0))]); });
       tips[k].position.copy(line[12]); tips[k].quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), tmp.copy(line[12]).sub(line[11]).normalize()); hinges[k].position.copy(mid); hinges[k].quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(tx, 0, tz)); pins[k].position.copy(root); }
     const hu = seg(t, HANDLE - 0.32, HANDLE) ** 2; handle.visible = t > HANDLE - 0.32; handle.position.set(px + 3 * (1 - hu), foot[1] - 0.1 - 1.4 * (1 - hu) * hu, 1.2 * (1 - hu)); handle.rotation.set(0, 0, -3.5 * (1 - hu) + ring(t, HANDLE, 0.12));
     if (o.cut) { parts.updateWorldMatrix(true, false); plane.set(new T.Vector3(0, 0, -1), 0).applyMatrix4(parts.matrixWorld); }
   }
-  return { group, parts, update };
+  return { group, parts, cloth, update };
 }

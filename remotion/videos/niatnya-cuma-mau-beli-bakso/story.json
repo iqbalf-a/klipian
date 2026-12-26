@@ -1,0 +1,294 @@
+{
+  "bible": 1,
+  "look": "mini",
+  "question": "Niatnya cuma mau beli bakso, kok malah jadi begini?",
+  "titles": [
+    "Niatnya Cuma Mau Beli Bakso, Kok Malah Jadi Begini",
+    "Baksonya di Seberang Jurang, Terus Gimana?",
+    "Cuma Mau Beli Bakso, Kok Repot Banget?"
+  ],
+  "duration": 101,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6.05,
+      "narration": "Kamu cuma mau beli bakso. Masalahnya, gerobaknya ada di seberang jurang.",
+      "text": "Cuma mau bakso",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Cuma mau bakso",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "papan",
+      "kind": "normal",
+      "dur": 6.52,
+      "narration": "Jadi kamu taruh papan. Krek. Kepanjangan, patah di tengah.",
+      "text": "+ Papan: patah!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Papan: patah!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kabel",
+      "kind": "normal",
+      "dur": 7.82,
+      "narration": "Mau dikasih tiang, dasarnya terlalu dalam. Jadi papannya kamu gantung dari atas, pakai kabel.",
+      "text": "Kedaleman! + Kabel",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kedaleman! + Kabel",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "layangan",
+      "kind": "normal",
+      "dur": 13.69,
+      "narration": "Tapi gimana caranya kabel sampai ke seberang? Jadi kamu terbangin layangan. Benangnya narik tali, talinya narik kabel. Ini beneran dipakai di Niagara, tahun 1848.",
+      "text": "+ Layangan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Layangan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "menara",
+      "kind": "normal",
+      "dur": 10.3,
+      "narration": "Tapi kabelnya melorot, papannya nyemplung ke sungai. Jadi kamu bangun dua menara, dan kabelnya lewat di atas.",
+      "text": "Melorot! + Dua menara",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Melorot! + Dua menara",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jangkar",
+      "kind": "normal",
+      "dur": 8.81,
+      "narration": "Eh, menaranya malah ketarik ke tengah. Jadi kabelnya kamu terusin ke belakang, terus ditanam di balok beton raksasa.",
+      "text": "Miring! + Balok beton",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Miring! + Balok beton",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rajut",
+      "kind": "normal",
+      "dur": 17.4,
+      "narration": "Tapi jalannya makin panjang, makin berat. Kabelnya harus lebih gede, dan kabel segede itu nggak bisa diangkat. Jadi kamu rajut di tempat, dari kawat kecil-kecil. Di Golden Gate, satu kabel isinya dua puluh tujuh ribu kawat lebih.",
+      "text": "Keberatan! + Dirajut",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Keberatan! + Dirajut",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "angin",
+      "kind": "normal",
+      "dur": 9.54,
+      "narration": "Aman? Belum. Angin datang, jalannya meliuk kayak pita. Tahun 1940, jembatan di Tacoma ambruk gara-gara ini.",
+      "text": "Meliuk!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Meliuk!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rangka",
+      "kind": "normal",
+      "dur": 7.09,
+      "narration": "Jadi pinggirnya kamu ganti rangka segitiga. Kaku, dan anginnya bisa lewat.",
+      "text": "+ Rangka segitiga",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Rangka segitiga",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 8.25,
+      "narration": "Akhirnya kamu nyampe. Padahal niatmu cuma mau beli bakso. Sekarang kamu punya jembatan gantung.",
+      "text": "Jadi jembatan gantung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jadi jembatan gantung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tapi",
+      "kind": "normal",
+      "dur": 4.72,
+      "narration": "Tinggal satu masalah. Abang baksonya pindah ke seberang satunya.",
+      "text": "Tapi...",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tapi...",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.81,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Tahun 1848 tali pertama menyeberangi jurang Niagara dibawa layangan Homan Walsh.",
+      "beats": [
+        "layangan"
+      ],
+      "sources": [
+        "https://www.discoverniagara.org/homan-walsh-and-his-kite"
+      ]
+    },
+    {
+      "text": "Kabel jembatan gantung lewat di atas menara dan ditanam di angkur; tanpa angkur menaranya tertarik ke tengah.",
+      "beats": [
+        "menara",
+        "jangkar"
+      ],
+      "sources": [
+        "https://wsdot.wa.gov/TNBhistory/suspension-bridges.htm",
+        "https://www.pbs.org/wgbh/buildingbig/bridge/susp_forces.html"
+      ]
+    },
+    {
+      "text": "Satu kabel utama Golden Gate berisi 27.572 kawat dan dirajut di tempat.",
+      "beats": [
+        "rajut"
+      ],
+      "sources": [
+        "https://goldengate.org/bridge/history-research/statistics-data/design-construction-stats",
+        "https://goldengate.org/exhibits/spinning-the-main-cables"
+      ]
+    },
+    {
+      "text": "Jembatan Tacoma Narrows ambruk oleh angin pada 1940.",
+      "beats": [
+        "angin"
+      ],
+      "sources": [
+        "https://wsdot.wa.gov/tnbhistory/bridges-failure.htm"
+      ]
+    },
+    {
+      "text": "Jembatan penggantinya (1950) memakai rangka terbuka yang kaku dan dilewati angin.",
+      "beats": [
+        "rangka"
+      ],
+      "sources": [
+        "https://wsdot.wa.gov/tnbhistory/tale-of-three-bridges-1950.htm",
+        "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1950)"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Baksonya cuma di seberang. Masalahnya, ada jurang di tengah. Layangan Niagara, kawat Golden Gate dan jembatan Tacoma itu nyata; bakso, para tukang dan urutan ceritanya rekaan. Sumber: WSDOT, PBS, Golden Gate Bridge, Discover Niagara.",
+    "hashtags": [
+      "#sains",
+      "#caraKerja",
+      "#bakso",
+      "#shorts"
+    ]
+  },
+  "thumb": "Cuma mau *bakso*?",
+  "needs": [
+    "Jurang sungai berkabut pagi dan satu gerobak bakso berpayung merah di seberang",
+    "Mandor berhelm putih, tukang balok mainan dan antrean pembeli",
+    "Papan, layangan, kabel, dua menara, balok beton, roda perajut kawat, rangka segitiga",
+    "Dua foto lama: Niagara 1848 dan Tacoma 1940"
+  ],
+  "captions": true,
+  "music": {
+    "track": "none"
+  }
+}

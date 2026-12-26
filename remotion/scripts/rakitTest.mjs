@@ -1,4 +1,4 @@
-// The "Rakit Berirama" style test (src/rakit/): node scripts/rakitTest.mjs <A|B|C> sheet [t t ...] | audio | video. Writes into out/rakit/.
+// The "Rakit Berirama" style test (src/rakit/): node scripts/rakitTest.mjs <A|C> sheet [t t ...] | audio | video. Writes into out/rakit/.
 // The music gains one instrument with each part (cloth: bass, pole: kick, ribs: hats and clap, handle: melody) and falls apart with the wind; it loops at 12 s.
 import { bundle } from "@remotion/bundler"; import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path"; import fs from "node:fs"; import { spawnSync } from "node:child_process";
@@ -7,7 +7,7 @@ import { BEAT, CATCH, DROP, FPS, GUST, HANDLE, LAUNCH, OPEN, POLE, RIBS, TOTAL, 
 import { filmAudio } from "./rakitFilmAudio.mjs";
 import { writeWav } from "../sfx/wav.mjs";
 
-const [id = "C", mode = "sheet", ...args] = process.argv.slice(2), OUT = `out/rakit/${id}`; fs.mkdirSync(OUT, { recursive: true });
+const [id = "C", mode = "sheet", ...args] = process.argv.slice(2), OUT = `out/rakit/${id}`; if (id !== "A" && id !== "C") throw new Error("A or C; the 20 s samples B, G, H and J: scripts/rakit20.mjs"); fs.mkdirSync(OUT, { recursive: true });
 const ff = (a) => { const r = spawnSync("ffmpeg", ["-y", "-v", "error", ...a], { encoding: "utf8" }); if (r.status !== 0) throw new Error(r.stderr); };
 
 function toy() {
@@ -37,7 +37,7 @@ function toy() {
 }
 /** folds the tails over the loop point, soft limit, writes the file */
 function audio() {
-  const len = TOTAL * SR, ch = (id === "C" ? toy() : filmAudio(id)).map((b) => { const o = b.slice(0, len); for (let i = len; i < b.length; i++) o[i - len] += b[i]; for (let i = 0; i < len; i++) o[i] = Math.tanh(o[i] * (id === "A" ? 0.7 : 0.88)); return o; });
+  const len = TOTAL * SR, ch = (id === "C" ? toy() : filmAudio()).map((b) => { const o = b.slice(0, len); for (let i = len; i < b.length; i++) o[i - len] += b[i]; for (let i = 0; i < len; i++) o[i] = Math.tanh(o[i] * (id === "A" ? 0.7 : 0.88)); return o; });
   writeWav(`${OUT}/music.wav`, ch, SR);
 }
 

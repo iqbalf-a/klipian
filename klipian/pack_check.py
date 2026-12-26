@@ -692,14 +692,14 @@ def check(folder: Path) -> list[str]:
         return [f"FAIL missing file(s): {', '.join(need)}"]
     idx = (folder / "index.tsx").read_text(encoding="utf-8")
     src = {f.name: f.read_text(encoding="utf-8") for f in folder.iterdir() if f.suffix in (".ts", ".tsx")}
-    if len(idx.encode()) < STUB_BYTES and not (folder / "cast.ts").exists():
+    if len(idx.encode()) < STUB_BYTES and not any((folder / n).exists() for n in ("cast.ts", "scene.ts")):
         out.append(f"FAIL index.tsx is {len(idx.encode())} bytes: a stub that draws no scene (real ones are 7 to 31 KB). Draw the set, the hero and the parts of every beat like the example.")
     try:
         look = json.loads((folder / "story.json").read_text(encoding="utf-8")).get("look")
     except ValueError:
         look = None
-    for f, s in src.items():                                         # must 3a: every colour is a token (looks ricks, blocky and horor paint their own 3D colours, B46, B146, B201: no check)
-        hits = sorted(set(COLOUR.findall(s))) if look not in ("ricks", "blocky", "horor") else []
+    for f, s in src.items():                                         # must 3a: every colour is a token (looks ricks, blocky, horor and mini paint their own 3D colours, B46, B146, B201, B207: no check)
+        hits = sorted(set(COLOUR.findall(s))) if look not in ("ricks", "blocky", "horor", "mini") else []
         if hits:
             out.append(f"FAIL {f}: literal colour(s) {', '.join(hits[:6])}{' ...' if len(hits) > 6 else ''}: use the tokens of tokens.ts only, imported from the design API")
     toks = set(re.findall(r"^export const ([A-Z][A-Z0-9_]+) =", (HERE / "tokens.ts").read_text(encoding="utf-8"), re.M)) if (HERE / "tokens.ts").exists() else set()
@@ -727,6 +727,11 @@ def check(folder: Path) -> list[str]:
         for who in sorted({m.lower() for b in story.get("beats", []) for m in re.findall(r"^(\w+): ", b.get("narration") or "", re.M)}):
             if not (folder / f"{who}.wav").exists():
                 out.append(f"FAIL voice (B201): {who}.wav is missing: every person of the story is a wav of their own in the video's folder")
+    elif story.get("look") == "mini":                                # B207: the tag and the caption of <Mini>, its own sound
+        if "<Mini" not in idx or re.search(r"TopText|<Banner", idx):
+            out.append("FAIL look mini (B207): the picture, the tag and the caption are `<Mini>` (src/mini/Layar.tsx), with no TopText and no <Banner>")
+        if not re.search(r"export (function|const) own\b", src.get("sfx.ts", "")):
+            out.append("FAIL sound (B207): look mini makes its own sound: sfx.ts exports `own` made with src/mini/suara.ts, no catalogue sound or bed")
     elif story.get("look") != "ricks":                               # the channel's text format
         for what, bad in (("TopText", "TopText" not in idx), ("CaptionLayer", "CaptionLayer" not in idx), ("a <Banner> box (forbidden)", "<Banner" in idx)):
             if bad:

@@ -11,7 +11,7 @@ import { ASSET_NAMES_FILE } from "./assetNames.ts";
 let n = 0;
 const yes = (c: boolean, what: string) => { n++; assert.ok(c, what); };
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const guide = ["DESIGN.md", ...["2d", "text", "iso", "ricks", "blocky", "horor"].map(k => `DESIGN-${k}.md`)]
+const guide = ["DESIGN.md", ...["2d", "text", "iso", "ricks", "blocky", "horor", "mini"].map(k => `DESIGN-${k}.md`)]
   .map(file => readFileSync(path.join(ROOT, file), "utf8")).join("\n");
 
 for (const h of ["How to start a new video", "palette", "Backgrounds", "The mascot and people", "3D objects", "Cables", "Motion", "Camera-led scenes", "Sound", "Layout", "Text", "quality bar", "How to add an asset"])

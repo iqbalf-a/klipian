@@ -10,10 +10,10 @@ const STYLES = {
     { look: "ricks", name: "Ricks", text: "3D diorama with flat stick people.", design: "DESIGN-ricks.md", token: "ricks" },
     { look: "blocky", name: "Blocky", text: "A living city of blocks and block people.", design: "DESIGN-blocky.md", token: "blocky" },
     { look: "horor", name: "Horror", text: "First-person bodycam in the dark.", design: "DESIGN-horor.md", token: "horor" },
+    { look: "mini", name: "Mini", text: "Tiny toy-brick builders. Every fix brings the next problem.", design: "DESIGN-mini.md", token: "mini" },
   ],
   draft: [
     { file: "draft-cutaway.mp4", name: "B. Cutaway", text: "The object is cut open, with name labels on its parts." },
-    { file: "draft-small-world.mp4", name: "G. Small world", text: "Thumb-sized builders make a giant everyday object." },
     { file: "draft-chain.mp4", name: "H. Chain reaction and music", text: "A marble causes every step and plays every note." },
     { file: "draft-pixel.mp4", name: "J. 8-bit pixel art", text: "The parts are items of an old video game." },
   ],

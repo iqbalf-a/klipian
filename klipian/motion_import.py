@@ -1,5 +1,5 @@
 """Import a video made outside this repo (e.g. in Claude web): python -m klipian.motion_import <video.zip> [--wav FILE] [--replace] [--profile ID]
-The zip holds ONE folder remotion/videos/<slug>/ (index.tsx, story.json, meta.json, ...; any look: iso, 2d, text, ricks, blocky, horor). It is checked before anything is
+The zip holds ONE folder remotion/videos/<slug>/ (index.tsx, story.json, meta.json, ...; any look: iso, 2d, text, ricks, blocky, horor, mini). It is checked before anything is
 written, copied into remotion/videos/<slug>/ and put on the Motion page like a -create video (motion_register). Build the zip's brief with motion_pack."""
 import argparse
 import json
@@ -63,7 +63,7 @@ def check_zip(zip_path: str, replace: bool = False, force: bool = False) -> tupl
         verdict = motion.validate_story(story)                          # the same zod schema as everywhere (never rules copied here)
         if not verdict.get("ok"):
             raise motion.MotionError("story", "story.json: " + "; ".join(f"{e['path']}: {e['message']}" for e in verdict["errors"][:5]))
-        if rel["index.tsx"].file_size < STUB_BYTES and "cast.ts" not in rel:          # a scene in cast.ts leaves a small index.tsx (as in pack_check); the real videos are 7 to 31 KB: a few lines draw no scene, only a frame with a title
+        if rel["index.tsx"].file_size < STUB_BYTES and not {"cast.ts", "scene.ts"} & set(rel):          # a scene in cast.ts or scene.ts leaves a small index.tsx (as in pack_check); the real videos are 7 to 31 KB: a few lines draw no scene, only a frame with a title
             raise motion.MotionError("stub", f"index.tsx is only {rel['index.tsx'].file_size} bytes: it is a stub that draws no scene. Ask the AI to write the real index.tsx "
                                      "(the set, the hero and the parts of every beat, as the example of its look in the pack), then send the zip again.")
         missing = missing_tokens(z.read(rel["index.tsx"]).decode("utf-8", "replace"))

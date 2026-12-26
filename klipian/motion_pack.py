@@ -1,4 +1,4 @@
-"""The pack to give Claude web: python -m klipian.motion_pack [out.zip] [iso|2d|text|ricks|blocky|horor]
+"""The pack to give Claude web: python -m klipian.motion_pack [out.zip] [iso|2d|text|ricks|blocky|horor|mini]
 It holds the rules (DESIGN.md, selected look guide, profile guides), ONLY the code the chosen look imports (remotion/src, followed from the example's imports), the video
 template, the approved example of that look, plus HOW-TO.md (the one conversation and the zip to hand back: the format motion_import reads). Without a look
 it holds the six looks (the page always passes one). Upload it with the brief in ONE message."""
@@ -20,6 +20,7 @@ REMOTION = paths.ROOT / "remotion"
 EXAMPLES = {"iso": ("anak-tangga-eskalator-pulang-l", "perjalanan-koper-di-bandara"), "2d": ("baterai-remote-diputar-putar-k", "habis-makan-permen-anak-jadi-h"),
             "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("tukang-jalan-yang-menggergaji", "penjaga-lapangan-yang-melubang"),
             "blocky": ("di-kota-ini-gedung-pindah-temp", "di-kota-ini-semua-orang-mening"),
+            "mini": ("niatnya-cuma-jaga-es-batu", "niatnya-cuma-mau-beli-bakso"),    # a small thing, a big thing (B207)
             "horor": ("mati-lampu-tangan-ibu-dingin-b",)}    # blocky: the first is Soft 3D (the simple city, createSoft3D, B186), the second the classic finish
 SKIP_FILES = {"TREATMENT.md"}                          # the treatment text of a video is not part of the example
 TEXT = {".ts", ".tsx", ".json", ".mjs", ".md", ".txt"}
@@ -58,6 +59,7 @@ SRC_NOTE = "The code of `src/` is NOT in this pack. Do not invent a component or
 SRC_NOTE_RICKS = "`src/ricks3/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names the kit exports (`Person`, `makeCast`, `Beat`, `RicksScene`, `Captions`, `Shot`, `V`, `RBox`, `PBRMat`, `PHGround`, `Lathe`, `Tube`, `Bevel`, `Extrude`, `Blob`, ...), copy how `examples/ricks/tukang-jalan-yang-menggergaji/` uses them (the gliding camera, the ink line, the lively people, the loop: B184 to B191), never edit `src/`; klipian checks the video when it is imported."
 SRC_NOTE_BLOCKY = "`src/blocky/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/blocky/di-kota-ini-gedung-pindah-temp/` uses them (Soft 3D: index.tsx, cast.ts, world.ts, lens.tsx, sfx.ts; `examples/blocky/di-kota-ini-semua-orang-mening/` is the classic finish), never edit `src/`; klipian checks the video when it is imported."
 SRC_NOTE_HOROR = "`src/horor/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/horor/mati-lampu-tangan-ibu-dingin-b/` uses them (index.tsx, cast.ts, sfx.ts; its voices are not in the pack), never edit `src/`; klipian checks the video when it is imported."
+SRC_NOTE_MINI = "`src/mini/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/mini/niatnya-cuma-jaga-es-batu/` uses them (index.tsx, jam.ts, scene.ts, sfx.ts), never edit `src/`; klipian checks the video when it is imported."
 LITE_HOWTO = HOWTO.split("## What is in this pack")[0] + """## What is in this pack (the SMALL pack: made to cost few tokens)
 - `DESIGN-lite.md`: the rules you must follow (the spec table, layout, text, the quality bar, the hand-back checklist). Read it and the selected look guide in full. Available look guides: {look_guides}.
 - `examples/{looks}/`: the approved video(s) of the look. **Read the first one whole (index.tsx, plan.ts, sfx.ts, set.json or cast.ts and world.tsx, story.json) and copy its structure, its imports and its style: it is the main reference.** Where there is a second one, read it for how it differs (another set, another hero, another way to time the parts). Never reuse their set, hero, people or props.
@@ -222,7 +224,7 @@ def src_closure(starts: list[Path]) -> set[Path]:
 def _kit_sources(looks) -> list[Path]:
     """Include the 3D kits when selected, including modules used only by the examples' sound and set files."""
     sources = []
-    for look, kit in (("ricks", "ricks3"), ("blocky", "blocky"), ("horor", "horor")):
+    for look, kit in (("ricks", "ricks3"), ("blocky", "blocky"), ("horor", "horor"), ("mini", "mini")):
         if look not in looks:
             continue
         sources.extend((REMOTION / "src" / kit).glob("*.ts*"))
@@ -270,7 +272,7 @@ def _build_lite(out: Path, look: str | None) -> Path:
     """The small pack (a free account has few tokens): the rules summary, the API names, catalog.ts, the template and the example of ONE look. No src/ code."""
     looks = [look] if look in EXAMPLES else list(EXAMPLES)
     with outgoing.Zip(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("HOW-TO.md", _howto(LITE_HOWTO.format(looks="/".join(looks), look_guides=_side_designs(looks), ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE_BLOCKY if "blocky" in looks else SRC_NOTE_HOROR if "horor" in looks else SRC_NOTE, **_flow(look))))
+        z.writestr("HOW-TO.md", _howto(LITE_HOWTO.format(looks="/".join(looks), look_guides=_side_designs(looks), ricks_rules=RICKS_RULES if "ricks" in looks else "", src_note=SRC_NOTE_RICKS if "ricks" in looks else SRC_NOTE_BLOCKY if "blocky" in looks else SRC_NOTE_HOROR if "horor" in looks else SRC_NOTE_MINI if "mini" in looks else SRC_NOTE, **_flow(look))))
         _guides(z, looks, lite=True)
         for name, data in _kit_files():
             z.writestr(name, data)

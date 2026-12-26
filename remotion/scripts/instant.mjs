@@ -1,7 +1,7 @@
 // node scripts/instant.mjs <video-folder> <voice audio> [--gl swangle] [--preview]      -> out/<slug>.mp4
 // The instant skill's last step, outside klipian (an AI's own sandbox): the video folder the AI built and the person's voice become the finished MP4,
 // with no klipian app. The folder is copied into videos/<slug>/, the voice converted to 48 kHz mono with Remotion's own ffmpeg, the sounds made by
-// sfx/synth.mjs when they are not there yet, and the video rendered by render.mjs (the approved mix, B15). Looks ricks, blocky and horor then go to about -14 LUFS (B46, B146)
+// sfx/synth.mjs when they are not there yet, and the video rendered by render.mjs (the approved mix, B15). Looks ricks, blocky, horor and mini then go to about -14 LUFS (B46, B146)
 // as scripts/ricksRender.mjs does, when a full ffmpeg is on the PATH (Remotion's ffmpeg has no ebur128).
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -45,7 +45,7 @@ const err = lines.find((l) => l.type === "error"), done = lines.find((l) => l.ty
 if (r.status !== 0 || !done) { console.error(`render failed: ${err?.message ?? `exit ${r.status}`}`); process.exit(1); }
 
 const mp4 = done.out;
-if (["ricks", "blocky", "horor"].includes(JSON.parse(readFileSync(path.join(dest, "story.json"), "utf8")).look)) {      // both are levelled to Shorts loudness (B46, B146)
+if (["ricks", "blocky", "horor", "mini"].includes(JSON.parse(readFileSync(path.join(dest, "story.json"), "utf8")).look)) {      // both are levelled to Shorts loudness (B46, B146)
   const sys = spawnSync("ffmpeg", ["-version"], { encoding: "utf8" });
   if (sys.status === 0) {
     const { toShortsLoudness } = await import("./ricksRender.mjs");
@@ -53,6 +53,6 @@ if (["ricks", "blocky", "horor"].includes(JSON.parse(readFileSync(path.join(dest
     const l = toShortsLoudness(mp4, tmp);
     renameSync(tmp, mp4);
     console.log(`loudness ${l.before} -> ${l.after} LUFS`);
-  } else console.log("NOT CHECKED: no ffmpeg on the PATH, so the ricks/blocky/horor loudness step (-14 LUFS, B46, B146) was skipped");    // shortcut: Remotion's ffmpeg has no ebur128; a JS loudness meter would remove this gap
+  } else console.log("NOT CHECKED: no ffmpeg on the PATH, so the ricks/blocky/horor/mini loudness step (-14 LUFS, B46, B146) was skipped");    // shortcut: Remotion's ffmpeg has no ebur128; a JS loudness meter would remove this gap
 }
 console.log(`MP4: ${mp4}`);

@@ -1,0 +1,256 @@
+{
+  "bible": 1,
+  "look": "mini",
+  "question": "Niatnya cuma jaga es batu, kok malah jadi begini?",
+  "titles": [
+    "Niatnya Cuma Jaga Es Batu, Kok Malah Jadi Begini",
+    "Tugasmu Satu: Jangan Sampai Es Ini Meleleh",
+    "Cuma Jaga Satu Es Batu, Kok Repot Banget?"
+  ],
+  "duration": 74,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6.52,
+      "narration": "Kamu cuma punya satu es batu. Tugasmu satu: jangan sampai dia meleleh.",
+      "text": "Jaga es ini",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jaga es ini",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "atap",
+      "kind": "normal",
+      "dur": 3.92,
+      "narration": "Tapi matahari lagi galak-galaknya. Jadi kamu pasang atap.",
+      "text": "Kepanasan! + Atap",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kepanasan! + Atap",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "dinding",
+      "kind": "normal",
+      "dur": 5.46,
+      "narration": "Tapi angin panas masuk dari samping. Jadi kamu bangun dinding dari seng.",
+      "text": "Angin panas! + Dinding seng",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Angin panas! + Dinding seng",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "busa",
+      "kind": "normal",
+      "dur": 9.38,
+      "narration": "Eh, sengnya malah ikut panas. Jadi kamu lapisi busa tebal. Isinya gelembung gas kecil-kecil, dan panas susah lewat situ.",
+      "text": "Sengnya panas! + Busa",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sengnya panas! + Busa",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pintu",
+      "kind": "normal",
+      "dur": 7.84,
+      "narration": "Tapi tiap kamu masuk ngecek, udara dinginnya tumpah keluar. Jadi kamu pasang pintu, lengkap dengan karet.",
+      "text": "Dinginnya kabur! + Pintu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dinginnya kabur! + Pintu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "belum",
+      "kind": "normal",
+      "dur": 7.36,
+      "narration": "Aman? Belum. Esnya masih netes, cuma lebih pelan. Panas tetap nyelinap sedikit-sedikit.",
+      "text": "Masih netes!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masih netes!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pipa",
+      "kind": "normal",
+      "dur": 9.06,
+      "narration": "Berarti panasnya harus kamu buang. Jadi kamu pasang pipa berisi cairan yang gampang banget menguap. Pas menguap, dia nyedot panas dari dalam.",
+      "text": "+ Pipa",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Pipa",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pompa",
+      "kind": "normal",
+      "dur": 11.22,
+      "narration": "Tapi sekarang cairannya habis jadi gas. Jadi kamu pasang pompa. Gasnya ditekan sampai panas, panasnya dibuang lewat pipa di belakang, dan dia jadi cair lagi.",
+      "text": "Cairannya habis! + Pompa",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Cairannya habis! + Pompa",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 8.18,
+      "narration": "Esnya berhenti netes. Padahal niatmu cuma jaga satu es batu. Sekarang kamu punya kulkas.",
+      "text": "Jadi kulkas",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jadi kulkas",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tapi",
+      "kind": "normal",
+      "dur": 3.15,
+      "narration": "Tinggal satu masalah. Woi, siapa yang nggak nutup pintu?",
+      "text": "Pintunya!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pintunya!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1.91,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Busa penyekat berisi sel tertutup dengan gas yang buruk menghantarkan panas.",
+      "beats": [
+        "busa"
+      ],
+      "sources": [
+        "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10351659"
+      ]
+    },
+    {
+      "text": "Panas tetap masuk lewat dinding dan pintu lemari pendingin meski pintunya tertutup.",
+      "beats": [
+        "belum"
+      ],
+      "sources": [
+        "https://scilit.net/publications/e14af11b1aea64faed29c9055895584b"
+      ]
+    },
+    {
+      "text": "Cairan pendingin menguap di dalam sambil menyerap panas; kompresor menekan gasnya sampai panas, pipa di luar membuang panas itu dan gasnya jadi cair lagi.",
+      "beats": [
+        "pipa",
+        "pompa"
+      ],
+      "sources": [
+        "https://www.danfoss.com/en/about-danfoss/our-businesses/cooling/the-fridge-how-it-works",
+        "https://www.ifixit.com/Wiki/How_a_Refrigerator_Works"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Tugasnya cuma satu: jangan sampai es batunya meleleh. Tiap solusi malah bikin masalah baru. Cara kerjanya nyata; tempat, para tukang dan urutan ceritanya rekaan. Sumber: Danfoss, iFixit, paten US 10351659.",
+    "hashtags": [
+      "#sains",
+      "#caraKerja",
+      "#esbatu",
+      "#shorts"
+    ]
+  },
+  "thumb": "Cuma jaga *es batu*?",
+  "needs": [
+    "Teras panas, piring seng, satu es batu setinggi rumah untuk para tukang",
+    "Mandor berhelm putih dan delapan tukang balok mainan",
+    "Atap, dinding seng, busa, pintu berkaret, pipa pendingin, pompa",
+    "Sudut dekat di dalam busa dan di dalam pipa"
+  ],
+  "captions": true,
+  "music": {
+    "track": "none"
+  }
+}

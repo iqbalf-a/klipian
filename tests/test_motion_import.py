@@ -128,7 +128,7 @@ class RoundTrip(unittest.TestCase):
             zp = Path(tempfile.mkdtemp()) / f"{new}.zip"
             zp.write_bytes(buf.getvalue())
             try:
-                if slug in recent and look != "horor":                # horror has no set kind, sound names or faces to compare (B42 is judged by eye); any other copy of a recent video breaks the uniqueness rules: refused, nothing left behind
+                if slug in recent and look not in ("horor", "mini"):   # horror and mini have no set kind, sound names or faces to compare (B42 is judged by eye); any other copy of a recent video breaks the uniqueness rules: refused, nothing left behind
                     with self.assertRaises(motion.MotionError):
                         motion_import.import_zip(str(zp))
                     self.assertFalse((motion.videos_root() / new).exists())
@@ -201,7 +201,7 @@ class RoundTrip(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         with zipfile.ZipFile(motion_skill.build_gemini(tmp / "g.zip")) as z:
             names = z.namelist()
-            self.assertEqual(sorted(names), ["SKILL.md", "knowledge-2d.md", "knowledge-blocky.md", "knowledge-horor.md", "knowledge-iso.md", "knowledge-ricks.md", "knowledge-text.md", "timewav.py", "voicelib.py"])   # only .md/.txt, every look
+            self.assertEqual(sorted(names), ["SKILL.md", "knowledge-2d.md", "knowledge-blocky.md", "knowledge-horor.md", "knowledge-iso.md", "knowledge-mini.md", "knowledge-ricks.md", "knowledge-text.md", "timewav.py", "voicelib.py"])   # only .md/.txt, every look
             self.assertIn("=== FILE: pack/HOW-TO.md ===", z.read("knowledge-2d.md").decode("utf-8"))
         reply = "intro\n=== FILE: abc/story.json ===\n```json\n{\"a\": 1}\n```\n**=== FILE: abc/index.tsx ===**\n```tsx\nconst x = 1;\n```\nNot checked: render"
         with zipfile.ZipFile(motion_skill.unbundle(reply, tmp / "abc.zip")) as z:
@@ -263,10 +263,10 @@ class RoundTrip(unittest.TestCase):
         for look in motion_pack.EXAMPLES:                                 # the small pack: no src code, the example of the look, far smaller
             with zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "l.zip", look, lite=True)) as z:
                 names = z.namelist()
-                self.assertTrue(sum(i.file_size for i in z.infolist()) < (sizes[look] if look in ("ricks", "blocky", "horor") else sizes[look] // 2), look)   # ricks, blocky: the small pack still carries the kit to read (2026-12-01, B163)
+                self.assertTrue(sum(i.file_size for i in z.infolist()) < (sizes[look] if look in ("ricks", "blocky", "horor", "mini") else sizes[look] // 2), look)   # ricks, blocky: the small pack still carries the kit to read (2026-12-01, B163)
             for need in ("HOW-TO.md", "DESIGN-lite.md", "design-api.md"):
                 self.assertIn(need, names)
-            self.assertFalse([n for n in names if n.startswith("src/") and not (look in ("ricks", "blocky", "horor") and n.startswith("src/") )])          # no code: the brief carries the catalogue (looks ricks, blocky: their kit and what it imports, to read; B163)
+            self.assertFalse([n for n in names if n.startswith("src/") and not (look in ("ricks", "blocky", "horor", "mini") and n.startswith("src/") )])          # no code: the brief carries the catalogue (looks ricks, blocky: their kit and what it imports, to read; B163)
             if look == "ricks":
                 self.assertTrue([n for n in names if n.startswith("src/ricks3/")] and "examples/ricks/tukang-jalan-yang-menggergaji/cast.ts" in names)
             self.assertIn("profiles/sebatang-cerita.md", names)
