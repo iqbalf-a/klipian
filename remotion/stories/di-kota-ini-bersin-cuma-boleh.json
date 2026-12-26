@@ -6,12 +6,12 @@
   "Dua Belas Tahun Menahan Bersin demi Satu Kota",
   "Sekali Bersin, Satu Kota Pindah ke Pinggir Laut"
  ],
- "duration": 124.0,
+ "duration": 123.08,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 7.1,
+   "dur": 7.444,
    "narration": "Di kota ini, bersin cuma boleh sekali setahun. Dan aku belum pernah bersin sejak lahir.",
    "text": "Bersin sekali setahun",
    "scene": {
@@ -28,7 +28,7 @@
   {
    "id": "genteng",
    "kind": "normal",
-   "dur": 10.0,
+   "dur": 9.531,
    "narration": "Soalnya, bersin di sini kencang banget. Pak RT bersin sekali, genteng satu gang terbang. Dia minta maaf ke empat puluh rumah.",
    "text": "Genteng satu gang",
    "scene": {
@@ -45,7 +45,7 @@
   {
    "id": "jatah",
    "kind": "normal",
-   "dur": 13.3,
+   "dur": 11.925,
    "narration": "Orang-orang nyimpen jatahnya buat yang penting. Tukang sate, buat ngipas seribu tusuk. Kakakku, buat ngeringin jemuran sekampung. Ada juga yang kelepasan pas nikahan. Tamunya ketemu di kota sebelah.",
    "text": "Jatahnya buat apa?",
    "scene": {
@@ -62,7 +62,7 @@
   {
    "id": "merica",
    "kind": "normal",
-   "dur": 3.8,
+   "dur": 4.664,
    "narration": "Makanya, beli merica di sini harus nunjukin KTP.",
    "text": "Beli merica pakai KTP",
    "scene": {
@@ -79,7 +79,7 @@
   {
    "id": "jepit",
    "kind": "normal",
-   "dur": 9.5,
+   "dur": 9.816,
    "narration": "Tiap hidungku gatal, Ibu langsung ngejepit pakai jepit jemuran. “Simpan. Nanti ada gunanya.” Umurku dua belas. Jatahku masih dua belas.",
    "text": "Simpan dulu",
    "scene": {
@@ -96,7 +96,7 @@
   {
    "id": "jangan",
    "kind": "normal",
-   "dur": 5.2,
+   "dur": 5.34,
    "narration": "Anehnya, hidungku justru paling gatal pas Ibu bilang, “Jangan bersin, ya.”",
    "text": "Malah tambah gatal",
    "scene": {
@@ -113,7 +113,7 @@
   {
    "id": "awan",
    "kind": "normal",
-   "dur": 10.5,
+   "dur": 8.44,
    "narration": "Masalahnya, debu dari semua bersin itu nggak pernah hilang. Dia ngumpul di atas kota, jadi awan hitam. Dan tadi pagi, awannya turun.",
    "text": "Awan dari debu bersin",
    "scene": {
@@ -130,7 +130,7 @@
   {
    "id": "lantai",
    "kind": "normal",
-   "dur": 8.1,
+   "dur": 7.414,
    "narration": "Jam sembilan, puncak menara hilang. Jam sepuluh, lantai lima. Jam sebelas, orang lantai dua turun bawa kasur.",
    "text": "Tinggal dua lantai",
    "scene": {
@@ -147,7 +147,7 @@
   {
    "id": "puh",
    "kind": "normal",
-   "dur": 9.5,
+   "dur": 8.242,
    "narration": "Satu-satunya cara, ditiup pakai bersin. Tapi jatah semua orang udah habis. Pak RT nyium merica sekarung. Yang keluar cuma, “Puh.”",
    "text": "Yang keluar cuma puh",
    "scene": {
@@ -164,7 +164,7 @@
   {
    "id": "nengok",
    "kind": "normal",
-   "dur": 8.6,
+   "dur": 8.474,
    "narration": "Terus, satu kota nengok ke aku. Ibu megang jepitnya. “Sekarang gunanya.” Jepitnya dilepas. Semua orang langsung meluk tiang.",
    "text": "Semua lihat aku",
    "scene": {
@@ -181,7 +181,7 @@
   {
    "id": "hilang",
    "kind": "normal",
-   "dur": 8.1,
+   "dur": 9.189,
    "narration": "Ha... Ha... Hilang. Gatalnya malah hilang. Merica nggak mempan. Bulu ayam nggak mempan. Awannya udah nyentuh rambutku.",
    "text": "Gatalnya hilang",
    "scene": {
@@ -198,7 +198,7 @@
   {
    "id": "bisik",
    "kind": "normal",
-   "dur": 4.8,
+   "dur": 4.861,
    "narration": "Terus Ibu senyum. Dia bisik di kupingku, “Jangan bersin, ya.”",
    "text": "Jangan bersin, ya",
    "scene": {
@@ -215,7 +215,7 @@
   {
    "id": "hatchi",
    "kind": "normal",
-   "dur": 6.7,
+   "dur": 7.978,
    "narration": "Hatchi! Dua belas tahun keluar semua. Awannya langsung bolong. Birunya sampai ke ujung kota.",
    "text": "Hatchi!",
    "scene": {
@@ -232,7 +232,7 @@
   {
    "id": "pantai",
    "kind": "normal",
-   "dur": 10.0,
+   "dur": 10.182,
    "narration": "Rumah-rumah masih berdiri. Cuma, saking kencangnya, kotanya mundur. Di depan rumah kami, sekarang ada laut. Ibu ngangguk. “Nah, jadi dekat pantai.”",
    "text": "Kotanya mundur",
    "scene": {
@@ -249,7 +249,7 @@
   {
    "id": "adik",
    "kind": "result",
-   "dur": 8.1,
+   "dur": 8.88,
    "narration": "Sekarang, jepitnya dipakai adikku. Kubilang, “Simpan. Nanti ada gunanya.” Dia ngangguk. Terus aku keceplosan. “Jangan bersin, ya.”",
    "text": "Jepitnya turun-temurun",
    "scene": {
