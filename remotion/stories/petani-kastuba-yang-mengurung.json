@@ -1,0 +1,272 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Petani Kastuba yang Mengurung Bunganya di Tempat Gelap",
+  "titles": [
+    "Petani Kastuba yang Mengurung Bunganya di Tempat Gelap",
+    "Bunga Natal Dikurung Gelap, Kok Malah Merah?",
+    "Kenapa Kastuba Galih Merah, Punya Tigor Hijau?"
+  ],
+  "duration": 65.58,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.11,
+      "narration": "Mas Galih mengurung bunga Natalnya dalam gelap.",
+      "text": "Bunga Natal dikurung!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bunga Natal dikurung!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "saingan",
+      "kind": "normal",
+      "dur": 6.22,
+      "narration": "Bang Tigor juga menanam kastuba. Yang paling merah dapat pesanan hotel, tiga ratus pot.",
+      "text": "Rebutan pesanan 300 pot",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan pesanan 300 pot",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 3.56,
+      "narration": "Tigor ngakak. \"Bunga kok dihukum, Mas? Salah apa?\"",
+      "text": "Ejekan Tigor",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ejekan Tigor",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kain",
+      "kind": "normal",
+      "dur": 7.11,
+      "narration": "Galih diam saja. Tiap sore, kain hitam ia tarik rapat. Empat belas jam, baru dibuka pagi.",
+      "text": "Gelap 14 jam",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gelap 14 jam",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lampu",
+      "kind": "normal",
+      "dur": 4.44,
+      "narration": "Kebun Tigor malah terang. Lampunya menyala semalaman, biar cepat besar.",
+      "text": "Lampu menyala semalaman",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lampu menyala semalaman",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "beda",
+      "kind": "normal",
+      "dur": 6.22,
+      "narration": "Sebulan kemudian, pucuk kastuba Galih mulai merah. Punya Tigor subur, tinggi, tapi hijau semua.",
+      "text": "Merah lawan hijau",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Merah lawan hijau",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tambah",
+      "kind": "normal",
+      "dur": 4.0,
+      "narration": "Tigor panik. Lampunya malah ia tambah. \"Kurang terang, nih!\"",
+      "text": "Lampunya ditambah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lampunya ditambah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "senter",
+      "kind": "normal",
+      "dur": 7.11,
+      "narration": "Suatu malam, ia mengintip ke balik kain Galih sambil menyalakan senter. \"Matikan, Bang!\" Galih sampai melompat.",
+      "text": "Senter di kebun gelap",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Senter di kebun gelap",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 8.89,
+      "narration": "Rahasianya, kastuba mengukur panjang malam. Kalau gelapnya panjang tanpa terputus, daun atasnya berubah merah. Cahaya sedikit saja bisa menundanya berminggu-minggu.",
+      "text": "Kastuba mengukur malam",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kastuba mengukur malam",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hotel",
+      "kind": "normal",
+      "dur": 7.11,
+      "narration": "Hari pengiriman tiba. Orang hotel melirik pot Tigor. \"Ini kastuba atau bayam?\" Pesanannya jatuh ke Galih.",
+      "text": "Kastuba atau bayam?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kastuba atau bayam?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 7.11,
+      "narration": "Sorenya, Tigor datang membawa sarung. \"Cukup buat satu kebun, Mas?\" Galih cuma menarik kain hitamnya lagi.",
+      "text": "Tigor membawa sarung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tigor membawa sarung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Kastuba butuh malam yang panjang dan gelap agar daun atasnya (braktea) berwarna; petani menutupnya dengan kain hitam sekitar 14 sampai 14,5 jam tiap malam.",
+      "beats": [
+        "hook",
+        "kain",
+        "beda",
+        "rahasia"
+      ],
+      "sources": [
+        "https://aggie-horticulture.tamu.edu/ornamental/the-texas-poinsettia-producers-guide/cultural-characteristics",
+        "https://extension.sdstate.edu/are-you-photoperiodic-poinsettias-are-explanation-unique-plant-process"
+      ]
+    },
+    {
+      "text": "Cahaya lemah di malam hari sudah membatalkan efek gelap dan bisa menunda kastuba beberapa minggu; berjalan membawa senter pun bisa mengganggu jadwalnya.",
+      "beats": [
+        "lampu",
+        "senter",
+        "rahasia"
+      ],
+      "sources": [
+        "https://aggie-horticulture.tamu.edu/ornamental/the-texas-poinsettia-producers-guide/cultural-characteristics",
+        "https://extension.sdstate.edu/are-you-photoperiodic-poinsettias-are-explanation-unique-plant-process"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Mas Galih mengurung bunga Natalnya dalam gelap, dan Bang Tigor menertawakannya. Kastuba yang memerah karena malam panjang itu nyata. Tokoh, pesanan hotel dan jalannya lomba adalah rekaan. Sumber: Texas A&M AgriLife Extension dan SDSU Extension.",
+    "hashtags": [
+      "#kastuba",
+      "#bunganatal",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Bunga Natal kok *dikurung*?",
+  "needs": [
+    "Dua kebun kastuba dalam pot yang bersebelahan di desa bunga dataran tinggi, siang dan malam",
+    "Mas Galih, Bang Tigor, pembeli dari hotel dan pekerja kebun",
+    "Rangka dengan kain hitam yang ditarik menutup dan membuka deretan pot",
+    "Kastuba yang pucuknya berubah dari hijau ke merah, dan kastuba yang tetap hijau",
+    "Untaian lampu kebun Tigor, senter, sarung",
+    "Potongan penjelasan: malam panjang utuh lawan malam yang terputus cahaya"
+  ],
+  "captions": true,
+  "music": {
+    "track": "bed-waltz"
+  }
+}
