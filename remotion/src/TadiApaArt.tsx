@@ -132,7 +132,7 @@ export const TadiApaAvatar: React.FC = () => <AbsoluteFill style={{ background: 
 export const TadiApaBanner: React.FC = () => { useFonts(); return <AbsoluteFill style={{ background: "#030405" }}>
   <ThreeCanvas width={2048} height={1152} shadows camera={{ fov: 62, near: 0.03, far: 20 }} gl={{ antialias: true, preserveDrawingBuffer: true }}><Stage make={bannerSet} eye={[0, 1.55, 0]} look={[0, 1.55, -1]} /></ThreeCanvas>
   {/* safe area for every screen: 1235 x 338, centred (x 406..1641, y 407..745). The words are paint on the wall: multiplied, so the torch lights them */}
-  <div style={{ position: "absolute", left: 574, width: 900, top: 446, textAlign: "center", fontFamily: FONT_BOLD, fontWeight: 700, color: "#2a1810", mixBlendMode: "multiply" }}><div style={{ fontSize: 156, lineHeight: 1, letterSpacing: -2 }}>Tadi Apa?</div><div style={{ marginTop: 18, fontSize: 34 }}>cerita pendek dari kejadian biasa di rumah</div></div>
+  <div style={{ position: "absolute", left: 574, width: 900, top: 476, textAlign: "center", fontSize: 192, lineHeight: 1, letterSpacing: -2, fontFamily: FONT_BOLD, fontWeight: 700, color: "#2a1810", mixBlendMode: "multiply" }}>Tadi Apa?</div>
   <Film corners="radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(0,0,0,.5) 100%)" noise={0.14} />
 </AbsoluteFill>; };
 

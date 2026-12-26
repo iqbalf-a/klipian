@@ -41,6 +41,7 @@ An ordinary moment at home in which one thing is not right. The viewer follows a
 - Never tell the turn in the title, the thumbnail or the first comment.
 - Username: `@tadiapa.id` everywhere when free (2026-12-25: not found on YouTube and TikTok, not checked on Instagram); `@tadiapa` on YouTube when free. TikTok and Instagram `@tadiapa` are taken.
 - A separate channel, "Tadi Siapa" (`@tadisiapastudio`), makes animated horror too. Do not use its name, picture or stories.
+- **No tagline on the banner [ian, 2026-12-26].** Only the name: a line such as "cerita pendek ..." makes it look made up before anyone watches. The pictures never call it fiction and never claim it is a true story; the channel description keeps the fiction line (DESIGN-horor.md 15 m).
 - Not made for kids.
 
 ## Topics
