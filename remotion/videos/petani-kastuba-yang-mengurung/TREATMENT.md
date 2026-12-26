@@ -1,7 +1,7 @@
 ## Benchmark
 Learn: short-day poinsettia growing guides (black cloth from late afternoon to morning, one torch in the aisle can spoil it) for what the shed, the cloth and the tops really look like; `tukang-jalan-yang-menggergaji` for the camera and the faces (B204).
 Do not take: its street, people, machines, carpet, words, colours or sounds; nothing of the strawberry, cranberry or turf videos.
-Place (ian, 2026-12-26): a city roof, not a village: the hotel stands in the background, and the lit city makes the black cloth necessary.
+place: atap | the roof of a city building beside a flyover, the hotel behind it | the lit city shows why the flowers need the black cloth, and the customer is in the picture | not: a village farm, a modern greenhouse
 ## Structures
 1. Opens on a farmer dragging a black cloth over a bank of flowers; two plots, one dark, one full of lamps; the turn is a torch seen from inside the dark; ends with the rival bringing a sarong as his cloth.
 2. Opens on delivery day, a red bank beside a green one; rewinds to the first evening; the turn is the clock; ends on an empty bench.

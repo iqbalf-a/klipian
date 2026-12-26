@@ -133,9 +133,10 @@ Do not take: <their characters, designs, melodies, shots, logos>
 ## Choice
 <the number and why; the first idea that comes to mind is usually the cliche>
 signature-moment: <beat id> | <the move only this video does, 2 to 4 words>
+place: <kind, one word> | <where exactly> | <why this story happens there> | not: <two other places weighed>
 ```
 
-Rules: the three structures differ in opening image, turn and ending (not only in wording); the chosen one differs from each of the last 10 videos on at least 4 of the 6 axes (structure, opening, signature move, camera path, music, ending: `styleCheck.mjs` prints the B71 six-axes line). Copy the `signature-moment:` line into a comment of `plan.ts` (the checker reads it there). In look ricks stage 1 the treatment is written with the story; stage 2 keeps it.
+Rules: the three structures differ in opening image, turn and ending (not only in wording); the chosen one differs from each of the last 10 videos on at least 4 of the 6 axes (structure, opening, signature move, camera path, music, ending: `styleCheck.mjs` prints the B71 six-axes line). Copy the `signature-moment:` line into a comment of `plan.ts` (the checker reads it there). In look ricks stage 1 the treatment is written with the story; stage 2 keeps it. The `place:` line is for look ricks (B206): the place follows the topic, never a village by habit; `desa` only when the story cannot happen elsewhere.
 
 ## 3. Build
 

@@ -202,6 +202,13 @@ async function b48() {
   }
   const themed = others.filter((o) => me.theme && o.theme === me.theme).length, staged = others.filter((o) => me.stage && o.stage === me.stage).length;
   add("INFO", `B48: the colour set "${me.theme || "cream"}" is in ${themed} of the recent videos, the stage "${me.stage || "slab"}" in ${staged}; pick the least used (the brief asks not to repeat the one of the video before: ${others[0]?.name ?? "none"} used "${others[0]?.theme || "cream"}" and "${others[0]?.stage || "slab"}")`);
+  // B206 (ian 2026-12-26): a ricks video names its place in TREATMENT.md before the set is built; the village is not the default. Videos older than the rule are not asked.
+  if (isRicks3 && when(mine) >= Date.UTC(2026, 11, 26) / 1000) {
+    const read = (d, f) => (existsSync(path.join(d, f)) ? readFileSync(path.join(d, f), "utf8") : "");
+    const placeOf = (d) => /^place:\s*(\w+)\s*\|\s*\S[^|]*\|\s*\S[^|]*\|\s*not:\s*\S.*,\s*\S/m.exec(read(d, "TREATMENT.md"))?.[1].toLowerCase(), village = (d) => /<House\b/.test(read(d, "world.tsx"));
+    const kind = placeOf(dir), same = recent.map((r) => path.join(vroot, r.name)).filter((d) => usesRicks3(d) && kind && (placeOf(d) ?? (village(d) ? "desa" : "")) === kind).map((d) => path.basename(d));
+    add(!kind ? "FAIL" : same.length || (village(dir) && kind !== "desa") ? "FLAG" : "PASS", `B206: the place: ${!kind ? "TREATMENT.md has no `place: <kind> | <where> | <why there> | not: <two others>`: choose it from the topic, the village is not the default" : same.length ? `"${kind}" is also the place of ${same.join(", ")}: choose another place` : village(dir) && kind !== "desa" ? `"${kind}", but world.tsx still builds village houses (<House>)` : `"${kind}", chosen in TREATMENT.md, not in the recent ricks videos`}`);
+  }
   add("HUMAN", "B48: icon, texture, font treatment, hero, backdrop and every prop are also not in the recent videos (grep their index.tsx and set.json)");
   // B71 (Q3, from lemo-opuscar's "not the demo again"): the video differs from EACH of the last 10 on at least 4 of the 6 axes: structure, opening, signature move, camera path, music, ending.
   // An axis only counts when both videos state it (a camera or transition on the first/last beat, a `signature-moment:` comment, a music track). 3 or more equal axes with one video = FLAG.
