@@ -1,0 +1,315 @@
+{
+ "bible": 1,
+ "question": "Di Kota Ini, Bersin Cuma Boleh Sekali Setahun",
+ "titles": [
+  "Di Kota Ini, Bersin Cuma Boleh Sekali Setahun",
+  "Dua Belas Tahun Menahan Bersin demi Satu Kota",
+  "Sekali Bersin, Satu Kota Pindah ke Pinggir Laut"
+ ],
+ "duration": 124.0,
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 7.1,
+   "narration": "Di kota ini, bersin cuma boleh sekali setahun. Dan aku belum pernah bersin sejak lahir.",
+   "text": "Bersin sekali setahun",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Bersin sekali setahun"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "genteng",
+   "kind": "normal",
+   "dur": 10.0,
+   "narration": "Soalnya, bersin di sini kencang banget. Pak RT bersin sekali, genteng satu gang terbang. Dia minta maaf ke empat puluh rumah.",
+   "text": "Genteng satu gang",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Genteng satu gang"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "jatah",
+   "kind": "normal",
+   "dur": 13.3,
+   "narration": "Orang-orang nyimpen jatahnya buat yang penting. Tukang sate, buat ngipas seribu tusuk. Kakakku, buat ngeringin jemuran sekampung. Ada juga yang kelepasan pas nikahan. Tamunya ketemu di kota sebelah.",
+   "text": "Jatahnya buat apa?",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Jatahnya buat apa?"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "merica",
+   "kind": "normal",
+   "dur": 3.8,
+   "narration": "Makanya, beli merica di sini harus nunjukin KTP.",
+   "text": "Beli merica pakai KTP",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Beli merica pakai KTP"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "jepit",
+   "kind": "normal",
+   "dur": 9.5,
+   "narration": "Tiap hidungku gatal, Ibu langsung ngejepit pakai jepit jemuran. “Simpan. Nanti ada gunanya.” Umurku dua belas. Jatahku masih dua belas.",
+   "text": "Simpan dulu",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Simpan dulu"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "jangan",
+   "kind": "normal",
+   "dur": 5.2,
+   "narration": "Anehnya, hidungku justru paling gatal pas Ibu bilang, “Jangan bersin, ya.”",
+   "text": "Malah tambah gatal",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Malah tambah gatal"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "awan",
+   "kind": "normal",
+   "dur": 10.5,
+   "narration": "Masalahnya, debu dari semua bersin itu nggak pernah hilang. Dia ngumpul di atas kota, jadi awan hitam. Dan tadi pagi, awannya turun.",
+   "text": "Awan dari debu bersin",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Awan dari debu bersin"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "lantai",
+   "kind": "normal",
+   "dur": 8.1,
+   "narration": "Jam sembilan, puncak menara hilang. Jam sepuluh, lantai lima. Jam sebelas, orang lantai dua turun bawa kasur.",
+   "text": "Tinggal dua lantai",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Tinggal dua lantai"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "puh",
+   "kind": "normal",
+   "dur": 9.5,
+   "narration": "Satu-satunya cara, ditiup pakai bersin. Tapi jatah semua orang udah habis. Pak RT nyium merica sekarung. Yang keluar cuma, “Puh.”",
+   "text": "Yang keluar cuma puh",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Yang keluar cuma puh"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "nengok",
+   "kind": "normal",
+   "dur": 8.6,
+   "narration": "Terus, satu kota nengok ke aku. Ibu megang jepitnya. “Sekarang gunanya.” Jepitnya dilepas. Semua orang langsung meluk tiang.",
+   "text": "Semua lihat aku",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Semua lihat aku"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "hilang",
+   "kind": "normal",
+   "dur": 8.1,
+   "narration": "Ha... Ha... Hilang. Gatalnya malah hilang. Merica nggak mempan. Bulu ayam nggak mempan. Awannya udah nyentuh rambutku.",
+   "text": "Gatalnya hilang",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Gatalnya hilang"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "bisik",
+   "kind": "normal",
+   "dur": 4.8,
+   "narration": "Terus Ibu senyum. Dia bisik di kupingku, “Jangan bersin, ya.”",
+   "text": "Jangan bersin, ya",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Jangan bersin, ya"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "hatchi",
+   "kind": "normal",
+   "dur": 6.7,
+   "narration": "Hatchi! Dua belas tahun keluar semua. Awannya langsung bolong. Birunya sampai ke ujung kota.",
+   "text": "Hatchi!",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Hatchi!"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "pantai",
+   "kind": "normal",
+   "dur": 10.0,
+   "narration": "Rumah-rumah masih berdiri. Cuma, saking kencangnya, kotanya mundur. Di depan rumah kami, sekarang ada laut. Ibu ngangguk. “Nah, jadi dekat pantai.”",
+   "text": "Kotanya mundur",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kotanya mundur"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "adik",
+   "kind": "result",
+   "dur": 8.1,
+   "narration": "Sekarang, jepitnya dipakai adikku. Kubilang, “Simpan. Nanti ada gunanya.” Dia ngangguk. Terus aku keceplosan. “Jangan bersin, ya.”",
+   "text": "Jepitnya turun-temurun",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Jepitnya turun-temurun"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 0.7,
+   "narration": "",
+   "text": "Bersin sekali setahun",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Bersin sekali setahun"
+     }
+    ]
+   },
+   "sfx": "none"
+  }
+ ],
+ "claims": [],
+ "post": {
+  "description": "Bersin di kota ini cuma boleh sekali setahun. Aku nahan dua belas tahun, sampai awan hitam turun dan semua orang nengok ke aku.",
+  "hashtags": [
+   "#animasi",
+   "#ceritalucu",
+   "#shorts"
+  ]
+ },
+ "thumb": "Kenapa *dilarang bersin*?",
+ "needs": [
+  "hook — PUNCAK (besar): jalan kota ramai dari sudut lebar, seorang bapak bersin, gelombang angin menyapu jalan, payung dan daun beterbangan, warga berpegangan. Anak berdiri di tengah dengan jepit jemuran di hidung.",
+  "genteng — PUNCAK (kecil): Pak RT mengambil napas, bersin, genteng satu gang terangkat berurutan. Potong ke Pak RT di depan pintu ke sekian dengan catatan panjang.",
+  "jatah — Tiga gambar cepat: bara sate menyala serentak, jemuran berkibar lurus, pelaminan dengan kursi tamu yang kosong dan tamu nyangkut jauh di papan batas kota.",
+  "merica — Penjual merica di balik kaca tebal seperti loket, pembeli menyodorkan KTP, satu butir merica ditimbang.",
+  "jepit — Tangan Ibu memasang jepit ke hidung anak, dua wajah dalam satu bingkai. Papan angka 12 muncul. Jepit terlihat jelas.",
+  "jangan — Tanam jalan keluar: Ibu bicara, mata anak langsung berair dan hidungnya bergerak. Tahan wajah anak.",
+  "awan — PUNCAK (besar): awan hitam raksasa di atas gedung, bayangannya merayap menutup jalan, burung terbang pergi, warga serempak mendongak.",
+  "lantai — Kamera sama, awan makin rendah di gedung yang sama. Papan jam berganti. Warga keluar pintu sambil menggotong kasur.",
+  "puh — Tanpa efek besar dengan sengaja: ancang-ancang Pak RT sangat serius, lalu hanya satu butir debu keluar. Warga lemas.",
+  "nengok — PUNCAK (kecil): kepala warga menoleh serempak ke anak, garis fokus ke jepit. Jepit dilepas, semua orang berlari memeluk tiang.",
+  "hilang — Ancang-ancang besar lalu batal, tanpa efek. Dua usaha cepat. Awan hitam menyentuh ujung rambut anak.",
+  "bisik — Dekat dan tenang, dua wajah di bawah awan. Hidung anak mulai bergerak. Semua gerak kota berhenti menunggu.",
+  "hatchi — PUNCAK TERBESAR, sekitar 2 detik: potong ke gambar sangat lebar, gelombang dari anak menyapu seluruh kota, awan terbelah lingkaran dan cahaya matahari jatuh ke jalan. Warga berkibar di tiang.",
+  "pantai — Pintu rumah dibuka, laut persis di depan. Bekas geseran panjang di tanah di belakang kota. Ibu sudah membawa kursi pantai.",
+  "adik — Anak memasang jepit ke hidung adiknya dengan gaya Ibu. Mata adik berair, wajah anak berubah panik. Kembali ke jalan ramai dan sudut kamera pembuka."
+ ],
+ "look": "blocky",
+ "music": {
+  "track": "none"
+ }
+}
