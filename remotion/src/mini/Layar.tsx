@@ -38,7 +38,7 @@ export const TagLayer: React.FC<{ tags: Tag[]; t: number }> = ({ tags, t }) => {
 };
 /** a whole mini video: the world, what a video lays over it (`children`), one tag at a time (`tag` false hides it) and the words of the voice */
 export const Mini: React.FC<{ make: (gl: T.WebGLRenderer) => World; lens?: Partial<Lens>; words: { w: string; a: number; b: number }[]; tags: Tag[]; total: number; filter?: string; tag?: boolean; children?: React.ReactNode }> = ({ make, lens, words, tags, total, filter, tag = true, children }) => {
-  useFonts(); const t = useCurrentFrame() / 30;
+  useFonts(); const t = Math.min(useCurrentFrame() / 30, total - 1 / 30);      // the app may time the video a little longer than the clock: hold the last frame, never start the first one twice
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <AbsoluteFill style={{ filter }}><View t={t} make={make} lens={{ blur: 1.6, ao: 0.55, exposure: 0.92, maxblur: 0.011, ...lens }} /></AbsoluteFill>
