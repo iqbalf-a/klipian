@@ -30,7 +30,7 @@ def check_motion() -> tuple[str, str]:
     import re
     import threading
     from http.server import ThreadingHTTPServer
-    from . import hashtags, motion, paths, profiles, sched, schedule, youtube
+    from . import hashtags, motion, motion_cloud, paths, profiles, sched, schedule, youtube
     from .ffmpeg_tools import probe
     from .server import Handler
 
@@ -40,6 +40,8 @@ def check_motion() -> tuple[str, str]:
     problems: list[str] = []
     tiny = json.loads((FIXTURES / "motion" / "tiny-story.json").read_text(encoding="utf-8"))
     old_durations = motion.DURATIONS
+    old_inbox = motion_cloud.inbox
+    motion_cloud.inbox = lambda: paths.workspace_dir() / "no-cloud-topics"      # the repo's real cloud topics would land in this list (tests/test_motion_cloud.py checks them)
     motion.DURATIONS = (2,) + tuple(old_durations)                      # a 2-second video, only here: the real lengths are 30, 45 and 60
     for pid in ("mo1", "mo2"):
         profiles.write_meta(pid, {"name": pid, "color": "#336699", "defaults": {}})
@@ -487,6 +489,7 @@ def check_motion() -> tuple[str, str]:
         quiet.__exit__(None, None, None)
         if srv:
             srv.shutdown()
+        motion_cloud.inbox = old_inbox
         motion.DURATIONS = old_durations
         paths._profile.reset(tok)
     if problems:
@@ -747,7 +750,7 @@ def check_voice() -> tuple[str, str]:
 # check: the motion brief carries the Style Bible's musts (remotion/DESIGN.md section 0b, B16): the free hook, the small optional
 # sting (its words the video's own), the loop-back outro with no mascot, and no old wording. Builds the brief only: no AI call, no workspace read.
 def check_motion_brief() -> tuple[str, str]:
-    from . import motion, profiles
+    from . import motion, paths, profiles
     ok, why = motion._node.ready()
     if not ok:
         return SKIP, why
@@ -835,8 +838,8 @@ def check_motion_brief() -> tuple[str, str]:
             problems.append("a project saved with look auto gets the 2d brief and the 2d token (B138)")
         motion.build_brief({**base, "options": {"kind": "otomatis", "music": "sunny", "look": "iso"}})      # the template kind ignores the look: no error
         short = motion.short_command({"topic": "Kenapa colokan panas", "duration": 45, "notes": "", "options": {"music": motion.suggest_music("Kenapa colokan panas")}})
-        if short != '-create 45 "Kenapa colokan panas"':
-            problems.append(f"the short command of a default 45 s project is -create 45 \"<topic>\", not {short!r}")
+        if short != f'-create 45 profile={paths.current_profile()} "Kenapa colokan panas"':
+            problems.append(f"the short command of a default 45 s project is -create 45 profile=<the current one> \"<topic>\", not {short!r}")
         short = motion.short_command({"topic": "Kenapa \"colokan\" panas", "duration": 30, "notes": "fokus ke a", "look": "iso", "options": {"loop": False, "music": "glow", "voiceTargets": ["googleai"]}})
         for want in ("-create 2.5d 30", "noloop", "musik=glow", "suara=googleai", 'catatan="fokus ke a"', "Kenapa 'colokan' panas"):
             if want not in short:
