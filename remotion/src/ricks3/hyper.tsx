@@ -2,8 +2,8 @@
    ANIME way (B115 b, ian 2026-12-05: "efek hiperbola terlalu flat, coba research efek anime"): an impact frame (2 to 3 frames of stark black and white), a
    hit-stop (the picture holds on the hit), a camera punch and shake, cel-shaded smoke and dust with ink outlines that grow fast and break up by SHRINKING (anime
    smoke never just fades), a shockwave ring with flying shards, 3D motion lines trailing a flying thing, manga focus lines in ink, and every effect drawn ON
-   TWOS (its time held 2 frames, 15 drawings a second) so it snaps like hand-drawn cels. Only on a beat the voice exaggerates (one or two per video, the strongest
-   on the turn or the punchline), never as decoration. Pure functions of the scene's seconds `t`, at world points (B85), all made in code (B105).
+   TWOS (its time held 2 frames, 15 drawings a second) so it snaps like hand-drawn cels. Optional: only on a real peak of the
+   story, at most two in a video, never as decoration (when, how big, how often: B202). Pure functions of the scene's seconds `t`, at world points (B85), all made in code (B105).
      { t, fly: 6, dur: 0.9 }  (act.ts)                          a person crouches and is shot up; `back: true` comes down with a squash
      flight([x, y, z], 6, t0, 0.9)                             the same path for a prop: <group position={flight(...)(t)}>...</group>
      SceneDef.shake = [{ t: t0, amp: 0.012, punch: 0.12 }]      camera jitter (share of its distance, at most 12 cm) and a punch toward the target
