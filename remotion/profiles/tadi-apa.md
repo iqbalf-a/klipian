@@ -29,7 +29,7 @@ An ordinary moment at home in which one thing is not right. The viewer follows a
 1. **Not always dark, not always a torch.** Choose the time of day and the light from the topic, in writing, before the set is built: a grey afternoon, dusk, rain at noon, a kitchen with the lamp on, a TV, a shop at night.
 2. **Two videos in a row never share the dark-with-a-torch set-up.** *Mati lampu* and *Adik minta ditemenin* both have it, so the next video has an ordinary lit place and no torch.
 3. This replaces "the torch is the only light" (DESIGN-horor.md 15 f) for this profile. Without a torch the right hand does something from the story: carries, opens, stirs, holds a phone.
-4. In a lit room the loop cannot reset in the dark (15 l). Hide it behind something ordinary: a door that closes, a cloth or shirt before the lens, a look down at the hands. **[trial]** Lit scenes are untested in this look: show ian stills of the light before the full build.
+4. In a lit room the loop cannot reset in the dark (15 l). Hide it behind something ordinary: a door that closes, a cloth or shirt before the lens, a look down at the hands. **[trial]** ian approved the lit stills of *Setrika* and *Nasi goreng* on 2026-12-26 ("Cocok"); for another kind of light still show stills before the full build.
 
 ## The people
 
@@ -40,7 +40,7 @@ An ordinary moment at home in which one thing is not right. The viewer follows a
 | **Adik**, about 13 | Glued to a game, does not look up. Calls him "Kak" |
 
 - The same home comes back, so that a small wrong thing stands out. Its rooms, light and objects differ per video (B42).
-- The voices stay the same in every video. Raka: `Enceladus` in Google AI Studio **[ian approved the whisper in the test]**. Ibu: try `Gacrux` first **[trial]**. Adik: try `Leda` first **[trial]**.
+- The voices stay the same in every video. Raka: `Enceladus` in Google AI Studio **[ian approved the whisper in the test]**. Ibu: try `Gacrux` first **[trial]**. Adik: `Leda` (used in the first upload). The seller of *Nasi goreng*: try `Algenib` **[trial]**.
 - Each speaker is recorded in a separate take, so the volume, side and distance of each can be set.
 
 ## Shape and length
@@ -65,11 +65,11 @@ An ordinary moment at home in which one thing is not right. The viewer follows a
 
 | Order | Topic | The sign | The turn |
 |---|---|---|---|
-| 1, first upload | **Adik minta ditemenin** (made; approved by ian 2026-12-26 as the channel's first video, do not change it; script in `docs/horor/adik-kamar-mandi.md`, video in `videos/adik-minta-ditemenin-nanyanya/`) | The voice behind the door repeats one sentence in one tone; Adik's game sounds from the bedroom | "Kak, berisik. Ngomong sama siapa, sih?" |
+| 1, first upload, Saturday 2026-12-26 | **Adik minta ditemenin** (made; approved by ian 2026-12-26 as the channel's first video, do not change it; script in `docs/horor/adik-kamar-mandi.md`, video in `videos/adik-minta-ditemenin-nanyanya/`) | The voice behind the door repeats one sentence in one tone; Adik's game sounds from the bedroom | "Kak, berisik. Ngomong sama siapa, sih?" |
 | sample | **Mati lampu** (chosen by ian; made; script in `docs/horor/mati-lampu.md`, video in `videos/mati-lampu-tangan-ibu-dingin-b/`) | The hand is cold and wet; Ibu's voice comes from elsewhere | "Itu siapa yang kamu gandeng?" |
-| 2 | Ganti galon | The bottle suddenly weighs nothing | Two pairs of wet handprints |
-| 3 | Setrika | One child's shirt nobody knows | Ibu treats it as normal |
-| 4 | Nasi goreng | The seller prepares two plates | "Buat yang di belakang Mas." |
-| 5 | Adik di dapur | He does not answer | The answer to the first question comes from the kitchen |
+| 2 | **Setrika** (made; approved by ian 2026-12-26; planned for Tuesday 2026-12-29; script in `docs/horor/seragam-setrikaan.md`, video in `videos/bu-ini-seragam-siapa/`; rainy afternoon, daylight) | One wet child's uniform nobody knows; it vanishes from the hanger | Ibu, to nobody: "Eh, bilang apa sama Kakak?" |
+| 3 | **Nasi goreng** (made 2026-12-26, waiting for ian's look; planned for Saturday 2027-01-02; script in `docs/horor/nasi-goreng-dua.md`, video in `videos/beli-nasi-goreng-satu-dibikini/`; bright cart after sunset) | The seller prepares two plates and says "kayak biasa" | "Iya, Mas-nya baru. Yang satunya langganan." |
+| later | Ganti galon (best between 2 and 3, which both have somebody who finds it normal) | The bottle suddenly weighs nothing | Two pairs of wet handprints |
+| later | Adik di dapur (its turn is too close to *Adik minta ditemenin*: needs another one) | He does not answer | The answer to the first question comes from the kitchen |
 
 After 5 videos look at two numbers in YouTube Studio before the views: the share that stayed to watch and the average time watched. Then go on, change or stop.

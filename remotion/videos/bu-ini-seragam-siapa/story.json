@@ -1,0 +1,158 @@
+{
+  "bible": 1,
+  "question": "Bu, Ini Seragam Siapa?",
+  "titles": [
+    "Bu, Ini Seragam Siapa?",
+    "Seragam Kecil di Keranjang Setrikaan",
+    "Seragamnya Basah Terus"
+  ],
+  "duration": 57,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 12,
+      "narration": "Raka: Bu, ini seragam siapa? Kecil banget.\nIbu: Yang putih? Setrika aja, Ka.\nRaka: Masih basah, lho, Bu.\nIbu: Iya. Udah ditungguin.",
+      "text": "Seragam siapa?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Seragam siapa?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tunggu",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Raka: Ditungguin siapa? Adik kan lagi les.",
+      "text": "Ditungguin siapa?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ditungguin siapa?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gantung",
+      "kind": "normal",
+      "dur": 11.5,
+      "narration": "Raka: Punya tetangga, kali.",
+      "text": "Punya tetangga, kali",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Punya tetangga, kali"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kosong",
+      "kind": "normal",
+      "dur": 5.5,
+      "narration": "Raka: Lho, seragamnya mana?",
+      "text": "Seragamnya mana?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Seragamnya mana?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tempe",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Raka: Ibu yang ambil seragamnya?\nIbu: Nggak. Ibu lagi goreng tempe.",
+      "text": "Ibu yang ambil?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ibu yang ambil?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bilang",
+      "kind": "result",
+      "dur": 5.5,
+      "narration": "Ibu: Eh, bilang apa sama Kakak?",
+      "text": "Bilang apa?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bilang apa?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gitu",
+      "kind": "normal",
+      "dur": 3,
+      "narration": "Ibu: Nah, gitu dong.",
+      "text": "Nah, gitu dong",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Nah, gitu dong"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 4,
+      "narration": "",
+      "text": "Seragam siapa?",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Sore-sore hujan, bantuin Ibu nyetrika. Ada satu seragam yang nggak ada yang punya.\n\nCoba tonton dua kali. Lihat rak sepatunya.\n\nCerita ini fiksi.",
+    "hashtags": [
+      "#ceritahoror",
+      "#horor",
+      "#setrika"
+    ]
+  },
+  "thumb": "Bu, ini *seragam siapa*?",
+  "needs": [],
+  "look": "horor",
+  "music": {
+    "track": "none"
+  }
+}

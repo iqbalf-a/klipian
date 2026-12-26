@@ -1,0 +1,141 @@
+{
+  "bible": 1,
+  "question": "Beli Nasi Goreng Satu, Dibikinin Dua",
+  "titles": [
+    "Beli Nasi Goreng Satu, Dibikinin Dua",
+    "Kayak Biasa, Ya, Mas? Dua",
+    "Pak, Saya Pesannya Satu"
+  ],
+  "duration": 57,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 8,
+      "narration": "Penjual: Kayak biasa, ya, Mas? Dua.\nRaka: Satu aja, Pak. Saya baru pertama ke sini.\nPenjual: Oh, iya, iya.",
+      "text": "Kayak biasa? Dua.",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kayak biasa? Dua."
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "telur",
+      "kind": "normal",
+      "dur": 13,
+      "narration": "Raka: Pak, telurnya kok dua?\nPenjual: Yang satu nggak pedas, kan?",
+      "text": "Telurnya kok dua?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Telurnya kok dua?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kursi",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Penjual: Duduk dulu. Kursinya udah dua.\nRaka: Buat siapa, Pak?",
+      "text": "Buat siapa?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Buat siapa?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "piring",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Raka: Pak, saya pesannya satu.",
+      "text": "Pesannya satu",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pesannya satu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "langganan",
+      "kind": "result",
+      "dur": 14.5,
+      "narration": "Penjual: Iya, Mas-nya baru. Yang satunya langganan.",
+      "text": "Yang satunya langganan",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Yang satunya langganan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "besok",
+      "kind": "normal",
+      "dur": 3,
+      "narration": "Penjual: Besok ke sini lagi, ya?",
+      "text": "Besok lagi, ya?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Besok lagi, ya?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1.5,
+      "narration": "",
+      "text": "Kayak biasa? Dua.",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Baru pertama beli di sini, penjualnya malah bilang \"kayak biasa\".\n\nCoba tonton dua kali, pakai earphone. Dengarkan langkah kakinya di detik pertama.\n\nCerita ini fiksi.",
+    "hashtags": [
+      "#ceritahoror",
+      "#horor",
+      "#nasigoreng"
+    ]
+  },
+  "thumb": "Pesan satu, *dibikinin dua*",
+  "needs": [],
+  "look": "horor",
+  "music": {
+    "track": "none"
+  }
+}

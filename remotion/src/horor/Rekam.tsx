@@ -28,8 +28,8 @@ const Lens: React.FC<{ make: () => Dunia; t: number; soft: number }> = ({ make, 
 };
 /** start: the overlay's clock at frame 0 [year, month, day, hour, minute, second] */
 export const Rekam: React.FC<{ make: () => Dunia; said: { at: number; until: number; say: string }[]; start: [number, number, number, number, number, number]; soft?: number; still?: boolean }> = ({ make, said, start: [y, mo, d, h, mi, s], soft = 0.0016, still }) => {
-  const f = useCurrentFrame() / 30, say = still ? said[0]?.say : said.find((x) => f >= x.at && f < x.until)?.say, now = new Date(Date.UTC(y, mo - 1, d, h, mi, s + Math.floor(f))), two = (n: number) => String(n).padStart(2, "0"); useFonts();
-  return <AbsoluteFill style={{ background: "#000" }}><ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: false }} style={{ position: "absolute", inset: 0 }}><Lens make={make} t={f} soft={soft} /></ThreeCanvas>
+  const f = useCurrentFrame() / 30, say = still ? said[0]?.say : said.find((x) => f >= x.at && f < x.until)?.say, now = new Date(Date.UTC(y, mo - 1, d, h, mi, s + Math.floor(f))), two = (n: number) => String(n).padStart(2, "0"), ready = useFonts();
+  return <AbsoluteFill style={{ background: "#000" }}>{ready && <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: false }} style={{ position: "absolute", inset: 0 }}><Lens make={make} t={f} soft={soft} /></ThreeCanvas>}
     <div style={{ position: "absolute", left: 72, right: 160, top: 128, display: "flex", justifyContent: "space-between", fontFamily: "DM Mono, monospace", fontSize: 34, color: "#eef3ea", textShadow: "0 2px 4px #000" }}><span><span style={{ color: "#ff3b30", opacity: !still && Math.floor(f * 2) % 2 ? 0.15 : 1 }}>●</span> REC</span><span>{two(now.getUTCDate())}-{two(now.getUTCMonth() + 1)}-{now.getUTCFullYear()} {two(now.getUTCHours())}:{two(now.getUTCMinutes())}:{two(now.getUTCSeconds())}</span></div>
     <div style={{ position: "absolute", left: 0, right: 0, top: 1420, textAlign: "center", fontFamily: "Outfit, sans-serif", fontSize: 62, fontWeight: 600, color: "#f4f1e6", textShadow: "0 0 5px #000, 0 2px 10px #000, 0 0 26px rgba(0,0,0,.9)" }}>{say}</div></AbsoluteFill>;
 };

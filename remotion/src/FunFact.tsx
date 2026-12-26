@@ -38,15 +38,19 @@ const FONTS = [
   { family: FONT_MONO, file: "fonts/DMMono-Regular.ttf", weight: "400" },
 ];
 
-export function useFonts(): void {
-  const [handle] = useState(() => delayRender("loading the fonts"));
+/** true when every font is there: lettering painted on a canvas before that keeps the wrong font for good */
+export function useFonts(): boolean {
+  const [handle] = useState(() => delayRender("loading the fonts")), [ready, setReady] = useState(false);
   useEffect(() => {
     Promise.all(FONTS.map(async (f) => {
       const face = new FontFace(f.family, `url(${staticFile(f.file)})`, { weight: f.weight });
       await face.load();
       (document.fonts as unknown as { add(f: FontFace): void }).add(face);
-    })).then(() => continueRender(handle)).catch((err) => cancelRender(err));
-  }, [handle]);
+    })).then(() => setReady(true)).catch((err) => cancelRender(err));
+  }, []);
+  // only after the commit: what waits for the fonts is mounted by then and holds the frame itself
+  useEffect(() => { if (ready) continueRender(handle); }, [ready, handle]);
+  return ready;
 }
 
 /** The point an item grows, slides and pulses around. */
