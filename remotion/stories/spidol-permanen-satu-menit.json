@@ -1,0 +1,260 @@
+{
+  "bible": 1,
+  "question": "Spidol Permanen Ditimpa Spidol Lain, Kok Malah Hilang?",
+  "titles": [
+    "Spidol Permanen Ditimpa Spidol Lain, Kok Malah Hilang?",
+    "Kok Angka 8 Bisa Jadi 0 Cuma Dicoret Spidol?",
+    "Salah Pakai Spidol Permanen di Papan Tulis, Gimana Hapusnya?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Dicoret lagi, *malah hilang*?",
+  "music": {
+    "track": "bed-sunny"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.5,
+      "narration": "Salah pakai spidol permanen di papan tulis?",
+      "text": "Dicoret lagi, malah hilang?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dicoret lagi, malah hilang?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hapus",
+      "kind": "normal",
+      "dur": 3,
+      "narration": "Digosok berkali-kali, angka delapannya masih utuh.",
+      "text": "Masih utuh",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "garis",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Coba timpa garis tengahnya pakai spidol papan tulis.",
+      "text": "Cuma garis tengah",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "usap",
+      "kind": "result",
+      "dur": 3.5,
+      "narration": "Sekarang usap semuanya. Lho, delapannya jadi nol!",
+      "text": "Delapan jadi nol",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tanya",
+      "kind": "normal",
+      "dur": 3,
+      "narration": "Kok cuma garis tengah yang hilang?",
+      "text": "Kenapa cuma di situ?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "dua",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Kita tarik dua garis. Hitam pakai spidol permanen, biru pakai spidol papan tulis.",
+      "text": "Dua jenis tinta",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kering",
+      "kind": "normal",
+      "dur": 4.5,
+      "narration": "Setelah kering, kita usap bareng. Cuma yang biru hilang.",
+      "text": "Sekali usap",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ikat",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Tinta permanen punya bahan pengikat yang bikin warnanya menempel kuat di papan.",
+      "text": "Warna menempel kuat",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lepas",
+      "kind": "normal",
+      "dur": 3.5,
+      "narration": "Kalau tinta papan tulis, lapisannya gampang terangkat.",
+      "text": "Gampang terangkat",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pelarut",
+      "kind": "normal",
+      "dur": 3,
+      "narration": "Ingat garis tengah yang kita timpa?",
+      "text": "Kembali ke garis tengah",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "larut",
+      "kind": "normal",
+      "dur": 6.8,
+      "narration": "Pelarut dalam tinta biru yang masih basah bisa melarutkan lagi tinta hitam yang kering.",
+      "text": "Pelarut dalam tinta biru",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bukti",
+      "kind": "result",
+      "dur": 3,
+      "narration": "Lihat tisunya. Kedua warna ikut terangkat!",
+      "text": "Hitam dan biru",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tebak",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Sekarang tebak. Dua garis di kiri angka delapan kita timpa, lalu kita usap...",
+      "text": "Tebak angkanya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jawab",
+      "kind": "result",
+      "dur": 2.5,
+      "narration": "Jadi angka berapa? Betul, tiga!",
+      "text": "Tinggal tiga",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada papan tulis putih yang mulus, bekas spidol permanen tertentu bisa dihapus setelah ditimpa spidol papan tulis.",
+      "beats": [
+        "hapus",
+        "garis",
+        "usap",
+        "bukti"
+      ],
+      "sources": [
+        "https://uwaterloo.ca/centre-advanced-science-education/news/dry-erase-markers-and-teachable-moment",
+        "https://www.expomarkers.com/removing-magic-marker.html"
+      ]
+    },
+    {
+      "text": "Pelarut dalam tinta spidol papan tulis bisa melarutkan kembali tinta permanen yang kering.",
+      "beats": [
+        "pelarut",
+        "larut"
+      ],
+      "sources": [
+        "https://www.expomarkers.com/removing-magic-marker.html",
+        "https://mynpp.com/blog/the-joy-of-whiteboard-markers/"
+      ]
+    },
+    {
+      "text": "Saat pelarut menguap, bahan pengikat pada spidol permanen membuat warna melekat kuat. Tinta spidol papan tulis dirancang mudah terangkat dari permukaan papan yang mulus.",
+      "beats": [
+        "dua",
+        "kering",
+        "ikat",
+        "lepas"
+      ],
+      "sources": [
+        "https://www.sciencebuddies.org/stem-activities/floating-drawing",
+        "https://www.waters.com/content/dam/waters/en/misc/stem-content/waters-STEMContent-DancingArt-720006881.pdf"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Spidol permanen di papan tulis putih bisa ikut terangkat saat ditimpa spidol papan tulis. Coba di sudut kecil dulu karena hasilnya bergantung pada jenis tinta dan kondisi papan.\n\nKamu bisa tebak angka terakhir sebelum diusap?",
+    "hashtags": [
+      "#Spidol",
+      "#Sains",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Angka 8 hitam bergaya tujuh segmen dengan garis tengah terpisah agar saat hilang tersisa 0 utuh. Mulai saat spidol permanen menyelesaikan garis terakhir.",
+    "Papan putih berbingkai, makro ujung serat dan lapisan tinta, lalu serat tisu. Dua spidol dibedakan warna dan tulisan. Tampilkan badan, cetakan, sambungan, tutup, klip, sumbat belakang, leher, dudukan mata, ujung serat dan reservoir.",
+    "Usap seluruh angka dengan tisu bersih dari atas ke bawah. Hanya garis tengah ditimpa biru. Perlihatkan noda campuran biru dan hitam pada tisu. Kembali diam ke awal.",
+    "Bandingkan dua garis kering di papan yang sama, dengan satu usapan tisu baru. Ulangi di penampang untuk menunjukkan lapisan yang tertinggal dan yang terangkat.",
+    "Uji terakhir memakai angka 8 digital baru. Timpa hanya dua ruas vertikal kiri, sisakan waktu menebak, lalu usap untuk memperlihatkan angka 3. Jangan bocorkan hasil di judul atau teks sebelum usapan.",
+    "Versi narasi penuh 60 detik memakai WAV baru dari awal sampai akhir. Beri jeda setelah pertanyaan terakhir, lalu tampilkan angka 3 saat narator menyebut jawabannya."
+  ]
+}

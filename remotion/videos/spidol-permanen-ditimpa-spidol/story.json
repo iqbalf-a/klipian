@@ -1,0 +1,493 @@
+{
+  "bible": 1,
+  "question": "Spidol Permanen Ditimpa Spidol Lain, Kok Malah Hilang?",
+  "titles": [
+    "Spidol Permanen Ditimpa Spidol Lain, Kok Malah Hilang?",
+    "Kok Angka 8 Bisa Jadi 0 Cuma Dicoret Spidol?",
+    "Salah Pakai Spidol Permanen di Papan Tulis, Gimana Hapusnya?"
+  ],
+  "look": "2d",
+  "duration": 31.15,
+  "captions": true,
+  "thumb": "Dicoret lagi, *malah hilang*?",
+  "music": {
+    "track": "bed-sunny"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.18,
+      "narration": "Salah pakai spidol permanen di papan tulis?",
+      "text": "Dicoret lagi, malah hilang?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dicoret lagi, malah hilang?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Salah",
+          "a": 0,
+          "b": 0.3
+        },
+        {
+          "w": "pakai",
+          "a": 0.3,
+          "b": 0.48
+        },
+        {
+          "w": "spidol",
+          "a": 0.48,
+          "b": 0.82
+        },
+        {
+          "w": "permanen",
+          "a": 0.82,
+          "b": 1.22
+        },
+        {
+          "w": "di",
+          "a": 1.22,
+          "b": 1.32
+        },
+        {
+          "w": "papan",
+          "a": 1.32,
+          "b": 1.58
+        },
+        {
+          "w": "tulis?",
+          "a": 1.58,
+          "b": 2.08
+        }
+      ]
+    },
+    {
+      "id": "hapus",
+      "kind": "normal",
+      "dur": 5.13,
+      "narration": "Digosok berkali-kali, angka delapannya masih utuh.",
+      "text": "Masih utuh",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Digosok",
+          "a": 0,
+          "b": 0.52
+        },
+        {
+          "w": "berkali-kali,",
+          "a": 0.52,
+          "b": 1.27
+        },
+        {
+          "w": "angka",
+          "a": 1.6,
+          "b": 1.86
+        },
+        {
+          "w": "delapannya",
+          "a": 1.86,
+          "b": 2.34
+        },
+        {
+          "w": "masih",
+          "a": 2.34,
+          "b": 2.66
+        },
+        {
+          "w": "utuh.",
+          "a": 2.66,
+          "b": 3.3
+        }
+      ]
+    },
+    {
+      "id": "garis",
+      "kind": "normal",
+      "dur": 3.69,
+      "narration": "Timpa garis tengahnya aja pakai spidol papan tulis.",
+      "text": "Cuma garis tengah",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Timpa",
+          "a": 0,
+          "b": 0.31
+        },
+        {
+          "w": "garis",
+          "a": 0.31,
+          "b": 0.61
+        },
+        {
+          "w": "tengahnya",
+          "a": 0.61,
+          "b": 0.95
+        },
+        {
+          "w": "aja",
+          "a": 0.95,
+          "b": 1.29
+        },
+        {
+          "w": "pakai",
+          "a": 1.29,
+          "b": 1.77
+        },
+        {
+          "w": "spidol",
+          "a": 1.77,
+          "b": 2.07
+        },
+        {
+          "w": "papan",
+          "a": 2.07,
+          "b": 2.29
+        },
+        {
+          "w": "tulis.",
+          "a": 2.29,
+          "b": 2.89
+        }
+      ]
+    },
+    {
+      "id": "usap",
+      "kind": "result",
+      "dur": 4.92,
+      "narration": "Usap seluruh angkanya. Lho, delapannya jadi nol!",
+      "text": "Delapan jadi nol",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Usap",
+          "a": 0,
+          "b": 0.32
+        },
+        {
+          "w": "seluruh",
+          "a": 0.32,
+          "b": 0.66
+        },
+        {
+          "w": "angkanya.",
+          "a": 0.66,
+          "b": 1.16
+        },
+        {
+          "w": "Lho,",
+          "a": 2.19,
+          "b": 2.32
+        },
+        {
+          "w": "delapannya",
+          "a": 2.73,
+          "b": 3.12
+        },
+        {
+          "w": "jadi",
+          "a": 3.12,
+          "b": 3.34
+        },
+        {
+          "w": "nol!",
+          "a": 3.34,
+          "b": 3.94
+        }
+      ]
+    },
+    {
+      "id": "tanya",
+      "kind": "normal",
+      "dur": 2.61,
+      "narration": "Kok cuma garis tengah yang hilang?",
+      "text": "Kenapa cuma di situ?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kok",
+          "a": 0,
+          "b": 0.14
+        },
+        {
+          "w": "cuma",
+          "a": 0.14,
+          "b": 0.36
+        },
+        {
+          "w": "garis",
+          "a": 0.36,
+          "b": 0.64
+        },
+        {
+          "w": "tengah",
+          "a": 0.64,
+          "b": 0.88
+        },
+        {
+          "w": "yang",
+          "a": 0.88,
+          "b": 1
+        },
+        {
+          "w": "hilang?",
+          "a": 1,
+          "b": 1.44
+        }
+      ]
+    },
+    {
+      "id": "pelarut",
+      "kind": "result",
+      "dur": 3.9,
+      "narration": "Di dalam tinta spidol papan tulis ada cairan pelarut.",
+      "text": "Pelarut dalam tinta",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0,
+          "b": 0.15
+        },
+        {
+          "w": "dalam",
+          "a": 0.15,
+          "b": 0.45
+        },
+        {
+          "w": "tinta",
+          "a": 0.45,
+          "b": 0.75
+        },
+        {
+          "w": "spidol",
+          "a": 0.75,
+          "b": 1.09
+        },
+        {
+          "w": "papan",
+          "a": 1.09,
+          "b": 1.37
+        },
+        {
+          "w": "tulis",
+          "a": 1.37,
+          "b": 1.77
+        },
+        {
+          "w": "ada",
+          "a": 1.77,
+          "b": 2.19
+        },
+        {
+          "w": "cairan",
+          "a": 2.19,
+          "b": 2.65
+        },
+        {
+          "w": "pelarut.",
+          "a": 2.65,
+          "b": 3.11
+        }
+      ]
+    },
+    {
+      "id": "larut",
+      "kind": "normal",
+      "dur": 3.49,
+      "narration": "Begitu kena pelarut, tinta permanen kering bisa larut lagi.",
+      "text": "Tinta lama larut lagi",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Begitu",
+          "a": 0,
+          "b": 0.37
+        },
+        {
+          "w": "kena",
+          "a": 0.37,
+          "b": 0.57
+        },
+        {
+          "w": "pelarut,",
+          "a": 0.57,
+          "b": 1.07
+        },
+        {
+          "w": "tinta",
+          "a": 1.25,
+          "b": 1.45
+        },
+        {
+          "w": "permanen",
+          "a": 1.45,
+          "b": 1.83
+        },
+        {
+          "w": "kering",
+          "a": 1.83,
+          "b": 2.07
+        },
+        {
+          "w": "bisa",
+          "a": 2.07,
+          "b": 2.31
+        },
+        {
+          "w": "larut",
+          "a": 2.31,
+          "b": 2.59
+        },
+        {
+          "w": "lagi.",
+          "a": 2.59,
+          "b": 2.93
+        }
+      ]
+    },
+    {
+      "id": "bukti",
+      "kind": "tips",
+      "dur": 3.53,
+      "narration": "Lihat tisunya. Tinta hitamnya ikut terangkat bareng tinta biru!",
+      "text": "Dua warna di tisu",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lihat",
+          "a": 0,
+          "b": 0.2
+        },
+        {
+          "w": "tisunya.",
+          "a": 0.2,
+          "b": 0.56
+        },
+        {
+          "w": "Tinta",
+          "a": 0.88,
+          "b": 1.24
+        },
+        {
+          "w": "hitamnya",
+          "a": 1.24,
+          "b": 1.6
+        },
+        {
+          "w": "ikut",
+          "a": 1.6,
+          "b": 1.86
+        },
+        {
+          "w": "terangkat",
+          "a": 1.86,
+          "b": 2.34
+        },
+        {
+          "w": "bareng",
+          "a": 2.34,
+          "b": 2.6
+        },
+        {
+          "w": "tinta",
+          "a": 2.6,
+          "b": 2.84
+        },
+        {
+          "w": "biru!",
+          "a": 2.84,
+          "b": 3.53
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada papan tulis putih yang mulus, bekas spidol permanen tertentu bisa dihapus setelah ditimpa spidol papan tulis.",
+      "beats": [
+        "hapus",
+        "garis",
+        "usap",
+        "bukti"
+      ],
+      "sources": [
+        "https://uwaterloo.ca/centre-advanced-science-education/news/dry-erase-markers-and-teachable-moment",
+        "https://www.expomarkers.com/removing-magic-marker.html"
+      ]
+    },
+    {
+      "text": "Pelarut dalam tinta spidol papan tulis bisa melarutkan kembali tinta permanen yang kering.",
+      "beats": [
+        "pelarut",
+        "larut"
+      ],
+      "sources": [
+        "https://www.expomarkers.com/removing-magic-marker.html",
+        "https://mynpp.com/blog/the-joy-of-whiteboard-markers/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Angka 8 berubah jadi 0 setelah garis tengahnya ditimpa spidol papan tulis lalu diusap. Pelarut dalam tinta baru bisa melarutkan tinta lama. Hasilnya bergantung pada jenis tinta dan kondisi papan tulis putih. Coba di sudut kecil dulu.\n\nKamu pernah salah pakai spidol di papan tulis?",
+    "hashtags": [
+      "#Spidol",
+      "#Sains",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Angka 8 hitam bergaya tujuh segmen dengan garis tengah terpisah agar saat hilang tersisa 0 utuh. Mulai saat spidol permanen menyelesaikan garis terakhir.",
+    "Papan putih berbingkai, makro ujung serat dan lapisan tinta, lalu serat tisu. Dua spidol dibedakan warna dan tulisan. Tampilkan badan, cetakan, sambungan, tutup, klip, sumbat belakang, leher, dudukan mata, ujung serat dan reservoir.",
+    "Usap seluruh angka dengan tisu bersih dari atas ke bawah. Hanya garis tengah ditimpa biru. Perlihatkan noda campuran biru dan hitam pada tisu. Kembali diam ke awal."
+  ]
+}

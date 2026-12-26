@@ -18,6 +18,8 @@ Choose a habit familiar to viewers in Indonesia, at home, in the kitchen, on a d
 
 Plan **25–35 seconds**, aiming for **30 seconds** when no length is specified. This replaces the general B74 planning default for this profile. Respect explicit durations and let the recorded voice determine the final runtime. The times below illustrate a 30-second Short.
 
+For the requested one-minute revision of *Spidol Permanen*, use the full second recording at its natural speed. Keep the early 8-to-0 reveal. Compare the dry inks under the same wipe, then let viewers predict a second result. Leave the answer out of both the drawing and the captions until the narrator says “tiga”. This episode's length does not change the channel default.
+
 | Time | Beat | What the viewer sees and hears |
 | --- | --- | --- |
 | 0–3 s | Kebiasaan | Show the object in use from frame zero. Pair the action with a short, high-contrast hook readable on mute (B41, B44). Open on the habit and save the explanation for later. |
