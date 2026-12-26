@@ -32,7 +32,9 @@ Keep any invitation to comment to one short question on the last line of the des
 
 ### What gets screen time
 
-Keep the object or phenomenon at the centre. Aim for roughly 40% object in use, 30% mechanism and 20% comparison or demonstration. People are optional. Aim for about 10% human presence and keep it within 20% of runtime. A hand pressing a button or a mouth blowing on soup is usually enough. Use any remaining time for the demonstration.
+Keep the object or phenomenon at the centre. Aim for roughly 40% object in use, 30% mechanism and 20% comparison or demonstration. Leave people out by default (2026-12-26); a hand pressing a button or a mouth blowing on soup is enough when the action needs one. Use any remaining time for the demonstration.
+
+**The object is the attraction: draw it as detailed as possible** (ian 2026-12-26: "walaupun gaya 2d tapi objek dibuat sedetail mungkin. menurut saya itu poin menariknya kenapa viewsnya naik dibanding story orang"). Follow B203 in `DESIGN-2d.md`. Prefer a topic whose object has many parts the viewer knows and an inside worth opening: a remote, a pen, a lighter, a zip, a tap. If the object is plain inside and out, choose another topic.
 
 Choose the clearest 2D view for the evidence. A cutaway can expose a hidden contact, a close-up can show particles moving and a side-by-side comparison can isolate one changed condition. Keep the same object recognizable through the explanation.
 
@@ -76,6 +78,8 @@ Six short ones are a small sample, and four of them stayed at 1,106 to 1,670. Th
 | With people | 26 | 1,325 | 1 (*Bayi Digundul*, 29,094) |
 
 **Leaving people out is not the cause by itself**: the older objects-only Shorts did no better than those with people. The two new hits share a thing the viewer does with their own hands to a stuck everyday object, and a result visible at once ("diputar-putar", "dicoret-coret", "kok bisa ... lagi?"). *Lima Persen Baterai* (1,845 at 39 hours) is objects only too, but there the viewer only watches. **Choose the topic by the hand test: what does the viewer do to the object, and what changes at once?** Keep it objects only. Plan 25 to 35 seconds; a longer duration ian names is fine.
+
+ian's reading (2026-12-26) is that the detailed object drew the viewers. The stills fit it: in both hits one object fills the frame with its real parts, while the story videos show small plain props beside people. The views cannot separate detail from the hand test yet, and *Lima Persen Baterai* had a large phone and an opened circuit without a lift. Apply both to the next Shorts.
 
 *Pulpen Macet* has 3.3% likes per view against 1.0% for *Baterai Remote*. Subscribers went from 88 to 108 in 12 hours. The review bar set on 2026-12-25 (2 of 5 new-format Shorts above 5,000 views within 7 days) is met after three.
 
