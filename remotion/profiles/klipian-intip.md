@@ -64,7 +64,20 @@ The ages differ, so this is a first signal, not the seven-day review above. *Lim
 | Up to 35 s | 6 | 1,663 | 2 (*Baterai Remote* 24 s, *Bayi Digundul* 33 s) |
 | Over 35 s | 52 | 1,294 | 0 (highest 4,178) |
 
-Six short ones are a small sample, and four of them stayed at 1,106 to 1,670, so a short runtime does not make a hit by itself. **Until the five-Short review is done, plan 25 to 30 seconds and cut the narration in stage 1 when it runs past 35.** Go longer only when ian names the duration. *Lima Persen Baterai* (51 s) and *Pulpen Macet* (58 s) broke this, so they do not test the format cleanly.
+Six short ones are a small sample, and four of them stayed at 1,106 to 1,670. The 25 to 30 second limit first drawn from this table was withdrawn the next day: *Pulpen Macet* (58 s) passed 5,000 views in 15 hours. See the third check.
+
+### Third check, 2026-12-26 09:45 (public view counts; people judged from 8 frames per video)
+
+| Group | Shorts | Median views | Above 5,000 |
+| --- | --- | --- | --- |
+| New format, objects only | 3 | 6,813 | 2 (*Baterai Remote* 42,784, *Pulpen Macet* 6,813 at 15 hours) |
+| Older Shorts, objects only | 25 | 1,285 | 0 (highest 4,178) |
+| Only a hand, leg or eye | 4 | 1,365 | 0 |
+| With people | 26 | 1,325 | 1 (*Bayi Digundul*, 29,094) |
+
+**Leaving people out is not the cause by itself**: the older objects-only Shorts did no better than those with people. The two new hits share a thing the viewer does with their own hands to a stuck everyday object, and a result visible at once ("diputar-putar", "dicoret-coret", "kok bisa ... lagi?"). *Lima Persen Baterai* (1,845 at 39 hours) is objects only too, but there the viewer only watches. **Choose the topic by the hand test: what does the viewer do to the object, and what changes at once?** Keep it objects only. Plan 25 to 35 seconds; a longer duration ian names is fine.
+
+*Pulpen Macet* has 3.3% likes per view against 1.0% for *Baterai Remote*. Subscribers went from 88 to 108 in 12 hours. The review bar set on 2026-12-25 (2 of 5 new-format Shorts above 5,000 views within 7 days) is met after three.
 
 ## Historical evidence for the previous format
 
