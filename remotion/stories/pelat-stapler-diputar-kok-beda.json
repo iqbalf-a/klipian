@@ -1,0 +1,122 @@
+{
+  "bible": 1,
+  "question": "Pelat Stapler Diputar, Kok Hasil Jepretannya Beda?",
+  "titles": [
+    "Pelat Stapler Diputar, Kok Hasil Jepretannya Beda?",
+    "Kenapa Pelat Kecil di Bawah Stapler Bisa Diputar?",
+    "Kawat Staples Nekuk ke Luar, Staplernya Rusak?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Buat apa *diputar*?",
+  "music": {
+    "track": "bed-groove"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Kenapa pelat stapler ini bisa diputar?",
+      "text": "Buat apa diputar?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Buat apa diputar?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 21,
+      "narration": "Kita jepret kertas biru dulu, lalu putar pelatnya setengah putaran dan jepret kertas kuning. Dari depan, hasil jepretannya sama persis, kan? Coba balik kertasnya. Di kertas biru, kedua ujung kawatnya nekuk ke dalam. Lho, yang kuning malah ke luar! Padahal isi staplernya sama. Kok bisa?",
+      "text": "Kok beda arah?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jalur",
+      "kind": "result",
+      "dur": 27.3,
+      "narration": "Kalau dilihat dari dekat, pelat ini punya dua pasang alur. Saat stapler ditekan, kedua ujung kawat menembus kertas, lalu menyusuri lekukan yang mengarah ke tengah. Begitu pelatnya diputar, posisi kedua pasang alur itu bertukar. Sekarang, kawatnya masuk ke alur yang mengarah ke luar. Nah, kalau besok kertasnya mau dipisah lagi, kamu pilih biru atau kuning?",
+      "text": "Dua pasang alur",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lepas",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Yang kuning! Tekukan ke luar bikin kawatnya lebih gampang dilepas. Posisi ini cocok buat nyatuin kertas sementara.",
+      "text": "Lebih gampang dilepas",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada stapler dengan pelat putar dua posisi, memutar pelat setengah putaran mengganti alur yang menekuk kaki kawat ke dalam atau ke luar setelah menembus kertas.",
+      "beats": [
+        "balik",
+        "jalur"
+      ],
+      "sources": [
+        "https://www.novusoffice.com/stapler/item/B17",
+        "https://www.cleanersupply.com/counter-check-in/fasteners/staples-staplers/cleaners-supply-standard-plier-stapler-with-anvil-for-pinning/",
+        "https://engineerfix.com/how-to-make-a-stapler-flat-for-temporary-stapling/"
+      ]
+    },
+    {
+      "text": "Jepretan dengan kaki kawat mengarah keluar dipakai untuk menyatukan kertas sementara karena lebih mudah dilepas.",
+      "beats": [
+        "lepas"
+      ],
+      "sources": [
+        "https://www.novusoffice.com/faqs/staplers",
+        "https://www.novusoffice.com/stapler/item/B17"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dua jepretan terlihat sama dari depan. Balik kertasnya, baru kelihatan bedanya. Pada stapler dengan pelat putar dua posisi, lipatan ke luar memudahkan kita melepas kawat saat berkas perlu dipisah lagi. Kalau pelatnya tetap, jangan dipaksa.\n\nPelat stapler di mejamu bisa diputar juga?",
+    "hashtags": [
+      "#Stapler",
+      "#Sains",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Mulai saat rahang stapler meja terbuka dan pelat logam di alas tersingkap. Gambar engsel, pegas, rel isi, deretan kawat, bilah penekan, bibir plastik, kaki karet, poros pelat dan dua pasang alur cekung. Pertahankan bekas gesek yang ikut berputar bersama pelat.",
+    "Siapkan dua tumpukan sama tebal dengan lembar biru dan kuning yang terlihat dari kedua sisi. Jepret biru dulu, keluarkan, angkat pelat sedikit lalu putar 180 derajat sampai terkunci. Jepret kuning dengan isi yang sama. Perlihatkan kedua punggung kawat dari atas. Balik biru saat kata balik. Tahan sisi depan kuning sampai narator menyebut kuning lagi, lalu balik untuk menunjukkan arah tekukan yang berlawanan.",
+    "Pindah dari meja ke tampak atas pelat, lalu penampang depan melewati kedua kaki kawat. Dua pasang alur bergantian sejajar dengan lintasan kawat. Perbesar serat kertas dan tepi alur. Kaki tetap lurus sampai menyentuh logam, lalu melengkung mengikuti alur ketika bilah terus turun. Bandingkan dengan posisi awal. Saat tebak-tebakan, tampilkan dua pilihan berdampingan tanpa penanda jawaban. Sorot kuning ketika jawabannya diucapkan. Tunjukkan kawat pada tumpukan kuning terlepas dan dua bekas lubang tetap terlihat. Kembali tanpa suara ke rahang terbuka."
+  ]
+}

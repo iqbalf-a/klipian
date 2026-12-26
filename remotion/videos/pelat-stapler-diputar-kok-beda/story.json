@@ -1,0 +1,746 @@
+{
+  "bible": 1,
+  "question": "Pelat Stapler Diputar, Kok Hasil Jepretannya Beda?",
+  "titles": [
+    "Pelat Stapler Diputar, Kok Hasil Jepretannya Beda?",
+    "Kenapa Pelat Kecil di Bawah Stapler Bisa Diputar?",
+    "Kawat Staples Nekuk ke Luar, Staplernya Rusak?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Buat apa *diputar*?",
+  "music": {
+    "track": "bed-groove",
+    "level": 0.23
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.97,
+      "narration": "Kenapa pelat stapler ini bisa diputar?",
+      "text": "Buat apa diputar?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Buat apa diputar?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kenapa",
+          "a": 0,
+          "b": 0.54
+        },
+        {
+          "w": "pelat",
+          "a": 0.54,
+          "b": 0.98
+        },
+        {
+          "w": "stapler",
+          "a": 0.98,
+          "b": 1.46
+        },
+        {
+          "w": "ini",
+          "a": 1.46,
+          "b": 1.84
+        },
+        {
+          "w": "bisa",
+          "a": 1.84,
+          "b": 2.13
+        },
+        {
+          "w": "diputar?",
+          "a": 2.13,
+          "b": 2.87
+        }
+      ]
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 22.33,
+      "narration": "Kita jepret kertas biru dulu, lalu putar pelatnya setengah putaran dan jepret kertas kuning. Dari depan, hasil jepretannya sama persis, kan? Coba balik kertasnya. Di kertas biru, kedua ujung kawatnya nekuk ke dalam. Lho, yang kuning malah ke luar! Padahal isi staplernya sama. Kok bisa?",
+      "text": "Kok beda arah?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kita",
+          "a": 0,
+          "b": 0.21
+        },
+        {
+          "w": "jepret",
+          "a": 0.21,
+          "b": 0.57
+        },
+        {
+          "w": "kertas",
+          "a": 0.57,
+          "b": 0.93
+        },
+        {
+          "w": "biru",
+          "a": 0.93,
+          "b": 1.26
+        },
+        {
+          "w": "dulu,",
+          "a": 1.26,
+          "b": 1.59
+        },
+        {
+          "w": "lalu",
+          "a": 2.07,
+          "b": 2.48
+        },
+        {
+          "w": "putar",
+          "a": 2.48,
+          "b": 2.98
+        },
+        {
+          "w": "pelatnya",
+          "a": 2.98,
+          "b": 3.71
+        },
+        {
+          "w": "setengah",
+          "a": 3.71,
+          "b": 4.31
+        },
+        {
+          "w": "putaran",
+          "a": 4.31,
+          "b": 5
+        },
+        {
+          "w": "dan",
+          "a": 5.15,
+          "b": 5.37
+        },
+        {
+          "w": "jepret",
+          "a": 5.37,
+          "b": 5.86
+        },
+        {
+          "w": "kertas",
+          "a": 5.86,
+          "b": 6.28
+        },
+        {
+          "w": "kuning.",
+          "a": 6.28,
+          "b": 6.79
+        },
+        {
+          "w": "Dari",
+          "a": 7.56,
+          "b": 7.81
+        },
+        {
+          "w": "depan,",
+          "a": 7.81,
+          "b": 8.16
+        },
+        {
+          "w": "hasil",
+          "a": 8.16,
+          "b": 8.47
+        },
+        {
+          "w": "jepretannya",
+          "a": 8.47,
+          "b": 9.19
+        },
+        {
+          "w": "sama",
+          "a": 9.19,
+          "b": 9.45
+        },
+        {
+          "w": "persis,",
+          "a": 9.45,
+          "b": 9.74
+        },
+        {
+          "w": "kan?",
+          "a": 9.74,
+          "b": 9.97
+        },
+        {
+          "w": "Coba",
+          "a": 10.7,
+          "b": 10.94
+        },
+        {
+          "w": "balik",
+          "a": 10.94,
+          "b": 11.2
+        },
+        {
+          "w": "kertasnya.",
+          "a": 11.2,
+          "b": 11.6
+        },
+        {
+          "w": "Di",
+          "a": 12.36,
+          "b": 12.52
+        },
+        {
+          "w": "kertas",
+          "a": 12.52,
+          "b": 12.89
+        },
+        {
+          "w": "biru,",
+          "a": 12.89,
+          "b": 13.3
+        },
+        {
+          "w": "kedua",
+          "a": 13.58,
+          "b": 14.02
+        },
+        {
+          "w": "ujung",
+          "a": 14.02,
+          "b": 14.39
+        },
+        {
+          "w": "kawatnya",
+          "a": 14.39,
+          "b": 14.87
+        },
+        {
+          "w": "nekuk",
+          "a": 14.87,
+          "b": 15.26
+        },
+        {
+          "w": "ke",
+          "a": 15.26,
+          "b": 15.42
+        },
+        {
+          "w": "dalam.",
+          "a": 15.42,
+          "b": 15.91
+        },
+        {
+          "w": "Lho,",
+          "a": 16.28,
+          "b": 16.75
+        },
+        {
+          "w": "yang",
+          "a": 16.75,
+          "b": 16.94
+        },
+        {
+          "w": "kuning",
+          "a": 16.94,
+          "b": 17.28
+        },
+        {
+          "w": "malah",
+          "a": 17.28,
+          "b": 17.54
+        },
+        {
+          "w": "ke",
+          "a": 17.54,
+          "b": 17.65
+        },
+        {
+          "w": "luar!",
+          "a": 17.65,
+          "b": 17.99
+        },
+        {
+          "w": "Padahal",
+          "a": 18.57,
+          "b": 19.09
+        },
+        {
+          "w": "isi",
+          "a": 19.09,
+          "b": 19.42
+        },
+        {
+          "w": "staplernya",
+          "a": 19.42,
+          "b": 19.95
+        },
+        {
+          "w": "sama.",
+          "a": 19.95,
+          "b": 20.35
+        },
+        {
+          "w": "Kok",
+          "a": 20.9,
+          "b": 21.09
+        },
+        {
+          "w": "bisa?",
+          "a": 21.09,
+          "b": 21.41
+        }
+      ]
+    },
+    {
+      "id": "jalur",
+      "kind": "result",
+      "dur": 25,
+      "narration": "Kalau dilihat dari dekat, pelat ini punya dua pasang alur. Saat stapler ditekan, kedua ujung kawat menembus kertas, lalu menyusuri lekukan yang mengarah ke tengah. Begitu pelatnya diputar, posisi kedua pasang alur itu bertukar. Sekarang, kawatnya masuk ke alur yang mengarah ke luar. Nah, kalau besok kertasnya mau dipisah lagi, kamu pilih biru atau kuning?",
+      "text": "Dua pasang alur",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kalau",
+          "a": 0.03,
+          "b": 0.35
+        },
+        {
+          "w": "dilihat",
+          "a": 0.35,
+          "b": 0.77
+        },
+        {
+          "w": "dari",
+          "a": 0.77,
+          "b": 0.97
+        },
+        {
+          "w": "dekat,",
+          "a": 0.97,
+          "b": 1.38
+        },
+        {
+          "w": "pelat",
+          "a": 1.72,
+          "b": 2.1
+        },
+        {
+          "w": "ini",
+          "a": 2.1,
+          "b": 2.35
+        },
+        {
+          "w": "punya",
+          "a": 2.35,
+          "b": 2.7
+        },
+        {
+          "w": "dua",
+          "a": 2.7,
+          "b": 2.98
+        },
+        {
+          "w": "pasang",
+          "a": 2.98,
+          "b": 3.38
+        },
+        {
+          "w": "alur.",
+          "a": 3.38,
+          "b": 3.75
+        },
+        {
+          "w": "Saat",
+          "a": 4.33,
+          "b": 4.66
+        },
+        {
+          "w": "stapler",
+          "a": 4.66,
+          "b": 5.07
+        },
+        {
+          "w": "ditekan,",
+          "a": 5.07,
+          "b": 5.64
+        },
+        {
+          "w": "kedua",
+          "a": 5.81,
+          "b": 6.2
+        },
+        {
+          "w": "ujung",
+          "a": 6.2,
+          "b": 6.55
+        },
+        {
+          "w": "kawat",
+          "a": 6.55,
+          "b": 6.92
+        },
+        {
+          "w": "menembus",
+          "a": 6.92,
+          "b": 7.42
+        },
+        {
+          "w": "kertas,",
+          "a": 7.42,
+          "b": 7.92
+        },
+        {
+          "w": "lalu",
+          "a": 8.13,
+          "b": 8.44
+        },
+        {
+          "w": "menyusuri",
+          "a": 8.44,
+          "b": 9.06
+        },
+        {
+          "w": "lekukan",
+          "a": 9.06,
+          "b": 9.57
+        },
+        {
+          "w": "yang",
+          "a": 9.57,
+          "b": 9.78
+        },
+        {
+          "w": "mengarah",
+          "a": 9.78,
+          "b": 10.29
+        },
+        {
+          "w": "ke",
+          "a": 10.29,
+          "b": 10.48
+        },
+        {
+          "w": "tengah.",
+          "a": 10.48,
+          "b": 11.05
+        },
+        {
+          "w": "Begitu",
+          "a": 11.68,
+          "b": 12.08
+        },
+        {
+          "w": "pelatnya",
+          "a": 12.08,
+          "b": 12.62
+        },
+        {
+          "w": "diputar,",
+          "a": 12.62,
+          "b": 13.19
+        },
+        {
+          "w": "posisi",
+          "a": 13.47,
+          "b": 13.86
+        },
+        {
+          "w": "kedua",
+          "a": 13.86,
+          "b": 14.28
+        },
+        {
+          "w": "pasang",
+          "a": 14.28,
+          "b": 14.62
+        },
+        {
+          "w": "alur",
+          "a": 14.62,
+          "b": 14.93
+        },
+        {
+          "w": "itu",
+          "a": 14.93,
+          "b": 15.11
+        },
+        {
+          "w": "bertukar.",
+          "a": 15.11,
+          "b": 15.64
+        },
+        {
+          "w": "Sekarang,",
+          "a": 16.16,
+          "b": 16.88
+        },
+        {
+          "w": "kawatnya",
+          "a": 16.88,
+          "b": 17.32
+        },
+        {
+          "w": "masuk",
+          "a": 17.32,
+          "b": 17.58
+        },
+        {
+          "w": "ke",
+          "a": 17.58,
+          "b": 17.73
+        },
+        {
+          "w": "alur",
+          "a": 17.73,
+          "b": 18.03
+        },
+        {
+          "w": "yang",
+          "a": 18.03,
+          "b": 18.2
+        },
+        {
+          "w": "mengarah",
+          "a": 18.2,
+          "b": 18.75
+        },
+        {
+          "w": "ke",
+          "a": 18.75,
+          "b": 18.9
+        },
+        {
+          "w": "luar.",
+          "a": 18.9,
+          "b": 19.33
+        },
+        {
+          "w": "Nah,",
+          "a": 19.9,
+          "b": 20.28
+        },
+        {
+          "w": "kalau",
+          "a": 20.28,
+          "b": 20.48
+        },
+        {
+          "w": "besok",
+          "a": 20.48,
+          "b": 20.76
+        },
+        {
+          "w": "kertasnya",
+          "a": 20.76,
+          "b": 21.18
+        },
+        {
+          "w": "mau",
+          "a": 21.18,
+          "b": 21.42
+        },
+        {
+          "w": "dipisah",
+          "a": 21.42,
+          "b": 21.89
+        },
+        {
+          "w": "lagi,",
+          "a": 21.89,
+          "b": 22.26
+        },
+        {
+          "w": "kamu",
+          "a": 22.62,
+          "b": 22.95
+        },
+        {
+          "w": "pilih",
+          "a": 22.95,
+          "b": 23.25
+        },
+        {
+          "w": "biru",
+          "a": 23.25,
+          "b": 23.55
+        },
+        {
+          "w": "atau",
+          "a": 23.55,
+          "b": 23.85
+        },
+        {
+          "w": "kuning?",
+          "a": 23.85,
+          "b": 24.36
+        }
+      ]
+    },
+    {
+      "id": "lepas",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Yang kuning! Tekukan ke luar bikin kawatnya lebih gampang dilepas. Posisi ini cocok buat nyatuin kertas sementara.",
+      "text": "Lebih gampang dilepas",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Yang",
+          "a": 0.22,
+          "b": 0.52
+        },
+        {
+          "w": "kuning!",
+          "a": 0.52,
+          "b": 1.19
+        },
+        {
+          "w": "Tekukan",
+          "a": 1.36,
+          "b": 1.82
+        },
+        {
+          "w": "ke",
+          "a": 1.82,
+          "b": 1.99
+        },
+        {
+          "w": "luar",
+          "a": 1.99,
+          "b": 2.33
+        },
+        {
+          "w": "bikin",
+          "a": 2.33,
+          "b": 2.68
+        },
+        {
+          "w": "kawatnya",
+          "a": 2.68,
+          "b": 3.17
+        },
+        {
+          "w": "lebih",
+          "a": 3.17,
+          "b": 3.44
+        },
+        {
+          "w": "gampang",
+          "a": 3.44,
+          "b": 3.82
+        },
+        {
+          "w": "dilepas.",
+          "a": 3.82,
+          "b": 4.31
+        },
+        {
+          "w": "Posisi",
+          "a": 4.72,
+          "b": 5.17
+        },
+        {
+          "w": "ini",
+          "a": 5.17,
+          "b": 5.42
+        },
+        {
+          "w": "cocok",
+          "a": 5.42,
+          "b": 5.84
+        },
+        {
+          "w": "buat",
+          "a": 5.84,
+          "b": 6.09
+        },
+        {
+          "w": "nyatuin",
+          "a": 6.09,
+          "b": 6.64
+        },
+        {
+          "w": "kertas",
+          "a": 6.64,
+          "b": 7.05
+        },
+        {
+          "w": "sementara.",
+          "a": 7.05,
+          "b": 8
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada stapler dengan pelat putar dua posisi, memutar pelat setengah putaran mengganti alur yang menekuk kaki kawat ke dalam atau ke luar setelah menembus kertas.",
+      "beats": [
+        "balik",
+        "jalur"
+      ],
+      "sources": [
+        "https://www.novusoffice.com/stapler/item/B17",
+        "https://www.cleanersupply.com/counter-check-in/fasteners/staples-staplers/cleaners-supply-standard-plier-stapler-with-anvil-for-pinning/",
+        "https://engineerfix.com/how-to-make-a-stapler-flat-for-temporary-stapling/"
+      ]
+    },
+    {
+      "text": "Jepretan dengan kaki kawat mengarah keluar dipakai untuk menyatukan kertas sementara karena lebih mudah dilepas.",
+      "beats": [
+        "lepas"
+      ],
+      "sources": [
+        "https://www.novusoffice.com/faqs/staplers",
+        "https://www.novusoffice.com/stapler/item/B17"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dua jepretan terlihat sama dari depan. Balik kertasnya, baru kelihatan bedanya. Pada stapler dengan pelat putar dua posisi, lipatan ke luar memudahkan kita melepas kawat saat berkas perlu dipisah lagi. Kalau pelatnya tetap, jangan dipaksa.\n\nPelat stapler di mejamu bisa diputar juga?",
+    "hashtags": [
+      "#Stapler",
+      "#Sains",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Mulai saat rahang stapler meja terbuka dan pelat logam di alas tersingkap. Gambar engsel, pegas, rel isi, deretan kawat, bilah penekan, bibir plastik, kaki karet, poros pelat dan dua pasang alur cekung. Pertahankan bekas gesek yang ikut berputar bersama pelat.",
+    "Siapkan dua tumpukan sama tebal dengan lembar biru dan kuning yang terlihat dari kedua sisi. Jepret biru dulu, keluarkan, angkat pelat sedikit lalu putar 180 derajat sampai terkunci. Jepret kuning dengan isi yang sama. Perlihatkan kedua punggung kawat dari atas. Balik biru saat kata balik. Tahan sisi depan kuning sampai narator menyebut kuning lagi, lalu balik untuk menunjukkan arah tekukan yang berlawanan.",
+    "Pindah dari meja ke tampak atas pelat, lalu penampang depan melewati kedua kaki kawat. Dua pasang alur bergantian sejajar dengan lintasan kawat. Perbesar serat kertas dan tepi alur. Kaki tetap lurus sampai menyentuh logam, lalu melengkung mengikuti alur ketika bilah terus turun. Bandingkan dengan posisi awal. Saat tebak-tebakan, tampilkan dua pilihan berdampingan tanpa penanda jawaban. Sorot kuning ketika jawabannya diucapkan. Tunjukkan kawat pada tumpukan kuning terlepas dan dua bekas lubang tetap terlihat. Kembali tanpa suara ke rahang terbuka."
+  ]
+}

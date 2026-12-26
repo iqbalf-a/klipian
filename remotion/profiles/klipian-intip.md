@@ -20,6 +20,8 @@ Plan **25–35 seconds**, aiming for **30 seconds** when no length is specified.
 
 For the requested one-minute revision of *Spidol Permanen*, use the full second recording at its natural speed. Keep the early 8-to-0 reveal. Compare the dry inks under the same wipe, then let viewers predict a second result. Leave the answer out of both the drawing and the captions until the narrator says “tiga”. This episode's length does not change the channel default.
 
+For the one-minute *Pelat Stapler* episode, let viewers compare two identical-looking staples from the front before turning the sheets over. Keep the blue and yellow stacks recognizable through the close-up. Give viewers time to choose which fastening is easier to undo before naming the colour. For this recording, keep the demonstration and explanation flowing. Use just three short pauses, after the hook, before the close-up and before the answer. Time the individual actions to spoken words within each passage. Keep the length specific to this episode.
+
 | Time | Beat | What the viewer sees and hears |
 | --- | --- | --- |
 | 0–3 s | Kebiasaan | Show the object in use from frame zero. Pair the action with a short, high-contrast hook readable on mute (B41, B44). Open on the habit and save the explanation for later. |
