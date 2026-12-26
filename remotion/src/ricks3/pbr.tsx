@@ -11,6 +11,9 @@ import { materialMaps, type Maps } from "./proctex.ts";
 
 export const LookCtx = createContext<Look>("toon-line");
 export const useLook = () => useContext(LookCtx);
+/** B210: the scene sets `tone: "deep"` (every new video) */
+export const DeepCtx = createContext(false);
+export const useDeep = () => useContext(DeepCtx);
 
 /** the three maps of a material kind made in code (proctex.ts), repeated rep[0] x rep[1] */
 export const usePH = (id: string, rep: [number, number] = [1, 1]): Maps => useMemo(() => {

@@ -30,7 +30,7 @@ import { gestureAt } from "./gesture.ts";
 import { roleProblems } from "./roles.ts";
 import { faceProblems } from "./faces.ts";
 import type { Leg } from "./draw.ts";
-import { FACE, MOODS, MOOD_EASE, armTo, blendArm, breath, bump, clamp, idle, kf1, legFront, lerp, mirrorFace, mixFace, mouthAt, reachWorld, type FaceName, rnd, walkPose, withBlink, STEP } from "./rig.ts";
+import { FACE, MOODS, MOOD_EASE, armTo, blendArm, breath, bump, clamp, idle, kf1, legFront, legTo, lerp, mirrorFace, mixFace, mouthAt, reachWorld, type FaceName, rnd, walkPose, withBlink, STEP } from "./rig.ts";
 
 export type Pt = [number, number, number];
 export type Target = Pt | string | ((t: number) => Pt);
@@ -50,7 +50,7 @@ export type Beat =
   | { t: number; fly: number; dur: number; back?: boolean }
   | { t: number; body: BodyKind; dur: number; seat?: number; lean?: number };
 export type BodyKind = "crouch" | "sit" | "stoop" | "fall";
-export type Member = { /** the body acts the face, the weight shifts, the limbs trail and settle (gesture.ts) */ lively?: boolean; name: string; person: Person; at: [number, number]; W?: number; seed?: number; tempo?: number; prop?: { hand: Hand; kind: NonNullable<Pose["prop"]> } };
+export type Member = { /** the body acts the face, the weight shifts, the limbs trail and settle (gesture.ts) */ lively?: boolean; /** with lively: head and body lean as one line, the hips go the other way, the knees give, the parts move one after the other, also while the hands work */ loose?: boolean; name: string; person: Person; at: [number, number]; W?: number; seed?: number; tempo?: number; prop?: { hand: Hand; kind: NonNullable<Pose["prop"]> } };
 export type Actor = { key: string; person: Person; W: number; x: number; y: number; z: number; face: Face; pose: Pose; drop: number; near?: Pt; crossed?: Hand[]; /** the reacting face it wears (for ricks3Review) */ mood?: FaceName };
 /** B160: how far (in W) past the body's middle a hand's own grip (an operate with gripL: each hand its own point) may pull it before its arm crosses the chest; one shared grip (both hands on a hoe) may */
 export const CROSS = 0.15;
@@ -126,10 +126,10 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
 
   /** where a person stands at t: x, z, and the walk state */
   function place(name: string, t: number) {
-    const m = byName[name], ss = segs[name]; let x = m.at[0], z = m.at[1], walk: null | { phase: number; ramp: number; dir: number; step: number; u: number; v: [number, number] } = null, lastEnd = -9, lastV: [number, number] | null = null;
+    const m = byName[name], ss = segs[name]; let x = m.at[0], z = m.at[1], walk: null | { since: number; left: number; phase: number; ramp: number; dir: number; step: number; u: number; v: [number, number] } = null, lastEnd = -9, lastV: [number, number] | null = null;
     for (const s of ss) {
       if (t >= s.t1) { x = s.to[0]; z = s.to[1]; lastEnd = s.t1; lastV = [s.to[0] - s.from[0], s.to[1] - s.from[1]]; continue; }
-      if (t > s.t0) { const u = (t - s.t0) / (s.t1 - s.t0), e = (1 - Math.cos(Math.PI * u)) / 2, phase = 0.25 + s.cycles * e; x = lerp(s.from[0], s.to[0], e); z = lerp(s.from[1], s.to[1], e); walk = { phase, ramp: clamp(u / 0.04) * clamp((1 - u) / 0.06), dir: s.dir, step: s.step, u, v: [s.to[0] - s.from[0], s.to[1] - s.from[1]] }; break; }
+      if (t > s.t0) { const u = (t - s.t0) / (s.t1 - s.t0), e = (1 - Math.cos(Math.PI * u)) / 2, phase = 0.25 + s.cycles * e; x = lerp(s.from[0], s.to[0], e); z = lerp(s.from[1], s.to[1], e); walk = { since: t - s.t0, left: s.t1 - t, phase, ramp: clamp(u / 0.04) * clamp((1 - u) / 0.06), dir: s.dir, step: s.step, u, v: [s.to[0] - s.from[0], s.to[1] - s.from[1]] }; break; }
       x = s.from[0]; z = s.from[1]; break;
     }
     return { x, z, walk, lastEnd, lastV };
@@ -166,9 +166,10 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     // B128: the turn is the target's direction ON THE GROUND seen from this camera (not its world x), so a cut to another side turns the person on screen
     const hv = (b: Extract<Beat, { attend: Target | null }> | undefined) => { if (!b || b.attend === null) return { turn: 0, lx: 0, ly: 0 }; const tg = where(b.attend, t), s = screenTurn(g, tg[0] - P.x, tg[2] - P.z), down = clamp((0.62 * W * 2 + 0.55 - tg[1]) / 0.9, -0.3, 1), amt = Math.min(1, (b.amt ?? 0.75) / 0.75) * (1 - 0.6 * Math.max(0, down)); return { turn: s * amt, lx: sgn(s) * 0.9 * (1 - 0.3 * Math.max(0, down)), ly: 0.6 * down }; };
     const cur = att[att.length - 1], prev = att[att.length - 2], u = cur ? clamp((t - cur.t) / (0.35 * tp)) : 1, ue = u * u * (3 - 2 * u), a0 = hv(prev), a1 = hv(cur);
+    const late = cur && m.loose ? clamp((t - cur.t - 0.12) / (0.35 * tp)) : u, bodyU = late * late * (3 - 2 * late), turnDip = m.loose && cur && Math.abs(a1.turn - a0.turn) > 0.3 ? 0.07 * Math.sin(Math.PI * clamp((t - cur.t) / (0.45 * tp))) : 0;
     const head = { turn: lerp(a0.turn, a1.turn, ue), lx: lerp(a0.lx, a1.lx, ue), ly: lerp(a0.ly, a1.ly, ue) };
-    const wk = walking ? 1 : clamp(1 - (t - P.lastEnd) / 0.35);
-    const headTurn = lerp(head.turn, hw * 0.95, wk * (cur ? 0.5 : 1)), bodyTurn = lerp(head.turn * 0.85, hw * 0.9, wk);   // B128: the body turns with the head (a capsule seen three-quarter), not a front card
+    const wIn = P.walk ? clamp(P.walk.since / 0.25) : 1, wk = walking ? (m.loose ? wIn * wIn * (3 - 2 * wIn) : 1) : clamp(1 - (t - P.lastEnd) / 0.35);
+    const headTurn = lerp(head.turn, hw * 0.95, wk * (cur ? 0.5 : 1)), bodyTurn = lerp((m.loose ? lerp(a0.turn, a1.turn, bodyU) : head.turn) * 0.85, hw * 0.9, wk);   // B128: the body turns with the head (a capsule seen three-quarter), not a front card
     // ---- point
     let pt = 0, ptBeat: Extract<Beat, { point: Target }> | undefined;
     for (const b of bs) if ("point" in b) { const e = kf1([[b.t, 0], [b.t + 0.2 * tp, -0.4, "io"], [b.t + 0.38 * tp, 1, "back"], [b.t + Math.max(b.dur, 0.45 * tp), 1, "io"], [b.t + Math.max(b.dur, 0.45 * tp) + 0.35 * tp, 0, "io"]], t); if (Math.abs(e) > Math.abs(pt) || (e !== 0 && !ptBeat)) { pt = e; ptBeat = b; } }
@@ -209,7 +210,13 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     }
     const ops = bs.filter((b): b is Extract<Beat, { operate: object }> => "operate" in b), opW = ops.reduce((mx, b) => Math.max(mx, kf1([[b.t, 0], [b.t + 0.4, 1, "io"], [b.t + b.dur - 0.4, 1], [b.t + b.dur, 0, "io"]], t)), 0), op = ops.find((b) => t >= b.t && t <= b.t + b.dur)?.operate;
     // ---- the body acts the face: off while a walk, a job or a body beat uses the body
-    const gs = m.lively ? gestureAt(bs.filter((b): b is Extract<Beat, { face: FaceName }> => "face" in b), t, m.seed ?? 1, tp) : undefined, gw = gs ? (1 - wk) * (1 - opW) * (1 - bodyW) : 0, gk = clamp(headTurn / 0.2, -1, 1);
+    const gs = m.lively ? gestureAt(bs.filter((b): b is Extract<Beat, { face: FaceName }> => "face" in b), t, m.seed ?? 1, tp, m.loose) : undefined, gw = gs ? (1 - wk) * (1 - (m.loose ? 0.45 : 1) * opW) * (1 - bodyW) : 0, gk0 = clamp(headTurn / 0.2, -1, 1); const home = rnd((m.seed ?? 1) * 43) > 0.5 ? 1 : -1;
+    // the side a loose person leans to: the side they look to (their own side when they face the camera), handed over in 0.4 s so a turn never flips the body
+    const sideAt = (tt: number) => { const l = att.filter((b) => b.t <= tt), c = l[l.length - 1], v = c ? lerp(hv(l[l.length - 2]).turn, hv(c).turn, clamp((tt - c.t) / (0.35 * tp))) : 0, k = clamp(v / 0.2, -1, 1); return k + (1 - Math.abs(k)) * home; };
+    const gk = m.loose ? [0, 1, 2, 3, 4, 5, 6, 7].reduce((n, i) => n + sideAt(t - i * 0.06), 0) / 8 : gk0;
+    // a loose body never stops: a slow sway, and while it talks it swings with the sentence and gives on every word
+    const gl = (1 - wk) * (1 - 0.3 * opW) * (1 - 0.55 * bodyW), sd2 = m.seed ?? 1, tkW = m.loose && tk ? clamp((t - tk.talk[0][0] + 0.05) / 0.25) * clamp((tk.talk[tk.talk.length - 1][1] + 0.1 - t) / 0.2) : 0, word = tkW ? tk!.talk.reduce((mx, w) => Math.max(mx, bump(t, w[0] + 0.05, 0.08, 0.2)), 0) * tkW : 0;
+    const sway = m.loose ? gl * (2.6 * Math.sin(t * 2.1 + sd2) + 1.3 * Math.sin(t * 3.3 + 2 * sd2) + tkW * (gk * 5 + 6.5 * Math.sin(t * 4.3 + sd2))) : 0;
     if (gs && !hop && !fl) hy = Math.max(hy, gs.hop * gw);
     // ---- lean
     const base = bs.filter((b): b is Extract<Beat, { lean: number }> => "lean" in b && !("point" in b)); let baseLean = 0; for (let i = 0; i < base.length; i++) baseLean = lerp(baseLean, base[i].lean, clamp((t - base[i].t) / 0.3));
@@ -219,14 +226,15 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const ptLean = ptBeat ? toward * (ptBeat.lean ?? 22) * pt : 0, ptDip = ptBeat ? (ptBeat.dip ?? 0.12) * pt : 0;
     const handLean = (tk ? 3 * acc : 0) * (toward || sgn(head.turn));
     const opLean = op ? op.lean(t) * opW : 0;
-    const rawLean = baseLean + (walking ? w!.bobLean : stopLean * (P.lastEnd > -9 ? 1 : 0)) + ptLean + handLean + opLean + id.lean * 0.5 * quiet * (1 - bodyW) + bodyLean * (bd?.body === "fall" ? 1 : bodyW) + (gs ? gs.lean * gw * gk * (1 - 0.6 * Math.abs(pt)) : 0);
+    const rawLean = baseLean + (walking ? (m.loose ? wk * (hw * 10 * lerp(0.4, 1, clamp(P.walk!.left / 0.2)) + 2.5 * Math.sin(4 * Math.PI * P.walk!.phase) * clamp(P.walk!.left / 0.2)) : w!.bobLean) : (m.loose ? hw : 1) * stopLean * (P.lastEnd > -9 ? 1 : 0)) + ptLean + handLean + opLean + id.lean * 0.5 * quiet * (1 - bodyW) + bodyLean * (bd?.body === "fall" ? 1 : bodyW) + (gs ? gs.lean * (m.loose ? 2 * gl : gw) * gk * (1 - 0.6 * Math.abs(pt)) : 0) + sway;
     // B153 balance: the leans of a crouch, a job, a point and a laugh ADD UP (Somad laying bricks crouched was 40 degrees) and the card tilts sideways about the hips,
     // so the head swings off the feet: a softly capped sum keeps the neck over the base (8 degrees; a stoop 24; a fall is a fall)
-    const lim = bd?.body === "fall" && bodyW > 0 ? 90 : bd?.body === "stoop" && bodyW > 0 ? 24 : gs ? 15 : 8, lean = lim * Math.tanh(rawLean / lim);
+    const lim = bd?.body === "fall" && bodyW > 0 ? 90 : bd?.body === "stoop" && bodyW > 0 ? 24 : m.loose ? 26 : gs ? 15 : 8, lean = lim * Math.tanh(rawLean / lim);
     // ---- body height in W: a walk sets it, standing is slightly bent (1.14), a job sets it, a point dips the knees, a hop squashes
     const standH = w ? 1.2 - w.drop : 1.14;
-    const hh = lerp(lerp(standH, op ? op.height(t) : standH, opW), bodyH, bodyW) - ptDip / W - hd - (gs ? gs.dip * gw : 0);
-    return { m, W, tp, id, P, w, walking, head, headTurn: lerp(headTurn, side * 0.5, bodyW), bodyTurn: lerp(bodyTurn, side * 0.8, bodyW), pt, ptBeat, tk, acc, beatH, liftH, fb, hy, hd, hair, hArms, hop, fl, op, opW, lean, hh, toward, quiet, bd, bodyW, ground, side, gs, gw, gk };
+    const hh = lerp(lerp(standH, op ? op.height(t) : standH, opW), bodyH, bodyW) - ptDip / W - hd - (gs ? gs.dip * gw : 0) - (m.loose ? (1.3 * turnDip + 0.06 * word + 0.05) * (1 - wk) * (1 - bodyW) : 0);
+    const hip = m.loose ? -0.66 * Math.sin((lean * Math.PI) / 180) * (1 - (bd?.body === "stoop" ? 0.4 : 1) * bodyW) * (1 - 0.7 * wk) : 0;
+    return { m, W, tp, id, P, w, walking, head, headTurn: lerp(headTurn, side * 0.5, bodyW), bodyTurn: lerp(bodyTurn, side * 0.8, bodyW), pt, ptBeat, tk, acc, beatH, liftH, fb, hy, hd, hair, hArms, hop, fl, op, opW, lean, hh, toward, quiet, bd, bodyW, ground, side, gs, gw, gk, hip, word, tkW };
   }
 
   /** the expression of one moment, before the head's own look and turn */
@@ -258,21 +266,25 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const wide = S.opW, sx = lerp(0.16, S.op?.stance ?? 0.4, wide), air = clamp(S.hy / 0.15), fy = S.hh - 0.32 * air;
     let legs: Pose["leg"] = walking && w ? w.legs : [legFront(-1, -(sx + 0.06 * air), fy), legFront(1, sx + 0.06 * air, fy)];
     if (S.gs && S.gw > 0 && !walking) legs = legs!.map((l, i) => { const s = i ? 1 : -1, q = (1 + s * S.gk) / 2, fx = s * lerp(S.gs!.feet[0], S.gs!.feet[1], q), up = lerp(S.gs!.lift[0], S.gs!.lift[1], q), b = legFront(s, fx, S.hh - up); b[0] += s * up * 0.9; return l.map((v, k) => lerp(v, b[k], S.gw * (1 - air))) as Leg; }) as Pose["leg"];
+    if (m.loose && !walking && S.bodyW < 1) {   // the hips are beside the feet: both knees give towards the side they lean to, never apart
+      const kd = S.gk < 0 ? -1 : 1, k = 0.95 * Math.abs(S.gk) * (1 - air) * (1 - S.bodyW);
+      legs = legs!.map((l, i) => [lerp(l[0] + S.hip * 0.5, legTo(i ? 1 : -1, l[2] - S.hip, l[3], kd)[0] + S.hip, k), l[1], l[2], l[3]] as Leg) as Pose["leg"];
+    }
     if (S.bd && S.bodyW > 0) legs = legs!.map((l, i) => { const b = bodyLeg(S.ground ? "ground" : S.bd!.body, S.side, i ? 1 : -1, S.hh); return l.map((v, k) => k === 3 ? fy : lerp(v, b[k], S.bodyW)) as Leg; }) as Pose["leg"];
     // arms: stance (blended 0.35 s), then walk swing, hop, beat, lift, point, operate on top
     const stanceBlend = (hand: Hand) => { const l = bs.filter((b): b is Extract<Beat, { stance: Stance }> => "stance" in b && b.t <= t && (!b.hand || b.hand === hand)); const c = l[l.length - 1], p = l[l.length - 2]; const a = stanceArm(c ? c.stance : "rest"), b = stanceArm(p ? p.stance : "rest"), u = c ? clamp((t - c.t) / (0.35 * S.tp)) : 1, e = u * u * (3 - 2 * u); return blendArm(b, a, e); };
     const crossed: Hand[] = [];   // B160: a hand an operate grip pulls across the body (the arm crosses the chest, the prop stays on the other side)
     const arm = (hand: Hand): number[] => {
       let a = stanceBlend(hand); const side = hand === "l" ? -1 : 1, prop = m.prop?.hand === hand;
-      if (walking && w) { const swing = w.armSwing * (hand === "l" ? 1 : -1) * (prop ? 0.3 : 1); a = armTo(0.14 + 0.3 * swing, 0.97 - 0.05 * Math.abs(swing)); }
+      if (walking && w) { const swing = w.armSwing * (hand === "l" ? 1 : -1) * (prop ? 0.3 : 1); a = m.loose ? armTo(0.16 + 0.36 * swing, 0.93 - 0.08 * Math.abs(swing)) : armTo(0.14 + 0.3 * swing, 0.97 - 0.05 * Math.abs(swing)); }
       const calm = !S.fb || ["neutral", "talk", "focus"].includes(S.fb.face), stanced = calm && bs.some((b) => "stance" in b && b.t <= t && (!b.hand || b.hand === hand) && b.stance !== "rest");
-      if (S.gs && S.gw > 0 && !stanced) { const q = (1 + side * S.gk) / 2, h = S.gs.back.map((v, k) => lerp(v, S.gs!.front[k], q)), lo = armTo(h[0], h[1]), hi = armTo(h[0], h[1], true); a = blendArm(a, h[2] <= 0 ? lo : h[2] >= 1 ? hi : lo.map((v, k) => lerp(v, hi[k], h[2])), S.gw); }
+      if (S.gs && S.gw > 0 && !stanced) { const q = (1 + side * S.gk) / 2, G = m.loose ? gestureAt(bs.filter((b): b is Extract<Beat, { face: FaceName }> => "face" in b), t - lerp(0.12, 0.05, q), m.seed ?? 1, S.tp, true) : S.gs, h = G.back.map((v, k) => lerp(v, G.front[k], q)), lo = armTo(h[0], h[1]), hi = armTo(h[0], h[1], true); a = blendArm(a, h[2] <= 0 ? lo : h[2] >= 1 ? hi : lo.map((v, k) => lerp(v, hi[k], h[2])), S.gw); }
       if (S.bd && S.bodyW > 0) { const [fw, dn] = BODY_ARM[S.ground ? "ground" : S.bd.body]; a = blendArm(a, armTo(fw * S.side * side, dn), S.bodyW); }
-      const bt = S.beatH * (prop ? 0 : 1) * (S.ptBeat && S.pt && S.ptBeat.hand === hand ? 0 : 1); if (bt > 0) { if (m.lively) { const n = Math.floor(rnd((m.seed ?? 1) + Math.floor(t / 1.1)) * 3), lead = (n === 1) === (hand === "l"); a = blendArm(a, lead ? armTo([0.7, 0.5, 0.78][n], [0.02, -0.2, 0.3][n], true) : armTo(0.4, 0.6), bt * (lead ? 1 : 0.6)); } else a = blendArm(a, armTo(0.66, 0.2, true), bt); }
+      const bt = S.beatH * (prop ? 0 : 1) * (S.ptBeat && S.pt && S.ptBeat.hand === hand ? 0 : 1); if (bt > 0) { if (m.loose) { const lead = (rnd((m.seed ?? 1) + Math.floor(t / 1.6)) > 0.5) === (hand === "l"); a = blendArm(a, lead ? armTo(0.58, 0.5) : armTo(0.32, 0.8), bt * 0.85); } else if (m.lively) { const n = Math.floor(rnd((m.seed ?? 1) + Math.floor(t / 1.1)) * 3), lead = (n === 1) === (hand === "l"); a = blendArm(a, lead ? armTo([0.7, 0.5, 0.78][n], [0.02, -0.2, 0.3][n], true) : armTo(0.4, 0.6), bt * (lead ? 1 : 0.6)); } else a = blendArm(a, armTo(0.66, 0.2, true), bt); }
       if (prop && S.liftH > 0) a = blendArm(a, armTo(0.4, 0.4, true), S.liftH);
       if (S.hArms) { const up = armTo(0.62, -0.55, true), down = armTo(0.3, 1.02), tgt = S.hArms < 0 ? down : up; a = blendArm(a, tgt, Math.min(1, Math.abs(S.hArms))); }
-      if (S.ptBeat && S.pt !== 0) { const side2 = S.ptBeat.hand ?? (S.toward < 0 ? "l" : "r"); if (side2 === hand) { const tg = onCard(where(S.ptBeat.point, t)), r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, tg[0], tg[1], false, W); a = S.pt < 0 ? a.map((v, i) => lerp(v, r[i], S.pt)) : blendArm(a, r, S.pt); } }
-      if (S.op && S.opW > 0) { const g = onCard((hand === "l" && S.op.gripL ? S.op.gripL : S.op.grip)(t)); if (S.op.gripL && S.opW > 0.5 && side * (g[0] - P.x) < -CROSS * W) crossed.push(hand); const r = reachWorld(m.person, side as -1 | 1, P.x, hipM, S.lean, g[0] + (side > 0 ? 0.04 : -0.06), g[1] + 0.03, false, W); a = blendArm(a, r, S.opW); }
+      if (S.ptBeat && S.pt !== 0) { const side2 = S.ptBeat.hand ?? (S.toward < 0 ? "l" : "r"); if (side2 === hand) { const tg = onCard(where(S.ptBeat.point, t)), r = reachWorld(m.person, side as -1 | 1, P.x + S.hip * W, hipM, S.lean, tg[0], tg[1], false, W); a = S.pt < 0 ? a.map((v, i) => lerp(v, r[i], S.pt)) : blendArm(a, r, S.pt); } }
+      if (S.op && S.opW > 0) { const g = onCard((hand === "l" && S.op.gripL ? S.op.gripL : S.op.grip)(t)); if (S.op.gripL && S.opW > 0.5 && side * (g[0] - P.x) < -CROSS * W) crossed.push(hand); const r = reachWorld(m.person, side as -1 | 1, P.x + S.hip * W, hipM, S.lean, g[0] + (side > 0 ? 0.04 : -0.06), g[1] + 0.03, false, W); a = blendArm(a, r, S.opW); }
       return a;
     };
     // the face
@@ -292,7 +304,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const mood = f.look, moodTilt = f.tilt ?? 0;
     if (S.tk) f.mouth = mouthAt(t, S.tk.talk, S.tk.seed ?? 5); else if (S.fb?.face === "laugh") f.mouth = { shape: Math.floor((t - S.fb.t) / 0.11) % 2 ? "talk" : "grin", x: 0 };
     f.look = { x: S.head.lx + id.look.x * 0.3 * (S.walking ? 0 : 1) + mood.x, y: S.head.ly + id.look.y + mood.y }; f.turn = clamp(S.headTurn + (S.walking || S.tk ? 0 : id.headTurn * 0.3), -1, 1); f.hatTilt = hatTilt;
-    const bobS = S.op?.bob; f.tilt = tilt + (S.toward || Math.sign(S.head.turn) || 1) * (5 * S.acc + 4 * Math.abs(S.pt)) + S.hair * -9 + (bobS ? -4 * (bobS(t - 0.1) - bobS(t)) * S.opW : 0) + moodTilt;
+    const bobS = S.op?.bob; f.tilt = tilt + (S.toward || Math.sign(S.head.turn) || 1) * (5 * S.acc + 4 * Math.abs(S.pt)) + S.hair * -9 + (m.loose ? 3.2 * Math.sin(t * 2.7 + (m.seed ?? 1)) * (S.quiet ? 1 : 0.6) + S.tkW * 5.5 * Math.sin(t * 4.3 + (m.seed ?? 1) - 0.9) : 0) + (bobS ? -4 * (bobS(t - 0.1) - bobS(t)) * S.opW : 0) + moodTilt;
     const laughing = !!S.fb && S.fb.face === "laugh" || S.hair > 0 || S.hArms > 0.2;
     if (S.hop && (S.hop.laugh ?? true) && (t >= S.hop.t && t < S.hop.t + S.hop.dur + 0.45)) { f.eyeL = f.eyeR = "arc"; f.mouth = { shape: Math.floor((t - S.hop.t) / 0.11) % 2 ? "talk" : "grin", x: 0 }; }
     if (S.fl && t >= S.fl.t && (!S.fl.back || t < S.fl.t + S.fl.dur)) Object.assign(f, FACE.surprise(), { look: f.look, turn: f.turn, tilt: f.tilt, hatTilt: f.hatTilt });
@@ -300,9 +312,9 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
     const fin = withBlink(f, id.blink && !laughing && !S.tk);
     // a slow breath (ian 2026-12-04, replaces B80 c's "no breathing"): full when standing, half while talking or pointing, none while walking or hopping
     const br = breath(t, m.seed ?? 1) * (walking || S.hy > 0 ? 0 : S.quiet ? 1 : 0.5);
-    const pose: Pose = { bend: S.bodyW, breath: br, legs: S.opW > 0.5 ? "wide" : walking ? "step" : "stand", lean: S.lean, turn: S.bodyTurn, lArm: arm("l") as Pose["lArm"], rArm: arm("r") as Pose["rArm"], leg: legs, prop: m.prop?.hand === "r" ? m.prop.kind : undefined, propL: m.prop?.hand === "l" ? m.prop.kind : undefined };
+    const pose: Pose = { ...(m.loose ? { hip: S.hip, follow: lerp(0.8, 0.5, S.bodyW), headAt: [0.09 * f.turn!, 0.055 * S.word] as [number, number] } : {}), bend: S.bodyW, breath: br, legs: S.opW > 0.5 ? "wide" : walking ? "step" : "stand", lean: S.lean, turn: S.bodyTurn, lArm: arm("l") as Pose["lArm"], rArm: arm("r") as Pose["rArm"], leg: legs, prop: m.prop?.hand === "r" ? m.prop.kind : undefined, propL: m.prop?.hand === "l" ? m.prop.kind : undefined };
     if (before) {
-      const tr = (now: number[], was: number[], i: number, k: number): [number, number] => { const dx = (was[i] - now[i]) * k, dy = (was[i + 1] - now[i + 1]) * k, f = Math.min(1, 0.24 / (Math.hypot(dx, dy) || 1)); return [dx * f, dy * f]; };
+      const tr = (now: number[], was: number[], i: number, k: number): [number, number] => { const dx = (was[i] - now[i]) * k, dy = (was[i + 1] - now[i + 1]) * k, f = Math.min(1, (m.loose ? 0.05 : 0.24) / (Math.hypot(dx, dy) || 1)); return [dx * f, dy * f]; };
       pose.drag = [tr(pose.lArm, before.lArm, 2, 0.8), tr(pose.rArm, before.rArm, 2, 0.8)];
       if (pose.leg && before.leg && S.bodyW === 0) pose.leg = pose.leg.map((l, i) => { const [dx, dy] = tr(l, before.leg![i], 2, 0.45); return [l[0] + dx, l[1] + dy * 0.5, l[2], l[3]] as Leg; }) as Pose["leg"];
     }

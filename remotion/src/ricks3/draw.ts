@@ -28,7 +28,7 @@ export type HeadShape = "bulat" | "kotak" | "lancip" | "lebar" | "lonjong";
 export type Mark = "tahi" | "bintik" | "lesung" | "codet";
 export type HairCut = "acak" | "sapuan" | "jabrik" | "belah" | "jambul" | "cepak" | "keriting" | "undercut";
 export type Leg = [number, number, number, number];   // knee x, knee y, foot x, foot y in W from the hip centre (x absolute, y down)
-export type Pose = { /** how far the forearm of the left and the right arm trails behind its hand [out, down] in W (act.ts, a `lively` person) */ drag?: [[number, number], [number, number]]; breath?: number; lArm: [number, number, number, number]; rArm: [number, number, number, number]; legs: "stand" | "wide" | "step"; lean?: number; turn?: number; leg?: [Leg, Leg]; /** B118: 0 = the knee is a soft control point (standing, walking), 1 = the leg goes through its knee (a crouch, a sit) */ bend?: number; prop?: "cup" | "paper" | "wrench" | "helmet"; propL?: "cup" | "paper" | "wrench" | "helmet" };   // turn = body turn -1..1 (moves the costume centre line)   // lean = body lean in degrees about the hips (+ = clockwise, top to the right)   // arm = [elbow x, elbow y, hand x, hand y] in W from the shoulder, x positive = away from the body
+export type Pose = { /** the hips stand this far (W) beside the feet, so a leaning body keeps its balance */ hip?: number; /** the share of the lean the head takes (default 0.35) */ follow?: number; /** the head off its place on the neck [right, down] in W */ headAt?: [number, number]; /** how far the forearm of the left and the right arm trails behind its hand [out, down] in W (act.ts, a `lively` person) */ drag?: [[number, number], [number, number]]; breath?: number; lArm: [number, number, number, number]; rArm: [number, number, number, number]; legs: "stand" | "wide" | "step"; lean?: number; turn?: number; leg?: [Leg, Leg]; /** B118: 0 = the knee is a soft control point (standing, walking), 1 = the leg goes through its knee (a crouch, a sit) */ bend?: number; prop?: "cup" | "paper" | "wrench" | "helmet"; propL?: "cup" | "paper" | "wrench" | "helmet" };   // turn = body turn -1..1 (moves the costume centre line)   // lean = body lean in degrees about the hips (+ = clockwise, top to the right)   // arm = [elbow x, elbow y, hand x, hand y] in W from the shoulder, x positive = away from the body
 export type Light = { x: number; y: number };   // the direction TO the light (unit)
 
 const INK = "#0d0b10", OUT = 0.03, LIMB = 0.068;
@@ -93,7 +93,11 @@ export function drawHead(c: CanvasRenderingContext2D, x: number, y: number, W: n
   if (p.glasses) { c.strokeStyle = INK; c.lineWidth = 0.018 * W; for (const s of [-1, 1]) { c.beginPath(); c.arc(ecx(s), eyeY, 0.125 * W * esc(s), 0, 7); c.stroke(); } c.beginPath(); c.moveTo(ecx(-1) + 0.125 * W * esc(-1), eyeY); c.lineTo(ecx(1) - 0.125 * W * esc(1), eyeY); c.stroke(); }
   // mouth: 24 % W below the eye centre
   const mx = x + T * (TURN_K + 0.01) * W + f.mouth.x * W, my = eyeY + up + 0.24 * W + (R ? (MOUTH_OPEN[f.mouth.shape] ?? 0) * 0.03 * W : 0);
-  if (R) { const mw = p.mouthW ?? 1; mouthD(c, mx, my, W, f.mouth.shape, f.mouth.tilt ?? 0, mw); if (p.mark === "lesung") { c.save(); c.strokeStyle = INK; c.lineWidth = 0.016 * W; c.lineCap = "round"; for (const s of [-1, 1]) { const dx = mx + s * (0.09 * mw + 0.05) * W; c.beginPath(); c.arc(dx - s * 0.03 * W, my - 0.005 * W, 0.03 * W, s > 0 ? -0.35 * Math.PI : 0.65 * Math.PI, s > 0 ? 0.35 * Math.PI : 1.35 * Math.PI); c.stroke(); } c.restore(); } }   // B121: the mouth width, dimples by its corners
+  let seat = { dx: 0, far: 1 };   // B209: the mouth stays inside the head line; the dimples and the moustache go with it
+  if (R) { const mw = p.mouthW ?? 1, tilt = f.mouth.tilt ?? 0, far = tsg * (Math.cos((tilt * Math.PI) / 180) < 0 ? -1 : 1);
+    if (tsg) { const head: [number, number][] = [], add = (a: number, b: number) => { head.push([a, b]); }; hp({ moveTo: add, lineTo: add, closePath() {} } as unknown as CanvasRenderingContext2D, x, y, rx, ry, R, jaw, hs); seat = seatMouth(head, x, mx, my, W, f, mw, tsg, lw); }
+    c.save(); c.beginPath(); hp(c, x, y, rx, ry, R, jaw, hs); c.clip(); mouthD(c, mx + seat.dx, my, W, f.mouth.shape, tilt, mw, far < 0 ? seat.far : 1, far > 0 ? seat.far : 1); c.restore();
+    if (p.mark === "lesung") { c.save(); c.strokeStyle = INK; c.lineWidth = 0.016 * W; c.lineCap = "round"; for (const s of [-1, 1]) { const dx = mx + seat.dx + s * (0.09 * mw + 0.05) * (s === tsg ? seat.far : 1) * W; c.beginPath(); c.arc(dx - s * 0.03 * W, my - 0.005 * W, 0.03 * W, s > 0 ? -0.35 * Math.PI : 0.65 * Math.PI, s > 0 ? 0.35 * Math.PI : 1.35 * Math.PI); c.stroke(); } c.restore(); } }   // B121: the mouth width, dimples by its corners
   else { c.save(); c.translate(mx, my); c.rotate(((f.mouth.tilt ?? 0) * Math.PI) / 180); c.fillStyle = INK; c.strokeStyle = INK;
   const m = f.mouth.shape;
   if (m === "line") { c.lineWidth = 0.04 * W; c.beginPath(); c.moveTo(-0.045 * W, 0); c.lineTo(0.045 * W, 0); c.stroke(); }
@@ -104,7 +108,7 @@ export function drawHead(c: CanvasRenderingContext2D, x: number, y: number, W: n
     c.save(); c.clip(); c.fillStyle = "#6a1c26"; c.fillRect(-W, -0.02 * W, 2 * W, W); c.fillStyle = "#f4efe6"; const ty = m === "grin" ? -0.04 * W : -h / 2 * W + 0.02 * W, th = m === "grin" ? 0.09 * W : 0.045 * W; c.fillRect(-W * 0.3, ty, W * 0.6, th); c.strokeStyle = INK; c.lineWidth = 0.008 * W; c.beginPath(); for (let i = -4; i <= 4; i++) { c.moveTo(i * 0.04 * W, ty); c.lineTo(i * 0.04 * W, ty + th); } c.stroke(); c.fillStyle = "#e57b86"; c.beginPath(); c.ellipse(0, h / 2 * W - 0.015 * W, 0.07 * W, 0.04 * W, 0, 0, 7); c.fill(); c.restore();
     c.lineWidth = 0.022 * W; c.beginPath(); if (m === "grin") { c.moveTo(-w / 2 * W, -0.04 * W); c.quadraticCurveTo(0, -0.06 * W, w / 2 * W, -0.04 * W); c.quadraticCurveTo(w * 0.38 * W, h * W, 0, h * W); c.quadraticCurveTo(-w * 0.38 * W, h * W, -w / 2 * W, -0.04 * W); } else c.ellipse(0, 0, w / 2 * W, h / 2 * W, 0, 0, 7); c.stroke(); }
   c.restore(); }
-  if (p.mustache) { c.fillStyle = p.hairColor === "#e8e8e8" ? "#bdbdbd" : p.hairColor; c.strokeStyle = INK; c.lineWidth = 0.016 * W; c.beginPath(); c.moveTo(mx, my - 0.1 * W); c.quadraticCurveTo(mx - 0.16 * W, my - 0.17 * W, mx - 0.25 * W, my - 0.05 * W); c.quadraticCurveTo(mx - 0.12 * W, my - 0.07 * W, mx, my - 0.04 * W); c.quadraticCurveTo(mx + 0.12 * W, my - 0.07 * W, mx + 0.25 * W, my - 0.05 * W); c.quadraticCurveTo(mx + 0.16 * W, my - 0.17 * W, mx, my - 0.1 * W); c.fill(); c.stroke(); }
+  if (p.mustache) { c.save(); c.translate(seat.dx, 0); c.fillStyle = p.hairColor === "#e8e8e8" ? "#bdbdbd" : p.hairColor; c.strokeStyle = INK; c.lineWidth = 0.016 * W; c.beginPath(); c.moveTo(mx, my - 0.1 * W); c.quadraticCurveTo(mx - 0.16 * W, my - 0.17 * W, mx - 0.25 * W, my - 0.05 * W); c.quadraticCurveTo(mx - 0.12 * W, my - 0.07 * W, mx, my - 0.04 * W); c.quadraticCurveTo(mx + 0.12 * W, my - 0.07 * W, mx + 0.25 * W, my - 0.05 * W); c.quadraticCurveTo(mx + 0.16 * W, my - 0.17 * W, mx, my - 0.1 * W); c.fill(); c.stroke(); c.restore(); }
   if (f.sweat) { c.fillStyle = "#7cc8ff"; c.strokeStyle = INK; c.lineWidth = 0.02 * W; const sx = x - 0.43 * W, sy = y - 0.28 * W; c.beginPath(); c.moveTo(sx, sy - 0.09 * W); c.quadraticCurveTo(sx + 0.075 * W, sy + 0.03 * W, sx, sy + 0.06 * W); c.quadraticCurveTo(sx - 0.075 * W, sy + 0.03 * W, sx, sy - 0.09 * W); c.fill(); c.stroke(); }
   if (p.hat && !p.hijab) { c.save(); if (f.hatTilt) { c.translate(x, y - 0.1 * W); c.rotate((f.hatTilt * Math.PI) / 180); c.translate(-x, -(y - 0.1 * W)); } if (p.hat === "bandana" && T < -0.15) { c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0); } drawHat(c, x, y, W, asp, p, lw); c.restore(); }   // B128: the bandana's knot hangs at the back of the head
   c.restore();
@@ -220,8 +224,9 @@ export function drawBody(c: CanvasRenderingContext2D, x: number, y: number, W: n
   const legPts: [number, number, number, number][] = [];
   if (!armsOnly) for (const [i, s] of [[0, -1], [1, 1]] as const) { let kx: number, ky: number, fx: number, fy: number;
     if (pose.leg) { const l = pose.leg[i]; kx = x + l[0] * W; ky = hipY + l[1] * W; fx = x + l[2] * W; fy = hipY + l[3] * W; } else { fx = x + s * (legX + (pose.legs === "step" && s > 0 ? 0.2 : 0)) * W; kx = x + s * (legX + 0.05) * W; ky = hipY + 0.6 * W; fy = foot; }
-    legPts.push([kx, ky, fx, fy]); const hx = x + s * 0.16 * W, bd = pose.bend ?? 0;   // B118: with bend 1 the quadratic's control point is set so the curve passes through the knee
+    legPts.push([kx, ky, fx, fy]); const hx = x + (s * 0.16 + (pose.hip ?? 0)) * W, bd = pose.bend ?? 0;   // B118: with bend 1 the quadratic's control point is set so the curve passes through the knee
     limb([[hx, hipY], [lerpN((kx + hx) / 2 * 0.4 + kx * 0.6, 2 * kx - (hx + fx) / 2, bd), lerpN(ky, 2 * ky - (hipY + fy) / 2, bd)], [fx, fy]]); drawShoe(c, fx, fy, W, (pose.turn ?? 0) > 0.2 ? 1 : (pose.turn ?? 0) < -0.2 ? -1 : Math.sign(fx - kx) || s, p.shoe, lw); c.lineWidth = LIMB * W; }
+  x += (pose.hip ?? 0) * W;   // from here on: the body over the hips
   const sk = p.skirt ?? (p.garment === "gamis" ? p.shirt : undefined);
   if (sk && legPts.length === 2) {   // a skirt over the legs: from the waist to the knees or the ankles, as wide as the legs are apart
     const long = p.garment === "gamis" || p.skirtLen === "mata_kaki", wy = bot - 0.3 * W, ww = bb * 0.5, at = (l: [number, number, number, number]): [number, number] => long && !pose.leg ? [l[2], l[3] - 0.08 * W] : [l[0], l[1] + 0.07 * W];
@@ -296,10 +301,10 @@ export function drawBody(c: CanvasRenderingContext2D, x: number, y: number, W: n
 }
 /** one whole person: the body leans about the hips, the head sits on the neck of the leaned body and tilts (face.tilt) about the neck. (x, y) = the head centre when the body does not lean. */
 export function drawPerson(c: CanvasRenderingContext2D, x: number, y: number, W: number, p: Person, f: Face, pose: Pose, light: Light, armsOnly = false) {
-  const { bot } = bodyGeom(y, W, p), hy = bot - 0.1 * W, a = ((pose.lean ?? 0) * Math.PI) / 180, dx = x - x, dy = y - hy;   // head centre relative to the hips
-  const hx = x + dx * Math.cos(a) - dy * Math.sin(a), hyy = hy + dx * Math.sin(a) + dy * Math.cos(a) + 0 * W;
+  const { bot } = bodyGeom(y, W, p), hy = bot - 0.1 * W, a = ((pose.lean ?? 0) * Math.PI) / 180, dx = (pose.headAt?.[0] ?? 0) * W, dy = y - hy + (pose.headAt?.[1] ?? 0) * W;   // head centre relative to the hips
+  const hx = x + (pose.hip ?? 0) * W + dx * Math.cos(a) - dy * Math.sin(a), hyy = hy + dx * Math.sin(a) + dy * Math.cos(a) + 0 * W;
   if (armsOnly) { drawBody(c, x, y, W, p, pose, light, true); return; }
-  drawHairBack(c, hx, hyy, W, p, f.turn ?? 0); drawBody(c, x, y, W, p, pose, light); drawHead(c, hx, hyy, W, p, { ...f, tilt: (f.tilt ?? 0) + 0.35 * (pose.lean ?? 0) }, light);   // B153 righting: the head keeps the eyes near level while the body leans
+  drawHairBack(c, hx, hyy, W, p, f.turn ?? 0); drawBody(c, x, y, W, p, pose, light); drawHead(c, hx, hyy, W, p, { ...f, tilt: (f.tilt ?? 0) + (pose.follow ?? 0.35) * (pose.lean ?? 0) }, light);   // B153 righting: the head keeps the eyes near level while the body leans
 }
 
 /** Eight asymmetric poses as data: arms [elbow x, y, hand x, y] and legs [knee x, y, foot x, y] in W, a lean (degrees, hips), a head tilt (degrees, neck), a head turn and a body turn. face = a FACES key. */
@@ -348,8 +353,36 @@ function eyeD(c: CanvasRenderingContext2D, cx: number, ey: number, W: number, si
   drawBrow(c, W, side, bs);
   c.restore();
 }
+/** B209: the outline of a mouth in head widths, the same curves as `mouthD` */
+const mouthPts = (m: MouthShape): [number, number][] => {
+  const el = m === "o" ? [0.07, 0.085, 0.03] : m === "U" ? [0.05, 0.05, 0.01] : m === "line" ? [0.07, 0.01, 0] : null;
+  if (el) return Array.from({ length: 16 }, (_, i) => [el[0] * Math.cos((i * Math.PI) / 8), el[2] + el[1] * Math.sin((i * Math.PI) / 8)]);
+  const [w, k, h] = m === "smirk" ? [0.15, 0, 0.05] : m === "E" ? [0.16, 0.12, 0.09] : m === "grin" ? [0.24, 0.228, 0.2] : m === "shout" ? [0.2, 0.19, 0.25] : [0.14, 0.133, 0.17];
+  return Array.from({ length: 11 }, (_, i) => { const u = i / 10, v = 1 - u; return [v * v * w + 2 * u * v * k, -0.035 * v * v + 2 * u * v * h + u * u * h]; }).flatMap(([a, b]): [number, number][] => [[a, b], [-a, b]]);
+};
+/** how far a point lies inside a closed outline, square to its line (negative = outside) */
+const inset = (px: number, py: number, o: [number, number][]) => {
+  let d = Infinity, on = false;
+  for (let i = 0, j = o.length - 1; i < o.length; j = i++) {
+    const [ax, ay] = o[j], [bx, by] = o[i], ex = bx - ax, ey = by - ay, u = Math.min(1, Math.max(0, ((px - ax) * ex + (py - ay) * ey) / (ex * ex + ey * ey || 1)));
+    d = Math.min(d, Math.hypot(px - ax - u * ex, py - ay - u * ey)); if (by > py !== ay > py && px < ((ax - bx) * (py - by)) / (ay - by) + bx) on = !on;
+  }
+  return on ? d : -d;
+};
+/** B209: where the mouth of a turned head sits: `dx` back towards the middle and `far`, the width of its half on the turned side. The face moves over with the turn and the head line does not, so a wide mouth ran out over the cheek.
+    The room asked for is never more than the same mouth has on a face turned to the front, so a front face does not change. */
+function seatMouth(head: [number, number][], x: number, mx: number, my: number, W: number, f: Face, mw: number, tsg: number, lw: number) {
+  const m = f.mouth.shape, round = m === "o" || m === "U" || m === "line", a = ((f.mouth.tilt ?? 0) * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a), farSide = tsg * (ca < 0 ? -1 : 1);
+  const room = (cx: number, far: number, shape = m) => Math.min(...mouthPts(shape).map(([u, v]) => { const px = u * mw * W * (Math.sign(u) === farSide && !round ? far : 1), py = v * W; return inset(cx + px * ca - py * sa, my + px * sa + py * ca, head); }));
+  const need = (shape = m) => Math.min(lw / 2 + 0.025 * W, room(x + f.mouth.x * W, 1, shape));
+  let cx = mx, far = 1; const back = (ok: () => boolean) => { while (!ok() && (cx - x) * tsg > 0) cx -= tsg * 0.005 * W; }, thin = (to: number) => { while (!round && far > to && room(cx, far) < need()) far -= 0.02; };
+  // a laugh and a word swap shapes every few frames: they share the place of the widest one, so the mouth does not hop
+  if (m === "grin" || m === "talk" || m === "shout") { const wide = f.eyeL === "arc" ? "grin" : m; back(() => room(cx, 0.45, wide) >= need(wide)); }
+  thin(0.45); back(() => room(cx, far) >= need()); thin(0.4);
+  return { dx: cx - mx, far };
+}
 /** the mouth of the ricks face: a closed line (m, b, p), the open vowels A (talk), E, O (o), U, a shout, a smirk smile and the laugh grin; dark inside, upper teeth, tongue */
-function mouthD(c: CanvasRenderingContext2D, mx: number, my: number, W: number, m: MouthShape, tilt: number, mw = 1) {
+function mouthD(c: CanvasRenderingContext2D, mx: number, my: number, W: number, m: MouthShape, tilt: number, mw = 1, kl = 1, kr = 1) {   // kl, kr: the width of the left and the right half (B209)
   c.save(); c.translate(mx, my); c.rotate((tilt * Math.PI) / 180); c.scale(W * mw, W); c.lineJoin = c.lineCap = "round"; c.strokeStyle = INK;
   const both = m === "E" || m === "shout" || m === "grin";
   const open = (path: () => void) => {
@@ -359,14 +392,14 @@ function mouthD(c: CanvasRenderingContext2D, mx: number, my: number, W: number, 
     c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 0.006; c.beginPath(); for (let i = -4; i <= 4; i++) { c.moveTo(i * 0.04, -0.3); c.lineTo(i * 0.04, 0.3); } c.stroke(); c.restore();
     path(); c.strokeStyle = INK; c.lineWidth = 0.022; c.stroke();
   };
-  const dshape = (w: number, h: number) => () => { c.beginPath(); c.moveTo(-w, -0.035); c.quadraticCurveTo(0, -0.06, w, -0.035); c.quadraticCurveTo(w * 0.95, h, 0, h); c.quadraticCurveTo(-w * 0.95, h, -w, -0.035); c.closePath(); };
+  const dshape = (w: number, h: number) => () => { c.beginPath(); c.moveTo(-w * kl, -0.035); c.quadraticCurveTo(0, -0.06, w * kr, -0.035); c.quadraticCurveTo(w * kr * 0.95, h, 0, h); c.quadraticCurveTo(-w * kl * 0.95, h, -w * kl, -0.035); c.closePath(); };
   if (m === "line") { c.lineWidth = 0.035; c.beginPath(); c.moveTo(-0.07, 0); c.quadraticCurveTo(0, 0.012, 0.07, -0.006); c.stroke(); }
-  else if (m === "smirk") { c.fillStyle = INK; c.beginPath(); c.moveTo(-0.15, -0.03); c.quadraticCurveTo(0, 0.13, 0.15, -0.03); c.quadraticCurveTo(0, 0.04, -0.15, -0.03); c.fill(); }
+  else if (m === "smirk") { c.fillStyle = INK; c.beginPath(); c.moveTo(-0.15 * kl, -0.03); c.quadraticCurveTo(0, 0.13, 0.15 * kr, -0.03); c.quadraticCurveTo(0, 0.04, -0.15 * kl, -0.03); c.fill(); }
   else if (m === "o") open(() => { c.beginPath(); c.ellipse(0, 0.03, 0.07, 0.085, 0, 0, 7); });
   else if (m === "U") open(() => { c.beginPath(); c.ellipse(0, 0.01, 0.05, 0.05, 0, 0, 7); });
-  else if (m === "E") open(() => { c.beginPath(); c.moveTo(-0.16, -0.035); c.quadraticCurveTo(0, -0.06, 0.16, -0.035); c.quadraticCurveTo(0.12, 0.09, 0, 0.09); c.quadraticCurveTo(-0.12, 0.09, -0.16, -0.035); c.closePath(); });
+  else if (m === "E") open(() => { c.beginPath(); c.moveTo(-0.16 * kl, -0.035); c.quadraticCurveTo(0, -0.06, 0.16 * kr, -0.035); c.quadraticCurveTo(0.12 * kr, 0.09, 0, 0.09); c.quadraticCurveTo(-0.12 * kl, 0.09, -0.16 * kl, -0.035); c.closePath(); });
   else if (m === "grin") open(dshape(0.24, 0.2));
-  else if (m === "shout") open(dshape(0.2, 0.3));
+  else if (m === "shout") open(dshape(0.2, 0.25));
   else open(dshape(0.14, 0.17));
   c.restore();
 }

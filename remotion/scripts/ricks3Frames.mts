@@ -9,6 +9,7 @@
 //   in front of it, 0.5 m clear of it: a passing vehicle never drives through or brushes the lens (the bakso shot at 1:01 went white and blue as the factory
 //   truck passed 25 cm in front of it).
 // B160: no arm crosses the chest to an operate grip (cast.actors marks `crossed`, act.ts CROSS).
+// B212: in a video whose people are `loose` (B211) the biggest head is 25 % of the frame width in a medium shot, 33 % in a close one; at most two shots are a `peak`.
 // The videos made before B133/B134 (B140) are skipped (ian: "jangan perbaiki yang sudah ada"); --all checks them too (the test uses it).
 import { registerHooks } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -33,6 +34,7 @@ export function inMover(p: { x: number; y: number; z: number }, at: (t: number) 
 export const SIGN_MIN = 0.06, SIGN_EDGE = 0.95, CROSS_HELD = 0.3;   // B153: a sign narrower than 6 % of the frame is too small to read and is not checked
 export const STEEP_DEG = 60, STEEP_MAX = 0.1, AERIAL_MIN = 7, AERIAL_WALK = 3, WIDE_MIN = 3;
 
+export const HEAD_MAX: Record<string, number> = { medium: 0.25, close: 0.33 }, HEAD_SLACK = 0.03, PEAKS = 2;
 export async function frameProblems(slug: string): Promise<string[]> {
   const { camAt } = await import("../src/ricks3/core.ts");
   const m = await import(pathToFileURL(path.join(import.meta.dirname, "..", "videos", slug, "cast.ts")).href);
@@ -71,6 +73,23 @@ export async function frameProblems(slug: string): Promise<string[]> {
     if (seen.length < need || (size === "aerial" && walk < AERIAL_WALK))
       out.push(`B134 the ${size} at ${s.from.toFixed(1)}s shows ${seen.length} people${size === "aerial" ? `, ${walk} walking` : ""} (at least ${need}${size === "aerial" ? `, ${AERIAL_WALK} walking` : ""}): add extras in the frame (passers-by, a vendor, kids, a rider)`);
   });
+  // B212: the biggest head of every medium and close shot, after its glide
+  if (/\bloose:\s*true\b/.test(readFileSync(path.join(import.meta.dirname, "..", "videos", slug, "cast.ts"), "utf8"))) {
+    const list = shots as { from: number; glide?: number; size?: string; peak?: true; a: { size?: string } }[], peaks = list.filter((s) => s.peak);
+    if (peaks.length > PEAKS) out.push(`B212 ${peaks.length} shots are a \`peak\` (at most ${PEAKS}): keep the very big face for the strongest feeling`);
+    list.forEach((s, i) => {
+      const size = s.size ?? s.a.size ?? "", max = HEAD_MAX[size]; if (!max || s.peak) return;
+      let big = 0, who = "";
+      for (let t = s.from + (s.glide ?? 0); t < (list[i + 1]?.from ?? TOTAL); t += 0.1) {
+        const c = camAt(shots, t, TOTAL), f = c.look.clone().sub(c.pos).normalize(), h = 2 * Math.tan(((c.fov ?? 40) * Math.PI) / 360);
+        for (const a of cast.actors(t, c) as { key: string; W: number; x: number; y: number; z: number; drop: number }[]) {
+          const d = new THREE.Vector3(a.x, a.y + (2.54 - a.drop) * a.W, a.z).sub(c.pos), z = d.dot(f); if (z < 0.3 || Math.sqrt(Math.max(0, d.lengthSq() - z * z)) / (z * h) > 0.45) continue;
+          const w = (a.W / (z * h)) * (16 / 9); if (w > big) { big = w; who = a.key; }
+        }
+      }
+      if (big > max + HEAD_SLACK) out.push(`B212 the ${size} at ${s.from.toFixed(1)}s: the head of ${who} is ${(big * 100).toFixed(0)} % of the frame width (at most ${max * 100} %): move the camera back, dolly(cam, -${(big / max - 1).toFixed(2)}), or mark one of at most ${PEAKS} \`peak: true\` shots`);
+    });
+  }
   // B142: one line per mover and run of frames
   for (const v of (m.MOVERS ?? []) as { id: string; at: (t: number) => [number, number] }[]) {
     let from = -1;
@@ -175,6 +194,6 @@ if (import.meta.main) {
   if (!slug) { console.error("usage: node scripts/ricks3Frames.mts <slug> [--all]"); process.exit(2); }
   if (!all && BEFORE_B133.includes(slug)) { console.log(`${slug}: made before B133/B134, not checked`); process.exit(0); }
   const p = (await frameProblems(slug)).filter((l) => all || !l.startsWith("B140") || !BEFORE_B140.includes(slug));
-  console.log(p.length ? p.join("\n") : `${slug}: frames ok (B133, B134, B142${!all && BEFORE_B140.includes(slug) ? "; made before B140" : ", B140"})`);
+  console.log(p.length ? p.join("\n") : `${slug}: frames ok (B133, B134, B142, B212${!all && BEFORE_B140.includes(slug) ? "; made before B140" : ", B140"})`);
   process.exit(p.length ? 1 : 0);
 }

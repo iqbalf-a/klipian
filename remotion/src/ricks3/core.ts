@@ -26,7 +26,7 @@ export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 4375
 /** One shot: it starts at `from` seconds, its camera moves from `a` to `b` over the shot (up to the next shot's start, or the end), and the next shot CUTS (no blend).
    `glide` (B189): no cut, the camera travels from the last shot's end to `a` in this many seconds, then moves a to b (the settle).
    `ease`: "io" (default, gentle both ends), "lin", "out", "in". A hold is a shot whose a and b are equal. */
-export type Shot = { from: number; a: Cam; b?: Cam; ease?: "io" | "lin" | "out" | "in"; glide?: number; target?: string; size?: Size; angle?: Angle };   // target = the word or thing the voice names (B86)
+export type Shot = { from: number; a: Cam; b?: Cam; ease?: "io" | "lin" | "out" | "in"; glide?: number; target?: string; size?: Size; angle?: Angle; /** B212: a very big face on purpose (at most two in a video) */ peak?: true };   // target = the word or thing the voice names (B86)
 const EZ = { io: (u: number) => u * u * (3 - 2 * u), lin: (u: number) => u, out: (u: number) => 1 - (1 - u) ** 2.2, in: (u: number) => u ** 2.2 };
 export function camAt(shots: Shot[], t: number, total: number): Cam {
   let i = 0; for (let k = 0; k < shots.length; k++) if (t >= shots[k].from) i = k;

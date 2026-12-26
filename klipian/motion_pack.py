@@ -13,12 +13,12 @@ from . import motion_brief, outgoing, paths
 
 REMOTION = paths.ROOT / "remotion"
 # approved videos per look, two each, the FIRST is the main model: it follows the newest rules of its DESIGN-<look>.md (B192). They differ on purpose (a pack with one example made every video a copy of it; ian, 2026-11-29).
-# ricks: the first has the gliding camera, ink line, lively people and the loop before frame 0 (B184 to B191); the second is the camera benchmark DESIGN-ricks.md names.
+# ricks: the first has the gliding camera, ink line, lively people and the loop before frame 0 (B184 to B191), the deep colours, the loose acting and the camera further back (B210 to B213); the second is the camera benchmark DESIGN-ricks.md names.
 # 2d: the first is the battery video (ian 2026-12-25: three places, a cut-open remote, no people); the second has the people, in the B131 build (cast.tsx).
 # iso: the first is the textured look of DESIGN-iso 10 (ISO_VIVID, makeShade, a busy set, no empty backdrop) and a machine that runs all video long (section 9), revised with ian (B172);
 # the second is the textured look over several places (section 12); the fridge video left the list: a copy of it is refused (allowOverlap, B127) and its colours are the old flat ones.
 EXAMPLES = {"iso": ("anak-tangga-eskalator-pulang-l", "perjalanan-koper-di-bandara"), "2d": ("baterai-remote-diputar-putar-k", "habis-makan-permen-anak-jadi-h"),
-            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("tukang-jalan-yang-menggergaji", "penjaga-lapangan-yang-melubang"),
+            "text": ("kenapa-kita-menguap-saat-melih", "peluang-menang-lotre-lebih-kec"), "ricks": ("tukang-jalan-yang-menggergaji-v2", "penjaga-lapangan-yang-melubang"),
             "blocky": ("di-kota-ini-gedung-pindah-temp", "di-kota-ini-semua-orang-mening"),
             "mini": ("niatnya-cuma-jaga-es-batu", "niatnya-cuma-mau-beli-bakso"),    # a small thing, a big thing (B207)
             "horor": ("mati-lampu-tangan-ibu-dingin-b",)}    # blocky: the first is Soft 3D (the simple city, createSoft3D, B186), the second the classic finish
@@ -56,7 +56,7 @@ Then say: look, slug, and which DESIGN.md rules you could not check without a re
 
 RICKS_RULES = "".join(f"- Look ricks: {t}\n" for t in motion_brief.RICKS_TEXTS)       # one source (motion_brief.py): the brief, this pack and the skill say the same
 SRC_NOTE = "The code of `src/` is NOT in this pack. Do not invent a component or a prop the example does not use; klipian checks the video when it is imported."
-SRC_NOTE_RICKS = "`src/ricks3/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names the kit exports (`Person`, `makeCast`, `Beat`, `RicksScene`, `Captions`, `Shot`, `V`, `RBox`, `PBRMat`, `PHGround`, `Lathe`, `Tube`, `Bevel`, `Extrude`, `Blob`, ...), copy how `examples/ricks/tukang-jalan-yang-menggergaji/` uses them (the gliding camera, the ink line, the lively people, the loop: B184 to B191), never edit `src/`; klipian checks the video when it is imported."
+SRC_NOTE_RICKS = "`src/ricks3/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names the kit exports (`Person`, `makeCast`, `Beat`, `RicksScene`, `Captions`, `Shot`, `V`, `RBox`, `PBRMat`, `PHGround`, `Lathe`, `Tube`, `Bevel`, `Extrude`, `Blob`, ...), copy how `examples/ricks/tukang-jalan-yang-menggergaji-v2/` uses them (the gliding camera, the ink line, the lively people, the loop: B184 to B191), never edit `src/`; klipian checks the video when it is imported."
 SRC_NOTE_BLOCKY = "`src/blocky/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/blocky/di-kota-ini-gedung-pindah-temp/` uses them (Soft 3D: index.tsx, cast.ts, world.ts, lens.tsx, sfx.ts; `examples/blocky/di-kota-ini-semua-orang-mening/` is the classic finish), never edit `src/`; klipian checks the video when it is imported."
 SRC_NOTE_HOROR = "`src/horor/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/horor/mati-lampu-tangan-ibu-dingin-b/` uses them (index.tsx, cast.ts, sfx.ts; its voices are not in the pack), never edit `src/`; klipian checks the video when it is imported."
 SRC_NOTE_MINI = "`src/mini/` (the kit) and the few `src/` files it imports are in this pack to READ: write only against the names they export, copy how `examples/mini/niatnya-cuma-jaga-es-batu/` uses them (index.tsx, jam.ts, scene.ts, sfx.ts), never edit `src/`; klipian checks the video when it is imported."

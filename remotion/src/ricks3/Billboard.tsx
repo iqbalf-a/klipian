@@ -50,7 +50,7 @@ export const NIGHT_CARD = new THREE.Color(0.62, 0.53, 0.43);
 const ray = new THREE.Raycaster(), UP = new THREE.Vector3(0, 1, 0);
 ray.far = 15;   // a house further than this would not reach the shadow map's box either (Scene: +-10 m)
 
-export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Face; pose: Pose; cam: Cam; sun: THREE.Vector3; W?: number; px?: number; shadow?: number; near?: [number, number, number]; grade?: [number, number]; floor?: number; sole?: number; night?: boolean }> = ({ night = false, pos, person, face, pose, cam, sun, W = 0.5, px = 170, shadow = 0.55, near, grade = [1, 1], floor = 0, sole = pos.y }) => {
+export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Face; pose: Pose; cam: Cam; sun: THREE.Vector3; W?: number; px?: number; shadow?: number; near?: [number, number, number]; grade?: [number, number]; floor?: number; sole?: number; night?: boolean; /** B210: a small dark contact shadow */ contact?: boolean }> = ({ night = false, contact = false, pos, person, face, pose, cam, sun, W = 0.5, px = 170, shadow = 0.55, near, grade = [1, 1], floor = 0, sole = pos.y }) => {
   const cw = Math.round(BB.w * px), ch = Math.round(BB.h * px);
   const res = useMemo(() => {
     const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
@@ -100,7 +100,7 @@ export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Fac
     return [wx - sun.x * k, floor + SHADOW_LIFT, wz - sun.z * k];
   };
   const P = [corner(-1, 1), corner(1, 1), corner(-1, 0), corner(1, 0)].flat();
-  const air = Math.max(0, sole - floor), blobR = W * (0.55 + 0.3 * clamp01((sole - pos.y) / W / 0.6));   // a crouch or a sit spreads the blob
+  const air = Math.max(0, sole - floor), blobR = (contact ? 0.7 : 1) * W * (0.55 + 0.3 * clamp01((sole - pos.y) / W / 0.6));   // a crouch or a sit spreads the blob
   (res.geo.attributes.position as THREE.BufferAttribute).set(P); res.geo.attributes.position.needsUpdate = true; res.geo.computeBoundingSphere();
   return (
     <>
@@ -124,7 +124,7 @@ export const Billboard: React.FC<{ pos: THREE.Vector3; person: Person; face: Fac
       {air < 0.3 && (
         <mesh position={[pos.x, floor + SHADOW_LIFT + 0.002, pos.z]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
           <planeGeometry args={[blobR * 2, blobR * 2]} />
-          <meshBasicMaterial map={contactBlob()} color="#140a24" transparent opacity={0.45 * (1 - air / 0.3)} depthWrite={false} polygonOffset polygonOffsetFactor={-3} polygonOffsetUnits={-3} />
+          <meshBasicMaterial map={contactBlob()} color="#140a24" transparent opacity={(contact ? 0.85 : 0.45) * (1 - air / 0.3)} depthWrite={false} polygonOffset polygonOffsetFactor={-3} polygonOffsetUnits={-3} />
         </mesh>
       )}
     </>

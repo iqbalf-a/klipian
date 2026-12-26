@@ -29,6 +29,20 @@ class B189(unittest.TestCase):
             out = "\n".join(pc.ricks3_look_warnings(d))
             self.assertEqual([b for b in ("B189", "B190") if b in out], want)
 
+    def test_a_new_video_has_the_deep_set(self):   # B210
+        def said(name, tone):
+            d = folder(name, CAST)
+            (d / "index.tsx").write_text("export const V = () => <RicksScene def={{ shots, hits: []" + tone + " }} />;\n", encoding="utf-8")
+            return "\n".join(pc.ricks3_look_warnings(d)).count("B210")
+        self.assertEqual([said("new-video", ""), said("new-video", ', tone: "deep"'), said("petani-kastuba-yang-mengurung", ""), said(pc.RICKS3_INK_V1[0], "")], [1, 0, 0, 0])
+
+    def test_a_new_video_has_loose_people(self):   # B211
+        def said(name, extra):
+            d = folder(name, CAST + extra)                                    # the members stand in cast.ts
+            (d / "index.tsx").write_text("export const V = () => <RicksScene def={{ shots, hits: [] }} />;\n", encoding="utf-8")
+            return "\n".join(pc.ricks3_look_warnings(d)).count("B211")
+        self.assertEqual([said("new-video", ""), said("new-video", "const m = { lively: true, loose: true };\n"), said("petani-kastuba-yang-mengurung", "")], [1, 0, 0])
+
     def test_the_loop_runs_into_frame_0(self):
         def said(name, start, sound):
             d = folder(name, CAST)

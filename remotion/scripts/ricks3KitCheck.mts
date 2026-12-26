@@ -4,7 +4,7 @@ import { makeCast } from "../src/ricks3/act.ts";
 import { captionGroups, captionAt } from "../src/ricks3/captionLogic.ts";
 import { camAt, cardStretch, dolly, frame, mod, orbit, tiltTo, V } from "../src/ricks3/core.ts";
 import { KID } from "../src/ricks3/bengkelScene.ts";
-import { ARM, armTo, blendArm, FACE, idle, legFront, MOODS } from "../src/ricks3/rig.ts";
+import { ARM, armTo, blendArm, BUILD_BW, FACE, idle, legFront, MOODS } from "../src/ricks3/rig.ts";
 import { fbm, kindOf } from "../src/ricks3/proctex.ts";
 import { blobGeometry, extrudeGeometry } from "../src/ricks3/shapegeo.ts";
 import { bar, block, craft, round } from "../src/ricks3/craftgeo.ts";
@@ -89,6 +89,15 @@ for (const v of [0.1, 0.5, 0.9]) assert.ok(Math.abs(fbm(0, v, 4, 6, 3) - fbm(1, 
 // B191: time runs through 0: a remainder has no jump there, the camera before 0 is the first shot's start
 { assert.ok(Math.abs(mod(-0.25, 1) - 0.75) < 1e-9 && mod(2.5, 1) === 0.5, "B191: mod");
   const a = { pos: V(0, 1, 5), look: V(0, 1, 0), fov: 30 } as any, shots = [{ from: 0, a, b: dolly(a, 0.1) }, { from: 3, a: orbit(a, 40) }] as any[]; assert.deepEqual(camAt(shots, -2, 5), camAt(shots, 0, 5), "B191: the camera before 0"); }
+// B211: a loose person: the lean, the hips and the feet never jump (a face, a face cutting into another, the first step of a walk), the hand stays on its grip, and without `loose` nothing of it is there
+{ const faces = [...MOODS, "surprise", "panic", "laugh"] as const, act = (loose: boolean, list: any[]) => makeCast([{ name: "a", person: KID, at: [0, 0], lively: true, loose }], { a: [{ t: 0, attend: [2, 0.62, 2] }, ...list] });
+  const calm = (what: string, list: any[]) => { const c = act(true, list); let was = c.actors(1.9)[0].pose; for (let f = 58; f < 130; f++) { const p = c.actors(f / 30)[0].pose; assert.ok([p.lean!, p.hip!, p.follow!, ...p.headAt!, ...p.leg!.flat()].every(Number.isFinite), `B211: ${what}: not a number`);
+    assert.ok(Math.abs(p.lean!) <= 26.01 && Math.abs(p.lean! - was.lean!) < 14, `B211: ${what}: the lean goes from ${was.lean!.toFixed(1)} to ${p.lean!.toFixed(1)} at frame ${f}`); assert.ok(Math.abs(p.hip! - was.hip!) < 0.17, `B211: ${what}: the hips jump`); was = p; } };
+  for (const n of faces) for (const k of faces) calm(`${n} to ${k}`, [{ t: 2, face: n, dur: 0.4 }, { t: 2.4, face: k, dur: 0.8 }]);
+  for (const x of [2, -2]) calm(`a walk to ${x}`, [{ t: 2.5, walk: [x, 0], dur: 2 }]);
+  const job = { t: -5, dur: 20, operate: { grip: () => [0.3, 0.7, 0.2], lean: () => 5, height: () => 1 } }, hand = (loose: boolean, t: number) => { const { hip = 0, lean = 0, rArm } = act(loose, [job, { t: 2, face: "laugh", dur: 2 }]).actors(t)[0].pose, r = (lean * Math.PI) / 180, bw = 0.4 * BUILD_BW[KID.build], x = bw + rArm[2], y = -0.81 + rArm[3]; return [hip + x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
+  for (const t of [1, 2.2, 2.6, 3.4]) { const [a, b] = [hand(true, t), hand(true, t + 0.3)]; assert.ok(Math.abs(a[0] - b[0]) < 0.03, `B211: the hand leaves its grip (${a[0].toFixed(2)}, ${b[0].toFixed(2)})`); }
+  assert.equal(act(false, []).actors(3)[0].pose.hip, undefined); }
 // B185: a lively person acts every face with the arms, mirrored for the other side; nothing is NaN or jumps, also when a face cuts into an unfinished one; without `lively` the arms do not react
 { const faces = [...MOODS, "surprise", "panic", "laugh"] as const, act = (lively: boolean, to: number, list: any[]) => makeCast([{ name: "a", person: KID, at: [0, 0], lively }], { a: [{ t: 0, attend: [3 * to, 0.62, 2] }, ...list] });
   const pose = (c: ReturnType<typeof act>, t: number) => c.actors(t)[0].pose, gap = (p: number[], q: number[], i: number) => Math.hypot(p[i] - q[i], p[i + 1] - q[i + 1]);

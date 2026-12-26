@@ -8,6 +8,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { Craft, bar, block, craft, noise3, round, type Kind, type Piece } from "./craft.tsx";
 import { rnd } from "./core.ts";
+import { useDeep } from "./pbr.tsx";
 
 type P3 = [number, number, number];
 type At = { p: P3; rot?: number };
@@ -32,11 +33,13 @@ export const Letters: React.FC<{ text: string; size: [number, number]; at: P3; r
 // ================= the city =================
 /** a shop-house (ruko), its front to +z, `w` wide: an open or a shuttered shop under an awning, a sign, floors with windows, a rail and an AC box */
 export const Ruko: React.FC<At & { w?: number; floors?: number; d?: number; wall?: string; sign: string; signBg?: string; awning?: [string, string]; open?: boolean; seed?: number }> = ({ p, rot, w = 4, floors = 3, d = 6, wall = "#efd9ae", sign, signBg = "#c8372d", awning = ["#d8453a", "#f6efe0"], open = true, seed = 1 }) => {
-  const FH = 3.1, H = floors * FH, z = d / 2, id = `ruko-${[w, floors, d, wall, signBg, awning, open, seed].join("_")}`, trim = shade(wall, 1.18), cols = w > 3.4 ? 3 : 2, ww = (w - 0.7) / cols - 0.22;
+  const deep = useDeep(), FH = 3.1, H = floors * FH, z = d / 2, id = `ruko-${deep ? "deep-" : ""}${[w, floors, d, wall, signBg, awning, open, seed].join("_")}`, trim = deep ? "#e6c79a" : shade(wall, 1.18), cols = w > 3.4 ? 3 : 2, ww = (w - 0.7) / cols - 0.22;
   const wins = Array.from({ length: floors - 1 }, (_, f) => Array.from({ length: cols }, (_, c): [number, number, number] => [-w / 2 + 0.35 + (c + 0.5) * ((w - 0.7) / cols), FH * (f + 1) + 1.55, f * 7 + c])).flat();
   const wallG = () => craft([
     box(w, H - FH, 0.2, [0, FH + (H - FH) / 2, z - 0.1], wall, "plaster", [0, 0, 0], { n: [24, 24, 2], r: 0.03, vary: 0 }), ...[-1, 1].map((s) => box(d, H, 0.2, [s * (w / 2 - 0.1), H / 2, 0], shade(wall, 0.95), "plaster", [0, UP, 0], { n: [16, 24, 2], r: 0.03, vary: 0 })), box(w, 0.2, d, [0, H - 0.1, 0], trim, "plaster", [0, 0, 0], { wear: 0.4 }),
     ...[-1, 1].map((s) => box(0.34, H + 0.3, 0.36, [s * (w / 2 - 0.17), H / 2 + 0.15, z - 0.04], trim, "plaster", [0, 0, s * 0.002], { n: [3, 20, 3], r: 0.03 })), ...Array.from({ length: floors }, (_, f) => box(w + 0.06, 0.24, 0.42, [0, FH * (f + 1) - 0.1, z - 0.02], trim, "plaster", [0, 0, j(seed + f, 0.003)], { n: [12, 3, 3] })), box(w + 0.16, 0.36, 0.3, [0, H + 0.18, z], trim, "plaster", [0, 0, 0.004], { n: [12, 3, 3] }),
+    // B210: a thick tiled eave
+    ...(deep ? Array.from({ length: 9 }, (_, i) => box((w + 0.5) / 9 - 0.03, 0.26, 1.5, [-(w + 0.5) / 2 + (i + 0.5) * ((w + 0.5) / 9), H + 0.44 + j(seed + i, 0.02), z + 0.18], i % 2 ? "#c4502f" : "#d2603a", "plaster", [0.42, 0, j(seed * 3 + i, 0.02)], { r: 0.09, vary: 0.1 })) : []),
   ], seed);
   const paint = () => craft([
     ...wins.flatMap(([x, y, k]) => [...[-1, 1].map((s) => box(0.09, 1.5, 0.12, [x + s * (ww / 2), y, z + 0.03], "#5a4334", "paint", [0, 0, j(k + s, 0.01)])), ...[-1, 1].map((s) => box(ww + 0.18, 0.09, s < 0 ? 0.24 : 0.12, [x, y + s * 0.75, z + (s < 0 ? 0.08 : 0.03)], s < 0 ? trim : "#5a4334", "paint", [0, 0, j(k + s + 5, 0.01)])), box(0.05, 1.45, 0.06, [x, y, z + 0.03], "#5a4334"), box(ww, 0.05, 0.06, [x, y + 0.3, z + 0.03], "#5a4334")]),
@@ -49,12 +52,12 @@ export const Ruko: React.FC<At & { w?: number; floors?: number; d?: number; wall
     ...(open ? [box(w - 0.7, 0.9, 0.5, [0, 0.45, z - 0.35], "#3f7f86"), ...[0, 1].flatMap((s) => Array.from({ length: 8 }, (_, i) => box(0.28, 0.24 + 0.16 * rnd(seed * 3 + i + s * 20), 0.24, [-w / 2 + 0.62 + i * ((w - 1.2) / 7.4), s ? 1.75 : 1.06, z - (s ? 1.0 : 0.35)], ["#e2b13c", "#d8543a", "#4f8fc0", "#6aa84f", "#e9dcc0"][Math.floor(rnd(seed * 13 + i * 3 + s) * 5)], "paint", [0, j(i + s, 0.3), 0]))), box(w - 0.7, 0.06, 0.4, [0, 1.56, z - 1.0], "#8a5a34")]
       : Array.from({ length: 15 }, (_, i) => box(w - 0.7, 0.15, 0.07, [0, 0.1 + i * 0.158, z - 0.12], "#8fa3ad", "paint", [0.2, 0, j(seed + i, 0.002)], { n: [8, 3, 2], vary: 0.07 }))),
   ], seed + 40);
-  return <G p={p} rot={rot}>
+  return <G p={p} rot={rot}><group rotation={[0, 0, deep ? (seed % 2 ? 1 : -1) * (0.017 + 0.011 * rnd(seed * 3)) : 0]}>
     <Craft id={`${id}-w`} kind="plaster" parts={wallG} /><Craft id={`${id}-p`} kind="paint" parts={paint} />
     <mesh position={[0, FH / 2, z - 1.4]}><planeGeometry args={[w - 0.4, FH]} /><meshStandardMaterial color="#5a463c" roughness={1} /></mesh>
-    {wins.map(([x, y, k]) => <group key={k} position={[x, y, z + 0.012]}><mesh><planeGeometry args={[ww, 1.5]} /><meshStandardMaterial color="#3d6f8a" roughness={0.2} /></mesh>{(k + seed) % 3 !== 0 && <mesh position={[-ww * 0.24, 0, 0.004]}><planeGeometry args={[ww * 0.48, 1.5]} /><meshStandardMaterial color={["#f0d9a0", "#e9b7a4", "#cfe0ea"][(k + seed) % 3]} /></mesh>}<mesh position={[ww * 0.2, -0.1, 0.006]} rotation={[0, 0, -0.5]}><planeGeometry args={[0.08, 0.8]} /><meshBasicMaterial color="#cfeaf5" transparent opacity={0.5} /></mesh></group>)}
+    {wins.map(([x, y, k]) => <group key={k} position={[x, y, z + 0.012]}><mesh><planeGeometry args={[ww, 1.5]} /><meshStandardMaterial color={deep ? "#1f3f5c" : "#3d6f8a"} roughness={0.2} /></mesh>{(k + seed) % 3 !== 0 && <mesh position={[-ww * 0.24, 0, 0.004]}><planeGeometry args={[ww * 0.48, 1.5]} /><meshStandardMaterial color={["#f0d9a0", "#e9b7a4", "#cfe0ea"][(k + seed) % 3]} /></mesh>}<mesh position={[ww * 0.2, -0.1, 0.006]} rotation={[0, 0, -0.5]}><planeGeometry args={[0.08, 0.8]} /><meshBasicMaterial color="#cfeaf5" transparent opacity={0.5} /></mesh></group>)}
     <Letters text={sign} size={[w * 0.8, 0.64]} at={[0, FH + 0.02, z + 0.282]} bg={signBg} />
-  </G>;
+  </group></G>;
 };
 /** a high-rise for the distance: a glass body, floor bands, uprights, a crown */
 export const Tower: React.FC<At & { size: P3; glass?: string; band?: string; seed?: number }> = ({ p, rot, size: [w, h, d], glass = "#6fa6c4", band = "#e6ddcc", seed = 1 }) => <G p={p} rot={rot}>

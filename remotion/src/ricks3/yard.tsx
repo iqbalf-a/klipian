@@ -7,6 +7,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { BLADE } from "./underfoot.ts";
 import { noise3 } from "./craftgeo.ts";
 import { rnd } from "./core.ts";
+import { useDeep } from "./pbr.tsx";
 
 type P3 = [number, number, number];
 type Tones = [string, string, string];
@@ -76,7 +77,7 @@ export const PaintedGround: React.FC<{ tones: Tones; size: [number, number]; at?
   return <mesh position={at} rotation={[-Math.PI / 2, 0, 0]} material={mat} receiveShadow><planeGeometry args={size} /></mesh>;
 };
 export const PaintedSky: React.FC<{ t?: number; /** the two rows of hills (false in a city, at sea) */ land?: boolean }> = ({ t = 0, land: withLand = true }) => {
-  const dome = useMemo(() => canvasTex(8, 1024, (x) => { const g = x.createLinearGradient(0, 0, 0, 1024); for (const [k, c] of [[0, "#2f7fd6"], [0.25, "#4d9ce6"], [0.4, "#86c2f2"], [0.49, "#cfe9fb"], [0.52, "#e6f4fd"], [1, "#e6f4fd"]] as [number, string][]) g.addColorStop(k, c); x.fillStyle = g; x.fillRect(0, 0, 8, 1024); }), []);
+  const deep = useDeep(), dome = useMemo(() => canvasTex(8, 1024, (x) => { const g = x.createLinearGradient(0, 0, 0, 1024); for (const [k, c] of (deep ? [[0, "#1257d8"], [0.25, "#1f6cee"], [0.4, "#3b86f6"], [0.49, "#7fb4fa"], [0.52, "#a5ccfb"], [1, "#a5ccfb"]] : [[0, "#2f7fd6"], [0.25, "#4d9ce6"], [0.4, "#86c2f2"], [0.49, "#cfe9fb"], [0.52, "#e6f4fd"], [1, "#e6f4fd"]]) as [number, string][]) g.addColorStop(k, c); x.fillStyle = g; x.fillRect(0, 0, 8, 1024); }), [deep]);
   const tex = useMemo(() => [11, 47, 83, 131].map(cloud), []), land = useMemo(() => [hills(172, 17, 2, "#a9d2d6", "#74afbd"), hills(140, 9, 7, "#9ccb80", "#5fa257")], []);
   return <>
     <mesh renderOrder={-3}><sphereGeometry args={[200, 32, 32]} /><meshBasicMaterial map={dome} side={THREE.BackSide} fog={false} toneMapped={false} depthWrite={false} /></mesh>

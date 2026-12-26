@@ -104,6 +104,7 @@ RICKS3_SFX_V1 = ["penjual-es-balok-yang-mengubur", "telur-baru-dibeli-kok-malah-
 RICKS3_UNDERFOOT_V1 = ["alasan-ilmiah-di-balik-laranga", "ibu-kos-yang-selalu-memasukkan", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu", "telur-baru-dibeli-kok-malah-di"]   # made before B119: no underfoot (berondong and tukang tahu left it on 2026-12-06: B125 a)
 RICKS3_ROLE_V1 = list(RICKS3_UNDERFOOT_V1)  # made before B120: no role per person
 RICKS3_INK_V1 = ["alasan-ilmiah-di-balik-laranga", "di-kota-ini-angka-di-atas-kepa", "di-kota-ini-bayangan-semua-ora", "di-kota-ini-gedung-pindah-temp", "di-kota-ini-hujan-cuma-turun-d", "di-kota-ini-mimpi-semua-orang", "di-kota-ini-semua-orang-mening", "di-kota-ini-semua-orang-puny-2", "di-kota-ini-semua-orang-puny-3", "di-kota-ini-semuanya-abu-abu-n", "ibu-kos-yang-selalu-memasukkan", "penjaga-lapangan-yang-melubang", "penjual-bakso-yang-mencampur-e", "penjual-berondong-yang-memangg", "penjual-es-balok-yang-mengubur", "penjual-kelapa-muda-yang-membu", "petani-cabai-yang-menabur-abu", "petani-kentang-yang-memotong-m", "petani-kranberi-yang-sengaja-m", "petani-semangka-yang-membuang", "petani-stroberi-yang-sengaja-m", "peternak-ayam-yang-memberi-aya", "peternak-bebek-yang-menaburi-p", "peternak-sapi-yang-menyuapkan", "semua-orang-di-kota-ini-punya", "telur-baru-dibeli-kok-malah-di", "tukang-bambu-yang-merendam-bam", "tukang-batu-yang-membakar-batu", "tukang-cor-yang-menyiram-lanta", "tukang-jalan-yang-menggergaji", "tukang-kapal-yang-memasang-log", "tukang-kayu-yang-menutup-ujung", "tukang-kayu-yang-sengaja-memba", "tukang-roti-yang-menggantung-r", "tukang-tahu-yang-menuang-air-a"]   # made before B189 / B190: cuts only, no ink line
+RICKS3_TONE_V1 = [*RICKS3_INK_V1, "petani-kastuba-yang-mengurung"]   # made before B210 and B211: no `tone: "deep"`, no `loose: true`
 RICKS3_GLIDE = (0.4, 1.0, 0.8, 5.0)   # B189: a glide's shortest and longest time (s), the least hold after it (s), the farthest it goes (m)
 ISO_OVERLAP_V1 = ["apa-yang-terjadi-di-dalam-kulk", "pak-rt-menempel-tulisan-dilara"]   # iso videos made before B127: isoOrder(things, { allowOverlap: true })
 RICKS3_FRAME = {"aerial": 11.5, "wide": 5.2, "medium": 3.0, "close": 1.9, "insert": 2.0}      # distance = target height x this (core.ts FRAME)
@@ -645,6 +646,10 @@ def ricks3_look_warnings(folder: Path) -> list[str]:
                 out.append(f"WARN set texture (B87): {f.name}:{txt.count(chr(10), 0, m.start()) + 1} a painted() texture loops {max(big)} times (noise): use a material kind made in code (`ph=`, B105) in place of painted noise")
     out += ricks3_smooth(folder)
     src = "\n".join(txt for _, txt in _own_sources(folder))
+    if folder.name not in RICKS3_TONE_V1 and re.search(r"<RicksScene\b", src) and not re.search(r"""\btone\s*:\s*["']deep["']""", src):
+        out.append('WARN deep set (B210): no SceneDef sets `tone: "deep"`: a new video has a dark ground, deep walls behind the heads and a strong sky, so the white faces stand out')
+    if folder.name not in RICKS3_TONE_V1 and re.search(r"<RicksScene\b", src) and not re.search(r"\bloose\s*:\s*true\b", (folder / "cast.ts").read_text(encoding="utf-8") if (folder / "cast.ts").exists() else src):
+        out.append("WARN loose body (B211): no Member has `loose: true`: only the hands and the mouth move and the person stands stiff on two straight legs")
     if folder.name not in RICKS3_INK_V1 and re.search(r"<RicksScene\b", src):
         if not re.search(r"""\blook\s*:\s*["']ink["']""", src):
             out.append('WARN ink line (B190): no SceneDef sets `look: "ink"`: a new video gives its things the thin dark line and the stepped light')

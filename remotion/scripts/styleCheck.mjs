@@ -55,16 +55,18 @@ async function b48() {
   const MIN_BEDS = 30, MIN_SFX = 100, enforced = MUSIC_NAMES.length >= MIN_BEDS && SFX_NAMES.length >= MIN_SFX;
   const soft = enforced ? "FAIL" : "INFO", note = enforced ? "" : ` (catalog too small, not enforced yet: ${MUSIC_NAMES.length} beds of ${MIN_BEDS}, ${SFX_NAMES.length} sounds of ${MIN_SFX})`;
   const mine = path.basename(dir), vroot = path.join(ROOT, "videos");
+  // B213 c: `<slug>-v2` is the same video made again: it has its original's date, is never compared with it, and is not a video of its own to the others
+  const first = (name) => { const o = name.replace(/-v\d+$/, ""); return o !== name && existsSync(path.join(vroot, o, "index.tsx")) ? o : name; };
   const when = (name) => {
-    const idx = path.join(vroot, name, "index.tsx");
+    const idx = path.join(vroot, first(name), "index.tsx");
     try {
-      const o = execFileSync("git", ["log", "--diff-filter=A", "--format=%ct", "--", `remotion/videos/${name}/index.tsx`], { cwd: path.join(ROOT, ".."), encoding: "utf8" }).trim().split("\n").filter(Boolean).pop();
+      const o = execFileSync("git", ["log", "--diff-filter=A", "--format=%ct", "--", `remotion/videos/${first(name)}/index.tsx`], { cwd: path.join(ROOT, ".."), encoding: "utf8" }).trim().split("\n").filter(Boolean).pop();
       if (o) return Number(o);
     } catch { /* not a repository: fall back to the file time */ }
     return Math.floor(statSync(idx).mtimeMs / 1000);
   };
-  const recent = readdirSync(vroot, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== mine && d.name !== "selftest-tiny" && existsSync(path.join(vroot, d.name, "index.tsx")))
-    .map((d) => ({ name: d.name, t: when(d.name) })).sort((a, b) => b.t - a.t).slice(0, 10);
+  const recent = readdirSync(vroot, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== first(mine) && first(d.name) === d.name && d.name !== mine && d.name !== "selftest-tiny" && existsSync(path.join(vroot, d.name, "index.tsx")))
+    .map((d) => ({ name: d.name, t: when(d.name) })).filter((d) => first(mine) === mine || d.t <= when(mine)).sort((a, b) => b.t - a.t).slice(0, 10);
   const profile = (d) => {
     const read = (f) => (existsSync(path.join(d, f)) ? readFileSync(path.join(d, f), "utf8") : "");
     // the drawing code only: not sfx.ts (sound names such as "angklung-shake" and their notes), not comments
