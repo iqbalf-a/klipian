@@ -38,8 +38,8 @@
   const rail = document.createElement("nav");
   rail.className = "rail";
   rail.setAttribute("aria-label", "Tools");
-  // the Motion pages share one header (data-topbar="motion"); which of the three this is, is in the path (/create-motion[/new|/skill])
-  const railArea = area === "motion" ? ({ new: "motion-new", skill: "motion-skill" }[location.pathname.split("/").filter(Boolean)[1]] || "motion") : area;
+  // the Motion pages share one header (data-topbar="motion"); which one this is, is in the path (/create-motion[/new|/styles|/skill])
+  const railArea = area === "motion" ? ({ new: "motion-new", styles: "motion-styles", skill: "motion-skill" }[location.pathname.split("/").filter(Boolean)[1]] || "motion") : area;
   rail.innerHTML = `<div class="rail-tools" id="areaSwitch" data-area="${railArea}"></div>
     <div class="rail-foot">${guideItem}
       <button class="rail-item rail-theme" id="themeBtn" type="button" aria-live="polite"></button>

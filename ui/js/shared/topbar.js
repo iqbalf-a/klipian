@@ -110,15 +110,15 @@ setInterval(updateTopClock, 30000);
 
 
 /* The rail, ONE copy for every page: klipian's two tools, each with its pages under it (Clips: Edit, Sources, Autopilot, clips from a long
-   video; Motion: New motion, Videos, Motion skill), then Library, an icon beside its name. A page only has `<header data-topbar="edit|workspace|sources|motion|autopilot|guide">`;
+   video; Motion: New motion, Videos, Styles, Motion skill), then Library, an icon beside its name. A page only has `<header data-topbar="edit|workspace|sources|motion|autopilot|guide">`;
    topbar-build.js makes the empty rail (#areaSwitch) and the links are made here. A profile that only makes Motion videos (/api/profiles "focus":
    "motion", from klipian/profiles.py) gets Motion first and its brand link goes to /create-motion, so it does not land on an empty Edit screen. */
 (function areaSwitch() {
   const nav = document.querySelector("#areaSwitch[data-area]");
   if (!nav) return;
-  const PAGES = { edit: "/", sources: "/sources", autopilot: "/autopilot", motion: "/create-motion", "motion-new": "/create-motion/new", "motion-skill": "/create-motion/skill" };
-  const GROUPS = { create: ["motion-new", "motion", "motion-skill"], cut: ["edit", "sources", "autopilot"] };
-  const LABEL = { create: "Motion", cut: "Clips", edit: "Edit", sources: "Sources", autopilot: "Autopilot", motion: "Videos", "motion-new": "New motion", "motion-skill": "Motion skill" };
+  const PAGES = { edit: "/", sources: "/sources", autopilot: "/autopilot", motion: "/create-motion", "motion-new": "/create-motion/new", "motion-styles": "/create-motion/styles", "motion-skill": "/create-motion/skill" };
+  const GROUPS = { create: ["motion-new", "motion", "motion-styles", "motion-skill"], cut: ["edit", "sources", "autopilot"] };
+  const LABEL = { create: "Motion", cut: "Clips", edit: "Edit", sources: "Sources", autopilot: "Autopilot", motion: "Videos", "motion-new": "New motion", "motion-styles": "Styles", "motion-skill": "Motion skill" };
   const ORDER = { edit: ["cut", "create"], motion: ["create", "cut"] };
   // the stroke style of the editor's sidebar icons; Clips is the sidebar's own scissors, Motion a frame with a play mark, Library a stack of clips
   const svg = (d) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;

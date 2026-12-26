@@ -5,16 +5,17 @@
 // the list and the new-video form
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
-// Three pages, one document (klipian/server.py serves all three paths): the videos (/create-motion; a video's steps open at #id), the new-video
-// form (/create-motion/new) and the Motion skill (/create-motion/skill). The rail (shared/topbar.js) links them.
-const VIEW = /\/new\/?$/.test(location.pathname) ? "new" : /\/skill\/?$/.test(location.pathname) ? "skill" : "videos";
+// Four pages, one document (klipian/server.py serves all four paths): the videos (/create-motion; a video's steps open at #id), the new-video
+// form (/create-motion/new), the styles (/create-motion/styles, page-styles.js) and the Motion skill (/create-motion/skill). The rail (shared/topbar.js) links them.
+const VIEW = /\/new\/?$/.test(location.pathname) ? "new" : /\/styles\/?$/.test(location.pathname) ? "styles" : /\/skill\/?$/.test(location.pathname) ? "skill" : "videos";
 (function showView() {
-  const H1 = { videos: "Videos", new: "New motion", skill: "Motion skill" }[VIEW];
+  const H1 = { videos: "Videos", new: "New motion", styles: "Styles", skill: "Motion skill" }[VIEW];
   byId("rmH1").textContent = H1;
   document.title = `Klipian – ${VIEW === "videos" ? "Motion videos" : H1}`;
   byId("rmNewBtn").hidden = VIEW !== "videos";
   byId("rmSkillPane").hidden = VIEW !== "skill";
-  byId("rmVideosPane").hidden = VIEW === "skill";
+  byId("rmStylesPane").hidden = VIEW !== "styles";
+  byId("rmVideosPane").hidden = VIEW === "skill" || VIEW === "styles";
   byId("rmNew").hidden = VIEW !== "new";
   byId("rmList").hidden = byId("rmListTip").hidden = VIEW !== "videos";
   if (VIEW === "skill") {                                         // a plain link carries no profile header

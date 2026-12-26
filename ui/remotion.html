@@ -33,7 +33,7 @@
 
       <!-- ═════════ home: the form for a new topic and the table of the topics already made ═════════ -->
       <section class="rm-home" id="rmHome" aria-label="Motion video">
-        <!-- three pages, one document (page-list.js, VIEW): /create-motion the videos, /create-motion/new the form, /create-motion/skill the skill -->
+        <!-- four pages, one document (page-list.js, VIEW): /create-motion the videos, /create-motion/new the form, /create-motion/styles the styles, /create-motion/skill the skill -->
         <div class="rm-listhead"><h1 class="rm-h1" id="rmH1">Videos</h1><a class="btn main" id="rmNewBtn" href="/create-motion/new">+ New motion</a></div>
         <div class="ws-panel rm-skill" id="rmSkillPane" hidden>
           <h2 class="rm-h2">Motion skill: make videos without pasting a brief</h2>
@@ -55,6 +55,7 @@
             <a class="btn" id="rmSkillLinkGptInst" href="/api/motion/skill?for=chatgpt-instant" download="klipian-create-chatgpt-instant.zip">Download instant plugin for ChatGPT (zip)</a></div>
           <p class="rm-hint">Install the normal skill or the instant one, not both: both answer <code>-create</code>. Gemini has no instant skill: it cannot run Node or Chrome.</p>
         </div>
+        <div id="rmStylesPane" hidden></div>
         <div id="rmVideosPane">
         <!-- the new-video form: every choice in view, one section per question, heading on the left (audit 004 follow-up, ian 2026-12-05: no folded "Optional");
              on a wide screen a summary column on the right (the look's sample, every choice in one list, Create), at the foot of the form otherwise -->
@@ -189,6 +190,7 @@
 <script src="/ui/js/shared/esc.js"></script>
 <script src="/ui/js/remotion/page-core.js"></script>
 <script src="/ui/js/remotion/page-list.js"></script>
+<script src="/ui/js/remotion/page-styles.js"></script>
 <script src="/ui/js/remotion/page-detail.js"></script>
 <script src="/ui/js/remotion/page-steps-1.js"></script>
 <script src="/ui/js/remotion/page-steps-2.js"></script>

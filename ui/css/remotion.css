@@ -269,3 +269,11 @@ label.btn { display: inline-flex; align-items: center; cursor: pointer; }
 .rm-dup { font-weight: 500; font-size: var(--t-11); color: var(--text-faint); margin-left: 6px; }
 .rm-skill { margin-top: 12px; display: grid; gap: 12px; }
 .rm-listhead + .ws-panel, .rm-listhead + div > .ws-panel:first-child { margin-top: 16px; }
+
+/* the Styles page */
+.rm-styles-sec { margin-top: 16px; }
+.rm-styles { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 20px 16px; }
+.rm-style { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.rm-style :is(video, img) { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; border: 1px solid var(--glass-border); background: #000; }
+.rm-style-name { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px; }
+.rm-style-name h3 { margin: 0; font-size: var(--t-13); font-weight: 700; }
