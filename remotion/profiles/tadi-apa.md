@@ -15,21 +15,38 @@ An ordinary moment at home in which one thing is not right. The viewer follows a
 5. **The last line changes what the first scene meant.** That is the reason to watch again.
 6. All of it is fiction, and the description says so.
 
+## Event first, ghost faint [ian, 2026-12-26]
+
+("horornya lebih ke peristiwa, kalaupun ada wujud hantu terlihat samar samar tidak terlihat secara jelas.")
+
+1. **The fear is in what happens:** an answer from the wrong room, a thing that moved, something that cannot be true. Write the event first; the story must work with no ghost in the picture at all.
+2. **A ghost is optional.** When there is one it is faint: a blurred shape behind glass or a curtain, a shadow, a reflection, something at the edge of the picture. Never sharp, never lit, never the middle of the shot. This is stricter than DESIGN-horor.md 15 f 6 and 15 k: here a clearly drawn hand or foot is already too much. What must read in one second is the event, not the ghost.
+
+## Light and mood [ian, 2026-12-26]
+
+("untuk suasana jangan selalu gelap memegang lampu.")
+
+1. **Not always dark, not always a torch.** Choose the time of day and the light from the topic, in writing, before the set is built: a grey afternoon, dusk, rain at noon, a kitchen with the lamp on, a TV, a shop at night.
+2. **Two videos in a row never share the dark-with-a-torch set-up.** *Mati lampu* and *Adik minta ditemenin* both have it, so the next video has an ordinary lit place and no torch.
+3. This replaces "the torch is the only light" (DESIGN-horor.md 15 f) for this profile. Without a torch the right hand does something from the story: carries, opens, stirs, holds a phone.
+4. In a lit room the loop cannot reset in the dark (15 l). Hide it behind something ordinary: a door that closes, a cloth or shirt before the lens, a look down at the hands. **[trial]** Lit scenes are untested in this look: show ian stills of the light before the full build.
+
 ## The people
 
 | Who | What they are like |
 |---|---|
 | **Raka**, 21, films and is never seen | Easy-going, mutters small jokes, looks for a sensible reason before he is afraid. Says "aku" and "Bu". Speaks low, not always in a whisper: normal at first, quieter as he starts to doubt |
 | **Ibu**, about 48 | Calm, busy with something, short answers from another room. Calls him "Ka" |
-| **Adik**, about 13 | Glued to a game, does not look up. Not used yet |
+| **Adik**, about 13 | Glued to a game, does not look up. Calls him "Kak" |
 
 - The same home comes back, so that a small wrong thing stands out. Its rooms, light and objects differ per video (B42).
-- The voices stay the same in every video. Raka: `Enceladus` in Google AI Studio **[ian approved the whisper in the test]**. Ibu: try `Gacrux` first **[trial]**.
+- The voices stay the same in every video. Raka: `Enceladus` in Google AI Studio **[ian approved the whisper in the test]**. Ibu: try `Gacrux` first **[trial]**. Adik: try `Leda` first **[trial]**.
 - Each speaker is recorded in a separate take, so the volume, side and distance of each can be set.
 
 ## Shape and length
 
-- 30 to 45 s **[trial]**. The 10 s video was a test of the look.
+- 50 to 60 s for the first 3 to 5 videos **[trial]** (ian agreed to about 60 s on 2026-12-26). Measured that day on 350 horror Shorts: Indonesian tag pages 27 s on average, the story channel Kok Sepi? 52 s, Tadi Siapa 59 s, only 10 above 60 s and none of 2 minutes. Try 75 to 90 s when the average watched is about 80 % or more.
+- *Mati lampu* (36 s) was a sample [ian, 2026-12-26].
 - About one spoken word a second at the most, and silence just before and after the turn.
 - Order: a normal question or chore, a sign that has an excuse, a second sign without one, the sentence that turns it, two or three seconds of silence, the loop.
 - The loudest thing may be a sentence. A sudden loud hit is not needed in every video.
@@ -48,7 +65,8 @@ An ordinary moment at home in which one thing is not right. The viewer follows a
 
 | Order | Topic | The sign | The turn |
 |---|---|---|---|
-| 1 | **Mati lampu** (chosen by ian; made; script in `docs/horor/mati-lampu.md`, video in `videos/mati-lampu-tangan-ibu-dingin-b/`) | The hand is cold and wet; Ibu's voice comes from elsewhere | "Itu siapa yang kamu gandeng?" |
+| 1, first upload | **Adik minta ditemenin** (made; approved by ian 2026-12-26 as the channel's first video, do not change it; script in `docs/horor/adik-kamar-mandi.md`, video in `videos/adik-minta-ditemenin-nanyanya/`) | The voice behind the door repeats one sentence in one tone; Adik's game sounds from the bedroom | "Kak, berisik. Ngomong sama siapa, sih?" |
+| sample | **Mati lampu** (chosen by ian; made; script in `docs/horor/mati-lampu.md`, video in `videos/mati-lampu-tangan-ibu-dingin-b/`) | The hand is cold and wet; Ibu's voice comes from elsewhere | "Itu siapa yang kamu gandeng?" |
 | 2 | Ganti galon | The bottle suddenly weighs nothing | Two pairs of wet handprints |
 | 3 | Setrika | One child's shirt nobody knows | Ibu treats it as normal |
 | 4 | Nasi goreng | The seller prepares two plates | "Buat yang di belakang Mas." |

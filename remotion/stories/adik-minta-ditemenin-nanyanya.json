@@ -1,0 +1,158 @@
+{
+  "bible": 1,
+  "question": "Adik Minta Ditemenin, Nanyanya Itu Terus",
+  "titles": [
+    "Adik Minta Ditemenin, Nanyanya Itu Terus",
+    "Adik Minta Ditemenin ke Kamar Mandi",
+    "Masih di Situ, Kan?"
+  ],
+  "duration": 58,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 8.6,
+      "narration": "Adik: Kak? Masih di situ, kan?\nRaka: Masih, Dek. Cepetan.",
+      "text": "Masih di situ, kan?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masih di situ, kan?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gelap",
+      "kind": "normal",
+      "dur": 9.0,
+      "narration": "Raka: Lho, kok gelap-gelapan?\nRaka: Tuh, udah nyala.",
+      "text": "Kok gelap-gelapan?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok gelap-gelapan?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ulang",
+      "kind": "normal",
+      "dur": 6.8,
+      "narration": "Adik: Kak? Masih di situ, kan?\nRaka: Masih. Kan baru dijawab.",
+      "text": "Ditanya lagi",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ditanya lagi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hape",
+      "kind": "normal",
+      "dur": 7.6,
+      "narration": "Raka: Dek, hape kamu di kamar, ya?",
+      "text": "HP di kamar",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "HP di kamar"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "terus",
+      "kind": "normal",
+      "dur": 9.4,
+      "narration": "Adik: Kak? Masih di situ, kan?\nRaka: Kok nanyanya itu terus?",
+      "text": "Itu terus",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Itu terus"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "siapa",
+      "kind": "result",
+      "dur": 9.25,
+      "narration": "Adik: Kak, berisik. Ngomong sama siapa, sih?",
+      "text": "Ngomong sama siapa?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ngomong sama siapa?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gagang",
+      "kind": "normal",
+      "dur": 5.95,
+      "narration": "Adik: Kak? Masih di situ, kan?",
+      "text": "Masih di situ, kan?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masih di situ, kan?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1.4,
+      "narration": "",
+      "text": "Masih di situ, kan?",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Tengah malam, Adik minta ditemenin ke kamar mandi.\n\nCoba tonton dua kali, pakai earphone. Tandanya sudah ada sejak detik pertama.\n\nCerita ini fiksi.",
+    "hashtags": [
+      "#ceritahoror",
+      "#horor",
+      "#kamarmandi"
+    ]
+  },
+  "thumb": "Kak, *masih di situ*, kan?",
+  "needs": [],
+  "look": "horor",
+  "music": {
+    "track": "none"
+  }
+}
