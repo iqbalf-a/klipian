@@ -1,0 +1,124 @@
+{
+  "bible": 1,
+  "question": "Ganti Galon, Kok Tiba-tiba Enteng",
+  "titles": [
+    "Ganti Galon, Kok Tiba-tiba Enteng",
+    "Galonnya Abis Lagi",
+    "Dek, Bantuin Angkat Galon"
+  ],
+  "duration": 57,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 8,
+      "narration": "Raka: Lho, abis lagi? Baru kemarin diganti.",
+      "text": "Abis lagi?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Abis lagi?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bantu",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Raka: Dek, bantuin angkat galon, dong.\nAdik: Iya, Kak!",
+      "text": "Bantuin, dong",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bantuin, dong"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "enteng",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Raka: Nah, enteng, kan.\nRaka: Tangan kamu kok basah?",
+      "text": "Kok basah?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok basah?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "geser",
+      "kind": "normal",
+      "dur": 11,
+      "narration": "Raka: Geser dikit, Dek.\nRaka: Makasih, ya.",
+      "text": "Geser dikit, Dek",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Geser dikit, Dek"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jadi",
+      "kind": "result",
+      "dur": 18,
+      "narration": "Adik: Kak, jadi nggak angkat galonnya?",
+      "text": "Jadi nggak?",
+      "scene": {
+        "bg": "room",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jadi nggak?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 3,
+      "narration": "",
+      "text": "Abis lagi?",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Pagi-pagi galon abis lagi. Untung ada yang bantuin angkat.\n\nCoba tonton dua kali. Lihat galon kosongnya di detik pertama.\n\nCerita ini fiksi.",
+    "hashtags": [
+      "#ceritahoror",
+      "#horor",
+      "#galon"
+    ]
+  },
+  "thumb": "Kok tiba-tiba *enteng*?",
+  "needs": [],
+  "look": "horor",
+  "music": {
+    "track": "none"
+  }
+}
