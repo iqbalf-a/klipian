@@ -83,6 +83,16 @@ ian's reading (2026-12-26) is that the detailed object drew the viewers. The sti
 
 *Pulpen Macet* has 3.3% likes per view against 1.0% for *Baterai Remote*. Subscribers went from 88 to 108 in 12 hours. The review bar set on 2026-12-25 (2 of 5 new-format Shorts above 5,000 views within 7 days) is met after three.
 
+### Fourth check, 2026-12-26 (ian's Studio dashboard, first retention figure for the new format)
+
+*Pulpen Macet* at 17 hours 40 minutes: 31.1k views, 401 likes, **90.2% average percentage viewed**, first of the last 10 uploads. At 58 s that is about 52 s watched; the channel average in the 28-day report below was 55.19%. *Baterai Remote* stands at 44k and the channel at 127 subscribers, from 88 the evening before.
+
+- **Length is not the limit when the question stays open**: a 58 s Short held 90%. Keep 25 to 35 seconds as the plan when no length is named, and do not cut a proof only to be shorter.
+- **Prefer a trick the viewer can try at home, safely, with things already there.** A viewer commented that they tried the pen trick and it worked. One comment is a hint, not proof.
+- **Title shape of both hits**: the stuck object, what the hand does, "Kok Bisa ... Lagi?". Use it for the next Shorts while the topic truly fits, and never promise a fix that does not work.
+
+Still unknown: the retention of *Baterai Remote* and *Lima Persen Baterai*, and whether the detail or the hand test does more.
+
 ## Historical evidence for the previous format
 
 The November–December audit found that some openings giving away the answer lost viewers early. Only two of the 37 Shorts in the first audit used dongeng. Keep the question open until the demonstration. The earlier named-character rule has been retired.
