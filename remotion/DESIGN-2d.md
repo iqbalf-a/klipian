@@ -30,6 +30,8 @@ Plan three levels of detail in the treatment. At phone size the silhouette and f
 
 ## Review at the final zoom
 
+For *Meteran Baru*, anchor the pencil line to the board and derive each tick from its distance to the measurement origin. During a camera move, use the same scale for the tick spacing and the offset to the line. Inspect the close-ups of the pencil, the second reading and the simulated jam. The first two align with 10 cm. For the 1 mm jam the line must land one minor tick before 10 cm, including while zooming.
+
 For *Pelat Stapler*, check the plate at its largest scale and the driver throughout its descent. Keep the rim clear of the headline and the screws below the lettering. In section, follow the same two punctures as the wire enters the grooves. Each leg loses as much vertical length as it gains along the curve and the flat part. Check both directions at contact and after the bend. Leave the holes visible when the wire comes out.
 
 For the one-minute *Spidol Permanen* revision, check the tissue at the top of its travel as well as at contact. Keep the whole fold below the title as it lifts, and make the blue ink distinguishable from the wall after it leaves the board. Review the dry wipe, wet transfer and final countdown at phone size. Check the frames on both sides of “tiga” with captions enabled. Keep the countdown above the caption area.

@@ -1,0 +1,14 @@
+{
+  "kind": "bangku-ukur-tukang",
+  "name": "Bangku tukang kayu dengan papan uji",
+  "places": [
+    "Meteran gulung di bangku hijau",
+    "Bibir kait dan dua paku keling",
+    "Permukaan papan berserat",
+    "Ujung papan di dinding",
+    "Penampang samping pita dan pengait",
+    "Perbandingan dua titik nol",
+    "Pembacaan skala milimeter"
+  ],
+  "fits": "Satu garis dibuat, lalu dibaca dua kali dari tepi yang sama."
+}

@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {validateStory} from "../src/schema.ts";
+import {totalFrames} from "../src/timeline.ts";
+import {contact,atMark,makePlan} from "../videos/meteran-baru-kok-ujungnya-udah/plan.ts";
+import {sfx} from "../videos/meteran-baru-kok-ujungnya-udah/sfx.ts";
+const slug="meteran-baru-kok-ujungnya-udah";
+const read=(file:string)=>JSON.parse(readFileSync(new URL("../"+file,import.meta.url),"utf8"));
+const result=validateStory(read("videos/"+slug+"/story.json"));
+assert.ok(result.ok);
+const s=result.story;
+assert.equal(totalFrames(s),1800);
+const p=makePlan(s);
+const words=s.beats.flatMap((b,i)=>(b.words??[]).map(w=>({w:w.w,a:+(p.starts[i]+w.a).toFixed(2),b:+(p.starts[i]+w.b).toFixed(2)})));
+assert.deepEqual(words,read("videos/"+slug+"/words.json"));
+assert.equal(words.map(w=>w.w).join(" "),read("stories/"+slug+".json").beats.map((b:{narration:string})=>b.narration).join(" ").trim());
+assert.ok(words.every((w,i)=>w.b>w.a && (!i || w.a>=words[i-1].b)));
+assert.ok(words.at(-1)!.b<=p.end && p.end===59.3);
+assert.equal(p.answer,52.43);
+assert.equal(p.reading,54.18);
+for(const width of [.5,1,1.27,1.5]){
+ const a=contact(false,false,width),b=contact(true,false,width),c=contact(true,true,width);
+ assert.equal(a.inner,0);
+ assert.equal(b.outer,0);
+ assert.equal(a.reading,b.reading);
+ assert.equal(c.reading,100-width);
+ assert.equal(c.zero,width);
+}
+assert.equal(atMark(46,contact(true,true).zero),46*99);
+assert.equal(atMark(46,contact(false).zero),46*100);
+assert.equal(atMark(46,contact(true).zero),46*100);
+assert.ok(sfx(s).every(c=>c.t>=0&&c.t<60));
+assert.ok(sfx(s).every(c=>c.t<p.side-.51||c.t>=p.side));

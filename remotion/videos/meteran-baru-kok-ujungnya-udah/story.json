@@ -1,0 +1,738 @@
+{
+  "bible": 1,
+  "question": "Meteran Baru, Kok Ujungnya Udah Oblak?",
+  "titles": [
+    "Meteran Baru, Kok Ujungnya Udah Oblak?",
+    "Ujung Meteran Ditarik dan Didorong, Kok Ukurannya Tetap Sama?",
+    "Kenapa Pengait Meteran Sengaja Dibikin Longgar?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Baru beli, *kok oblak?*",
+  "music": {
+    "track": "bed-clockwork",
+    "level": 0.22
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4.6,
+      "narration": "Meteran baru, kok ujungnya udah oblak?",
+      "text": "Baru beli, kok oblak?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Baru beli, kok oblak?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Meteran",
+          "a": 0,
+          "b": 0.58
+        },
+        {
+          "w": "baru,",
+          "a": 0.58,
+          "b": 1.11
+        },
+        {
+          "w": "kok",
+          "a": 1.54,
+          "b": 1.77
+        },
+        {
+          "w": "ujungnya",
+          "a": 1.77,
+          "b": 2.12
+        },
+        {
+          "w": "udah",
+          "a": 2.12,
+          "b": 2.34
+        },
+        {
+          "w": "oblak?",
+          "a": 2.34,
+          "b": 2.65
+        }
+      ]
+    },
+    {
+      "id": "garis",
+      "kind": "normal",
+      "dur": 21.07,
+      "narration": "Kita kaitkan ujung meteran ke tepi papan, lalu tarik pitanya dan bikin garis tepat di angka sepuluh sentimeter. Sekarang kita rapatkan tepi papan tadi ke tembok. Dorong pengaitnya sampai mentok. Tuh, pengaitnya geser! Tapi lihat garis pensil tadi. Masih pas di angka sepuluh!",
+      "text": "Garisnya tetap pas?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kita",
+          "a": 0,
+          "b": 0.23
+        },
+        {
+          "w": "kaitkan",
+          "a": 0.23,
+          "b": 0.65
+        },
+        {
+          "w": "ujung",
+          "a": 0.65,
+          "b": 0.94
+        },
+        {
+          "w": "meteran",
+          "a": 0.94,
+          "b": 1.36
+        },
+        {
+          "w": "ke",
+          "a": 1.36,
+          "b": 1.44
+        },
+        {
+          "w": "tepi",
+          "a": 1.44,
+          "b": 1.74
+        },
+        {
+          "w": "papan,",
+          "a": 1.74,
+          "b": 2.23
+        },
+        {
+          "w": "lalu",
+          "a": 2.74,
+          "b": 3.66
+        },
+        {
+          "w": "tarik",
+          "a": 3.66,
+          "b": 3.98
+        },
+        {
+          "w": "pitanya",
+          "a": 3.98,
+          "b": 4.7
+        },
+        {
+          "w": "dan",
+          "a": 4.98,
+          "b": 5.23
+        },
+        {
+          "w": "bikin",
+          "a": 5.23,
+          "b": 5.53
+        },
+        {
+          "w": "garis",
+          "a": 5.53,
+          "b": 5.87
+        },
+        {
+          "w": "tepat",
+          "a": 5.87,
+          "b": 6.2
+        },
+        {
+          "w": "di",
+          "a": 6.2,
+          "b": 6.34
+        },
+        {
+          "w": "angka",
+          "a": 6.34,
+          "b": 6.65
+        },
+        {
+          "w": "sepuluh",
+          "a": 6.65,
+          "b": 7.22
+        },
+        {
+          "w": "sentimeter.",
+          "a": 7.22,
+          "b": 8.1
+        },
+        {
+          "w": "Sekarang",
+          "a": 8.89,
+          "b": 9.64
+        },
+        {
+          "w": "kita",
+          "a": 9.64,
+          "b": 9.89
+        },
+        {
+          "w": "rapatkan",
+          "a": 9.89,
+          "b": 10.37
+        },
+        {
+          "w": "tepi",
+          "a": 10.37,
+          "b": 10.57
+        },
+        {
+          "w": "papan",
+          "a": 10.57,
+          "b": 10.86
+        },
+        {
+          "w": "tadi",
+          "a": 10.86,
+          "b": 11.04
+        },
+        {
+          "w": "ke",
+          "a": 11.04,
+          "b": 11.18
+        },
+        {
+          "w": "tembok.",
+          "a": 11.18,
+          "b": 11.59
+        },
+        {
+          "w": "Dorong",
+          "a": 12.35,
+          "b": 12.68
+        },
+        {
+          "w": "pengaitnya",
+          "a": 12.68,
+          "b": 13.15
+        },
+        {
+          "w": "sampai",
+          "a": 13.15,
+          "b": 13.43
+        },
+        {
+          "w": "mentok.",
+          "a": 13.43,
+          "b": 13.77
+        },
+        {
+          "w": "Tuh,",
+          "a": 14.8,
+          "b": 15.24
+        },
+        {
+          "w": "pengaitnya",
+          "a": 15.24,
+          "b": 15.74
+        },
+        {
+          "w": "geser!",
+          "a": 15.74,
+          "b": 16.08
+        },
+        {
+          "w": "Tapi",
+          "a": 16.86,
+          "b": 17.3
+        },
+        {
+          "w": "lihat",
+          "a": 17.3,
+          "b": 17.48
+        },
+        {
+          "w": "garis",
+          "a": 17.48,
+          "b": 17.7
+        },
+        {
+          "w": "pensil",
+          "a": 17.7,
+          "b": 17.96
+        },
+        {
+          "w": "tadi.",
+          "a": 17.96,
+          "b": 18.22
+        },
+        {
+          "w": "Masih",
+          "a": 18.73,
+          "b": 19.1
+        },
+        {
+          "w": "pas",
+          "a": 19.1,
+          "b": 19.34
+        },
+        {
+          "w": "di",
+          "a": 19.34,
+          "b": 19.42
+        },
+        {
+          "w": "angka",
+          "a": 19.42,
+          "b": 19.61
+        },
+        {
+          "w": "sepuluh!",
+          "a": 19.61,
+          "b": 20
+        }
+      ]
+    },
+    {
+      "id": "nol",
+      "kind": "result",
+      "dur": 26.13,
+      "narration": "Lihat dari samping. Waktu ditarik, sisi dalam pengait jadi titik nol. Waktu didorong, yang menyentuh tembok justru sisi luarnya. Jarak gesernya persis setebal logam pengait itu. Jadi titik nolnya tetap di tepi papan. Sekarang tebak, kalau pengait setebal satu milimeter ini macet di posisi tertarik, pas kita ukur dari tembok, angkanya lebih besar atau lebih kecil?",
+      "text": "Cari titik nolnya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lihat",
+          "a": 0.01,
+          "b": 0.24
+        },
+        {
+          "w": "dari",
+          "a": 0.24,
+          "b": 0.42
+        },
+        {
+          "w": "samping.",
+          "a": 0.42,
+          "b": 0.76
+        },
+        {
+          "w": "Waktu",
+          "a": 1.49,
+          "b": 1.8
+        },
+        {
+          "w": "ditarik,",
+          "a": 1.8,
+          "b": 2.37
+        },
+        {
+          "w": "sisi",
+          "a": 2.79,
+          "b": 3.09
+        },
+        {
+          "w": "dalam",
+          "a": 3.09,
+          "b": 3.33
+        },
+        {
+          "w": "pengait",
+          "a": 3.33,
+          "b": 3.72
+        },
+        {
+          "w": "jadi",
+          "a": 3.72,
+          "b": 3.97
+        },
+        {
+          "w": "titik",
+          "a": 3.97,
+          "b": 4.23
+        },
+        {
+          "w": "nol.",
+          "a": 4.23,
+          "b": 4.48
+        },
+        {
+          "w": "Waktu",
+          "a": 5.14,
+          "b": 5.49
+        },
+        {
+          "w": "didorong,",
+          "a": 5.49,
+          "b": 6.17
+        },
+        {
+          "w": "yang",
+          "a": 6.55,
+          "b": 6.72
+        },
+        {
+          "w": "menyentuh",
+          "a": 6.72,
+          "b": 7.11
+        },
+        {
+          "w": "tembok",
+          "a": 7.11,
+          "b": 7.45
+        },
+        {
+          "w": "justru",
+          "a": 7.45,
+          "b": 7.85
+        },
+        {
+          "w": "sisi",
+          "a": 7.85,
+          "b": 8.06
+        },
+        {
+          "w": "luarnya.",
+          "a": 8.06,
+          "b": 8.65
+        },
+        {
+          "w": "Jarak",
+          "a": 9.33,
+          "b": 9.66
+        },
+        {
+          "w": "gesernya",
+          "a": 9.66,
+          "b": 10.6
+        },
+        {
+          "w": "persis",
+          "a": 10.6,
+          "b": 10.96
+        },
+        {
+          "w": "setebal",
+          "a": 10.96,
+          "b": 11.33
+        },
+        {
+          "w": "logam",
+          "a": 11.33,
+          "b": 11.71
+        },
+        {
+          "w": "pengait",
+          "a": 11.71,
+          "b": 12.07
+        },
+        {
+          "w": "itu.",
+          "a": 12.07,
+          "b": 12.27
+        },
+        {
+          "w": "Jadi",
+          "a": 13.15,
+          "b": 13.86
+        },
+        {
+          "w": "titik",
+          "a": 13.86,
+          "b": 14.09
+        },
+        {
+          "w": "nolnya",
+          "a": 14.09,
+          "b": 14.58
+        },
+        {
+          "w": "tetap",
+          "a": 14.58,
+          "b": 14.92
+        },
+        {
+          "w": "di",
+          "a": 14.92,
+          "b": 15.09
+        },
+        {
+          "w": "tepi",
+          "a": 15.09,
+          "b": 15.33
+        },
+        {
+          "w": "papan.",
+          "a": 15.33,
+          "b": 15.72
+        },
+        {
+          "w": "Sekarang",
+          "a": 16.57,
+          "b": 16.91
+        },
+        {
+          "w": "tebak,",
+          "a": 16.91,
+          "b": 17.25
+        },
+        {
+          "w": "kalau",
+          "a": 17.67,
+          "b": 17.9
+        },
+        {
+          "w": "pengait",
+          "a": 17.9,
+          "b": 18.36
+        },
+        {
+          "w": "setebal",
+          "a": 18.36,
+          "b": 18.65
+        },
+        {
+          "w": "satu",
+          "a": 18.65,
+          "b": 18.99
+        },
+        {
+          "w": "milimeter",
+          "a": 18.99,
+          "b": 19.5
+        },
+        {
+          "w": "ini",
+          "a": 19.5,
+          "b": 19.83
+        },
+        {
+          "w": "macet",
+          "a": 19.83,
+          "b": 20.26
+        },
+        {
+          "w": "di",
+          "a": 20.26,
+          "b": 20.54
+        },
+        {
+          "w": "posisi",
+          "a": 20.54,
+          "b": 20.88
+        },
+        {
+          "w": "tertarik,",
+          "a": 20.88,
+          "b": 21.52
+        },
+        {
+          "w": "pas",
+          "a": 21.96,
+          "b": 22.18
+        },
+        {
+          "w": "kita",
+          "a": 22.18,
+          "b": 22.4
+        },
+        {
+          "w": "ukur",
+          "a": 22.4,
+          "b": 22.65
+        },
+        {
+          "w": "dari",
+          "a": 22.65,
+          "b": 22.85
+        },
+        {
+          "w": "tembok,",
+          "a": 22.85,
+          "b": 23.22
+        },
+        {
+          "w": "angkanya",
+          "a": 23.58,
+          "b": 24.22
+        },
+        {
+          "w": "lebih",
+          "a": 24.22,
+          "b": 24.46
+        },
+        {
+          "w": "besar",
+          "a": 24.46,
+          "b": 24.82
+        },
+        {
+          "w": "atau",
+          "a": 24.82,
+          "b": 25.11
+        },
+        {
+          "w": "lebih",
+          "a": 25.11,
+          "b": 25.34
+        },
+        {
+          "w": "kecil?",
+          "a": 25.34,
+          "b": 25.68
+        }
+      ]
+    },
+    {
+      "id": "jawab",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Lebih kecil! Cuma sembilan puluh sembilan milimeter. Satu milimeter di dekat tembok tadi nggak ikut terukur.",
+      "text": "Selisih satu milimeter",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lebih",
+          "a": 0.63,
+          "b": 0.97
+        },
+        {
+          "w": "kecil!",
+          "a": 0.97,
+          "b": 1.6
+        },
+        {
+          "w": "Cuma",
+          "a": 2.13,
+          "b": 2.38
+        },
+        {
+          "w": "sembilan",
+          "a": 2.38,
+          "b": 2.72
+        },
+        {
+          "w": "puluh",
+          "a": 2.72,
+          "b": 2.96
+        },
+        {
+          "w": "sembilan",
+          "a": 2.96,
+          "b": 3.31
+        },
+        {
+          "w": "milimeter.",
+          "a": 3.31,
+          "b": 3.91
+        },
+        {
+          "w": "Satu",
+          "a": 4.62,
+          "b": 4.9
+        },
+        {
+          "w": "milimeter",
+          "a": 4.9,
+          "b": 5.3
+        },
+        {
+          "w": "di",
+          "a": 5.3,
+          "b": 5.41
+        },
+        {
+          "w": "dekat",
+          "a": 5.41,
+          "b": 5.71
+        },
+        {
+          "w": "tembok",
+          "a": 5.71,
+          "b": 5.98
+        },
+        {
+          "w": "tadi",
+          "a": 5.98,
+          "b": 6.23
+        },
+        {
+          "w": "nggak",
+          "a": 6.23,
+          "b": 6.51
+        },
+        {
+          "w": "ikut",
+          "a": 6.51,
+          "b": 6.78
+        },
+        {
+          "w": "terukur.",
+          "a": 6.78,
+          "b": 7.49
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada meteran gulung dengan pengait geser yang berfungsi baik, gerak maju mundur pengait mengimbangi tebal logamnya. Sisi dalam pengait menjadi acuan saat ditarik dan sisi luar saat ditekan.",
+      "beats": [
+        "hook",
+        "garis",
+        "nol"
+      ],
+      "sources": [
+        "https://support.stanleytools.com/hc/en-us/articles/360012682938-Why-does-the-hook-on-the-end-of-the-Stanley-tape-rule-move",
+        "https://support.reekon.tools/hc/en-us/articles/52243834650516--T1R-Why-does-the-tape-hook-move"
+      ]
+    },
+    {
+      "text": "Dalam simulasi pengait setebal 1 mm yang macet dalam posisi tertarik, titik nol saat menekan ke tembok berada 1 mm dari tembok. Garis pada jarak 100 mm terbaca 99 mm, yaitu 100 dikurangi 1.",
+      "beats": [
+        "nol",
+        "jawab"
+      ],
+      "sources": [
+        "https://support.stanleytools.com/hc/en-us/articles/360012682938-Why-does-the-hook-on-the-end-of-the-Stanley-tape-rule-move",
+        "https://www.wwgoa.com/video/loose-tape-measure-hooks-002242/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Pengait meteran gulung bisa maju mundur sedikit untuk mengimbangi tebal logamnya. Kalau bengkok atau goyang ke samping, hasilnya perlu dicek. Contoh satu milimeter di video ini hanya simulasi. Tebal pengait tiap model bisa berbeda.\n\nKamu pernah mengira ujung meteranmu rusak?",
+    "hashtags": [
+      "#Meteran",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Detik pertama langsung perlihatkan pengait berbentuk L bergeser di bawah dua paku keling. Gambar lekukan pita baja kuning, skala milimeter, ujung logam dengan lubang memanjang, goresan searah gerak, rumah gulungan, kunci geser, karet pegangan, klip dan sekrup.",
+    "Meja kerja, papan kayu berserat dengan satu tanda pensil. Tarik pita dari tepi kiri dan tandai 10 cm di samping pita. Angkat pengait sebelum merapatkan tepi kiri papan ke tembok. Dorong sisi luar pengait ke tembok dari atas papan. Jaga tanda pensil pada titik yang sama di papan dan skala lurus sepanjang kedua pengukuran.",
+    "Tampak samping makro. Tunjukkan jarak geser di lubang paku keling sama dengan tebal bibir pengait. Gunakan garis bantu tegak di tepi papan untuk menunjukkan pergantian sisi yang berimpit dengan nol. Jangan gambar angka nol tercetak pada logam.",
+    "Kuis berupa simulasi, tanpa mengubah meteran asli. Pengait tertahan di posisi tertarik, muka luarnya menempel di tembok kiri. Sembunyikan bacaan sampai narator menjawab. Sorot celah pengukuran 1 mm dan satu garis skala sebelum 10 cm. Tampilkan 100 mm − 1 mm = 99 mm, lalu kembali ke gerakan awal."
+  ]
+}
