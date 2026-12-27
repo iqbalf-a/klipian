@@ -128,7 +128,7 @@ class RoundTrip(unittest.TestCase):
             zp = Path(tempfile.mkdtemp()) / f"{new}.zip"
             zp.write_bytes(buf.getvalue())
             try:
-                if slug in recent and look not in ("horor", "mini"):   # horror and mini have no set kind, sound names or faces to compare (B42 is judged by eye); any other copy of a recent video breaks the uniqueness rules: refused, nothing left behind
+                if slug in recent and look not in ("horor", "mini", "blocky"):   # horror, mini and blocky have no set kind, sound names or faces to compare (B42 is judged by eye); any other copy of a recent video breaks the uniqueness rules: refused, nothing left behind
                     with self.assertRaises(motion.MotionError):
                         motion_import.import_zip(str(zp))
                     self.assertFalse((motion.videos_root() / new).exists())
