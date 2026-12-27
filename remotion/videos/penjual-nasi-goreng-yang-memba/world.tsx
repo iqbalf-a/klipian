@@ -13,7 +13,7 @@ import { Dust, Glow, LightPool, Steam, Sway } from "../../src/ricks3/alive.tsx";
 import { DustCloud, Twinkle } from "../../src/ricks3/hyper.tsx";
 import { painted, rnd } from "../../src/ricks3/core.ts";
 import { FACES, drawHead } from "../../src/ricks3/draw.ts";
-import { ANAK_MUDA, CRACK, DEEP, DROP, HAND_EGG, KEY, LATE, LOW, MOVERS, NAME, PLATE, PRIZE, RIM, ROSE, STOVE, T, TOP, bowl, burnI, eggI, fingerAt, fireD, fireI, inWok, oilI, phaseAt, plateD, rustD, scrape, sm, sootI, span, spatEnd, spatOn, trainAt, wetD, wipeAt, wiping, wokD, wokI, type Phase, type Wok } from "./cast.ts";
+import { ANAK_MUDA, CRACK, DEEP, DROP, HAND_EGG, KEY, LATE, LOOP_IN, LOW, MOVERS, NAME, NEXT, PLATE, PRIZE, RIM, ROSE, STOVE, T, TOP, bowl, burnI, eggI, fingerAt, fireD, fireI, inWok, oilI, phaseAt, plateD, rustD, scrape, sm, sootI, span, spatEnd, spatOn, trainAt, wetD, wipeAt, wiping, wokD, wokI, type Phase, type Wok } from "./cast.ts";
 
 type P3 = [number, number, number];
 const UP = Math.PI / 2;
@@ -218,6 +218,8 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
     {wiping(t) && <OilCloth p={wipeAt(t)} />}{t > T.gosok - 0.4 && t < T.tinggal && t >= LATE && <Blob size={[0.12, 0.06, 0.1]} lumpy={0.5} seed={8} pos={inWok(wd, [0.12 * Math.cos(t * 13), 0.055, 0.03 + 0.12 * Math.sin(t * 13)])} color="#9fb0c4" rough={0.9} />}
     {pd && <group position={pd} rotation={[0.22, 0, 0]}><Dish edge="#e2324a" /><group position={[0, 0.012, 0]} scale={0.62}><Rice n={260} r={0.19} h={0.07} flat /><group position={[0, 0.05, 0]}><Torn k={0.75} flat /></group></group></group>}
     {egg && <><group position={PLATE}><Dish edge="#1f8f88" /></group><Egg p={egg.p} rot={[egg.lie * wi.rx, 0, egg.lie * wi.rz]} t={t} wob={egg.lie} /></>}
+    {/* Dedi carries his wok: his arms are behind it, his fingers come round the rim (B215) */}
+    {t >= NEXT && t < LOOP_IN && [-1, 1].flatMap((s) => [0, 1, 2].map((i) => <Blob key={`${s}${i}`} size={[0.085, 0.034, 0.04]} lumpy={0} seed={i} pos={[wd.p[0] + s * (0.325 - 0.012 * i), wd.p[1] - 0.09 - 0.034 * i, wd.p[2] + (s < 0 ? 0.185 : 0.155) - 0.008 * i]} rot={[0, 0, s * 0.25]} color="#0b0b0f" rough={0.9} />))}
     {fin && <Finger {...fin} />}{key && <KeyView p={key} t={t} />}
     <Twinkle p={inWok(wd, [0.16, 0.09, 0.1])} t={t} at={T.kinclong} size={0.5} /><Twinkle p={inWok(wd, [-0.14, 0.09, -0.1])} t={t} at={T.kilap + 0.05} size={0.45} /><Twinkle p={[-1.12, 1.24, 1.36]} t={t} at={T.bersih + 0.05} size={0.35} /><Twinkle p={[-0.1, 1.2, -4.3]} t={t} at={T.keImron + 0.6} size={0.5} />
   </>;

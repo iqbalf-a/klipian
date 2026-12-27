@@ -110,7 +110,7 @@ const yank = (t: number) => sm(span(t, T.lengket + 0.05, T.lengket + 0.28)) * (t
 const over = (t: number) => sm(span(t, T.nasi + 0.35, T.nempel + 0.15)) * (1 - sm(span(t, T.gumpalE + 0.5, T.gumpalE + 0.9)));
 const show = (t: number) => t < T.wajanD - 0.4 || t > T.telur ? 0 : sm(span(t, T.wajanD - 0.4, T.wajanD + 0.35)) * (1 - sm(span(t, T.situE + 0.15, T.telur - 0.02)));
 export const wokD = (t: number): Wok => {
-  if (t >= NEXT) { const [x, z] = cast.place("dedi", t); return { p: [x, 0.8 + 0.01 * wob(t, 9), z + 0.2], rx: 1.35, rz: 0.08 * wob(t, 3), side: 1 }; }
+  if (t >= NEXT) { const [x, z] = cast.place("dedi", t); return { p: [x, 0.64 + 0.01 * wob(t, 9), z + 0.2], rx: 1.35, rz: 0.08 * wob(t, 3), side: 1 }; }
   const s = show(t), y = yank(t), o = over(t), k = y > 0.6 ? 0.05 * wob(t, 43) : 0;
   return { p: [STOVE.d[0] + 0.02 * s + k, TOP + 0.03 + 0.42 * s + 0.3 * y + 0.34 * o, STOVE.d[1] + 0.16 * s + 0.06 * o], rx: 0.46 + 0.86 * s - 0.2 * y + 1.62 * o, rz: 0.5 * k + 0.18 * y, side: 1 };
 };
@@ -219,11 +219,11 @@ const morning: Record<string, Beat[]> = {
     ...route(MI, [[-0.1, 0.55], [0.12, -2.0], KEY_M], 1.0, T.rahasia + 0.7), { t: CUT_END - 0.4, attend: "imron", amt: 0.7 }, op(CUT_END - 0.6, HAND + 0.5, at(0.74, 0.62, -4.45), (t) => KEY(t) ?? [0.16, 0.9, -4.32]), { t: CUT_END, face: "proud", dur: 2.4 }],
 };
 /** the next evening: Dedi comes across the front with his wok in his arms */
-const D9: Spot = [-0.72, 1.12], hug = (d: number) => (t: number): Pt => { const [x, z] = cast.place("dedi", t); return [x + d, 0.74, z + 0.3]; };
+const D9: Spot = [-0.72, 1.12], hug = (d: number) => (t: number): Pt => { const [x, y, z] = wokD(t).p; return [x + d, y - 0.13, z]; };   // the two hands on the rim
 const next: Record<string, Beat[]> = {
   ...walkers,
   imron: [{ t: 0, attend: "dedi", amt: 0.8 }, op(NEXT - 1, T.peluk, HI, I_FREE), { t: NEXT, face: "proud", dur: 0.9 }, { t: T.datang, face: "doubt", dur: 1.4 }, { t: T.peluk, stance: "hip" }, { t: T.tolong + 0.6, face: "smug", dur: 2 }],
-  dedi: [{ t: NEXT - 1, walk: [0.55, 1.75], dur: 1.95 }, { t: NEXT + 0.95, walk: D9, dur: 1.4 }, op(NEXT - 1, TOTAL + 1, hug(0.33), hug(-0.33), 2), { t: NEXT, face: "regret", dur: 1.4 }, { t: T.datang + 0.2, attend: "imron", amt: 0.8 }, { t: T.peluk, face: "sheepish", dur: 1.1 }, ...say(ix('"Cak,'), ix('punyaku!"'), 17), { t: T.tolong - 0.1, face: "worried", dur: 2.4 }],
+  dedi: [{ t: NEXT - 0.85, walk: [0.55, 1.75], dur: 0.9 }, { t: NEXT + 0.05, walk: D9, dur: 1.4 }, { t: NEXT - 1, dur: TOTAL + 2 - NEXT, operate: { grip: hug(0.35), gripL: hug(-0.29), lean: () => 2, height: () => 1.04, stance: 0.3, carry: true } }, { t: NEXT, face: "regret", dur: 1.4 }, { t: T.datang + 0.2, attend: "imron", amt: 0.8 }, { t: T.peluk, face: "sheepish", dur: 1.1 }, ...say(ix('"Cak,'), ix('punyaku!"'), 17), { t: T.tolong - 0.1, face: "worried", dur: 2.4 }],
   pengelola: [{ t: 0, attend: "imron", amt: 0.6 }, { t: 0, stance: "chest" }],
 };
 const SEEDS: Record<string, number> = { imron: 41, dedi: 68, pengelola: 87, muda: 23, ibu: 55 };
@@ -234,7 +234,7 @@ const play = (tracks: Record<string, Beat[]>, places: Record<string, Spot>, extr
 const ALL = EXTRAS.map(([n]) => n);
 const SCENES: [number, ReturnType<typeof makeCast>][] = [
   [-Infinity, play(evening, { imron: I0, dedi: D0, pengelola: M0, muda: [0.72, 1.42], ibu: WAIT }, ALL)], [LATE, play(late, { dedi: D0 }, ["satpam", "warga", "bapak"])],
-  [DAWN, play(morning, { imron: I0, dedi: [4.2, 1.2], pengelola: [0.12, -1.9], ibu: [-1.15, -5.1], muda: [1.35, -5.0] }, ALL)], [NEXT, play(next, { imron: I0, dedi: [2.0, 1.75], pengelola: [0.9, -4.7] }, ALL)],
+  [DAWN, play(morning, { imron: I0, dedi: [4.2, 1.2], pengelola: [0.12, -1.9], ibu: [-1.15, -5.1], muda: [1.35, -5.0] }, ALL)], [NEXT, play(next, { imron: I0, dedi: [1.45, 1.75], pengelola: [0.9, -4.7] }, ALL)],
 ];
 const now = (t: number) => SCENES.filter(([a]) => t >= a).pop()![1];
 /** one cast for the whole clock: each scene has its own people and places */
