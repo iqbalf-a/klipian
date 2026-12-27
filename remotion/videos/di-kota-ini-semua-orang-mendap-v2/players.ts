@@ -2,10 +2,24 @@ import * as T from "three";
 import { createSoft3D } from "../../src/blocky/soft3d.ts";
 import { BASE } from "../../src/BlockyBase.tsx";
 import { label, walk, PS, person } from "../../src/blocky/kit.ts";
+import { FACES } from "../../src/blocky/r15.ts";
+import words from "./words.json" with { type: "json" };
 import { W, PEOPLE, pilots, point, placeOf, ramp, slide, loc, stillTime, hits } from "./cast.ts";
 import { ball, disc, box, group, ring, mark, gem, light, steel, halo, tau, rand, flecks, wire } from "./forms.ts";
 import { door } from "./heavens.ts";
 const sin = Math.sin;
+// Keep the raised eyebrow throughout the question. Only the mouth follows the words.
+const questionWords = words.slice(269, 276);
+for (const step of [1, 2, 3]) {
+  FACES[`bintangAsk${step}`] = (g, size, glance) => {
+    FACES.confused(g, size, glance);
+    g.clearRect(0, size / 2, size, size / 2);
+    g.fillStyle = "#000";
+    g.beginPath();
+    g.ellipse(size * 0.5, size * 0.69, size * (0.12 - step * 0.01), size * (0.019 + step * 0.017), 0, 0, tau);
+    g.fill();
+  };
+}
 const clothes = [
   "#0eaba1",
   "#ee531e",
@@ -232,7 +246,7 @@ export function players(root: T.Group, soft: T.Object3D[]) {
                               : t < W[301]
                                 ? "confused"
                                 : "shock";
-          if (((t >= W[150] && t < W[154]) || (t >= W[269] && t < W[276])) && sin(t * 31) > 0) face = "shock";
+          if (t >= W[150] && t < W[154] && sin(t * 31) > 0) face = "shock";
           const tap = sin(time * 7) * ramp(t, W[58], W[61]) * (1 - ramp(t, W[66], W[68]));
           Object.assign(pose, {
             "L.shoulderPitch": 26 + 78 * gesture + 21 * sin(spin),
@@ -244,6 +258,18 @@ export function players(root: T.Group, soft: T.Object3D[]) {
             headRoll: face === "confused" ? 9 : 0,
             headPitch: t >= W[138] && t < W[147] ? 16 : t >= W[58] && t < W[226] ? -12 : t < W[53] ? 5 : -4,
           });
+          if (t >= W[264] && t < W[276]) {
+            const lookUp = ramp(t, W[269] - 0.38, W[269] + 0.18);
+            pose.headYaw = 2;
+            pose.headRoll = 0;
+            pose.headPitch = -4 - 4 * lookUp;
+            if (t >= W[269] - 0.48) face = "confused";
+            const word = questionWords.find(({ a, b }) => t >= a && t < b);
+            if (word) {
+              const opening = Math.round(3 * sin(Math.PI * (t - word.a) / (word.b - word.a)));
+              if (opening) face = `bintangAsk${opening}`;
+            }
+          }
           if (hall || t >= W[279])
             Object.assign(pose, { "L.shoulderPitch": 11, "R.shoulderPitch": 4, "R.elbow": 10, "L.elbow": 14, headYaw: 7 });
           if (t >= W[279] && !hall) {
