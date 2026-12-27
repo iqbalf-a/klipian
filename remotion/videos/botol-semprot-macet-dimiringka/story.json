@@ -1,0 +1,733 @@
+{
+  "bible": 1,
+  "question": "Botol Semprot Macet, Dimiringkan Kok Bisa Nyemprot Lagi?",
+  "titles": [
+    "Botol Semprot Macet, Dimiringkan Kok Bisa Nyemprot Lagi?",
+    "Airnya Masih Ada, Kok yang Keluar Cuma Angin?",
+    "Selangnya Sudah Nggak Kena Air, Kok Masih Bisa Nyemprot?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Kok cuma *angin?*",
+  "music": {
+    "track": "bed-picnic",
+    "level": 0.19
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Masih ada air, kok nggak nyemprot?",
+      "text": "Kok cuma angin?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok cuma angin?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Masih",
+          "a": 0,
+          "b": 0.25
+        },
+        {
+          "w": "ada",
+          "a": 0.25,
+          "b": 0.5
+        },
+        {
+          "w": "air,",
+          "a": 0.5,
+          "b": 1.23
+        },
+        {
+          "w": "kok",
+          "a": 1.9,
+          "b": 2.07
+        },
+        {
+          "w": "nggak",
+          "a": 2.07,
+          "b": 2.24
+        },
+        {
+          "w": "nyemprot?",
+          "a": 2.24,
+          "b": 2.78
+        }
+      ]
+    },
+    {
+      "id": "tisu",
+      "kind": "normal",
+      "dur": 19.3,
+      "narration": "Dipencet berkali-kali, tisunya masih kering. Miringkan botol ke kanan, lalu pompa beberapa kali. Tuh, basah! Padahal airnya nggak kita tambah. Lihat ujung selangnya. Melengkung ke kanan, sementara tadi airnya ngumpul di kiri. Jadi yang kesedot cuma udara.",
+      "text": "Kok bisa basah?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Dipencet",
+          "a": 0.2,
+          "b": 0.59
+        },
+        {
+          "w": "berkali-kali,",
+          "a": 0.59,
+          "b": 1.37
+        },
+        {
+          "w": "tisunya",
+          "a": 1.72,
+          "b": 2.06
+        },
+        {
+          "w": "masih",
+          "a": 2.06,
+          "b": 2.34
+        },
+        {
+          "w": "kering.",
+          "a": 2.34,
+          "b": 2.74
+        },
+        {
+          "w": "Miringkan",
+          "a": 3.75,
+          "b": 4.17
+        },
+        {
+          "w": "botol",
+          "a": 4.17,
+          "b": 4.49
+        },
+        {
+          "w": "ke",
+          "a": 4.49,
+          "b": 4.62
+        },
+        {
+          "w": "kanan,",
+          "a": 4.62,
+          "b": 5.05
+        },
+        {
+          "w": "lalu",
+          "a": 5.59,
+          "b": 5.82
+        },
+        {
+          "w": "pompa",
+          "a": 5.82,
+          "b": 6.13
+        },
+        {
+          "w": "beberapa",
+          "a": 6.13,
+          "b": 6.5
+        },
+        {
+          "w": "kali.",
+          "a": 6.5,
+          "b": 6.74
+        },
+        {
+          "w": "Tuh,",
+          "a": 7.31,
+          "b": 7.55
+        },
+        {
+          "w": "basah!",
+          "a": 7.79,
+          "b": 8.24
+        },
+        {
+          "w": "Padahal",
+          "a": 8.85,
+          "b": 9.16
+        },
+        {
+          "w": "airnya",
+          "a": 9.16,
+          "b": 9.49
+        },
+        {
+          "w": "nggak",
+          "a": 9.49,
+          "b": 9.64
+        },
+        {
+          "w": "kita",
+          "a": 9.64,
+          "b": 9.81
+        },
+        {
+          "w": "tambah.",
+          "a": 9.81,
+          "b": 10.2
+        },
+        {
+          "w": "Lihat",
+          "a": 11.1,
+          "b": 11.32
+        },
+        {
+          "w": "ujung",
+          "a": 11.32,
+          "b": 11.5
+        },
+        {
+          "w": "selangnya.",
+          "a": 11.5,
+          "b": 11.95
+        },
+        {
+          "w": "Melengkung",
+          "a": 12.42,
+          "b": 12.84
+        },
+        {
+          "w": "ke",
+          "a": 12.84,
+          "b": 12.97
+        },
+        {
+          "w": "kanan,",
+          "a": 12.97,
+          "b": 13.31
+        },
+        {
+          "w": "sementara",
+          "a": 13.66,
+          "b": 14.05
+        },
+        {
+          "w": "tadi",
+          "a": 14.05,
+          "b": 14.29
+        },
+        {
+          "w": "airnya",
+          "a": 14.29,
+          "b": 14.64
+        },
+        {
+          "w": "ngumpul",
+          "a": 14.64,
+          "b": 14.98
+        },
+        {
+          "w": "di",
+          "a": 14.98,
+          "b": 15.11
+        },
+        {
+          "w": "kiri.",
+          "a": 15.11,
+          "b": 15.59
+        },
+        {
+          "w": "Jadi",
+          "a": 16.13,
+          "b": 16.69
+        },
+        {
+          "w": "yang",
+          "a": 16.69,
+          "b": 16.9
+        },
+        {
+          "w": "kesedot",
+          "a": 16.9,
+          "b": 17.34
+        },
+        {
+          "w": "cuma",
+          "a": 17.34,
+          "b": 17.69
+        },
+        {
+          "w": "udara.",
+          "a": 17.69,
+          "b": 18.21
+        }
+      ]
+    },
+    {
+      "id": "pompa",
+      "kind": "result",
+      "dur": 28.2,
+      "narration": "Perhatikan, airnya naik pas pelatuk ditekan atau dilepas? Ternyata pas dilepas! Pegas mendorong piston mundur. Ruang pompa membesar, tekanannya turun, dan air naik lewat selang. Pas ditekan, katup masuk menutup dan piston mendorong air keluar. Kita lepas lagi sampai pompanya terisi. Miringkan ke kiri sampai ujung selangnya keluar dari air. Sekali pencet, tisu baru ini basah atau kering?",
+      "text": "Kapan airnya naik?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Perhatikan,",
+          "a": 0.19,
+          "b": 0.69
+        },
+        {
+          "w": "airnya",
+          "a": 1.35,
+          "b": 1.76
+        },
+        {
+          "w": "naik",
+          "a": 1.76,
+          "b": 2.06
+        },
+        {
+          "w": "pas",
+          "a": 2.06,
+          "b": 2.24
+        },
+        {
+          "w": "pelatuk",
+          "a": 2.24,
+          "b": 2.68
+        },
+        {
+          "w": "ditekan",
+          "a": 2.68,
+          "b": 3.13
+        },
+        {
+          "w": "atau",
+          "a": 3.13,
+          "b": 3.45
+        },
+        {
+          "w": "dilepas?",
+          "a": 3.45,
+          "b": 4.18
+        },
+        {
+          "w": "Ternyata",
+          "a": 5.01,
+          "b": 5.42
+        },
+        {
+          "w": "pas",
+          "a": 5.42,
+          "b": 5.66
+        },
+        {
+          "w": "dilepas!",
+          "a": 5.66,
+          "b": 6.16
+        },
+        {
+          "w": "Pegas",
+          "a": 6.79,
+          "b": 7.22
+        },
+        {
+          "w": "mendorong",
+          "a": 7.22,
+          "b": 7.71
+        },
+        {
+          "w": "piston",
+          "a": 7.71,
+          "b": 8.13
+        },
+        {
+          "w": "mundur.",
+          "a": 8.13,
+          "b": 8.64
+        },
+        {
+          "w": "Ruang",
+          "a": 9.02,
+          "b": 9.35
+        },
+        {
+          "w": "pompa",
+          "a": 9.35,
+          "b": 9.68
+        },
+        {
+          "w": "membesar,",
+          "a": 9.68,
+          "b": 10.24
+        },
+        {
+          "w": "tekanannya",
+          "a": 10.54,
+          "b": 11.12
+        },
+        {
+          "w": "turun,",
+          "a": 11.12,
+          "b": 11.6
+        },
+        {
+          "w": "dan",
+          "a": 11.74,
+          "b": 11.95
+        },
+        {
+          "w": "air",
+          "a": 11.95,
+          "b": 12.22
+        },
+        {
+          "w": "naik",
+          "a": 12.22,
+          "b": 12.44
+        },
+        {
+          "w": "lewat",
+          "a": 12.44,
+          "b": 12.72
+        },
+        {
+          "w": "selang.",
+          "a": 12.72,
+          "b": 13.18
+        },
+        {
+          "w": "Pas",
+          "a": 13.9,
+          "b": 14.14
+        },
+        {
+          "w": "ditekan,",
+          "a": 14.14,
+          "b": 14.64
+        },
+        {
+          "w": "katup",
+          "a": 14.93,
+          "b": 15.22
+        },
+        {
+          "w": "masuk",
+          "a": 15.22,
+          "b": 15.52
+        },
+        {
+          "w": "menutup",
+          "a": 15.52,
+          "b": 15.92
+        },
+        {
+          "w": "dan",
+          "a": 15.92,
+          "b": 16.1
+        },
+        {
+          "w": "piston",
+          "a": 16.1,
+          "b": 16.44
+        },
+        {
+          "w": "mendorong",
+          "a": 16.44,
+          "b": 16.87
+        },
+        {
+          "w": "air",
+          "a": 16.87,
+          "b": 17.05
+        },
+        {
+          "w": "keluar.",
+          "a": 17.05,
+          "b": 17.46
+        },
+        {
+          "w": "Kita",
+          "a": 18.02,
+          "b": 18.23
+        },
+        {
+          "w": "lepas",
+          "a": 18.23,
+          "b": 18.48
+        },
+        {
+          "w": "lagi",
+          "a": 18.48,
+          "b": 18.7
+        },
+        {
+          "w": "sampai",
+          "a": 18.7,
+          "b": 19.02
+        },
+        {
+          "w": "pompanya",
+          "a": 19.02,
+          "b": 19.4
+        },
+        {
+          "w": "terisi.",
+          "a": 19.4,
+          "b": 19.82
+        },
+        {
+          "w": "Miringkan",
+          "a": 20.8,
+          "b": 21.22
+        },
+        {
+          "w": "ke",
+          "a": 21.22,
+          "b": 21.35
+        },
+        {
+          "w": "kiri",
+          "a": 21.35,
+          "b": 21.66
+        },
+        {
+          "w": "sampai",
+          "a": 21.66,
+          "b": 21.99
+        },
+        {
+          "w": "ujung",
+          "a": 21.99,
+          "b": 22.27
+        },
+        {
+          "w": "selangnya",
+          "a": 22.27,
+          "b": 22.77
+        },
+        {
+          "w": "keluar",
+          "a": 22.77,
+          "b": 23.12
+        },
+        {
+          "w": "dari",
+          "a": 23.12,
+          "b": 23.33
+        },
+        {
+          "w": "air.",
+          "a": 23.33,
+          "b": 23.64
+        },
+        {
+          "w": "Sekali",
+          "a": 24.36,
+          "b": 24.69
+        },
+        {
+          "w": "pencet,",
+          "a": 24.69,
+          "b": 25.08
+        },
+        {
+          "w": "tisu",
+          "a": 25.52,
+          "b": 25.79
+        },
+        {
+          "w": "baru",
+          "a": 25.79,
+          "b": 26.04
+        },
+        {
+          "w": "ini",
+          "a": 26.04,
+          "b": 26.25
+        },
+        {
+          "w": "basah",
+          "a": 26.25,
+          "b": 26.63
+        },
+        {
+          "w": "atau",
+          "a": 26.63,
+          "b": 26.83
+        },
+        {
+          "w": "kering?",
+          "a": 26.83,
+          "b": 27.28
+        }
+      ]
+    },
+    {
+      "id": "jawab",
+      "kind": "normal",
+      "dur": 7.8,
+      "narration": "Basah! Airnya sudah tersimpan di kepala semprotan. Kalau airnya tinggal sedikit, miringkan botol sampai ujung selangnya terendam.",
+      "text": "Masih bisa nyemprot!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Basah!",
+          "a": 0.16,
+          "b": 0.57
+        },
+        {
+          "w": "Airnya",
+          "a": 1.16,
+          "b": 1.53
+        },
+        {
+          "w": "sudah",
+          "a": 1.53,
+          "b": 1.8
+        },
+        {
+          "w": "tersimpan",
+          "a": 1.8,
+          "b": 2.29
+        },
+        {
+          "w": "di",
+          "a": 2.29,
+          "b": 2.42
+        },
+        {
+          "w": "kepala",
+          "a": 2.42,
+          "b": 2.75
+        },
+        {
+          "w": "semprotan.",
+          "a": 2.75,
+          "b": 3.22
+        },
+        {
+          "w": "Kalau",
+          "a": 3.8,
+          "b": 4.05
+        },
+        {
+          "w": "airnya",
+          "a": 4.05,
+          "b": 4.47
+        },
+        {
+          "w": "tinggal",
+          "a": 4.47,
+          "b": 4.83
+        },
+        {
+          "w": "sedikit,",
+          "a": 4.83,
+          "b": 5.4
+        },
+        {
+          "w": "miringkan",
+          "a": 5.59,
+          "b": 6.05
+        },
+        {
+          "w": "botol",
+          "a": 6.05,
+          "b": 6.32
+        },
+        {
+          "w": "sampai",
+          "a": 6.32,
+          "b": 6.62
+        },
+        {
+          "w": "ujung",
+          "a": 6.62,
+          "b": 6.88
+        },
+        {
+          "w": "selangnya",
+          "a": 6.88,
+          "b": 7.3
+        },
+        {
+          "w": "terendam.",
+          "a": 7.3,
+          "b": 7.73
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada botol semprot manual dengan selang tetap, sisa cairan bisa berkumpul jauh dari ujung selang. Jika ujung itu berada di udara, pompa bisa mengisap udara. Merendamnya kembali dan memompa beberapa kali dapat mengisi pompa yang berfungsi baik.",
+      "beats": [
+        "hook",
+        "tisu",
+        "jawab"
+      ],
+      "sources": [
+        "https://patents.google.com/patent/US20100155430A1/en",
+        "https://www.sanleplastics.com/solution/how-do-spray-bottles-work/"
+      ]
+    },
+    {
+      "text": "Pada pompa pelatuk ini, langkah balik piston memperbesar ruang dan menurunkan tekanannya sehingga air masuk. Saat ditekan, katup masuk menutup dan cairan terdorong ke nosel melalui katup keluar.",
+      "beats": [
+        "pompa"
+      ],
+      "sources": [
+        "https://www.physics.hku.hk/~phys1055/lectures/chap02.html",
+        "https://www.sanleplastics.com/solution/how-do-spray-bottles-work/"
+      ]
+    },
+    {
+      "text": "Dalam demonstrasi, ruang pompa sudah penuh air dan katup berfungsi. Bila botol segera dimiringkan lalu ditekan, air yang sudah di ruang itu masih dapat disemprotkan meski ujung selang kini di udara. Jumlah semprotan tersisa tidak ditentukan.",
+      "beats": [
+        "pompa",
+        "jawab"
+      ],
+      "sources": [
+        "https://www.physics.hku.hk/~phys1055/lectures/chap02.html",
+        "https://www.sanleplastics.com/solution/how-do-spray-bottles-work/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Air di dasar botol bisa mengumpul jauh dari ujung selang. Pada botol semprot manual seperti ini, coba miringkan botol sampai ujung selang terendam, lalu pompa beberapa kali. Cara ini membantu kalau pompa masih berfungsi dan jalurnya bersih.\n\nUjung selang di botolmu mengarah ke mana?",
+    "hashtags": [
+      "#BotolSemprot",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Mulai saat pelatuk bergerak. Botol semprot tanaman transparan berisi sedikit air, nosel menghadap tisu di kiri. Gambar alur putar nosel, lubang kecil, engsel pelatuk, pegas, rusuk plastik, ulir leher, sambungan selang, tanda isi timbul dan tepi dasar cetakan.",
+    "Pertahankan arah kamera. Selang tetap melengkung ke sudut kanan. Saat awal sisi kiri lebih rendah, ujung selang kering dan pompa sudah berisi udara. Rendahkan sisi kanan. Permukaan air selalu horizontal dan volume hanya berkurang saat air disemprot. Arahkan tisu mengikuti nosel. Tampilkan beberapa siklus pengisian sebelum bercak basah menyebar mengikuti serat.",
+    "Perbesar kepala yang sama dalam potongan samping. Pisahkan fase tekan dan lepas. Pelepasan mengembalikan piston, menutup katup keluar dan membuka katup masuk. Saat ditekan katup masuk tertutup dan air keluar melalui nosel. Sorot aliran yang benar-benar melewati jalurnya.",
+    "Isi ruang pompa saat dilepas, lalu miringkan kembali ke kiri tanpa menekan. Tunjukkan celah udara di ujung selang. Ganti tisu kering, tutupi penampang dan tunggu jawaban sebelum menyemprot. Kembali ke penampang untuk melacak air yang sudah ada di pompa. Hindari klaim hanya tersisa satu semprotan. Tutup dengan merendam ujung selang, lalu sambung ke pembuka tanpa ucapan tambahan."
+  ]
+}

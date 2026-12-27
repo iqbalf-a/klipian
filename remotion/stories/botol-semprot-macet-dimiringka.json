@@ -1,0 +1,134 @@
+{
+  "bible": 1,
+  "question": "Botol Semprot Macet, Dimiringkan Kok Bisa Nyemprot Lagi?",
+  "titles": [
+    "Botol Semprot Macet, Dimiringkan Kok Bisa Nyemprot Lagi?",
+    "Airnya Masih Ada, Kok yang Keluar Cuma Angin?",
+    "Selangnya Sudah Nggak Kena Air, Kok Masih Bisa Nyemprot?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Kok cuma *angin?*",
+  "music": {
+    "track": "bed-groove"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Masih ada air, kok nggak nyemprot?",
+      "text": "Kok cuma angin?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok cuma angin?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tisu",
+      "kind": "normal",
+      "dur": 18.5,
+      "narration": "Dipencet berkali-kali, tisunya masih kering. Miringkan botol ke kanan, lalu pompa beberapa kali. Tuh, basah! Padahal airnya nggak kita tambah. Lihat ujung selangnya. Melengkung ke kanan, sementara tadi airnya ngumpul di kiri. Jadi yang kesedot cuma udara.",
+      "text": "Kok bisa basah?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pompa",
+      "kind": "result",
+      "dur": 29,
+      "narration": "Perhatikan, airnya naik pas pelatuk ditekan atau dilepas? Ternyata pas dilepas! Pegas mendorong piston mundur. Ruang pompa membesar, tekanannya turun, dan air naik lewat selang. Pas ditekan, katup masuk menutup dan piston mendorong air keluar. Kita lepas lagi sampai pompanya terisi. Miringkan ke kiri sampai ujung selangnya keluar dari air. Sekali pencet, tisu baru ini basah atau kering?",
+      "text": "Kapan airnya naik?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jawab",
+      "kind": "normal",
+      "dur": 8.8,
+      "narration": "Basah! Airnya sudah tersimpan di kepala semprotan. Kalau airnya tinggal sedikit, miringkan botol sampai ujung selangnya terendam.",
+      "text": "Masih bisa nyemprot!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada botol semprot manual dengan selang tetap, sisa cairan bisa berkumpul jauh dari ujung selang. Jika ujung itu berada di udara, pompa bisa mengisap udara. Merendamnya kembali dan memompa beberapa kali dapat mengisi pompa yang berfungsi baik.",
+      "beats": [
+        "hook",
+        "tisu",
+        "jawab"
+      ],
+      "sources": [
+        "https://patents.google.com/patent/US20100155430A1/en",
+        "https://www.sanleplastics.com/solution/how-do-spray-bottles-work/"
+      ]
+    },
+    {
+      "text": "Pada pompa pelatuk ini, langkah balik piston memperbesar ruang dan menurunkan tekanannya sehingga air masuk. Saat ditekan, katup masuk menutup dan cairan terdorong ke nosel melalui katup keluar.",
+      "beats": [
+        "pompa"
+      ],
+      "sources": [
+        "https://www.physics.hku.hk/~phys1055/lectures/chap02.html",
+        "https://www.sanleplastics.com/solution/how-do-spray-bottles-work/"
+      ]
+    },
+    {
+      "text": "Dalam demonstrasi, ruang pompa sudah penuh air dan katup berfungsi. Bila botol segera dimiringkan lalu ditekan, air yang sudah di ruang itu masih dapat disemprotkan meski ujung selang kini di udara. Jumlah semprotan tersisa tidak ditentukan.",
+      "beats": [
+        "pompa",
+        "jawab"
+      ],
+      "sources": [
+        "https://www.physics.hku.hk/~phys1055/lectures/chap02.html",
+        "https://www.sanleplastics.com/solution/how-do-spray-bottles-work/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Air di dasar botol bisa mengumpul jauh dari ujung selang. Pada botol semprot manual seperti ini, coba miringkan botol sampai ujung selang terendam, lalu pompa beberapa kali. Cara ini membantu kalau pompa masih berfungsi dan jalurnya bersih.\n\nUjung selang di botolmu mengarah ke mana?",
+    "hashtags": [
+      "#BotolSemprot",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Mulai saat pelatuk bergerak. Botol semprot tanaman transparan berisi sedikit air, nosel menghadap tisu di kiri. Gambar alur putar nosel, lubang kecil, engsel pelatuk, pegas, rusuk plastik, ulir leher, sambungan selang, tanda isi timbul dan tepi dasar cetakan.",
+    "Pertahankan arah kamera. Selang tetap melengkung ke sudut kanan. Saat awal sisi kiri lebih rendah, ujung selang kering dan pompa sudah berisi udara. Rendahkan sisi kanan. Permukaan air selalu horizontal dan volume hanya berkurang saat air disemprot. Arahkan tisu mengikuti nosel. Tampilkan beberapa siklus pengisian sebelum bercak basah menyebar mengikuti serat.",
+    "Perbesar kepala yang sama dalam potongan samping. Pisahkan fase tekan dan lepas. Pelepasan mengembalikan piston, menutup katup keluar dan membuka katup masuk. Saat ditekan katup masuk tertutup dan air keluar melalui nosel. Sorot aliran yang benar-benar melewati jalurnya.",
+    "Isi ruang pompa saat dilepas, lalu miringkan kembali ke kiri tanpa menekan. Tunjukkan celah udara di ujung selang. Ganti tisu kering, tutupi penampang dan tunggu jawaban sebelum menyemprot. Kembali ke penampang untuk melacak air yang sudah ada di pompa. Hindari klaim hanya tersisa satu semprotan. Tutup dengan merendam ujung selang, lalu sambung ke pembuka tanpa ucapan tambahan."
+  ]
+}
