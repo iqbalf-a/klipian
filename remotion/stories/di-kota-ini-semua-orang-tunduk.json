@@ -6,12 +6,12 @@
   "Lima Raksasa Menyuruhku Tunduk, Malah Mereka yang Berlutut",
   "Raksasa Ini Menyuruh Satu Kota Tunduk, Ternyata Ada Alasannya"
  ],
- "duration": 152.99,
+ "duration": 160.64,
  "beats": [
   {
    "id": "hook",
    "kind": "hook",
-   "dur": 6.36,
+   "dur": 5.375,
    "narration": "Di kota ini, semua orang tunduk sama lima raksasa. Cuma aku yang tetap berdiri.",
    "text": "Cuma aku yang berdiri",
    "scene": {
@@ -28,7 +28,7 @@
   {
    "id": "zirah",
    "kind": "normal",
-   "dur": 14.55,
+   "dur": 16.015,
    "narration": "Zirahnya hitam. Matanya merah. Tingginya melewati gedung. Tiap terompet mereka bunyi, satu kota harus nempel ke aspal. Yang lagi cukur, tunduk. Yang lagi nikah, tunduk. Tiang listrik aja dibengkokin. Katanya kelihatan melawan.",
    "text": "Tiang pun dibengkokin",
    "scene": {
@@ -45,7 +45,7 @@
   {
    "id": "keenam",
    "kind": "normal",
-   "dur": 6.36,
+   "dur": 6.81,
    "narration": "Di alun-alun, ada satu zirah kosong. Punya raksasa keenam. Orangnya hilang. Telapak sepatunya gosong.",
    "text": "Raksasa keenam hilang",
    "scene": {
@@ -62,7 +62,7 @@
   {
    "id": "selangkah",
    "kind": "normal",
-   "dur": 10.91,
+   "dur": 11.51,
    "narration": "Siang itu, terompetnya bunyi lagi. Aku lagi makan es krim. Raksasa pertama nengok. “Kamu. Tunduk!” Aku maju selangkah. Duar! Petir nyambar dari bawah sepatuku.",
    "text": "Selangkah, petir",
    "scene": {
@@ -79,7 +79,7 @@
   {
    "id": "palu",
    "kind": "normal",
-   "dur": 12.73,
+   "dur": 12.965,
    "narration": "Selangkah lagi. Duar! Dia ngayunin palu segede bus. Kena kepalaku. Yang pecah, palunya. Raksasa kedua ngelempar gedung. Kutangkap pakai satu tangan. Kutaruh di pinggir, biar nggak ngalangin jalan.",
    "text": "Gedung satu tangan",
    "scene": {
@@ -96,7 +96,7 @@
   {
    "id": "leleh",
    "kind": "normal",
-   "dur": 6.82,
+   "dur": 7.738,
    "narration": "Raksasa ketiga nyembur api. Aku nggak apa-apa. Tapi es krimku leleh. Nah. Sekarang aku kesal.",
    "text": "Es krimku leleh",
    "scene": {
@@ -113,7 +113,7 @@
   {
    "id": "tunduk",
    "kind": "normal",
-   "dur": 9.09,
+   "dur": 9.606,
    "narration": "Aku cuma bilang satu kata. “Tunduk.” Bum! Lima raksasa jatuh berlutut. Menara ikut nunduk. Gunung di ujung kota, ikut nunduk.",
    "text": "Tunduk.",
    "scene": {
@@ -130,7 +130,7 @@
   {
    "id": "bisik",
    "kind": "normal",
-   "dur": 10.0,
+   "dur": 9.448,
    "narration": "Raksasa paling besar gemetar. Tapi matanya bukan ke aku. Matanya ke atas. “Tiarap,” bisiknya. “Kami nyuruh kalian tunduk, biar kalian nggak kelihatan.”",
    "text": "Biar nggak kelihatan",
    "scene": {
@@ -147,7 +147,7 @@
   {
    "id": "mata",
    "kind": "normal",
-   "dur": 10.91,
+   "dur": 11.461,
    "narration": "Terus, langitnya retak. Di balik retakan, ada mata. Satu mata, lebarnya sekota. Dulu, cuma raksasa keenam yang berani nantang dia. Yang pulang cuma zirahnya.",
    "text": "Mata di balik langit",
    "scene": {
@@ -164,7 +164,7 @@
   {
    "id": "cari",
    "kind": "normal",
-   "dur": 10.0,
+   "dur": 10.315,
    "narration": "Satu kota tiarap. Lima raksasa ikut tiarap. Matanya muter, nyari yang masih berdiri. Terus dia berhenti. Di aku. Matanya melotot. “Kamu... lagi?”",
    "text": "Kamu... lagi?",
    "scene": {
@@ -181,7 +181,7 @@
   {
    "id": "ingat",
    "kind": "normal",
-   "dur": 11.82,
+   "dur": 15.948,
    "narration": "Zirah kosong itu gemetar. Terus terbang ke arahku. Sepatunya, sarungnya, helmnya. Mengecil, terus nempel. Pas semua. Oh. Raksasa keenam itu, aku. Pantesan tiap jalan ada petir.",
    "text": "Raksasa keenam itu aku",
    "scene": {
@@ -198,7 +198,7 @@
   {
    "id": "lompat",
    "kind": "normal",
-   "dur": 10.91,
+   "dur": 9.433,
    "narration": "Tangannya turun dari langit. Satu jarinya aja nutupin alun-alun. Kubuang stik es krimku ke tempat sampah. Terus aku lompat. Duar! Kali ini, petirnya naik.",
    "text": "Petirnya naik",
    "scene": {
@@ -215,7 +215,7 @@
   {
    "id": "langit",
    "kind": "normal",
-   "dur": 14.55,
+   "dur": 14.893,
    "narration": "Aku berdiri persis di depan matanya. Matanya kedip. Aku bilang pelan, “Tunduk.” Langitnya runtuh. Makhluk segede langit itu berlutut di belakang kota. Kepalanya lebih tinggi dari awan. Dan dia nunduk, ke aku.",
    "text": "Langit pun tunduk",
    "scene": {
@@ -232,7 +232,7 @@
   {
    "id": "antre",
    "kind": "normal",
-   "dur": 7.73,
+   "dur": 7.241,
    "narration": "Besoknya, mereka kusuruh ganti es krimku. Lima raksasa antre di depan gerobak. Paling belakang, yang dari langit.",
    "text": "Antre es krim",
    "scene": {
@@ -249,7 +249,7 @@
   {
    "id": "ayam",
    "kind": "result",
-   "dur": 9.55,
+   "dur": 11.182,
    "narration": "Sekarang, satu kota tunduk sama aku. Semuanya. Kecuali satu ayam. Kubilang, “Tunduk.” Ayamnya nengok. Dia maju selangkah. Duar! Aku langsung tiarap.",
    "text": "Kecuali satu ayam",
    "scene": {
