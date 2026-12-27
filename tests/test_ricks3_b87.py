@@ -87,7 +87,7 @@ class B99(unittest.TestCase):
         self.assertEqual(pc.ricks3_look_warnings(video("new-video", **{"world.tsx": WORLD_OK})), [])
         scene = 'export const V = () => <RicksScene def={{ seconds: 3, cast, shots, parts }} />;\n'   # B114: a scene without the video's sounds
         self.assertIn("B114", "\n".join(pc.ricks3_look_warnings(video("new-video", **{"world.tsx": WORLD_OK, "index.tsx": scene}))))
-        self.assertEqual(pc.ricks3_look_warnings(video("new-video", **{"world.tsx": WORLD_OK, "index.tsx": scene.replace("parts }}", "parts, hits: sfx(story), look: \"ink\", tone: \"deep\" }}"), "cast.ts": CAST.replace("target: \"face\",", "target: \"face\", glide: 0.6,") + "\nconst M = { loose: true };\n"})), [])
+        self.assertEqual(pc.ricks3_look_warnings(video("new-video", **{"world.tsx": WORLD_OK, "index.tsx": scene.replace("parts }}", "parts, hits: sfx(story), look: \"ink\", tone: \"deep\" }}"), "cast.ts": CAST.replace("target: \"face\",", "target: \"face\", glide: 0.6,") + "\nconst M = { loose: true };\n", "story.json": '{"fps": 60}'})), [])
 
 
 if __name__ == "__main__":

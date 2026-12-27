@@ -13,7 +13,7 @@ import { World } from "./world.tsx";
 import { sfx } from "./sfx.ts";
 
 export const story = storyJson as unknown as StoryT;
-const FPS = 30, F = (s: number) => Math.round(s * FPS), HITS = sfx(story), READ = WORDS as CapWord[];
+const FPS = storyJson.fps, F = (s: number) => Math.round(s * FPS), HITS = sfx(story), READ = WORDS as CapWord[];
 const common = { look: "ink", tone: "deep", cast, hits: HITS, shots, seconds: TOTAL, extras: (t: number) => <World t={t} /> } satisfies Partial<SceneDef>;
 const dayDef: SceneDef = { ...common, parts: [], underfoot: [{ kind: "leaves", who: ["warga"] }] };
 const nightDef: SceneDef = { ...common, parts: [{ part: "sky" }], time: "night", shake: [{ t: T.api + 0.05, amp: 0.012, dur: 0.6 }, { t: DROP, amp: 0.022, dur: 0.45 }] };

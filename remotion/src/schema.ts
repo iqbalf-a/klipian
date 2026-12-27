@@ -173,7 +173,7 @@ export const Story = z.object({
   stage: z.enum(STAGE_SHAPES).optional(),                              // the stage shape the hero stands on (missing = slab; PLAN-VARIETY stage 3)
   theme: z.enum(THEME_NAMES).optional(),                                 // the background theme of the whole video (missing = cream; PLAN-VARIETY stage 2)
   look: z.enum(["iso", "2d", "text", "ricks", "blocky", "horor", "mini"]).optional(),                        // the look of the video: iso (missing = the 2.5D iso kit, B27), 2d (flat drawing) or text (kinetic numbers and words); set from the command, 2d when none is named (B138); ricks (three.js diorama + stick cast, B46) only when the person asks for it
-  fps: z.literal(60).optional(),                                         // look ricks only: 60 pictures a second (missing = 30, B216)
+  fps: z.literal(60).optional(),                                         // look ricks only, the standard of its new videos: 60 pictures a second (missing = 30, B216)
   captions: z.boolean().optional(),                                       // the karaoke caption layer at the bottom (the words come from `words`, else an even estimate)
   platforms: z.array(z.enum(PLATFORM_NAMES)).min(1).optional(),            // where the video is posted (missing = youtube): with several, the layout obeys the strictest safe area (PLAN-SAFE-AREA, B24)
   captionStyle: z.enum(CAPTION_STYLE_NAMES).optional(),                   // the caption look: classic (missing = classic), wide or punch (PLAN-CAPTION-OPTIONS, B23)

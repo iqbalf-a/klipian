@@ -43,6 +43,14 @@ class B189(unittest.TestCase):
             return "\n".join(pc.ricks3_look_warnings(d)).count("B211")
         self.assertEqual([said("new-video", ""), said("new-video", "const m = { lively: true, loose: true };\n"), said("petani-kastuba-yang-mengurung", "")], [1, 0, 0])
 
+    def test_a_new_video_is_60_fps(self):   # B216
+        def said(name, story, fps):
+            d = folder(name, CAST)
+            (d / "story.json").write_text(story, encoding="utf-8")
+            (d / "index.tsx").write_text(f"const FPS = {fps};\nexport const V = () => <RicksScene def={{{{ shots, hits: [] }}}} />;\n", encoding="utf-8")
+            return "\n".join(pc.ricks3_look_warnings(d)).count("B216")
+        self.assertEqual([said("new-video", '{"fps": 60}', "storyJson.fps"), said("new-video", "{}", "storyJson.fps"), said("new-video", '{"fps": 60}', "30"), said("tukang-jalan-yang-menggergaji-v2", "{}", "30")], [0, 1, 1, 0])
+
     def test_the_loop_runs_into_frame_0(self):
         def said(name, start, sound):
             d = folder(name, CAST)
