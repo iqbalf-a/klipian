@@ -13,7 +13,7 @@
       "id": "hook",
       "kind": "hook",
       "dur": 3.26,
-      "narration": "Cak Rohim membakar wajan barunya sampai gosong.",
+      "narration": "Cak Imron membakar wajan barunya sampai gosong.",
       "text": "Wajan baru dibakar!",
       "scene": {
         "bg": "brand",
@@ -67,7 +67,7 @@
       "id": "bakar",
       "kind": "normal",
       "dur": 7.91,
-      "narration": "Rohim malah membesarkan api. Wajannya mencokelat, membiru, lalu menghitam. Ia oles minyak tipis, dibakar lagi. Tiga kali!",
+      "narration": "Imron malah membesarkan api. Wajannya mencokelat, membiru, lalu menghitam. Ia oles minyak tipis, dibakar lagi. Tiga kali!",
       "text": "Oles, bakar, tiga kali",
       "scene": {
         "bg": "brand",
@@ -139,14 +139,14 @@
       "id": "luncur",
       "kind": "normal",
       "dur": 4.19,
-      "narration": "Di wajan hitam Rohim, telurnya meluncur sendiri ke piring.",
-      "text": "Telur Rohim meluncur",
+      "narration": "Di wajan hitam Imron, telurnya meluncur sendiri ke piring.",
+      "text": "Telur Imron meluncur",
       "scene": {
         "bg": "brand",
         "items": [
           {
             "type": "banner",
-            "text": "Telur Rohim meluncur",
+            "text": "Telur Imron meluncur",
             "fs": 66
           }
         ]
@@ -175,7 +175,7 @@
       "id": "usap",
       "kind": "normal",
       "dur": 6.51,
-      "narration": "Pengelola pasar mengusap kedua wajan. Dari wajan Dedi, jarinya oranye. Dari wajan Rohim, bersih.",
+      "narration": "Pengelola pasar mengusap kedua wajan. Dari wajan Dedi, jarinya oranye. Dari wajan Imron, bersih.",
       "text": "Jari siapa yang oranye?",
       "scene": {
         "bg": "brand",
@@ -211,7 +211,7 @@
       "id": "balik",
       "kind": "normal",
       "dur": 8.84,
-      "narration": "Lapak depan stasiun jatuh ke Rohim. Besoknya, Dedi datang memeluk wajannya. \"Cak, tolong gosongkan punyaku!\" Rohim langsung menyalakan api.",
+      "narration": "Lapak depan stasiun jatuh ke Imron. Besoknya, Dedi datang memeluk wajannya. \"Cak, tolong gosongkan punyaku!\" Imron langsung menyalakan api.",
       "text": "Tolong gosongkan punyaku!",
       "scene": {
         "bg": "brand",
@@ -285,7 +285,7 @@
     }
   ],
   "post": {
-    "description": "Cak Rohim membakar wajan barunya sampai hitam, dan Bang Dedi menertawakannya. Melapisi wajan baja dengan minyak panas itu nyata. Tokoh, lomba lapak, dan waktunya rekaan. Ini untuk wajan baja polos yang sudah dicuci dari minyak pabriknya, bukan wajan berlapis antilengket. Sumber: Wikipedia, America's Test Kitchen, WebstaurantStore, The Woks of Life.",
+    "description": "Cak Imron membakar wajan barunya sampai hitam, dan Bang Dedi menertawakannya. Melapisi wajan baja dengan minyak panas itu nyata. Tokoh, lomba lapak, dan waktunya rekaan. Ini untuk wajan baja polos yang sudah dicuci dari minyak pabriknya, bukan wajan berlapis antilengket. Sumber: Wikipedia, America's Test Kitchen, WebstaurantStore, The Woks of Life.",
     "hashtags": [
       "#nasigoreng",
       "#wajan",
@@ -297,9 +297,9 @@
   "needs": [
     "place: pasar | pasar malam di alun-alun depan stasiun kota, kereta berlampu lewat di belakang | api wajan paling terlihat malam hari dan lapak yang diperebutkan ada di dalam gambar | not: warung di pinggir jalan raya, dapur restoran",
     "Dua lapak tenda berdampingan (bukan gerobak dari video nasi goreng yang lain), lampu gantung, pembeli, penumpang kereta lalu lalang",
-    "Cak Rohim, Bang Dedi, pengelola pasar, seorang ibu pembeli",
+    "Cak Imron, Bang Dedi, pengelola pasar, seorang ibu pembeli",
     "Wajan baja yang berubah dari perak ke cokelat, biru, lalu hitam; asap dan api besar",
-    "Telur lengket yang robek dan nasi menggumpal di wajan Dedi; telur utuh meluncur dari wajan Rohim",
+    "Telur lengket yang robek dan nasi menggumpal di wajan Dedi; telur utuh meluncur dari wajan Imron",
     "Bintik karat oranye tumbuh di wajan basah pada pagi hari; jari pengelola yang oranye",
     "Potongan dekat permukaan baja: minyak tipis mengeras jadi lapisan, air dan telur tertahan di atasnya"
   ],
