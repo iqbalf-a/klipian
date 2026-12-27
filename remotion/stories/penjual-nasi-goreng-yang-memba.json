@@ -1,0 +1,310 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "question": "Penjual Nasi Goreng yang Membakar Wajan Barunya",
+  "titles": [
+    "Penjual Nasi Goreng yang Membakar Wajan Barunya",
+    "Wajan Baru Dibakar Sampai Hitam, Kok Malah Anti Lengket?",
+    "Wajan Kinclong Kalah Sama Wajan Gosong"
+  ],
+  "duration": 75.14,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.26,
+      "narration": "Cak Rohim membakar wajan barunya sampai gosong.",
+      "text": "Wajan baru dibakar!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Wajan baru dibakar!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "saingan",
+      "kind": "normal",
+      "dur": 6.51,
+      "narration": "Di sebelahnya, Bang Dedi juga jual nasi goreng. Yang terbaik dapat lapak depan stasiun.",
+      "text": "Rebutan lapak depan stasiun",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan lapak depan stasiun",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 3.72,
+      "narration": "Dedi terbahak. \"Belum jualan kok sudah gosong, Cak?\"",
+      "text": "Ejekan Dedi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ejekan Dedi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bakar",
+      "kind": "normal",
+      "dur": 7.91,
+      "narration": "Rohim malah membesarkan api. Wajannya mencokelat, membiru, lalu menghitam. Ia oles minyak tipis, dibakar lagi. Tiga kali!",
+      "text": "Oles, bakar, tiga kali",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Oles, bakar, tiga kali",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kinclong",
+      "kind": "normal",
+      "dur": 4.19,
+      "narration": "Wajan Dedi masih kinclong. Pembeli sampai bercermin di situ.",
+      "text": "Wajan Dedi masih kinclong",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Wajan Dedi masih kinclong",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lengket",
+      "kind": "normal",
+      "dur": 6.05,
+      "narration": "Telur pertama masuk. Lengket! Dedi mengeroknya, telurnya malah hancur. Nasinya ikut menempel segumpal.",
+      "text": "Telurnya lengket",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Telurnya lengket",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "abstrak",
+      "kind": "normal",
+      "dur": 3.72,
+      "narration": "Dedi menyodorkan piringnya. \"Telur abstrak, Bu. Menu baru!\"",
+      "text": "Menu baru Dedi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Menu baru Dedi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "luncur",
+      "kind": "normal",
+      "dur": 4.19,
+      "narration": "Di wajan hitam Rohim, telurnya meluncur sendiri ke piring.",
+      "text": "Telur Rohim meluncur",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Telur Rohim meluncur",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "karat",
+      "kind": "normal",
+      "dur": 6.98,
+      "narration": "Malamnya, Dedi menggosok wajannya sampai mengilap, lalu meninggalkannya basah. Paginya, wajan itu penuh bintik oranye.",
+      "text": "Paginya berbintik oranye",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Paginya berbintik oranye",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "usap",
+      "kind": "normal",
+      "dur": 6.51,
+      "narration": "Pengelola pasar mengusap kedua wajan. Dari wajan Dedi, jarinya oranye. Dari wajan Rohim, bersih.",
+      "text": "Jari siapa yang oranye?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jari siapa yang oranye?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 12.56,
+      "narration": "Rahasianya, baja polos gampang lengket dan berkarat. Minyak tipis yang dipanaskan akan mengeras dan menempel di logamnya. Lapisan itulah yang menahan karat dan bikin telur gampang lepas.",
+      "text": "Minyak jadi lapisan pelindung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Minyak jadi lapisan pelindung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 8.84,
+      "narration": "Lapak depan stasiun jatuh ke Rohim. Besoknya, Dedi datang memeluk wajannya. \"Cak, tolong gosongkan punyaku!\" Rohim langsung menyalakan api.",
+      "text": "Tolong gosongkan punyaku!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tolong gosongkan punyaku!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Minyak tipis yang dipanaskan di wajan baja berpolimerisasi menjadi lapisan keras yang melekat ke logam; lapisan itu melindungi dari karat dan membuat makanan lebih mudah lepas.",
+      "beats": [
+        "hook",
+        "luncur",
+        "usap",
+        "rahasia"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Seasoning_(cookware)",
+        "https://www.americastestkitchen.com/articles/2279-how-to-season-carbon-steel-cookware",
+        "https://www.webstaurantstore.com/article/106/how-to-season-a-wok.html"
+      ]
+    },
+    {
+      "text": "Makanan mudah lengket di permukaan logam polos, dan baja karbon tanpa lapisan cepat berkarat.",
+      "beats": [
+        "lengket",
+        "karat",
+        "rahasia"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Seasoning_(cookware)",
+        "https://www.webstaurantstore.com/article/106/how-to-season-a-wok.html"
+      ]
+    },
+    {
+      "text": "Saat dipanaskan dengan api besar, wajan baja baru menjadi cokelat tua, lalu hitam dan biru.",
+      "beats": [
+        "bakar"
+      ],
+      "sources": [
+        "https://thewoksoflife.com/2018/08/how-to-season-a-wok/"
+      ]
+    },
+    {
+      "text": "Pelapisan dengan minyak tipis bisa diulang sampai tiga kali supaya lapisannya lebih tebal dan licin.",
+      "beats": [
+        "bakar"
+      ],
+      "sources": [
+        "https://www.webstaurantstore.com/article/106/how-to-season-a-wok.html"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Cak Rohim membakar wajan barunya sampai hitam, dan Bang Dedi menertawakannya. Melapisi wajan baja dengan minyak panas itu nyata. Tokoh, lomba lapak, dan waktunya rekaan. Ini untuk wajan baja polos yang sudah dicuci dari minyak pabriknya, bukan wajan berlapis antilengket. Sumber: Wikipedia, America's Test Kitchen, WebstaurantStore, The Woks of Life.",
+    "hashtags": [
+      "#nasigoreng",
+      "#wajan",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Wajan baru kok *dibakar*?",
+  "needs": [
+    "place: pasar | pasar malam di alun-alun depan stasiun kota, kereta berlampu lewat di belakang | api wajan paling terlihat malam hari dan lapak yang diperebutkan ada di dalam gambar | not: warung di pinggir jalan raya, dapur restoran",
+    "Dua lapak tenda berdampingan (bukan gerobak dari video nasi goreng yang lain), lampu gantung, pembeli, penumpang kereta lalu lalang",
+    "Cak Rohim, Bang Dedi, pengelola pasar, seorang ibu pembeli",
+    "Wajan baja yang berubah dari perak ke cokelat, biru, lalu hitam; asap dan api besar",
+    "Telur lengket yang robek dan nasi menggumpal di wajan Dedi; telur utuh meluncur dari wajan Rohim",
+    "Bintik karat oranye tumbuh di wajan basah pada pagi hari; jari pengelola yang oranye",
+    "Potongan dekat permukaan baja: minyak tipis mengeras jadi lapisan, air dan telur tertahan di atasnya"
+  ],
+  "captions": true,
+  "music": {
+    "track": "bed-bounce"
+  }
+}
