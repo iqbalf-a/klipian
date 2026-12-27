@@ -280,10 +280,12 @@ The sound keeps 14 d: a peak has its own synthesised hit, the walking and the cr
 - **Thick.** Main bolts 0.3 to 2 studs wide with a glow, an aura as wide as the body in it, walls of light that cross the whole set, letters 150 px or more on a hit.
 - **Many, on a ladder.** A peak about every 8 seconds, each bigger than the one before; the climax is the biggest and the widest shot. Between them two or three moments stay plain on purpose.
 - **Thick is not white.** Glow over a pale sky burns the picture out, and then nothing is seen. On the word itself the person or thing it happens to must be readable. When a still is mostly white: bloom threshold above 1, fewer and thinner additive layers, the rays behind the person, the flash 0.3 s at most.
+- **The limit of glare** (ian 2026-12-27, "batas silau"; measured on the giants video). Count the burnt pixels of a frame: red, green and blue all 240 or more, captions included. Outside a hit at most 6 %. On a hit it may pass 10 % for less than a second, and 20 % for at most 0.4 s.
+- **A face that shines still reads.** The count does not see a coloured haze, so look: eyes are the brightest part, but the brows, the shape of the head and the crown keep their own colour and edges, most of all in a close shot. The halo round an eye or a sign stays narrower than the thing itself. Turn the glow down, not off: a sign without any glow is flat paint (14 bb).
 - **An aura never covers its owner's face.** Switch it off in a close shot; the glow of the clothes is enough.
 - **No cloud or dust where the lens stands.** A puff at the lens is a black screen for a quarter of a second; stills at one time per shot miss it, `videoQa.mjs` (black) finds it.
 - **The giant thing is darker than its sky**, with nothing in front of its head: clouds and dust go to the sides.
-- **A frame shows what the word names.** Things that land left and right of a person need the lens far enough back to hold both.
+- **A frame shows what the word names.** No building, giant or crowd stands before a portal, star or giant while its word is spoken: it is whole in the frame, else move the lens or the thing (a portal that opened behind a tower went up into the open sky). Things that land left and right of a person need the lens far enough back to hold both.
 
 **bb. The giants video is the reference of the look (B217, ian 2026-12-27: another session's blocky video, `di-kota-ini-semua-orang-mendap`, passed every check and still looked like another style; "objek bangunan raksasa juga lebih berteksture").** `videos/di-kota-ini-semua-orang-tunduk/` shows how finished a new Soft 3D blocky video is. Before the build read, from the files and not from memory, its `world.ts`, `giants.ts`, `cast.ts` and `index.tsx` in full. Copy how it is made; never its story, giants, armour, eye, people, props, shots or sounds (B42, B60, B89). A quiet story keeps the finish and takes fewer effects (14 y).
 
@@ -295,7 +297,7 @@ What the other video did, and the least a new one does:
 - **The camera travels.** About one new shot every 1.7 seconds (95 in 160 s), at least one in seven from the ground and one in five from high up, with close details between. Not one eye-level lens from the front that drifts.
 - **No empty stage.** A place has people, street life and depth; space or a dream has its own large shapes, layers and light, not dots on a dark ground.
 
-**The comparison, before the render.** Put five stills of the new video (the main object close, a street, a building wall, the first big moment, the climax) above the same kinds of still from the giants video in one picture, look at it, and write under `## Against the reference` in TREATMENT.md, per point above, what is still weaker. Fix it, then render. A green `styleCheck` says nothing about this: it cannot see.
+**The comparison, before the render.** Put five stills of the new video (the main object close, a street, a building wall, the first big moment, the climax) above the same kinds of still from the giants video in one picture, look at it (also for glare, a face that reads, and the named thing whole, 14 aa), and write under `## Against the reference` in TREATMENT.md, per point above, what is still weaker. Fix it, then render. A green `styleCheck` says nothing about this: it cannot see.
 
 ## Blocky implementation and review
 
