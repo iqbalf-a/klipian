@@ -6,7 +6,7 @@
   "Lima Raksasa Menyuruhku Tunduk, Malah Mereka yang Berlutut",
   "Raksasa Ini Menyuruh Satu Kota Tunduk, Ternyata Ada Alasannya"
  ],
- "duration": 139.35,
+ "duration": 152.99,
  "beats": [
   {
    "id": "hook",
@@ -45,8 +45,8 @@
   {
    "id": "keenam",
    "kind": "normal",
-   "dur": 7.27,
-   "narration": "Di alun-alun, ada satu zirah kosong. Punya raksasa keenam. Nggak ada yang tahu dia ke mana.",
+   "dur": 6.36,
+   "narration": "Di alun-alun, ada satu zirah kosong. Punya raksasa keenam. Orangnya hilang. Telapak sepatunya gosong.",
    "text": "Raksasa keenam hilang",
    "scene": {
     "bg": "room",
@@ -79,25 +79,8 @@
   {
    "id": "palu",
    "kind": "normal",
-   "dur": 5.91,
-   "narration": "Selangkah lagi. Duar! Dia ngayunin palu segede bus. Kena kepalaku. Yang pecah, palunya.",
-   "text": "Yang pecah palunya",
-   "scene": {
-    "bg": "room",
-    "items": [
-     {
-      "type": "banner",
-      "text": "Yang pecah palunya"
-     }
-    ]
-   },
-   "sfx": "none"
-  },
-  {
-   "id": "gedung",
-   "kind": "normal",
-   "dur": 6.82,
-   "narration": "Raksasa kedua ngelempar gedung. Kutangkap pakai satu tangan. Kutaruh di pinggir, biar nggak ngalangin jalan.",
+   "dur": 12.73,
+   "narration": "Selangkah lagi. Duar! Dia ngayunin palu segede bus. Kena kepalaku. Yang pecah, palunya. Raksasa kedua ngelempar gedung. Kutangkap pakai satu tangan. Kutaruh di pinggir, biar nggak ngalangin jalan.",
    "text": "Gedung satu tangan",
    "scene": {
     "bg": "room",
@@ -164,8 +147,8 @@
   {
    "id": "mata",
    "kind": "normal",
-   "dur": 10.0,
-   "narration": "Terus, langitnya retak. Di balik retakan, ada mata. Satu mata, lebarnya sekota. Raksasa keenam dulu nggak mau tunduk. Yang tersisa cuma zirahnya.",
+   "dur": 10.91,
+   "narration": "Terus, langitnya retak. Di balik retakan, ada mata. Satu mata, lebarnya sekota. Dulu, cuma raksasa keenam yang berani nantang dia. Yang pulang cuma zirahnya.",
    "text": "Mata di balik langit",
    "scene": {
     "bg": "room",
@@ -181,15 +164,32 @@
   {
    "id": "cari",
    "kind": "normal",
-   "dur": 8.18,
-   "narration": "Satu kota tiarap. Lima raksasa ikut tiarap. Matanya muter, nyari yang masih berdiri. Terus dia berhenti. Di aku.",
-   "text": "Dia berhenti di aku",
+   "dur": 10.0,
+   "narration": "Satu kota tiarap. Lima raksasa ikut tiarap. Matanya muter, nyari yang masih berdiri. Terus dia berhenti. Di aku. Matanya melotot. “Kamu... lagi?”",
+   "text": "Kamu... lagi?",
    "scene": {
     "bg": "room",
     "items": [
      {
       "type": "banner",
-      "text": "Dia berhenti di aku"
+      "text": "Kamu... lagi?"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "ingat",
+   "kind": "normal",
+   "dur": 11.82,
+   "narration": "Zirah kosong itu gemetar. Terus terbang ke arahku. Sepatunya, sarungnya, helmnya. Mengecil, terus nempel. Pas semua. Oh. Raksasa keenam itu, aku. Pantesan tiap jalan ada petir.",
+   "text": "Raksasa keenam itu aku",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Raksasa keenam itu aku"
      }
     ]
    },
@@ -283,7 +283,7 @@
  ],
  "claims": [],
  "post": {
-  "description": "Lima raksasa berzirah hitam menyuruh satu kota tunduk. Aku nggak mau. Ternyata ada yang lebih besar di balik langit.",
+  "description": "Lima raksasa berzirah hitam menyuruh satu kota tunduk. Aku nggak mau. Ternyata yang mereka takuti ada di balik langit, dan dia kenal aku.",
   "hashtags": [
    "#animasi",
    "#ceritafiksi",
@@ -294,15 +294,15 @@
  "needs": [
   "hook — PUNCAK (besar): jalan kota dari sudut rendah, lima raksasa berzirah hitam di antara gedung, seluruh warga tiarap serempak. Aku berdiri sendirian di tengah sambil makan es krim. Di latar, seekor ayam juga tetap berdiri (petunjuk diam, jangan disorot).",
   "zirah — PUNCAK (kecil): detail zirah berduri, mata merah menyala satu per satu, terompet raksasa ditiup, gelombang suara merebahkan warga. LALU: Tiga gambar cepat dan lucu, tanpa efek besar: tukang cukur dan pelanggannya tiarap dengan cukuran separuh, pengantin tiarap di pelaminan, tangan raksasa membengkokkan tiang listrik.",
-  "keenam — Tenang dan misterius: zirah kosong berdiri di alun-alun, helmnya gelap, telapaknya hangus. Ini petunjuk untuk belokan di tengah, ditunjukkan tanpa dijelaskan.",
+  "keenam — Tenang dan misterius: zirah kosong berdiri di alun-alun, helmnya gelap, kamera berhenti di telapak sepatunya yang gosong. Petunjuk untuk belokan kedua, ditunjukkan tanpa dijelaskan.",
   "selangkah — PUNCAK (besar): sepatu menyentuh aspal di kata Duar, petir biru menyebar dari telapak, aspal retak melingkar, debu dan kubus terangkat. Wajahku datar.",
-  "palu — PUNCAK (besar): ayunan palu dengan garis kecepatan, layar hentakan tepat saat kena, palu hancur jadi balok-balok. Aku masih menjilat es krim.",
-  "gedung — PUNCAK (kecil): gedung kosong melayang ke kamera, berhenti mendadak di telapakku, gelombang angin menyapu jalan, lalu diletakkan pelan.",
+  "palu — PUNCAK (besar): ayunan palu dengan garis kecepatan, layar hentakan tepat saat kena, palu hancur jadi balok-balok. Aku masih menjilat es krim. LALU: PUNCAK (kecil): gedung kosong melayang ke kamera, berhenti mendadak di telapakku, gelombang angin menyapu jalan, lalu diletakkan pelan.",
   "leleh — PUNCAK (besar): semburan api menelan jalan, asap terbuka, aku utuh. Lalu hening: tetes es krim jatuh. Wajah menggelap, aura mulai naik di kata kesal.",
   "tunduk — PUNCAK (besar): hening setengah detik sebelum Tunduk, lalu tekanan turun dari langit, lima lutut raksasa menghantam bersamaan, menara melengkung, puncak gunung membungkuk. Gambar sangat lebar.",
   "bisik — BELOKAN: tanpa efek. Dekat ke mata merah raksasa yang ketakutan, pantulan langit retak kelihatan di helmnya.",
   "mata — PUNCAK (besar): langit pecah seperti kaca, mata raksasa terbuka dan cahaya ungunya menyapu atap. Potong ke zirah kosong di alun-alun.",
-  "cari — Tegang, tanpa ledakan: sorot mata menyapu jalan, melewati punggung raksasa dan warga, lalu menyempit ke aku. Ayam di pinggir gambar juga masih berdiri.",
+  "cari — Tegang, tanpa ledakan: sorot mata menyapu jalan, melewati punggung raksasa dan warga, lalu menyempit ke aku. Pupilnya mendadak mengecil: dia yang takut. Ayam di pinggir gambar juga masih berdiri.",
+  "ingat — BELOKAN KEDUA, PUNCAK (besar): potongan zirah terbang melewati jalan dengan garis kecepatan dan terpasang satu per satu dalam potongan cepat, mata helm menyala biru, bukan merah. Kilas balik satu gambar: siluet raksasa keenam jatuh dari langit dan mengecil jadi aku. Di kata Oh semuanya hening, wajahku datar.",
   "lompat — PUNCAK (besar): jari raksasa menembus awan, bayangannya menutup kota. Stik masuk tempat sampah, jeda. Lompatan, petir emas naik dari bumi ke langit membelah awan.",
   "langit — Jeda sebelum klimaks: aku sangat kecil melayang di depan iris raksasa. Semua suara hilang sebelum kata Tunduk. LALU: PUNCAK TERBESAR, gambar paling lebar: pecahan langit berjatuhan seperti kaca, siluet makhluk raksasa berlutut di belakang kota, kepalanya di atas awan lalu menunduk. Gelombang cahaya melewati seluruh kota.",
   "antre — Lucu dan tenang: lima raksasa berzirah antre rapi memegang uang receh, penjual es krim gemetar, di ujung antrean kaki makhluk langit sebesar gedung.",
