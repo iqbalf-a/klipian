@@ -1,6 +1,6 @@
 ## Benchmark
 Learn: di-kota-ini-semua-orang-tunduk for the grain of the city, the difference in scale between a person and the skyline, hinged construction, the readable interval after a hit. Jeruk3DNyata for reflected light on faces.
-The approved exception for this episode is the narrator from the reference. He uses the same BASE definition, brown two-block hair, grey hoodie and outline. His cake, finger, poses and expressions belong to this story. The other actors, king, locations, props, shots and sounds were built for this episode.
+This episode now uses the returning Blok Town lead from the wardrobe (B218, profile rule 25), with hair 14 and the B11 grey hoodie in every shot, including space, the palace and the loop. The nine featured characters and nearby spectators use the NPC catalog. The mayor wears a red and gold sash, and Bu Ratna keeps her glasses and maths book. Distant spectators use lighter rigs. The same warm night fill reaches the skin, sleeves, clothing and hair. The cake, finger gesture and the quiet head movement during the school question are unchanged.
 
 ## Structures
 1. Descend from a copper observatory to the birthday court. A small candle runs out before the falling sun arrives. Six hands open the sky. A maths teacher steps through a matching gate.
@@ -13,6 +13,8 @@ place: court | a round birthday field between a public observatory and a shelter
 
 ## Camera
 Follow the light down, hold the child below the letters, then cut across the fountain to the ridge. Return to the cake and follow the neighbours' upward glances. The mayor points across the court. Compare both diameters from space. Let the launch leave the ground before following in profile. The finger and the sun go screen right. Match a circular gesture to a high view down the planetary axis. Six arms fan out against a brighter solar surface. Drop below the child for the bow. After a breath, rise above the roofs, pass between ranks and come back down to two speaking faces. The small gate behind the doors rhymes with the opening circle.
+
+For the wardrobe revision, seven tight shots aim slightly higher to clear the hair (inhale, candle and seal, red reflection, angry, wax, school and he remembers). The angry and wax shots also recenter the fringe horizontally. The lens, shot timing and acting stay the same.
 
 ## Hyperbole
 | Word, seconds | Size | Main | Body | Camera | World | Sound |
@@ -49,4 +51,4 @@ The B217 sheet pairs frames 2894, 473, 763, 237 and 3636 with 210, 251, 548, 112
 5. Camera. The reference uses more foreground objects crossing the lens. Some early passes here ran into walls or hid faces. Reframed the shopfront and launch, kept the sideways flying view and lowered four more views in the square. The 105 shots include 17 low views on solid ground and 24 high views looking down. The candle, fingertip and crown provide the closest inserts.
 6. Depth. Distant ranks repeat more than the reference's varied street crowd. The aisle, different companies, receding columns and lit gate separate the rows. In the city the foreground dome and nearby façades frame the star. The final approach leads to an interior with a door, carpet and the teacher's exercise book.
 
-Reviewed stills across the sequence, including the opening and loop return. Timing comes from the supplied recording. The final render has 4,533 frames at 30 fps. The crown mark sits in the centre setting with a narrow halo. Reviewed it at 101.23, 105.83 and 134.67 s, and checked the raised portal at 120.20 and 120.50 s. Peak white coverage was 4.87 percent. The loop measured 37.16 dB PSNR. The final mix measured -14.0 LUFS and -1.1 dBTP.
+Reviewed stills across the sequence, including the opening and loop return. Timing comes from the supplied recording. The original standalone render had 4,533 frames at 30 fps. The existing Motion export used for the wardrobe comparison has 4,550 frames, including its loop. The crown mark sits in the centre setting with a narrow halo. Reviewed it at 101.23, 105.83 and 134.67 s, and checked the raised portal at 120.20 and 120.50 s. The original render had 4.87 percent peak white coverage and a loop PSNR of 37.16 dB. The wardrobe revision uses the same Motion narration and 4,550 frames. Its loop measured 40.11 dB PSNR between frames 4,549 and 0. The final mix measured -14.0 LUFS and -1.1 dBTP.

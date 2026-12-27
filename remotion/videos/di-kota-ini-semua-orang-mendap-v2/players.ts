@@ -1,8 +1,8 @@
 import * as T from "three";
 import { createSoft3D } from "../../src/blocky/soft3d.ts";
-import { BASE } from "../../src/BlockyBase.tsx";
+import { createHero, createNpc, type NpcHair, type NpcOutfit } from "../../src/blocky/wardrobe.ts";
 import { label, walk, PS, person } from "../../src/blocky/kit.ts";
-import { FACES } from "../../src/blocky/r15.ts";
+import { ACCESSORIES, FACES } from "../../src/blocky/r15.ts";
 import words from "./words.json" with { type: "json" };
 import { W, PEOPLE, pilots, point, placeOf, ramp, slide, loc, stillTime, hits } from "./cast.ts";
 import { ball, disc, box, group, ring, mark, gem, light, steel, halo, tau, rand, flecks, wire } from "./forms.ts";
@@ -20,72 +20,93 @@ for (const step of [1, 2, 3]) {
     g.fill();
   };
 }
-const clothes = [
-  "#0eaba1",
-  "#ee531e",
-  "#8a45c1",
-  "#abc319",
-  "#ffb406",
-  "#1a476a",
-  "#92428b",
-  "#b51834",
-  "#1690cd",
-  "#5642c3",
-  "#638246",
-  "#d6943d",
-  "#355977",
-  "#bd6951",
-  "#ebac35",
-  "#378e86",
-];
-const hair = ["jambul", "cepak", "belah tengah", "runcing", "mangkok", "cepak", "gondrong", "runcing", "mangkok", "jambul"];
+type Look = ReturnType<typeof createSoft3D>;
+type Actor = ReturnType<typeof createHero>;
+const wardrobe: Record<string, [NpcHair, NpcOutfit]> = {
+  ember: [1, "B07"], delay: [5, "B03"], sneeze: [3, "B14"], child: ["A", "B06"],
+  mayor: [13, "B20"], teacher: [8, "B18"],
+  ruby: [10, "B04"], frost: [6, "B13"], atlas: [19, "B10"],
+  // The front rows, shop window and the run to the bunker. Keep one model per person, even in the wide shots.
+  folk0: [2, "B16"], folk1: [12, "B15"], folk2: [4, "B02"], folk3: [9, "B17"],
+  folk4: [7, "B09"], folk6: [15, "B19"], folk7: ["B", "B06"], folk8: [17, "B01"],
+  folk9: [16, "B14"], folk11: [20, "B16"],
+};
+const capes: Record<string, string> = { ruby: "#991e44", frost: "#247fc6", atlas: "#5536a5" };
+
+// The catalog adds standard materials after look.person has converted the rig.
+// Use the sleeve's actual Soft 3D shader and fill uniform, leaving ink and emissive effects alone.
+function matchSleeve(a: Actor, target: T.Object3D) {
+  const arm = a.wardrobeAnchors().shoulder.R.children.find((o) => o instanceof T.SkinnedMesh);
+  if (!(arm instanceof T.SkinnedMesh) || !(arm.material instanceof T.MeshStandardMaterial))
+    throw new Error("Missing Soft 3D sleeve");
+  const shade = arm.material.onBeforeCompile;
+  target.traverse((o) => {
+    if (!(o instanceof T.Mesh)) return;
+    for (const m of [o.material].flat())
+      if (m instanceof T.MeshStandardMaterial && m.onBeforeCompile === T.Material.prototype.onBeforeCompile)
+        m.onBeforeCompile = shade;
+  });
+}
+
+function distant(look: Look, i: number, skin: string) {
+  const color = ["#33548a", "#547369", "#9c283f", "#d9c2a0", "#466589", "#128581", "#a71631"][i % 7];
+  return look.actor(person(i + 9, "smile", {
+    skin,
+    hair: { style: ["jambul", "cepak", "belah tengah", "mangkok", "gondrong"][i % 5], color: ["#291618", "#191925", "#542a20", "#341a18"][i % 4] },
+    outfit: {
+      torso: { kind: "plain", color },
+      sleeves: { color: i % 3 ? color : "#eeeae0", length: i % 2 ? 1 : 0.46 },
+      legs: { color: ["#242839", "#544137", "#495472"][i % 3], shoes: "#202431" },
+    },
+  }));
+}
+
+export function makePlayer(look: Look, w: string, i: number) {
+  const skin = ["#ffd0a0", "#be7753", "#d99363", "#f1ae76", "#ffca8e"][i % 5];
+  const style = wardrobe[w];
+  const a = w === "hero" ? createHero(look) : style
+    ? createNpc(look, { hair: style[0], outfit: style[1], skin })
+    : distant(look, i, skin);
+  const { head, torso } = a.wardrobeAnchors();
+  // Fit the fringe just above the animated eyebrows, pivoting about the crown.
+  const lift = w === "hero" ? 0.18 : w === "frost" ? 0.17 : ["ruby", "mayor", "ember"].includes(w) ? 0.1 : 0;
+  if (lift) {
+    const hair = head.getObjectByName("hair-" + (style?.[0] ?? 14))!;
+    hair.rotation.x = -lift;
+    hair.position.set(0, 1.12 * (1 - Math.cos(lift)), 1.12 * Math.sin(lift));
+  }
+  if (w === "mayor") {
+    const sash = group(torso, 0, 1.01, 0.607);
+    sash.rotation.z = -0.75;
+    box(sash, steel("#fcd265"), 0, 0, 0, 0.32, 2.11, 0.052, 0.022);
+    box(sash, steel("#a91830"), 0, 0, 0.029, 0.245, 2.1, 0.033, 0.014);
+    const badge = disc(sash, steel("#ffce50"), 0, 0.52, 0.082, 0.153, 0.055);
+    badge.rotation.x = Math.PI / 2;
+  }
+  if (w === "teacher") {
+    const glasses = ACCESSORIES.kacamata.build("#351830");
+    glasses.position.z = 0.035;
+    head.add(glasses);
+  }
+  // The cape hinge follows the upper back when kneeling and stays clear of the collar and hair.
+  const drape = pilots.includes(w) ? group(torso, 0, 1.59, -0.65) : null;
+  if (drape) {
+    box(drape, steel(capes[w], 0.8), 0, -1.39, 0, 2.21, 2.89, 0.18);
+    box(drape, steel("#ffc85b"), 0, -2.67, 0, 2.22, 0.16, 0.21);
+    gem(drape, light("#fff1af"), 0, -1.32, -0.2, 0.37);
+  }
+  if (style || w === "hero") matchSleeve(a, a.root);
+  a.root.scale.setScalar(PS);
+  return { w, a, drape };
+}
+
 export function players(root: T.Group, soft: T.Object3D[]) {
-  const look = createSoft3D(),
-    all = ["hero", ...PEOPLE].map((w, i) => {
-      const c = clothes[i % clothes.length],
-        pilot = pilots.includes(w),
-        coat = i === 5 || i === 6,
-        hero = i === 0;
-      const a = hero
-        ? look.actor(person(2, "smile", { ...BASE, hair: { style: "two block", color: BASE.hair.color } }))
-        : look.person(i + 9, "smile", {
-            skin: ["#ffd0a0", "#be7753", "#d99363", "#f1ae76", "#ffca8e"][i % 5],
-            hair: { style: hair[i % 10], color: ["#361b25", "#202235", "#4b2924", "#221829"][i % 4] },
-            outfit: {
-              torso:
-                coat || pilot
-                  ? { kind: "coat", color: c, trim: pilot ? "#fff5b4" : "#ffc65a" }
-                  : i % 2
-                    ? { kind: "plaid", color: c, color2: "#ffe598" }
-                    : { kind: "stripes", color: c, color2: "#ebefe4", bands: 3 + (i % 4) },
-              sleeves: { color: c, length: coat || pilot ? 1 : 0.38 },
-              legs: {
-                color: ["#26345a", "#492f3d", "#3a4851"][i % 3],
-                shoes: "#202032",
-                length: i === 4 ? 0.49 : 1,
-              },
-            },
-            accessories:
-              i === 5
-                ? [{ kind: "peci", color: "#141524" }]
-                : i === 6
-                  ? [{ kind: "kacamata", color: "#281329" }]
-                  : i === 3 || (i > 10 && i % 5 === 0)
-                    ? [{ kind: "topi", color: "#ec6424" }]
-                    : i === 2
-                      ? [{ kind: "kupluk", color: "#f6cf37" }]
-                      : [],
-          });
-      root.add(a.root);
-      a.root.scale.setScalar(PS);
-      const drape = pilot ? group(a.root, 0, 3.75, -0.51) : null;
-      if (drape) {
-        box(drape, steel(c, 0.8), 0, -1.47, 0, 2.34, 3.07, 0.24);
-        box(drape, steel("#ffc85b"), 0, -2.85, 0, 2.34, 0.16, 0.26);
-        gem(drape, light("#fff1af"), 0, -1.32, -0.2, 0.37);
-      }
-      return { w, a, drape };
-    });
+  const look = createSoft3D();
+  const all = ["hero", ...PEOPLE].map((w, i) => {
+    const player = makePlayer(look, w, i);
+    root.add(player.a.root);
+    return player;
+  });
   const gold = steel("#ffb536", 0.31, 0.56),
     cream = steel("#ffdfa9"),
     cocoa = steel("#603022"),
@@ -109,7 +130,7 @@ export function players(root: T.Group, soft: T.Object3D[]) {
     flameGlow = halo(cake, "#ff8a0c", 0.84, 0, 1, 0, 0.49);
   soft.push(flameGlow);
   const finger = group(root),
-    skin = steel(BASE.skin);
+    skin = steel(all[0].a.def.skin);
   box(finger, skin, 0, 0, 0, 0.39, 0.31, 0.3, 0.11);
   for (let i = 0; i < 4; i++) {
     const digit = group(finger, (i - 1.5) * 0.095, 0.11, 0);
@@ -117,6 +138,7 @@ export function players(root: T.Group, soft: T.Object3D[]) {
     for (let k = 0; k < 3; k++) box(digit, skin, 0, 0.06 + 0.119 * k, 0, 0.091, 0.135, 0.12, 0.041);
   }
   box(finger, skin, -0.207, 0.032, 0.078, 0.149, 0.27, 0.15, 0.071).rotation.z = 0.56;
+  matchSleeve(all[0].a, finger);
   const emblem = mark(finger, light("#ffbb22", 1.86), 0.124);
   emblem.position.set(-0.04, -0.045, 0.173);
   const book = group(root);
