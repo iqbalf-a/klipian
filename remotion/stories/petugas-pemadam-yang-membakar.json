@@ -7,7 +7,7 @@
     "Hutan Kebakaran Kok Malah Dibakar Lagi?",
     "Api Besar Kalah Sama Api Kecil"
   ],
-  "duration": 74.7,
+  "duration": 73.7,
   "beats": [
     {
       "id": "hook",
@@ -30,8 +30,8 @@
     {
       "id": "saingan",
       "kind": "normal",
-      "dur": 7.0,
-      "narration": "Kebakaran besar sedang naik. Pak Tamrin membawa mobil tangki. Yang bisa menahan api jadi komandan.",
+      "dur": 6.0,
+      "narration": "Kebakaran besar sedang naik. Pak Tamrin membawa mobil tangki, yang menang jadi komandan.",
       "text": "Rebutan jadi komandan",
       "scene": {
         "bg": "brand",
