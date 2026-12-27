@@ -1,18 +1,19 @@
 {
   "bible": 1,
   "look": "ricks",
+  "fps": 60,
   "question": "Petugas Pemadam yang Membakar Hutan yang Dijaganya",
   "titles": [
     "Petugas Pemadam yang Membakar Hutan yang Dijaganya",
     "Hutan Kebakaran Kok Malah Dibakar Lagi?",
     "Api Besar Kalah Sama Api Kecil"
   ],
-  "duration": 73.7,
+  "duration": 77.68,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.7,
+      "dur": 3.26,
       "narration": "Bang Rangga membakar hutan yang harus ia jaga.",
       "text": "Hutan malah dibakar!",
       "scene": {
@@ -30,7 +31,7 @@
     {
       "id": "saingan",
       "kind": "normal",
-      "dur": 6.0,
+      "dur": 5.54,
       "narration": "Kebakaran besar sedang naik. Pak Tamrin membawa mobil tangki, yang menang jadi komandan.",
       "text": "Rebutan jadi komandan",
       "scene": {
@@ -48,7 +49,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 2.8,
+      "dur": 3.54,
       "narration": "Tamrin melotot. \"Apinya kurang banyak, Bang?\"",
       "text": "Ejekan Pak Tamrin",
       "scene": {
@@ -66,7 +67,7 @@
     {
       "id": "tetes",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 6.74,
       "narration": "Rangga malah menyusuri jalan tanah, meneteskan api tiap tiga langkah. Rumput kering menyala berderet.",
       "text": "Api tiap tiga langkah",
       "scene": {
@@ -84,7 +85,7 @@
     {
       "id": "semprot",
       "kind": "normal",
-      "dur": 5.6,
+      "dur": 4.94,
       "narration": "Tamrin menyemprot api besar dari depan. Airnya deras, tapi apinya terus maju.",
       "text": "Tangki lawan api besar",
       "scene": {
@@ -102,7 +103,7 @@
     {
       "id": "hitam",
       "kind": "normal",
-      "dur": 7.9,
+      "dur": 8.14,
       "narration": "Di sisi Rangga, api kecil merayap menjauhi jalan. Di belakangnya tinggal pita hitam, makin lama makin lebar.",
       "text": "Pita hitam melebar",
       "scene": {
@@ -120,7 +121,7 @@
     {
       "id": "kosong",
       "kind": "normal",
-      "dur": 4.7,
+      "dur": 6.16,
       "narration": "Tamrin mengguncang selangnya. Yang keluar cuma setetes. \"Hemat air, Pak!\"",
       "text": "Tangkinya kosong",
       "scene": {
@@ -138,7 +139,7 @@
     {
       "id": "amuk",
       "kind": "normal",
-      "dur": 6.0,
+      "dur": 5.68,
       "narration": "Lalu api besar mengamuk, lebih tinggi dari pohon. Tamrin melompat ke balik mobilnya.",
       "text": "Api setinggi pohon",
       "scene": {
@@ -156,7 +157,7 @@
     {
       "id": "temu",
       "kind": "normal",
-      "dur": 5.1,
+      "dur": 6.7,
       "narration": "Api kecil Rangga malah berlari menyambutnya. Dua api bertabrakan, lalu padam.",
       "text": "Dua api bertemu",
       "scene": {
@@ -174,7 +175,7 @@
     {
       "id": "hijau",
       "kind": "normal",
-      "dur": 4.2,
+      "dur": 4.9,
       "narration": "Tamrin mengintip. Di balik jalan tanah, hutannya masih hijau.",
       "text": "Hutannya tetap hijau",
       "scene": {
@@ -192,7 +193,7 @@
     {
       "id": "rahasia",
       "kind": "normal",
-      "dur": 12.1,
+      "dur": 11.66,
       "narration": "Rahasianya, api besar menyedot udara di sekitarnya, jadi api kecil ikut tertarik ke sana. Rumput di antara keduanya habis duluan. Tanpa bahan bakar, api besar berhenti.",
       "text": "Api kehabisan makanan",
       "scene": {
@@ -210,7 +211,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 8.4,
+      "dur": 9.72,
       "narration": "Rangga jadi komandan. Di kebakaran berikutnya, Tamrin datang tanpa mobilnya. \"Bang, minta apinya, dong!\" Rangga langsung menyalakan obornya.",
       "text": "Bang, minta apinya!",
       "scene": {

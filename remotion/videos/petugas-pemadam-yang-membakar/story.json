@@ -1,0 +1,314 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "fps": 60,
+  "question": "Petugas Pemadam yang Membakar Hutan yang Dijaganya",
+  "titles": [
+    "Petugas Pemadam yang Membakar Hutan yang Dijaganya",
+    "Hutan Kebakaran Kok Malah Dibakar Lagi?",
+    "Api Besar Kalah Sama Api Kecil"
+  ],
+  "duration": 77.68,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.26,
+      "narration": "Bang Rangga membakar hutan yang harus ia jaga.",
+      "text": "Hutan malah dibakar!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hutan malah dibakar!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "saingan",
+      "kind": "normal",
+      "dur": 5.54,
+      "narration": "Kebakaran besar sedang naik. Pak Tamrin membawa mobil tangki, yang menang jadi komandan.",
+      "text": "Rebutan jadi komandan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan jadi komandan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 3.54,
+      "narration": "Tamrin melotot. \"Apinya kurang banyak, Bang?\"",
+      "text": "Ejekan Pak Tamrin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ejekan Pak Tamrin",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tetes",
+      "kind": "normal",
+      "dur": 6.74,
+      "narration": "Rangga malah menyusuri jalan tanah, meneteskan api tiap tiga langkah. Rumput kering menyala berderet.",
+      "text": "Api tiap tiga langkah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Api tiap tiga langkah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "semprot",
+      "kind": "normal",
+      "dur": 4.94,
+      "narration": "Tamrin menyemprot api besar dari depan. Airnya deras, tapi apinya terus maju.",
+      "text": "Tangki lawan api besar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tangki lawan api besar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hitam",
+      "kind": "normal",
+      "dur": 8.14,
+      "narration": "Di sisi Rangga, api kecil merayap menjauhi jalan. Di belakangnya tinggal pita hitam, makin lama makin lebar.",
+      "text": "Pita hitam melebar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pita hitam melebar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kosong",
+      "kind": "normal",
+      "dur": 6.16,
+      "narration": "Tamrin mengguncang selangnya. Yang keluar cuma setetes. \"Hemat air, Pak!\"",
+      "text": "Tangkinya kosong",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tangkinya kosong",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "amuk",
+      "kind": "normal",
+      "dur": 5.68,
+      "narration": "Lalu api besar mengamuk, lebih tinggi dari pohon. Tamrin melompat ke balik mobilnya.",
+      "text": "Api setinggi pohon",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Api setinggi pohon",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "temu",
+      "kind": "normal",
+      "dur": 6.7,
+      "narration": "Api kecil Rangga malah berlari menyambutnya. Dua api bertabrakan, lalu padam.",
+      "text": "Dua api bertemu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dua api bertemu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hijau",
+      "kind": "normal",
+      "dur": 4.9,
+      "narration": "Tamrin mengintip. Di balik jalan tanah, hutannya masih hijau.",
+      "text": "Hutannya tetap hijau",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hutannya tetap hijau",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 11.66,
+      "narration": "Rahasianya, api besar menyedot udara di sekitarnya, jadi api kecil ikut tertarik ke sana. Rumput di antara keduanya habis duluan. Tanpa bahan bakar, api besar berhenti.",
+      "text": "Api kehabisan makanan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Api kehabisan makanan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 9.72,
+      "narration": "Rangga jadi komandan. Di kebakaran berikutnya, Tamrin datang tanpa mobilnya. \"Bang, minta apinya, dong!\" Rangga langsung menyalakan obornya.",
+      "text": "Bang, minta apinya!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bang, minta apinya!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Regu pemadam kebakaran hutan menyalakan api dari sisi dalam garis kendali, misalnya jalan, supaya bahan bakar di antara garis itu dan kebakaran utama habis lebih dulu.",
+      "beats": [
+        "hook",
+        "tetes",
+        "hitam",
+        "hijau",
+        "rahasia"
+      ],
+      "sources": [
+        "https://dof.virginia.gov/glossary/backfire",
+        "https://extension.oregonstate.edu/catalog/em-9387-prescribed-fire-basics-ignition-techniques-tools",
+        "https://www.nbcbayarea.com/news/national-international/fighting-fire-with-fire-literally-how-efforts-protect-ancient-sequoia-trees-work/2659134/"
+      ]
+    },
+    {
+      "text": "Udara panas kebakaran besar naik dan menarik udara di sekitarnya, sehingga api balik yang dinyalakan pada jarak yang tepat bergerak ke arah kebakaran utama.",
+      "beats": [
+        "temu",
+        "rahasia"
+      ],
+      "sources": [
+        "https://www.ctif.org/zh-hans/node/1328"
+      ]
+    },
+    {
+      "text": "Obor tetes adalah alat yang umum dipakai regu untuk menyalakan pembakaran di sepanjang garis kendali.",
+      "beats": [
+        "tetes",
+        "balik"
+      ],
+      "sources": [
+        "https://training.nwcg.gov/classes/s130/508%20Files/071231_s130_m7_508.pdf",
+        "https://en.wikipedia.org/wiki/Driptorch"
+      ]
+    },
+    {
+      "text": "Saat lidah api sudah tinggi, pemadaman langsung dari depan tidak efektif; regu memakai cara tidak langsung dari garis yang lebih jauh.",
+      "beats": [
+        "semprot",
+        "amuk"
+      ],
+      "sources": [
+        "https://nwcg.gov/publications/pms437/surface-fire/interpreting-expected-surface-fire-behavior",
+        "https://nfcc.org.uk/?p=12222"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Bang Rangga menyalakan api di hutan yang sedang ia jaga, dan Pak Tamrin mengira ia keliru. Api balik adalah teknik nyata regu pemadam kebakaran hutan. Tokoh, lomba jadi komandan, dan waktunya rekaan. Teknik ini hanya untuk regu terlatih dengan izin, perhitungan angin, dan penjagaan ketat, karena apinya bisa lepas kendali. Jangan pernah membakar lahan sendiri. Sumber: Virginia Department of Forestry, Oregon State University Extension, CTIF, NWCG, NFCC, NBC Bay Area.",
+    "hashtags": [
+      "#pemadam",
+      "#kebakaranhutan",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Hutan kebakaran kok *dibakar*?",
+  "needs": [
+    "place: pegunungan | lereng pinus di atas kota wisata, jalan tanah membelah hutan, menara pantau api dan danau di bawah | jalan tanah adalah garis kendali: di satu sisi hutan hijau, di sisi lain rumput kering yang harus habis lebih dulu | not: lahan gambut datar, pinggir kampung",
+    "Jalan tanah sebagai batas yang selalu terbaca: sisi hijau di belakang, sisi rumput kering di depan, api besar di lereng bawah",
+    "Bang Rangga dengan obor tetes, Pak Tamrin dengan mobil tangki merah dan selang, regu pemadam, kepala balai; semua berada di sisi aman, tidak ada orang di dalam api",
+    "Barisan api kecil tiap tiga langkah, pita tanah hitam yang melebar, asap yang condong ke arah api besar",
+    "Selang yang hanya meneteskan setetes air",
+    "Dua dinding api bertemu, menjulang, lalu padam (momen utama); hutan di balik jalan tetap hijau",
+    "Potongan samping lereng: udara panas naik, udara tersedot ke api besar, rumput di antara dua api habis"
+  ],
+  "captions": true,
+  "music": {
+    "track": "bed-funk"
+  }
+}

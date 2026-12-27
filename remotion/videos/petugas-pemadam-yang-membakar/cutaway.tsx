@@ -1,0 +1,40 @@
+/* The explain card, drawn for this topic, a pure function of the video's seconds `t`: the slope seen from the side.
+   Part 1 ("api besar menyedot udara di sekitarnya"): the hot air over the big fire climbs, cool air runs along the ground to fill its place.
+   Part 2 ("api kecil ikut tertarik ke sana"): the small fire leans over and is carried along. Part 3 ("rumput di antara keduanya habis"): the grass between them shrinks to nothing.
+   Part 4 ("tanpa bahan bakar, api besar berhenti"): the two fires touch, find nothing left to eat and go out. */
+import React from "react";
+import { rnd } from "../../src/ricks3/core.ts";
+import { CUT_END, IRIS, T } from "./cast.ts";
+
+const c01 = (v: number) => Math.min(1, Math.max(0, v)), ease = (u: number) => { const k = c01(u); return k * k * (3 - 2 * k); };
+const FONT = "Outfit, Arial Black, sans-serif", INK = "#1a1622", G = 1270;
+const Tag: React.FC<{ text: string; from: number; to: number; t: number; bg: string; fg?: string }> = ({ text, from, to, t, bg, fg = INK }) => { const k = ease((t - from) / 0.2) * (1 - ease((t - to) / 0.12)), fs = 72; return k <= 0 ? null : <g transform={`translate(540 360) scale(${k})`}><rect x={-text.length * fs * 0.37 - 40} y={-66} width={text.length * fs * 0.74 + 80} height={118} rx={30} fill={bg} stroke={INK} strokeWidth={9} /><text x={0} y={20} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={fs} fill={fg}>{text}</text></g>; };
+/** one tongue: foot at x, height h, half width w, the tip pushed s to the right */
+const tongue = (x: number, h: number, w: number, s: number) => `M${x - w} ${G + 8} C${x - w * 1.35} ${G - h * 0.34} ${x - w * 0.35 + s * 0.4} ${G - h * 0.5} ${x + s} ${G - h} C${x + w * 0.45 + s * 0.6} ${G - h * 0.62} ${x + w * 1.4} ${G - h * 0.36} ${x + w} ${G + 8}Z`;
+const Fire: React.FC<{ x: number; w: number; h: number; lean: number; t: number; n: number; cols: string[] }> = ({ x, w, h, lean, t, n, cols }) => h < 6 ? null : <>{cols.map((c, k) => <g key={c}>{Array.from({ length: n }, (_, i) => { const u = n > 1 ? i / (n - 1) : 0.5, mid = 1 - 0.45 * Math.abs(2 * u - 1) ** 1.4, q = h * mid * (0.86 + 0.13 * Math.sin(t * 9 + i * 2.1 + k)) * (1 - 0.27 * k); return <path key={i} d={tongue(x + (u - 0.5) * w * (1 - 0.12 * k), q, (w / n) * (0.95 - 0.2 * k), lean * q + 0.07 * q * Math.sin(t * 6 + i))} fill={c} stroke={k ? "none" : INK} strokeWidth={9} strokeLinejoin="round" />; })}</g>)}</>;
+
+export const Cutaway: React.FC<{ t: number }> = ({ t }) => {
+  const enter = ease((t - IRIS[0]) / 0.5), suck = ease((t - T.sedot + 0.15) / 0.5), pull = ease((t - T.tarik + 0.5) / 0.7), eat = c01((t - T.tarik + 0.1) / (T.tanpa - T.tarik + 0.3)), off = ease((t - T.stop + 0.35) / 0.55), breathe = suck * (1 - ease((t - T.tanpa) / 0.6));
+  const small = 215 + 235 * eat ** 1.25, big = 850 - 215 * eat ** 1.25, gapL = small + 62, gapR = big - 150, bigH = 790 * (1 + 0.05 * Math.sin(t * 2)) * (1 - off), smallH = (230 + 150 * pull) * (1 - off);
+  return <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+    <defs><linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#12355e" /><stop offset="0.62" stopColor={off > 0.5 ? "#4f8fb8" : "#d9764a"} /></linearGradient><linearGradient id="tanah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a5a3a" /><stop offset="1" stopColor="#4a2d24" /></linearGradient></defs>
+    <rect width={1080} height={1920} fill="url(#langit)" /><path d={`M-20 ${G} L-20 930 Q160 800 330 900 T700 850 T1100 920 L1100 ${G}Z`} fill="#1d4a5e" />
+    {/* the smoke column over the big fire, its hot air climbing */}
+    {off < 1 && Array.from({ length: 12 }, (_, i) => { const u = (t * 0.28 + i / 12) % 1; return <circle key={i} cx={big + 60 + 46 * Math.sin(i * 2 + u * 5)} cy={G - 560 - 760 * u} r={(70 + 110 * u) * (1 - off)} fill={["#4b434f", "#5f5562", "#706473"][i % 3]} opacity={0.85 * Math.sin(Math.PI * Math.min(1, u * 1.1 + 0.08))} />; })}
+    <path d={`M-20 ${G} H1100 V1940 H-20Z`} fill="url(#tanah)" stroke={INK} strokeWidth={11} />{Array.from({ length: 26 }, (_, i) => <ellipse key={i} cx={1080 * rnd(i + 4)} cy={G + 110 + 560 * rnd(i + 34)} rx={18 + 26 * rnd(i)} ry={11 + 12 * rnd(i + 9)} fill={i % 2 ? "#a8744c" : "#3b241e"} opacity={0.6} />)}
+    {/* what has burnt is black: left of the small fire, right of the big one */}
+    <path d={`M150 ${G - 6} H${small + 20} V${G + 48} Q${(small + 150) / 2} ${G + 66} 150 ${G + 48}Z`} fill="#211b25" /><path d={`M${big - 60} ${G - 6} H1100 V${G + 52} Q${(big + 1080) / 2} ${G + 70} ${big - 60} ${G + 48}Z`} fill="#211b25" />{eat >= 1 && <rect x={small - 40} y={G - 6} width={big - small + 60} height={54} fill="#211b25" />}
+    {/* the road at the far left and the green pine behind it */}
+    <rect x={-20} y={G - 12} width={170} height={64} fill="#b57f55" stroke={INK} strokeWidth={8} /><g transform={`translate(58 ${G - 14}) rotate(${1.5 * Math.sin(t * 2)})`}><rect x={-13} y={-90} width={26} height={90} fill="#6d4630" stroke={INK} strokeWidth={7} />{[0, 1, 2].map((i) => <path key={i} d={`M${-98 + 18 * i} ${-70 - 78 * i} L0 ${-215 - 78 * i} L${98 - 18 * i} ${-70 - 78 * i} Q0 ${-44 - 78 * i} ${-98 + 18 * i} ${-70 - 78 * i}Z`} fill={["#1f6e50", "#26805a", "#2f9464"][i]} stroke={INK} strokeWidth={8} strokeLinejoin="round" />)}</g>
+    {/* the grass between the two fires: only what is still there */}
+    {Array.from({ length: 46 }, (_, i) => { const x = 250 + i * 13, k = ease((x - gapL) / 26) * ease((gapR - x) / 26); return k <= 0.02 ? null : <path key={i} d={`M${x - 7} ${G} Q${x + 6 + 34 * breathe} ${G - 60 * k} ${x + 14 + 52 * breathe + 8 * Math.sin(t * 5 + i)} ${G - (92 + 44 * rnd(i + 2)) * k} Q${x + 16 + 26 * breathe} ${G - 50 * k} ${x + 9} ${G}Z`} fill={["#e8c25c", "#d9a441", "#f3d67c"][i % 3]} stroke={INK} strokeWidth={4} strokeLinejoin="round" />; })}
+    <Fire x={big + 70} w={420} h={bigH} lean={0} t={t} n={6} cols={["#d92d08", "#f7650f", "#ffb42e"]} /><Fire x={small} w={130} h={smallH} lean={0.12 + 0.62 * pull * (1 - off)} t={t + 2} n={3} cols={["#ff7a14", "#ffb628", "#ffee9a"]} />
+    {/* the cool air: broad arrows that run along the ground into the big fire and turn up in it */}
+    {breathe > 0.02 && [0, 1, 2].map((k) => { const y = G - 150 - 118 * k, d = `M${180 + 40 * k} ${y} C${420} ${y + 6} ${big - 190} ${y + 10} ${big - 70} ${y - 10} S${big + 60} ${y - 190} ${big + 56 + 16 * k} ${y - 330}`; return <g key={k} opacity={breathe}><path d={d} fill="none" stroke={INK} strokeWidth={30} strokeDasharray="120 74" strokeDashoffset={-t * 460 - 60 * k} strokeLinecap="round" /><path d={d} fill="none" stroke="#e6f6ff" strokeWidth={16} strokeDasharray="120 74" strokeDashoffset={-t * 460 - 60 * k} strokeLinecap="round" /></g>; })}
+    {breathe > 0.02 && [0, 1, 2].map((i) => { const u = (t * 0.8 + i / 3) % 1; return <path key={i} d={`M${big + 14 + 60 * i} ${G - 640 - 260 * u} l34 -46 l34 46`} fill="none" stroke="#ffe27a" strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" opacity={breathe * Math.sin(Math.PI * u)} />; })}
+    {/* gone out: grey wisps over the black */}
+    {off > 0.2 && Array.from({ length: 7 }, (_, i) => { const u = (t * 0.55 + rnd(i)) % 1; return <path key={i} d={`M${330 + i * 95} ${G - 30 - 330 * u} q30 -34 0 -68 q-30 -34 0 -68`} stroke="#d9d2de" strokeWidth={17} strokeLinecap="round" fill="none" opacity={0.75 * off * Math.sin(Math.PI * u)} />; })}
+    <Tag t={t} text="API BESAR" from={T.rahasia + 1.1} to={T.sedot - 0.1} bg="#ff8a14" /><Tag t={t} text="MENYEDOT UDARA" from={T.sedot} to={T.jadiC} bg="#e6f6ff" /><Tag t={t} text="API KECIL TERTARIK" from={T.jadiC + 0.45} to={T.rumputC - 0.1} bg="#ffd84a" /><Tag t={t} text="RUMPUTNYA HABIS" from={T.rumputC + 0.05} to={T.tanpa - 0.1} bg="#e8c25c" /><Tag t={t} text="TANPA BAHAN BAKAR" from={T.tanpa} to={T.stop - 0.3} bg="#2a2230" fg="#ffd447" /><Tag t={t} text="API PADAM" from={T.stop - 0.1} to={CUT_END + 1} bg="#3aa76a" fg="#ffffff" />
+    <rect width={1080} height={1920} fill="#000" opacity={0.25 * (1 - enter)} />
+  </svg>;
+};
