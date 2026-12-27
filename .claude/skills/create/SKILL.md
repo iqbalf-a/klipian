@@ -184,7 +184,9 @@ It creates the project (story taken, folder chosen, the profile ticked "New -cre
 
 ## 5. Answer
 
-Answer in Indonesian, at most 6 short lines plus the one pull code block, nothing else:
+**Stage 1 (no `wav=`) answers with the four parts of section 2b, the text for every voice app included.** The person pastes it into the voice app, so it is always in the answer, never only in the story file.
+
+**Stage 2** answers in Indonesian, at most 6 short lines plus the one pull code block, nothing else:
 1. `slug` and "gaya: iso/2d/teks/ricks/blocky/horor/mini, karena ..."
 2. `main` + hash
 3. the style-check summary line
@@ -192,4 +194,4 @@ Answer in Indonesian, at most 6 short lines plus the one pull code block, nothin
 5. at most 2 one-line points ian must decide
 6. the Motion check and the pull, always in plain words: cloud: "sudah di main; saya tidak punya akses pull di PC ian, jadi kamu harus git pull sendiri"; local: "proyek Motion <id> sudah ada (sudah saya cek di daftar proyek)" and then: "Saya TIDAK bisa pull di checkout kamu (tidak boleh saya sentuh), jadi kamu harus menjalankan sendiri:" followed by a fenced `powershell` block with `git -C D:\github-repos\klipian pull`, and "tanpa pull, halaman Motion bilang folder incomplete dan Load the story / Render tidak menemukan folder"; stage 2: "video jadi: <path of the mp4 next to the WAV>; proyek Motion <id> sudah ada (dicek)" plus the same pull sentence and block. If the Motion check found nothing, say "BELUM masuk Motion: <reason>" instead.
 
-Do NOT print the narration texts (they are in the story; /create-motion step "Voice script" shows them), no /create-motion steps, no file lists, no source lists, no recap of the video.
+Stage 2 only: Do NOT print the narration texts (stage 1 gave them; /create-motion step "Voice script" shows them), no /create-motion steps, no file lists, no source lists, no recap of the video.

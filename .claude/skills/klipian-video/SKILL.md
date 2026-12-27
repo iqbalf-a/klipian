@@ -5,7 +5,7 @@ description: Make a klipian intip video from the klipian brief the person pastes
 
 # klipian-video: from the brief to a custom video folder
 
-You are the local Claude Code of this computer. The person copied a brief from the `/remotion` page and pastes it here, or gives you the path of a downloaded brief file, and asks you to make the video. klipian does not keep a brief file on disk: never assume one is saved. Work from the repository root (on ian's PC `D:\github-repos\klipian`; elsewhere the root of your checkout).
+You are the coding agent on this computer (Claude Code, Codex or another). The person copied a brief from the `/remotion` page and pastes it here, or gives you the path of a downloaded brief file, and asks you to make the video. klipian does not keep a brief file on disk: never assume one is saved. Work from the repository root (on ian's PC `D:\github-repos\klipian`; elsewhere the root of your checkout).
 
 **The brief is the instruction.** It is written so that any agent can follow it: numbered hard rules first, the exact files to produce, then numbered steps, each with the command to run and the result to expect, a fallback, and the common mistakes. Do the brief's steps in its order and use its exact paths and names (its slug). This file only adds what holds for you.
 
