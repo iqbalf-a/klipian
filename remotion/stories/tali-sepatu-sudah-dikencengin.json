@@ -1,0 +1,134 @@
+{
+  "bible": 1,
+  "question": "Tali Sepatu Sudah Dikencengin, Kok Lepas Lagi?",
+  "titles": [
+    "Tali Sepatu Sudah Dikencengin, Kok Lepas Lagi?",
+    "Cuma Balik Satu Silangan, Kok Tali Sepatu Lebih Awet Terikat?",
+    "Pita Tali Sepatumu Memanjang atau Melintang?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Kok *lepas lagi?*",
+  "music": {
+    "track": "bed-minimal"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Tali sepatu dikencengin, kok lepas lagi?",
+      "text": "Kok lepas lagi?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok lepas lagi?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 25.5,
+      "narration": "Lihat pitanya. Satu kuping mengarah ke depan, satunya ke belakang. Kita buka dulu. Tadi, tali kanan di atas tali kiri. Kita balik. Silangkan tali kiri di atas tali kanan, selipkan ke bawah, lalu tarik. Bikin dua kuping kelinci. Ikat seperti tadi, kuping kanan di atas kuping kiri. Tuh, pitanya jadi melintang!",
+      "text": "Balik silangan pertama",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "langkah",
+      "kind": "result",
+      "dur": 23.5,
+      "narration": "Pas sepatu menapak, benturannya bisa melonggarkan simpul. Waktu kaki mengayun, ujung tali ikut menyentak. Lihat, satu kuping mengecil sampai akhirnya lolos. Kalau kedua silangannya berlawanan arah, pitanya cenderung melintang dan lebih tahan. Sekarang tebak. Tali kanan di atas, tapi kuping kiri di atas. Pitanya memanjang atau melintang?",
+      "text": "Lihat ujung talinya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jawab",
+      "kind": "normal",
+      "dur": 7.3,
+      "narration": "Melintang! Kedua silangannya masih berlawanan arah. Kalau pitamu memanjang, coba balik silangan pertama saja.",
+      "text": "Tetap melintang!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada pita dua kuping, dua ikatan searah cenderung membuat pita miring atau memanjang. Membalik hanya satu tahap menghasilkan pasangan berlawanan arah dengan pita yang cenderung melintang. Kedua versi cerminnya memakai prinsip yang sama.",
+      "beats": [
+        "balik",
+        "jawab"
+      ],
+      "sources": [
+        "https://www.fieggen.com/shoelace/grannyknot.htm",
+        "https://www.fieggen.com/shoelace/twoloopknot.htm"
+      ]
+    },
+    {
+      "text": "Benturan berulang saat kaki menapak dapat melonggarkan simpul. Ketika kaki berayun, ujung bebas dapat tertarik melalui simpul hingga satu lengkungan terurai.",
+      "beats": [
+        "hook",
+        "langkah"
+      ],
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/28484324/",
+        "https://news.berkeley.edu/2017/04/11/shoe-string-theory-science-shows-why-shoelaces-come-untied/"
+      ]
+    },
+    {
+      "text": "Dalam percobaan, struktur simpul memengaruhi ketahanan terhadap gerakan berulang. Pita dengan dua tahap yang berlawanan arah umumnya lebih tahan. Keduanya tetap bisa lepas. Arah pita adalah petunjuk visual.",
+      "beats": [
+        "langkah",
+        "jawab"
+      ],
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/28484324/",
+        "https://www.fieggen.com/shoelace/grannyknot.htm"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Coba lihat pita sepatumu setelah diikat. Kalau kedua kupingnya mengarah ke ujung sepatu dan tumit, balik urutan silang pertama lalu buat pita seperti biasa. Pada simpul dua kuping, arah silangan yang berlawanan biasanya membuat ikatan lebih tahan.\n\nPita sepatumu memanjang atau melintang?",
+    "hashtags": [
+      "#TaliSepatu",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Sepatu olahraga biru tua dilihat dari atas, ujung sepatu ke atas layar dan tumit di bawah. Gambar panel jala, lidah berlapis busa, jahitan ganda, penguat lubang tali, tepi sol, anyaman tali pipih, bayangan di tiap persilangan dan selongsong ujung tali. Bedakan dua ujung dengan kuning dan putih sepanjang demonstrasi.",
+    "Pembuka memperlihatkan pita memanjang yang terurai. Putar balik gerak untuk meninjau simpul. Pada ikatan awal, kanan di atas kiri untuk kedua tahap. Urai lalu ubah hanya simpul dasar menjadi kiri di atas kanan. Selipkan ujung kiri melalui celah, rapatkan, bentuk dua kuping, silangkan kuping yang kini di kanan di atas yang kiri dan selipkan melalui celah. Kiri dan kanan selalu mengikuti posisi saat itu, warna mengikuti tali. Pertahankan urutan lapisan tiap persilangan. Tampilkan pita melintang tanpa memutar sepatu.",
+    "Kembali ke ikatan awal dengan penanda ulang. Gerak lambat dari samping saat sol menapak, lalu perbesar bagian tengah simpul dari atas. Saat tali bebas berayun dan tertarik, panjang satu ujung bertambah seiring kuping yang menyusut. Perlihatkan kedua bentuk berdampingan. Hindari klaim jumlah langkah atau simpul pasti bertahan.",
+    "Kuis menampilkan urutan cermin. Tali kanan menyilang di atas kiri, kemudian kuping kiri di atas kanan. Tahan sebelum menarik kedua kuping. Tunggu narator menjawab sebelum memperlihatkan pita jadi atau menyorot jawaban pada teks. Akhiri dengan kembali ke pita awal tanpa ucapan tambahan."
+  ]
+}

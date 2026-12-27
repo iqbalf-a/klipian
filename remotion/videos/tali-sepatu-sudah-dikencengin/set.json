@@ -1,0 +1,12 @@
+{
+  "kind": "lintasan-lari",
+  "name": "Lintasan lari dalam ruang",
+  "places": [
+    "Garis start",
+    "Lidah sepatu",
+    "Penampang ikatan",
+    "Sol saat menapak",
+    "Dua bentuk pita"
+  ],
+  "fits": "Satu sepatu dan dua ujung tali yang selalu dapat diikuti."
+}

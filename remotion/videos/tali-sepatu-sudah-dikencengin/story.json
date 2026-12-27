@@ -1,0 +1,733 @@
+{
+  "bible": 1,
+  "question": "Tali Sepatu Sudah Dikencengin, Kok Lepas Lagi?",
+  "titles": [
+    "Tali Sepatu Sudah Dikencengin, Kok Lepas Lagi?",
+    "Cuma Balik Satu Silangan, Kok Tali Sepatu Lebih Awet Terikat?",
+    "Pita Tali Sepatumu Memanjang atau Melintang?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Kok *lepas lagi?*",
+  "music": {
+    "track": "bed-minimal",
+    "level": 0.21
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.1,
+      "narration": "Tali sepatu dikencengin, kok lepas lagi?",
+      "text": "Kok lepas lagi?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok lepas lagi?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Tali",
+          "a": 0,
+          "b": 0.22
+        },
+        {
+          "w": "sepatu",
+          "a": 0.22,
+          "b": 0.56
+        },
+        {
+          "w": "dikencengin,",
+          "a": 0.56,
+          "b": 1.22
+        },
+        {
+          "w": "kok",
+          "a": 1.22,
+          "b": 1.47
+        },
+        {
+          "w": "lepas",
+          "a": 1.47,
+          "b": 1.89
+        },
+        {
+          "w": "lagi?",
+          "a": 1.89,
+          "b": 2.43
+        }
+      ]
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 25.3,
+      "narration": "Lihat pitanya. Satu kuping mengarah ke depan, satunya ke belakang. Kita buka dulu. Tadi, tali kanan di atas tali kiri. Kita balik. Silangkan tali kiri di atas tali kanan, selipkan ke bawah, lalu tarik. Bikin dua kuping kelinci. Ikat seperti tadi, kuping kanan di atas kuping kiri. Tuh, pitanya jadi melintang!",
+      "text": "Balik silangan pertama",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lihat",
+          "a": 0.2,
+          "b": 0.46
+        },
+        {
+          "w": "pitanya.",
+          "a": 0.46,
+          "b": 0.9
+        },
+        {
+          "w": "Satu",
+          "a": 1.34,
+          "b": 1.58
+        },
+        {
+          "w": "kuping",
+          "a": 1.58,
+          "b": 1.86
+        },
+        {
+          "w": "mengarah",
+          "a": 1.86,
+          "b": 2.21
+        },
+        {
+          "w": "ke",
+          "a": 2.21,
+          "b": 2.33
+        },
+        {
+          "w": "depan,",
+          "a": 2.33,
+          "b": 2.73
+        },
+        {
+          "w": "satunya",
+          "a": 2.95,
+          "b": 3.34
+        },
+        {
+          "w": "ke",
+          "a": 3.34,
+          "b": 3.48
+        },
+        {
+          "w": "belakang.",
+          "a": 3.48,
+          "b": 3.9
+        },
+        {
+          "w": "Kita",
+          "a": 4.35,
+          "b": 4.58
+        },
+        {
+          "w": "buka",
+          "a": 4.58,
+          "b": 4.84
+        },
+        {
+          "w": "dulu.",
+          "a": 4.84,
+          "b": 5.05
+        },
+        {
+          "w": "Tadi,",
+          "a": 5.67,
+          "b": 5.94
+        },
+        {
+          "w": "tali",
+          "a": 5.94,
+          "b": 6.16
+        },
+        {
+          "w": "kanan",
+          "a": 6.16,
+          "b": 6.44
+        },
+        {
+          "w": "di",
+          "a": 6.44,
+          "b": 6.55
+        },
+        {
+          "w": "atas",
+          "a": 6.55,
+          "b": 6.8
+        },
+        {
+          "w": "tali",
+          "a": 6.8,
+          "b": 7.01
+        },
+        {
+          "w": "kiri.",
+          "a": 7.01,
+          "b": 7.41
+        },
+        {
+          "w": "Kita",
+          "a": 7.77,
+          "b": 7.99
+        },
+        {
+          "w": "balik.",
+          "a": 7.99,
+          "b": 8.28
+        },
+        {
+          "w": "Silangkan",
+          "a": 9.11,
+          "b": 9.64
+        },
+        {
+          "w": "tali",
+          "a": 9.64,
+          "b": 9.92
+        },
+        {
+          "w": "kiri",
+          "a": 9.92,
+          "b": 10.41
+        },
+        {
+          "w": "di",
+          "a": 10.63,
+          "b": 10.78
+        },
+        {
+          "w": "atas",
+          "a": 10.78,
+          "b": 11.11
+        },
+        {
+          "w": "tali",
+          "a": 11.11,
+          "b": 11.39
+        },
+        {
+          "w": "kanan,",
+          "a": 11.39,
+          "b": 11.9
+        },
+        {
+          "w": "selipkan",
+          "a": 12.58,
+          "b": 12.98
+        },
+        {
+          "w": "ke",
+          "a": 12.98,
+          "b": 13.12
+        },
+        {
+          "w": "bawah,",
+          "a": 13.12,
+          "b": 13.47
+        },
+        {
+          "w": "lalu",
+          "a": 13.47,
+          "b": 13.76
+        },
+        {
+          "w": "tarik.",
+          "a": 13.76,
+          "b": 14.23
+        },
+        {
+          "w": "Bikin",
+          "a": 15.36,
+          "b": 15.59
+        },
+        {
+          "w": "dua",
+          "a": 15.59,
+          "b": 15.77
+        },
+        {
+          "w": "kuping",
+          "a": 15.77,
+          "b": 16
+        },
+        {
+          "w": "kelinci.",
+          "a": 16,
+          "b": 16.35
+        },
+        {
+          "w": "Ikat",
+          "a": 17.6,
+          "b": 17.86
+        },
+        {
+          "w": "seperti",
+          "a": 17.86,
+          "b": 18.12
+        },
+        {
+          "w": "tadi,",
+          "a": 18.12,
+          "b": 18.37
+        },
+        {
+          "w": "kuping",
+          "a": 18.7,
+          "b": 18.97
+        },
+        {
+          "w": "kanan",
+          "a": 18.97,
+          "b": 19.26
+        },
+        {
+          "w": "di",
+          "a": 19.26,
+          "b": 19.38
+        },
+        {
+          "w": "atas",
+          "a": 19.38,
+          "b": 19.64
+        },
+        {
+          "w": "kuping",
+          "a": 19.64,
+          "b": 19.86
+        },
+        {
+          "w": "kiri.",
+          "a": 19.86,
+          "b": 20.13
+        },
+        {
+          "w": "Tuh,",
+          "a": 21.37,
+          "b": 21.61
+        },
+        {
+          "w": "pitanya",
+          "a": 22,
+          "b": 22.37
+        },
+        {
+          "w": "jadi",
+          "a": 22.37,
+          "b": 22.62
+        },
+        {
+          "w": "melintang!",
+          "a": 22.62,
+          "b": 23.16
+        }
+      ]
+    },
+    {
+      "id": "langkah",
+      "kind": "result",
+      "dur": 24,
+      "narration": "Pas sepatu menapak, benturannya bisa melonggarkan simpul. Waktu kaki mengayun, ujung tali ikut menyentak. Lihat, satu kuping mengecil sampai akhirnya lolos. Kalau kedua silangannya berlawanan arah, pitanya cenderung melintang dan lebih tahan. Sekarang tebak. Tali kanan di atas, tapi kuping kiri di atas. Pitanya memanjang atau melintang?",
+      "text": "Lihat ujung talinya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Pas",
+          "a": 0.17,
+          "b": 0.36
+        },
+        {
+          "w": "sepatu",
+          "a": 0.36,
+          "b": 0.67
+        },
+        {
+          "w": "menapak,",
+          "a": 0.67,
+          "b": 1.31
+        },
+        {
+          "w": "benturannya",
+          "a": 1.53,
+          "b": 2.04
+        },
+        {
+          "w": "bisa",
+          "a": 2.04,
+          "b": 2.27
+        },
+        {
+          "w": "melonggarkan",
+          "a": 2.27,
+          "b": 2.88
+        },
+        {
+          "w": "simpul.",
+          "a": 2.88,
+          "b": 3.41
+        },
+        {
+          "w": "Waktu",
+          "a": 3.97,
+          "b": 4.26
+        },
+        {
+          "w": "kaki",
+          "a": 4.26,
+          "b": 4.59
+        },
+        {
+          "w": "mengayun,",
+          "a": 4.59,
+          "b": 5.11
+        },
+        {
+          "w": "ujung",
+          "a": 5.42,
+          "b": 5.67
+        },
+        {
+          "w": "tali",
+          "a": 5.67,
+          "b": 5.9
+        },
+        {
+          "w": "ikut",
+          "a": 5.9,
+          "b": 6.13
+        },
+        {
+          "w": "menyentak.",
+          "a": 6.13,
+          "b": 6.58
+        },
+        {
+          "w": "Lihat,",
+          "a": 7.05,
+          "b": 7.36
+        },
+        {
+          "w": "satu",
+          "a": 7.36,
+          "b": 7.6
+        },
+        {
+          "w": "kuping",
+          "a": 7.6,
+          "b": 7.89
+        },
+        {
+          "w": "mengecil",
+          "a": 7.89,
+          "b": 8.33
+        },
+        {
+          "w": "sampai",
+          "a": 8.33,
+          "b": 8.72
+        },
+        {
+          "w": "akhirnya",
+          "a": 8.72,
+          "b": 9.11
+        },
+        {
+          "w": "lolos.",
+          "a": 9.11,
+          "b": 9.94
+        },
+        {
+          "w": "Kalau",
+          "a": 10.45,
+          "b": 10.71
+        },
+        {
+          "w": "kedua",
+          "a": 10.71,
+          "b": 10.99
+        },
+        {
+          "w": "silangannya",
+          "a": 10.99,
+          "b": 11.54
+        },
+        {
+          "w": "berlawanan",
+          "a": 11.54,
+          "b": 12.21
+        },
+        {
+          "w": "arah,",
+          "a": 12.21,
+          "b": 12.63
+        },
+        {
+          "w": "pitanya",
+          "a": 12.94,
+          "b": 13.32
+        },
+        {
+          "w": "cenderung",
+          "a": 13.32,
+          "b": 13.71
+        },
+        {
+          "w": "melintang",
+          "a": 13.71,
+          "b": 14.16
+        },
+        {
+          "w": "dan",
+          "a": 14.16,
+          "b": 14.33
+        },
+        {
+          "w": "lebih",
+          "a": 14.33,
+          "b": 14.56
+        },
+        {
+          "w": "tahan.",
+          "a": 14.56,
+          "b": 14.92
+        },
+        {
+          "w": "Sekarang",
+          "a": 15.6,
+          "b": 15.97
+        },
+        {
+          "w": "tebak.",
+          "a": 15.97,
+          "b": 16.34
+        },
+        {
+          "w": "Tali",
+          "a": 17.31,
+          "b": 17.57
+        },
+        {
+          "w": "kanan",
+          "a": 17.57,
+          "b": 17.89
+        },
+        {
+          "w": "di",
+          "a": 17.89,
+          "b": 18.08
+        },
+        {
+          "w": "atas,",
+          "a": 18.08,
+          "b": 18.56
+        },
+        {
+          "w": "tapi",
+          "a": 18.66,
+          "b": 18.88
+        },
+        {
+          "w": "kuping",
+          "a": 18.88,
+          "b": 19.18
+        },
+        {
+          "w": "kiri",
+          "a": 19.18,
+          "b": 19.46
+        },
+        {
+          "w": "di",
+          "a": 19.46,
+          "b": 19.58
+        },
+        {
+          "w": "atas.",
+          "a": 19.58,
+          "b": 19.99
+        },
+        {
+          "w": "Pitanya",
+          "a": 21.05,
+          "b": 21.42
+        },
+        {
+          "w": "memanjang",
+          "a": 21.42,
+          "b": 21.87
+        },
+        {
+          "w": "atau",
+          "a": 21.87,
+          "b": 22.09
+        },
+        {
+          "w": "melintang?",
+          "a": 22.09,
+          "b": 22.53
+        }
+      ]
+    },
+    {
+      "id": "jawab",
+      "kind": "normal",
+      "dur": 6.9,
+      "narration": "Melintang! Kedua silangannya masih berlawanan arah. Kalau pitamu memanjang, coba balik silangan pertama saja.",
+      "text": "Tetap melintang!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Melintang!",
+          "a": 0.21,
+          "b": 1.06
+        },
+        {
+          "w": "Kedua",
+          "a": 1.36,
+          "b": 1.64
+        },
+        {
+          "w": "silangannya",
+          "a": 1.64,
+          "b": 2.08
+        },
+        {
+          "w": "masih",
+          "a": 2.08,
+          "b": 2.29
+        },
+        {
+          "w": "berlawanan",
+          "a": 2.29,
+          "b": 2.77
+        },
+        {
+          "w": "arah.",
+          "a": 2.77,
+          "b": 3.14
+        },
+        {
+          "w": "Kalau",
+          "a": 3.66,
+          "b": 3.94
+        },
+        {
+          "w": "pitamu",
+          "a": 3.94,
+          "b": 4.3
+        },
+        {
+          "w": "memanjang,",
+          "a": 4.3,
+          "b": 5.02
+        },
+        {
+          "w": "coba",
+          "a": 5.19,
+          "b": 5.41
+        },
+        {
+          "w": "balik",
+          "a": 5.41,
+          "b": 5.67
+        },
+        {
+          "w": "silangan",
+          "a": 5.67,
+          "b": 6.07
+        },
+        {
+          "w": "pertama",
+          "a": 6.07,
+          "b": 6.47
+        },
+        {
+          "w": "saja.",
+          "a": 6.47,
+          "b": 6.83
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.6999999999999957,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada pita dua kuping, dua ikatan searah cenderung membuat pita miring atau memanjang. Membalik hanya satu tahap menghasilkan pasangan berlawanan arah dengan pita yang cenderung melintang. Kedua versi cerminnya memakai prinsip yang sama.",
+      "beats": [
+        "balik",
+        "jawab"
+      ],
+      "sources": [
+        "https://www.fieggen.com/shoelace/grannyknot.htm",
+        "https://www.fieggen.com/shoelace/twoloopknot.htm"
+      ]
+    },
+    {
+      "text": "Benturan berulang saat kaki menapak dapat melonggarkan simpul. Ketika kaki berayun, ujung bebas dapat tertarik melalui simpul hingga satu lengkungan terurai.",
+      "beats": [
+        "hook",
+        "langkah"
+      ],
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/28484324/",
+        "https://news.berkeley.edu/2017/04/11/shoe-string-theory-science-shows-why-shoelaces-come-untied/"
+      ]
+    },
+    {
+      "text": "Dalam percobaan, struktur simpul memengaruhi ketahanan terhadap gerakan berulang. Pita dengan dua tahap yang berlawanan arah umumnya lebih tahan. Keduanya tetap bisa lepas. Arah pita adalah petunjuk visual.",
+      "beats": [
+        "langkah",
+        "jawab"
+      ],
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/28484324/",
+        "https://www.fieggen.com/shoelace/grannyknot.htm"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Coba lihat pita sepatumu setelah diikat. Kalau kedua kupingnya mengarah ke ujung sepatu dan tumit, balik urutan silang pertama lalu buat pita seperti biasa. Pada simpul dua kuping, arah silangan yang berlawanan biasanya membuat ikatan lebih tahan.\n\nPita sepatumu memanjang atau melintang?",
+    "hashtags": [
+      "#TaliSepatu",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Sepatu olahraga biru tua dilihat dari atas, ujung sepatu ke atas layar dan tumit di bawah. Gambar panel jala, lidah berlapis busa, jahitan ganda, penguat lubang tali, tepi sol, anyaman tali pipih, bayangan di tiap persilangan dan selongsong ujung tali. Bedakan dua ujung dengan kuning dan putih sepanjang demonstrasi.",
+    "Pembuka memperlihatkan pita memanjang yang terurai. Putar balik gerak untuk meninjau simpul. Pada ikatan awal, kanan di atas kiri untuk kedua tahap. Urai lalu ubah hanya simpul dasar menjadi kiri di atas kanan. Selipkan ujung kiri melalui celah, rapatkan, bentuk dua kuping, silangkan kuping yang kini di kanan di atas yang kiri dan selipkan melalui celah. Kiri dan kanan selalu mengikuti posisi saat itu, warna mengikuti tali. Pertahankan urutan lapisan tiap persilangan. Tampilkan pita melintang tanpa memutar sepatu.",
+    "Kembali ke ikatan awal dengan penanda ulang. Gerak lambat dari samping saat sol menapak, lalu perbesar bagian tengah simpul dari atas. Saat tali bebas berayun dan tertarik, panjang satu ujung bertambah seiring kuping yang menyusut. Perlihatkan kedua bentuk berdampingan. Hindari klaim jumlah langkah atau simpul pasti bertahan.",
+    "Kuis menampilkan urutan cermin. Tali kanan menyilang di atas kiri, kemudian kuping kiri di atas kanan. Tahan sebelum menarik kedua kuping. Tunggu narator menjawab sebelum memperlihatkan pita jadi atau menyorot jawaban pada teks. Akhiri dengan kembali ke pita awal tanpa ucapan tambahan."
+  ]
+}
