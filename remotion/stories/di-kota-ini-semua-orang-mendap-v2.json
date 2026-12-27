@@ -1,0 +1,316 @@
+{
+ "bible": 1,
+ "look": "blocky",
+ "question": "Di Kota Ini, Semua Orang Mendapat Kekuatan Saat Umur Dua Belas Tahun",
+ "titles": [
+  "Di Kota Ini, Semua Orang Mendapat Kekuatan Saat Umur Dua Belas Tahun",
+  "Bintang Ulang Tahunku Tiga Kali Lebih Besar dari Bumi",
+  "Kenapa Raja Bintang Memanggilku Yang Mulia?"
+ ],
+ "duration": 151.11,
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "dur": 6.48,
+   "narration": "Di kota ini, setiap anak yang berumur dua belas tahun bakal mendapatkan satu kekuatan super.",
+   "text": "Kekuatan di umur dua belas",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kekuatan di umur dua belas"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "teman",
+   "kind": "normal",
+   "dur": 8.88,
+   "narration": "Ada yang bisa mengendalikan api. Ada yang bisa menghentikan waktu. Bahkan temanku bisa membelah gunung cuma dengan bersin.",
+   "text": "Sekali bersin",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Sekali bersin"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "giliran",
+   "kind": "normal",
+   "dur": 7.73,
+   "narration": "Kekuatan itu datang dari sebuah bintang yang jatuh tepat ke tubuh kita. Nah, hari ini ulang tahunku yang kedua belas.",
+   "text": "Giliranku",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Giliranku"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "tunggu",
+   "kind": "normal",
+   "dur": 7.15,
+   "narration": "Aku berdiri di tengah lapangan. Semua orang menunggu bintangku jatuh. Satu menit. Dua menit.",
+   "text": "Dua menit",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Dua menit"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "merah",
+   "kind": "normal",
+   "dur": 8.38,
+   "narration": "Tiba-tiba langit berubah jadi merah. Sebuah bintang muncul dari balik awan. Tapi kok... makin lama makin gede?",
+   "text": "Kok makin gede?",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kok makin gede?"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "bunker",
+   "kind": "normal",
+   "dur": 7.91,
+   "narration": "Pak Wali Kota langsung teriak. \"SEMUA MASUK BUNKER!\" Bintangku ternyata tiga kali lebih besar dari bumi.",
+   "text": "Masuk bunker!",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Masuk bunker!"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "serang",
+   "kind": "normal",
+   "dur": 7.05,
+   "narration": "Seluruh pahlawan terkuat di kota langsung terbang ke langit. Ada yang menembakkan laser. Ada yang membekukan atmosfer.",
+   "text": "Semua pahlawan terbang",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Semua pahlawan terbang"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "gagal",
+   "kind": "normal",
+   "dur": 7.94,
+   "narration": "Bahkan manusia terkuat di dunia sampai mengerahkan seluruh tenaganya. Bintang itu sama sekali nggak melambat.",
+   "text": "Nggak melambat",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Nggak melambat"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "lilin",
+   "kind": "normal",
+   "dur": 13.39,
+   "narration": "Aku yang masih berdiri di lapangan mulai kesal. Soalnya lilin ulang tahunku keburu habis. Aku mengangkat satu tangan. \"Berhenti dulu, bisa nggak?\" Dan bintang itu berhenti. Semua orang terdiam.",
+   "text": "Lilinku habis",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Lilinku habis"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "putar",
+   "kind": "normal",
+   "dur": 9.08,
+   "narration": "Aku coba menggeser jariku ke kanan. Bintangnya ikut ke kanan. Aku putar telunjukku. Seluruh planet di tata surya ikut berputar.",
+   "text": "Satu telunjuk",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Satu telunjuk"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "raja",
+   "kind": "normal",
+   "dur": 10.88,
+   "narration": "Tiba-tiba, permukaan bintang itu retak. Dari dalamnya keluar sesosok makhluk raksasa dengan enam tangan dan mahkota sebesar bulan. Semua pahlawan langsung berlutut.",
+   "text": "Raja Bintang",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Raja Bintang"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "hormat",
+   "kind": "normal",
+   "dur": 14.37,
+   "narration": "Itu adalah Raja Bintang. Makhluk yang memberikan kekuatan kepada seluruh manusia. Dia menatapku. Lalu perlahan menundukkan kepalanya. \"Akhirnya kami menemukan Anda, Yang Mulia.\"",
+   "text": "Yang Mulia",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Yang Mulia"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "pencipta",
+   "kind": "normal",
+   "dur": 9.4,
+   "narration": "Ternyata selama ini, setiap anak mendapatkan kekuatan dari bintang. Sedangkan aku... Akulah yang menciptakan semua bintang itu.",
+   "text": "Aku penciptanya",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Aku penciptanya"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "portal",
+   "kind": "normal",
+   "dur": 10.05,
+   "narration": "Raja Bintang kemudian membuka sebuah portal raksasa. Di baliknya, jutaan pasukan dari berbagai galaksi sedang menungguku kembali untuk memimpin alam semesta.",
+   "text": "Jutaan pasukan",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Jutaan pasukan"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "sekolah",
+   "kind": "result",
+   "dur": 21.72,
+   "narration": "Aku cuma punya satu pertanyaan. \"Kalau jadi raja, masih harus masuk sekolah?\" \"Nggak, Yang Mulia.\" Hari itu juga, aku meninggalkan bumi. Tapi baru lima menit sampai di istana galaksi, seseorang mengetuk pintu. Ternyata Bu Ratna, guru matematikaku. Aku lupa. Kekuatan beliau adalah teleportasi.",
+   "text": "Masih harus sekolah?",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Masih harus sekolah?"
+     }
+    ]
+   },
+   "sfx": "none"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "dur": 0.7,
+   "narration": "",
+   "text": "Kekuatan di umur dua belas",
+   "scene": {
+    "bg": "room",
+    "items": [
+     {
+      "type": "banner",
+      "text": "Kekuatan di umur dua belas"
+     }
+    ]
+   },
+   "sfx": "none"
+  }
+ ],
+ "claims": [],
+ "post": {
+  "description": "Hari ini umurku dua belas tahun. Temanku dapat kekuatan membelah gunung. Pas giliranku, Pak Wali Kota malah nyuruh semua orang masuk bunker.",
+  "hashtags": [
+   "#animasi",
+   "#ceritafiksi",
+   "#shorts"
+  ]
+ },
+ "thumb": "Itu *bintangku*?",
+ "needs": [
+  "hook — Alun-alun Soft 3D ramai. Turun dari menara observatorium mengikuti bintang kecil ke anak di lingkaran ulang tahun. Tangan narator memegang kue di depan.",
+  "teman — Tiga aksi jelas. Api menari, air mancur membeku di udara, lalu bersin membelah puncak di seberang alun-alun. Kamera melebar saat gunung terbelah.",
+  "giliran — Ikuti bintang meresap ke dada anak lain. Geser ke aku dan kue. Tanda mahkota kecil di telunjuk sama dengan ukiran bintang. Bu Ratna muncul dari portal membawa buku kotak-kotak di latar.",
+  "tunggu — Tenang. Dorong perlahan mendekat. Warga bergantian mendongak, lilin memendek, aku mengetuk piring.",
+  "merah — Pantulan merah pada piring, ikuti tatapanku. Awan tersibak ke samping. Tepi bintang gelap merambat melewati kedua sisi menara.",
+  "bunker — Ikuti tangan wali kota menuju pintu bunker dan arus warga, lalu potong ke luar angkasa. Diameter bintang tiga kali diameter bumi dalam satu gambar.",
+  "serang — Sudut samping saat lepas landas. Ikuti laser tebal menabrak sisi bintang lalu es bercabang melintasi atmosfer. Sisakan siluet tiap pahlawan.",
+  "gagal — Kedua telapak menekan permukaan, bahu terdorong mundur, aura pecah. Lebar dari samping memperlihatkan bintang terus mendorongnya.",
+  "lilin — Tenang. Sumbu padam, bibir mengerucut. Fokus beralih ke telunjuk bertanda mahkota. Sisakan ruang di atas tangan. Hening sebelum permintaan. Pada kata berhenti kedua, bintang diam mendadak. Gelombang merah menyapu keluar, jubah para pahlawan terus melaju sesaat.",
+  "putar — Tangan dan bintang dalam satu bingkai, gerak kanan layar konsisten. Sambung lingkaran telunjuk ke orbit planet dari atas. Jejak emas tebal.",
+  "raja — Retakan membelah kerak. Siluet gelap enam tangan terbuka jelas, mahkota berdampingan dengan bulan. Ikuti pahlawan mendarat dan berlutut.",
+  "hormat — Dari belakang bahu anak lihat mahkota turun. Potong ke tanda yang sama pada jarinya. Wajah raja bebas aura saat bicara.",
+  "pencipta — Sesaat hening, lalu bintang kecil lahir dari telunjuk. Tarik jauh saat ribuan bintang baru menyala mengikuti lengkung jari.",
+  "portal — Klimaks terlebar. Enam tangan menarik gerbang hingga terbuka. Kamera menembus gerbang di atas barisan pasukan sampai istana. Pertahankan warna langit tanpa putih penuh.",
+  "sekolah — Turun ke dua wajah, jeda sebelum jawaban. Aku melesat ke istana. Ketukan, pintu terbuka ke portal kecil yang sama dan buku matematika. Ekspresi puas langsung hilang.",
+  "outro — Cocokkan portal Bu Ratna dengan lingkaran di alun-alun pada pembuka."
+ ],
+ "music": {
+  "track": "none"
+ }
+}
