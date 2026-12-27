@@ -1,0 +1,159 @@
+{
+  "bible": 1,
+  "question": "Pompa Sampo Diputar Terus, Kok Nggak Naik?",
+  "titles": [
+    "Pompa Sampo Diputar Terus, Kok Nggak Naik?",
+    "Pompa Sampo Baru Susah Dibuka? Coba Tahan Cincin Ini",
+    "Kenapa Kepala Pompa Sampo Ikut Muter tapi Tetap Terkunci?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Kok *nggak naik?*",
+  "music": {
+    "track": "bed-clockwork"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.5,
+      "narration": "Pompa sampo diputar terus, kok nggak naik?",
+      "text": "Kok nggak naik?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok nggak naik?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "putar",
+      "kind": "normal",
+      "dur": 7.5,
+      "narration": "Kita pegang botolnya, terus putar kepala pompa ke kiri sesuai panah. Masih mentok di bawah.",
+      "text": "Masih mentok",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "titik",
+      "kind": "normal",
+      "dur": 15,
+      "narration": "Coba lihat dari atas. Kita kasih dua titik kuning. Satu di kepala pompa, satu lagi di cincin bergerigi di bawahnya. Pas diputar, kedua titiknya tetap sejajar. Ternyata cincinnya ikut muter!",
+      "text": "Cincinnya ikut muter",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ulir",
+      "kind": "normal",
+      "dur": 15,
+      "narration": "Lihat dari samping. Pegas ini terus mendorong kepala pompa ke atas. Tapi ulir di pangkal kepala masih mengait pada ulir di dalam cincin. Selama keduanya muter bareng, ulirnya tetap terkunci.",
+      "text": "Masih terkunci",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lepas",
+      "kind": "result",
+      "dur": 12.5,
+      "narration": "Sekarang kita tahan cincinnya, lalu putar kepalanya ke kiri. Tuh, titik bawah diam, titik atas bergerak. Begitu ulirnya lepas, pegas langsung mendorong kepala pompa naik!",
+      "text": "Tahan cincinnya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pegang",
+      "kind": "normal",
+      "dur": 5.8,
+      "narration": "Jadi, kalau pompanya muter terus, pindahkan peganganmu dari botol ke cincinnya.",
+      "text": "Pegang cincinnya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada pompa sampo berkunci putar, kepala bisa terus berputar tanpa naik jika cincin penguncinya ikut berputar. Dua titik yang sejajar menunjukkan bahwa sudut kedua bagian terhadap satu sama lain tetap sama.",
+      "beats": [
+        "hook",
+        "putar",
+        "titik"
+      ],
+      "sources": [
+        "https://vitaprima.com/apps/help/articles/1784220829-a_pump-issues",
+        "https://www.phycohealth.com/pages/new-aluminium-pump-bottles-how-to-open-and-why-it-happens"
+      ]
+    },
+    {
+      "text": "Pada model dengan pengunci ulir, ulir di kepala pompa mengait pada pasangannya di cincin dan menahan kepala melawan dorongan pegas. Ketika ulir terlepas, pegas mengangkat kepala.",
+      "beats": [
+        "ulir",
+        "lepas"
+      ],
+      "sources": [
+        "https://patents.google.com/patent/US11660625B2/en"
+      ]
+    },
+    {
+      "text": "Untuk model yang ditunjukkan, tahan bagian cincin dan putar kepala berlawanan arah jarum jam dilihat dari atas. Ikuti penunjuk pada kemasan masing-masing.",
+      "beats": [
+        "putar",
+        "lepas",
+        "pegang"
+      ],
+      "sources": [
+        "https://vitaprima.com/apps/help/articles/1784220829-a_pump-issues",
+        "https://www.phycohealth.com/pages/new-aluminium-pump-bottles-how-to-open-and-why-it-happens"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Kepala pompa sampo baru bisa terus berputar kalau cincin di bawahnya ikut bergerak. Pada model berkunci ulir seperti ini, rapatkan dulu tutup botol kalau longgar. Tahan cincinnya dan putar kepala perlahan mengikuti panah buka. Jangan paksa atau cungkil kepala pompa.",
+    "hashtags": [
+      "#PompaSampo",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D. Buka pada botol sampo berbahu bulat di rak kamar mandi. Kepala pompa panjang berputar tetapi tetap rendah. Perlihatkan label INTIP pada botol yang diam, leher, cincin bergerigi dan tanda panah buka ke kiri pada kepala. Gunakan pompa yang terkunci dalam posisi tertekan.",
+    "Tampak atas. Munculkan dua titik kuning sebagai penanda, satu di tepi kepala dan satu di cincin luar. Keduanya segaris dengan poros dan berputar bersama. Pertahankan satu garis nat ubin sebagai acuan diam. Jangan sampai penanda tertutup tangan.",
+    "Perlihatkan penampang samping pengunci. Bedakan ulir kecil di pangkal kepala dari ulir tutup botol. Tunjukkan pegas yang tertekan dan kedua ulir kecil yang tetap bertaut saat berputar bersama. Hilangkan judul sebelum kamera mendekat sesuai B170.",
+    "Tahan cincin bergerigi dengan ujung jari. Pada tampak atas, titik luar diam, titik di kepala bergerak melawan arah jarum jam. Tunjukkan pergeseran sudut sebelum ulir terlepas. Dari samping, pegas mengembang dan kepala naik. Ulangi sebentar dengan memperlihatkan posisi jari berpindah dari badan botol ke cincin, lalu kepala berputar sendiri. Akhiri dengan potongan kembali ke gerak pembuka untuk loop tanpa ucapan."
+  ]
+}

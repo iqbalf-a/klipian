@@ -16,21 +16,21 @@ Choose a habit familiar to viewers in Indonesia, at home, in the kitchen, on a d
 
 ### Kebiasaan → anggapan → kejutan → pembuktian → kesimpulan
 
-Plan **25–35 seconds**, aiming for **30 seconds** when no length is specified. This replaces the general B74 planning default for this profile. Respect explicit durations and let the recorded voice determine the final runtime. The times below illustrate a 30-second Short.
+Plan for **about 60 seconds** when no length is specified. This replaces the general B74 planning default for this profile. Respect explicit durations and let the recorded voice determine the final runtime. The times below illustrate a 60-second Short.
 
 **Write new narration without quizzes.** Keep the opening question. Show the result of each test directly, explain why it happens and close with a practical answer to the opening question. Skip “sekarang tebak”, requests to pick an answer and pauses for guessing. The predictions in the two completed episodes below are specific to those recordings.
 
-For the requested one-minute revision of *Spidol Permanen*, use the full second recording at its natural speed. Keep the early 8-to-0 reveal. Compare the dry inks under the same wipe, then let viewers predict a second result. Leave the answer out of both the drawing and the captions until the narrator says “tiga”. This episode's length does not change the channel default.
+For the requested one-minute revision of *Spidol Permanen*, use the full second recording at its natural speed. Keep the early 8-to-0 reveal. Compare the dry inks under the same wipe, then let viewers predict a second result. Leave the answer out of both the drawing and the captions until the narrator says “tiga”.
 
-For the one-minute *Pelat Stapler* episode, let viewers compare two identical-looking staples from the front before turning the sheets over. Keep the blue and yellow stacks recognizable through the close-up. Give viewers time to choose which fastening is easier to undo before naming the colour. For this recording, keep the demonstration and explanation flowing. Use just three short pauses, after the hook, before the close-up and before the answer. Time the individual actions to spoken words within each passage. Keep the length specific to this episode.
+For the one-minute *Pelat Stapler* episode, let viewers compare two identical-looking staples from the front before turning the sheets over. Keep the blue and yellow stacks recognizable through the close-up. Give viewers time to choose which fastening is easier to undo before naming the colour. For this recording, keep the demonstration and explanation flowing. Use just three short pauses, after the hook, before the close-up and before the answer. Time the individual actions to spoken words within each passage.
 
 | Time | Beat | What the viewer sees and hears |
 | --- | --- | --- |
 | 0–3 s | Kebiasaan | Show the object in use from frame zero. Pair the action with a short, high-contrast hook readable on mute (B41, B44). Open on the habit and save the explanation for later. |
-| 3–6 s | Anggapan | State what people expect to happen and why they do it. Mark the assumption as a belief. |
-| 6–10 s | Kejutan | Show a surprising result or comparison that raises a specific question. |
-| 10–24 s | Pembuktian | Follow one cause and its effect. Time each change on screen to the words explaining it. |
-| 24–30 s | Kesimpulan | Answer the opening question with one practical takeaway. Return silently to the opening action for the loop (B12, B41). |
+| 3–10 s | Anggapan | State what people expect to happen and why they do it. Mark the assumption as a belief. |
+| 10–20 s | Kejutan | Show a surprising result or comparison that raises a specific question. |
+| 20–53 s | Pembuktian | Follow one cause and its effect. Time each change on screen to the words explaining it. |
+| 53–60 s | Kesimpulan | Answer the opening question with one practical takeaway. Return silently to the opening action for the loop (B12, B41). |
 
 For example, open on a remote with an exposed battery. “Remote macet, baterainya kamu putar-putar?” Show the remote working again. “Kok bisa nyala lagi padahal baterainya masih sama?” Zoom in on the contact to explain how moving a loose battery can restore the connection. Make clear that the battery has gained no charge.
 
@@ -85,7 +85,7 @@ Six short ones are a small sample, and four of them stayed at 1,106 to 1,670. Th
 | Only a hand, leg or eye | 4 | 1,365 | 0 |
 | With people | 26 | 1,325 | 1 (*Bayi Digundul*, 29,094) |
 
-**Leaving people out is not the cause by itself**: the older objects-only Shorts did no better than those with people. The two new hits share a thing the viewer does with their own hands to a stuck everyday object, and a result visible at once ("diputar-putar", "dicoret-coret", "kok bisa ... lagi?"). *Lima Persen Baterai* (1,845 at 39 hours) is objects only too, but there the viewer only watches. **Choose the topic by the hand test: what does the viewer do to the object, and what changes at once?** Keep it objects only. Plan 25 to 35 seconds; a longer duration ian names is fine.
+**Leaving people out is not the cause by itself**: the older objects-only Shorts did no better than those with people. The two new hits share a thing the viewer does with their own hands to a stuck everyday object, and a result visible at once ("diputar-putar", "dicoret-coret", "kok bisa ... lagi?"). *Lima Persen Baterai* (1,845 at 39 hours) is objects only too, but there the viewer only watches. **Choose the topic by the hand test: what does the viewer do to the object, and what changes at once?** Keep it objects only.
 
 ian's reading (2026-12-26) is that the detailed object drew the viewers. The stills fit it: in both hits one object fills the frame with its real parts, while the story videos show small plain props beside people. The views cannot separate detail from the hand test yet, and *Lima Persen Baterai* had a large phone and an opened circuit without a lift. Apply both to the next Shorts.
 
@@ -95,7 +95,7 @@ ian's reading (2026-12-26) is that the detailed object drew the viewers. The sti
 
 *Pulpen Macet* at 17 hours 40 minutes: 31.1k views, 401 likes, **90.2% average percentage viewed**, first of the last 10 uploads. At 58 s that is about 52 s watched; the channel average in the 28-day report below was 55.19%. *Baterai Remote* stands at 44k and the channel at 127 subscribers, from 88 the evening before.
 
-- **Length is not the limit when the question stays open**: a 58 s Short held 90%. Keep 25 to 35 seconds as the plan when no length is named, and do not cut a proof only to be shorter.
+- **Length is not the limit when the question stays open**: a 58 s Short held 90%. Keep the full demonstration when it helps answer the opening question.
 - **Prefer a trick the viewer can try at home, safely, with things already there.** A viewer commented that they tried the pen trick and it worked. One comment is a hint, not proof.
 - **Title shape of both hits**: the stuck object, what the hand does, "Kok Bisa ... Lagi?". Use it for the next Shorts while the topic truly fits, and never promise a fix that does not work.
 
