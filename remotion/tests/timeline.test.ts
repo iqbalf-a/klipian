@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { validateStory } from "../src/schema.ts";
 import { SAFE } from "../src/tokens.ts";
-import { cameraOf, enterOf, framesOf, sequencePlan, totalFrames, transitionInto } from "../src/timeline.ts";
+import { cameraOf, enterOf, framesOf, pictureOf, sequencePlan, totalFrames, transitionInto } from "../src/timeline.ts";
 import { blink, cameraAt, easeInOut, emphasisFx, enterFx, exitFx, exprAt, isKeyword, lookAt, springAt } from "../src/motion.ts";
 
 const raw = JSON.parse(readFileSync(new URL("../stories/colokan-panas.json", import.meta.url), "utf8"));
@@ -20,6 +20,9 @@ const yes = (cond: boolean, what: string) => { n++; assert.ok(cond, what); };
 const plan = sequencePlan(story);
 const sumSeq = plan.reduce((a, p) => a + p.sequenceFrames, 0), sumOverlap = plan.reduce((a, p) => a + p.overlapAfter, 0);
 eq(totalFrames(story), 1260, "42 s at 30 fps");
+{ const { fps: _none, ...at30 } = story; eq(pictureOf(at30 as typeof story), { fps: 30, durationInFrames: 1260 }, "a video without fps stays at 30"); eq(pictureOf({ ...story, fps: 60 }), { fps: 60, durationInFrames: 2520 }, "B216: the same 42 s at 60 fps"); }
+eq(validateStory({ ...raw, fps: 60 }).ok, false, "B216: fps 60 is refused outside look ricks");
+eq(validateStory({ ...raw, look: "ricks", fps: 60 }).ok, true, "B216: look ricks takes it");
 eq(sumSeq - sumOverlap, 1260, "sequences minus overlaps = the beats' total");
 eq(plan.map((p) => p.from), [0, 90, 120, 270, 480, 720, 900, 1140], "each beat starts where the previous one ends");
 eq(transitionInto(story, 1).kind, "wipe", "the wipe into the sting");

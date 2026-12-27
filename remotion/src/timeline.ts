@@ -39,6 +39,9 @@ export function sequencePlan(story: StoryT): SequencePlan[] {
 
 export const totalFrames = (story: StoryT): number => story.beats.reduce((a, b) => a + framesOf(b.dur), 0);
 
+/** How fast a custom video is drawn and how many pictures that makes (B216). The beats stay on the 30 fps grid, so the seconds, the sound plan and the voice are the same at both speeds. */
+export const pictureOf = (story: StoryT) => { const fps = story.fps ?? FPS; return { fps, durationInFrames: Math.max(1, totalFrames(story) * (fps / FPS)) }; };
+
 export type EnterPlan = { kind: "pop" | "slide" | "fade-up" | "draw" | "none"; dir: "left" | "right" | "up" | "down"; delay: number; dur: number };
 
 /** What an item does when it appears, with the story's own words winning over the defaults. */

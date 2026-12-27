@@ -187,7 +187,7 @@ async function main() {
   await ensureBrowser({ browserExecutable, onBrowserDownload: () => ({ onProgress: ({ percent }) => progress("browser", percent * 100) }) });
   const serveUrl = await getBundle();
   if (cancelled) fail("cancelled");
-  const composition = await selectComposition({ serveUrl, id: compId, inputProps, chromiumOptions, browserExecutable, port, logLevel: "error" });
+  const composition = await selectComposition({ serveUrl, id: compId, inputProps, chromiumOptions, browserExecutable, port, logLevel: "error" }), k = composition.fps / FPS;   // k: 2 for a 60 fps video (B216); frames are counted on the 30 fps grid
 
   if (job.mode === "stills") {                             // one picture per beat of the story, into the folder `out` (named <beat id>.png)
     if (!story) fail("stills need a story");
@@ -196,7 +196,7 @@ async function main() {
     let start = 0;
     for (const [i, b] of story.beats.entries()) {
       if (cancelled) fail("cancelled");
-      const len = Math.round(b.dur * FPS), frame = start + Math.min(len - 1, Math.round(len * (job.at ?? 0.85)));
+      const len = Math.round(b.dur * FPS) * k, frame = start + Math.min(len - 1, Math.round(len * (job.at ?? 0.85)));
       start += len;
       const file = path.join(dir, `${b.id}.png`);
       await renderStill({ composition, serveUrl, output: file, frame, inputProps, chromiumOptions, browserExecutable, port, imageFormat: "png", cancelSignal, logLevel: "error" });
@@ -210,11 +210,11 @@ async function main() {
 
   if (job.mode === "still") {
     let frame = job.frame;
-    if (frame === undefined && job.time !== undefined) frame = Math.round(job.time * FPS);
+    if (frame === undefined && job.time !== undefined) frame = Math.round(job.time * composition.fps);
     if (frame === undefined && job.beat && story) {
       let start = 0;
       for (const b of story.beats) {
-        const len = Math.round(b.dur * FPS);
+        const len = Math.round(b.dur * FPS) * k;
         if (b.id === job.beat) { frame = start + Math.min(len - 1, Math.round(len * (job.at ?? 0.85))); break; }
         start += len;
       }

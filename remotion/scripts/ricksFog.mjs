@@ -29,7 +29,7 @@ export function fogFrames(rgb) {
 export function scanFog(file) {
   const result = spawnSync("ffmpeg", ["-v", "error", "-nostdin", "-xerror", "-i", file, "-an",
     "-vf", `scale=${width}:${height}`, "-fps_mode", "passthrough", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
-    { maxBuffer: 128 * 1024 * 1024 });
+    { maxBuffer: 256 * 1024 * 1024 });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error("Ricks fog check failed: " + result.stderr.toString().slice(-400));
   return fogFrames(result.stdout);

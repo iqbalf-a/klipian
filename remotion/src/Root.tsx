@@ -1,7 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { FunFact } from "./FunFact.tsx";
-import { FPS, totalFrames } from "./timeline.ts";
+import { FPS, pictureOf, totalFrames } from "./timeline.ts";
 import { Dissect3D, DISSECT_SECONDS } from "./Dissect3D.tsx";
 import { Models3D } from "./Models3D.tsx";
 import { AssetSheet, AssetSheetIso, AssetSheetLife } from "./AssetSheet.tsx";
@@ -133,8 +133,8 @@ export const Root: React.FC = () => (
   <Composition id="CardsDemo" component={CardsDemo} width={FRAME.width} height={FRAME.height} fps={FPS} durationInFrames={90} />
   {/* the custom videos (videos/<slug>/): each one reads its checked story and is registered by its folder name */}
   {VIDEOS.map((v) => (
-    <Composition key={v.id} id={v.id} component={themed[v.id]} width={FRAME.width} height={FRAME.height} fps={FRAME.fps} durationInFrames={totalFrames(v.story)}
-      defaultProps={{ story: v.story as StoryT }} calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, totalFrames(props.story)) })} />
+    <Composition key={v.id} id={v.id} component={themed[v.id]} width={FRAME.width} height={FRAME.height} {...pictureOf(v.story)}
+      defaultProps={{ story: v.story as StoryT }} calculateMetadata={({ props }) => pictureOf(props.story)} />
   ))}
   </>
 );
