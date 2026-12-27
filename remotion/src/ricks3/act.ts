@@ -11,7 +11,7 @@
      { t, glance: target, dur }                     look at the target for `dur` s, then back to the previous attend
      { t, stance: "rest"|"chest"|"listen"|"hip", hand?: "l"|"r" }   what the hand(s) do when nothing else asks (the default is rest; a hand never hangs straight in an acted line: use chest/listen/hip)
      { t, point: target, dur, hand?, lean?, dip? }  anticipate (pull back), thrust at the target with an overshoot, hold `dur` s, release; the body leans `lean` degrees (default 22) to it and the knees dip `dip` m (default 0.12) so the arm really gets there
-     { t, operate: { grip, gripL?, lean, height, bob?, stance? }, dur }   a repeating job with both hands on a moving point: grip(t) = world point (gripL(t): the left hand's own point, e.g. both hands over the ears, B116), lean(t) = degrees, height(t) = hip height in W, bob(t) = the signal the head follows a beat later; fades in and out over 0.4 s
+     { t, operate: { grip, gripL?, lean, height, bob?, stance?, carry? }, dur }   a repeating job with both hands on a moving point: grip(t) = world point (gripL(t): the left hand's own point, e.g. both hands over the ears, B116), lean(t) = degrees, height(t) = hip height in W, bob(t) = the signal the head follows a beat later; fades in and out over 0.4 s
      { t, talk: [[a, b], ...], accents?, beats?, lift?, seed? }     the mouth on the word times (a mouth shape every ~0.15 s), a nod + brow lift + lean on each accent, a free-hand beat at `beats` (default: the accents), the prop hand lifts at `lift`
      { t, face: "laugh"|"surprise"|"focus"|"talk"|"neutral", dur }   a face state held for dur s (and 0.45 s of grin after a laugh)
      { t, face: "smug"|"doubt"|"worried"|"angry"|"sheepish"|"regret"|"proud", dur }   a reacting face: eases in and out over 0.12 s, turns with the person, keeps its brows while they talk.
@@ -42,7 +42,7 @@ export type Beat =
   | { t: number; glance: Target; dur: number }
   | { t: number; stance: Stance; hand?: Hand }
   | { t: number; point: Target; dur: number; hand?: Hand; lean?: number; dip?: number }
-  | { t: number; dur: number; operate: { grip: (t: number) => Pt; gripL?: (t: number) => Pt; lean: (t: number) => number; height: (t: number) => number; bob?: (t: number) => number; stance?: number } }
+  | { t: number; dur: number; operate: { grip: (t: number) => Pt; gripL?: (t: number) => Pt; lean: (t: number) => number; height: (t: number) => number; bob?: (t: number) => number; stance?: number; /** B215: a wide thing carried before the chest hides the arms, they are not drawn again in front of it */ carry?: true } }
   | { t: number; talk: ([number, number] | [number, number, string])[]; accents?: number[]; beats?: number[]; lift?: number[]; seed?: number }
   | { t: number; face: FaceName; dur: number }
   | { t: number; hop: number; dur: number; laugh?: boolean }
@@ -318,7 +318,7 @@ export function makeCast(members: Member[], tracks: Record<string, Beat[]>, soli
       pose.drag = [tr(pose.lArm, before.lArm, 2, 0.8), tr(pose.rArm, before.rArm, 2, 0.8)];
       if (pose.leg && before.leg && S.bodyW === 0) pose.leg = pose.leg.map((l, i) => { const [dx, dy] = tr(l, before.leg![i], 2, 0.45); return [l[0] + dx, l[1] + dy * 0.5, l[2], l[3]] as Leg; }) as Pose["leg"];
     }
-    return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose, near: S.op && S.opW > 0.3 ? S.op.grip(t) : undefined, ...(crossed.length ? { crossed } : {}), ...(S.fb && MOODS.includes(S.fb.face) ? { mood: S.fb.face } : {}) };
+    return { key: m.name, person: m.person, W, x: P.x, y: S.hy, z: P.z, drop: 1.2 - S.hh, face: fin, pose, near: S.op && !S.op.carry && S.opW > 0.3 ? S.op.grip(t) : undefined, ...(crossed.length ? { crossed } : {}), ...(S.fb && MOODS.includes(S.fb.face) ? { mood: S.fb.face } : {}) };
   }
   return { members, place: (name: string, t: number) => { const p = place(name, t); return [p.x, p.z] as [number, number]; }, actors: (t: number, cam?: Cam) => members.map((m) => actor(m, t, cam)) };
 }
