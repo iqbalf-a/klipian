@@ -93,6 +93,13 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
    - **Test:** if the story can be told as "so remember to ...", write it again.
    - It asks for more anime peaks than a daily-life story. They are planned as always (DESIGN-blocky.md 14 y): each clearly bigger than the last, with calm lines between them.
 
+25. **The channel's people** (ian 2026-12-27; the profile photo and the banner show the same lead, `src/BlokTownArt.tsx`). They come from the wardrobe catalog (DESIGN-blocky.md 14 a, B218), for every new episode.
+   - **"Aku" is one person in every video:** `createHero(look)`, hair 14 "Poni perak" in casual clothes, B11 "Hoodie abu-abu"; B12 "Bomber hitam" is the other casual outfit. This is the default of every episode.
+   - **Everything else is optional, never a default** (ian 2026-12-27: "rambut dan baju selain kasual digunakan sesuai kondisi (optional) bukan default"). Use it only when the story gives a reason, and write that reason in TREATMENT.md: hair 11 "Belah hitam" (a disguise, another time, another version of him), B05 "Mantel syal merah" for action or adventure, B08 "Jaket biru emas" for a kingdom or a formal event. No reason in the story: hair 14 and casual clothes.
+   - He keeps his hair, face and build through the whole video; his clothes change only for a reason in the story (rule 22). He may look the same as in the last video.
+   - **Everybody else is `createNpc`**, varied by age, job and character, never in his hair or clothes.
+   - Episodes made before this keep the lead they have.
+
 ## Published
 
 - *Di Kota Ini, Gedung Pindah Tempat Tiap Malam* (`di-kota-ini-gedung-pindah-temp`): published, told by ian 2026-12-25. Do not re-render it with the newer city; its numbers belong here once ian shares them. Its topic (buildings that walk) is used.
