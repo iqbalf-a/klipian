@@ -18,6 +18,8 @@ Choose a habit familiar to viewers in Indonesia, at home, in the kitchen, on a d
 
 Plan **25–35 seconds**, aiming for **30 seconds** when no length is specified. This replaces the general B74 planning default for this profile. Respect explicit durations and let the recorded voice determine the final runtime. The times below illustrate a 30-second Short.
 
+**Write new narration without quizzes.** Keep the opening question. Show the result of each test directly, explain why it happens and close with a practical answer to the opening question. Skip “sekarang tebak”, requests to pick an answer and pauses for guessing. The predictions in the two completed episodes below are specific to those recordings.
+
 For the requested one-minute revision of *Spidol Permanen*, use the full second recording at its natural speed. Keep the early 8-to-0 reveal. Compare the dry inks under the same wipe, then let viewers predict a second result. Leave the answer out of both the drawing and the captions until the narrator says “tiga”. This episode's length does not change the channel default.
 
 For the one-minute *Pelat Stapler* episode, let viewers compare two identical-looking staples from the front before turning the sheets over. Keep the blue and yellow stacks recognizable through the close-up. Give viewers time to choose which fastening is easier to undo before naming the colour. For this recording, keep the demonstration and explanation flowing. Use just three short pauses, after the hook, before the close-up and before the answer. Time the individual actions to spoken words within each passage. Keep the length specific to this episode.
@@ -39,6 +41,8 @@ Keep any invitation to comment to one short question on the last line of the des
 Keep the object or phenomenon at the centre. Aim for roughly 40% object in use, 30% mechanism and 20% comparison or demonstration. Leave people out by default (2026-12-26); a hand pressing a button or a mouth blowing on soup is enough when the action needs one. Use any remaining time for the demonstration.
 
 **The object is the attraction: draw it as detailed as possible** (ian 2026-12-26: "walaupun gaya 2d tapi objek dibuat sedetail mungkin. menurut saya itu poin menariknya kenapa viewsnya naik dibanding story orang"). Follow B203 in `DESIGN-2d.md`. Prefer a topic whose object has many parts the viewer knows and an inside worth opening: a remote, a pen, a lighter, a zip, a tap. If the object is plain inside and out, choose another topic.
+
+**Put “INTIP” on every object in new Intip Yuk videos** (2026-12-27). As part of the surface detail in B203, give each object its own small, legible uppercase `INTIP` mark, including each item in a comparison. Choose a place a maker would use, such as the printed casing of the tape measure, the stitched tongue label on the shoe or the centre badge on the suction hook. Keep the mark attached to that surface through movement, rotation and zoom. Let it disappear naturally when the surface turns away or leaves the frame. Keep the working parts and the answer to the demonstration clear. Never add a fixed screen watermark.
 
 Choose the clearest 2D view for the evidence. A cutaway can expose a hidden contact, a close-up can show particles moving and a side-by-side comparison can isolate one changed condition. Keep the same object recognizable through the explanation.
 

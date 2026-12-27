@@ -9,21 +9,22 @@ export const story=json as unknown as StoryT;
 const p=makePlan(story);
 const titles:[number,string,string][]=[
  [4,"Tes pertama","Masih kering"],[p.tilt,"Coba lagi","Miringkan ke kanan"],[9.53,"Isi pompa","Pencet beberapa kali"],
- [p.wet,"Tes kedua","Tisunya basah!"],[13.29,"Air yang sama","Apa bedanya?"],[15.09,"Dasar botol","Ujung selang"],
- [17.65,"Posisi awal","Air di kiri"],[20.07,"Selang di kanan","Cuma udara"],[23.38,"Di dalam pompa","Kapan air naik?"],
+ [p.wet,"Tes kedua","Tisunya basah!"],[13.29,"Air yang sama","Apa bedanya?"],[23.38,"Di dalam pompa","Kapan air naik?"],
  [25.91,"Coba tebak","Tekan atau lepas?"],[p.release,"Air masuk","Saat dilepas!"],[30.08,"Pegas mengembang","Piston mundur"],
  [32.3,"Ruang membesar","Tekanan turun"],[35,"Dari botol","Air naik"],[37.22,"Sekarang tekan","Katup masuk menutup"],
  [39.53,"Piston maju","Air keluar"],[41.31,"Lepas lagi","Pompa terisi"],[44.06,"Uji terakhir","Miringkan ke kiri"],
- [46.13,"Perhatikan","Selang di udara"],[p.quiz,"Tisu baru","Sekali pencet"],[49.44,"Coba tebak","Basah atau kering?"],
- [p.answer,"Hasil tes","Basah!"],[52.76,"Di kepala botol","Air tersimpan"],[55.28,"Air tinggal sedikit?","Cari ujung selang"],
- [57.44,"Miringkan botol","Sampai terendam"]
+ [p.quiz,"Tisu baru","Sekali pencet"],[49.44,"Coba tebak","Basah atau kering?"],
+ [p.answer,"Hasil tes","Basah!"],[52.76,"Di kepala botol","Air tersimpan"]
 ];
 function heading(t:number){
  if(t<4)return <g opacity={1-e(t,3.54,3.94)}>
  {txt(540,245,112,"Kok cuma")}{box(212,281,656,153,36,Y)}{txt(540,396,132,"angin?",K)}
  </g>;
  const [a,kicker,headline]=titles.reduce((prev,row)=>row[0]<=t?row:prev,titles[0]);
- return <g opacity={1-e(t,59.02,59.29)}><TopText kicker={kicker} headline={headline} t={t-a+.04} onDark/></g>;
+ // The bottle continues above the frame in the three hose close-ups.
+ const visible=1-e(t,14.14,14.46)+e(t,23.38,23.68)
+   -e(t,44.69,45)+e(t,48.05,48.3)-e(t,54.56,54.79);
+ return <g opacity={visible}><TopText kicker={kicker} headline={headline} t={t-a+.04} onDark/></g>;
 }
 const tile=mixTone(denim,pine,.64),grout=mixTone(tile,night,.44);
 function room(t:number){
@@ -67,7 +68,10 @@ function camera(t:number){
  const i=keys.reduce((prev,k,j)=>k[0]<=t?j:prev,0),a=keys[i],b=keys[i+1]??a;
  const u=a===b?0:e(t,a[0],b[0]);
  const [_,x,y,z,tilt]=a.map((n,j)=>n+(b[j]-n)*u);
- return tr(540,937+6*Math.sin(4*t),z,tilt*motion(t).angle)+' translate('+-x+' '+-y+')';
+ // Keep the pump roof (local y = -146) below the title when viewed in section.
+ const scale=tilt===0?Math.min(z,590/(y+150)):z;
+ const centre=937+6*Math.sin(4*t)+43*(1-e(t,1.48,2.42));
+ return tr(540,centre,scale,tilt*motion(t).angle)+' translate('+-x+' '+-y+')';
 }
 function props(t:number){
  const air=t<7;
@@ -95,8 +99,7 @@ function Scene({index,t,beat}:SceneProps){
  const time=loop?0:now;
  return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
  {room(time)}
- <defs><clipPath id="action"><rect x={0} y={time>4?355:0} width={1080} height={1920}/></clipPath></defs>
- <g clipPath="url(#action)" opacity={loop?e(now,59.3,59.62):1-e(now,59.09,59.3)}>{props(time)}</g>
+ <g opacity={loop?e(now,59.3,59.62):1-e(now,59.09,59.3)}>{props(time)}</g>
  {loop?<g opacity={e(now,59.31,59.72)}>{heading(0)}</g>:heading(time)}
  {now>48.75&&now<51.66&&quiz(now)}
  {index!==0&&!loop&&beat.words&&t>=beat.words[0].a&&<CaptionLayer beat={beat} t={t}/>}

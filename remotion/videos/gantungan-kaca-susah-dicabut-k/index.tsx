@@ -8,28 +8,35 @@ import json from "./story.json";
 export const story=json as unknown as StoryT;
 const p=makePlan(story);
 const titles:[number,string,string][]=[
- [3.45,"Tes pertama","Tarik kaitnya"],[6.1,"Karet melar","Tetap nempel"],[9.43,"Coba lihat","Ada tonjolan kecil"],
- [12.6,"Tes kedua","Angkat sedikit"],[15.89,"Satu sentuhan","Langsung copot!"],[17.39,"Kecil sekali","Apa fungsinya?"],
- [21.51,"Lihat dari samping","Di balik karet"],[23.89,"Tekan ke kaca","Karet memipih"],
- [25.42,"Cek tepinya","Udara keluar"],[28.46,"Lepas tekanan","Karet melengkung"],[31.02,"Tepi karet","Masih rapat"],
- [33.3,"Rongga membesar","Tekanan turun"],[36.86,"Bandingkan","Dorongan udara"],[38.98,"Tekanan dari luar","Tetap nempel"],
- [41.09,"Buka celah","Pinggir terangkat"],[42.65,"Lewat celah","Udara masuk"],[44.14,"Tekanan sama","Karet lepas"],
- [45.8,"Sekarang tebak","Tanpa kaca?"],[47.93,"Dua gantungan","Tekan berhadapan"],[50.12,"Kalau dilepas","Bisa nempel?"],
+ [3.45,"Tes pertama","Tarik kaitnya"],[6.1,"Karet melar","Tetap nempel"],[9.37,"Coba lihat","Ada tonjolan kecil"],
+ [15.89,"Satu sentuhan","Copot!"],[17.31,"Kecil sekali","Apa fungsinya?"],
+ [21.4,"Dari samping","Di balik karet"],[23.89,"Tekan ke kaca","Karet pipih"],
+ [25.42,"Cek tepinya","Udara keluar"],[28.46,"Lepas tekanan","Melengkung"],[31.02,"Tepi karet","Masih rapat"],
+ [36.86,"Bandingkan","Tekanan luar"],[38.98,"Tekanan dari luar","Tetap nempel"],
+ [41.09,"Buka celah","Tepi terangkat"],[42.65,"Lewat celah","Udara masuk"],[44.14,"Tekanan sama","Karet lepas"],
+ [45.6,"Sekarang tebak","Tanpa kaca?"],[47.93,"Dua gantungan","Tekan berhadapan"],[50.12,"Kalau dilepas","Bisa nempel?"],
  [p.answer,"Jawaban","Bisa!"],[53.71,"Bibir bertemu","Tertutup rapat"],[55.99,"Buka satu sisi","Angkat tepinya"],
  [58.41,"Udara masuk","Terpisah!"]
 ];
+function sideView(t:number){
+ return (t>=3.4&&t<9.37)||(t>=12.55&&t<17.31)||(t>=21.4&&t<45.6);
+}
 function heading(t:number){
  if(t<3.45)return <g opacity={1-e(t,3.09,3.41)}>
  {txt(540,233,113,"Kok susah")}{box(155,266,770,149,38,Y)}{txt(540,381,127,"dicabut?",K)}
  </g>;
  const [a,kicker,headline]=titles.reduce((prev,row)=>row[0]<=t?row:prev,titles[0]);
- return <g opacity={1-e(t,59.04,59.3)}><TopText kicker={kicker} headline={headline} t={t-a+.05} onDark/></g>;
+ // Keep type to the right of the pane. Give the fingertip and pressure
+ // close-ups the entire frame while they cross the title area.
+ const visible=1-e(t,12.19,12.53)+e(t,15.87,16.17)
+   -e(t,32.43,32.71)+e(t,36.86,37.29)-e(t,59.04,59.3);
+ return <g transform={sideView(t)?tr(379,35,.85):undefined} opacity={visible}>
+ <TopText kicker={kicker} headline={headline} t={t-a+.05} onDark/></g>;
 }
 const topColor=mixTone(denim,night,.71),mid=mixTone(denim,slate,.48),dusk=mixTone(denim,mint,.36);
 function windowView(t:number,glass:boolean){
  return <>
- {box(0,0,1080,1920,1,topColor)}
- {box(0,384,1080,1536,0,mid,.52)}
+ {box(0,0,1080,1920,1,mixTone(topColor,mid,.52))}
  <g transform={tr(-14+12*Math.cos(t*1.3),0)}>
  {many(8,i=>{
  const y=1180+(i*173)%340;
@@ -106,13 +113,11 @@ function sceneObjects(t:number){
 }
 function Scene({index,t,beat}:SceneProps){
  const now=p.starts[index]+t,loop=now>=p.end,time=loop?0:now;
- const glass=time<3.4||(time>=9.37&&time<12.55)||(time>=17.31&&time<21.4);
+ const glass=time<45.6&&!sideView(time);
  return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
  {windowView(time,glass)}
- <defs><clipPath id="stage"><rect x={0} y={time<3.4?421:356} width={1080} height={1564}/></clipPath></defs>
- <g clipPath={glass?"url(#stage)":undefined} opacity={loop?e(now,59.3,59.61):1-e(now,59.11,59.3)}>
+ <g opacity={loop?e(now,59.3,59.61):1-e(now,59.11,59.3)}>
  <g transform={lens(time,keys)}>{sceneObjects(time)}</g></g>
- {!glass&&box(0,0,1080,356,0,topColor)}
  {loop?<g opacity={e(now,59.31,59.72)}>{heading(0)}</g>:heading(time)}
  {now>50.12&&now<52.6&&<g transform={tr(540,1410,1+.026*Math.sin(t*8))} opacity={e(now,50.12,50.46)-e(now,52.39,52.57)}>
  {dot(0,0,88,night)}{txt(0,37,111,"?",Y)}

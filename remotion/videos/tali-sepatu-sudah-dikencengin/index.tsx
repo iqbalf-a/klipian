@@ -14,8 +14,7 @@ const titles:[number,string,string][]=[
  [20.69,"Silangan kedua","Ikat seperti biasa"],[21.98,"Kedua kuping","Kanan di atas"],
  [24.48,"Lihat bedanya","Melintang!"],[26.46,"Satu langkah diubah","Bandingkan pitanya"],
  [28.45,"Ikatan awal","Saat menapak"],[30.15,"Gerak lambat","Simpul melonggar"],
- [32.38,"Kaki mengayun","Perhatikan ujungnya"],[34.5,"Ujung bebas","Ikut menyentak"],
- [36.13,"Kuping mengecil","Hampir lepas"],[37.66,"Tali tertarik","Lolos!"],
+ [32.38,"Kaki mengayun","Perhatikan ujungnya"],
  [39.01,"Dua silangan","Berlawanan arah"],[41.74,"Pita melintang","Lebih tahan"],
  [44,"Sekarang tebak","Kalau dibalik?"],[45.67,"Silangan pertama","Kanan di atas"],[47.08,"Kedua kuping","Kiri di atas"],
  [49.42,"Arah pitanya","Mana yang benar?"],[p.answer,"Jawaban","Melintang!"],
@@ -26,10 +25,19 @@ function heading(t:number){
  {txt(540,246,112,"Kok lepas")}{box(299,274,482,146,33,Y)}{txt(540,386,126,"lagi?",K)}
  </g>;
  const [a,kicker,headline]=titles.reduce((prev,row)=>row[0]<=t?row:prev,titles[0]);
- return <g opacity={1-e(t,58.95,59.28)}><TopText kicker={kicker} headline={headline} t={t-a+.05} onDark/></g>;
+ const visible=1-e(t,33.53,33.87)+e(t,38.95,39.2)-e(t,58.95,59.28);
+ return <g opacity={visible}><TopText kicker={kicker} headline={headline} t={t-a+.05} onDark/></g>;
 }
-function top(t:number,z:number,cy:number,strings:React.ReactNode){
- return <g transform={tr(540,cy+Math.sin(t*4)*6,z)}>{sneaker()}{strings}</g>
+const fitZoom=(zoom:number)=>1.14+(zoom-1.19)*.39;
+function top(t:number,zoom:number,cy:number,strings:React.ReactNode){
+ // The stitched toe extends 576 units above the knot. Keep the whole
+ // curve below the headline except in the title-free slow motion shot.
+ const close=t>=33.89&&t<38.95;
+ const choices=e(t,48.5,49.3)-e(t,p.answer,p.answer+.46);
+ const z=close?zoom*.84:fitZoom(zoom)-.26*choices;
+ const clearance=335+125*(1-e(t,2.79,3.23));
+ const y=close?cy:Math.max(cy-85*choices,clearance+576*z);
+ return <g transform={tr(540,y+Math.sin(t*4)*6,z)}>{sneaker()}{strings}</g>
 }
 function pair(t:number,highlight:boolean){
  const slide=e(t,26.3,26.98);
@@ -38,7 +46,8 @@ function pair(t:number,highlight:boolean){
  const x=i?803:277;
  const cx=i?540+263*slide:x-472*(1-slide);
  const scale=.9+.04*Math.sin(t*2+i)+.08*focus;
- return <g transform={tr(cx,1017+slide*(33+10*Math.sin(t*3+i)),i?1.26+(scale-1.26)*slide:scale)}>
+ const startZoom=fitZoom(1.26);
+ return <g transform={tr(cx,1017+slide*(33+10*Math.sin(t*3+i)),i?startZoom+(scale-startZoom)*slide:scale)}>
  {sneaker()}{bow(t,i===0)}
  <g opacity={slide}>{box(-213,423,426,99,30,focus>.35?Y:night)}
  {txt(0,492,58,i?'Melintang':'Memanjang',focus>.35?K:W)}</g>
@@ -118,8 +127,7 @@ function Scene({index,t,beat}:SceneProps){
  const now=p.starts[index]+t,loop=now>=p.end,time=loop?0:now;
  return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
  {track(time)}
- <defs><clipPath id="stage"><rect x={0} y={time<3.23?425:348} width={1080} height={1572}/></clipPath></defs>
- <g clipPath="url(#stage)" opacity={loop?e(now,59.3,59.66):1-e(now,59.08,59.3)}>{lesson(time)}</g>
+ <g opacity={loop?e(now,59.3,59.66):1-e(now,59.08,59.3)}>{lesson(time)}</g>
  {loop?<g opacity={e(now,59.32,59.75)}>{heading(0)}</g>:heading(time)}
  {index!==0&&!loop&&beat.words&&t>=beat.words[0].a&&<CaptionLayer beat={beat} t={t}/>}
  </svg>

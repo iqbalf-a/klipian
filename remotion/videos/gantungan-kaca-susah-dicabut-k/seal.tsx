@@ -43,8 +43,8 @@ export function profile(d:number,peel:number,extend:number,cool=false){
 }
 function finger(){
  return <g>
- {shape("M-31 -388 Q-12 -450 54 -414 L52 -56 Q52 -9 18 0 Q-28 6 -33 -49Z",SKIN_B)}
- {shape("M-30 -375 H43 L39 -55 Q38 -12 8 -8 Q-23 -9 -26 -49Z",SKIN_A)}
+ {shape("M-31 -850 H54 L52 -56 Q52 -9 18 0 Q-28 6 -33 -49Z",SKIN_B)}
+ {shape("M-30 -850 H43 L39 -55 Q38 -12 8 -8 Q-23 -9 -26 -49Z",SKIN_A)}
  {box(-23,-84,52,62,21,SKIN_B)}
  {box(-21,-81,49,57,19,mixTone(SKIN_A,W,.45))}
  {line("M-13 -44 Q-11 -27 12 -32",W,5,.7)}
