@@ -7,12 +7,12 @@
     "Wajan Baru Dibakar Sampai Hitam, Kok Malah Anti Lengket?",
     "Wajan Kinclong Kalah Sama Wajan Gosong"
   ],
-  "duration": 75.14,
+  "duration": 80.28,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.26,
+      "dur": 3.2,
       "narration": "Cak Imron membakar wajan barunya sampai gosong.",
       "text": "Wajan baru dibakar!",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "saingan",
       "kind": "normal",
-      "dur": 6.51,
+      "dur": 5.74,
       "narration": "Di sebelahnya, Bang Dedi juga jual nasi goreng. Yang terbaik dapat lapak depan stasiun.",
       "text": "Rebutan lapak depan stasiun",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 3.72,
+      "dur": 4.58,
       "narration": "Dedi terbahak. \"Belum jualan kok sudah gosong, Cak?\"",
       "text": "Ejekan Dedi",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "bakar",
       "kind": "normal",
-      "dur": 7.91,
+      "dur": 11.0,
       "narration": "Imron malah membesarkan api. Wajannya mencokelat, membiru, lalu menghitam. Ia oles minyak tipis, dibakar lagi. Tiga kali!",
       "text": "Oles, bakar, tiga kali",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "kinclong",
       "kind": "normal",
-      "dur": 4.19,
+      "dur": 3.94,
       "narration": "Wajan Dedi masih kinclong. Pembeli sampai bercermin di situ.",
       "text": "Wajan Dedi masih kinclong",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "lengket",
       "kind": "normal",
-      "dur": 6.05,
+      "dur": 8.26,
       "narration": "Telur pertama masuk. Lengket! Dedi mengeroknya, telurnya malah hancur. Nasinya ikut menempel segumpal.",
       "text": "Telurnya lengket",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "abstrak",
       "kind": "normal",
-      "dur": 3.72,
+      "dur": 4.6,
       "narration": "Dedi menyodorkan piringnya. \"Telur abstrak, Bu. Menu baru!\"",
       "text": "Menu baru Dedi",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "luncur",
       "kind": "normal",
-      "dur": 4.19,
+      "dur": 3.72,
       "narration": "Di wajan hitam Imron, telurnya meluncur sendiri ke piring.",
       "text": "Telur Imron meluncur",
       "scene": {
@@ -156,7 +156,7 @@
     {
       "id": "karat",
       "kind": "normal",
-      "dur": 6.98,
+      "dur": 7.76,
       "narration": "Malamnya, Dedi menggosok wajannya sampai mengilap, lalu meninggalkannya basah. Paginya, wajan itu penuh bintik oranye.",
       "text": "Paginya berbintik oranye",
       "scene": {
@@ -174,7 +174,7 @@
     {
       "id": "usap",
       "kind": "normal",
-      "dur": 6.51,
+      "dur": 7.3,
       "narration": "Pengelola pasar mengusap kedua wajan. Dari wajan Dedi, jarinya oranye. Dari wajan Imron, bersih.",
       "text": "Jari siapa yang oranye?",
       "scene": {
@@ -192,7 +192,7 @@
     {
       "id": "rahasia",
       "kind": "normal",
-      "dur": 12.56,
+      "dur": 10.04,
       "narration": "Rahasianya, baja polos gampang lengket dan berkarat. Minyak tipis yang dipanaskan akan mengeras dan menempel di logamnya. Lapisan itulah yang menahan karat dan bikin telur gampang lepas.",
       "text": "Minyak jadi lapisan pelindung",
       "scene": {
@@ -210,7 +210,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 8.84,
+      "dur": 9.44,
       "narration": "Lapak depan stasiun jatuh ke Imron. Besoknya, Dedi datang memeluk wajannya. \"Cak, tolong gosongkan punyaku!\" Imron langsung menyalakan api.",
       "text": "Tolong gosongkan punyaku!",
       "scene": {

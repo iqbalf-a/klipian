@@ -1,0 +1,49 @@
+/* The explain card, drawn for this topic, a pure function of the video's seconds `t`: the wok's steel cut open and seen very close.
+   Part 1 ("baja polos gampang lengket dan berkarat"): the bare steel is full of pits; the egg runs into them and hangs on, water eats orange rust into it.
+   Part 2 ("minyak tipis yang dipanaskan akan mengeras dan menempel"): thin oil fills the pits, the fire comes up from below, the oil turns dark and hard.
+   Part 3 ("lapisan itulah yang menahan karat dan bikin telur gampang lepas"): water runs off it and the egg slides away over it. */
+import React from "react";
+import { rnd } from "../../src/ricks3/core.ts";
+import { CUT_END, IRIS, T } from "./cast.ts";
+
+const c01 = (v: number) => Math.min(1, Math.max(0, v)), ease = (u: number) => { const k = c01(u); return k * k * (3 - 2 * k); };
+const FONT = "Outfit, Arial Black, sans-serif", INK = "#1a1622", TOPY = 985;
+const Tag: React.FC<{ x: number; y: number; text: string; k: number; bg?: string; fg?: string; fs?: number }> = ({ x, y, text, k, bg = "#fff6dc", fg = INK, fs = 70 }) => k <= 0 ? null : <g transform={`translate(${x} ${y}) scale(${k})`}><rect x={-text.length * fs * 0.38 - 38} y={-fs * 0.8} width={text.length * fs * 0.76 + 76} height={fs * 1.6} rx={26} fill={bg} stroke={INK} strokeWidth={8} /><text textAnchor="middle" y={fs * 0.36} fontFamily={FONT} fontWeight={900} fontSize={fs} fill={fg}>{text}</text></g>;
+/** the bare steel's edge: hills and pits */
+const edge = (x: number) => TOPY + 34 + 30 * Math.sin(x / 31) + 17 * Math.sin(x / 13 + 2) + 9 * Math.sin(x / 7.3);
+const along = (a: number, b: number, f: (x: number) => number, step = 6) => { const out: string[] = []; for (let x = a; b > a ? x <= b : x >= b; x += b > a ? step : -step) out.push(`${x.toFixed(0)} ${f(x).toFixed(1)}`); return out.join(" L"); };
+const mix = (a: number[], b: number[], u: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * u)).join(",")})`;
+const flame = (x: number, h: number, w: number, s: number) => `M${x - w} 1960 C${x - w * 1.1} ${1960 - h * 0.45} ${x - w * 0.1 + s} ${1960 - h * 0.5} ${x + s} ${1960 - h} C${x + w * 0.5 + s} ${1960 - h * 0.6} ${x + w * 1.2} ${1960 - h * 0.4} ${x + w} 1960Z`;
+/** the egg cut in half: its foot follows `foot`, `up` lifts the body off it */
+const EggCut: React.FC<{ x: number; up: number; foot: (x: number) => number; tilt?: number; look?: number }> = ({ x, up, foot, tilt = 0 }) => <g transform={`rotate(${tilt} ${x} ${TOPY})`}>
+  <path d={`M${along(x - 236, x + 236, (q) => (up > 0 ? foot(q) - up * (0.35 + 0.65 * Math.abs(Math.sin(q / 31))) : foot(q)))} C${x + 262} ${TOPY - 46 - up} ${x + 176} ${TOPY - 62 - up} ${x + 128} ${TOPY - 74 - up} C${x + 96} ${TOPY - 214 - up} ${x - 96} ${TOPY - 214 - up} ${x - 128} ${TOPY - 74 - up} C${x - 176} ${TOPY - 62 - up} ${x - 262} ${TOPY - 46 - up} ${x - 236} ${foot(x - 236).toFixed(1)}Z`} fill="#fffdf4" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+  <path d={`M${x - 108} ${TOPY - 72 - up} C${x - 92} ${TOPY - 190 - up} ${x + 92} ${TOPY - 190 - up} ${x + 108} ${TOPY - 72 - up} Q${x} ${TOPY - 40 - up} ${x - 108} ${TOPY - 72 - up}Z`} fill="#ffab0f" stroke={INK} strokeWidth={8} strokeLinejoin="round" /><ellipse cx={x - 38} cy={TOPY - 128 - up} rx={26} ry={14} fill="#ffe08a" transform={`rotate(-24 ${x - 38} ${TOPY - 128 - up})`} /></g>;
+const Drop: React.FC<{ x: number; y: number; s: number; flat?: number }> = ({ x, y, s, flat = 0 }) => <g transform={`translate(${x} ${y}) scale(${s * (1 + 0.35 * flat)} ${s * (1 - 0.35 * flat)})`}><path d="M0 -74 C24 -36 46 -18 46 12 C46 42 24 58 0 58 C-24 58 -46 42 -46 12 C-46 -18 -24 -36 0 -74Z" fill="#53b9ee" stroke={INK} strokeWidth={8} strokeLinejoin="round" /><path d="M-24 14 q2 22 20 27" stroke="#dff4ff" strokeWidth={9} strokeLinecap="round" fill="none" /></g>;
+
+export const Cutaway: React.FC<{ t: number }> = ({ t }) => {
+  const enter = ease((t - IRIS[0]) / 0.5), pull = ease((t - T.lengket2 + 0.05) / 0.3), away = ease((t - T.minyak2 + 0.28) / 0.3), rust = ease((t - T.karat + 0.05) / 0.5) * (1 - away), oil = ease((t - T.minyak2 + 0.05) / 0.55), heat = ease((t - T.panas + 0.1) / 0.35) * (1 - ease((t - T.lapisan + 0.1) / 0.5)), hard = ease((t - T.keras + 0.25) / 0.7), bond = ease((t - T.tempel) / 0.3);
+  const flow = 1120 * oil, layer = (x: number) => TOPY + 4 * Math.sin(x / 90 + t * 3) * (1 - hard), glide = c01((t - T.telurC + 0.35) / (CUT_END - T.telurC + 0.1)), run = 300 + 1050 * glide ** 1.5, part3 = t > T.lapisan - 0.1;
+  const fall = (t0: number, x: number, dir: number) => { const u = t - t0; if (u < 0) return null; const land = 0.32; return u < land ? { x, y: 420 + (TOPY - 480) * (u / land) ** 2, flat: 0 } : { x: x + dir * 560 * (u - land), y: TOPY - 58 - 120 * Math.abs(Math.sin((u - land) * 6)) * Math.exp(-1.6 * (u - land)), flat: 0.6 * Math.exp(-7 * (u - land)) }; };
+  return <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+    <defs><linearGradient id="belakang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#123f52" /><stop offset="0.55" stopColor="#1f7f78" /></linearGradient><linearGradient id="baja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c3ccd8" /><stop offset="1" stopColor={mix([112, 124, 146], [214, 92, 48], heat)} /></linearGradient></defs>
+    <rect width={1080} height={1920} fill="url(#belakang)" />{Array.from({ length: 9 }, (_, i) => <circle key={i} cx={1080 * rnd(i + 3)} cy={860 * rnd(i + 31)} r={70 + 110 * rnd(i + 7)} fill="#ffffff" opacity={0.035} />)}
+    {/* the fire below, then the steel with its grain */}
+    {heat > 0 && ["#ff5a12", "#ff9a1c", "#ffe27a"].map((c, k) => <g key={c}>{Array.from({ length: 8 }, (_, i) => <path key={i} d={flame(70 + i * 135, (440 - 110 * k) * heat * (0.82 + 0.2 * Math.sin(t * 13 + i * 2 + k)), 86 - 20 * k, 18 * Math.sin(t * 9 + i))} fill={c} stroke={k ? "none" : INK} strokeWidth={7} />)}</g>)}
+    <path d={`M-20 1660 L${along(-20, 1100, edge)} L1100 1660Z`} fill="url(#baja)" stroke={INK} strokeWidth={11} strokeLinejoin="round" />
+    {Array.from({ length: 34 }, (_, i) => { const x = 1080 * rnd(i + 200), y = 1130 + 470 * rnd(i + 240); return <path key={i} d={`M${x} ${y} l${34 + 40 * rnd(i)} ${-14 - 12 * rnd(i + 3)}`} stroke={i % 2 ? "#e4eaf2" : "#7c889e"} strokeWidth={8} strokeLinecap="round" opacity={0.75} />; })}
+    {/* rust eats down from the pits */}
+    {rust > 0 && Array.from({ length: 15 }, (_, i) => { const x = 610 + i * 34, y = edge(x), r = (24 + 26 * rnd(i + 60)) * rust * (0.7 + 0.5 * rnd(i)); return <circle key={i} cx={x} cy={y + 12} r={r} fill={["#f0701a", "#c94f12", "#ff8f36"][i % 3]} stroke="#8a2f0a" strokeWidth={4} />; })}
+    {/* the oil runs in, fills the pits, turns dark and hard */}
+    {oil > 0 && <><path d={`M-20 ${layer(-20)} L${along(-20, Math.max(-14, flow - 20), layer, 10)} Q${flow + 14} ${TOPY + 20} ${flow - 20} ${edge(flow - 20).toFixed(1)} L${along(flow - 20, -20, edge)}Z`} fill={mix([255, 190, 60], [38, 28, 34], hard)} stroke={INK} strokeWidth={9} strokeLinejoin="round" opacity={0.9 + 0.1 * hard} />{flow > 200 && <path d={`M30 ${TOPY + 15} H${Math.min(1050, flow - 60)}`} stroke={mix([255, 240, 170], [150, 130, 150], hard)} strokeWidth={8} strokeLinecap="round" strokeDasharray="150 46 60 40" strokeDashoffset={-60 * t * (part3 ? 1.5 : 0.4)} fill="none" />}</>}
+    {heat > 0.3 && hard < 0.9 && Array.from({ length: 7 }, (_, i) => { const u = (t * 0.9 + rnd(i)) % 1; return <path key={i} d={`M${90 + i * 150} ${TOPY - 30 - 190 * u} q26 -26 0 -52 q-26 -26 0 -52`} stroke="#ffffff" strokeWidth={11} strokeLinecap="round" fill="none" opacity={0.55 * Math.sin(Math.PI * u)} />; })}
+    {bond > 0 && t < T.lapisan + 0.2 && Array.from({ length: 6 }, (_, i) => { const x = 120 + i * 168, y = edge(x) + 26; return <g key={i} transform={`translate(${x} ${y}) scale(${bond * (1 - ease((t - T.lapisan) / 0.2))})`}><path d="M0 -34 V34 M-18 12 L0 34 L18 12" stroke="#ffd447" strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" fill="none" /></g>; })}
+    {/* part 1: the egg that hangs on, the drop that stays */}
+    {away < 1 && <g transform={`translate(0 ${-900 * away})`}><EggCut x={300} up={(0.5 + 0.5 * Math.sin(t * 15)) * 26 * pull + 46 * pull} foot={edge} tilt={1.6 * pull * Math.sin(t * 11)} />{t > T.lengket2 && (() => { const u = c01((t - T.lengket2 - 0.02) / 0.3); return <Drop x={850} y={420 + (TOPY - 455) * u * u} s={1.25 * (1 - 0.85 * rust)} flat={0.5 * rust} />; })()}</g>}
+    {/* part 3: water runs off, the egg slides away */}
+    {part3 && [fall(T.tahan - 0.42, 700, 1), fall(T.tahan - 0.12, 420, -1), fall(T.tahan + 0.2, 640, 1)].map((d, i) => d && <Drop key={i} x={d.x} y={d.y} s={1.05 - 0.15 * i} flat={d.flat} />)}
+    {t > T.telurC - 0.75 && <g transform={`translate(0 ${-760 * (1 - ease((t - T.telurC + 0.75) / 0.4))})`}><EggCut x={run} up={0} foot={() => TOPY - 6} tilt={-2.5 * Math.sin(Math.PI * glide)} />{glide > 0.12 && [0, 1, 2].map((i) => <path key={i} d={`M${run - 290 - 26 * i} ${TOPY - 40 - i * 46} h${-90 - 130 * glide}`} stroke="#ffffff" strokeWidth={12} strokeLinecap="round" opacity={0.75} />)}</g>}
+    <Tag x={540} y={300} text={!oil ? "BAJA POLOS" : hard < 0.5 ? "MINYAK TIPIS" : "LAPISAN KERAS"} k={!oil ? ease((t - T.baja + 0.1) / 0.25) : hard < 0.5 ? ease((t - T.minyak2) / 0.25) : ease((t - T.keras) / 0.25)} bg={!oil ? "#dfe6ee" : hard < 0.5 ? "#ffc93a" : "#2a2028"} fg={hard >= 0.5 ? "#ffd447" : INK} />
+    <Tag x={540} y={455} text="BERKARAT!" k={ease((t - T.karat) / 0.2) * (1 - away)} bg="#f0701a" fg="#fff6dc" fs={56} /><Tag x={540} y={455} text="TAHAN KARAT" k={ease((t - T.tahan) / 0.2) * (1 - ease((t - T.telurC + 0.1) / 0.15))} bg="#2f9a5a" fg="#fff6dc" fs={56} /><Tag x={540} y={455} text="TELUR LEPAS" k={ease((t - T.telurC - 0.05) / 0.2)} bg="#2f9a5a" fg="#fff6dc" fs={56} />
+    <rect width={1080} height={1920} fill="#000" opacity={0.25 * (1 - enter)} />
+  </svg>;
+};
