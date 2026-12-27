@@ -515,6 +515,11 @@ export class Avatar15 {
     this.lean.position.y = HIP_Y + v("rootY");
   }
 
+  /** Attachment points for fitted clothing and hair that follow the pose. */
+  wardrobeAnchors() {
+    return { head: this.head, torso: this.lean, shoulder: this.shoulder, elbow: this.elbow, hip: this.hip };
+  }
+
   handAnchor(s: "L" | "R") { return this.hand[s]; }
   ankleAnchor(s: "L" | "R") { return this.ankle[s]; }
 }

@@ -84,7 +84,8 @@ export const walk = (ph: number, amp = 1) => {
 };
 /** a caping in one of three straw tones, for a cast that wears one */
 export const caping = (k: number) => ({ kind: "caping", color: ["#d9b46a", "#e6cf8f", "#c79c4e"][k % 3] });
-/** a cast member: skin, hair, outfit from the palettes by k (vary k across the cast), a face name from EXPRESSIONS; extra overrides any part */
+/** For the Soft 3D lead (hair 14 or 11) and matching NPC catalog, see createHero and createNpc in wardrobe.ts.
+ * This generic cast member uses palettes by k and a face name from EXPRESSIONS. Extra overrides any part. */
 export const person = (k: number, face: string, extra: Partial<CharacterDef> = {}) => {
   const def: CharacterDef = {
     skin: SKINS[k % SKINS.length], hair: { style: HAIRS[k % HAIRS.length], color: k % 4 ? "#1d1a1c" : "#5a321c" },
