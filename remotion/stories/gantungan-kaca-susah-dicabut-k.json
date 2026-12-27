@@ -1,0 +1,135 @@
+{
+  "bible": 1,
+  "question": "Gantungan Kaca Susah Dicabut, Kok Diangkat Pinggirnya Langsung Copot?",
+  "titles": [
+    "Gantungan Kaca Susah Dicabut, Kok Diangkat Pinggirnya Langsung Copot?",
+    "Kenapa Gantungan Karet Punya Kuping Kecil di Pinggir?",
+    "Dua Gantungan Karet Tanpa Kaca, Bisa Saling Nempel?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Kok *susah dicabut?*",
+  "music": {
+    "track": "bed-breeze"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Kok gantungan ini susah banget dicabut?",
+      "text": "Kok susah dicabut?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok susah dicabut?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pinggir",
+      "kind": "normal",
+      "dur": 19,
+      "narration": "Kita tarik kaitnya lurus ke belakang. Karetnya sampai melar, tapi masih nempel di kaca. Lihat tonjolan kecil di pinggir karet. Coba angkat sedikit pakai ujung jari. Loh, langsung copot! Kok bagian sekecil itu bisa bikin seluruh gantungan lepas?",
+      "text": "Angkat sedikit",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "udara",
+      "kind": "result",
+      "dur": 30,
+      "narration": "Lihat dari samping. Saat karetnya ditekan ke kaca, sebagian udara di bawahnya terdorong keluar. Begitu kita lepas, karetnya melengkung lagi, tapi pinggirnya masih rapat. Rongganya membesar, tekanan udaranya turun. Udara luar menekan lebih kuat, jadi karetnya tetap nempel. Begitu pinggirnya terangkat, udara masuk dan tekanannya jadi sama. Sekarang tebak, kalau dua gantungan kita tekan berhadapan tanpa kaca, bisa nempel nggak?",
+      "text": "Udara masuk dari mana?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jawab",
+      "kind": "normal",
+      "dur": 7.3,
+      "narration": "Bisa! Asal kedua bibir karetnya rapat. Coba angkat pinggir salah satunya. Tuh, langsung terpisah!",
+      "text": "Tanpa kaca pun bisa!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada kaca bersih dan rata, kait di tengah cangkir isap yang rapat bisa sulit ditarik lepas. Mengangkat sedikit salah satu tepi karet membuka jalan masuk udara sehingga cangkir mudah dilepas.",
+      "beats": [
+        "hook",
+        "pinggir",
+        "udara"
+      ],
+      "sources": [
+        "https://www.physics.purdue.edu/demos/display_page.php?item=2A-01",
+        "https://www.physics.sydney.edu.au/super/physics_tut/activities/Properties_of_Matter/Suction_Cups.pdf"
+      ]
+    },
+    {
+      "text": "Saat cangkir ditekan, sebagian udara keluar. Jika tepi sudah rapat ketika karet kembali melengkung, volume udara yang terperangkap bertambah dan tekanannya turun. Selisih tekanan membuat cangkir tertahan pada kaca. Ketika udara masuk, perbedaan tekanan menghilang.",
+      "beats": [
+        "udara"
+      ],
+      "sources": [
+        "https://www.physics.sydney.edu.au/super/physics_tut/activities/Properties_of_Matter/Suction_Cups.pdf",
+        "https://www.mcgill.ca/bioengineering-hyperbook/article/physics-organs-and-body-parts-2-2022/suction-cups",
+        "https://sprott.physics.wisc.edu/wop/HomeExperiments/"
+      ]
+    },
+    {
+      "text": "Dua cangkir isap yang cocok dapat melekat satu sama lain jika bibir keduanya bertemu rapat dan udara di antaranya bertekanan lebih rendah daripada udara luar. Membuka satu tepi memudahkan keduanya dipisahkan.",
+      "beats": [
+        "udara",
+        "jawab"
+      ],
+      "sources": [
+        "https://www.physics.purdue.edu/demos/display_page.php?item=2A-01",
+        "https://sprott.physics.wisc.edu/wop/HomeExperiments/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Kalau gantungan karet di kaca susah dilepas, coba angkat sedikit tepi karetnya supaya udara bisa masuk. Percobaan ini memakai gantungan bermangkuk karet lentur dengan tonjolan kecil di tepi. Untuk percobaan kedua, pakai dua mangkuk yang sama besar agar bibirnya bisa bertemu rapat.\n\nKamu biasanya menarik kaitnya atau mengangkat pinggir karetnya?",
+    "hashtags": [
+      "#GantunganKaca",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Bingkai awal menampilkan kait kuning berbentuk J yang ditarik menjauh dari kaca. Perbesar mangkuk isap transparan dengan dua rusuk melingkar, leher elastis, sambungan poros, tutup pusat, bibir pipih dan tonjolan kecil bertekstur di posisi jam dua. Kaca bersih berbingkai dengan pantulan tipis. Jangan gunakan model berlem atau bertuas.",
+    "Jaga tepi karet tetap di kaca ketika leher meregang. Setelah kait kembali, perbesar tonjolan. Ujung jari boleh masuk seperlunya untuk mengangkat tepi. Celah harus tampak sebelum mangkuk lepas. Bunyi copot mengikuti kata narator. Peragakan tanpa beban.",
+    "Penampang samping pada bidang kaca yang sama. Saat ditekan, mangkuk memipih dan sebagian titik udara keluar melewati tepi yang belum menutup. Begitu bibir rapat, pertahankan jumlah titik di rongga. Pusat karet melengkung kembali sebagian dan titik merenggang. Bedakan dorongan dari kedua sisi dengan panjang panah. Setelah tepi terangkat, titik masuk melalui celah dan panjang panah menjadi sama sebelum cangkir terlepas.",
+    "Kuis tanpa kaca. Ambil pasangan seukuran, satu berkait kuning dan satu berkait biru. Hadapkan kedua cekungan, sejajarkan seluruh keliling bibir lalu tekan. Tahan posisi sebelum membuktikan keduanya menempel. Simpan jawaban gambar dan subtitle sampai narator berkata Bisa. Tampilkan rongga bersama, angkat tepi satu mangkuk, baru pisahkan keduanya. Kembali ke tarikan kait kuning di kaca untuk loop tanpa ucapan."
+  ]
+}

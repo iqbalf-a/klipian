@@ -1,0 +1,748 @@
+{
+  "bible": 1,
+  "question": "Gantungan Kaca Susah Dicabut, Kok Diangkat Pinggirnya Langsung Copot?",
+  "titles": [
+    "Gantungan Kaca Susah Dicabut, Kok Diangkat Pinggirnya Langsung Copot?",
+    "Kenapa Gantungan Karet Punya Kuping Kecil di Pinggir?",
+    "Dua Gantungan Karet Tanpa Kaca, Bisa Saling Nempel?"
+  ],
+  "look": "2d",
+  "duration": 60,
+  "captions": true,
+  "thumb": "Kok *susah dicabut?*",
+  "music": {
+    "track": "bed-breeze",
+    "level": 0.2
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.5,
+      "narration": "Kok gantungan ini susah banget dicabut?",
+      "text": "Kok susah dicabut?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok susah dicabut?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kok",
+          "a": 0,
+          "b": 0.18
+        },
+        {
+          "w": "gantungan",
+          "a": 0.45,
+          "b": 0.9
+        },
+        {
+          "w": "ini",
+          "a": 0.9,
+          "b": 1.1
+        },
+        {
+          "w": "susah",
+          "a": 1.1,
+          "b": 1.4
+        },
+        {
+          "w": "banget",
+          "a": 1.4,
+          "b": 1.83
+        },
+        {
+          "w": "dicabut?",
+          "a": 1.83,
+          "b": 2.27
+        }
+      ]
+    },
+    {
+      "id": "pinggir",
+      "kind": "normal",
+      "dur": 17.9,
+      "narration": "Kita tarik kaitnya lurus ke belakang. Karetnya sampai melar, tapi masih nempel di kaca. Lihat tonjolan kecil di pinggir karet. Coba angkat sedikit pakai ujung jari. Loh, langsung copot! Kok bagian sekecil itu bisa bikin seluruh gantungan lepas?",
+      "text": "Angkat sedikit",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Kita",
+          "a": 0.19,
+          "b": 0.42
+        },
+        {
+          "w": "tarik",
+          "a": 0.42,
+          "b": 0.69
+        },
+        {
+          "w": "kaitnya",
+          "a": 0.69,
+          "b": 0.99
+        },
+        {
+          "w": "lurus",
+          "a": 0.99,
+          "b": 1.23
+        },
+        {
+          "w": "ke",
+          "a": 1.23,
+          "b": 1.35
+        },
+        {
+          "w": "belakang.",
+          "a": 1.35,
+          "b": 1.77
+        },
+        {
+          "w": "Karetnya",
+          "a": 2.66,
+          "b": 2.99
+        },
+        {
+          "w": "sampai",
+          "a": 2.99,
+          "b": 3.3
+        },
+        {
+          "w": "melar,",
+          "a": 3.3,
+          "b": 3.74
+        },
+        {
+          "w": "tapi",
+          "a": 3.74,
+          "b": 3.94
+        },
+        {
+          "w": "masih",
+          "a": 3.94,
+          "b": 4.22
+        },
+        {
+          "w": "nempel",
+          "a": 4.22,
+          "b": 4.52
+        },
+        {
+          "w": "di",
+          "a": 4.52,
+          "b": 4.68
+        },
+        {
+          "w": "kaca.",
+          "a": 4.68,
+          "b": 5.15
+        },
+        {
+          "w": "Lihat",
+          "a": 6.02,
+          "b": 6.3
+        },
+        {
+          "w": "tonjolan",
+          "a": 6.82,
+          "b": 7.19
+        },
+        {
+          "w": "kecil",
+          "a": 7.19,
+          "b": 7.43
+        },
+        {
+          "w": "di",
+          "a": 7.43,
+          "b": 7.53
+        },
+        {
+          "w": "pinggir",
+          "a": 7.53,
+          "b": 7.84
+        },
+        {
+          "w": "karet.",
+          "a": 7.84,
+          "b": 8.2
+        },
+        {
+          "w": "Coba",
+          "a": 9.19,
+          "b": 9.45
+        },
+        {
+          "w": "angkat",
+          "a": 9.45,
+          "b": 9.73
+        },
+        {
+          "w": "sedikit",
+          "a": 9.73,
+          "b": 10.06
+        },
+        {
+          "w": "pakai",
+          "a": 10.06,
+          "b": 10.33
+        },
+        {
+          "w": "ujung",
+          "a": 10.33,
+          "b": 10.54
+        },
+        {
+          "w": "jari.",
+          "a": 10.54,
+          "b": 10.84
+        },
+        {
+          "w": "Loh,",
+          "a": 11.63,
+          "b": 11.88
+        },
+        {
+          "w": "langsung",
+          "a": 12.39,
+          "b": 12.71
+        },
+        {
+          "w": "copot!",
+          "a": 12.71,
+          "b": 13.09
+        },
+        {
+          "w": "Kok",
+          "a": 13.75,
+          "b": 13.95
+        },
+        {
+          "w": "bagian",
+          "a": 13.95,
+          "b": 14.33
+        },
+        {
+          "w": "sekecil",
+          "a": 14.33,
+          "b": 14.75
+        },
+        {
+          "w": "itu",
+          "a": 14.75,
+          "b": 14.94
+        },
+        {
+          "w": "bisa",
+          "a": 14.94,
+          "b": 15.16
+        },
+        {
+          "w": "bikin",
+          "a": 15.16,
+          "b": 15.44
+        },
+        {
+          "w": "seluruh",
+          "a": 15.44,
+          "b": 15.79
+        },
+        {
+          "w": "gantungan",
+          "a": 15.79,
+          "b": 16.33
+        },
+        {
+          "w": "lepas?",
+          "a": 16.33,
+          "b": 16.69
+        }
+      ]
+    },
+    {
+      "id": "udara",
+      "kind": "result",
+      "dur": 24.2,
+      "narration": "Lihat dari samping. Saat karetnya ditekan ke kaca, sebagian udara di bawahnya terdorong keluar. Begitu kita lepas, karetnya melengkung lagi, tapi pinggirnya masih rapat. Rongganya membesar, tekanan udaranya turun. Udara luar menekan lebih kuat, jadi karetnya tetap nempel. Begitu pinggirnya terangkat, udara masuk dan tekanannya jadi sama.",
+      "text": "Udara masuk dari mana?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Lihat",
+          "a": 0.14,
+          "b": 0.39
+        },
+        {
+          "w": "dari",
+          "a": 0.39,
+          "b": 0.59
+        },
+        {
+          "w": "samping.",
+          "a": 0.59,
+          "b": 0.94
+        },
+        {
+          "w": "Saat",
+          "a": 1.88,
+          "b": 2.15
+        },
+        {
+          "w": "karetnya",
+          "a": 2.15,
+          "b": 2.57
+        },
+        {
+          "w": "ditekan",
+          "a": 2.57,
+          "b": 2.99
+        },
+        {
+          "w": "ke",
+          "a": 2.99,
+          "b": 3.13
+        },
+        {
+          "w": "kaca,",
+          "a": 3.13,
+          "b": 3.59
+        },
+        {
+          "w": "sebagian",
+          "a": 3.74,
+          "b": 4.13
+        },
+        {
+          "w": "udara",
+          "a": 4.13,
+          "b": 4.51
+        },
+        {
+          "w": "di",
+          "a": 4.51,
+          "b": 4.64
+        },
+        {
+          "w": "bawahnya",
+          "a": 4.64,
+          "b": 5.05
+        },
+        {
+          "w": "terdorong",
+          "a": 5.05,
+          "b": 5.58
+        },
+        {
+          "w": "keluar.",
+          "a": 5.58,
+          "b": 6.03
+        },
+        {
+          "w": "Begitu",
+          "a": 6.93,
+          "b": 7.26
+        },
+        {
+          "w": "kita",
+          "a": 7.26,
+          "b": 7.51
+        },
+        {
+          "w": "lepas,",
+          "a": 7.51,
+          "b": 8.06
+        },
+        {
+          "w": "karetnya",
+          "a": 8.17,
+          "b": 8.64
+        },
+        {
+          "w": "melengkung",
+          "a": 8.64,
+          "b": 9.13
+        },
+        {
+          "w": "lagi,",
+          "a": 9.13,
+          "b": 9.52
+        },
+        {
+          "w": "tapi",
+          "a": 9.65,
+          "b": 9.9
+        },
+        {
+          "w": "pinggirnya",
+          "a": 9.9,
+          "b": 10.28
+        },
+        {
+          "w": "masih",
+          "a": 10.28,
+          "b": 10.56
+        },
+        {
+          "w": "rapat.",
+          "a": 10.56,
+          "b": 10.97
+        },
+        {
+          "w": "Rongganya",
+          "a": 11.96,
+          "b": 12.49
+        },
+        {
+          "w": "membesar,",
+          "a": 12.49,
+          "b": 13.15
+        },
+        {
+          "w": "tekanan",
+          "a": 13.34,
+          "b": 13.75
+        },
+        {
+          "w": "udaranya",
+          "a": 13.75,
+          "b": 14.25
+        },
+        {
+          "w": "turun.",
+          "a": 14.25,
+          "b": 14.63
+        },
+        {
+          "w": "Udara",
+          "a": 15.5,
+          "b": 15.82
+        },
+        {
+          "w": "luar",
+          "a": 15.82,
+          "b": 16.06
+        },
+        {
+          "w": "menekan",
+          "a": 16.06,
+          "b": 16.48
+        },
+        {
+          "w": "lebih",
+          "a": 16.48,
+          "b": 16.7
+        },
+        {
+          "w": "kuat,",
+          "a": 16.7,
+          "b": 17.09
+        },
+        {
+          "w": "jadi",
+          "a": 17.18,
+          "b": 17.67
+        },
+        {
+          "w": "karetnya",
+          "a": 17.67,
+          "b": 18.12
+        },
+        {
+          "w": "tetap",
+          "a": 18.12,
+          "b": 18.53
+        },
+        {
+          "w": "nempel.",
+          "a": 18.53,
+          "b": 19.12
+        },
+        {
+          "w": "Begitu",
+          "a": 19.68,
+          "b": 20.05
+        },
+        {
+          "w": "pinggirnya",
+          "a": 20.05,
+          "b": 20.43
+        },
+        {
+          "w": "terangkat,",
+          "a": 20.43,
+          "b": 20.92
+        },
+        {
+          "w": "udara",
+          "a": 20.92,
+          "b": 21.27
+        },
+        {
+          "w": "masuk",
+          "a": 21.27,
+          "b": 21.74
+        },
+        {
+          "w": "dan",
+          "a": 21.74,
+          "b": 21.98
+        },
+        {
+          "w": "tekanannya",
+          "a": 21.98,
+          "b": 22.53
+        },
+        {
+          "w": "jadi",
+          "a": 22.53,
+          "b": 22.84
+        },
+        {
+          "w": "sama.",
+          "a": 22.84,
+          "b": 23.48
+        }
+      ]
+    },
+    {
+      "id": "tebak",
+      "kind": "normal",
+      "dur": 6.8,
+      "narration": "Sekarang tebak, kalau dua gantungan kita tekan berhadapan tanpa kaca, bisa nempel nggak?",
+      "text": "Tanpa kaca?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Sekarang",
+          "a": 0.24,
+          "b": 0.58
+        },
+        {
+          "w": "tebak,",
+          "a": 0.58,
+          "b": 0.86
+        },
+        {
+          "w": "kalau",
+          "a": 1.29,
+          "b": 1.53
+        },
+        {
+          "w": "dua",
+          "a": 1.53,
+          "b": 1.76
+        },
+        {
+          "w": "gantungan",
+          "a": 1.76,
+          "b": 2.26
+        },
+        {
+          "w": "kita",
+          "a": 2.26,
+          "b": 2.45
+        },
+        {
+          "w": "tekan",
+          "a": 2.45,
+          "b": 2.76
+        },
+        {
+          "w": "berhadapan",
+          "a": 2.76,
+          "b": 3.27
+        },
+        {
+          "w": "tanpa",
+          "a": 3.27,
+          "b": 3.56
+        },
+        {
+          "w": "kaca,",
+          "a": 3.56,
+          "b": 3.96
+        },
+        {
+          "w": "bisa",
+          "a": 4.77,
+          "b": 4.98
+        },
+        {
+          "w": "nempel",
+          "a": 4.98,
+          "b": 5.22
+        },
+        {
+          "w": "nggak?",
+          "a": 5.22,
+          "b": 5.44
+        }
+      ]
+    },
+    {
+      "id": "jawab",
+      "kind": "normal",
+      "dur": 6.9,
+      "narration": "Bisa! Asal kedua bibir karetnya rapat. Coba angkat pinggir salah satunya. Tuh, langsung terpisah!",
+      "text": "Tanpa kaca pun bisa!",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none",
+      "words": [
+        {
+          "w": "Bisa!",
+          "a": 0.14,
+          "b": 0.75
+        },
+        {
+          "w": "Asal",
+          "a": 1.15,
+          "b": 1.5
+        },
+        {
+          "w": "kedua",
+          "a": 1.5,
+          "b": 1.84
+        },
+        {
+          "w": "bibir",
+          "a": 1.84,
+          "b": 2.09
+        },
+        {
+          "w": "karetnya",
+          "a": 2.09,
+          "b": 2.58
+        },
+        {
+          "w": "rapat.",
+          "a": 2.58,
+          "b": 3.14
+        },
+        {
+          "w": "Coba",
+          "a": 3.54,
+          "b": 3.74
+        },
+        {
+          "w": "angkat",
+          "a": 3.74,
+          "b": 3.97
+        },
+        {
+          "w": "pinggir",
+          "a": 3.97,
+          "b": 4.24
+        },
+        {
+          "w": "salah",
+          "a": 4.24,
+          "b": 4.54
+        },
+        {
+          "w": "satunya.",
+          "a": 4.54,
+          "b": 4.93
+        },
+        {
+          "w": "Tuh,",
+          "a": 5.45,
+          "b": 5.66
+        },
+        {
+          "w": "langsung",
+          "a": 6.01,
+          "b": 6.32
+        },
+        {
+          "w": "terpisah!",
+          "a": 6.32,
+          "b": 6.82
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.70000000000001,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada kaca bersih dan rata, kait di tengah cangkir isap yang rapat bisa sulit ditarik lepas. Mengangkat sedikit salah satu tepi karet membuka jalan masuk udara sehingga cangkir mudah dilepas.",
+      "beats": [
+        "hook",
+        "pinggir",
+        "udara"
+      ],
+      "sources": [
+        "https://www.physics.purdue.edu/demos/display_page.php?item=2A-01",
+        "https://www.physics.sydney.edu.au/super/physics_tut/activities/Properties_of_Matter/Suction_Cups.pdf"
+      ]
+    },
+    {
+      "text": "Saat cangkir ditekan, sebagian udara keluar. Jika tepi sudah rapat ketika karet kembali melengkung, volume udara yang terperangkap bertambah dan tekanannya turun. Selisih tekanan membuat cangkir tertahan pada kaca. Ketika udara masuk, perbedaan tekanan menghilang.",
+      "beats": [
+        "udara"
+      ],
+      "sources": [
+        "https://www.physics.sydney.edu.au/super/physics_tut/activities/Properties_of_Matter/Suction_Cups.pdf",
+        "https://www.mcgill.ca/bioengineering-hyperbook/article/physics-organs-and-body-parts-2-2022/suction-cups",
+        "https://sprott.physics.wisc.edu/wop/HomeExperiments/"
+      ]
+    },
+    {
+      "text": "Dua cangkir isap yang cocok dapat melekat satu sama lain jika bibir keduanya bertemu rapat dan udara di antaranya bertekanan lebih rendah daripada udara luar. Membuka satu tepi memudahkan keduanya dipisahkan.",
+      "beats": [
+        "tebak",
+        "jawab"
+      ],
+      "sources": [
+        "https://www.physics.purdue.edu/demos/display_page.php?item=2A-01",
+        "https://sprott.physics.wisc.edu/wop/HomeExperiments/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Kalau gantungan karet di kaca susah dilepas, coba angkat sedikit tepi karetnya supaya udara bisa masuk. Percobaan ini memakai gantungan bermangkuk karet lentur dengan tonjolan kecil di tepi. Untuk percobaan kedua, pakai dua mangkuk yang sama besar agar bibirnya bisa bertemu rapat.\n\nKamu biasanya menarik kaitnya atau mengangkat pinggir karetnya?",
+    "hashtags": [
+      "#GantunganKaca",
+      "#IntipYuk",
+      "#Sains",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Bingkai awal menampilkan kait kuning berbentuk J yang ditarik menjauh dari kaca. Perbesar mangkuk isap transparan dengan dua rusuk melingkar, leher elastis, sambungan poros, tutup pusat, bibir pipih dan tonjolan kecil bertekstur di posisi jam dua. Kaca bersih berbingkai dengan pantulan tipis. Jangan gunakan model berlem atau bertuas.",
+    "Jaga tepi karet tetap di kaca ketika leher meregang. Setelah kait kembali, perbesar tonjolan. Ujung jari boleh masuk seperlunya untuk mengangkat tepi. Celah harus tampak sebelum mangkuk lepas. Bunyi copot mengikuti kata narator. Peragakan tanpa beban.",
+    "Penampang samping pada bidang kaca yang sama. Saat ditekan, mangkuk memipih dan sebagian titik udara keluar melewati tepi yang belum menutup. Begitu bibir rapat, pertahankan jumlah titik di rongga. Pusat karet melengkung kembali sebagian dan titik merenggang. Bedakan dorongan dari kedua sisi dengan panjang panah. Setelah tepi terangkat, titik masuk melalui celah dan panjang panah menjadi sama sebelum cangkir terlepas.",
+    "Kuis tanpa kaca. Ambil pasangan seukuran, satu berkait kuning dan satu berkait biru. Hadapkan kedua cekungan, sejajarkan seluruh keliling bibir lalu tekan. Tahan posisi sebelum membuktikan keduanya menempel. Simpan jawaban gambar dan subtitle sampai narator berkata Bisa. Tampilkan rongga bersama, angkat tepi satu mangkuk, baru pisahkan keduanya. Kembali ke tarikan kait kuning di kaca untuk loop tanpa ucapan."
+  ]
+}
