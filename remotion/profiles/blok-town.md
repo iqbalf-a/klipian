@@ -14,21 +14,17 @@ For new episodes using **Blok Town** and **Blocky** together, the channel select
 
 Every `-create` for this channel names the look: `-create blocky 30 "<topic>"`. A `-create` with no look is 2d (B138 a).
 
-## Niche (ian 2026-12-12, a trial: judge after the first 5 videos)
+## Niche (ian 2026-12-12; since 2026-12-27 rule 24 sets the kind of story)
 
 **Random absurd stories in a blocky Indonesian town where everyone has a superpower.** Each story blows a small moment up with anime hyperbole: an aura, speed lines, slow motion, a shockwave, a big explosion.
 
 1. **Names:** never write "Roblox", on screen, in the title, in the narration or in the tags. It is a trademark. Say "blok" or "animasi 3D blok".
 2. **Contrast is the joke:** a power or a thing that sounds small, given the most serious anime build-up, then a result far bigger than anyone expected.
 
-## Formula (YouTube Studio's suggestion for the first Short, saved by ian 2026-12-12; a trial, not yet this channel's numbers)
+## Formula
 
-3. **Length:** 25 to 35 s, never over 40. Plan 30. (ian 2026-12-12, on the fast cut of the trip video: "bagaimana kalau dibuat 100 detik?": the trip video is remade at 100 s, a trial; judge the length with the first 5 videos.)
-4. **0 to 3 s, the hook:** no intro, greeting or logo. Two townsfolk show off cool powers (flying, fire), then a quick cut to the hero, who looks ordinary. The first sentence states the contrast.
-5. **4 to 12 s, the build-up:** a threat appears (villains or a monster charging). The hero takes the serious anime pose: face shadowed, aura on, the music climbing.
-6. **13 to 18 s, the anticlimax:** the power comes out small. The music stops dead (a record-scratch cut).
-7. **19 to 30 s, the twist:** slow motion and speed lines, then the small effect lands with a shockwave, camera shake and a big explosion over one block. The hero walks away calmly. The last sentence leads back into the first, so the Short loops (B12).
-8. **Pace:** Studio asked for a cut every 1 to 2 s. DESIGN.md B25 (a visible change every 3 to 5 s) is the minimum, not the target.
+The first Short's formula (rules 3 to 8, YouTube Studio's suggestion of 2026-12-12: 25 to 35 s, a hero with a weak power, an anticlimax, a cut every 1 to 2 s) is **not in use** (ian 2026-12-27). Length and shape come from rules 16, 17 and 24. The numbers 3 to 8 stay empty so the other rules keep theirs.
+
 9. **Sound:** an epic anime-style bed cut by small silly sounds (a squeak, a tap), all synthesised (B105) with names new to the last 10 videos (B60). Only the key action syncs to the beat, never the walking or the crowd ("terlalu dipaksakan", blocky test 2026-12-09).
 
 ## First topic (ian 2026-12-12)
@@ -64,11 +60,11 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
    1. **0 to 4 s, the rule:** the first sentence is the world's one absurd rule, "Di kota ini, ..." (every chess piece moves its own way, every Monday is eaten, every kid's sword waits in the lake). The second sentence gives the stake or the hero's place in it: "... dan aku satu-satunya yang ...", "kalau ..., kamu ...". This sentence is also the title (rule 15).
    2. **About 10 to 25 s, the rule in everyday life:** three to five quick examples of how the town lives with it, each its own picture and its own small joke (a bishop mum who never walks straight to the fridge, a king dad who takes an hour to reach the sofa, the red-sword kids cook for the town). The rule sorts people into kinds, and each kind has a job.
    3. **The limit:** one ban, one legend or one count ("sekali dalam 100 tahun", "cuma satu larangan", "di menit ke 300.000"): what the ending will pay off.
-   4. **The hero is the odd one:** "aku" has the weakest place in the rule (the pawn, no sword, the last letter of the queue, the one nobody kills), plus one warm family detail (grandma's saying, mum's sword cake, a little brother's flowers, three fritters in the lunch). A short line is said by someone and comes back at the end ("See you in the morning", "Swords are shy", "Dapurku, aturanku").
+   4. **The hero is the odd one:** "aku" has the weakest place in the rule (the pawn, no sword, the last letter of the queue, the one nobody kills) or the most power in it (rule 24). No warm family detail and no wise saying (rule 24). A short line is said by someone and comes back at the end ("See you in the morning", "Swords are shy", "Dapurku, aturanku").
    5. **The crisis uses the rule:** a rival or a deadline grows out of the rule itself (a villain who breaks the rule's balance, the last mile before the crusher, the fog closing at sunset). Numbers count down on screen and in the voice (the odometer, the squares left, the hour before the bell).
    6. **The way out is a loophole planted early:** the hero wins through a detail shown in step 2 to 4 that nobody noticed (reverse does not count on the odometer, a pawn at the far side becomes anything, the blades bent away because they were bowing). Never a new power from nowhere.
    7. **The climax is one big picture:** the whole board lights up, a thousand swords rise, a giant eye over the roofs, the sky rains calendar pages. Here the hyperbole kit goes big (DESIGN-blocky.md 14 n and o).
-   8. **The ending turns twice:** the warm close with the returning line, then a last comic line or a twist that hands back to the start ("the first thing I did was go back for my lunch", the strict teacher first in the queue, "did you see him waiting at the start?"). The loop of B12 lives here.
+   8. **The ending turns twice:** the close with the returning line (never a lesson, rule 24), then a last comic line or a twist that hands back to the start ("the first thing I did was go back for my lunch", the strict teacher first in the queue, "did you see him waiting at the start?"). The loop of B12 lives here.
    This is the long shape for Blok Town; rule 10 still holds: the hero wins through the world's rule, not by paying a rival back, and the escalating gags of rule 10 fill steps 2 and 5.
 17. **Length and pace of the study:** 98 to 179 s, most about 130 to 180 s; 2.7 to 3.7 words a second in Indonesian (4.5 in English); a cut every 1 to 2.3 s. Rule 11 (about 2.45 words a second, ian's pace) stays; plan 100 to 150 s for a world-rule story (`-create blocky 120`), about 245 to 370 words.
 18. **Where the people stand** (from the stills):
@@ -88,9 +84,21 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
 
 23. **Natural acting.** Keep idle characters upright and grounded. In a conversation between an adult and a child, aim the gaze toward the other person and move closer with a step when needed. Vary expressions, gestures and listening pauses by character. Avoid a constant tilt or identical looping movement across the cast. Review a side view for planted feet and a wide view for each reaction.
 
+24. **Pure fiction, never advice** (ian 2026-12-27 after the sneeze video: "formula ceritanya terlalu baik ... kurang fiksi ... alur ceritanya yang kurang menarik dan terlalu seperti nasihat ... nasihat ibu, nasihat paman", "buat topik yang benar benar fiksi").
+   - **No lesson.** Nobody tells the hero what is right, and the ending proves nobody right. No saying that comes true, no "keep it, you will need it", no reward for being patient, kind or obedient. A mother or an uncle may be in a story, but as a person with their own trouble, never as the one who knows.
+   - **A world that cannot exist:** rulers in evil armour, things above the sky, powers with no limit. The problem is a danger or a mystery, not a daily habit that got a rule.
+   - **The hero acts.** He wants something small and his own (his ice cream), and he is not afraid. An overpowered hero is allowed: then the tension comes from what is hidden and from a bigger thing behind each thing he beats, not from whether he can win.
+   - **Power from the start, its source late.** The hero's strength is seen in the first minute, so the anime action starts early; where it comes from stays hidden until just before the climax and is shown through a clue planted early (the empty armour with burnt soles, Raksasa, 2026-12-27). Never a power that appears only at the end with no clue (rule 16 step 6).
+   - **At least two turns the viewer does not expect.** One in the middle changes what the first half meant; its clue is seen early and not explained. One in the last line is comic and leads back to the start.
+   - **Test:** if the story can be told as "so remember to ...", write it again.
+   - It asks for more anime peaks than a daily-life story. They are planned as always (DESIGN-blocky.md 14 y): each clearly bigger than the last, with calm lines between them.
+
 ## Published
 
 - *Di Kota Ini, Gedung Pindah Tempat Tiap Malam* (`di-kota-ini-gedung-pindah-temp`): published, told by ian 2026-12-25. Do not re-render it with the newer city; its numbers belong here once ian shares them. Its topic (buildings that walk) is used.
+- *Di Kota Ini, Lampu Merah Menghentikan Semuanya* (`di-kota-ini-lampu-merah-menghe`): published, told by ian 2026-12-25. Do not re-render it; test only on a copy. Its topic (a red light that stops the world) is used.
+
+Made, not known to be published: *Di Kota Ini, Bersin Cuma Boleh Sekali Setahun* (`di-kota-ini-bersin-cuma-boleh`, 2026-12-26). Its topic is used too. For the other episodes look at `remotion/stories/`.
 
 ## Not decided yet
 
@@ -98,4 +106,4 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
 - The title pattern: the world's rule as one sentence, "Di Kota Ini, ..." (rule 16 step 1), up to 70 characters (rule 15); judge it after 5 videos.
 - The YouTube Studio targets.
 
-These are added here from this channel's own numbers after the first 5 videos, as in `klipian-intip.md` and `sebatang-cerita.md`. Rules 3 to 9 are judged then too.
+These are added here from this channel's own numbers after the first 5 videos, as in `klipian-intip.md` and `sebatang-cerita.md`. Rules 9, 16, 17 and 24 are judged then too.
