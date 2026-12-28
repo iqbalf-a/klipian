@@ -7,7 +7,7 @@ export type XYZ = [number, number, number];
 const curve = (p: XYZ) => new T.Vector3(...p);
 export const metal = "#c3c7cb";
 export const colors = [
-  // Body, sleeves, pants, sneakers, detail, contrast. B01 through B20.
+  // Body, sleeves, pants, sneakers, detail, contrast. B01 through B40.
   "303342 333646 868c9b 1d2231 43e6ef eaf7ff",
   "a71631 f6ecd8 252437 b62234 fff5dc 331e2b",
   "f1f3f5 ecf0f7 222c51 3855c7 2553da 1c223c",
@@ -28,7 +28,29 @@ export const colors = [
   "d9c2a0 d9c2a0 544137 e6dbcd bfa27b f4ede2",
   "466589 466589 292533 2c2735 3c5979 242534",
   "22232e 22232e 95928f 232530 191922 ccced3",
+  "226157 226157 dfc5a0 f6ecd8 f9eacc 163e3c",
+  "ce5665 ce5665 4e6687 f4e7cf b03e51 fff0dd",
+  "fff0d0 ac3e2c 2c3948 a8332a 91372d d1794f",
+  "527ab2 f6f2e8 393749 603636 314f83 fff5df",
+  "f09031 f09031 435369 242838 c4542d ffe5bb",
+  "e6efef e6efef 2b4861 512d35 426182 913947",
+  "d6bb91 d6bb91 524036 704532 b28a62 fff7e0",
+  "733366 943f76 2f253f ece0cd 43244d f8dabf",
+  "254473 254473 e4c9a1 b75337 f5e6c8 dd7047",
+  "476691 f3c75a 476691 722831 2b476f f2c477",
+  "747a42 747a42 473b36 eadeca 42452a f3d99a",
+  "f4e4c6 f4e4c6 486287 bc3545 ba2944 eb9963",
+  "26968f 26968f e0c99f f4eadd 156567 fff4cf",
+  "aa93d3 aa93d3 423956 f3e6db 79619e fff4e3",
+  "8c4733 8c4733 303949 4c3030 643427 f3dec0",
+  "e79c28 184c50 343341 e5a031 184c50 fff0ce",
+  "852938 852938 c9b89c 422534 f4e6c7 352641",
+  "bb965d 37384a 49454b e9d7bd 957043 f8ecce",
+  "407855 407855 343c51 f5e8d1 275340 e5c675",
+  "25897b 25897b 493742 f2e6cf 15605a fbf2da",
 ].map((row) => row.split(" ").map((c) => "#" + c));
+
+export const shortSleeves = (id: number) => [16, 21, 24, 25, 27, 30, 32, 33, 40].includes(id);
 
 export function clothing(id: number): Pick<CharacterDef, "outfit" | "pantsStripe"> {
   const [shirt, sleeve, pants, shoes, accent, contrast] = colors[id - 1];
@@ -36,7 +58,7 @@ export function clothing(id: number): Pick<CharacterDef, "outfit" | "pantsStripe
     pantsStripe: [1, 3, 6, 8].includes(id) ? (id === 1 ? shirt : id === 8 ? accent : contrast) : undefined,
     outfit: {
       torso: { kind: "plain", color: shirt },
-      sleeves: { color: sleeve, length: id === 16 ? 0.46 : 1 },
+      sleeves: { color: sleeve, length: shortSleeves(id) ? 0.46 : 1 },
       legs: { color: pants, shoes },
     },
   };

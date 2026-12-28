@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { Mesh } from "three";
 import { ACCESSORIES, HAIR } from "../src/blocky/r15.ts";
 import { createSoft3D } from "../src/blocky/soft3d.ts";
 import {
@@ -42,15 +43,29 @@ for (const hair of [11, 14] as const) {
   }
 }
 
-const ids = Array.from({ length: 20 }, (_, i) => i + 1);
+const ids = Array.from({ length: 40 }, (_, i) => i + 1);
 const haircuts: NpcHair[] = ["A", "B", ...(ids.filter((i) => !(i in heroHair)) as NpcHair[])];
 const clothes = ids.map((i) => "B" + String(i).padStart(2, "0")).filter((id) => !(id in casual || id in optional)) as NpcOutfit[];
 assert.deepEqual(new Set(Object.keys(npcHair)), new Set(haircuts.map(String)));
 assert.deepEqual(new Set(Object.keys(npcOutfits)), new Set(clothes));
+assert.equal(new Set(Object.values(npcHair)).size, haircuts.length);
+assert.equal(new Set(Object.values(npcOutfits)).size, clothes.length);
 for (const [i, hair] of haircuts.entries()) {
   const actor = createNpc(look, { hair, outfit: clothes[i % clothes.length], skin: "#b9805a" });
   assert.equal(actor.def.skin, "#b9805a");
-  assert.ok(actor.root.getObjectByName("hair-" + hair)?.children.length);
+  const cut = actor.root.getObjectByName("hair-" + hair)!;
+  assert.ok(cut.children.length);
+  assert.equal(cut.parent, actor.wardrobeAnchors().head);
+  if (typeof hair === "number" && hair >= 21) {
+    assert.ok(cut.children.length > 30, `Hair ${hair} needs more than the foundation`);
+    cut.traverse((piece) => {
+      if (!(piece instanceof Mesh)) return;
+      piece.geometry.computeBoundingBox();
+      const { min, max } = piece.geometry.boundingBox;
+      assert.ok([...min.toArray(), ...max.toArray()].every(Number.isFinite), `Invalid hair ${hair}`);
+    });
+  }
+  assert.match(actor.def.outfit.torso.color, /^#[0-9a-f]{6}$/i);
 }
 // Plain JavaScript callers get the same restrictions as TypeScript callers.
 // @ts-expect-error Reserved hero hair

@@ -1,13 +1,15 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { Avatar15 } from "../r15.ts";
-import { colors, tailoring, metal } from "./tailoring.ts";
+import { colors, tailoring, metal, shortSleeves } from "./tailoring.ts";
+import { dressEveryday } from "./everyday.ts";
 type XY = [number, number];
 const sides = [-1, 1];
 
 export function dressPlain(avatar: Avatar15, id: number) {
   const [shirt, sleeve, , , trim, inner] = colors[id - 1];
-  const { rig, torso, add, box, disc, seam, collar } = tailoring(avatar, true);
+  const tools = tailoring(avatar, true);
+  const { rig, torso, add, box, disc, seam, collar } = tools;
   function fabric(c: string, shape: XY[], z: number, thick = 0.025, round = 0.015) {
     const path = new T.Shape(shape.map(([x, y]) => new T.Vector2(x, y)));
     const geo = new T.ExtrudeGeometry(path, {
@@ -102,8 +104,8 @@ export function dressPlain(avatar: Avatar15, id: number) {
     );
     box(torso, c, x, y + h / 2 - 0.036, 0.583, w + 0.015, 0.074, 0.028, 0.012, 0.004);
   }
-  const short = id === 16,
-    oversized = id === 14,
+  const short = shortSleeves(id),
+    oversized = id === 14 || id === 29,
     bomber = id === 12;
   const width = bomber ? 2.005 : oversized ? 2.034 : 1.963;
   const height = bomber ? 1.455 : oversized || short ? 1.763 : 1.594;
@@ -117,7 +119,7 @@ export function dressPlain(avatar: Avatar15, id: number) {
     pos.setXYZ(i, pos.getX(i) * k, y, pos.getZ(i) * (0.962 + 0.038 * q));
   }
   shape.computeVertexNormals();
-  add(torso, shape, shirt, 0, 1.834 - height / 2, 0, 0.016);
+  const shell = add(torso, shape, shirt, 0, 1.834 - height / 2, 0, 0.016);
 
   // Round out the fabric, keeping the original bones, hands and matching ink shell.
   for (const s of sides) {
@@ -144,11 +146,15 @@ export function dressPlain(avatar: Avatar15, id: number) {
       }
       geo.computeVertexNormals();
     });
-    if (short) cuff(arm, trim, -0.602, 0.824, 0.149);
+    if (short) cuff(arm, [24, 30].includes(id) ? sleeve : trim, -0.602, 0.824, 0.149);
     else if (oversized) cuff(arm, shirt, -0.689, 0.855, 0.093);
     else cuff(elbow, trim, -0.625, bomber ? 0.813 : 0.793, bomber ? 0.218 : 0.19);
   }
 
+  if (id >= 21) {
+    dressEveryday(id, { ...tools, shell, fabric, band, zip, insetPockets, shirtCollar, pocket });
+    return;
+  }
   if (id === 11) {
     hood(true);
     band(trim);

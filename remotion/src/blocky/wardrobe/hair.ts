@@ -1,5 +1,6 @@
 import * as T from "three";
 import type { HeroHair, NpcHair } from "./catalog.ts";
+import { everydayHair } from "./everydayHair.ts";
 type Hair = HeroHair | NpcHair;
 type V = [number, number, number];
 const v = (p: V) => new T.Vector3(...p);
@@ -25,6 +26,26 @@ const palettes = [
   "201e2a 373444 54556a 787e91 a1a5b0",
   "241515 42211a 613122 90512c e2aa61",
   "110e20 1f182e 332747 594276 9b82cb",
+  "21151a 362126 50302b 784631",
+  "1c1420 352033 512f3c 814655",
+  "14141c 242231 35313f 4a4250",
+  "48231b 733622 984d2b d38143",
+  "131422 1e2239 333853 535c79",
+  "2e171a 522324 722f29 9f4d32",
+  "282432 403849 8e8c96 c8c4ba",
+  "552e20 764328 a06234 d99654",
+  "1e151c 31202a 482b31 663f3e",
+  "151322 23213a 36304c 4f476a",
+  "251d1e 3d3033 574042 78534a",
+  "50251c 7e392a ab5134 cd7646",
+  "552d19 90512b bc7d42 e3ad65",
+  "21131e 41192b 69273b 984254",
+  "646473 878897 b8b9bf e3e2db",
+  "221621 402334 64354a 914b52",
+  "371715 622823 883e2c ae5735",
+  "151723 272637 40384f 635574",
+  "392019 5a3528 804931 a86942",
+  "26151f 43202b 693140 9c4d4c",
 ].map((p) => p.split(" ").map((c) => "#" + c));
 export const baseTone = (style: Hair) => (typeof style === "number" ? palettes[style - 1][0] : "#3b1d17");
 
@@ -40,8 +61,9 @@ export function haircut(style: Hair) {
     const path = new T.CubicBezierCurve3(v(a), v(b), v(d), v(e));
     const pos: number[] = [],
       tri: number[] = [];
-    const rows = 32,
-      n = 24;
+    const everyday = typeof style === "number" && style >= 21;
+    const rows = everyday ? 22 : 32,
+      n = everyday ? 16 : 24;
     let u = v(guide);
     for (let i = 0; i <= rows; i++) {
       const t = i / rows,
@@ -149,6 +171,10 @@ export function haircut(style: Hair) {
           [1, 0, 0.25],
         );
       }
+    }
+    if (style >= 21) {
+      everydayHair(style, { lock, foundation, nape, wing, group:g });
+      return g;
     }
     if (style === 11) {
       // A deep split with long front pieces and kicked-out layers.
