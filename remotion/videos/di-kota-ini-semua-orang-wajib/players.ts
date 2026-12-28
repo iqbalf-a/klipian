@@ -70,13 +70,27 @@ export function players(root: T.Group) {
     ball(pillow, "#ffe7b0", s * 1.16, 0, 0, 0.42).scale.x = 0.43;
     for (let i = 0; i < 2; i++) rim(pillow, i ? jade : candy, s * (0.93 + i * 0.12), 0, 0, 0.431, 0.041).rotation.z = 1.57;
   }
-  const palm = group(root),
-    wrist = cyl(palm, kid.av.def.skin, 0, 0, 0, 0.205, 1);
-  box(palm, kid.av.def.skin, 0, 0, 0, 1.26, 0.35, 1.12, 0.16);
-  for (let j = 0; j < 4; j++)
-    box(palm, kid.av.def.skin, j * 0.28 - 0.42, 0.041, 0.64, 0.27, 0.31, 0.77 - 0.09 * Math.abs(1.5 - j), 0.128).rotation.x =
-      -0.18;
-  box(palm, kid.av.def.skin, 0.68, 0.068, 0.072, 0.34, 0.38, 0.69, 0.129).rotation.z = -0.37;
+  // Model in the child's own units. The R15 forearm is 0.66 wide before PS.
+  const wrist = kid.av.handAnchor("L"),
+    shoulder = kid.av.wardrobeAnchors().shoulder.L,
+    inward = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), -0.19),
+    palm = group(wrist),
+    skin = look.paint(kid.av.def.skin);
+  const thickness = 0.394;
+  box(palm, skin, 0, -0.035, 0.042, 0.621, 0.49, 0.42, 0.175);
+  box(palm, skin, 0, 0, 0.295, 0.754, thickness, 0.707, 0.158);
+  for (const [j, length] of [0.37, 0.46, 0.49, 0.44].entries()) {
+    const finger = group(palm, (j - 1.5) * 0.176, 0.018, 0.52);
+    finger.rotation.x = -0.115;
+    finger.rotation.y = (j - 1.5) * 0.041;
+    box(finger, skin, 0, 0, length / 2, 0.174, 0.243, length, 0.086);
+    box(finger, skin, 0, 0.025, length, 0.163, 0.197, 0.197, 0.08).rotation.x = -0.39;
+  }
+  const thumb = group(palm, 0.337, 0.019, 0.219);
+  thumb.rotation.set(-0.27, 0.49, 0);
+  box(thumb, skin, 0, 0, 0.079, 0.232, 0.274, 0.382, 0.115);
+  box(thumb, skin, -0.035, 0.026, 0.282, 0.211, 0.213, 0.269, 0.104).rotation.y = -0.55;
+  const support = group(palm, 0, thickness / 2, 0.307);
   const steam = Array.from({ length: 7 }, () => {
     const m = new T.MeshBasicMaterial({ transparent: true, depthWrite: false });
     return ball(dish, m, 0, 0, 0, 0.07);
@@ -237,9 +251,9 @@ export function players(root: T.Group) {
           0,
           talk(245, 250) ? "shock" : sad ? "sad" : talk(277, 286) ? "laugh" : excited ? "happy" : "confused",
           {
-            "L.shoulderPitch": 37,
-            "L.elbow": 44,
-            "L.shoulderRoll": -28,
+            "L.shoulderPitch": 26 - 10 * pulse(220, 0.48),
+            "L.elbow": 64 + 10 * pulse(220, 0.48),
+            "L.shoulderRoll": -25,
             "R.shoulderPitch": at(235, 251) ? 42 + 7 * sine(5 * t) : excited ? 113 + 22 * sine(8 * t) : 14,
             "R.elbow": at(235, 251) ? 44 : 29,
             headPitch: 15 + 4 * sine(3 * t),
@@ -258,14 +272,13 @@ export function players(root: T.Group) {
           1.11,
         );
       }
-      palm.visible = arc;
       if (arc) {
-        palm.position.set(0.18, 1.8 - 0.105 * pulse(220, 0.48), 1.65);
-        const d = pos(kid, "L").sub(palm.position);
-        wrist.position.copy(d).multiplyScalar(0.5);
-        wrist.scale.y = d.length();
-        wrist.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize());
-        hero.av.root.position.y -= 0.105 * pulse(220, 0.48);
+        // Level the receiving hand as the elbow gives way. The sole contact and
+        // the caught figure move together, even while the child turns his head.
+        shoulder.quaternion.premultiply(inward);
+        wrist.getWorldQuaternion(palm.quaternion).invert().multiply(inward);
+        support.getWorldPosition(hero.av.root.position);
+        hero.av.root.position.y += y;
         hero.av.root.updateMatrixWorld(true);
       }
       if (bag)

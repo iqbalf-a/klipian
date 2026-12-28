@@ -32,7 +32,7 @@ function Marks({ t }: { t: number }) {
   ];
   return (
     <>
-      <Twinkle p={[0.17, 1.01, 0.9]} t={t} at={W[220]} size={0.082} color="#ffcd55" />
+      <Twinkle p={[0.23, 1.01, 0.59]} t={t} at={W[220]} size={0.082} color="#ffcd55" />
       {impacts.map(
         ([i, p, r]) =>
           Math.abs(t - W[i]) < 1.25 && (
@@ -93,7 +93,7 @@ function Marks({ t }: { t: number }) {
           opacity={0.71}
         />
       )}
-      {t >= W[281] && t < W[285] && <Twinkle p={[0.16, 1.32, 0.86]} t={t} at={W[281]} size={0.33} color="#ffe666" />}
+      {t >= W[281] && t < W[285] && <Twinkle p={[0.24, 1.32, 0.56]} t={t} at={W[281]} size={0.33} color="#ffe666" />}
     </>
   );
 }
