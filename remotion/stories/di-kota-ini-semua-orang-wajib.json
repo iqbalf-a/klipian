@@ -1,0 +1,312 @@
+{
+  "bible": 1,
+  "look": "2d",
+  "question": "Di Kota Ini, Semua Orang Wajib Pakai Topi Besi",
+  "titles": [
+    "Di Kota Ini, Semua Orang Wajib Pakai Topi Besi",
+    "Di Kota Ini, Orang Telat Dijemput Magnet dari Langit",
+    "Aku Sengaja Telat Sekolah Biar Bisa Naik Magnet"
+  ],
+  "duration": 141,
+  "thumb": "Siapa yang *narik* topiku?",
+  "captions": true,
+  "stage": "round",
+  "claims": [
+    {
+      "text": "Elektromagnet pada alat pengangkat bisa menarik besi dan melepaskannya saat arus listrik diputus.",
+      "beats": [
+        "nol"
+      ],
+      "sources": [
+        "https://filestore.aqa.org.uk/resources/science/AQA-5960-TG.PDF#page=101"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Aku sengaja telat sekolah setiap pagi. Tinggal nunggu bunyi koin, magnet dari langit bakal nganter aku gratis. Pagi ini, pas aku mau turun, koinnya bunyi dua kali.",
+    "hashtags": [
+      "#topibesi",
+      "#ceritaabsurd",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "Topi besi bertali pengunci",
+    "Magnet gantung berukuran raksasa",
+    "Matras lompat tinggi di belakang sekolah",
+    "Mesin capit berisi satu kota dan terowongan hadiah",
+    "Koleksi miniatur anak berjaket abu-abu"
+  ],
+  "music": {
+    "track": "bed-sunny"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 7.8,
+      "narration": "Di kota ini, semua orang wajib pakai topi besi. Katanya, biar kalau telat, kita dijemput magnet.",
+      "text": "Wajib pakai topi besi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Wajib pakai topi besi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "koin",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Tiap pagi, dari langit kedengeran suara koin jatuh. Terus, dari balik awan, turun magnet segede lapangan bola.",
+      "text": "Bunyi koin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bunyi koin"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jemput",
+      "kind": "normal",
+      "dur": 9,
+      "narration": "Kemarin, Pak Rusdi telat buka toko. Dia diangkat dari kasur, terus diturunin persis di depan tokonya. Masih meluk guling.",
+      "text": "Langsung sampai",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Langsung sampai"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "meleset",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Kadang meleset juga. Minggu lalu ada pengantin pria yang diturunin di pelaminan orang lain.",
+      "text": "Kadang meleset",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kadang meleset"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gratis",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Kalau aku, tiap pagi sengaja telat. Soalnya, dari rumah ke sekolah itu jauh banget. Naik magnet? Sepuluh detik.",
+      "text": "Tumpangan gratis",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tumpangan gratis"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bakso",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Jadi aku bisa santai, sarapan bakso di warung Bang Kipli. Tiap mangkukku kosong, dia nanya, “Satu lagi?”",
+      "text": "Satu lagi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu lagi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "arah",
+      "kind": "loose",
+      "dur": 11,
+      "narration": "Nah, selama sebulan naik magnet, aku merhatiin satu hal. Mau jemput siapa pun, magnetnya selalu belok ke arah lubang merah di belakang sekolah.",
+      "text": "Lubang merah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lubang merah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "nol",
+      "kind": "loose",
+      "dur": 14,
+      "narration": "Tapi pas aku di atas lapangan sekolah, hitung mundurnya selalu habis. Arus listrik ke magnetnya putus. Topiku lepas dari magnet, dan aku jatuh di matras lompat tinggi.",
+      "text": "Pas angka nol",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pas angka nol"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "angkut",
+      "kind": "loose",
+      "dur": 7.5,
+      "narration": "Tapi pagi ini, pas aku lagi nyeruput kuah, magnetnya datang lebih awal. Aku keangkat bareng mangkukku.",
+      "text": "Belum habis",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Belum habis"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hitung",
+      "kind": "loose",
+      "dur": 7.5,
+      "narration": "Aku udah siap mendarat. Tiga, dua, satu. Tiba-tiba, bunyi koin lagi. Angkanya balik ke sepuluh!",
+      "text": "Tiga, dua, satu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga, dua, satu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lewat",
+      "kind": "loose",
+      "dur": 13,
+      "narration": "Matrasnya kelewat! Aku coba dayung mundur pakai sendok. Malah makin deket ke lubang merah. Terus, dari balik awan, ada suara anak kecil. “Dikit lagi, Ma!”",
+      "text": "Lewat sekolah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lewat sekolah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jatuh",
+      "kind": "result",
+      "dur": 8,
+      "narration": "Nol. Aku jatuh ke lubang itu, meluncur di terowongan licin, terus nyungsep di telapak tangan anak raksasa.",
+      "text": "Ada yang menang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ada yang menang"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kaca",
+      "kind": "result",
+      "dur": 9,
+      "narration": "Aku nengok ke belakang. Seluruh kotaku ada di dalam mesin capit. Dan yang dari tadi gerakin magnetnya... anak ini!",
+      "text": "Di balik kaca",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Di balik kaca"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "koleksi",
+      "kind": "result",
+      "dur": 9,
+      "narration": "Dia ngeluh, “Yah, yang pakai jaket abu-abu lagi.” Di tasnya udah ada belasan anak yang mukanya persis kayak aku.",
+      "text": "Dapat yang sama",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dapat yang sama"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "langka",
+      "kind": "result",
+      "dur": 13,
+      "narration": "Ibunya ngeluarin koin. “Satu lagi?” Aku angkat mangkukku buat nutupin kepala. Anak itu langsung teriak, “Tunggu, Ma! Yang ini langka! Masih lengkap sama mangkuk baksonya!”",
+      "text": "Edisi langka",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Edisi langka"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ]
+}
