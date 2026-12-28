@@ -14,14 +14,23 @@ import unittest
 import wave
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 from klipian import create_contract, motion, motion_brief, motion_pack, motion_skill, outgoing, pack_check, paths
 
 REPO = Path(__file__).resolve().parent.parent
 
 
+def setUpModule():
+    """Every mkdtemp() of this file lands in one folder that is removed at the end: a skill zip is up to 0.5 GB."""
+    tmp = tempfile.TemporaryDirectory()
+    unittest.addModuleCleanup(tmp.cleanup)
+    unittest.enterModuleContext(patch.object(tempfile, "tempdir", tmp.name))
+
+
 def zip_texts(build, *args) -> tuple[zipfile.ZipFile, dict[str, str]]:
     z = zipfile.ZipFile(build(Path(tempfile.mkdtemp()) / "s.zip", *args))
+    unittest.addModuleCleanup(z.close)            # Windows cannot remove an open file
     return z, {n: z.read(n).decode("utf-8", "replace") for n in z.namelist() if n.endswith((".md", ".py"))}
 
 

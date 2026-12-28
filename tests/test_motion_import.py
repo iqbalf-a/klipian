@@ -7,8 +7,16 @@ import unittest
 import unittest.mock
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 from klipian import motion, motion_import, motion_pack, paths, profiles
+
+
+def setUpModule():
+    """Every mkdtemp() of this file lands in one folder that is removed at the end: a skill zip is up to 0.5 GB."""
+    tmp = tempfile.TemporaryDirectory()
+    unittest.addModuleCleanup(tmp.cleanup)
+    unittest.enterModuleContext(patch.object(tempfile, "tempdir", tmp.name))
 
 
 def _zip(files: dict[str, bytes]) -> str:
