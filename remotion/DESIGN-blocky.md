@@ -57,9 +57,22 @@ The hyperbole kit is `src/ricks3/hyper.tsx` (B115), which works in metres. Wrap 
 - **The wardrobe catalog (B218, ian 2026-12-27) is the first choice for people in Soft 3D:** `src/blocky/wardrobe.ts`, its names in `src/blocky/wardrobe/catalog.ts`. Layered hair and fitted clothes that follow the joints. Both functions take the video's own `createSoft3D()` as `look`.
   - `createHero(look, { hair, outfit, face })` for a lead who returns in every video; the defaults are the approved lead in casual clothes. His other hair and the special outfits are optional: only for a reason in the story, never by habit. A profile says which lead is its own. With no such lead, draw the hero for the video (B42, B70).
   - `createNpc(look, { hair, outfit, face, skin })` for everybody else: 40 cuts and 36 outfits, chosen by age, job and character. It refuses the lead's hair and outfits. Vary them in one video, and from the last videos (B70).
-  - **Near people only.** One catalog head is 80,000 to 210,000 triangles, so give it to people whose face is seen; a far crowd is `person` or `createCityLife`.
-  - **At night look at the stills:** `createSoft3D`'s warm `fill` reaches the face and the arms, not the catalog's hair and clothes. A body darker than its own sleeves needs a light on the whole person.
-  - Hats, a uniform or an old person's hair are not in it yet: hang an `ACCESSORIES` part on `wardrobeAnchors().head` and check it against the hair, or use `person`. The scarf of `B05` does not move by itself: move it when its wearer runs.
+  - **Choosing an NPC (ian 2026-12-28, the 20 everyday cuts 21 to 40 and outfits B21 to B40).** Ordinary townsfolk start from this everyday set. Cuts 1 to 20, A and B and outfits B01 to B20 are bolder: a hero of the town, a rival, a cool friend. Hair and outfit are picked apart, so B21 need not go with 21.
+    | Who | Hair | Outfit |
+    |---|---|---|
+    | Old man, grandfather | 35 (white), 27 (grey temples, about fifty) | B35, B27 |
+    | Father, clerk, teacher, official | 21, 37, 27 | B21, B27, B31, B24 |
+    | Young man, seller, neighbour | 23, 25, 31, 33, 39, 29 | B23, B25, B29, B33, B37, B39 |
+    | Worker, repairman, traveller | 23, 31, 37 | B30, B38, B36 |
+    | Boy (a smaller body scale) | 25, 31, 39 | B25, B32, B30 |
+    | Woman, mother, woman teacher | 26, 28, 34, 38, 40, 24, 36 | B22, B26, B34, B40, B28 |
+    | Girl (a smaller body scale) | 22, 32, 30 | B22, B30, B32 |
+  - It is a start, not a fixed cast. The larger choice of women's cuts does not change B124: women stay rare, only where the story needs one.
+  - **One person, one row:** write each named NPC's hair, outfit and skin once in the video's `cast.ts` and use it in every shot. No two named people share a cut or a main colour, and none has the lead's silver fringe or grey hoodie look. Vary the skin tone too.
+  - **Check each named NPC from the front, from the side and in the widest pose** before the render: tall buns (22, 26, 36, 38) and the afro (29) need room above the head and under a door; a long fringe must leave both eyes and the moving eyebrows free. When it does not, tilt the hair group back a little (`hair.rotation.x`, at most about 0.18), do not redraw the cut.
+  - **Near people only.** One catalog head is 32,000 to 120,000 triangles (21 to 40) or 80,000 to 210,000 (the others), so give it to people whose face is seen; a far crowd is `person` or `createCityLife`.
+  - **At night look at the stills:** `createSoft3D`'s warm `fill` reaches the face and the arms, not the catalog's hair and clothes. A body darker than its own sleeves is this fault. Give the catalog's standard materials the sleeve material's `onBeforeCompile`, before the first frame is drawn; leave the ink and glowing parts alone (`matchSleeve` in `videos/di-kota-ini-semua-orang-mendap-v2/players.ts`).
+  - Hats, a headscarf and a uniform are not in it yet: hang an `ACCESSORIES` part on `wardrobeAnchors().head` and check it against the hair, or use `person`. The scarf of `B05` does not move by itself: move it when its wearer runs.
   - An approved design is not changed; a new one is added beside it: thick curved locks, a dark root and a lighter tone, thin ink; clothes with real thickness, seams and collar; cool and simple, not crowded.
 - Accessories (cartoon): `topi`, `kupluk`, `peci`, `caping`, `kacamata`.
 - Faces: one of the 10 classic flat faces: `smile`, `laugh`, `happy`, `shock`, `sad`, `angry`, `confused`, `sleepy`, `wink`, `grimace`.
