@@ -188,6 +188,8 @@ def _clean_defaults(d) -> dict:
     # the channel's own look of its Motion videos (audit-005 #13, #15, #17): settings, so the tool names no channel itself
     if d.get("motionHome"):
         out["motionHome"] = True                                   # new -create videos go to this profile (one profile at a time)
+    if d.get("motionSources") is False:
+        out["motionSources"] = False                               # no "Sumber:" links under its Motion descriptions (default: they are there)
     if isinstance(d.get("brandAccent"), str) and re.fullmatch(r"#[0-9a-fA-F]{6}", d["brandAccent"]):
         out["brandAccent"] = d["brandAccent"].lower()             # replaces the yellow of the palette in its videos
     for key, n in (("brandKicker", 16), ("stingWords", 30)):

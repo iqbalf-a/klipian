@@ -23,7 +23,7 @@ def add(slug: str, video: Path, title_no: int = 1) -> dict:
         raise motion.MotionError("video", f"The video {video} does not exist.")
     title = titles[title_no - 1]
     urls = list(dict.fromkeys(u for c in story.get("claims") or [] for u in c.get("sources") or []))
-    credit = ("Sumber:\n" + "\n".join(urls)) if urls else ""
+    credit = motion.credit_of(urls)
     post = story.get("post") or {}
     block = schedule.description({"caption": post.get("description", ""), "hashtags": post.get("hashtags", [])}, credit)
     with motion._LOCK:

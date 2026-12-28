@@ -1751,11 +1751,16 @@ def _run_preview_video(pid: str, key, ev: threading.Event) -> None:
         _finish(key, pid, state="failed", message=f"The preview failed ({type(exc).__name__}).", code="other", eta=None)
 
 
+def credit_of(urls: list[str]) -> str:
+    """The source links under a description; empty when the current profile leaves them out."""
+    return "Sumber:\n" + "\n".join(urls) if urls and profiles.defaults().get("motionSources") is not False else ""
+
+
 def _post_of(p: dict, story: dict) -> dict:
     """The upload text: the description, the hashtags, and the sources of the checked claims under it."""
     facts = [f for f in facts_of(p["id"]) if f.get("status") == "checked"]
     urls = list(dict.fromkeys(u for f in facts for u in f["sources"]))
-    credit = ("Sumber:\n" + "\n".join(urls)) if urls else ""
+    credit = credit_of(urls)
     post = story.get("post") or {}
     return {"title": p["title"], "caption": post.get("description", ""), "hashtags": post.get("hashtags", [])}, credit
 

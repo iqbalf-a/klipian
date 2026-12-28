@@ -11,7 +11,7 @@ Where findings go: about the drawing or the look, in `DESIGN-mini.md`; about thi
 *Niatnya cuma sepele. Kuli mini yang bereskan.* You get one silly small job, tiny builders do it for you, every fix makes the next problem, and at the end something you know from daily life stands there. The viewer laughs first and has understood how the thing works without a lesson.
 
 1. **The wish is daily life in Indonesia** (es batu, bakso, warung), never "let us build a ...".
-2. **The facts are true, the story is invented.** The description says both, with the sources (as in the first two videos).
+2. **The facts are true, the story is invented.** The description says both. **No sources in the description: no links and no "Sumber:" list [ian 2026-12-28].** The claims keep their sources in `story.json`; the profile setting "Put the source links in the description" is off, so the app adds none.
 3. **"Kamu" is the foreman in the white helmet**, always the same man. The crew are clever and hard-working, never stupid: the name "kuli" is said with pride, and no joke is about their work, pay, accent or origin.
 4. No lesson, no advice, no "tahukah kamu".
 
@@ -47,9 +47,9 @@ They are the channel's voice. The first two videos have them all; use them where
 
 YouTube, TikTok, Instagram and Facebook **[ian]**. The same file everywhere, with no other app's watermark on it. Each platform gets the title as the first line of its caption.
 
-## Before the first own video **[open]**
+## The men **[ian]**
 
-DESIGN-mini.md 16 c asks for this before a channel uses the look regularly: the men are still close to a well-known toy figure, so their face, hands and proportions have to change further. Show ian a sheet of the new man first. The new man becomes the cast of every next video and of the profile picture.
+The men are the ones of the bridge video, `builder("BALOK MAINAN", ...)`, unchanged: in every video, the profile picture and the banner. The foreman in the white helmet is the face of the channel.
 
 ## Topics
 

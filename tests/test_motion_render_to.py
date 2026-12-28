@@ -1,6 +1,7 @@
 """python -m unittest tests.test_motion_render_to : a Motion render is saved in the profile chosen on the Render step (ian 2026-12-09)."""
 import tempfile
 import unittest
+from unittest import mock
 
 from klipian import motion, paths, profiles, schedule
 
@@ -53,6 +54,22 @@ class RenderTo(unittest.TestCase):
         note = motion._drop_old_render({"rowId": r, "profile": self.a}, self.b)
         self.assertIn("stays in", note)
         self.assertIsNotNone(motion._row_in(self.a, r))
+
+    def test_a_profile_can_leave_the_source_links_out(self):
+        profiles.update(self.b, {"defaults": {"motionSources": False}})
+        facts, story = [{"status": "checked", "sources": ["https://example.org/a"]}], {"post": {"description": "Teks."}}
+        for pid, there in ((self.a, True), (self.b, False)):
+            token = paths.set_profile(pid)
+            try:
+                with mock.patch.object(motion, "facts_of", return_value=facts):
+                    row = schedule.get_row(motion._add_clip_row({"id": "x", "title": "Judul"}, story, "judul.mp4")[0])
+            finally:
+                paths._profile.reset(token)
+            for field in ("description", "tiktokCaption"):
+                self.assertIn("Teks.", row[field])
+                self.assertEqual("example.org" in row[field] or "Sumber" in row[field], there)
+        profiles.update(self.b, {"defaults": {"motionSources": True}})       # ticked again on the settings form
+        self.assertNotIn("motionSources", profiles.defaults(self.b))
 
 
 if __name__ == "__main__":

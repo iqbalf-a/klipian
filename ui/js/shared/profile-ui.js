@@ -237,6 +237,7 @@ ${html}      </div>`;
             ${isGuest ? "" : panel("motion", `        <section class="yt-box" aria-label="Motion videos">
           <h3>Motion videos <small>(what this profile's animated videos show of the channel)</small></h3>
           <label class="check"><input type="checkbox" name="motionHome" ${d.motionHome ? "checked" : ""}> New -create videos go here (one profile at a time)</label>
+          <label class="check"><input type="checkbox" name="motionSources" ${d.motionSources === false ? "" : "checked"}> Put the source links in the description</label>
           <label>Accent colour (the spoken word, the key marks) <input type="color" name="brandAccent" value="${esc(d.brandAccent || "#ffd447")}"></label>
           <label>Kicker word (small text above the headline; empty = none) <input type="text" name="brandKicker" maxlength="16" value="${esc(d.brandKicker || "")}"></label>
           <label>Sting words (what the voice says right after the hook when a video has a sting) <input type="text" name="stingWords" maxlength="30" value="${esc(d.stingWords || "")}" placeholder="e.g. Cek yuk!"></label>
@@ -354,7 +355,7 @@ ${html}      </div>`;
         const j = await post("/api/profiles/update", { id: PROFILE, name: f.name, color: f.color,
           defaults: { watermark: f.watermark, rubric: f.rubric, hashtagPlacement: f.hashtagPlacement,
             titleTags: Number(f.titleTags), addShorts: !!f.addShorts,
-            ...(isGuest ? {} : { motionHome: !!f.motionHome, brandAccent: f.brandAccent, brandKicker: f.brandKicker, stingWords: f.stingWords }) },
+            ...(isGuest ? {} : { motionHome: !!f.motionHome, motionSources: !!f.motionSources, brandAccent: f.brandAccent, brandKicker: f.brandKicker, stingWords: f.stingWords }) },
           ...(isGuest ? {} : { thumbStyle: thumbChanges(dlg) }) });
         meta = j.profile;
         draw();

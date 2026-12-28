@@ -38,6 +38,7 @@ import { Avatar, Banner, Watermark } from "./ChannelAssets.tsx";
 import { BlokTownAvatar, BlokTownBanner } from "./BlokTownArt.tsx";
 import { TadiApaAvatar, TadiApaBanner, TadiApaWatermark } from "./TadiApaArt.tsx";
 import { IntipIsoAvatar, IntipIsoBanner } from "./IntipIsoArt.tsx";
+import { KuliMiniAvatar, KuliMiniBanner } from "./KuliMiniArt.tsx";
 import { StageDemo, HeroStageFixture } from "./StageDemo.tsx";
 import templateStory from "../templates/video/story.json";
 import { ThemeCtx } from "./components/Backgrounds.tsx";
@@ -116,6 +117,8 @@ export const Root: React.FC = () => (
   <Composition id="TadiApaWatermark" component={TadiApaWatermark} width={300} height={300} fps={FPS} durationInFrames={1} />
   <Composition id="IntipIsoAvatar" component={IntipIsoAvatar} width={800} height={800} fps={FPS} durationInFrames={1} />
   <Composition id="IntipIsoBanner" component={IntipIsoBanner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
+  <Composition id="KuliMiniAvatar" component={KuliMiniAvatar} width={800} height={800} fps={FPS} durationInFrames={1} />
+  <Composition id="KuliMiniBanner" component={KuliMiniBanner} width={2048} height={1152} fps={FPS} durationInFrames={1} />
   <Composition id="RicksHairSheet" component={RicksHairSheet} width={HAIR_SHEET_SIZE.width} height={HAIR_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksRoleSheet" component={RicksRoleSheet} width={ROLE_SHEET_SIZE.width} height={ROLE_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
   <Composition id="RicksTurnSheet" component={RicksTurnSheet} width={TURN_SHEET_SIZE.width} height={TURN_SHEET_SIZE.height} fps={FPS} durationInFrames={1} />
