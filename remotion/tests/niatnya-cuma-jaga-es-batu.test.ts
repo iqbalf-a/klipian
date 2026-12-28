@@ -6,6 +6,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { makePlan } from "../videos/niatnya-cuma-jaga-es-batu/plan.ts";
+import { CREAK, DROP, DRIP, PRESS, RESULT, STOP, TOTAL, iceHeight, impacts, pumpStroke } from "../videos/niatnya-cuma-jaga-es-batu/jam.ts";
 import { validateStory } from "../src/schema.ts";
 
 let n = 0;
@@ -24,6 +25,19 @@ yes(P.total === story.duration, "the plan's total is the story's duration");
 yes(Number.isNaN(P.m.sting), "no sting (B132)");
 yes(story.beats.at(-1)?.kind === "outro" && P.m.outro === P.total - story.beats.at(-1)!.dur, "the outro starts at the last beat (must 2)");
 yes(P.loopWeight(P.m.outro) === 0 && P.loopWeight(P.total) === 1, "the loop weight runs from 0 at the outro to 1 at the end");
+
+// The action and sound share physical contacts on the 30 fps clock.
+yes(iceHeight(DROP - 1 / 30) > 0 && iceHeight(DROP) === 0 && iceHeight(DROP + 1 / 30) === 0, "first contact with the pallet");
+yes(Math.abs(iceHeight(TOTAL - 1 / 30) - iceHeight(0)) < .011, "loop approaches the initial height");
+yes(impacts.every((t, i) => Math.abs(t * 30 - Math.round(t * 30)) < 1e-6 && (!i || t > impacts[i - 1])), "contact frames are ordered");
+yes(impacts.includes(DRIP) && !impacts.some(t => t >= STOP && t < CREAK), "no more water after cooling until the door opens");
+const result = story.beats.slice(0, story.beats.findIndex(b => b.kind === "result")).reduce((t,b) => t + b.dur, 0);
+yes(Math.abs(result - RESULT) < 1e-6 && impacts.some(t => t >= RESULT && t < RESULT + .25), "the last drip follows the hush");
+yes(impacts.every((t,i) => i < 6 || t - impacts[i-6] >= .24 + (t > STOP ? .39 : .76) - 1e-6), "a drop and its ring have time to clear before reuse");
+for (let i = 0; i < 10; i++) {
+  const t = PRESS + i / 1.9;
+  yes(pumpStroke(t) < 1e-6 && pumpStroke(t + .5 / 1.9) > .999, "a thump on each downstroke");
+}
 
 // the checker: no FAIL (the musts and the motion language); its flags are read in the report, not hidden
 const check = spawnSync(process.execPath, [path.join(ROOT, "scripts", "styleCheck.mjs"), "niatnya-cuma-jaga-es-batu"], { encoding: "utf8" });

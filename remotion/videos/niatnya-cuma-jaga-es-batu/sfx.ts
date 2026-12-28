@@ -1,5 +1,5 @@
 /* What the men and the things do, on the clock of jam.ts, over the plucked bed; synthesised (src/mini/suara.ts), no catalogue sounds. */
-import { place, track, type Buf } from "../../src/blocky/synth.ts";
+import { place, track, SR, type Buf } from "../../src/blocky/synth.ts";
 import { air, bed, boing, click, flap, glide, mixOwn, noise, plop, squeak, steel, thud, tick } from "../../src/mini/suara.ts";
 import type { StoryT } from "../../src/schema.ts";
 import type { SfxEvent } from "../../src/sfx.ts";
@@ -18,8 +18,12 @@ function effects() {
   put(noise(1.2, 1400, 0.8, 34, 0.5, 0.5), J.FOAM, 0.4); for (let i = 0; i < 12; i++) put(bubble(i % 6), J.FOAM + 0.05 + i * 0.09, 0.2, Math.sin(i * 2) * 0.6);
   for (let i = 0; i < 16; i++) put(bubble((i * 5) % 7), J.MACRO[0] + 0.1 + i * 0.24, 0.13, Math.sin(i * 2.4) * 0.7);
   put(air(2.8, 900, 3200, 40), J.COLD - 0.5, 0.3); put(squeak, J.DOOR - 0.45, 0.18, 0.4); put(thud, J.DOOR, 1); put(click, J.DOOR + 0.02, 0.5); put(plop(0), 32.28, 0.5);
-  for (let t = J.SUN + 0.6; t < J.WIND; t += 0.42) put(plop(3 + (Math.round(t * 7) % 3)), t, 0.16, 0.2);
-  for (const t of [34.0, 34.85, 35.3, J.DRIP, 38.2, 39.9, 41.5]) { put(plop(2), t, 0.5); put(ding(1650), t + 0.03, 0.06); }
+  for (const [i, t] of J.impacts.entries()) {
+    if ((t >= J.MACRO[0] && t < J.MACRO[1]) || (t > 43 && t < 60.3) || (t > 30 && t < 35.4)) continue;
+    const near = t > 35 && t < J.STOP;
+    put(plop(near ? 2 : 3 + i % 3), t, near ? .5 : .16, i % 2 ? .14 : -.14);
+    if (near) put(ding(1650), t + .03, .06);
+  }
   put(steel(820, 0.12), J.PIPE, 0.4); put(steel(980, 0.1), J.PIPE + 0.18, 0.3); put(squeak, J.PIPE + 0.4, 0.12); for (let i = 0; i < 26; i++) put(bubble(i % 7), J.BOIL + 0.3 + i * 0.125, 0.17, Math.sin(i * 1.7) * 0.6);
   put(air(1.3, 2600, 700, 51), 49.9, 0.3); put(glide(700, 180, 0.6), J.EMPTY, 0.16);
   put(thud, J.PUMP, 1); put(steel(300, 0.2), J.PUMP, 0.5); for (let t = J.PRESS; t < J.STOP - 0.9; t += 1 / 1.9) { const v = t > 56.4 ? 0.2 : 0.42; put(noise(0.24, 750, 1.4, 60, 0.03, 0.15), t, v, 0.4); put(thud, t, v * 0.7, 0.4); }
@@ -31,4 +35,13 @@ function effects() {
   return out;
 }
 /** the video's own sound: [left, right] at 48 kHz */
-export const own = (_story: StoryT, seconds: number): [Buf, Buf] => mixOwn(seconds, effects(), bed(seconds, [36, 33, 29, 31], [33], [[33.9, 35.4], [J.EMPTY - 0.2, J.PUMP], [68.9, J.TOTAL]]));
+export const own = (_story: StoryT, seconds: number): [Buf, Buf] => {
+  const mix = mixOwn(seconds, effects(), bed(seconds, [36, 33, 29, 31], [33], [[33.9, 35.4], [J.EMPTY - 0.2, J.PUMP], [68.9, J.TOTAL]]));
+  // Leave the narration alone. Fade the tails before the final drip.
+  for (const channel of mix) {
+    const end = Math.round(J.RESULT * SR);
+    for (let i = end - .6 * SR; i < Math.min(end, channel.length); i++)
+      channel[i] *= Math.max(0, (end - i - .5 * SR) / (.1 * SR));
+  }
+  return mix;
+};

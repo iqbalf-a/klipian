@@ -5,6 +5,9 @@ import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { runPose, seatDrop } from "../src/mini/tukang.ts";
+import { plankFall } from "../videos/niatnya-cuma-mau-beli-bakso/gerak.ts";
+import { AGAIN, CABLE, HITS, LANDED, NIAGARA, PULL_TIME, RELEASE, ROPE, SNAP, SPLASH, cartState, footfalls, runAt, runs } from "../videos/niatnya-cuma-mau-beli-bakso/jam.ts";
 import { makePlan } from "../videos/niatnya-cuma-mau-beli-bakso/plan.ts";
 import { validateStory } from "../src/schema.ts";
 
@@ -24,6 +27,47 @@ yes(P.total === story.duration, "the plan's total is the story's duration");
 yes(Number.isNaN(P.m.sting), "no sting (B132)");
 yes(story.beats.at(-1)?.kind === "outro" && P.m.outro === P.total - story.beats.at(-1)!.dur, "the outro starts at the last beat (must 2)");
 yes(P.loopWeight(P.m.outro) === 0 && P.loopWeight(P.total) === 1, "the loop weight runs from 0 at the outro to 1 at the end");
+
+// Check the moving lower corner, including the bend retained immediately after the break.
+const corner = (t: number) => {
+  const p = plankFall(t, -9);
+  const y = .03 - .0195 * (3.4 + 11) ** 2 * p.bend;
+  return {
+    y: p.y + 3.75 * Math.sin(p.angle) + y * Math.cos(p.angle),
+    x: p.dx + 3.75 * Math.cos(p.angle) - y * Math.sin(p.angle),
+  };
+};
+const close = (a: number, b: number) => Math.abs(a - b) < 1e-8;
+for (let f = Math.ceil(SNAP * 30); f < HITS * 30; f++) {
+  assert.ok(corner(f / 30).y > -9, "no early water contact at frame " + f);
+}
+yes(close(corner(HITS).y, -9) && close(corner(HITS).x, plankFall(HITS, -9).hitX), "splash originates at the wet corner");
+yes(plankFall(HITS + 1 / 30, -9).angle < -.75, "no instant reset of the plank's rotation");
+yes([HITS, SPLASH, LANDED].every(t => close(t * 30, Math.round(t * 30))), "contacts are on the frame grid");
+yes(LANDED < ROPE && ROPE + PULL_TIME < CABLE && CABLE + PULL_TIME < RELEASE && RELEASE < NIAGARA[0], "land, pull, arrive, release");
+yes(seatDrop(0) === 0 && seatDrop(.5) > 0 && close(.166 - seatDrop(1), .165 * Math.cos(1.5) + .038 * Math.sin(1.5) + .001), "hips descend as the straight legs swing");
+
+const contacts: number[] = [];
+for (const [a, b, start, steps] of runs) {
+  let last = -1;
+  for (let f = Math.round(a * 30); f < Math.round(b * 30); f++) {
+    const { x, step } = runAt(f / 30);
+    const { angle, phase, height } = runPose(step);
+    if (phase < .16 || phase > .84) continue;
+    const index = Math.floor(step);
+    if (index !== last) contacts.push(f / 30);
+    last = index;
+    const edge = phase < .5 ? -.038 : .07;
+    const planted = x + edge * Math.cos(angle) - .165 * Math.sin(angle);
+    assert.ok(close(planted, start + (index + .5) * .24 + edge), "heel or toe slides at " + f);
+    assert.ok(close(height, .165 * Math.cos(angle) + edge * Math.sin(angle)), "sole above surface at " + f);
+  }
+  yes(last === steps - 1, "last step lands before the cut");
+}
+assert.deepEqual(contacts, footfalls);
+yes(contacts.length === 15, "each grounded step sounds exactly once");
+assert.deepEqual([5, 43, 85].map(cartState), [{ customers: 2, bowls: 6 }, { customers: 4, bowls: 4 }, { customers: 7, bowls: 1 }]);
+assert.deepEqual(cartState(AGAIN), cartState(0));
 
 // the checker: no FAIL (the musts and the motion language); its flags are read in the report, not hidden
 const check = spawnSync(process.execPath, [path.join(ROOT, "scripts", "styleCheck.mjs"), "niatnya-cuma-mau-beli-bakso"], { encoding: "utf8" });

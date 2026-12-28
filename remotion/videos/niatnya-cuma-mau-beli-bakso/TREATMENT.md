@@ -19,3 +19,24 @@ Tacoma is called "jembatan di Tacoma", so the reveal stays shut.
 - Left out: the gap for steel that grows in the heat, and any daily figure for it (no source).
 
 Voice: 100 s, Google AI Studio. ian approved the video on 2026-12-26 ("Sudah pas").
+
+## Revision · Mini × Ricks
+
+The bridge keeps the highest contrast in the wide view. Red enamel, dark cables and bright fasteners stand against cool rock and water. The market across the gorge borrows the morning light, pavers and awnings of the nasi goreng reference. The toy figures and narration stay the same.
+
+| Voice or pause | Action and point to check |
+|---|---|
+| Patah | The lower corner of the broken half meets the water at 10.70 s. The splash and its sound start there. |
+| Benangnya narik tali, talinya narik kabel | Follow the worker onto the far bank, then transfer the line through the bar in both claws. The cable arrives before the hands rise. |
+| Nyemplung | Look over the near cable to see the middle worker and the splash together. |
+| After “atas” and “lewat” | Revisit the same stack and line at 43 s and 84.8 s. The opening, middle and last views show six, four and one spare bowls for two, four and seven customers. |
+| Meliuk | Lower the foreman's hips onto the rolling road section as his legs swing forward. |
+| Akhirnya kamu nyampe | Three stretches of five, six and four steps compress the crossing. Both towers fit in the pullback. |
+| Tinggal satu masalah | The foreman reads the sign, turns and raises his arms over four frames. The reset restores the original queue. |
+
+### Render review · 2026-12-29
+
+- The 1080 × 1920 export at 30 fps has 3,032 frames. The first and last frames score 43.21 dB PSNR above the caption band. No black, fog flash or freeze flags. Integrated loudness is -14.4 LUFS and true peak is -1.2 dBTP.
+- Checked the tags and count at the beginning, middle and end, and the three printed signs over eight successive frames each. Inspected the break and splash around frame 321, landing around 777, rope and cable around 801 and 840, release around 843, second splash around 1108, sitting around 2235, run from 2592 and reaction around 2910. Also checked sitting and running from a fixed side camera.
+- Listened to extracts around the two splashes, pull, run and last reaction. The full soundtrack was measured. A continuous listening pass is outstanding.
+- The generic checker flags nine explanation beats and common prop names. This revision keeps the Mini problem chain and the original setting.

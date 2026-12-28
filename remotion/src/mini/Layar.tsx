@@ -10,14 +10,16 @@ import { useFonts } from "../FunFact.tsx";
 import type { World } from "./alat.ts";
 
 export type Lens = { blur: number; maxblur: number; ao: number; exposure: number; bloom?: [number, number, number] };
-export const Stage: React.FC<{ t: number; make: (gl: T.WebGLRenderer) => World; lens: Lens }> = ({ t, make, lens }) => {
+type SetProps = { make: (gl: T.WebGLRenderer) => World; dressing?: React.ComponentType<React.PropsWithChildren> };
+type ViewProps = SetProps & { t: number; lens: Lens };
+export const Stage: React.FC<ViewProps> = ({ t, make, lens, dressing: Dressing = React.Fragment }) => {
   const { gl, scene, camera } = useThree(), world = useMemo(() => make(gl), [gl, make]);
   useLayoutEffect(() => { gl.localClippingEnabled = true; scene.environment = world.env; scene.environmentIntensity = world.envPower; scene.fog = world.fog; }, [gl, scene, world]);
   useLayoutEffect(() => world.update(t, camera as T.PerspectiveCamera), [t, camera, world]);
-  return <><primitive object={world.root} /><OutdoorLens focus={() => world.focus(t, camera)} hide={world.hide} {...lens} /></>;
+  return <><Dressing><primitive object={world.root} /></Dressing><OutdoorLens focus={() => world.focus(t, camera)} hide={world.hide} {...lens} /></>;
 };
 /** The world is built only when the fonts are there: a plate painted earlier keeps the wrong letters for good, and the tabs of one render then disagree frame by frame (16 e). */
-export const View: React.FC<{ make: (gl: T.WebGLRenderer) => World; lens: Lens; t: number }> = (p) => (!useFonts() ? null : (
+export const View: React.FC<ViewProps> = (p) => (!useFonts() ? null : (
   <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 40, near: 0.1, far: 160 }} gl={{ antialias: false }} style={{ position: "absolute", inset: 0 }}><Stage {...p} /></ThreeCanvas>
 ));
 
@@ -38,11 +40,11 @@ export const TagLayer: React.FC<{ tags: Tag[]; t: number }> = ({ tags, t }) => {
   return out <= 0 ? null : <Plate color={good ? GREEN : YELLOW} opacity={out} transform={`translateY(${(1 - out) * -30}px) rotate(${(1 - p) * -8}deg) scale(${0.8 + 0.2 * p})`}>{text}</Plate>;
 };
 /** a whole mini video: the world, what a video lays over it (`children`), one tag at a time (`tag` false hides it) and the words of the voice */
-export const Mini: React.FC<{ make: (gl: T.WebGLRenderer) => World; lens?: Partial<Lens>; words: { w: string; a: number; b: number }[]; tags: Tag[]; total: number; filter?: string; tag?: boolean; children?: React.ReactNode }> = ({ make, lens, words, tags, total, filter, tag = true, children }) => {
+export const Mini: React.FC<SetProps & { lens?: Partial<Lens>; words: { w: string; a: number; b: number }[]; tags: Tag[]; total: number; filter?: string; tag?: boolean; children?: React.ReactNode }> = ({ make, dressing, lens, words, tags, total, filter, tag = true, children }) => {
   const t = Math.min(useCurrentFrame() / 30, total - 1 / 30);      // the app may time the video a little longer than the clock: hold the last frame, never start the first one twice
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ filter }}><View t={t} make={make} lens={{ blur: 1.6, ao: 0.55, exposure: 0.92, maxblur: 0.011, ...lens }} /></AbsoluteFill>
+      <AbsoluteFill style={{ filter }}><View t={t} make={make} dressing={dressing} lens={{ blur: 1.6, ao: 0.55, exposure: 0.92, maxblur: 0.011, ...lens }} /></AbsoluteFill>
       {children}
       {tag && <TagLayer tags={tags} t={t} />}
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><CaptionLayer beat={{ narration: "", dur: total, words }} t={t} /></svg>

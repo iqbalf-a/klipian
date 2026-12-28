@@ -16,7 +16,7 @@ function effects() {
   for (let i = 0; i < 26; i++) put(noise(0.05, 3800, 1.5, 82, 0.005, 0.04), J.CHALK + 0.045 * i, 0.16, i / 13 - 1); for (let i = 0; i < 10; i++) put(tick(900 + 60 * i), J.CHALK + 0.75 + 0.07 * i, 0.16, i * 0.15 - 0.7); put(ding(1320), 18.6, 0.12);
   put(air(0.7, 600, 2000, 83), J.THROW, 0.45); put(glide(900, 300, 0.7), 21.6, 0.12); put(flap, 22.2, 0.4);
   put(air(2.6, 500, 2200, 84), J.KITE - 0.3, 0.5); for (let i = 0; i < 9; i++) put(flap, J.KITE + 0.1 + i * 0.26, 0.2, i / 5 - 0.8); put(glide(420, 1100, 0.6), J.KITE, 0.1); put(thud, J.LANDED, 0.7, 0.4);
-  for (const t of [J.ROPE, J.CABLE]) { put(air(0.75, 500, 1500, 85), t, 0.35); for (let i = 0; i < 6; i++) put(tick(500 + 80 * i), t + 0.1 * i, 0.22, i / 3 - 1); } put(steel(340, 0.3), J.CABLE + 0.7, 0.4, 0.4);
+  for (const t of [J.ROPE, J.CABLE]) { put(air(0.75, 500, 1500, 85), t, 0.35); for (let i = 0; i < 6; i++) put(tick(500 + 80 * i), t + 0.1 * i, 0.22, i / 3 - 1); } put(steel(340, 0.3), J.CABLE + J.PULL_TIME, 0.4, 0.4); put(thud, J.RELEASE + 7 / 30, .18, .4);
   put(click, J.NIAGARA[0], 0.8); put(noise(J.NIAGARA[1] - J.NIAGARA[0], 700, 0.4, 86, 0.6, 1), J.NIAGARA[0], 0.12); for (let i = 0; i < 7; i++) put(flap, 29.2 + i * 0.6, 0.12, 0.3);
   put(squeak, J.SAG, 0.25); put(squeak, J.SAG + 0.5, 0.2); put(glide(700, 170, 1.9), J.SAG + 0.2, 0.11); wet(J.SPLASH, 1);
   for (let i = 0; i < 5; i++) { put(thud, J.TOWER + i * J.FLOOR, 0.9); put(steel(300 + 70 * i, 0.22), J.TOWER + i * J.FLOOR, 0.5, i % 2 ? 0.3 : -0.3); } put(ding(784), J.TOWER + 1.25, 0.2); put(air(1.8, 400, 1500, 87), J.LIFTED - 1.8, 0.3); put(ding(1047), J.LIFTED, 0.2); voices(J.LIFTED, 0.05);
@@ -30,9 +30,20 @@ function effects() {
   put(air(3.4, 350, 1500, 90), J.WIND - 0.2, 0.75); put(air(3.4, 500, 2100, 91), 73.4, 0.6, 0.3); for (let i = 0; i < 4; i++) { put(squeak, J.TWIST + 0.4 * i, 0.22, i % 2 ? 0.5 : -0.5); put(steel(120 + 12 * i, 0.4), J.TWIST + 0.4 * i, 0.45); }
   put(click, J.TACOMA[0], 0.7); for (let t = J.TACOMA[0]; t < J.TACOMA[1]; t += 1 / 16) put(tick(2300), t, 0.05); put(squeak, 76.4, 0.2); put(steel(115, 0.5), 77.2, 0.5); put(crack, J.BREAK, 1); put(thud, J.BREAK, 1); for (let i = 0; i < 6; i++) put(steel(170 + 45 * i, 0.3), J.BREAK + 0.07 * i, 0.5, i / 3 - 0.8); put(splash, J.BREAK + 1.0, 0.5);
   for (let i = 0; i < 8; i++) put(steel(560 - 30 * i, 0.08), J.OFF + 0.14 * i, 0.3, i / 4 - 1); for (let i = 0; i < 11; i++) { put(tick(700), J.TRUSS + 0.1 * i, 0.4, i / 5 - 1); put(steel(620 + 40 * i, 0.12), J.TRUSS + 0.1 * i, 0.3, i / 5 - 1); } put(air(2.4, 900, 2600, 92), J.CALM, 0.35); voices(84.6, 0.05);
-  for (let i = 0; i < 17; i++) put(foot, J.RUN - 0.1 + i * 0.16, 0.5, i % 2 ? 0.12 : -0.12); voices(86.9, 0.06); voices(88.2, 0.05); put(air(3, 500, 1800, 93), 90.6, 0.3); [523, 659, 784, 1047].forEach((f, i) => put(ding(f), J.NAME + i * 0.08, 0.22, i * 0.3 - 0.45));
-  put(squeak, J.EMPTY + 0.3, 0.12, 0.3); put(ding(1568), 96.2, 0.12, 0.2); put(glide(520, 200, 0.6), 97.0, 0.14); put(air(0.7, 500, 1500, 94), J.AGAIN - 0.35, 0.3);
+  J.footfalls.forEach((at, i) => put(foot, at, 0.5, i % 2 ? 0.12 : -0.12)); voices(J.runs[1][0], 0.06); voices(J.runs[2][0], 0.05); put(air(3, 500, 1800, 93), 90.6, 0.3); [523, 659, 784, 1047].forEach((f, i) => put(ding(f), J.NAME + i * 0.08, 0.22, i * 0.3 - 0.45));
+  put(squeak, J.EMPTY + 0.3, 0.12, 0.3); put(ding(1568), 96.2, 0.12, 0.2); put(glide(520, 200, 0.6), J.SHOCK, 0.14); put(air(0.7, 500, 1500, 94), J.AGAIN - 0.35, 0.3);
   return out;
 }
 /** the video's own sound: [left, right] at 48 kHz */
-export const own = (_story: StoryT, seconds: number): [Buf, Buf] => mixOwn(seconds, effects(), bed(seconds, [38, 33, 35, 31], [35], [[J.SNAP - 0.1, 9.4], [J.NIAGARA[0], J.NIAGARA[1]], [36.7, 38.4], [70.1, J.TACOMA[1]], [J.EMPTY - 0.1, J.TOTAL]]));
+export const own = (_story: StoryT, seconds: number): [Buf, Buf] => {
+  const turn = J.runs[1][0];
+  const mix = mixOwn(seconds, effects(), bed(seconds, [38, 33, 35, 31], [35], [[J.SNAP - 0.1, 9.4], [J.NIAGARA[0], J.NIAGARA[1]], [36.7, 38.4], [70.1, J.TACOMA[1]], [turn - .6, turn], [J.EMPTY - 0.1, J.TOTAL]]));
+  // Leave the first steps audible at a distance, then bring the sound forward on “Akhirnya”.
+  for (const channel of mix) {
+    for (let i = Math.round((turn - .56) * 48000); i < Math.round(turn * 48000); i++) {
+      const remaining = turn - i / 48000;
+      channel[i] *= .045 + .955 * Math.max(0, (remaining - .5) / .06);
+    }
+  }
+  return mix;
+};

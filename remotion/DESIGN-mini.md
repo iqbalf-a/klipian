@@ -13,8 +13,9 @@ Contents: [Current spec](#current-spec-by-topic) · [Shared rules that change](#
 | Story | One small wish to "kamu", then problem > solution > problem (16 a). True facts with sources |
 | Topic | Something whose parts each answer a problem the part before made (16 b) |
 | Men | `builder("BALOK MAINAN", …)`: toy-brick, half-matt plastic, stiff joints, claw hands. "Kamu" is the foreman in the white helmet (16 c) |
-| Place | One place that grows. Nothing built is taken away (16 d) |
-| Objects | Very detailed, no plain shapes (16 e) |
+| Place | One growing set in daylight. Use the painted Mini × Ricks treatment, option C (16 d) |
+| Objects | Richest detail on the subject, readable supporting shapes, quieter distance (16 e) |
+| Motion | Planted feet, shared grips, continuous changes of support, reactions after contact (16 c, e, i) |
 | Scale | Small thing: the men are thumb-sized. Big thing: the men are as big as a person (16 f) |
 | Camera | Follows the voice, cuts on words, the picture sits 120 px above the middle (16 g) |
 | Text | One small tag: yellow problem, green solution, 1.3 s. The spoken caption below (16 h) |
@@ -38,7 +39,7 @@ Still binding as written: sources for every claim (the look is **not** fiction, 
 ### a. The story
 1. A small wish and one job, said to "kamu", in at most two sentences.
 2. Problem > solution > problem. Every new problem is caused by the last solution or is what it left open. "Tapi" or "Eh" opens a problem, "Jadi kamu" opens a solution. A true event may prove a step ("Ini beneran dipakai di Niagara").
-3. One thing in danger stays in the picture and gets worse at every problem: the ice shrinks, the bakso queue grows.
+3. One thing in danger stays in the picture and gets worse at every problem: the ice shrinks, the bakso queue grows. Choose a visible measure of that change. Plan its initial, intermediate and last state before the reveal. Compare the three pictures at a similar scale. If the wide shot makes the change too small, cut back briefly at a natural pause. Restore the starting state at the loop.
 4. "Padahal niatmu cuma …" names what it became, at 85 to 93 %.
 5. One last, small, funny problem leads back to the first frame.
 
@@ -53,19 +54,33 @@ Every part answers a problem the part before made, every problem is a movement (
 - `builder("BALOK MAINAN", i, group, civil?)` from `src/mini/tukang.ts`. `i % 5 === 4` wears the white helmet: the foreman, "kamu", always the same man. The crew wear yellow. `civil` is the shirt colour of somebody who does not work there: hair in place of the helmet.
 - The man is our own design. Never add studs, a logo or the face of a known toy brand. He stays as he is in the bridge video, also for a channel that uses the look regularly (ian 2026-12-28).
 - His track is a list of `Key`: time, place, turn, act, hop. Acts: `up idle cheer push pull hug fly duck hold sit`.
-- Men reach what they work: hands on the bar, feet on something. Nobody walks in the last second of a shot; positions change on the cut. At rest they sit with straight legs.
-- Everybody reacts to a problem before anybody solves it.
+- Keep the rigid joints. During a pull, carry or handover, drive both the hand and the held end from the same grip in world space. A bar across two claws can carry a line at its midpoint. Move the grip or the worker's footing to stay within reach. Keep the load attached through arrival, then release and react.
+- When a worker changes support, end the old path where the new path begins. Match height, heading and speed at the join. Show feet touching, the body taking the weight, then the hands letting go. Check consecutive frames against nearby travel within the shot.
+- For a seated figure, swing the straight legs from the hip while lowering the pelvis. Move the load from the sole to the hip. Apply the supporting part's rotation and translation to the complete pose. Check the level surface and both extremes of a tilt.
+- Drive the stride from distance on the supporting surface. Hold the planted heel or toe fixed relative to that surface until it lifts. Include acceleration and braking. Cut between stretches if a full crossing would require sliding. Settle before the next scene. A camera cut may skip distance.
+- Everybody reacts to a problem before anybody solves it. Give the closest witness time to look, recoil and hold. Try two to four frames of shoulder rotation for a sudden change of pose. Stagger followers by what they can see. Preserve the toy proportions and the punch of the joke.
 
 ### d. The place
 A real place in the sun with things from daily life, not a grey studio. It stays one place. The last wide shot holds every solution.
 
+**Mini × Ricks, option C.** Use a bright painted world with the Mini figures and camera. The morning market in `videos/penjual-nasi-goreng-yang-memba/` is the reference for light, material and construction. Use the fridge example for a small object in a room or on a terrace and the bridge example for a landscape. Choose scenery and colours that belong to the current place.
+
+- Use warm sun, cooler fill, broad steps of light and shade, contact shadows and a thin contour on useful edges. Keep the faces, claws, fine wires, particles and translucent surfaces clear of extra outlines. Mark changing tube geometry with `userData.noLine` before the first draw. A stale outline can remain behind a moving rope.
+- Build the nearest supporting objects in readable pieces. Give a cart its frame, trim, wheels and glass, a building recessed windows and awnings, a road staggered pavers with small variations in tone. Set paving on the ground, including along the edges.
+- Use broad painted patches with restrained grain. Follow material structure with strata and short cracks in rock, worn patches on soil, ripples along the current and foam around obstacles. Reduce the contrast of distant shapes and soften them with air and focus. Check that the sky and the horizon stay continuous through camera moves.
+- The fridge and bridge use the optional `dressing` component of `Mini` for `DeepCtx`, `Inkify` and `Richify`. The geometry and procedural maps live in the episode. Keep text and captions outside the colour treatment. Check old-photo inserts separately.
+
 ### e. Objects (ian: "perdetail lagi bentuk objek-objeknya")
+- Give the subject of the current action the strongest light–dark separation, colour contrast and sharpest material edges. In a wide shot, clear a space around its silhouette. In close shots, reveal joints, fasteners, wear and restrained reflections. A supporting prop can take focus when the voice names it. Return focus to the build for the reveal. Check at 200 px wide.
+- For a fall or collision, choose a contact frame and point on the actual surface. Solve for the first touching edge including rotation and deformation. Start the material response there and let the object settle continuously.
 - No plain shape. Each object shows how it is made: screws and washers, rust below them, clips, ticks on a dial, cracks and air needles in ice, wires in a cable.
 - `src/mini/rinci.ts` has worn zinc, foam, an ice block, printed plates, plaster, leaves and what lies round a building site; `derek.ts` the site's materials and a crane. Add new parts to the video's own folder.
 - Printed words are measured and fitted inside their plate (`plate`), and a plate on a round thing is curved with it.
 - **Printed words never tremble (ian 2026-12-28: "teks bakso di gerobak sepanjang video bergetar").** A texture is painted once, so the font must be there first. The render works in several browser tabs; a tab that paints too early keeps another font, and the letters change shape and size from frame to frame. `<Mini>` and `<View>` build the world only when the fonts are loaded, and `plate` and `dialMap` stop with an error when they are not. Lettering a video paints itself goes through `plate`, or is made inside the world that `<View>` builds.
 - **A thing that carries words does not shake.** A running machine shows it is alive with its handle, needle, smoke or drops, never by trembling its body under a printed plate.
-- A see-through hero needs more colour once something yellow stands behind it.
+- A see-through hero needs more colour once something yellow stands behind it. Check its silhouette against each new background as the build grows.
+- In a cutaway, remove the foreground parts that hide the action, including low sills. Where a clipping plane or a moving paint edge reveals a surface, exclude that surface from the extra outline pass or clip the outline too. Check the first, middle and last frames of the reveal for stray edges.
+- For repeated contacts like dripping or pumping, share a list of contact times or a cycle between the picture and sound. Put the ripple and plop at contact and the pressure beat at the bottom of the stroke. Let the last impact settle before the witness celebrates.
 - Things that stand behind the scene are hidden when the camera goes round to the back.
 - Flat glossy faces turn white in the sun: half-matt plastic, `clearcoat` low.
 
@@ -73,10 +88,12 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - A readable man stands in the same picture. The widest shots show the men only as dots, so a close shot of them follows.
 - A true event gets its own old photo: a frame, sepia or grey, and `Plate` with "PLACE, YEAR". Never the story's own men in it.
 - A camera that runs along the thing stays between its cables or beams, so nothing crosses the man.
+- Keep the main witness and the cause visible together from just before impact through the reaction. Check cables, rails and foreground parts against the face at the extremes. Size droplets and debris against the nearest head.
 - The sun's shadow box follows each shot. One box for a whole valley makes the men's shadows vanish.
 
 ### g. Camera and picture
 - The picture sits 120 px above the middle: `cam.setViewOffset(1080, 1920, 0, 120, 1080, 1920)`. No man in the lowest 30 %, where the caption is.
+- Mark the action verb and the point that explains it. Bring both sides of the action into view before the word begins. Carry the direction of travel across a cut. Verify with captions covered.
 - One shot per sentence or half sentence. A cut lies on a word, not on a musical beat. A slow move inside every shot.
 
 ### h. Text
@@ -88,7 +105,7 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 
 ### i. Sound
 - `sfx.ts` places effects on the clock of `jam.ts` and returns `mixOwn(seconds, effects(), bed(seconds, roots, minors, quiet))` from `own`. The kit is `src/mini/suara.ts`; the primitives are `src/blocky/synth.ts`.
-- Every landing, creak, tool and drop has a sound on the frame of its picture.
+- Every landing, creak, tool and drop has a sound on the frame of its picture. Picture, splash or dust, and impact sound read one hit time. Derive footsteps from the first grounded frame of each step.
 - `quiet` empties the bed for the snap, the "Aman? Belum." and every old photo. The silence sells the next problem.
 - Choose other roots than the last mini video.
 
@@ -103,7 +120,8 @@ Voice first, one narrator, one wav, matched on the Motion page as for blocky.
 4. `scene.ts`: `create…(gl): World`, built with `studio`, `site`, `builder` and the parts. `update(t, camera)` sets everything from `t` alone, so any frame can be drawn on its own.
 5. `index.tsx`: `<Mini make words tags total>` from `src/mini/Layar.tsx`. Keep it small; what lies over the picture is its children.
 6. `plan.ts`, `sfx.ts`, `meta.json`, the test from `new-video`. No `set.json`.
-7. Look at stills of every shot, then a row of pictures about every second, before the render: `node scripts/ricksRender.mjs <slug> "<wav>"`.
+7. Inspect each shot and a contact sheet at one-second intervals. For fast contacts, inspect every frame from 0.2 s before through 0.2 s after the change, extending through settling and across both sides of a cut. Check a run against fixed marks with a stationary camera and again with the story camera.
+8. Render with the existing voice using `node scripts/ricksRender.mjs <slug> "<wav>"`.
 
 Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small thing), `videos/niatnya-cuma-mau-beli-bakso/` (a big thing: `alam.ts` the gorge, `rinci.ts` the bridge's parts). Copy how they are made, never their place, objects, words or sounds.
 
@@ -126,7 +144,9 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 - [ ] Each problem comes from the solution before it, and the reveal word appears nowhere before its sentence, title and tags included.
 - [ ] Every claim has a source that was opened, and `TREATMENT.md` says what is simplified.
 - [ ] The thing in danger is in every wide shot and worse each time.
-- [ ] No man under the caption, none walking at a cut, hands on what they work.
+- [ ] At the spoken verb, the working end, support and witness read at phone size. Faces stay clear of cables, particles and captions.
+- [ ] Check the landing, grip, release, seat and step in adjacent frames. Verify the support point and the timing of the response and sound. Compare the beginning, middle and late state of the thing in danger without captions.
+- [ ] Play the action at normal speed muted and with sound. Record the times checked and any limits of the review.
 - [ ] Every object close to the camera shows how it is made; every printed word is inside its plate.
 - [ ] Every printed word is the same in 8 frames in a row of the **rendered mp4**, not only in a still: one still cannot show a tremble.
 - [ ] The last wide shot holds everything they built. First and last frame match.

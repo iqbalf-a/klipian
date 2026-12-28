@@ -21,7 +21,7 @@ export function poseOf(g: T.Group, i: number, t: number, keys: Key[], drop = NaN
 
 type Limb = (a: T.Vector3, b: T.Vector3) => void;
 /** Heights count from the hip. Stiff arms and legs hang down from their joint; soft ones are drawn between two points. */
-type Rig = { hip: number; sh: [number, number]; reach?: number; legX?: number; arms?: T.Object3D[]; legs?: T.Object3D[]; softArms?: [Limb, Limb, T.Object3D][]; softLegs?: [Limb, T.Object3D][]; hops?: boolean; still?: boolean; face?: (bad: boolean, blink: boolean, cheer: boolean) => void; extra?: (t: number, w: number) => void };
+type Rig = { grips?: T.Object3D[]; hip: number; sh: [number, number]; reach?: number; legX?: number; arms?: T.Object3D[]; legs?: T.Object3D[]; softArms?: [Limb, Limb, T.Object3D][]; softLegs?: [Limb, T.Object3D][]; hops?: boolean; still?: boolean; face?: (bad: boolean, blink: boolean, cheer: boolean) => void; extra?: (t: number, w: number) => void };
 type Kit = ReturnType<typeof kit>;
 
 const ORANGE = "#ff7a12", LIME = "#cfe62a", SKINS = ["#e3b18a", "#b97a50", "#8a5636"], YELLOW = "#ffd21f";
@@ -68,8 +68,9 @@ const KIND: Record<string, (k: Kit) => Rig> = {
     k.cyl(0.026, 0.026, 0.02, yellow, [0, 0.18, 0]); k.lathe([[0, 0], [0.043, 0], [0.05, 0.008], [0.05, 0.072], [0.043, 0.08], [0, 0.08]], yellow, [0, 0.187, 0]);
     const face = k.face({ y: 0.234, z: 0.0485, dx: 0.019, r: 0.0072, my: 0.208, mz: 0.0485, mr: 0.015 }); for (const x of [-1, 1]) k.box(0.016, 0.004, 0.003, 0.001, ink, [x * 0.02, 0.2505, 0.046]).rotation.set(0, x * 0.4, -x * 0.15);
     k.helmet(0.0585, 0.257);
-    const arms = two((x) => { const a = k.group([x * 0.077, 0.148, 0]); k.add(tube([V(0, 0.006, 0), V(x * 0.014, -0.035, 0), V(x * 0.016, -0.07, 0.012), V(x * 0.016, -0.1, 0.028)], 0.025, false, 18), v, [0, 0, 0], a); k.ball(0.026, v, [0, 0.006, 0], [1, 1, 1], a); const h = k.group([x * 0.016, -0.106, 0.032], a); h.rotation.x = -0.5; k.cyl(0.0135, 0.0135, 0.03, yellow, [0, 0, 0], h); const c = k.add(new T.TorusGeometry(0.0215, 0.009, 10, 24, Math.PI * 1.5), yellow, [0, -0.032, 0], h); c.rotation.z = -Math.PI / 4; c.scale.z = 1.6; return a; });
-    return { hip: 0.166, legX: 0, sh: [0.077, 0.148], arms, legs, face };
+    const grips: T.Object3D[] = [];
+    const arms = two((x) => { const a = k.group([x * 0.077, 0.148, 0]); k.add(tube([V(0, 0.006, 0), V(x * 0.014, -0.035, 0), V(x * 0.016, -0.07, 0.012), V(x * 0.016, -0.1, 0.028)], 0.025, false, 18), v, [0, 0, 0], a); k.ball(0.026, v, [0, 0.006, 0], [1, 1, 1], a); const h = k.group([x * 0.016, -0.106, 0.032], a); h.rotation.x = -0.5; k.cyl(0.0135, 0.0135, 0.03, yellow, [0, 0, 0], h); const c = k.add(new T.TorusGeometry(0.0215, 0.009, 10, 24, Math.PI * 1.5), yellow, [0, -0.032, 0], h); c.rotation.z = -Math.PI / 4; c.scale.z = 1.6; grips.push(c); return a; });
+    return { hip: 0.166, legX: 0, sh: [0.077, 0.148], arms, legs, face, grips };
   },
   // a turned wooden peg, painted by hand; it has no legs and hops
   "PASAK KAYU"(k) {
@@ -174,11 +175,30 @@ const KIND: Record<string, (k: Kit) => Rig> = {
 };
 export const KINDS = Object.keys(KIND);
 
-/** one builder of a kind: call the result with the time and the track */
-/** `civil`: the colour of the shirt of somebody who does not work here: hair in place of the helmet */
+// Optional controls for the rigid toy. Values come from the shot, never the preceding frame.
+export type Motion = { seat?: number; step?: number; surprise?: number; lowerArms?: number };
+/** Heel, then toe, stay on the same patch of ground as the rigid foot rolls. */
+export function runPose(step: number) {
+  const phase = step % 1;
+  const d = (seg(phase, .16, .84) - .5) * .24 * .68;
+  const edge = d < 0 ? -.038 : .07;
+  const angle = Math.atan2(edge, .165) + Math.asin((d - edge) / Math.hypot(.165, edge));
+  const height = .165 * Math.cos(angle) + edge * Math.sin(angle);
+  const flight = 1 - smooth(Math.min(phase, 1 - phase) / .16);
+  const air = .028 * flight;
+  return { angle, height: height + air, phase, side: Math.floor(step) % 2 };
+}
+
+export function seatDrop(progress: number) {
+  const angle = 1.5 * progress;
+  // The heel sweeps down first. Once the legs clear the ground the hip pin carries the weight.
+  return .166 - Math.max(.05, .165 * Math.cos(angle) + .038 * Math.sin(angle) + .001);
+}
+
+/** Animate one figure on its track. A civil shirt selects hair instead of a helmet. */
 export function builder(kind: string, i: number, g: T.Group, civil?: string) {
   const k = kit(g, i, civil), r = KIND[kind](k), down = V(0, -1, 0), q = V(0, 0, 0);
-  return (t: number, keys: Key[]) => {
+  return (t: number, keys: Key[], motion: Motion = {}) => {
     const { act, moving, w, crouch, A } = poseOf(g, i, t, keys), bad = act === "duck" || act === "fly", strain = act === "push" || act === "pull";
     if (r.hops && moving) { g.position.y += 0.05 * Math.abs(w); g.rotation.z = 0.13 * w; }
     const soft = !!r.softLegs, stiffBow = soft ? 0 : crouch * 2.2; k.top.position.set(0, r.hip - (soft ? crouch * 0.7 : 0), 0); k.top.rotation.x = stiffBow + (strain ? 0.14 : act === "sit" && !moving ? -0.12 : 0);
@@ -187,6 +207,37 @@ export function builder(kind: string, i: number, g: T.Group, civil?: string) {
     r.softLegs?.forEach(([leg, foot], j) => { const x = j ? 1 : -1, X = r.legX ?? 0.04, y = 0.024 + (moving ? Math.max(0, 0.05 * w * x) : 0), s = st(x) * Math.min(1, r.hip / 0.16); leg(V(x * X * 0.9, k.top.position.y, 0), V(x * X * 1.12, y + 0.012, s)); foot.position.set(x * X * 1.15, y, s + 0.012); });
     r.arms?.forEach((a, j) => { a.quaternion.setFromUnitVectors(down, q.set(...A[j]).normalize()); });
     r.softArms?.forEach(([upper, lower, hand], j) => { const x = j ? 1 : -1, sh = V(x * r.sh[0], r.sh[1], 0).applyEuler(k.top.rotation).add(k.top.position), h = sh.clone().add(q.set(...A[j]).multiplyScalar(r.reach ?? 1)), el = sh.clone().lerp(h, 0.5).add(V(x * 0.03, -0.018, -0.008)); upper(sh, el); lower(el, h); hand.position.copy(h); });
+    if (r.grips && r.arms && r.legs) {
+      if (motion.seat !== undefined) {
+        const angle = -1.5 * motion.seat;
+        r.legs.forEach(l => l.rotation.x = angle);
+        k.top.rotation.x = mix(.15, -.12, motion.seat);
+      }
+      if (motion.step !== undefined) {
+        const { angle, height, phase, side } = runPose(motion.step);
+        const swing = (side ? -1 : 1) * angle;
+        r.legs.forEach((leg, j) => {
+          leg.rotation.x = j ? -swing : swing;
+          // The free leg clears the deck while the rigid hip pivots.
+          if (j !== side) leg.position.y += .026 * Math.sin(Math.PI * phase);
+        });
+        r.arms.forEach((arm, j) => arm.rotation.set((j ? swing : -swing) * 1.38, 0, 0));
+        k.top.rotation.x = .17;
+        g.position.y += height - r.hip;
+      }
+      if (motion.lowerArms !== undefined) {
+        const pull = motion.lowerArms;
+        k.top.rotation.x = pull * (.09 + .19 * Math.sin(t * 12));
+        r.legs.forEach(l => l.rotation.x = 0);
+        r.arms.forEach(a => a.rotation.set(mix(-2.95, -1.31 + .25 * Math.sin(t * 12), pull), 0, 0));
+      }
+      if (motion.surprise !== undefined) {
+        const u = motion.surprise;
+        k.top.rotation.x = -.13 * Math.sin(Math.PI*u) + .12*u;
+        r.arms.forEach((arm,j) => arm.rotation.set(-2.78*u, 0, (j?1:-1)*(.22+.16*u)));
+      }
+    }
     r.face?.(bad, (t * 0.37 + i * 0.29) % 1 < 0.035, act === "cheer"); r.extra?.(t, w);
+    return r.grips;
   };
 }
