@@ -68,6 +68,7 @@ Still binding as written: B24 (safe area), B42, B61, B70 and B89 (nothing taken 
 10. **Fright:** the neck drops about 2 cm and the body goes 5 to 9 cm back. No random shaking.
 11. **The lens.** Vertical field of view 97 degrees, barrel distortion, slight colour fringe, noise stronger in the dark, black corners. The shutter is open for half a frame: `Shutter` averages 4 to 14 moments, more when the head turns fast. Without it a fast turn strobes.
 12. The camera is level within a few degrees. A turn tips it slightly into the turn. A lasting tilt is only for a person who fell.
+13. **The noise decides the file size (B219, ian 2026-12-28).** It is new on every frame, so the encoder can reuse nothing: four videos of 57 s came out at 350 to 481 MB. A horor video is therefore encoded at CRF 23, every other look stays at 18 (`render.mjs` does it by the look; a script of your own passes `crf: 23`). A 6 s sample went from 52 to 14 Mbps with the noise still there **[measured]**; at 26 and 28 it is smeared away and the walls turn smooth. Do not make the noise stronger or finer, and do not remove it to save space: it is part of the approved look. A finished video is not rendered again only for its size.
 
 ### c. The hands
 
