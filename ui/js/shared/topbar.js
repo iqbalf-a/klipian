@@ -109,17 +109,16 @@ setInterval(updateTopClock, 30000);
 })();
 
 
-/* The rail, ONE copy for every page: klipian's two tools, each with its pages under it (Clips: Edit, Sources, Autopilot, clips from a long
-   video; Motion: New motion, Videos, Styles, Motion skill), then Library, an icon beside its name. A page only has `<header data-topbar="edit|workspace|sources|motion|autopilot|guide">`;
-   topbar-build.js makes the empty rail (#areaSwitch) and the links are made here. A profile that only makes Motion videos (/api/profiles "focus":
-   "motion", from klipian/profiles.py) gets Motion first and its brand link goes to /create-motion, so it does not land on an empty Edit screen. */
+/* The rail, ONE copy for every page: klipian's two tools, each with its pages under it, in the same order for every profile (Motion: New motion,
+   Videos, Styles, Motion skill; Clips: Edit, Sources, Autopilot, clips from a long video), then Library, an icon beside its name. A page only has `<header data-topbar="edit|workspace|sources|motion|autopilot|guide">`;
+   topbar-build.js makes the empty rail (#areaSwitch) and the links are made here. The brand link of a profile with no editor project
+   (/api/profiles "focus": "motion", from klipian/profiles.py) goes to /create-motion, so it does not land on an empty Edit screen. */
 (function areaSwitch() {
   const nav = document.querySelector("#areaSwitch[data-area]");
   if (!nav) return;
   const PAGES = { edit: "/", sources: "/sources", autopilot: "/autopilot", motion: "/create-motion", "motion-new": "/create-motion/new", "motion-styles": "/create-motion/styles", "motion-skill": "/create-motion/skill" };
   const GROUPS = { create: ["motion-new", "motion", "motion-styles", "motion-skill"], cut: ["edit", "sources", "autopilot"] };
   const LABEL = { create: "Motion", cut: "Clips", edit: "Edit", sources: "Sources", autopilot: "Autopilot", motion: "Videos", "motion-new": "New motion", "motion-styles": "Styles", "motion-skill": "Motion skill" };
-  const ORDER = { edit: ["cut", "create"], motion: ["create", "cut"] };
   // the stroke style of the editor's sidebar icons; Clips is the sidebar's own scissors, Motion a frame with a play mark, Library a stack of clips
   const svg = (d) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ICON = {
@@ -143,23 +142,19 @@ setInterval(updateTopClock, 30000);
     if (GROUPS[key] && key === here) a.classList.add("is-open");
     return a;
   };
-  const draw = (focus) => {
-    nav.replaceChildren(...ORDER[focus].flatMap((g) => [tool(g, g === "create" ? PAGES.motion : PAGES[GROUPS[g][0]], LABEL[g]),   // Motion itself opens the list
-      ...GROUPS[g].map((k) => link("rail-sub", PAGES[k], `<span>${LABEL[k]}</span>`, k === area))]), tool("library", "/library", "Library"));
-    const brand = document.querySelector("a.brand");
-    if (brand) brand.setAttribute("href", focus === "motion" ? "/create-motion" : "/");
-  };
+  nav.replaceChildren(...Object.keys(GROUPS).flatMap((g) => [tool(g, g === "create" ? PAGES.motion : PAGES[GROUPS[g][0]], LABEL[g]),   // Motion itself opens the list
+    ...GROUPS[g].map((k) => link("rail-sub", PAGES[k], `<span>${LABEL[k]}</span>`, k === area))]), tool("library", "/library", "Library"));
+  const setHome = (focus) => document.querySelector("a.brand")?.setAttribute("href", focus === "motion" ? "/create-motion" : "/");
   let cached = null;
   try { cached = JSON.parse(sessionStorage.getItem("klipian:profile-meta") || "null"); } catch { /* no storage */ }
-  draw(cached && cached.focus === "motion" ? "motion" : "edit");   // the last known order, so the links do not reorder when the fetch answers
+  setHome(cached?.focus);   // the last known answer, until the fetch below
   let id = null;
   try { id = sessionStorage.getItem("klipian:profile"); } catch { /* no storage */ }
   if (!id) return;
   // kept on window: profile-ui.js needs the same list on load, one request serves both
   (window.klipianProfiles = fetch("/api/profiles").then((r) => r.json())).then((j) => {
-    const mine = (j.profile || []).find((p) => p.id === id);
-    draw(mine && mine.focus === "motion" ? "motion" : "edit");
-  }).catch(() => { /* the default order stays */ });
+    setHome((j.profile || []).find((p) => p.id === id)?.focus);
+  }).catch(() => { /* the last known link stays */ });
 })();
 
 

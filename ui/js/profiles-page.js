@@ -12,12 +12,13 @@ const NEXT = (() => {
   return n.startsWith("/") && !n.startsWith("//") ? n : "/";       // only a path on this server
 })();
 
-function enter(id) {
+function enter(id, focus) {
   try {
     sessionStorage.setItem("klipian:profile", id);
     localStorage.setItem("klipian:last-profile", id);
   } catch { /* no storage: the pages fall back to the picker */ }
-  location.href = id === "_admin" ? "/admin" : NEXT;
+  // "/" is no page the person asked for: a profile with no editor project opens on Motion, not on an empty Edit screen
+  location.href = id === "_admin" ? "/admin" : NEXT === "/" && focus === "motion" ? "/create-motion" : NEXT;
 }
 
 /* Avatar letter: the word after "klipian" (klipian podcast -> P), so profiles do not all read "K". */
@@ -44,7 +45,7 @@ async function draw() {
   const grid = $("#pickerGrid");
   grid.innerHTML = data.profile.map((p) => `
     <div class="picker-card${p.id === LAST ? " last" : ""}" role="listitem" data-id="${esc(p.id)}" style="--pc:${esc(p.color)}">
-      <button class="picker-enter" type="button" data-enter="${esc(p.id)}" aria-label="Open profile ${esc(p.name)}">
+      <button class="picker-enter" type="button" data-enter="${esc(p.id)}" data-focus="${esc(p.focus)}" aria-label="Open profile ${esc(p.name)}">
         <span class="picker-swatch" aria-hidden="true">${esc(profileInitial(p.name))}</span>
         <span class="picker-name">${esc(p.name)}</span>
       </button>
@@ -65,7 +66,7 @@ async function draw() {
 
 document.addEventListener("click", async (e) => {
   const enterBtn = e.target.closest("[data-enter]");
-  if (enterBtn) { enter(enterBtn.dataset.enter); return; }
+  if (enterBtn) { enter(enterBtn.dataset.enter, enterBtn.dataset.focus); return; }
   if (e.target.closest("#addProfile")) { $("#newForm").hidden = false; $("#newName").focus(); return; }
   if (e.target.closest("#newCancel")) { $("#newForm").hidden = true; $("#newError").textContent = ""; return; }
   const ren = e.target.closest("[data-rename]");
