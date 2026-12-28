@@ -1,27 +1,17 @@
 {
   "bible": 1,
-  "look": "2d",
+  "look": "blocky",
   "question": "Di Kota Ini, Semua Orang Wajib Pakai Topi Besi",
   "titles": [
     "Di Kota Ini, Semua Orang Wajib Pakai Topi Besi",
     "Di Kota Ini, Orang Telat Dijemput Magnet dari Langit",
     "Aku Sengaja Telat Sekolah Biar Bisa Naik Magnet"
   ],
-  "duration": 141,
+  "duration": 133.23,
   "thumb": "Siapa yang *narik* topiku?",
   "captions": true,
   "stage": "round",
-  "claims": [
-    {
-      "text": "Elektromagnet pada alat pengangkat bisa menarik besi dan melepaskannya saat arus listrik diputus.",
-      "beats": [
-        "nol"
-      ],
-      "sources": [
-        "https://filestore.aqa.org.uk/resources/science/AQA-5960-TG.PDF#page=101"
-      ]
-    }
-  ],
+  "claims": [],
   "post": {
     "description": "Aku sengaja telat sekolah setiap pagi. Tinggal nunggu bunyi koin, magnet dari langit bakal nganter aku gratis. Pagi ini, pas aku mau turun, koinnya bunyi dua kali.",
     "hashtags": [
@@ -38,13 +28,13 @@
     "Koleksi miniatur anak berjaket abu-abu"
   ],
   "music": {
-    "track": "bed-sunny"
+    "track": "none"
   },
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 7.8,
+      "dur": 7.36,
       "narration": "Di kota ini, semua orang wajib pakai topi besi. Katanya, biar kalau telat, kita dijemput magnet.",
       "text": "Wajib pakai topi besi",
       "scene": {
@@ -61,7 +51,7 @@
     {
       "id": "koin",
       "kind": "normal",
-      "dur": 8,
+      "dur": 8.44,
       "narration": "Tiap pagi, dari langit kedengeran suara koin jatuh. Terus, dari balik awan, turun magnet segede lapangan bola.",
       "text": "Bunyi koin",
       "scene": {
@@ -78,7 +68,7 @@
     {
       "id": "jemput",
       "kind": "normal",
-      "dur": 9,
+      "dur": 8.88,
       "narration": "Kemarin, Pak Rusdi telat buka toko. Dia diangkat dari kasur, terus diturunin persis di depan tokonya. Masih meluk guling.",
       "text": "Langsung sampai",
       "scene": {
@@ -95,7 +85,7 @@
     {
       "id": "meleset",
       "kind": "normal",
-      "dur": 7,
+      "dur": 6.84,
       "narration": "Kadang meleset juga. Minggu lalu ada pengantin pria yang diturunin di pelaminan orang lain.",
       "text": "Kadang meleset",
       "scene": {
@@ -112,7 +102,7 @@
     {
       "id": "gratis",
       "kind": "normal",
-      "dur": 8.5,
+      "dur": 9.36,
       "narration": "Kalau aku, tiap pagi sengaja telat. Soalnya, dari rumah ke sekolah itu jauh banget. Naik magnet? Sepuluh detik.",
       "text": "Tumpangan gratis",
       "scene": {
@@ -129,7 +119,7 @@
     {
       "id": "bakso",
       "kind": "normal",
-      "dur": 8,
+      "dur": 7.98,
       "narration": "Jadi aku bisa santai, sarapan bakso di warung Bang Kipli. Tiap mangkukku kosong, dia nanya, “Satu lagi?”",
       "text": "Satu lagi",
       "scene": {
@@ -146,7 +136,7 @@
     {
       "id": "arah",
       "kind": "loose",
-      "dur": 11,
+      "dur": 9.2,
       "narration": "Nah, selama sebulan naik magnet, aku merhatiin satu hal. Mau jemput siapa pun, magnetnya selalu belok ke arah lubang merah di belakang sekolah.",
       "text": "Lubang merah",
       "scene": {
@@ -163,7 +153,7 @@
     {
       "id": "nol",
       "kind": "loose",
-      "dur": 14,
+      "dur": 10.16,
       "narration": "Tapi pas aku di atas lapangan sekolah, hitung mundurnya selalu habis. Arus listrik ke magnetnya putus. Topiku lepas dari magnet, dan aku jatuh di matras lompat tinggi.",
       "text": "Pas angka nol",
       "scene": {
@@ -180,7 +170,7 @@
     {
       "id": "angkut",
       "kind": "loose",
-      "dur": 7.5,
+      "dur": 6.52,
       "narration": "Tapi pagi ini, pas aku lagi nyeruput kuah, magnetnya datang lebih awal. Aku keangkat bareng mangkukku.",
       "text": "Belum habis",
       "scene": {
@@ -197,7 +187,7 @@
     {
       "id": "hitung",
       "kind": "loose",
-      "dur": 7.5,
+      "dur": 9.3,
       "narration": "Aku udah siap mendarat. Tiga, dua, satu. Tiba-tiba, bunyi koin lagi. Angkanya balik ke sepuluh!",
       "text": "Tiga, dua, satu",
       "scene": {
@@ -214,7 +204,7 @@
     {
       "id": "lewat",
       "kind": "loose",
-      "dur": 13,
+      "dur": 11.34,
       "narration": "Matrasnya kelewat! Aku coba dayung mundur pakai sendok. Malah makin deket ke lubang merah. Terus, dari balik awan, ada suara anak kecil. “Dikit lagi, Ma!”",
       "text": "Lewat sekolah",
       "scene": {
@@ -231,7 +221,7 @@
     {
       "id": "jatuh",
       "kind": "result",
-      "dur": 8,
+      "dur": 8.76,
       "narration": "Nol. Aku jatuh ke lubang itu, meluncur di terowongan licin, terus nyungsep di telapak tangan anak raksasa.",
       "text": "Ada yang menang",
       "scene": {
@@ -248,7 +238,7 @@
     {
       "id": "kaca",
       "kind": "result",
-      "dur": 9,
+      "dur": 8.02,
       "narration": "Aku nengok ke belakang. Seluruh kotaku ada di dalam mesin capit. Dan yang dari tadi gerakin magnetnya... anak ini!",
       "text": "Di balik kaca",
       "scene": {
@@ -265,7 +255,7 @@
     {
       "id": "koleksi",
       "kind": "result",
-      "dur": 9,
+      "dur": 8.75,
       "narration": "Dia ngeluh, “Yah, yang pakai jaket abu-abu lagi.” Di tasnya udah ada belasan anak yang mukanya persis kayak aku.",
       "text": "Dapat yang sama",
       "scene": {
@@ -282,7 +272,7 @@
     {
       "id": "langka",
       "kind": "result",
-      "dur": 13,
+      "dur": 11.62,
       "narration": "Ibunya ngeluarin koin. “Satu lagi?” Aku angkat mangkukku buat nutupin kepala. Anak itu langsung teriak, “Tunggu, Ma! Yang ini langka! Masih lengkap sama mangkuk baksonya!”",
       "text": "Edisi langka",
       "scene": {
