@@ -413,7 +413,7 @@ function storyboardHTML(d) {
     <div class="rm-sheet">${d.story.beats.map((b, n) => `
       <article class="rm-beat" data-beat="${esc(b.id)}" data-stale="${stills.stale}">
         <h4>${n + 1} · ${esc(kindLabel(b.kind))} <span>${fmtSeconds(b.dur)} s${real[b.id] != null ? ` (voice ${fmtSeconds(real[b.id])})` : ""} · ${esc(b.id)}</span></h4>
-        <div class="rm-pic">${stills.files[b.id] ? `<img alt="Beat ${esc(b.id)}" src="${esc(profileUrl(stills.files[b.id]))}">` : "no picture yet"}</div>
+        <div class="rm-pic">${stills.files[b.id] ? `<img alt="Beat ${esc(b.id)}" src="${esc(keptUrl(stills.files[b.id]))}">` : "no picture yet"}</div>
         <label>Narration<textarea class="ws-input" data-f="narration" rows="3">${esc(b.narration)}</textarea></label>
         <label>Screen text<input class="ws-input" type="text" data-f="text" value="${esc(b.text)}"></label>
         ${custom ? "" : textItems(b).map(({ it, i }) => `<label>${esc(itemLabel(it.type))}<input class="ws-input" type="text" data-item="${i}" value="${esc(it.text)}"></label>`).join("")}
@@ -470,8 +470,8 @@ const isZip = (d) => !!d && d.kind === "custom" && !!d.options && d.options.make
 
 function zipPackHTML(d) {
   const look = (d.options && d.options.look) || "";
-  const packLink = `<a class="btn main" href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}`)}" download="klipian-motion-pack.zip">Download the small pack (zip)</a>`;
-  const fullLink = `<a href="${profileUrl(`${API}/pack?id=${encodeURIComponent(d.id)}&full=1`)}" download="klipian-motion-pack-full.zip">Full pack</a>`;
+  const packLink = `<a class="btn main" href="${keptUrl(`${API}/pack?id=${encodeURIComponent(d.id)}`)}" download="klipian-motion-pack.zip">Download the small pack (zip)</a>`;
+  const fullLink = `<a href="${keptUrl(`${API}/pack?id=${encodeURIComponent(d.id)}&full=1`)}" download="klipian-motion-pack-full.zip">Full pack</a>`;
   return `<div class="rm-zip">
     <b>The whole route, in one chat with the AI (the skill <code>klipian-create</code> is installed in it)</b>
     <ol class="rm-zip-steps">
@@ -520,7 +520,7 @@ async function uploadZip(e) {
 async function sendZip(file, force) {
   const out = byId("rmTakeResult");
   if (out) out.textContent = force ? "Importing anyway…" : "Checking the zip…";
-  const r = await fetch(`${API}/zip-upload?id=${encodeURIComponent(CUR.id)}${force ? "&force=1" : ""}${ZIP_REPLACE ? "&replace=1" : ""}`, { method: "POST", body: file });
+  const r = await fetch(`${API}/zip-upload?id=${encodeURIComponent(CUR.id)}${force ? "&force=1" : ""}${ZIP_REPLACE ? "&replace=1" : ""}`, { method: "POST", headers: keptHeader(), body: file });
   const j = await r.json().catch(() => ({}));
   if (!r.ok && j.code === "exists") {
     ZIP_PENDING = file;

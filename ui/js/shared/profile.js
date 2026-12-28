@@ -52,8 +52,8 @@ document.querySelectorAll('a[href^="/guide"]:not([aria-current])').forEach((a) =
   a.target = "_blank";
 });
 
-function profileUrl(url) {
-  return `${url}${url.includes("?") ? "&" : "?"}profile=${encodeURIComponent(PROFILE)}`;
+function profileUrl(url, profile = PROFILE) {
+  return `${url}${url.includes("?") ? "&" : "?"}profile=${encodeURIComponent(profile)}`;
 }
 
 (function sendProfileWithApiCalls() {
@@ -63,7 +63,7 @@ function profileUrl(url) {
     const path = url.startsWith("http") ? new URL(url).pathname : url.split("?")[0];
     if (path.startsWith("/api/") && !path.startsWith("/api/profiles")) {
       const headers = new Headers(init.headers || (typeof input !== "string" ? input.headers : undefined));
-      headers.set("X-Klipian-Profile", PROFILE);
+      if (!headers.has("X-Klipian-Profile")) headers.set("X-Klipian-Profile", PROFILE);   // the Motion page names the profile that keeps the open topic
       return nativeFetch(input, { ...init, headers }).then((reply) => {
         // This profile was deleted (or never existed): back to the picker.
         if (reply.status === 404) {

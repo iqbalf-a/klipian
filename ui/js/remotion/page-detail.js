@@ -5,8 +5,9 @@
 // one video: the head, the next step, and the steps
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
-async function choose(id) {
+async function choose(id, profile) {
   WANT = id;
+  KEPT = profile || PROFILE;
   location.hash = id;
   byId("rmHome").hidden = true;
   byId("rmMain").hidden = false;
@@ -29,7 +30,7 @@ async function choose(id) {
 
 async function refresh() {
   CUR = (await call(`${API}/project?id=${encodeURIComponent(CUR.id)}`)).project;
-  const i = LIST.findIndex((p) => p.id === CUR.id);
+  const i = LIST.findIndex((p) => p.id === CUR.id && (!p.profile || p.profile === KEPT));
   if (i >= 0) {
     const { id, topic, duration, seconds, voiced, status, title, chip, claims, unchecked, hasStory, updated, composition, look, renderProfile } = CUR;
     LIST[i] = { ...LIST[i], id, topic, duration, seconds, voiced, status, title, chip, claims, unchecked, hasStory, updated, composition, look, renderProfile };   // the row's look and Library link follow a new story or render
@@ -73,7 +74,7 @@ function drawHead() {
         <h1>${esc(d.displayTitle || d.title || d.topic)}</h1>
         <div class="rm-meta"><span class="rm-chip" data-state="${esc(chip.state || "")}">${esc(chip.label || "")}</span><span>${esc(lengthText(d.length))}</span><span>${d.kind === "custom" ? "Custom" : "Template"}</span>${d.notes ? `<span title="${esc(d.notes)}">has notes</span>` : ""}</div>
       </div>
-      <a class="btn rm-studio" href="${profileUrl(`/remotion?id=${encodeURIComponent(d.id)}`)}" target="_blank" rel="noopener" title="Remotion Studio: edit and preview this video's frames, opens in a new tab (first start takes a few seconds)">Open in Remotion Studio ↗</a>
+      <a class="btn rm-studio" href="${keptUrl(`/remotion?id=${encodeURIComponent(d.id)}`)}" target="_blank" rel="noopener" title="Remotion Studio: edit and preview this video's frames, opens in a new tab (first start takes a few seconds)">Open in Remotion Studio ↗</a>
     </div>`;
 }
 

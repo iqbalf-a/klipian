@@ -12,7 +12,7 @@ function bodyPreview(d) {
   return `
     <p>A half-size draft of the video, with the narration, the sound effects and the music. Look at it before the final render.</p>
     <div class="rm-actions"><button class="btn ${pv ? "" : "main"}" type="button" data-act="previewVideo" ${busy ? "disabled" : ""}>${pv ? "Make the preview again" : "Make the preview"}</button><span class="rm-hint" id="rmPreviewVideoNote">${busy ? esc(job.message || "") : ""}</span></div>
-    ${pv && !busy ? `<video class="rm-video" controls playsinline src="${esc(profileUrl(pv.url))}"></video><p class="rm-hint">${pv.stale ? "The story or the voice changed since this preview: make it again." : `Made in ${pv.seconds} s.`}</p>` : ""}`;
+    ${pv && !busy ? `<video class="rm-video" controls playsinline src="${esc(keptUrl(pv.url))}"></video><p class="rm-hint">${pv.stale ? "The story or the voice changed since this preview: make it again." : `Made in ${pv.seconds} s.`}</p>` : ""}`;
 }
 
 async function startPreviewVideo() {
@@ -58,7 +58,7 @@ function renderToHTML(r, busy) {
 }
 
 function renderResultHTML(r) {
-  const at = r.profile || PROFILE;
+  const at = r.profile || KEPT;
   const where = IS_GUEST ? `<a class="rm-link" href="${profileUrl(`/workspace/out/motion/${encodeURIComponent(r.file)}`)}" target="_blank" rel="noopener">Open the MP4</a>.`
     : at === PROFILE ? `<a class="rm-link" href="/library">Open in Library</a> to schedule and upload.`
     : `It is in the Library of <b>${esc(profileName(at))}</b>: switch to that profile to schedule and upload.`;

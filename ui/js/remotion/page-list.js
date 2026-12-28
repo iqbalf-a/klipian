@@ -64,7 +64,7 @@ async function syncVisibleVideos() {
   }
 }
 
-// The list holds every profile's videos (B138); a project's files stay in its profile, so opening one from another profile moves this tab there first.
+// The list holds every profile's videos (B138) and any of them opens in this tab's profile; only a link to another profile's Library moves the tab.
 function inProfile(p) {
   if (!p || !p.profile || p.profile === PROFILE) return true;
   try { sessionStorage.setItem("klipian:profile", p.profile); sessionStorage.removeItem("klipian:profile-meta"); } catch { /* no storage: the picker asks */ }
@@ -73,15 +73,14 @@ function inProfile(p) {
 function openRow(id, profile) {
   const want = profile || PROFILE;                       // an id copied by hand into two profiles: this tab's (or the clicked row's) copy, never just the first
   const p = LIST.find((x) => x.id === id && x.profile === want) || LIST.find((x) => x.id === id);
-  if (inProfile(p)) return choose(id);
-  location.href = `/create-motion#${encodeURIComponent(id)}`;
-  location.reload();
+  return choose(id, p?.profile);
 }
 
 // Home (no video chosen): the new-topic form and the table. A chosen video replaces it (choose() in page-detail.js).
 let WANT = "";                  // the id choose() is opening: the hashchange it causes must not open it again
 function showHome() {
   WANT = "";
+  KEPT = PROFILE;
   stopPoll();
   CUR = null;
   byId("rmMain").innerHTML = "";
@@ -176,9 +175,9 @@ function syncListBar(shown) {
   byId("rmLCount").textContent = `${shown} of ${LIST.length} topics`;
 }
 
-// A row kept in another profile says so on its button (audit-005 #8): opening it moves this tab, its topbar, Clips and Library, to that profile
+// A finished video in another profile's Library says so on its button (audit-005 #8): that link moves this tab, its topbar, Clips and Library, there
 const foreign = (profile) => !!profile && profile !== PROFILE;
-const nameOf = (profile, name) => (LIST.find((x) => x.profile === profile) || {}).profileName || name || profile;
+const nameOf = (profile) => (LIST.find((x) => x.profile === profile) || {}).profileName || profile;
 function libraryLink(p) {
   const to = p.renderProfile || p.profile || "";
   return `<a class="btn sm" href="/library" data-profile="${esc(to)}">${foreign(to) ? `Library of ${esc(nameOf(to))}` : "Library"}</a>`;
@@ -200,14 +199,14 @@ function drawList() {
     const dup = titleCount[(p.title || p.topic || "").trim().toLowerCase()] > 1;
     const done = (p.chip || {}).key === "done";
     return `
-    <div class="rm-item" role="listitem" tabindex="0" data-id="${esc(p.id)}" data-profile="${esc(p.profile || "")}" aria-current="${CUR?.id === p.id && (!p.profile || p.profile === PROFILE)}">
-      <b>${esc(p.title || p.topic)}${dup ? ` <small class="rm-dup" title="Another topic has the same title">same title · #${esc(String(p.id).slice(-4))}</small>` : ""}<small class="rm-item-meta">${esc(LOOK_NAMES[p.look] || p.look || "")}${p.profile ? ` · <span title="Kept in this profile${p.profile === PROFILE ? "" : "; opening it switches this tab to it"}">${esc(p.profileName || p.profile)}</span>` : ""}</small></b>
+    <div class="rm-item" role="listitem" tabindex="0" data-id="${esc(p.id)}" data-profile="${esc(p.profile || "")}" aria-current="${CUR?.id === p.id && (!p.profile || p.profile === KEPT)}">
+      <b>${esc(p.title || p.topic)}${dup ? ` <small class="rm-dup" title="Another topic has the same title">same title · #${esc(String(p.id).slice(-4))}</small>` : ""}<small class="rm-item-meta">${esc(LOOK_NAMES[p.look] || p.look || "")}</small></b>
       <span class="rm-chip" data-state="${esc((p.chip || {}).state || "")}">${esc((p.chip || {}).label || "")}</span>
       <span>${esc(lengthText({ planned: p.seconds ?? p.duration, voiced: p.voiced ? p.seconds : null }))}</span>
       <span>${esc(dateText(p.updated))}</span>
       <span>${p.hasStory && p.unchecked ? `${p.unchecked} fact${p.unchecked === 1 ? "" : "s"} to check` : ""}</span>
       <span class="rm-item-act">
-        ${done ? libraryLink(p) : `<button class="btn sm main" type="button" data-id="${esc(p.id)}">${foreign(p.profile) ? `Open in ${esc(nameOf(p.profile, p.profileName))}` : "Continue"}</button>`}
+        ${done ? libraryLink(p) : `<button class="btn sm main" type="button" data-id="${esc(p.id)}">Continue</button>`}
         <a class="btn sm quiet" href="/remotion?id=${encodeURIComponent(p.id)}&profile=${encodeURIComponent(p.profile || PROFILE)}" target="_blank" rel="noopener" title="Remotion Studio is a separate app to edit this video frame by frame. It opens in a new tab; come back here when done.">Studio ↗</a>
       </span>
     </div>`;

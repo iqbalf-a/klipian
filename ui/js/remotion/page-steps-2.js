@@ -189,7 +189,7 @@ function bodyVoice(d) {
   return `
     <p>Record it yourself or use a file from outside (wav, mp3, m4a, ...). One file, or several files with a number at the end of the name (e.g. colokan_1.wav, colokan_2.wav): the order comes from the number, not the name. Klipian matches the words to the voice on this computer. No voice service: no key.</p>
     ${narrationPreview(d)}
-    ${have ? `<audio class="rm-audio" controls preload="metadata" src="${esc(profileUrl(`${API}/voice-file?id=${encodeURIComponent(d.id)}&v=${v.at || 0}`))}"></audio>` : ""}
+    ${have ? `<audio class="rm-audio" controls preload="metadata" src="${esc(keptUrl(`${API}/voice-file?id=${encodeURIComponent(d.id)}&v=${v.at || 0}`))}"></audio>` : ""}
     ${have ? `<div class="rm-note"><b>${esc(v.name)}</b> · ${fmtSeconds(v.duration)} s · ${v.aligned ? `matched (${esc(v.method === "whisper" ? "from the voice" : "an even estimate")}), video ${fmtSeconds(v.total)} s` : v.stale ? "the story changed since it was matched: match it again" : "not matched yet"}${v.note ? `<br><span class="rm-hint">${esc(v.note)}</span>` : ""}</div>` : ""}
     ${voicePartsHTML(v || {})}
     <div class="rm-actions">
@@ -204,7 +204,7 @@ function bodyVoice(d) {
     <div class="rm-actions">
       <button class="btn ${have && !(v && v.aligned) ? "main" : ""}" type="button" data-act="voiceAlign" ${have && !busy ? "" : "disabled"}>${v && v.aligned ? "Match again" : "Match with the narration"}</button>
       ${have ? `<button class="btn danger" type="button" data-act="voiceClear" ${busy ? "disabled" : ""}>Delete voice</button>` : ""}
-      ${v && v.captions ? `<a class="btn sm" href="${esc(profileUrl(`${API}/subtitles?id=${encodeURIComponent(d.id)}&format=srt`))}" download>Download .srt</a><a class="btn sm" href="${esc(profileUrl(`${API}/subtitles?id=${encodeURIComponent(d.id)}&format=vtt`))}" download>Download .vtt</a>` : ""}
+      ${v && v.captions ? `<a class="btn sm" href="${esc(keptUrl(`${API}/subtitles?id=${encodeURIComponent(d.id)}&format=srt`))}" download>Download .srt</a><a class="btn sm" href="${esc(keptUrl(`${API}/subtitles?id=${encodeURIComponent(d.id)}&format=vtt`))}" download>Download .vtt</a>` : ""}
       <span class="rm-hint" id="rmVoiceNote">${busy ? esc(job.message || "") : ""}</span>
     </div>
     ${v && v.aligned ? voiceTableHTML(v) : ""}`;
@@ -268,7 +268,7 @@ async function chooseLength(choice) {
 async function uploadVoice(e) {
   const f = e.target.files[0];
   if (!f) return;
-  const r = await fetch(`${API}/voice-upload?id=${encodeURIComponent(CUR.id)}&name=${encodeURIComponent(f.name)}`, { method: "POST", body: f });
+  const r = await fetch(`${API}/voice-upload?id=${encodeURIComponent(CUR.id)}&name=${encodeURIComponent(f.name)}`, { method: "POST", headers: keptHeader(), body: f });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || j.error) return toast(j.error || "Could not upload the voice.");
   await refresh();

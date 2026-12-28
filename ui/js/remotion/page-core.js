@@ -4,6 +4,7 @@ const API = "/api/motion";
 let LIST = [];
 let STATUS = { installed: true };
 let CUR = null;                 // the chosen video's detail (from /api/motion/project)
+let KEPT = PROFILE;             // the profile whose folder keeps the open video: its requests go there, the tab stays in its own profile (ian 2026-12-28)
 let POLL = null;
 let newDuration = 40;
 let OPEN = null;                // the id of the step that is open (one at a time)
@@ -15,8 +16,11 @@ const briefCache = new Map();   // `${id}:main` -> text (fetched ahead, so the C
 
 const byId = (id) => document.getElementById(id);
 
+const keptHeader = () => ({ "X-Klipian-Profile": KEPT });
+const keptUrl = (url) => profileUrl(url, KEPT);
+
 async function call(path, body) {
-  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const r = await fetch(path, body === undefined ? { headers: keptHeader() } : { method: "POST", headers: { "Content-Type": "application/json", ...keptHeader() }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || j.ok === false || j.error) {
     const e = new Error(j.error || `failed (${r.status})`);
