@@ -303,7 +303,7 @@ class SkillSync(unittest.TestCase):
         # B173: a ChatGPT skill takes at most 500 files, a 50 MB zip and 25 MB a file (OpenAI's skills guide); the instant zip had 554 files and was refused
         for name, z in (("claude", self.claude_zip), ("chatgpt", self.chatgpt_zip), ("claude-instant", self.instant_zip), ("chatgpt-instant", self.gpt_instant_zip), ("gemini", self.gemini_zip)):
             infos = z.infolist()
-            self.assertLessEqual(len(infos), 450, f"{name}: {len(infos)} files (the cap is 500: keep room for new looks)")
+            self.assertLessEqual(len(infos), 470, f"{name}: {len(infos)} files (the cap is 500: a new profile adds 7, a new look about 35)")
             self.assertLess(Path(z.filename).stat().st_size, (780 if name.startswith("chatgpt") else 50) << 20, name)   # B178: a ChatGPT plugin takes 780 MB
             self.assertLess(max([i.file_size for i in infos if not i.filename.endswith(".mp4")]), 25 << 20, name)
         mp4 = motion_skill.sample_videos()                                                           # B178: each example's approved video, where this workspace has it

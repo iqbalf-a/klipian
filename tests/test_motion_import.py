@@ -249,12 +249,14 @@ class RoundTrip(unittest.TestCase):
         self.assertFalse((d / "old.txt").exists())
 
     def test_pack_holds_one_look(self):
+        def own_size(z):                                                  # every channel guide is whole in both packs: a new profile must not change the comparison
+            return sum(i.file_size for i in z.infolist() if not i.filename.startswith("profiles/"))
         sizes = {}
         for look in motion_pack.EXAMPLES:
             out = motion_pack.build(Path(tempfile.mkdtemp()) / "p.zip", look)
             with zipfile.ZipFile(out) as z:
                 names = z.namelist()
-                sizes[look] = sum(i.file_size for i in z.infolist())
+                sizes[look] = own_size(z)
             for need in ("HOW-TO.md", "DESIGN.md", "src/catalog.ts", "src/schema.ts", "templates/video/index.tsx"):
                 self.assertIn(need, names)
             self.assertEqual({n.split("/")[1] for n in names if n.startswith("examples/")}, {look})      # the other looks are not in it
@@ -263,7 +265,7 @@ class RoundTrip(unittest.TestCase):
         for look in motion_pack.EXAMPLES:                                 # the small pack: no src code, the example of the look, far smaller
             with zipfile.ZipFile(motion_pack.build(Path(tempfile.mkdtemp()) / "l.zip", look, lite=True)) as z:
                 names = z.namelist()
-                self.assertTrue(sum(i.file_size for i in z.infolist()) < (sizes[look] if look in ("ricks", "blocky", "horor", "mini") else sizes[look] // 2), look)   # ricks, blocky: the small pack still carries the kit to read (2026-12-01, B163)
+                self.assertTrue(own_size(z) < (sizes[look] if look in ("ricks", "blocky", "horor", "mini") else sizes[look] // 2), look)   # ricks, blocky: the small pack still carries the kit to read (2026-12-01, B163)
             for need in ("HOW-TO.md", "DESIGN-lite.md", "design-api.md"):
                 self.assertIn(need, names)
             self.assertFalse([n for n in names if n.startswith("src/") and not (look in ("ricks", "blocky", "horor", "mini") and n.startswith("src/") )])          # no code: the brief carries the catalogue (looks ricks, blocky: their kit and what it imports, to read; B163)
