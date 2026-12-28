@@ -51,7 +51,7 @@ Every part answers a problem the part before made, every problem is a movement (
 
 ### c. The men
 - `builder("BALOK MAINAN", i, group, civil?)` from `src/mini/tukang.ts`. `i % 5 === 4` wears the white helmet: the foreman, "kamu", always the same man. The crew wear yellow. `civil` is the shirt colour of somebody who does not work there: hair in place of the helmet.
-- The man is our own design. Never add studs, a logo or the face of a known toy brand. **[open]** Before a channel uses the look regularly, change the face, hands and proportions further.
+- The man is our own design. Never add studs, a logo or the face of a known toy brand. He stays as he is in the bridge video, also for a channel that uses the look regularly (ian 2026-12-28).
 - His track is a list of `Key`: time, place, turn, act, hop. Acts: `up idle cheer push pull hug fly duck hold sit`.
 - Men reach what they work: hands on the bar, feet on something. Nobody walks in the last second of a shot; positions change on the cut. At rest they sit with straight legs.
 - Everybody reacts to a problem before anybody solves it.
@@ -63,6 +63,8 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - No plain shape. Each object shows how it is made: screws and washers, rust below them, clips, ticks on a dial, cracks and air needles in ice, wires in a cable.
 - `src/mini/rinci.ts` has worn zinc, foam, an ice block, printed plates, plaster, leaves and what lies round a building site; `derek.ts` the site's materials and a crane. Add new parts to the video's own folder.
 - Printed words are measured and fitted inside their plate (`plate`), and a plate on a round thing is curved with it.
+- **Printed words never tremble (ian 2026-12-28: "teks bakso di gerobak sepanjang video bergetar").** A texture is painted once, so the font must be there first. The render works in several browser tabs; a tab that paints too early keeps another font, and the letters change shape and size from frame to frame. `<Mini>` and `<View>` build the world only when the fonts are loaded, and `plate` and `dialMap` stop with an error when they are not. Lettering a video paints itself goes through `plate`, or is made inside the world that `<View>` builds.
+- **A thing that carries words does not shake.** A running machine shows it is alive with its handle, needle, smoke or drops, never by trembling its body under a printed plate.
 - A see-through hero needs more colour once something yellow stands behind it.
 - Things that stand behind the scene are hidden when the camera goes round to the back.
 - Flat glossy faces turn white in the sun: half-matt plastic, `clearcoat` low.
@@ -81,6 +83,7 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - `TAGS` in `jam.ts`: `[second, "WORDS", true]`; `true` is green, a solution ("+ ATAP"). Yellow names the problem ("KEPANASAN!"). At most three words.
 - The tag has 60 px letters and leaves after 1.3 s (ian found the first one too large and too long on screen). The first one stands from frame 0, the last one is the same and stays, so the loop joins.
 - One thing at the top at a time: a count or a place name (`Plate`) hides the tag (`tag={false}`).
+- A count keeps the width of its longest number from the first frame (`minWidth`, `tabular-nums`), so its plate does not jump when a digit is added.
 - The caption is the shared `CaptionLayer`; `<Mini>` draws it.
 
 ### i. Sound
@@ -113,6 +116,9 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 | Round, plain men that fit no world | 16 c |
 | Men cropped or standing under the caption | 16 g |
 | A hanger crossed the running foreman | 16 f |
+| "BAKSO", "1 KABEL" and "PINDAH KE SEBERANG" trembled: some frames had another font | 16 e: fonts first, then the world |
+| "POMPA" trembled 7 times a second with the body of the pump | 16 e: a thing with words does not shake |
+| The plate of the wire count grew 6 px at the fifth digit | 16 h |
 | Old photos too bright to read as old | 16 f: brightness about 0.72 |
 | The rhythm version (a cut on every beat, no voice) | "kurang cocok": the voice leads |
 
@@ -122,5 +128,6 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 - [ ] The thing in danger is in every wide shot and worse each time.
 - [ ] No man under the caption, none walking at a cut, hands on what they work.
 - [ ] Every object close to the camera shows how it is made; every printed word is inside its plate.
+- [ ] Every printed word is the same in 8 frames in a row of the **rendered mp4**, not only in a still: one still cannot show a tremble.
 - [ ] The last wide shot holds everything they built. First and last frame match.
 - [ ] The bed is silent at each big turn, and the voice is clear over the effects.

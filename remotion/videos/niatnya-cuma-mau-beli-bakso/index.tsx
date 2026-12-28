@@ -24,7 +24,7 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = () => {
         <AbsoluteFill style={{ border: `34px solid ${paper}`, boxShadow: "inset 0 0 0 6px rgba(40,30,20,.45)" }} />
         <Plate color={paper}>{niagara ? "NIAGARA, 1848" : "TACOMA, 1940"}</Plate>
       </>}
-      {count && <Plate><span style={{ display: "inline-block", minWidth: 190, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{wires.toLocaleString("id-ID")}</span> KAWAT</Plate>}
+      {count && <Plate><span style={{ display: "inline-block", minWidth: 200, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{wires.toLocaleString("id-ID")}</span> KAWAT</Plate>}
     </Mini>
   );
 };

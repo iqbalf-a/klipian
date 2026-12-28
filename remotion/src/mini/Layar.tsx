@@ -16,9 +16,10 @@ export const Stage: React.FC<{ t: number; make: (gl: T.WebGLRenderer) => World; 
   useLayoutEffect(() => world.update(t, camera as T.PerspectiveCamera), [t, camera, world]);
   return <><primitive object={world.root} /><OutdoorLens focus={() => world.focus(t, camera)} hide={world.hide} {...lens} /></>;
 };
-export const View: React.FC<{ make: (gl: T.WebGLRenderer) => World; lens: Lens; t: number }> = (p) => (
+/** The world is built only when the fonts are there: a plate painted earlier keeps the wrong letters for good, and the tabs of one render then disagree frame by frame (16 e). */
+export const View: React.FC<{ make: (gl: T.WebGLRenderer) => World; lens: Lens; t: number }> = (p) => (!useFonts() ? null : (
   <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 40, near: 0.1, far: 160 }} gl={{ antialias: false }} style={{ position: "absolute", inset: 0 }}><Stage {...p} /></ThreeCanvas>
-);
+));
 
 /** second it appears, words, green (a solution) or not */
 export type Tag = [number, string, boolean?];
@@ -38,7 +39,7 @@ export const TagLayer: React.FC<{ tags: Tag[]; t: number }> = ({ tags, t }) => {
 };
 /** a whole mini video: the world, what a video lays over it (`children`), one tag at a time (`tag` false hides it) and the words of the voice */
 export const Mini: React.FC<{ make: (gl: T.WebGLRenderer) => World; lens?: Partial<Lens>; words: { w: string; a: number; b: number }[]; tags: Tag[]; total: number; filter?: string; tag?: boolean; children?: React.ReactNode }> = ({ make, lens, words, tags, total, filter, tag = true, children }) => {
-  useFonts(); const t = Math.min(useCurrentFrame() / 30, total - 1 / 30);      // the app may time the video a little longer than the clock: hold the last frame, never start the first one twice
+  const t = Math.min(useCurrentFrame() / 30, total - 1 / 30);      // the app may time the video a little longer than the clock: hold the last frame, never start the first one twice
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <AbsoluteFill style={{ filter }}><View t={t} make={make} lens={{ blur: 1.6, ao: 0.55, exposure: 0.92, maxblur: 0.011, ...lens }} /></AbsoluteFill>
