@@ -58,7 +58,7 @@ function openSocialPublish(clip) {
   };
   el("close").onclick = () => dialog.close();
   dialog.onclose = () => { generation++; clearTimeout(timer); dialog.remove(); };
-  el("connect").onclick = () => { dialog.close(); window.openProfileSettings({ section: "socialSettings" }); };
+  el("connect").onclick = () => { dialog.close(); window.openProfileSettings({ section: el("platform").value === "tiktok" ? "tiktokSettings" : "metaSettings" }); };
   const direct = () => el("platform").value === "tiktok" && el("delivery").value === "direct";
   const inbox = () => el("platform").value === "tiktok" && !direct();
   function label() {
