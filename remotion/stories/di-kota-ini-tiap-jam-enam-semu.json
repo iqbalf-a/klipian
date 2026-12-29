@@ -1,18 +1,17 @@
 {
   "bible": 1,
-  "look": "blocky",
   "question": "Di Kota Ini, Tiap Jam Enam Semua Orang Wajib Main Petak Umpet",
   "titles": [
     "Di Kota Ini, Tiap Jam Enam Semua Orang Wajib Main Petak Umpet",
     "Tiga Tahun Main Petak Umpet, Aku Terus yang Jaga",
     "Satu Kota Sudah Ketemu, Kenapa Masih Sisa Satu?"
   ],
-  "duration": 132.2,
+  "duration": 177.52,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 6.67,
+      "dur": 8.15,
       "narration": "Di kota ini, tiap jam enam semua orang wajib main petak umpet. Udah tiga tahun aku yang jaga.",
       "text": "Sekota wajib petak umpet",
       "scene": {
@@ -29,7 +28,7 @@
     {
       "id": "layar",
       "kind": "normal",
-      "dur": 12.59,
+      "dur": 15.84,
       "narration": "Selama permainan, ada kamera tak kelihatan yang ngikutin aku. Begitu mukamu muncul di layar alun-alun, kamu ketemu. Yang terakhir ketemu besok gantian jaga. Kalau sampai jam tujuh masih ada yang ngumpet, besoknya aku lagi!",
       "text": "Masuk layar, ketemu!",
       "scene": {
@@ -46,7 +45,7 @@
     {
       "id": "gelar",
       "kind": "normal",
-      "dur": 7.04,
+      "dur": 10.16,
       "narration": "Tiap sore sebelum main, karpet merah di alun-alun selalu kebuka sendiri. Kemarin aku berdiri di depannya. Keseret sampai pasar.",
       "text": "Karpet merah",
       "scene": {
@@ -63,7 +62,7 @@
     {
       "id": "pasar",
       "kind": "normal",
-      "dur": 10,
+      "dur": 13.18,
       "narration": "Begitu mulai, aku naik menara, terus teriak, “Foto bareng!” Dua ribu orang spontan nengok. Bu Nuri ngumpet di kandang bebek. Gampang. Cuma satu bebek yang pakai helm.",
       "text": "Bebek pakai helm",
       "scene": {
@@ -80,7 +79,7 @@
     {
       "id": "cukur",
       "kind": "normal",
-      "dur": 7.78,
+      "dur": 10.93,
       "narration": "Anehnya, tiap lewat tempat cukur Bang Yos, kamera selalu nunduk ke sepatuku. Aku iseng bilang, “Bang, angkat dikit!” Eh, beneran naik.",
       "text": "Kok sepatuku terus?",
       "scene": {
@@ -97,7 +96,7 @@
     {
       "id": "sisa",
       "kind": "normal",
-      "dur": 12.96,
+      "dur": 16.82,
       "narration": "Jam enam lewat sepuluh, sisa satu orang. Selalu aja satu! Biasanya, sambil nunggu jam tujuh, aku nyicil gali terowongan rahasia di bawah kolam lele. Di ujungnya ada sofa, kulkas, sama mesin dingdong. Belum pernah kepake!",
       "text": "Sisa satu pemain",
       "scene": {
@@ -114,7 +113,7 @@
     {
       "id": "buruan",
       "kind": "normal",
-      "dur": 8.15,
+      "dur": 9.96,
       "narration": "Tapi hari ini aku mau menang. Aku terjun ke kawah gunung berapi. Kosong. Aku pinjam roket, nyari sampai ke bulan. Kosong juga.",
       "text": "Malam ini harus ketemu",
       "scene": {
@@ -131,7 +130,7 @@
     {
       "id": "rekaman",
       "kind": "normal",
-      "dur": 7.41,
+      "dur": 9.85,
       "narration": "Pas balik, aku nonton tayangan ulang. Tunggu dulu. Waktu roketku ngebut, kameranya ada di depan. Begitu kusalip, dia nyalip balik!",
       "text": "Tunggu dulu",
       "scene": {
@@ -148,7 +147,7 @@
     {
       "id": "napas",
       "kind": "normal",
-      "dur": 10.37,
+      "dur": 13.66,
       "narration": "Aku gedein volumenya. Ada suara orang ngos-ngosan. Aku pindah ke siaran langsung, terus aku tahan napas. Masih kedengeran. Aku coba tanya, “Bang, capek ya?” Gambarnya ngangguk dua kali.",
       "text": "Coba dengar",
       "scene": {
@@ -165,7 +164,7 @@
     {
       "id": "jebakan",
       "kind": "normal",
-      "dur": 9.63,
+      "dur": 12.12,
       "narration": "Aku langsung ingat tempat cukur. Jangan-jangan dia nunduk biar nggak kelihatan di cermin! Terus, buat apa karpet merah itu? Aku angkat ujungnya sedikit. Ada pantulan mataku.",
       "text": "Takut sama cermin",
       "scene": {
@@ -182,7 +181,7 @@
     {
       "id": "cermin",
       "kind": "normal",
-      "dur": 8.15,
+      "dur": 8.98,
       "narration": "Aku panggil Bang Yos, terus kuikat ujung karpet ke roket. Sisa sepuluh detik. Bang Yos dorong cermin ke depanku. Kamera langsung nunduk.",
       "text": "Lihat ke bawah",
       "scene": {
@@ -199,7 +198,7 @@
     {
       "id": "karpet",
       "kind": "normal",
-      "dur": 7.04,
+      "dur": 11.44,
       "narration": "Sekarang! Aku nyalain roketnya! Karpet merah terbang sampai nembus awan. Seluruh alun-alun mendadak mantulin langit. Lantainya satu cermin raksasa!",
       "text": "Tarik!",
       "scene": {
@@ -216,7 +215,7 @@
     {
       "id": "operator",
       "kind": "normal",
-      "dur": 7.04,
+      "dur": 11.03,
       "narration": "Di layar, persis di samping pantulan sepatuku, muncul seorang kameramen. Itu dia pemain terakhirnya! Tapi mukanya masih ketutup kamera.",
       "text": "Pemain terakhir",
       "scene": {
@@ -233,7 +232,7 @@
     {
       "id": "nol",
       "kind": "result",
-      "dur": 5.56,
+      "dur": 10.24,
       "narration": "Tiga... dua... “Bang, angkat dikit!” Dia angkat kameranya. Mukanya masuk layar. Nol! Akhirnya, giliranku ngumpet!",
       "text": "Gantian jaga!",
       "scene": {
@@ -250,7 +249,7 @@
     {
       "id": "lele",
       "kind": "normal",
-      "dur": 11.11,
+      "dur": 14.46,
       "narration": "Besoknya, aku masuk ke terowongan rahasiaku. Baru mau duduk, si abang udah selonjoran di sofa. “Ketemu!” Aku kaget. “Kok Abang tahu?” Dia ketawa. “Lah, yang ngerekam kamu gali terowongan siapa?”",
       "text": "Baru juga duduk",
       "scene": {
@@ -277,9 +276,6 @@
       "sfx": "none"
     }
   ],
-  "thumb": "Siapa *pemain terakhir*?",
-  "captions": true,
-  "stage": "round",
   "claims": [],
   "post": {
     "description": "Tiap jam enam, satu kota ngumpet. Dalam sepuluh menit aku bisa nemuin semuanya kecuali satu orang. Hari ini aku coba tahan napas. Kok di siaran langsung masih ada yang ngos-ngosan?",
@@ -289,6 +285,7 @@
       "#shorts"
     ]
   },
+  "thumb": "Siapa *pemain terakhir*?",
   "needs": [
     "Menara dengan layar siaran langsung, penghitung pemain dan jam di alun-alun",
     "Bebek, kandang dan helm di pasar",
@@ -298,6 +295,9 @@
     "Karpet merah dan lantai cermin alun-alun dengan tali pengikat roket",
     "Kamera siaran dan pantulan wajah pemain terakhir"
   ],
+  "stage": "round",
+  "look": "blocky",
+  "captions": true,
   "music": {
     "track": "none"
   }
