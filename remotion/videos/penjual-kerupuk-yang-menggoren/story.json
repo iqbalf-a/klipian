@@ -1,0 +1,328 @@
+{
+  "bible": 1,
+  "question": "Penjual Kerupuk yang Menggoreng Kerupuknya pakai Pasir",
+  "titles": [
+    "Penjual Kerupuk yang Menggoreng Kerupuknya pakai Pasir",
+    "Kerupuk Digoreng Pasir Kok Malah Mekar?",
+    "Minyak Kalah Sama Pasir"
+  ],
+  "duration": 78.48,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.8,
+      "narration": "Kang Wahyu menggoreng kerupuknya pakai pasir.",
+      "text": "Menggoreng pakai pasir!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Menggoreng pakai pasir!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "saingan",
+      "kind": "normal",
+      "dur": 7.36,
+      "narration": "Dua penjual berebut satu kios rest area. Bang Reno memakai minyak, yang paling laku menang.",
+      "text": "Rebutan kios rest area",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Rebutan kios rest area",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 3.44,
+      "narration": "Reno ngakak. \"Itu kerupuk apa adukan semen?\"",
+      "text": "Ejekan Bang Reno",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ejekan Bang Reno",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cuci",
+      "kind": "normal",
+      "dur": 6.5,
+      "narration": "Wahyu diam saja. Pasirnya sudah ia cuci, jemur, lalu ayak sampai tinggal butiran kasar.",
+      "text": "Dicuci, dijemur, diayak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dicuci, dijemur, diayak",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tipis",
+      "kind": "normal",
+      "dur": 8.04,
+      "narration": "Wajan Reno mendesis, kerupuknya langsung mekar. Di pasir Wahyu, kerupuknya masih tipis dan keras. \"Masih mentah, Kang!\"",
+      "text": "Minyak menang cepat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Minyak menang cepat",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "mekar",
+      "kind": "normal",
+      "dur": 6.26,
+      "narration": "Lewat dua puluh detik, pinggirnya mulai melengkung. Lalu satu per satu menggembung, menyembul dari pasir.",
+      "text": "Lewat dua puluh detik",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lewat dua puluh detik",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kertas",
+      "kind": "normal",
+      "dur": 5.64,
+      "narration": "Reno cepat-cepat membungkus dagangannya. Kertasnya makin lama makin tembus, basah oleh minyak.",
+      "text": "Kertasnya basah minyak",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kertasnya basah minyak",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bus",
+      "kind": "normal",
+      "dur": 7.06,
+      "narration": "Lalu tiga bus wisata masuk bersamaan. Reno menuang botol minyak terakhirnya, tapi wajannya tetap setengah kosong.",
+      "text": "Tiga bus datang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga bus datang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lagi",
+      "kind": "normal",
+      "dur": 6.64,
+      "narration": "Wahyu tidak menambah apa-apa. Pasir yang sama menggoreng lagi, lagi, dan lagi.",
+      "text": "Pasir yang sama",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pasir yang sama",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 10.78,
+      "narration": "Rahasianya, pasir panas mengalir seperti cairan dan memeluk kerupuk dari semua sisi. Air di dalamnya jadi uap, lalu mendorong adonan yang melunak. Mekarnya bisa lebih dari lima kali lipat.",
+      "text": "Uap yang mendorong",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Uap yang mendorong",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ayak",
+      "kind": "normal",
+      "dur": 3.06,
+      "narration": "Butirannya kasar, jadi rontok begitu diayak.",
+      "text": "Butiran kasar rontok",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Butiran kasar rontok",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 9.2,
+      "narration": "Kiosnya jatuh ke Wahyu. Besoknya Reno datang memanggul sekarung pasir. \"Kang, ini pasir bangunan, bisa?\" Wahyu menggeleng, lalu menuang pasirnya sendiri ke wajan.",
+      "text": "Pasir bangunan, bisa?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pasir bangunan, bisa?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Kerupuk bisa digoreng dengan pasir panas tanpa minyak, seperti kerupuk melarat khas Cirebon; pasir berfungsi sebagai penghantar panas.",
+      "beats": [
+        "hook",
+        "saingan",
+        "lagi"
+      ],
+      "sources": [
+        "https://journal.ipb.ac.id/jtip/article/view/3391/3788",
+        "https://www.detik.com/jabar/cirebon-raya/d-7032747/asal-usul-kerupuk-melarat-khas-cirebon"
+      ]
+    },
+    {
+      "text": "Pasir penggoreng dicuci, dijemur sampai kering, lalu diayak; butiran di bawah setengah milimeter cenderung menempel pada kerupuk, butiran yang lebih kasar tidak.",
+      "beats": [
+        "cuci",
+        "ayak"
+      ],
+      "sources": [
+        "https://journal.ipb.ac.id/jtip/article/view/3391/3788"
+      ]
+    },
+    {
+      "text": "Kerupuk tapioka di pasir panas mengembang lambat pada dua puluh detik pertama, lalu tiba-tiba cepat pada detik ke-20 sampai ke-30.",
+      "beats": [
+        "tipis",
+        "mekar"
+      ],
+      "sources": [
+        "https://journal.ipb.ac.id/jtip/article/view/3391/3788"
+      ]
+    },
+    {
+      "text": "Kerupuk yang digoreng minyak menyerap minyak cukup banyak, sedangkan kerupuk goreng pasir tidak mengandung minyak goreng.",
+      "beats": [
+        "kertas"
+      ],
+      "sources": [
+        "https://journal.ipb.ac.id/jtip/article/view/3391/3788"
+      ]
+    },
+    {
+      "text": "Pasir mudah mengalir menyerupai benda cair. Di atas seratus derajat kerupuk melunak dan desakan uap air dari dalam membuatnya mengembang.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://journal.ipb.ac.id/jtip/article/view/3391/3788",
+        "https://mdpi.com/2218-273X/11/12/1872"
+      ]
+    },
+    {
+      "text": "Pada pasir dua ratus derajat selama tujuh puluh detik, volume kerupuk menjadi rata-rata 5,72 kali.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://journal.ipb.ac.id/jtip/article/view/3391/3788"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Kang Wahyu menggoreng kerupuk pakai pasir, dan Bang Reno mengira ia bercanda. Menggoreng dengan pasir panas itu nyata, contohnya kerupuk melarat khas Cirebon. Tokoh, lomba kios, dan rest area-nya rekaan. Pasirnya bukan pasir sembarangan: dicuci bersih, dijemur, dan diayak dulu, jadi jangan memakai pasir bangunan. Sumber: Jurnal Teknologi dan Industri Pangan (Unsoed dan UGM), Biomolecules, detikJabar.",
+    "hashtags": [
+      "#kerupuk",
+      "#kerupukmelarat",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Kerupuk kok digoreng *pasir*?",
+  "needs": [
+    "place: restarea | rest area tol jalur Pantura dekat Cirebon, parkiran bus, deretan kios, jembatan tol dan sawah jauh di belakang | rombongan bus membuat minyak habis sementara pasir terus dipakai, dan kios jadi hadiahnya | not: pasar malam, pinggir kampung",
+    "Dua wajan besar berdampingan di dua gerobak: wajan pasir Wahyu dan wajan minyak Reno, selalu bisa dibandingkan dalam satu gambar",
+    "Kerupuk tapioka warna-warni: pipih dan keras, lalu melengkung, lalu menggembung menyembul dari pasir (momen utama)",
+    "Pasir dicuci di bakul bambu, dijemur, diayak; butiran kasar terlihat dekat",
+    "Kertas bungkus Reno dengan noda minyak yang melebar; botol minyak kosong berjajar",
+    "Tiga bus wisata masuk, penumpang antre; wajan Reno setengah kosong",
+    "Potongan kerupuk: butir pasir di semua sisi, air jadi uap, adonan lunak terdorong, label lebih dari 5 kali",
+    "Reno memanggul karung pasir bangunan; Wahyu menuang pasirnya ke wajan (kembali ke hook)"
+  ],
+  "look": "ricks",
+  "fps": 60,
+  "captions": true,
+  "music": {
+    "track": "bed-island"
+  }
+}

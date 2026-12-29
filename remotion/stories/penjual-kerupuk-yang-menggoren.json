@@ -8,12 +8,12 @@
     "Kerupuk Digoreng Pasir Kok Malah Mekar?",
     "Minyak Kalah Sama Pasir"
   ],
-  "duration": 78.1,
+  "duration": 78.48,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 2.9,
+      "dur": 3.8,
       "narration": "Kang Wahyu menggoreng kerupuknya pakai pasir.",
       "text": "Menggoreng pakai pasir!",
       "scene": {
@@ -31,7 +31,7 @@
     {
       "id": "saingan",
       "kind": "normal",
-      "dur": 6.6,
+      "dur": 7.36,
       "narration": "Dua penjual berebut satu kios rest area. Bang Reno memakai minyak, yang paling laku menang.",
       "text": "Rebutan kios rest area",
       "scene": {
@@ -49,7 +49,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 3.3,
+      "dur": 3.44,
       "narration": "Reno ngakak. \"Itu kerupuk apa adukan semen?\"",
       "text": "Ejekan Bang Reno",
       "scene": {
@@ -67,7 +67,7 @@
     {
       "id": "cuci",
       "kind": "normal",
-      "dur": 6.3,
+      "dur": 6.5,
       "narration": "Wahyu diam saja. Pasirnya sudah ia cuci, jemur, lalu ayak sampai tinggal butiran kasar.",
       "text": "Dicuci, dijemur, diayak",
       "scene": {
@@ -85,7 +85,7 @@
     {
       "id": "tipis",
       "kind": "normal",
-      "dur": 7.5,
+      "dur": 8.04,
       "narration": "Wajan Reno mendesis, kerupuknya langsung mekar. Di pasir Wahyu, kerupuknya masih tipis dan keras. \"Masih mentah, Kang!\"",
       "text": "Minyak menang cepat",
       "scene": {
@@ -103,7 +103,7 @@
     {
       "id": "mekar",
       "kind": "normal",
-      "dur": 6.7,
+      "dur": 6.26,
       "narration": "Lewat dua puluh detik, pinggirnya mulai melengkung. Lalu satu per satu menggembung, menyembul dari pasir.",
       "text": "Lewat dua puluh detik",
       "scene": {
@@ -121,7 +121,7 @@
     {
       "id": "kertas",
       "kind": "normal",
-      "dur": 5.6,
+      "dur": 5.64,
       "narration": "Reno cepat-cepat membungkus dagangannya. Kertasnya makin lama makin tembus, basah oleh minyak.",
       "text": "Kertasnya basah minyak",
       "scene": {
@@ -139,7 +139,7 @@
     {
       "id": "bus",
       "kind": "normal",
-      "dur": 7.1,
+      "dur": 7.06,
       "narration": "Lalu tiga bus wisata masuk bersamaan. Reno menuang botol minyak terakhirnya, tapi wajannya tetap setengah kosong.",
       "text": "Tiga bus datang",
       "scene": {
@@ -157,7 +157,7 @@
     {
       "id": "lagi",
       "kind": "normal",
-      "dur": 5.5,
+      "dur": 6.64,
       "narration": "Wahyu tidak menambah apa-apa. Pasir yang sama menggoreng lagi, lagi, dan lagi.",
       "text": "Pasir yang sama",
       "scene": {
@@ -175,7 +175,7 @@
     {
       "id": "rahasia",
       "kind": "normal",
-      "dur": 12.9,
+      "dur": 10.78,
       "narration": "Rahasianya, pasir panas mengalir seperti cairan dan memeluk kerupuk dari semua sisi. Air di dalamnya jadi uap, lalu mendorong adonan yang melunak. Mekarnya bisa lebih dari lima kali lipat.",
       "text": "Uap yang mendorong",
       "scene": {
@@ -193,7 +193,7 @@
     {
       "id": "ayak",
       "kind": "normal",
-      "dur": 2.8,
+      "dur": 3.06,
       "narration": "Butirannya kasar, jadi rontok begitu diayak.",
       "text": "Butiran kasar rontok",
       "scene": {
@@ -211,7 +211,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 10.2,
+      "dur": 9.2,
       "narration": "Kiosnya jatuh ke Wahyu. Besoknya Reno datang memanggul sekarung pasir. \"Kang, ini pasir bangunan, bisa?\" Wahyu menggeleng, lalu menuang pasirnya sendiri ke wajan.",
       "text": "Pasir bangunan, bisa?",
       "scene": {
