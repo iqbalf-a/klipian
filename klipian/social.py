@@ -127,6 +127,8 @@ def begin(name, req):
                 raise Problem("Enter both app credentials and a registered HTTPS or loopback redirect URL.")
             cfg = dict(client=req["client"].strip(), secret=req["secret"].strip(), redirect=redirect,
                        direct=req.get("direct") is True)
+        elif cfg and name == "tiktok" and isinstance(req.get("direct"), bool):
+            cfg["direct"] = req["direct"]          # the box alone can change: the saved credentials stay
         if not cfg:
             raise Problem("Enter your app credentials first.")
         for expired in [k for k, v in _pending.items() if v[0] < time.monotonic()]:
@@ -158,6 +160,8 @@ def finish(name, redirect):
         if not entry or not isinstance(entry[3], str) or entry[0] < time.monotonic() or not secrets.compare_digest(entry[1], args.get("state", [""])[0]):
             raise Problem("Login expired or wrong profile. Start Connect again.")
         _, state, cfg, verifier = entry
+        if args.get("error"):
+            raise Problem("The login was refused: " + re.sub(r"[^\w .,-]", "", args["error"][0])[:80] + ". Start Connect again.")
         if _same_page(redirect) != _same_page(cfg["redirect"]) or not args.get("code"):
             raise Problem("Login cancelled or callback URL does not match.")
         del _pending[key]
@@ -192,6 +196,8 @@ def finish(name, redirect):
     user = call(TT + "user/info/?fields=open_id,display_name", token=result["access_token"], method="GET")["data"]["user"]
     cfg["account"] = dict(id=user["open_id"], name=user["display_name"], token=result["access_token"],
                           refresh=result["refresh_token"], expires=time.time() + result["expires_in"])
+    if "scope" in result:                          # a person can untick a permission on TikTok's page
+        cfg["direct"] = cfg["direct"] and "video.publish" in result["scope"].split(",")
     with LOCK:
         save("social-tiktok", cfg)
     return status()

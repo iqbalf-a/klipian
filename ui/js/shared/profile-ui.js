@@ -83,7 +83,7 @@
           <label>${tt ? "Client secret" : "App secret"}<input data-secret type="password" autocomplete="off"></label>
           <label>Registered redirect URL<input data-redirect type="text" value="${esc(cfg.redirect || (tt ? location.origin : location.origin.replace("//127.0.0.1", "//localhost")) + "/ui/social-return.html")}"></label>
           ${tt ? '<label class="check"><input type="checkbox" data-direct> Request Direct Post permission too</label>' : ""}
-          <p class="note">Enter both credentials to change settings. Saved locally after login. <a href="${guideUrl(tt ? "#tiktok" : "#facebook")}" target="_blank" rel="noopener">Setup guide</a></p>
+          <p class="note">${tt && cfg.configured ? "Leave the key and secret empty to keep the saved ones. Changes here count only after Reconnect TikTok and the login." : "Enter both credentials to change settings. Saved locally after login."} <a href="${guideUrl(tt ? "#tiktok" : "#facebook")}" target="_blank" rel="noopener">Setup guide</a></p>
         </details>
         <div class="row yt-actions">
           <button class="btn main" type="button" data-connect>${cfg.id ? "Reconnect" : "Connect"} ${label}</button>
@@ -107,7 +107,13 @@
         el("response").value = "";
         msg.textContent = "Checking account…";
         const result = await api("finish", { provider, redirect });
-        if (!result.pages) return paint(result);
+        if (!result.pages) {
+          const wanted = tt && el("direct").checked;
+          paint(result);
+          if (wanted && !result.tiktok.direct) box.querySelector("[role=status]").textContent =
+            "Connected, but TikTok did not give the Direct Post permission. Turn on Direct Post in your TikTok app, press Apply changes there, then reconnect.";
+          return;
+        }
         el("login").hidden = true;
         msg.textContent = "Select your Facebook Page and linked Instagram account.";
         for (const page of result.pages) {
@@ -283,7 +289,7 @@ ${html}      </div>`;
         <div class="ps-foot">
           <div class="ps-foot-text">
             <p class="note" id="profileSettingsNote" role="status"></p>
-            <p class="note ps-hint">Name, colour, watermark, rubric, hashtags and the Motion videos settings are kept with Save. YouTube, Facebook & IG, TikTok, Claude and This computer save at once.</p>
+            <p class="note ps-hint">Name, colour, watermark, rubric, hashtags and the Motion videos settings are kept with Save. YouTube, Claude and This computer save at once. Facebook & IG and TikTok are saved when you connect.</p>
           </div>
           <div class="row">
             <button class="btn quiet" type="button" value="cancel">Close</button>

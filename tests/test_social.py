@@ -157,6 +157,22 @@ class SocialTest(unittest.TestCase):
         self.assertEqual(schedule.uploads_of(schedule.get_row("c"))["tiktok"]["state"], "none")
         self.assertEqual(self.net.call_args_list[-2].kwargs["headers"]["Content-Range"], "bytes 0-5/6")
 
+    def test_tiktok_direct_box_alone_and_granted_scope(self):
+        self.tiktok()
+        blank = dict(client="", secret="", redirect=self.redirect)
+        self.assertNotIn("video.publish", social.begin("tiktok", dict(blank, direct=False))["url"])
+        def again(scope):
+            start = social.begin("tiktok", dict(blank, direct=True))
+            self.assertIn("video.publish", start["url"])
+            self.net.side_effect = [dict(access_token="a", refresh_token="r", expires_in=3600, scope=scope),
+                                    {"data": {"user": dict(open_id="tt", display_name="Tik")}}]
+            return social.finish("tiktok", self.redirect + "?code=abc&state=" + start["state"])["tiktok"]["direct"]
+        self.assertTrue(again("user.info.basic,video.upload,video.publish"))
+        self.assertFalse(again("user.info.basic,video.upload"))
+        start = social.begin("tiktok", dict(blank, direct=True))
+        with self.assertRaisesRegex(social.Problem, "access_denied"):
+            social.finish("tiktok", self.redirect + "?error=access_denied&state=" + start["state"])
+
     def test_tiktok_direct_requires_consent(self):
         self.tiktok()
         with self.assertRaises(social.Problem):
