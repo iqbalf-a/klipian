@@ -33,12 +33,8 @@ function openSocialPublish(clip, platform) {
         <span class="yt-bulk-icon"></span><span class="yt-bulk-title"></span>
         <span class="yt-bulk-msg"><span data-rowmsg></span> <button class="btn sm" type="button" data-view>View</button></span></div></div>
       <div data-fields hidden>
-        ${tt ? `<div class="ws-field">
-          <span class="ws-fhead">Title <button class="btn sm" type="button" data-copy="title" aria-label="Copy title">Copy</button></span>
-          <input type="text" class="ws-input" data-title aria-label="Title" spellcheck="false">
-        </div>` : ""}
         <div class="ws-field">
-          <span class="ws-fhead">Caption <button class="btn sm" type="button" data-copy="caption" aria-label="Copy caption">Copy</button></span>
+          <span class="ws-fhead">Caption <button class="btn sm" type="button" data-copy aria-label="Copy caption">Copy</button></span>
           <textarea rows="5" class="ws-input" maxlength="2200" aria-label="Caption" spellcheck="false"></textarea>
         </div>
         <div data-options hidden>
@@ -80,11 +76,10 @@ function openSocialPublish(clip, platform) {
   el("date").value = own ? clip.date : localDate(new Date(Date.now() + 24 * 3600 * 1000));
   el("time").value = own ? clip.time : "19:00";
   caption.value = (tt && clip.tiktokCaption) || clip.description || (tt ? "" : clip.title) || "";
-  if (tt) el("title").value = clip.title || "";
-  // TikTok has one text field and no title of its own: Direct Post sends the title on the first line.
-  const fullText = () => (tt ? [el("title").value.trim(), caption.value.trim()].filter(Boolean).join("\n\n") : caption.value);
-  for (const b of dialog.querySelectorAll("[data-copy]"))
-    b.onclick = async () => { if (await copyText(b.dataset.copy === "title" ? el("title").value : caption.value)) flashCopied(b); };
+  // TikTok has no title field: the clip's title is the caption's first line.
+  if (tt && clip.title && !caption.value.trim().toLowerCase().startsWith(clip.title.trim().toLowerCase()))
+    caption.value = `${clip.title.trim()}\n\n${caption.value.trim()}`.trim();
+  el("copy").onclick = async () => { if (await copyText(caption.value)) flashCopied(el("copy")); };
   let mode = tt ? "draft" : "schedule";                // TikTok: draft | direct | web (by hand on tiktok.com), no schedule (its API has none); the others: schedule | now
   document.body.append(dialog);
   dialog.showModal();
@@ -149,7 +144,7 @@ function openSocialPublish(clip, platform) {
         for (const x of ["fields", "hint", "web"]) el(x).hidden = false;
         el("hint").textContent = (job.state === "inbox"
           ? `On your phone, open TikTok as ${accounts.tiktok.name}, then Inbox, and look for the notification about this video. Nothing there? `
-          : "") + "You can upload it on the TikTok website instead: open the folder, drop the file there and paste the title and caption. Post it only once.";
+          : "") + "You can upload it on the TikTok website instead: open the folder, drop the file there and paste the caption. Post it only once.";
       }
       if (job.state === "done" && uploadOf(clip, platform).state !== "done") await loadClips();
       return;
@@ -157,7 +152,7 @@ function openSocialPublish(clip, platform) {
     if (tt) { el("modebar").hidden = false; markMode(); }
     if (mode === "web") {
       for (const x of ["fields", "hint", "web"]) el(x).hidden = false;
-      el("hint").textContent = "TikTok web: you upload the file yourself on the TikTok website, where you can also schedule it. Open the folder, drop the file there, paste the title and caption, then set the status here.";
+      el("hint").textContent = "TikTok web: you upload the file yourself on the TikTok website, where you can also schedule it. Open the folder, drop the file there, paste the caption, then set the status here.";
       line("pending", "you upload it on tiktok.com");
       el("close").textContent = "Close";
       msg.textContent = "";
@@ -176,8 +171,8 @@ function openSocialPublish(clip, platform) {
     el("modebar").hidden = false;
     el("hint").hidden = !tt;
     el("hint").textContent = inbox()
-      ? "Draft: only the video is sent, to your TikTok inbox. Copy the title and caption below and paste them in the TikTok app, then post it there."
-      : "Direct Post: the title (first line) and caption go with the video, and it is posted without opening TikTok. Until TikTok has audited your app, this works only for a private account and only you can see the video.";
+      ? "Draft: only the video is sent, to your TikTok inbox. Copy the caption below and paste it in the TikTok app, then post it there."
+      : "Direct Post: the caption goes with the video, and it is posted without opening TikTok. Until TikTok has audited your app, this works only for a private account and only you can see the video.";
     el("options").hidden = !direct() || locked;
     el("consent").checked = false;
     el("fields").hidden = false;
@@ -225,10 +220,10 @@ function openSocialPublish(clip, platform) {
     const now = isNow(), when = now ? 0 : new Date(`${el("date").value}T${el("time").value}`).getTime() / 1000;
     if (!now && !isFutureSlot(el("date").value, el("time").value)) return sync();       // the time passed while the dialog was open
     if (direct() && (!el("privacy").value || !el("consent").checked)) return fail(new Error("Choose privacy and confirm consent."));
-    if (!inbox() && fullText().length > 2200) return fail(new Error(`Shorten the ${tt ? "title and caption" : "caption"} to 2200 characters.`));
+    if (!inbox() && caption.value.length > 2200) return fail(new Error("Shorten the caption to 2200 characters."));
     if (now && !inbox() && !(await confirmDialog({ title: "Publish this video now?", message: title, tone: "caution", confirmText: "Publish now",
       warning: `It is posted on ${name} straight away; this cannot be undone from Klipian.` }))) return;
-    submit("publish", { when, target, stamp, caption: inbox() ? "" : fullText(), direct: direct(),
+    submit("publish", { when, target, stamp, caption: inbox() ? "" : caption.value, direct: direct(),
       interactions: [...dialog.querySelectorAll("[data-interaction]:checked")].map(box => box.dataset.interaction),
       privacy: el("privacy").value, consent: el("consent").checked });
   };
