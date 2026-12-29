@@ -68,6 +68,7 @@
 .guide-main p { margin: 8px 0; }
 .guide-main ol, .guide-main ul { margin: 8px 0; padding-left: 22px; }
 .guide-main li { margin: 5px 0; }
+.guide-main img { display: block; max-width: 100%; height: auto; margin: 10px 0 18px; border: 1px solid var(--glass-border); border-radius: var(--r-s); }
 .guide-main li > ul { margin-top: 6px; }
 .guide-main a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 .guide-main b { font-weight: 650; }
