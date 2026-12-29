@@ -7,12 +7,12 @@
     "Es Tehnya Nggak Laku, Terus Kamu Bangun Ini",
     "Cuma Mau Jualan Es Teh, Kok Repot Banget?"
   ],
-  "duration": 101.4,
+  "duration": 91,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 4.7,
+      "dur": 4,
       "narration": "Kamu cuma mau jualan es teh. Masalahnya, jalannya sepi.",
       "text": "Cuma mau jualan",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "lapak",
       "kind": "normal",
-      "dur": 10.2,
+      "dur": 9.42,
       "narration": "Jadi kamu ajak teman buka lapak, berjejer. Rame! Tapi orang mentok di lapak depan. Es tehmu di belakang nggak kesentuh.",
       "text": "+ Lapak: depan doang!",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "ujung",
       "kind": "normal",
-      "dur": 6.7,
+      "dur": 5.6,
       "narration": "Jadi kamu taruh toko besar di dua ujung. Orang bolak-balik, semua lapak kelewatan.",
       "text": "+ Toko besar",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "tumpuk",
       "kind": "normal",
-      "dur": 7.7,
+      "dur": 6.48,
       "narration": "Eh, semua mau ikut jualan. Tanahnya habis. Jadi kamu tumpuk ke atas, sampai tiga lantai.",
       "text": "Tanah habis! + Tiga lantai",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "pancang",
       "kind": "normal",
-      "dur": 7.2,
+      "dur": 7.12,
       "narration": "Tapi tanahnya empuk, gedungnya miring. Jadi kamu tancap tiang beton, tembus sampai tanah keras.",
       "text": "Miring! + Tiang pancang",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "tangga",
       "kind": "normal",
-      "dur": 12.7,
+      "dur": 12.68,
       "narration": "Tapi lantai atasnya kosong. Orang males naik. Jadi tangganya kamu bikin jalan sendiri. Di Harrods, London, tahun 1898, yang gugup habis naik beginian ditawari brendi.",
       "text": "Males naik! + Tangga jalan",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "kaca",
       "kind": "normal",
-      "dur": 7.2,
+      "dur": 5.9,
       "narration": "Tapi makin ke tengah, makin gelap. Jadi tengahnya kamu bolongin, atapnya kamu ganti kaca.",
       "text": "Gelap! + Atap kaca",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "dingin",
       "kind": "normal",
-      "dur": 9.2,
+      "dur": 7.98,
       "narration": "Eh, panasnya kayak oven. Jadi kamu alirin air dingin lewat pipa. Udara ditiup ke situ, keluar-keluar udah adem.",
       "text": "Kayak oven! + Pipa dingin",
       "scene": {
@@ -156,7 +156,7 @@
     {
       "id": "parkir",
       "kind": "normal",
-      "dur": 7.7,
+      "dur": 6.96,
       "narration": "Makin adem, makin rame. Motornya numpuk di jalan. Jadi kamu gali parkiran di bawah tanah.",
       "text": "Motor numpuk! + Parkiran",
       "scene": {
@@ -174,7 +174,7 @@
     {
       "id": "apung",
       "kind": "normal",
-      "dur": 5.7,
+      "dur": 5.74,
       "narration": "Aman? Belum. Air tanah mendorong dari bawah. Lantainya keangkat, kayak perahu.",
       "text": "Keangkat!",
       "scene": {
@@ -192,7 +192,7 @@
     {
       "id": "ikat",
       "kind": "normal",
-      "dur": 8.2,
+      "dur": 6.42,
       "narration": "Jadi kamu tancap tiang lagi. Kali ini bukan buat nyangga, tapi megangin lantainya biar nggak naik.",
       "text": "+ Tiang penahan",
       "scene": {
@@ -210,7 +210,7 @@
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 7.2,
+      "dur": 7,
       "narration": "Akhirnya rame beneran. Padahal niatmu cuma mau jualan es teh. Sekarang kamu punya mal.",
       "text": "Jadi mal",
       "scene": {
@@ -228,7 +228,7 @@
     {
       "id": "tapi",
       "kind": "normal",
-      "dur": 6.2,
+      "dur": 4.7,
       "narration": "Tinggal satu masalah. Semua lapaknya udah keisi. Kamu jualan di luar lagi.",
       "text": "Tapi...",
       "scene": {
@@ -246,7 +246,7 @@
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 0.8,
+      "dur": 1,
       "narration": "",
       "text": "",
       "scene": {
