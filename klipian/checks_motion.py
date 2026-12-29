@@ -2126,12 +2126,11 @@ def check_voicefit() -> tuple[str, str]:
     return PASS, "pages_of equals pagesOf; the placement (room, no room, silent outro), the cut audio, and the choice fit through the server (used, undone, refused for an estimate)"
 
 
-# check: data safety (P3): an atomic write leaves no half file and no tmp file, the xlsx backups keep the newest 10 automatic ones (and never touch the manual,
-# merge and migrate ones), and a project's summary lists all of its videos (the card says when a later one is gone from sources/).
+# check: data safety (P3): an atomic write leaves no half file and no tmp file, and a project's summary lists all of its videos (the card says when a later one is gone from sources/).
 def check_datasafe() -> tuple[str, str]:
     import tempfile
     from pathlib import Path as _P
-    from . import paths, projects, xlsx_sync
+    from . import paths, projects
     problems: list[str] = []
     with tempfile.TemporaryDirectory() as td:
         root = _P(td)
@@ -2140,22 +2139,6 @@ def check_datasafe() -> tuple[str, str]:
         paths.write_text_atomic(f, '{"a":2}')
         if json.loads(f.read_text(encoding="utf-8")) != {"a": 2} or [p.name for p in root.iterdir()] != ["a.json"]:
             problems.append("an atomic write replaces the file and leaves no tmp file")
-        ws = root / "ws"
-        (ws / "backups").mkdir(parents=True)
-        for i in range(13):
-            (ws / "backups" / f"xlsx-202611{10 + i:02d}-120000").mkdir()
-        for name in ("xlsx-manual-20261125", "xlsx-merge-20261126", "migrate-20261020-195112"):
-            (ws / "backups" / name).mkdir()
-        real = paths.workspace_dir
-        paths.workspace_dir = lambda: ws
-        try:
-            gone = xlsx_sync.prune_backups()
-        finally:
-            paths.workspace_dir = real
-        left = sorted(p.name for p in (ws / "backups").iterdir())
-        auto = [n for n in left if n.startswith("xlsx-2026")]
-        if len(gone) != 3 or len(auto) != 10 or auto[0] != "xlsx-20261113-120000" or len(left) != 13:
-            problems.append(f"the xlsx backups keep the newest 10 automatic ones and the others: removed {gone}, left {left}")
         pf = root / "p1.json"
         pf.write_text(json.dumps({"id": "p1", "assets": [{"id": "a1", "kind": "video", "file": "one.mp4"}, {"id": "a2", "kind": "video", "file": "two.mp4"}, {"id": "a3", "kind": "image", "file": "x.png"}],
                                   "results": []}), encoding="utf-8")
@@ -2164,4 +2147,4 @@ def check_datasafe() -> tuple[str, str]:
             problems.append(f"a project's summary lists all of its videos: {got and got.get('videos')}")
     if problems:
         return FAIL, "\n      ".join(problems)
-    return PASS, "an atomic write replaces the file and leaves no tmp file; the xlsx backups keep the newest 10 automatic ones and leave the manual, merge and migrate ones; a project's summary lists all of its videos"
+    return PASS, "an atomic write replaces the file and leaves no tmp file; a project's summary lists all of its videos"

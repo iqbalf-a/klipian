@@ -1162,7 +1162,6 @@ class Handler(MotionRoutes, ServiceRoutes, WorkspaceRoutes, ProjectRoutes, Rende
         "/api/ytdl/cancel": ServiceRoutes._post_ytdl,
         "/api/ytdl/update": ServiceRoutes._post_ytdl,
         "/api/youtube/refresh-due": ServiceRoutes._post_youtube,
-        "/api/youtube/sync-all": ServiceRoutes._post_youtube,
         "/api/youtube/client": ServiceRoutes._post_youtube,
         "/api/youtube/connect": ServiceRoutes._post_youtube,
         "/api/youtube/check": ServiceRoutes._post_youtube,

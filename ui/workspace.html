@@ -49,9 +49,7 @@
     </div>
 
     <!-- ══════════════════ CLIPS — upload schedule & status ══════════════════
-         Replaces workspace/schedule/content-calendar.xlsx: same content (1 row =
-         1 clip), but stored in clips.json via /api/workspace/clips so it can
-         be edited directly from here instead of opening a separate Excel. -->
+         1 row = 1 clip, stored in clips.json via /api/workspace/clips. -->
     <section class="ws-panel guest-note" aria-label="Guest">
       <p><b>The Guest has no Clips schedule.</b> The Guest edits and renders only. Use the Rendered output and Assets tabs, or <a href="/profiles">choose a profile</a> to plan and post clips.</p>
     </section>
@@ -72,12 +70,12 @@
              console. This says so on screen instead. -->
         <span class="text-danger text-[13px] font-semibold" id="clipError" role="alert" hidden></span>
         <span class="text-text-faint text-[12px]" id="clipNotice" role="status" hidden></span>
-        <button class="guest-hidden ml-auto btn"
-                id="clipSyncAll" type="button" title="Make the real YouTube channel, this Clips table and the planning .xlsx files agree (YouTube is the truth)">Sync all</button>
+        <div class="ml-auto flex gap-2">
         <button class="guest-hidden btn"
                 id="clipScheduleReady" type="button" hidden title="Upload every Ready clip to YouTube, each at its own date and time">Schedule all Ready</button>
         <button class="btn main"
                 id="addClipBtn" type="button">+ New clip</button>
+        </div>
       </div>
       <!-- Bulk actions on the ticked rows (js/workspace/clips.js). Shown only while
            something is ticked; the ticks follow the rows' ids, so they stay across

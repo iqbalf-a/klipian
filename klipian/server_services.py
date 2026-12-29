@@ -177,8 +177,6 @@ class ServiceRoutes:
         action = urlparse(self.path).path.rsplit("/", 1)[-1]
         if action == "refresh-due":
             return self._youtube_reply(_youtube.refresh_due)
-        if action == "sync-all":
-            return self._youtube_reply(_youtube.sync_all)
         if action == "client":
             # The contents come from a file the person chose; they are checked and kept, never echoed.
             def put():
