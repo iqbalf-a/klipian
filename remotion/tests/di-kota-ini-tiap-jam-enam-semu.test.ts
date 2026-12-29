@@ -34,12 +34,68 @@ yes(Math.abs(end + 0.7 - story.duration) < 0.001, "return to opening shot after 
 yes(cuts.every(([word], i) => Number.isFinite(W[word]) && (!i || word > cuts[i - 1][0])), "ordered camera cuts");
 const frames = Math.ceil(end * 30);
 for (let f = 0; f < frames; f++) {
-  const { eye, aim } = stage(f / 30);
+  const { eye, aim, mode, i } = stage(f / 30);
+  // The next street is centred at z=21. Beyond its 8-stud half-width the roofs hide the rocket.
+  if (i === 278) assert.ok(eye[2] < 29, "launch camera crosses the roof line at frame " + f);
+  if (mode === "room" || mode === "dig") {
+    assert.ok(eye[1] < 5.1 && Math.abs(eye[0]) < 6.5 && eye[2] < 15, "lens outside tunnel at frame " + f);
+  }
   assert.ok([...eye, ...aim].every(Number.isFinite), "invalid camera at frame " + f);
 }
 yes(stage(W[275]).flying === 0 && stage(W[281]).flying === 1, "rocket clears the plaza");
 yes(stage(W[293]).live && stage(W[298]).live && !stage(W[301]).live, "reflected operator in broadcast");
 yes(stage(W[316]).turn === 0 && stage(W[318]).turn === 1, "face revealed on cue");
+
+// Continuous takes must keep both ends of the sightline stable across narration cues.
+const gap = (a: number[], b: number[]) => Math.hypot(...a.map((v, i) => v - b[i]));
+const takeStarts: number[] = [];
+for (const [word, move] of cuts) {
+  if (move !== "join" && word !== 193 && word !== 298) {
+    takeStarts.push(W[word]);
+    continue;
+  }
+  const before = stage(W[word] - 0.00001), after = stage(W[word]);
+  yes(gap(before.eye, after.eye) < 0.001 && gap(before.aim, after.aim) < 0.001, "camera jumps at word " + word);
+}
+// DESIGN-blocky 14 f. Measure the actual path, including motion that reverses before a cut.
+function cameraAt(t: number) {
+  const { eye, aim } = stage(t);
+  const [x, y, z] = eye.map((v, i) => v - aim[i]);
+  const degrees = 180 / Math.PI;
+  return {
+    aim, distance: gap(eye, aim),
+    heading: degrees * Math.atan2(x, z),
+    elevation: degrees * Math.atan2(y, Math.hypot(x, z)),
+  };
+}
+let pushes = 0, upward = 0, high = 0;
+for (const [index, start] of takeStarts.entries()) {
+  const stop = takeStarts[index + 1] ?? end;
+  const first = cameraAt(start);
+  if (first.elevation < 0) upward++;
+  if (first.elevation >= 15) high++;
+  if (Math.abs(first.heading) > 20 || cameraAt(stop - 1e-5).distance >= first.distance - 1e-5) continue;
+  let simple = true;
+  for (let frame = Math.ceil(start * 30); frame < stop * 30; frame++) {
+    const now = cameraAt(frame / 30);
+    if (gap(now.aim, first.aim) >= 0.1 || Math.abs(now.heading - first.heading) >= 5 ||
+        Math.abs(now.elevation - first.elevation) >= 5) {
+      simple = false;
+      break;
+    }
+  }
+  if (simple) pushes++;
+}
+console.log({ takes: takeStarts.length, pushes, upward, high });
+yes(pushes <= 0.3 * takeStarts.length, "limit repeated frontal pushes");
+yes(upward * 7 >= takeStarts.length && high * 5 >= takeStarts.length, "keep low and high angles");
+yes(gap(stage(0).eye, stage(W[3] - 1e-5).eye) > 1.5, "opening pulls back from the seeker");
+yes(stage(end - 0.01).eye[2] < stage(W[354]).eye[2], "move closer for the final punchline");
+yes(stage(W[109]).aim[1] < 0.6 && stage(W[118]).aim[1] > 2, "shoes first, face after the request");
+yes(gap(stage(W[221]).eye, stage(W[221] + 0.24).eye) < 0.001, "nod pivots in place");
+yes(stage(W[161]).eye[1] > 15 && stage(W[165]).eye[1] < 2, "dive from above, landing from below");
+yes(stage(W[299]).aim[0] - stage(W[297]).aim[0] > 1.4, "glass reveals the operator beside the shoes");
+yes(stage(W[280]).eye[1] > 30, "rocket stays above rooftops");
 
 // the checker: no FAIL (the musts and the motion language); its flags are read in the report, not hidden
 const check = spawnSync(process.execPath, [path.join(ROOT, "scripts", "styleCheck.mjs"), "di-kota-ini-tiap-jam-enam-semu"], { encoding: "utf8" });
