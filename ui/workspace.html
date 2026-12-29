@@ -118,11 +118,9 @@
             <tr>
               <th class="sticky top-0 z-10 bg-surface-2 border-b border-glass-border" style="width:36px">
                 <input type="checkbox" id="clipSelectAll" aria-label="Select all clips on this page"></th>
-              <th class="sticky top-0 z-10 bg-surface-2 text-left text-[11px] font-semibold text-text-faint px-3 py-2 border-b border-glass-border"
-                  style="width:110px" data-col="status" data-label="Status"></th>
               <th class="sticky top-0 z-10 bg-surface-2 text-left text-[11px] font-semibold text-text-faint px-3 py-2 border-b border-glass-border" data-col="title" data-label="Title / hook"></th>
               <th class="sticky top-0 z-10 bg-surface-2 text-left text-[11px] font-semibold text-text-faint px-3 py-2 border-b border-glass-border"
-                  style="width:150px" data-col="platform" data-label="Platform"></th>
+                  style="width:260px" data-col="status" data-label="Status"></th>
               <th class="sticky top-0 z-10 bg-surface-2 text-left text-[11px] font-semibold text-text-faint px-3 py-2 border-b border-glass-border"
                   style="width:140px" data-col="date" data-label="Upload"></th>
               <th class="sticky top-0 z-10 bg-surface-2 text-left text-[11px] font-semibold text-text-faint px-3 py-2 border-b border-glass-border"
@@ -155,6 +153,12 @@
             <input class="ws-input" type="text" data-field="episode"></label>
           <label class="ws-field">Clip file
             <input class="ws-input" type="text" data-field="file"></label>
+        </div>
+        <div class="ws-pair">
+          <label class="ws-field">Clip status
+            <select class="ws-input" id="detailStatus" data-field="status"></select></label>
+          <label class="ws-field">Planned for
+            <select class="ws-input" id="detailPlatform" data-field="platform"></select></label>
         </div>
         <div class="ws-field guest-hidden" id="detailChooseWrap" hidden>
           <span class="ws-fhead">Video file

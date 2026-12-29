@@ -6,7 +6,7 @@
    /api/workspace/clips whenever a cell finishes editing (the "change"
    event, not a Save button).
 
-   Table only shows INLINE columns (status, title, platform, schedule) --
+   Table only shows INLINE columns (title, status per platform, schedule) --
    the old 13-column layout made the table 1700px wide and forced
    horizontal scrolling just to read the next row. DETAIL fields
    (episode, file, description, caption, link, notes) were moved to a
@@ -20,7 +20,8 @@ const PLATFORM = ["YouTube", "TikTok", "YouTube + TikTok"];
 const INLINE_FIELDS = ["title", "date", "time"];
 // date and time are also table cells (INLINE_FIELDS): the same row fields, edited in either place
 const DETAIL_FIELDS = ["episode", "file", "description", "tiktokCaption",
-  "youtubeUrl", "tiktokUrl", "notes", "date", "time"];
+  "youtubeUrl", "tiktokUrl", "notes", "date", "time", "status", "platform"];
+const DETAIL_DEFAULT = { status: "Draft", platform: "YouTube + TikTok" };
 
 let CLIPS = [];
 const clipSort = createSort("clips", "created");
@@ -124,11 +125,11 @@ function draftRowHTML(d) {
   return `
     <tr class="ws-draft" data-draft>
       <td class="${td}"></td>
-      <td class="${td}"><select class="ws-input ws-status" data-draft-field="status" data-v="${d.status}">${opt(STATUS, d.status)}</select></td>
       <td class="${td}"><input class="ws-input" type="text" data-draft-field="title" value="${escapeHTML(d.title)}" placeholder="New clip title / hook">
         <div class="ws-fileline"><button class="btn sm" type="button" data-draft-choose>Choose video…</button>
           <span class="data" data-draft-file>${d.file ? escapeHTML(d.file) : "no video file (for a clip Klipian did not render)"}</span></div></td>
-      <td class="${td}"><select class="ws-input" data-draft-field="platform">${opt(PLATFORM, d.platform)}</select></td>
+      <td class="${td}"><select class="ws-input ws-status" data-draft-field="status" data-v="${d.status}" aria-label="Clip status">${opt(STATUS, d.status)}</select>
+        <select class="ws-input" data-draft-field="platform" aria-label="Planned for">${opt(PLATFORM, d.platform)}</select></td>
       <td class="${td}"><div class="ws-when"><input class="ws-input" type="date" data-draft-field="date" value="${escapeHTML(d.date)}" aria-label="Upload date">
         <input class="ws-input" type="time" data-draft-field="time" value="${escapeHTML(d.time)}" aria-label="Upload time"></div></td>
       <td class="${td}"><span class="data ws-created">not saved yet</span></td>
@@ -160,17 +161,28 @@ function fileLineHTML(c) {
   return `<div class="ws-fileline"><span class="data" title="out/${escapeHTML(c.fileFolder)}/${escapeHTML(c.file)}">${escapeHTML(c.file)}</span></div>`;
 }
 
-/* The three small chips of a row: YT / TT / IG with the state in words. A click opens the small mark dialog. */
-function upChipsHTML(c) {
+/* The Status column: one line per platform with its own state and its own button. A click on the state opens the small mark dialog. */
+const UPLOAD_ACTION = { upload: "Upload", check: "Check", open: "Open" };
+function platformLinesHTML(c) {
   return UPLOAD_PLATFORMS.map((p) => {
-    const u = uploadOf(c, p.key), tip = `${p.name}: ${UPLOAD_STATE_TEXT[u.state]}${u.date ? ` (${u.date}${u.time ? " " + u.time : ""})` : ""}`;
-    return `<button class="btn sm ws-upchip" type="button" data-upchip="${p.key}" data-state="${u.state}" title="${escapeHTML(tip)}" aria-label="${escapeHTML(tip)}">${escapeHTML(uploadChipText(c, p))}</button>`;
+    const u = uploadOf(c, p.key), s = platformStatus(c, p.key);
+    const tip = `${p.name}: ${s.text}${u.date ? ` (${u.date}${u.time ? " " + u.time : ""})` : ""}`;
+    const label = `${UPLOAD_ACTION[s.action]} ${p.name}: ${c.title || "untitled clip"}`;
+    const act = s.action === "open"
+      ? `<a class="btn sm" href="${escapeHTML(u.url)}" target="_blank" rel="noopener" aria-label="${escapeHTML(label)}">Open</a>`
+      : s.action ? `<button class="btn sm" type="button" data-send="${p.key}" aria-label="${escapeHTML(label)}">${UPLOAD_ACTION[s.action]}</button>` : "<span></span>";
+    return `<span class="ws-pname">${p.name}</span><button class="btn sm ws-upchip" type="button" data-upchip="${p.key}" data-state="${s.state}" title="${escapeHTML(tip)}. Click to change the mark" aria-label="${escapeHTML(tip)}. Change the mark">${escapeHTML(s.text)}${p.key === "youtube" ? warnChipHTML(c) : ""}</button>${act}`;
   }).join("");
 }
 
+/* Draft, Ready and Discarded belong to the clip, not to a platform. Posted and Scheduled show per platform, so here only when no platform carries them. */
+function stageTagHTML(c) {
+  const v = c.status || "Draft";
+  if ((v === "Posted" || v === "Scheduled") && UPLOAD_PLATFORMS.some((p) => uploadOf(c, p.key).state !== "none")) return "";
+  return `<span class="ws-cutnote ws-status" data-v="${v}" title="Clip status: change it in Detail">${v}</span> `;
+}
+
 function row(c) {
-  const opt = (list, cur) => list.map((v) =>
-    `<option value="${v}" ${v === cur ? "selected" : ""}>${v}</option>`).join("");
   const who = escapeHTML(c.title || "untitled clip");
   const LABEL = { title: "Title", date: "Upload date", time: "Upload time" };
   const f = (name, type = "text") =>
@@ -179,14 +191,8 @@ function row(c) {
   return `
     <tr class="hover:bg-glass" data-id="${c.id}"${SELECTED.has(c.id) ? " data-selected" : ""}>
       <td class="${td}"><input type="checkbox" data-select aria-label="Select clip: ${who}"${SELECTED.has(c.id) ? " checked" : ""}></td>
-      <td class="${td}">
-        <select class="ws-input ws-status" data-field="status" aria-label="Status: ${who}" data-v="${c.status || "Draft"}">
-          ${opt(STATUS, c.status || "Draft")}
-        </select>${warnChipHTML(c)}
-      </td>
-      <td class="${td}"><div class="ws-titlecell">${c.thumbUrl ? `<img class="ws-rowthumb" src="${escapeHTML(c.thumbUrl + "&w=72")}" width="36" height="64" alt="Thumbnail: ${who}" loading="lazy">` : ""}<div class="ws-titletext">${f("title")}${goneTagHTML(c)}${fileLineHTML(c)}${c.thumbError ? `<span class="ws-cutnote" title="${escapeHTML(c.thumbError)}">no thumbnail: ${escapeHTML(c.thumbError.slice(0, 50))}</span>` : ""}${c.thumbCut ? `<span class="ws-cutnote" title="The thumbnail text is a shortened title or hook: open Detail and check it">text cut: check</span>` : ""}</div></div></td>
-      <td class="${td}"><select class="ws-input" data-field="platform" aria-label="Platform: ${who}">${opt(PLATFORM, c.platform || "YouTube + TikTok")}</select>
-        <div class="ws-upchips" role="group" aria-label="Status upload: ${who}">${upChipsHTML(c)}</div><button class="btn sm" type="button" data-action="social">Publish · FB / IG / TT</button></td>
+      <td class="${td}"><div class="ws-titlecell">${c.thumbUrl ? `<img class="ws-rowthumb" src="${escapeHTML(c.thumbUrl + "&w=72")}" width="36" height="64" alt="Thumbnail: ${who}" loading="lazy">` : ""}<div class="ws-titletext">${f("title")}${goneTagHTML(c)}${fileLineHTML(c)}${stageTagHTML(c)}${c.thumbError ? `<span class="ws-cutnote" title="${escapeHTML(c.thumbError)}">no thumbnail: ${escapeHTML(c.thumbError.slice(0, 50))}</span>` : ""}${c.thumbCut ? `<span class="ws-cutnote" title="The thumbnail text is a shortened title or hook: open Detail and check it">text cut: check</span>` : ""}</div></div></td>
+      <td class="${td}"><div class="ws-platforms" role="group" aria-label="Status per platform: ${who}">${platformLinesHTML(c)}</div></td>
       <td class="${td}"><div class="ws-when">${f("date", "date")}${f("time", "time")}</div></td>
       <td class="${td}"><span class="data ws-created" title="${escapeHTML(timeAgo(c.createdAt || c.at))}">${fmtCreated(c.createdAt || c.at)}</span></td>
       <td class="${td}"><span class="ws-row-btns">${c.fileUrl ? `<button class="btn sm" data-action="view" type="button" title="Play this clip's video">View</button>` : ""}<button class="btn sm" data-action="detail" type="button">Detail</button><button class="delete-btn" data-action="delete" type="button" title="Delete this clip">✕</button></span></td>
@@ -209,7 +215,7 @@ function drawClips() {
   queueMicrotask(updateBulkBar);
   if (!CLIPS.length) {
     clipPager.slice([]);
-    body.innerHTML = draftHTML + (DRAFT ? "" : `<tr><td colspan="7" class="empty">
+    body.innerHTML = draftHTML + (DRAFT ? "" : `<tr><td colspan="6" class="empty">
       No clips yet. Click "+ New clip" to start tracking your upload schedule.
     </td></tr>`);
     return;
@@ -220,7 +226,7 @@ function drawClips() {
   if (match) { match.hidden = !q; match.textContent = `${shown.length} of ${CLIPS.length} match`; }
   if (q && !shown.length) {
     clipPager.slice([]);
-    body.innerHTML = draftHTML + `<tr><td colspan="7" class="empty">No clip matches “${escapeHTML(q)}”.
+    body.innerHTML = draftHTML + `<tr><td colspan="6" class="empty">No clip matches “${escapeHTML(q)}”.
       <button class="btn sm" type="button" data-clear-search>Clear search</button></td></tr>`;
     return;
   }
@@ -235,8 +241,6 @@ function drawClips() {
 function collectRow(tr) {
   const id = tr.dataset.id;
   const clip = { ...(CLIPS.find((c) => c.id === id) || {}), id };
-  clip.status = $("[data-field=status]", tr).value;
-  clip.platform = $("[data-field=platform]", tr).value;
   for (const name of INLINE_FIELDS) {
     const el = $(`[data-field="${name}"]`, tr);
     if (el) clip[name] = el.value;
@@ -293,11 +297,9 @@ $("#clipBody")?.addEventListener("change", (e) => {
     updateBulkBar();
     return;
   }
-  if (e.target.matches("[data-field=status]"))
-    e.target.dataset.v = e.target.value;
-  saveClip(collectRow(tr)).then(() => {                // status and platform feed the old-field reading of the chips
-    const c = CLIPS.find((x) => x.id === tr.dataset.id), box = c && $(".ws-upchips", tr);
-    if (box) box.innerHTML = upChipsHTML(c);
+  saveClip(collectRow(tr)).then(() => {                // the date feeds the old-field reading of the marks
+    const c = CLIPS.find((x) => x.id === tr.dataset.id), box = c && $(".ws-platforms", tr);
+    if (box) box.innerHTML = platformLinesHTML(c);
   });
 });
 
@@ -348,8 +350,11 @@ videoDialog?.addEventListener("close", () => {
 });
 
 $("#clipBody")?.addEventListener("click", async (e) => {
-  if (e.target.closest('[data-action="social"]')) {
-    openSocialPublish(CLIPS.find(c => c.id === e.target.closest("tr").dataset.id));
+  const send = e.target.closest("[data-send]");
+  if (send) {
+    const id = send.closest("tr").dataset.id;
+    if (send.dataset.send === "youtube") openYtBulk([id], "1 clip");
+    else openSocialPublish(CLIPS.find((c) => c.id === id), send.dataset.send);
     return;
   }
   const view = e.target.closest('[data-action="view"]');
@@ -726,7 +731,8 @@ function detailValues() {
   const values = {};
   for (const name of DETAIL_FIELDS) {
     const el = $(`[data-field="${name}"]`, clipDetailForm);
-    if (el) values[name] = el.value;
+    // an upload can change the status while Detail is open: an untouched select must not write the old one back
+    if (el && !(name in DETAIL_DEFAULT && el.value === el.dataset.was)) values[name] = el.value;
   }
   values.hashtags = inputToTags($("#detailHashtags")?.value || "");
   if (detailPending) {
@@ -774,7 +780,7 @@ function openDetail(id, focusField = "") {
   $("#clipDetailTitle").dataset.title = c.title || "";
   for (const name of DETAIL_FIELDS) {
     const el = $(`[data-field="${name}"]`, clipDetailForm);
-    if (el) el.value = c[name] || "";
+    if (el) el.value = el.dataset.was = c[name] || DETAIL_DEFAULT[name] || "";
   }
   detailNote("");
   const hashtagsEl = $("#detailHashtags");
@@ -1307,6 +1313,7 @@ async function refreshYouTubeSection(c) {
 async function ytSaveFirst(id) {
   // The upload reads the SAVED row, so what is in the dialog is saved first.
   await saveDetail(id, detailValues());
+  for (const name of Object.keys(DETAIL_DEFAULT)) { const el = $(`[data-field="${name}"]`, clipDetailForm); el.dataset.was = el.value; }
 }
 
 async function ytPoll(jobId, rowId) {
@@ -1508,6 +1515,8 @@ const fillSelect = (el, items, cur) => { el.innerHTML = items.map(([v, t]) => `<
 fillSelect($("#upMarkPlatform"), UPLOAD_PLATFORMS.map((p) => [p.key, p.name]), "tiktok");
 fillSelect($("#upMarkState"), Object.entries(UPLOAD_STATE_TEXT), "done");
 fillSelect($("#clipUpFilter"), UPLOAD_FILTERS, "");
+fillSelect($("#detailStatus"), STATUS.map((x) => [x, x]), "");
+fillSelect($("#detailPlatform"), PLATFORM.map((x) => [x, x]), "");
 fillSelect($("#clipStatusFilter"), [["", "All statuses"], ...STATUS.map((x) => [x, x])], "");
 
 function upDialogSync() {

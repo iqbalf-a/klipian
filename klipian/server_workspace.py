@@ -338,6 +338,7 @@ class WorkspaceRoutes:
                 req.pop("fileMissing", None)       # derived on every read, never stored
                 req.pop("fileUrl", None)
                 req.pop("uploadsView", None)
+                req.pop("sends", None)
                 req.pop("thumbUrl", None)
                 req.pop("thumbCut", None)
 

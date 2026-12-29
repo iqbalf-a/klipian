@@ -4,12 +4,18 @@
 
 const UPLOAD_PLATFORMS = [{ key: "youtube", short: "YT", name: "YouTube" }, { key: "tiktok", short: "TT", name: "TikTok" }, { key: "instagram", short: "IG", name: "Instagram" }, { key: "facebook", short: "FB", name: "Facebook" }];
 const UPLOAD_STATE_TEXT = { none: "Not uploaded", scheduled: "Scheduled", done: "Uploaded" };
-const UPLOAD_STATE_SHORT = { none: "Not yet", scheduled: "Scheduled", done: "Uploaded" };
+const SEND_STATE_TEXT = { queued: "Queued", running: "Sending", inbox: "In TikTok inbox", failed: "Failed" };
 
 const uploadOf = (clip, key) => (clip.uploadsView && clip.uploadsView[key]) || { state: "none", date: "", time: "", url: "" };
 
-// the text of a chip: the state is in words, never only a colour
-const uploadChipText = (clip, p) => `${p.short} ${UPLOAD_STATE_SHORT[uploadOf(clip, p.key).state]}`;
+/* One platform's line in the Status column: the state (also in words, never only a colour) and what its button does.
+   A mark on the clip wins over the publish queue (clip.sends); "done" there with the mark cleared is history. */
+function platformStatus(clip, key) {
+  const u = uploadOf(clip, key), sent = (clip.sends || {})[key];
+  if (u.state !== "none") return { state: u.state, text: UPLOAD_STATE_TEXT[u.state], action: u.url ? "open" : "" };
+  if (SEND_STATE_TEXT[sent]) return { state: sent, text: SEND_STATE_TEXT[sent], action: "check" };
+  return { state: "none", text: UPLOAD_STATE_TEXT.none, action: clip.fileUrl ? "upload" : "" };
+}
 
 // the filter values: "" (all), "<platform>:none" (not uploaded there), "<platform>:done" (uploaded there)
 const UPLOAD_FILTERS = [["", "All uploads"], ...UPLOAD_PLATFORMS.flatMap((p) => [[`${p.key}:none`, `Not uploaded to ${p.name}`], [`${p.key}:done`, `Uploaded to ${p.name}`]])];
@@ -21,4 +27,4 @@ function matchesUploadFilter(clip, filter) {
   return want === "done" ? state === "done" : state !== "done";          // "not uploaded" includes scheduled: it is not up yet
 }
 
-if (typeof module !== "undefined" && module.exports) Object.assign(module.exports, { UPLOAD_PLATFORMS, UPLOAD_STATE_TEXT, uploadOf, uploadChipText, UPLOAD_FILTERS, matchesUploadFilter });
+if (typeof module !== "undefined" && module.exports) Object.assign(module.exports, { UPLOAD_PLATFORMS, UPLOAD_STATE_TEXT, uploadOf, platformStatus, UPLOAD_FILTERS, matchesUploadFilter });

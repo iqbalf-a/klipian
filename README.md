@@ -433,10 +433,11 @@ enter your own app credentials and select a Facebook Page with its linked profes
 account or authorize TikTok Desktop. Provider permissions and review still apply. Credentials
 are stored unencrypted under the profile’s local `secrets/` directory. Keep it private.
 
-In **Clips → Publish · FB / IG / TT**, review one MP4 and destination at a time. TikTok inbox
+In **Library → Clips**, the **Status** column has one line per platform. Press **Upload** on the
+TikTok, Instagram or Facebook line and review one MP4 and destination at a time. TikTok inbox
 requires finishing in the app. Direct Post requires additional access and consent. Local scheduled
-jobs run sequentially while Klipian is open, including overdue jobs on restart. Reopen Publish
-to check or cancel a queued job. Check the provider before retrying an interrupted upload.
+jobs run sequentially while Klipian is open, including overdue jobs on restart. Press
+**Check** on that line to see or cancel a queued job. Check the provider before retrying an interrupted upload.
 Manual FB/IG/TT status marks do not enqueue uploads.
 
 ## YouTube upload

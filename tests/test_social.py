@@ -153,6 +153,7 @@ class SocialTest(unittest.TestCase):
             jobs.process(self.queue("tiktok"))
         self.assertEqual(social.read("social-tiktok")["account"]["refresh"], "new")
         self.assertEqual(jobs.view("c")["tiktok"]["state"], "inbox")
+        self.assertEqual(schedule.with_missing_flags(schedule.load_clips())[0]["sends"], {"tiktok": "inbox"})
         self.assertEqual(schedule.uploads_of(schedule.get_row("c"))["tiktok"]["state"], "none")
         self.assertEqual(self.net.call_args_list[-2].kwargs["headers"]["Content-Range"], "bytes 0-5/6")
 

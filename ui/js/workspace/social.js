@@ -1,5 +1,5 @@
 /* Publish one approved video per destination. Closing this dialog does not cancel a job. */
-function openSocialPublish(clip) {
+function openSocialPublish(clip, platform) {
   const dialog = document.createElement("dialog");
   dialog.className = "ws-dialog social-publish";
   dialog.setAttribute("aria-label", "Publish to social accounts");
@@ -48,7 +48,7 @@ function openSocialPublish(clip) {
   if (clip.fileUrl) dialog.querySelector("video").src = clip.fileUrl;
   document.body.append(dialog);
   dialog.showModal();
-  let timer, generation = 0, target, stamp;
+  let timer, generation = 0, target, stamp, sent = false;   // sent: the row's status may differ now
   const api = async (action, data = {}) => {
     const r = await fetch("/api/social", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action, clip: clip.id, platform: el("platform").value, ...data }) });
@@ -57,7 +57,7 @@ function openSocialPublish(clip) {
     return result;
   };
   el("close").onclick = () => dialog.close();
-  dialog.onclose = () => { generation++; clearTimeout(timer); dialog.remove(); };
+  dialog.onclose = () => { generation++; clearTimeout(timer); dialog.remove(); if (sent) loadClips(); };
   el("connect").onclick = () => { dialog.close(); window.openProfileSettings({ section: el("platform").value === "tiktok" ? "tiktokSettings" : "metaSettings" }); };
   const direct = () => el("platform").value === "tiktok" && el("delivery").value === "direct";
   const inbox = () => el("platform").value === "tiktok" && !direct();
@@ -84,6 +84,7 @@ function openSocialPublish(clip) {
     el("account").textContent = target ? (ig ? "@" + a.ig : a.name) : "No account connected";
     const job = jobs[platform];
     if (job) {
+      sent = true;
       msg.textContent = [job.message, job.when ? new Date(job.when * 1000).toLocaleString() : "",
         "Account ID " + job.target, job.remote].filter(Boolean).join(" · ");
       el("clear").hidden = !["failed", "queued", "inbox"].includes(job.state);
@@ -127,6 +128,7 @@ function openSocialPublish(clip) {
     clearTimeout(timer);
     try {
       await api(action, fields);
+      sent = true;
       if (dialog.open) await update();
     } catch (e) { fail(e); }
     finally { el("platform").disabled = el("delivery").disabled = el("send").disabled = el("clear").disabled = false; }
@@ -144,5 +146,6 @@ function openSocialPublish(clip) {
       interactions: [...dialog.querySelectorAll("[data-interaction]:checked")].map(box => box.dataset.interaction),
       privacy: el("privacy").value, consent: el("consent").checked });
   };
+  el("platform").value = platform;
   update().catch(fail);
 }

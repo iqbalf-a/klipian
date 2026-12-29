@@ -104,8 +104,7 @@ main.bulk-open { padding-bottom: 96px; }
    selects with the same padding on both sides and the arrow in a fixed place. */
 #clipTable td, #clipTable th { vertical-align: middle; }
 #clipTable td:first-child, #clipTable th:first-child { padding-left: 8px; padding-right: 8px; text-align: center; }
-#clipTable td:nth-child(3) { min-width: 180px; }
-#clipTable .ws-status { min-width: 124px; }   /* the longest status, "Scheduled", plus the arrow */
+#clipTable td:nth-child(2) { min-width: 180px; }
 #clipTable input[type="checkbox"], .ws-bulk input[type="checkbox"] {
   width: 16px; height: 16px; margin: 0; vertical-align: middle;
 }
@@ -139,7 +138,6 @@ select.ws-input, .pager-size select, .ws-bulk select {
   grid-template-columns: minmax(0, 1fr) 64px 104px 118px 56px 100px;
 }
 .ws-add-schedule { white-space: nowrap; }
-#clipTable select[data-field="platform"] { min-width: 150px; }     /* "YouTube + TikTok" in full */
 
 /* The Undo notice (js/shared/armed.js). */
 .toast {
@@ -336,9 +334,13 @@ dialog.confirm-dlg:has(.bulk-plan) { width: min(560px, calc(100vw - 32px)); }
 .ws-thumbside { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .ws-thumbnone[hidden] { display: none; }
 .ws-thumbnone { flex: none; width: 135px; height: 240px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; border: 1px dashed var(--glass-border, rgba(255,255,255,.15)); border-radius: var(--r-xs); }
-.ws-upchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+/* one line per platform: its name, its state, its button */
+.ws-platforms { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; min-width: 244px; }
+.ws-pname { font-size: var(--t-12); color: var(--text-muted); }
+.ws-platforms .ws-upchip { justify-self: start; }
+.ws-upchip[data-state="failed"] { color: var(--danger); }
 .ws-upchip[data-state="done"] { color: var(--text); border-color: var(--ok); }   /* uploaded is a success: green like Posted */
-.ws-upchip[data-state="scheduled"] { color: var(--text); border-style: dashed; }
+.ws-upchip:is([data-state="scheduled"], [data-state="queued"], [data-state="running"], [data-state="inbox"]) { color: var(--text); border-style: dashed; }
 .ws-upchip[data-state="none"] { color: var(--text-faint); border-color: transparent; background: transparent; }
 .ws-upchip[data-state="none"]:hover, .ws-upchip[data-state="none"]:focus-visible { border-color: var(--glass-border); color: var(--text-muted); }
 .ws-upfilter { width: auto; }

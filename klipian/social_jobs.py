@@ -42,6 +42,14 @@ def jobs():
     return items
 
 
+def states():
+    """{clip: {platform: state}} of every send, for the Library's status column."""
+    out = {}
+    for j in jobs().values():
+        out.setdefault(j["clip"], {})[j["platform"]] = j["state"]
+    return out
+
+
 def view(clip):
     with LOCK:
         marks = schedule.uploads_of(schedule.get_row(clip) or {})

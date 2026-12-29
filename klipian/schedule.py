@@ -160,6 +160,8 @@ def with_missing_flags(clips: list[dict]) -> list[dict]:
     is no longer in the project's folder in out/, or `fileUrl` (to play it) when it is.
     Derived every time and NEVER written to clips.json. A row with no file or no project
     has nothing to compare."""
+    from . import social_jobs
+    sends = social_jobs.states()
     out = []
     for row in clips:
         row = dict(row)
@@ -168,6 +170,7 @@ def with_missing_flags(clips: list[dict]) -> list[dict]:
         row.pop("thumbUrl", None)
         row.pop("thumbCut", None)
         row["uploadsView"] = uploads_of(row)                 # derived on every read, never stored
+        row["sends"] = sends.get(row.get("id"), {})          # the same: what the publish queue says per platform
         if row.get("file") and (row.get("projectId") or is_folder_row(row)):
             f = row_file(row)
             if f is None:
