@@ -434,7 +434,7 @@ account or authorize TikTok Desktop. Provider permissions and review still apply
 are stored unencrypted under the profile’s local `secrets/` directory. Keep it private.
 
 In **Library → Clips**, the **Status** column has one line per platform. Press **Upload** on the
-TikTok, Instagram or Facebook line and review one MP4 and destination at a time. TikTok inbox
+TikTok, Instagram or Facebook line and review one MP4 and destination at a time. TikTok gets a draft in its inbox (its API has no schedule), which
 requires finishing in the app. Direct Post requires additional access and consent. Local scheduled
 jobs run sequentially while Klipian is open, including overdue jobs on restart. Press
 **Check** on that line to see or cancel a queued job. Check the provider before retrying an interrupted upload.

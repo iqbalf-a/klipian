@@ -359,4 +359,5 @@ dialog.confirm-dlg:has(.bulk-plan) { width: min(560px, calc(100vw - 32px)); }
 
 .social-publish [hidden] { display: none !important; }
 .social-publish [data-fields] > * + * { margin-top: 12px; }
+.social-publish [data-options] { display: flex; flex-direction: column; gap: 10px; font-size: var(--t-12); color: var(--text-muted); }
 .social-publish fieldset { display: flex; flex-wrap: wrap; gap: 12px; }
