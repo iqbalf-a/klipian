@@ -1,0 +1,304 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Tiap Jam Enam Semua Orang Wajib Main Petak Umpet",
+  "titles": [
+    "Di Kota Ini, Tiap Jam Enam Semua Orang Wajib Main Petak Umpet",
+    "Tiga Tahun Main Petak Umpet, Aku Terus yang Jaga",
+    "Satu Kota Sudah Ketemu, Kenapa Masih Sisa Satu?"
+  ],
+  "duration": 132.2,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 6.67,
+      "narration": "Di kota ini, tiap jam enam semua orang wajib main petak umpet. Udah tiga tahun aku yang jaga.",
+      "text": "Sekota wajib petak umpet",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sekota wajib petak umpet"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "layar",
+      "kind": "normal",
+      "dur": 12.59,
+      "narration": "Selama permainan, ada kamera tak kelihatan yang ngikutin aku. Begitu mukamu muncul di layar alun-alun, kamu ketemu. Yang terakhir ketemu besok gantian jaga. Kalau sampai jam tujuh masih ada yang ngumpet, besoknya aku lagi!",
+      "text": "Masuk layar, ketemu!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masuk layar, ketemu!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gelar",
+      "kind": "normal",
+      "dur": 7.04,
+      "narration": "Tiap sore sebelum main, karpet merah di alun-alun selalu kebuka sendiri. Kemarin aku berdiri di depannya. Keseret sampai pasar.",
+      "text": "Karpet merah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Karpet merah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pasar",
+      "kind": "normal",
+      "dur": 10,
+      "narration": "Begitu mulai, aku naik menara, terus teriak, “Foto bareng!” Dua ribu orang spontan nengok. Bu Nuri ngumpet di kandang bebek. Gampang. Cuma satu bebek yang pakai helm.",
+      "text": "Bebek pakai helm",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bebek pakai helm"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cukur",
+      "kind": "normal",
+      "dur": 7.78,
+      "narration": "Anehnya, tiap lewat tempat cukur Bang Yos, kamera selalu nunduk ke sepatuku. Aku iseng bilang, “Bang, angkat dikit!” Eh, beneran naik.",
+      "text": "Kok sepatuku terus?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok sepatuku terus?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sisa",
+      "kind": "normal",
+      "dur": 12.96,
+      "narration": "Jam enam lewat sepuluh, sisa satu orang. Selalu aja satu! Biasanya, sambil nunggu jam tujuh, aku nyicil gali terowongan rahasia di bawah kolam lele. Di ujungnya ada sofa, kulkas, sama mesin dingdong. Belum pernah kepake!",
+      "text": "Sisa satu pemain",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sisa satu pemain"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "buruan",
+      "kind": "normal",
+      "dur": 8.15,
+      "narration": "Tapi hari ini aku mau menang. Aku terjun ke kawah gunung berapi. Kosong. Aku pinjam roket, nyari sampai ke bulan. Kosong juga.",
+      "text": "Malam ini harus ketemu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Malam ini harus ketemu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rekaman",
+      "kind": "normal",
+      "dur": 7.41,
+      "narration": "Pas balik, aku nonton tayangan ulang. Tunggu dulu. Waktu roketku ngebut, kameranya ada di depan. Begitu kusalip, dia nyalip balik!",
+      "text": "Tunggu dulu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tunggu dulu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "napas",
+      "kind": "normal",
+      "dur": 10.37,
+      "narration": "Aku gedein volumenya. Ada suara orang ngos-ngosan. Aku pindah ke siaran langsung, terus aku tahan napas. Masih kedengeran. Aku coba tanya, “Bang, capek ya?” Gambarnya ngangguk dua kali.",
+      "text": "Coba dengar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Coba dengar"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jebakan",
+      "kind": "normal",
+      "dur": 9.63,
+      "narration": "Aku langsung ingat tempat cukur. Jangan-jangan dia nunduk biar nggak kelihatan di cermin! Terus, buat apa karpet merah itu? Aku angkat ujungnya sedikit. Ada pantulan mataku.",
+      "text": "Takut sama cermin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Takut sama cermin"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cermin",
+      "kind": "normal",
+      "dur": 8.15,
+      "narration": "Aku panggil Bang Yos, terus kuikat ujung karpet ke roket. Sisa sepuluh detik. Bang Yos dorong cermin ke depanku. Kamera langsung nunduk.",
+      "text": "Lihat ke bawah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lihat ke bawah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "karpet",
+      "kind": "normal",
+      "dur": 7.04,
+      "narration": "Sekarang! Aku nyalain roketnya! Karpet merah terbang sampai nembus awan. Seluruh alun-alun mendadak mantulin langit. Lantainya satu cermin raksasa!",
+      "text": "Tarik!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tarik!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "operator",
+      "kind": "normal",
+      "dur": 7.04,
+      "narration": "Di layar, persis di samping pantulan sepatuku, muncul seorang kameramen. Itu dia pemain terakhirnya! Tapi mukanya masih ketutup kamera.",
+      "text": "Pemain terakhir",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pemain terakhir"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "nol",
+      "kind": "result",
+      "dur": 5.56,
+      "narration": "Tiga... dua... “Bang, angkat dikit!” Dia angkat kameranya. Mukanya masuk layar. Nol! Akhirnya, giliranku ngumpet!",
+      "text": "Gantian jaga!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gantian jaga!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lele",
+      "kind": "normal",
+      "dur": 11.11,
+      "narration": "Besoknya, aku masuk ke terowongan rahasiaku. Baru mau duduk, si abang udah selonjoran di sofa. “Ketemu!” Aku kaget. “Kok Abang tahu?” Dia ketawa. “Lah, yang ngerekam kamu gali terowongan siapa?”",
+      "text": "Baru juga duduk",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Baru juga duduk"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "thumb": "Siapa *pemain terakhir*?",
+  "captions": true,
+  "stage": "round",
+  "claims": [],
+  "post": {
+    "description": "Tiap jam enam, satu kota ngumpet. Dalam sepuluh menit aku bisa nemuin semuanya kecuali satu orang. Hari ini aku coba tahan napas. Kok di siaran langsung masih ada yang ngos-ngosan?",
+    "hashtags": [
+      "#petakumpet",
+      "#ceritaabsurd",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "Menara dengan layar siaran langsung, penghitung pemain dan jam di alun-alun",
+    "Bebek, kandang dan helm di pasar",
+    "Tempat cukur Bang Yos dengan cermin beroda",
+    "Kolam lele dan terowongan dengan sofa, kulkas dan mesin dingdong",
+    "Kawah gunung berapi, roket dan bulan",
+    "Karpet merah dan lantai cermin alun-alun dengan tali pengikat roket",
+    "Kamera siaran dan pantulan wajah pemain terakhir"
+  ],
+  "music": {
+    "track": "none"
+  }
+}
