@@ -1,0 +1,299 @@
+{
+  "bible": 1,
+  "question": "Penjual Pisang yang Mengubur Pisangnya di Tanah",
+  "titles": [
+    "Penjual Pisang yang Mengubur Pisangnya di Tanah",
+    "Pisang Dikubur Kok Malah Kuning?",
+    "Pisang Hijau Masuk Tanah, Keluar Kuning"
+  ],
+  "duration": 82.58,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.28,
+      "narration": "Mas Bayu mengubur pisangnya di dalam tanah.",
+      "text": "Pisang dikubur di tanah!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pisang dikubur di tanah!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lawan",
+      "kind": "normal",
+      "dur": 7.18,
+      "narration": "Lima hari lagi lomba lari, panitia butuh seribu pisang kuning. Saingannya, Bang Hendra, menggantung pisangnya.",
+      "text": "Butuh seribu pisang kuning",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Butuh seribu pisang kuning",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 3,
+      "narration": "Hendra ngakak. \"Pisangnya meninggal, Mas?\"",
+      "text": "Ejekan Bang Hendra",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ejekan Bang Hendra",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "asap",
+      "kind": "normal",
+      "dur": 6.58,
+      "narration": "Bayu diam saja. Lubangnya ia alasi daun pisang, ia tutup tanah, lalu ia tiupkan asap lewat bambu.",
+      "text": "Daun, tanah, lalu asap",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Daun, tanah, lalu asap",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "satpam",
+      "kind": "normal",
+      "dur": 6.78,
+      "narration": "Asapnya merembes dari tanah. Satpam stadion lari membawa ember. \"Mas, kuburannya kebakaran!\"",
+      "text": "Asap keluar dari tanah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Asap keluar dari tanah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hijau",
+      "kind": "normal",
+      "dur": 9.9,
+      "narration": "Hari keempat, pisang Hendra masih hijau. Ia jemur, ia kipasi, tetap hijau. Di celah tanah Bayu, satu ujung pisang mulai menguning.",
+      "text": "Hari keempat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hari keempat",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cat",
+      "kind": "normal",
+      "dur": 9.28,
+      "narration": "Pagi lomba, seribu pelari sudah berkumpul. Hendra panik, lalu mengecat pisangnya jadi kuning. Baru dipegang panitia, catnya menempel di tangan.",
+      "text": "Seribu pelari datang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Seribu pelari datang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gali",
+      "kind": "normal",
+      "dur": 6.18,
+      "narration": "Bayu mencangkul tanahnya. Daunnya ia buka, dan satu lubang itu kuning semua.",
+      "text": "Satu lubang kuning semua",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu lubang kuning semua",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 12.18,
+      "narration": "Rahasianya, asap membawa panas dan gas bernama etilen, pemicu matangnya pisang. Di luar, keduanya buyar. Di dalam tanah, keduanya terkurung, lalu pisangnya ikut mengeluarkan etilen sendiri.",
+      "text": "Gas matang yang terkurung",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gas matang yang terkurung",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "angka",
+      "kind": "normal",
+      "dur": 5.3,
+      "narration": "Lima hari sudah kuning. Kalau dibiarkan saja, bisa lebih dari dua belas hari.",
+      "text": "5 hari lawan 12 hari",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "5 hari lawan 12 hari",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 12.22,
+      "narration": "Seribu pisang habis di garis finis. Besoknya Hendra datang membawa cangkul dan pisang catnya. \"Mas, yang ini masih bisa dikubur?\" Bayu tertawa, lalu menggali lubang baru.",
+      "text": "Yang ini bisa dikubur?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Yang ini bisa dikubur?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Salah satu cara tradisional memeram pisang di Indonesia: buah ditaruh di lubang tanah beralas daun pisang, ditutup gedebok dan tanah, lalu diasapi lewat bambu dan ditutup rapat supaya matang seragam.",
+      "beats": [
+        "hook",
+        "asap",
+        "gali"
+      ],
+      "sources": [
+        "https://e-journal.unipma.ac.id/index.php/JEMS/article/download/131/115/231"
+      ]
+    },
+    {
+      "text": "Dalam uji di Assam, pisang yang diasapi di lubang tertutup mulai berubah warna rata-rata setelah 3,5 hari, sedangkan yang dibiarkan di suhu ruang setelah 11 hari.",
+      "beats": [
+        "hijau"
+      ],
+      "sources": [
+        "https://krishikosh.egranth.ac.in/server/api/core/bitstreams/bbd8b589-8df0-4325-af60-fc459d935d13/content"
+      ]
+    },
+    {
+      "text": "Dalam uji yang sama, pisang yang diasapi di lubang tertutup kuning penuh rata-rata dalam 5 hari, sedangkan yang dibiarkan di suhu ruang 12,5 hari.",
+      "beats": [
+        "angka"
+      ],
+      "sources": [
+        "https://krishikosh.egranth.ac.in/server/api/core/bitstreams/bbd8b589-8df0-4325-af60-fc459d935d13/content"
+      ]
+    },
+    {
+      "text": "Pisang termasuk buah klimakterik: saat matang ia mengeluarkan etilen, dan etilen itu memicu pembentukan etilen berikutnya.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Climacteric_(botany)",
+        "https://krishikosh.egranth.ac.in/server/api/core/bitstreams/bbd8b589-8df0-4325-af60-fc459d935d13/content"
+      ]
+    },
+    {
+      "text": "Asap membawa panas dan etilen ke dalam lubang tertutup, dan itu mempercepat matangnya pisang.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://krishikosh.egranth.ac.in/server/api/core/bitstreams/bbd8b589-8df0-4325-af60-fc459d935d13/content",
+        "https://en.wikipedia.org/wiki/Ethylene_(plant_hormone)"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Mas Bayu mengubur pisang hijaunya, dan Bang Hendra mengira pisang itu dibuang. Memeram pisang di lubang tanah dengan asap itu cara lama yang nyata. Tokoh, lomba lari, dan rebutan pesanannya rekaan. Dalam satu penelitian di Assam, pisang yang diasapi di lubang tertutup kuning penuh rata-rata 5 hari, yang dibiarkan 12,5 hari. Lamanya bisa berbeda menurut jenis pisang dan cuaca, dan pisang yang diasapi lebih cepat lewat matang. Sumber: Assam Agricultural University, Jurnal Edukasi Matematika dan Sains (IKIP PGRI Madiun), Wikipedia.",
+    "hashtags": [
+      "#pisang",
+      "#etilen",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Pisang kok *dikubur*?",
+  "needs": [
+    "place: stadion | pelataran stadion kota di pagi hari, deretan kios buah, petak tanah kosong di tepi lintasan lomba lari, tribun dan gedung kota di belakang | lomba lari memberi tenggat lima hari dan seribu pembeli sekaligus, petak tanahnya tempat lubang | not: kebun desa, pasar buah",
+    "Lubang tanah besar dengan pisang bertandan: hijau saat masuk, kuning semua saat dibuka (momen utama), kios Hendra dengan pisang gantung selalu bisa dibandingkan",
+    "Daun pisang alas lubang, tanah penutup, bambu penyalur asap, asap merembes dari permukaan tanah",
+    "Satpam stadion berlari membawa ember",
+    "Pisang gantung Hendra: hijau terus, dijemur, dikipasi, lalu dicat kuning; cat menempel di tangan panitia",
+    "Kerumunan pelari bernomor dada, gapura finis",
+    "Potongan lubang: asap membawa panas dan etilen, buyar di luar, terkurung di dalam, pisang ikut mengeluarkan etilen; label 5 hari dan 12 hari",
+    "Hendra membawa cangkul dan pisang catnya; Bayu menggali lubang baru (kembali ke hook)"
+  ],
+  "look": "ricks",
+  "fps": 60,
+  "captions": true,
+  "music": {
+    "track": "bed-sunny"
+  }
+}
