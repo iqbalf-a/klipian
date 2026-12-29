@@ -41,14 +41,15 @@
           Jangan bagikan keduanya. Kredensial Production berbeda dan tidak bisa dicampur.
           <img src="/ui/img/guide/tiktok-credentials.webp" width="1032" height="340" loading="lazy" alt="Bagian Credentials di Sandbox, isinya disamarkan"></li>
         <li>Buka Klipian di alamat yang sama dengan Redirect URI, lalu pilih profil untuk akun itu.
-          Buka <b>Profile settings › TikTok</b>, lalu pilih <b>App credentials</b>.</li>
+          Buka <b>Profile settings › Accounts › TikTok</b>.</li>
         <li>Tempel kedua kredensial. Pastikan <b>Registered redirect URL</b> sama persis dengan Redirect URI di TikTok.
           Biarkan <b>Request Direct Post permission too</b> kosong.
-          <img src="/ui/img/guide/tiktok-klipian.webp" width="878" height="461" loading="lazy" alt="Tab TikTok di Profile settings Klipian"></li>
+          <img src="/ui/img/guide/tiktok-klipian.webp" width="880" height="530" loading="lazy" alt="Tab TikTok di Profile settings, menu Accounts"></li>
         <li>Klik <b>Connect TikTok</b>, masuk dengan akun dari Target Users dan setujui izin dalam 10 menit.
-          Tombol <b>Save</b> di bawah tidak menghubungkan akun.
+          Tombol <b>Save</b> di bawah tidak menghubungkan akun. Jika tab login menampilkan <b>One step left</b>, ikuti
+          <a href="/guide/social">langkah Finish login</a>.
           Periksa nama akun pada <b>Connected</b>, lalu klik <b>Check connection</b>.
-          <img src="/ui/img/guide/tiktok-connected.webp" width="570" height="132" loading="lazy" alt="Status Connected dan tombol Check connection di Klipian"></li>
+          <img src="/ui/img/guide/tiktok-connected.webp" width="560" height="385" loading="lazy" alt="Status Connected dan tombol Check connection di Klipian"></li>
         <li>Di <b>Library › Clips</b>, klik <b>Upload</b> pada baris TikTok, lalu <a href="/guide/social-publish"><b>Send as draft</b></a>. Video masuk ke Inbox TikTok.
           Buka notifikasi di aplikasi TikTok, tempel caption, lalu posting.
           TikTok membatasi 5 kiriman yang belum diposting dalam 24 jam.</li>
@@ -59,7 +60,7 @@
       <ol>
         <li>Di <a href="https://developers.tiktok.com/apps" target="_blank" rel="noopener">developers.tiktok.com</a>, buka aplikasimu lalu <b>Sandbox</b>.
           Nyalakan <b>Direct Post</b> di Content Posting API, tambahkan scope <code>video.publish</code>, lalu klik <b>Apply changes</b>.</li>
-        <li>Di Klipian, buka <b>Profile settings › TikTok › App credentials</b>, lalu centang <b>Request Direct Post permission too</b>.
+        <li>Di Klipian, buka <b>Profile settings › Accounts › TikTok</b>, lalu centang <b>Request Direct Post permission too</b>.
           Client key dan Client secret boleh dikosongkan.</li>
         <li>Klik <b>Reconnect TikTok</b>, bukan <b>Save</b>, lalu setujui izin barunya di TikTok.</li>
       </ol>

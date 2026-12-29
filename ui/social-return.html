@@ -3,7 +3,21 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <title>Klipian · Account connection</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 560px; margin: 48px auto; padding: 0 16px; color-scheme: light dark; }
+  button { font: inherit; padding: 4px 12px; }
+</style>
 <p id="result">Return to Profile settings in Klipian to check your connection.</p>
+<div id="manual" hidden>
+  <h1 style="font-size:20px">One step left</h1>
+  <p>Klipian did not get the answer by itself. Finish the login by hand:</p>
+  <ol>
+    <li><button type="button" id="copy">Copy address</button></li>
+    <li>Go back to the Klipian tab with <b>Profile settings</b> open and paste it in step 2.</li>
+    <li>Press <b>Finish login</b> there (not Save).</li>
+  </ol>
+  <p>The address holds a one-time login code: do not share it. It works for 10 minutes, and only from the newest login tab.</p>
+</div>
 <script>
 const state = new URLSearchParams(location.search).get("state");
 if (state) {
@@ -12,8 +26,19 @@ if (state) {
   const hop = location.hostname === "localhost" && setTimeout(() => {
     location.replace(location.href.replace("//localhost", "//127.0.0.1"));
   }, 1000);
+  const manual = setTimeout(() => {
+    document.getElementById("result").hidden = true;
+    document.getElementById("manual").hidden = false;
+  }, 2000);
+  document.getElementById("copy").onclick = async (e) => {
+    try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = "Copy it from the address bar instead"; }
+  };
   channel.onmessage = () => {
     clearTimeout(hop);
+    clearTimeout(manual);
+    document.getElementById("manual").hidden = true;
+    document.getElementById("result").hidden = false;
     history.replaceState(null, "", location.pathname);
     document.getElementById("result").textContent = "Response received. Return to Klipian to finish connecting.";
     channel.close();

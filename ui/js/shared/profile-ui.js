@@ -59,9 +59,9 @@
     document.getElementById("profileChipBtn")?.setAttribute("aria-expanded", "false");
   }
 
-  let lastTab = "general";
+  let lastTab = "general", lastAccount = "youtube";
 
-  /* One account connection per tab. Facebook and Instagram share one Meta login. */
+  /* One account connection per tab under Accounts. Facebook and Instagram share one Meta login. */
   function socialSettings(dlg, provider) {
     const box = dlg.querySelector("#" + provider + "Settings");
     const api = (action, fields = {}) => post("/api/social", { action, ...fields });
@@ -72,28 +72,31 @@
       box.replaceChildren();
       const cfg = accounts[provider], tt = provider === "tiktok";
       const label = tt ? "TikTok" : "Facebook & Instagram";
+      const kept = cfg.configured ? ' placeholder="Saved. Fill in only to change it"' : "";
       const section = document.createElement("section");
       section.className = "yt-box";
       section.innerHTML = `
         <h3>${label}</h3>
         <p class="note">${cfg.id ? "Connected · " + esc(cfg.name) + (tt ? "" : cfg.ig ? " · @" + esc(cfg.ig) : " · No Instagram linked") : "Not connected"}</p>
-        <details ${cfg.configured ? "" : "open"}>
-          <summary>App credentials</summary>
-          <label>${tt ? "Client key" : "App ID"}<input data-client type="text" autocomplete="off"></label>
-          <label>${tt ? "Client secret" : "App secret"}<input data-secret type="password" autocomplete="off"></label>
+        <div>
+          <label>${tt ? "Client key" : "App ID"}<input data-client type="text" autocomplete="off"${kept}></label>
+          <label>${tt ? "Client secret" : "App secret"}<input data-secret type="password" autocomplete="off"${kept}></label>
           <label>Registered redirect URL<input data-redirect type="text" value="${esc(cfg.redirect || (tt ? location.origin : location.origin.replace("//127.0.0.1", "//localhost")) + "/ui/social-return.html")}"></label>
           ${tt ? '<label class="check"><input type="checkbox" data-direct> Request Direct Post permission too</label>' : ""}
-          <p class="note">${tt && cfg.configured ? "Leave the key and secret empty to keep the saved ones. Changes here count only after Reconnect TikTok and the login." : "Enter both credentials to change settings. Saved locally after login."} <a href="${guideUrl(tt ? "#tiktok" : "#facebook")}" target="_blank" rel="noopener">Setup guide</a></p>
-        </details>
+          <p class="note">${tt && cfg.configured ? "Direct Post changes only after Reconnect TikTok and the login. To change the redirect URL, enter the key and secret again." : "Enter both credentials to change settings. Saved locally after login."} <a href="${guideUrl(tt ? "#tiktok" : "#facebook")}" target="_blank" rel="noopener">Setup guide</a></p>
+        </div>
         <div class="row yt-actions">
           <button class="btn main" type="button" data-connect>${cfg.id ? "Reconnect" : "Connect"} ${label}</button>
           ${cfg.id ? '<button class="btn quiet" type="button" data-check>Check connection</button><button class="btn quiet" type="button" data-disconnect>Disconnect</button>' : ""}
         </div>
         <div data-login hidden>
-          <a data-link target="_blank" rel="noopener noreferrer">Open login again</a>
-          <label>If login did not return automatically, paste the full redirect URL here
-            <input type="password" data-response autocomplete="off"></label>
-          <button class="btn" type="button" data-finish>Finish login</button>
+          <p class="note"><b>Finish within 10 minutes.</b> Approve in the ${tt ? "TikTok" : "Facebook"} tab that just opened (<a data-link target="_blank" rel="noopener noreferrer">open it again</a>).
+            If this page has not changed by itself after that:</p>
+          <ol class="note social-steps">
+            <li>In the newest <b>Klipian · Account connection</b> tab, press <b>Copy address</b>.</li>
+            <li>Paste it here: <input type="password" data-response autocomplete="off" aria-label="Address of the Account connection tab"></li>
+            <li><button class="btn" type="button" data-finish>Finish login</button> <span>Not Save.</span></li>
+          </ol>
         </div>
         <div data-pages></div><p class="note" role="status"></p>`;
       box.append(section);
@@ -135,7 +138,7 @@
           el("pages").replaceChildren();
           el("link").href = j.url;
           el("login").hidden = false;
-          msg.textContent = "Complete login within 10 minutes. If blocked, use the login link above.";
+          msg.textContent = "Waiting for the login…";
           state = j.state;
           channel?.close();
           channel = new BroadcastChannel("klipian-social-" + state);
@@ -163,7 +166,11 @@
     dlg.className = "profile-settings";
     const d = meta?.defaults || {};
     const canPreset = typeof captionState === "function";
-    const tabs = [["general", "General"], ["clips", "Clips & posts"], ...(isGuest ? [] : [["thumbnail", "Thumbnail"], ["motion", "Motion videos"]]), ["youtube", "YouTube"], ...(isGuest ? [] : [["meta", "Facebook & IG"], ["tiktok", "TikTok"], ["claude", "Claude API"]]), ["computer", "This computer"]];
+    const tabs = [["general", "General"], ["clips", "Clips & posts"], ...(isGuest ? [] : [["thumbnail", "Thumbnail"], ["motion", "Motion videos"]]), ["accounts", "Accounts"], ...(isGuest ? [] : [["claude", "Claude API"]]), ["computer", "This computer"]];
+    const accounts = [["youtube", "YouTube"], ...(isGuest ? [] : [["tiktok", "TikTok"], ["meta", "Facebook & IG"]])];
+    if (accounts.some(([k]) => k === tab)) { lastAccount = tab; tab = "accounts"; }
+    const account = (key, html) => `<div class="ac-panel" role="tabpanel" id="acp-${key}" aria-labelledby="act-${key}"${key === lastAccount ? "" : " hidden"}>
+${html}        </div>`;
     const first = tabs.some(([k]) => k === (tab || lastTab)) ? (tab || lastTab) : "general";
     const panel = (key, html) => `<div class="ps-panel" role="tabpanel" id="pstp-${key}" aria-labelledby="pst-${key}" tabindex="-1"${key === first ? "" : " hidden"}>
 ${html}      </div>`;
@@ -250,7 +257,9 @@ ${html}      </div>`;
           <p class="note">A video keeps the look it was rendered with; render again to show a new accent or kicker.</p>
         </section>
 `)}
-            ${panel("youtube", `        <section class="yt-box" id="ytBox" aria-label="YouTube account">
+            ${panel("accounts", `        <div class="ac-tabs" role="tablist" aria-label="Accounts">${accounts.map(([k, name]) =>
+          `<button type="button" class="ac-tab" role="tab" id="act-${k}" data-tab="${k}" aria-controls="acp-${k}" aria-selected="${k === lastAccount}" tabindex="${k === lastAccount ? 0 : -1}">${name}</button>`).join("")}</div>
+        ${account("youtube", `        <section class="yt-box" id="ytBox" aria-label="YouTube account">
           <h3>YouTube account</h3>
           <div class="yt-row" id="ytClientRow"><span class="yt-badge" data-light="grey">Client</span><span class="yt-row-text" id="ytClientText">Checking…</span></div>
           <div class="yt-row" id="ytAccountRow"><span class="yt-badge" data-light="grey">Account</span><span class="yt-row-text" id="ytLine">Checking…</span></div>
@@ -259,8 +268,9 @@ ${html}      </div>`;
           <p class="note" id="ytMsg" role="status"></p>
         </section>
 `)}
-            ${isGuest ? "" : panel("meta", '<div id="metaSettings" class="social-settings">Checking account…</div>')}
-            ${isGuest ? "" : panel("tiktok", '<div id="tiktokSettings" class="social-settings">Checking account…</div>')}
+        ${isGuest ? "" : account("tiktok", '<div id="tiktokSettings" class="social-settings">Checking account…</div>')}
+        ${isGuest ? "" : account("meta", '<div id="metaSettings" class="social-settings">Checking account…</div>')}
+`)}
             ${isGuest ? "" : panel("claude", `        ${isGuest ? "" : `<section class="yt-box" id="claudeBox" aria-label="Anthropic API">
           <h3>Anthropic API <small>(Find clips with Claude)</small></h3>
           <p class="note" id="claudeState">Checking…</p>
@@ -289,7 +299,7 @@ ${html}      </div>`;
         <div class="ps-foot">
           <div class="ps-foot-text">
             <p class="note" id="profileSettingsNote" role="status"></p>
-            <p class="note ps-hint">Name, colour, watermark, rubric, hashtags and the Motion videos settings are kept with Save. YouTube, Claude and This computer save at once. Facebook & IG and TikTok are saved when you connect.</p>
+            <p class="note ps-hint">Name, colour, watermark, rubric, hashtags and the Motion videos settings are kept with Save. Accounts are saved when you connect. Claude and This computer save at once.</p>
           </div>
           <div class="row">
             <button class="btn quiet" type="button" value="cancel">Close</button>
@@ -312,20 +322,31 @@ ${html}      </div>`;
       lastTab = key;
       dlg.querySelector(".ps-body").scrollTop = 0;
     };
-    const tablist = dlg.querySelector(".ps-tabs");
-    tablist.addEventListener("click", (e) => { const b = e.target.closest(".ps-tab"); if (b) showTab(b.dataset.tab, false); });
-    tablist.addEventListener("keydown", (e) => {
-      const all = [...tablist.querySelectorAll(".ps-tab")];
-      const at = all.indexOf(document.activeElement);
-      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      let to = -1;
-      if (step && at >= 0) to = (at + step + all.length) % all.length;
-      else if (e.key === "Home") to = 0;
-      else if (e.key === "End") to = all.length - 1;
-      if (to < 0) return;
-      e.preventDefault();
-      showTab(all[to].dataset.tab, true);
-    });
+    const showAccount = (key, focus) => {
+      for (const b of dlg.querySelectorAll(".ac-tab")) {
+        const on = b.dataset.tab === key;
+        b.setAttribute("aria-selected", String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      }
+      for (const p of dlg.querySelectorAll(".ac-panel")) p.hidden = p.id !== `acp-${key}`;
+      lastAccount = key;
+    };
+    for (const [tablist, show] of [[dlg.querySelector(".ps-tabs"), showTab], [dlg.querySelector(".ac-tabs"), showAccount]]) {
+      tablist.addEventListener("click", (e) => { const b = e.target.closest("[role=tab]"); if (b) show(b.dataset.tab, false); });
+      tablist.addEventListener("keydown", (e) => {
+        const all = [...tablist.querySelectorAll("[role=tab]")];
+        const at = all.indexOf(document.activeElement);
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        let to = -1;
+        if (step && at >= 0) to = (at + step + all.length) % all.length;
+        else if (e.key === "Home") to = 0;
+        else if (e.key === "End") to = all.length - 1;
+        if (to < 0) return;
+        e.preventDefault();
+        show(all[to].dataset.tab, true);
+      });
+    }
     // closing: Close and Save are the buttons; the backdrop and Esc ask first when a field was changed
     const formState = () => JSON.stringify([...new FormData(dlg.querySelector("form"))]);
     let saved = formState(), asking = false;

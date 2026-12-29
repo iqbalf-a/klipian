@@ -427,7 +427,7 @@ works in every profile, the Guest included, and the file goes into that profile'
 
 ## TikTok, Facebook and Instagram
 
-Open **Profile settings → Facebook & IG** or **Profile settings → TikTok** in a regular profile. Follow
+Open **Profile settings → Accounts** and choose **TikTok** or **Facebook & IG** in a regular profile. Follow
 **Guide → Publikasi → Login dan URL pengalihan** (`/guide/social`, Indonesian) to register the callback,
 enter your own app credentials and select a Facebook Page with its linked professional Instagram
 account or authorize TikTok Desktop. Provider permissions and review still apply. Credentials
@@ -459,7 +459,7 @@ its own quota):
    JSON.
 5. Install the optional packages once:
    `.venv\Scripts\python.exe -m pip install -r requirements-youtube.txt`.
-6. In klipian: chip → *Profile settings → YouTube account → **Choose client_secret.json…***
+6. In klipian: chip → *Profile settings → Accounts → YouTube → **Choose client_secret.json…***
    (the file is kept in that profile's `secrets/` folder, never sent back to the browser),
    then **Connect YouTube** and sign in in the tab that opens.
 

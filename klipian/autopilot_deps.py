@@ -289,7 +289,7 @@ class RealDeps:
         client = youtube.client_info()
         items = [{"key": "client", "ok": client["state"] == "valid", "label": "YouTube client",
                   "detail": "Installed" if client["state"] == "valid" else (client["reason"] or "Not installed"),
-                  "fix": "" if client["state"] == "valid" else "Open the profile menu (top right) → Profile settings → YouTube, and choose the client_secret.json."}]
+                  "fix": "" if client["state"] == "valid" else "Open the profile menu (top right) → Profile settings → Accounts → YouTube, and choose the client_secret.json."}]
         if client["state"] != "valid":
             items.append({"key": "account", "ok": False, "label": "YouTube account", "detail": "Needs the YouTube client first.", "fix": ""})
             return items
@@ -301,7 +301,7 @@ class RealDeps:
         channel = (st.get("channel") or {}).get("title") or ""
         items.append({"key": "account", "ok": ok, "label": "YouTube account",
                       "detail": channel if ok else (st.get("message") or "Not connected."),
-                      "fix": "" if ok else "Open the profile menu (top right) → Profile settings → YouTube, and connect the account."})
+                      "fix": "" if ok else "Open the profile menu (top right) → Profile settings → Accounts → YouTube, and connect the account."})
         return items
 
     def ai_check(self, mode: str) -> dict:
