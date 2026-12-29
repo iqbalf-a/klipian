@@ -125,7 +125,7 @@ def process(ident):
         with file.open("rb") as stream:
             remote = upload(job, stream, a, progress)
         if platform == "tiktok" and not job["direct"]:
-            progress("Sent to TikTok inbox. Finish posting in TikTok and mark TT manually.", remote, "inbox")
+            progress("Sent to your TikTok inbox. After posting it, set its TikTok status in the Library.", remote, "inbox")
         else:
             now = datetime.now()
             schedule.mark_uploads([job["clip"]], platform, "done", now.strftime("%Y-%m-%d"), now.strftime("%H:%M"))

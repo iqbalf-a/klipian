@@ -19,6 +19,7 @@ from . import compose as composer
 from . import render as engine
 from .jobs import style_with_profile as _style_with_profile
 from . import sched as _sched
+from . import schedule as _schedule
 from .jobs import cancel_job as _cancel_job, start_project_render as _start_project_render, transcribe_key as _transcribe_key
 from .jobs import estimate_seconds as _estimate_seconds, plan_project_render as _plan_project_render
 from .jobs import (ACTIVE_TRANSCRIBES, CANCELLED, JOBS, LOCK, MAX_JOBS, _clip_words,
@@ -315,7 +316,19 @@ class RenderRoutes:
 
     def _post_open_folder(self):
         try:
-            folder = Path(self._read_json().get("folder", "")).resolve()
+            req = self._read_json()
+            if req.get("clip"):                    # a Library row: its own file, selected in the folder
+                file = _schedule.row_file(_schedule.get_row(str(req["clip"])) or {})
+                if not file:
+                    return self._send_json({"error": "video file not found"}, 404)
+                if sys.platform == "win32":
+                    subprocess.Popen(f'explorer /select,"{file.resolve()}"')
+                elif sys.platform == "darwin":
+                    subprocess.Popen(["open", "-R", str(file)])
+                else:
+                    subprocess.Popen(["xdg-open", str(file.parent)])
+                return self._send_json({"ok": True})
+            folder = Path(req.get("folder", "")).resolve()
             if not folder.is_dir():
                 return self._send_json({"error": "folder not found"}, 404)
             # Prevent path traversal: only open folders inside the

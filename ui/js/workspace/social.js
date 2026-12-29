@@ -14,7 +14,7 @@ function openSocialPublish(clip, platform) {
       </div>
       <p class="text-[12px] text-text-faint" data-account></p>
       <div class="yt-mode" data-modebar role="radiogroup" aria-label="${tt ? "How to send" : "When to upload"}" hidden>
-        ${(tt ? [["draft", "Draft"], ["direct", "Direct Post"]] : [["schedule", "Schedule"], ["now", "Publish now"]])
+        ${(tt ? [["draft", "Draft"], ["direct", "Direct Post"], ["web", "TikTok web"]] : [["schedule", "Schedule"], ["now", "Publish now"]])
     .map(([v, t]) => `<button type="button" class="yt-mode-opt" role="radio" data-opt="${v}">${t}</button>`).join("")}
       </div>
       <p class="text-[12px] text-text-faint" data-hint hidden></p>
@@ -54,6 +54,11 @@ function openSocialPublish(clip, platform) {
             and authorize this post.</label>
         </div>
       </div>
+      <div data-web class="flex flex-wrap gap-2" hidden>
+        <button class="btn" type="button" data-folder>Open folder</button>
+        <a class="btn" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">Open TikTok upload</a>
+        <button class="btn" type="button" data-mark>Set status…</button>
+      </div>
       <p class="text-[12px]" role="status" style="overflow-wrap:anywhere"></p>
       <button class="btn sm" type="button" data-connect style="align-self:flex-start">Open profile settings</button>
       <div class="flex gap-2 justify-end">
@@ -68,6 +73,8 @@ function openSocialPublish(clip, platform) {
   dialog.querySelector(".yt-bulk-title").textContent = dialog.querySelector(".yt-bulk-title").title = title;
   el("view").hidden = !clip.fileUrl;
   el("view").onclick = () => openVideo(clip.id);
+  el("folder").onclick = (e) => openClipFolder(clip.id, e.currentTarget);
+  el("mark").onclick = () => { dialog.close(); openUpMark([clip.id], platform); };
   // The clip's own date and time when still ahead, else tomorrow at 19:00: the same proposal as for YouTube.
   const own = clip.date && clip.time && isFutureSlot(clip.date, clip.time);
   el("date").value = own ? clip.date : localDate(new Date(Date.now() + 24 * 3600 * 1000));
@@ -78,7 +85,7 @@ function openSocialPublish(clip, platform) {
   const fullText = () => (tt ? [el("title").value.trim(), caption.value.trim()].filter(Boolean).join("\n\n") : caption.value);
   for (const b of dialog.querySelectorAll("[data-copy]"))
     b.onclick = async () => { if (await copyText(b.dataset.copy === "title" ? el("title").value : caption.value)) flashCopied(b); };
-  let mode = tt ? "draft" : "schedule";                // TikTok: draft | direct, no schedule (its API has none); the others: schedule | now
+  let mode = tt ? "draft" : "schedule";                // TikTok: draft | direct | web (by hand on tiktok.com), no schedule (its API has none); the others: schedule | now
   document.body.append(dialog);
   dialog.showModal();
   let timer, generation = 0, target, stamp, busy = false, sent = false;   // sent: the row's status may differ now
@@ -100,10 +107,13 @@ function openSocialPublish(clip, platform) {
     row.querySelector(".yt-bulk-icon").textContent = { pending: "✓", failed: "✕", done: "✓", uploading: "↑" }[state];
     el("rowmsg").textContent = text;
   }
+  function markMode() {
+    for (const b of dialog.querySelectorAll("[data-opt]")) b.setAttribute("aria-checked", String(b.dataset.opt === mode));
+  }
   /* Bring the switch, the row and the button in line with the mode, date and time. */
   function sync() {
     const now = isNow(), future = isFutureSlot(el("date").value, el("time").value);
-    for (const b of dialog.querySelectorAll("[data-opt]")) b.setAttribute("aria-checked", String(b.dataset.opt === mode));
+    markMode();
     el("schedule").hidden = now;
     el("warn").hidden = !now || inbox();
     line(now || future ? "pending" : "failed", now ? (inbox() ? "draft: only you can see it" : "publishes right away")
@@ -117,7 +127,7 @@ function openSocialPublish(clip, platform) {
   async function update() {
     clearTimeout(timer);
     const version = ++generation;
-    for (const x of ["send", "clear", "connect", "fields", "modebar", "schedule", "warn", "hint"]) el(x).hidden = true;
+    for (const x of ["send", "clear", "connect", "fields", "modebar", "schedule", "warn", "hint", "web", "options"]) el(x).hidden = true;
     msg.textContent = "Checking…";
     const [accounts, jobs] = await Promise.all([api("status"), api("jobs")]);
     if (version !== generation) return;
@@ -135,7 +145,22 @@ function openSocialPublish(clip, platform) {
       el("clear").hidden = !["failed", "queued", "inbox"].includes(job.state);
       el("clear").textContent = job.state === "queued" ? "Cancel job" : "Clear record";
       if (["queued", "running"].includes(job.state)) timer = setTimeout(() => update().catch(fail), 3000);
+      if (tt && ["inbox", "failed"].includes(job.state)) {          // the web is the way out when the phone shows nothing
+        for (const x of ["fields", "hint", "web"]) el(x).hidden = false;
+        el("hint").textContent = (job.state === "inbox"
+          ? `On your phone, open TikTok as ${accounts.tiktok.name}, then Inbox, and look for the notification about this video. Nothing there? `
+          : "") + "You can upload it on the TikTok website instead: open the folder, drop the file there and paste the title and caption. Post it only once.";
+      }
       if (job.state === "done" && uploadOf(clip, platform).state !== "done") await loadClips();
+      return;
+    }
+    if (tt) { el("modebar").hidden = false; markMode(); }
+    if (mode === "web") {
+      for (const x of ["fields", "hint", "web"]) el(x).hidden = false;
+      el("hint").textContent = "TikTok web: you upload the file yourself on the TikTok website, where you can also schedule it. Open the folder, drop the file there, paste the title and caption, then set the status here.";
+      line("pending", "you upload it on tiktok.com");
+      el("close").textContent = "Close";
+      msg.textContent = "";
       return;
     }
     if (!target) {

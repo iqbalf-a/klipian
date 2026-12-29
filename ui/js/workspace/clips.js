@@ -333,12 +333,24 @@ $("#clipBody")?.addEventListener("click", async (e) => {
 
 /* "View": the clip's video in a player dialog (only rows whose file is on disk have the button). */
 const videoDialog = $("#clipVideoDialog");
+/* Show the clip's file in the computer's file manager. */
+async function openClipFolder(id, button) {
+  let text = "Opened";
+  try {
+    const j = await (await fetch("/api/open-folder", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ clip: id }) })).json();
+    if (j.error) throw new Error(j.error);
+  } catch (err) { text = String(err.message || "Failed"); }
+  button.textContent = text;
+  setTimeout(() => { button.textContent = "Open folder"; }, 2200);
+}
 function openVideo(id) {
   const c = CLIPS.find((x) => x.id === id);
   if (!c?.fileUrl || !videoDialog) return;
   $("#clipVideoTitle").textContent = c.title || c.file || "Video";
   const v = $("#clipVideoPlayer");
   v.src = c.fileUrl;
+  $("#clipVideoFolder").onclick = (e) => openClipFolder(id, e.currentTarget);
   videoDialog.showModal();
   v.play().catch(() => {});                   // autoplay may be refused; the controls are there
 }

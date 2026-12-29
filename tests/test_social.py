@@ -267,6 +267,22 @@ class SocialTest(unittest.TestCase):
         self.assertEqual(jobs.view("c")["facebook"]["state"], "failed")
         self.assertNotIn("page-token", json.dumps(jobs.view("c")))
 
+    def test_open_folder_of_a_clip(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.addCleanup(server.server_close)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        with patch("klipian.server_render.subprocess.Popen") as opened:
+            for clip, expected in (("missing", 404), ("c", 200)):
+                conn = HTTPConnection(*server.server_address, timeout=5)
+                conn.request("POST", "/api/open-folder", json.dumps({"clip": clip}),
+                             {"X-Klipian-Profile": "test", "Content-Type": "application/json"})
+                reply = conn.getresponse()
+                self.assertEqual(reply.status, expected, reply.read())
+                conn.close()
+        opened.assert_called_once()
+        self.assertIn("manual", str(opened.call_args.args[0]))
+
     def test_http_access(self):
         server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.addCleanup(server.server_close)
