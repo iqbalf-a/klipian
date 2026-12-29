@@ -4,7 +4,7 @@
 
 const UPLOAD_PLATFORMS = [{ key: "youtube", short: "YT", name: "YouTube" }, { key: "tiktok", short: "TT", name: "TikTok" }, { key: "instagram", short: "IG", name: "Instagram" }, { key: "facebook", short: "FB", name: "Facebook" }];
 const UPLOAD_STATE_TEXT = { none: "Not uploaded", scheduled: "Scheduled", done: "Uploaded" };
-const SEND_STATE_TEXT = { queued: "Queued", running: "Sending", inbox: "In TikTok inbox", failed: "Failed" };
+const SEND_STATE_TEXT = { queued: "Scheduled", running: "Sending", inbox: "In TikTok inbox", failed: "Failed" };
 
 const uploadOf = (clip, key) => (clip.uploadsView && clip.uploadsView[key]) || { state: "none", date: "", time: "", url: "" };
 
