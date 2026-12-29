@@ -1,25 +1,44 @@
 <article id="tiktok" lang="id">
       <h1>TikTok</h1>
-      <p class="note">Buka <b>Profile settings › Facebook, IG &amp; TikTok</b>. Di bagian <b>TikTok</b>, pilih <b>App credentials</b>.</p>
+      <p class="note">Pakai <b>Sandbox</b>, bukan Production. Kamu tidak perlu menekan <b>Submit for review</b>.
+        Video masuk ke Inbox TikTok, lalu kamu menyelesaikan posting di HP.</p>
+      <h2 id="tiktok-app">Siapkan aplikasi di TikTok for Developers</h2>
       <ol>
         <li>Masuk ke <a href="https://developers.tiktok.com/" target="_blank" rel="noopener">TikTok for Developers</a>.
-          Buka <b>Manage apps</b> dan pilih aplikasi atau <b>Connect an app</b>. Isi detail aplikasi dan pilih platform <b>Desktop</b>.</li>
-        <li>Tambahkan <b>Login Kit</b> dan <a href="https://developers.tiktok.com/doc/content-posting-api-get-started/" target="_blank" rel="noopener">Content Posting API</a>.
-          Di pengaturan Login Kit untuk Desktop, daftarkan <a href="/guide/social#social-api">Redirect URI</a>. Klipian menangani PKCE secara otomatis.</li>
-        <li>Di <b>Scopes</b>, aktifkan <code>user.info.basic</code> untuk mengenali akun dan <code>video.upload</code>
-          untuk mengirim ke Inbox. Tambahkan <code>video.publish</code> jika ingin menggunakan Direct Post.
-          Simpan perubahan. Jika memakai Sandbox, tambahkan akun penguji di <b>Target users</b>.</li>
+          Buka <b>Manage apps</b> dan pilih aplikasi atau <b>Connect an app</b>.</li>
+        <li>Di sebelah nama aplikasi, pilih <b>Sandbox › Create Sandbox</b>. Beri nama, lalu <b>Confirm</b>.
+          Kerjakan semua langkah berikutnya di Sandbox ini.</li>
+        <li>Di <b>App details</b>, isi kolom bertanda bintang. Ikon berukuran 1024 x 1024 piksel.
+          Di <b>Platforms</b>, pilih <b>Desktop</b>. Platform Web menolak alamat <code>http://127.0.0.1</code>.
+          Jika TikTok meminta URL situs, Terms atau Privacy, isi dengan halaman milikmu sendiri.</li>
+        <li>Di <b>Products</b>, tambahkan <b>Login Kit</b> dan
+          <a href="https://developers.tiktok.com/doc/content-posting-api-get-started-upload-content/" target="_blank" rel="noopener">Content Posting API</a>.
+          Biarkan <b>Direct Post</b> mati.</li>
+        <li>Di pengaturan Login Kit untuk <b>Desktop</b>, isi <a href="/guide/social#social-api">Redirect URI</a>:
+          <code>http://127.0.0.1:5177/ui/social-return.html</code>. Ganti <code>5177</code> jika Klipian memakai port lain.</li>
+        <li>Di <b>Scopes</b>, pastikan ada <code>user.info.basic</code> dan <code>video.upload</code>.
+          Klik <b>Apply changes</b>.</li>
+        <li>Di <b>Sandbox settings › Target users</b>, klik <b>Add account</b> dan masuk dengan akun TikTok tujuan.
+          Maksimal 10 akun. Akun baru bisa perlu sampai satu jam untuk muncul.</li>
       </ol>
       <h2 id="tiktok-connect">Hubungkan akun TikTok ke Klipian</h2>
       <ol>
-        <li>Buka <b>App details › Credentials</b> untuk lingkungan yang digunakan. Salin <b>Client key</b>
-          dan <b>Client secret</b> ke bagian TikTok di Klipian. Jangan mencampur kredensial Sandbox dan Production.</li>
-        <li>Biarkan <b>Request Direct Post permission too</b> kosong untuk Inbox. Centang hanya jika aplikasi
-          memiliki izin Direct Post. Klik <b>Connect TikTok</b>, masuk ke akun tujuan dan setujui izin.</li>
-        <li>Periksa nama akun pada <b>Connected</b>, lalu klik <b>Check connection</b>.
-          Di <a href="/guide/social-publish">Publish</a>, pilih TikTok. Untuk Inbox, selesaikan posting di aplikasi TikTok.
-          Selama aplikasi belum diaudit TikTok, Direct Post hanya bisa dari akun privat dan videonya hanya terlihat olehmu.</li>
+        <li>Buka Klipian di alamat yang sama dengan Redirect URI, lalu pilih profil untuk akun itu.
+          Buka <b>Profile settings › Facebook, IG &amp; TikTok</b>. Di bagian <b>TikTok</b>, pilih <b>App credentials</b>.</li>
+        <li>Salin <b>Client key</b> dan <b>Client secret</b> dari <b>App details › Credentials</b> milik Sandbox.
+          Kredensial Production berbeda dan tidak bisa dicampur.</li>
+        <li>Pastikan <b>Registered redirect URL</b> sama persis dengan Redirect URI di TikTok.
+          Biarkan <b>Request Direct Post permission too</b> kosong.</li>
+        <li>Klik <b>Connect TikTok</b>, masuk dengan akun dari Target users dan setujui izin.
+          Periksa nama akun pada <b>Connected</b>, lalu klik <b>Check connection</b>.</li>
+        <li>Di <a href="/guide/social-publish">Publish</a>, pilih TikTok dan kirim ke Inbox.
+          Buka notifikasi di aplikasi TikTok, tempel caption, lalu posting.
+          TikTok membatasi 5 kiriman yang belum diposting dalam 24 jam.</li>
       </ol>
+      <h2 id="tiktok-direct">Direct Post (opsional)</h2>
+      <p>Direct Post mengirim video tanpa membuka aplikasi TikTok. Nyalakan <b>Direct Post</b> di Content Posting API,
+        tambahkan scope <code>video.publish</code>, lalu hubungkan ulang dengan <b>Request Direct Post permission too</b> dicentang.
+        Selama aplikasi belum diaudit TikTok, Direct Post hanya bisa dari akun privat dan videonya hanya terlihat olehmu.</p>
       <h2 id="tiktok-manual">Unggah langsung dari TikTok</h2>
       <ol>
         <li>Masuk ke <a href="https://www.tiktok.com/upload" target="_blank" rel="noopener">TikTok Upload</a>.
