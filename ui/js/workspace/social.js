@@ -33,9 +33,13 @@ function openSocialPublish(clip, platform) {
         <span class="yt-bulk-icon"></span><span class="yt-bulk-title"></span>
         <span class="yt-bulk-msg"><span data-rowmsg></span> <button class="btn sm" type="button" data-view>View</button></span></div></div>
       <div data-fields hidden>
+        ${tt ? `<div class="ws-field">
+          <span class="ws-fhead">Title <button class="btn sm" type="button" data-copy="title" aria-label="Copy title">Copy</button></span>
+          <input type="text" class="ws-input" data-title aria-label="Title" spellcheck="false">
+        </div>` : ""}
         <div class="ws-field">
-          <span class="ws-fhead">${tt ? "Title and caption" : "Caption"} <button class="btn sm" type="button" data-copy>Copy</button></span>
-          <textarea rows="5" class="ws-input" maxlength="2200" aria-label="${tt ? "Title and caption" : "Caption"}"></textarea>
+          <span class="ws-fhead">Caption <button class="btn sm" type="button" data-copy="caption" aria-label="Copy caption">Copy</button></span>
+          <textarea rows="5" class="ws-input" maxlength="2200" aria-label="Caption" spellcheck="false"></textarea>
         </div>
         <div data-options hidden>
           <label class="ws-field">Who can watch?<select class="ws-input" data-privacy></select></label>
@@ -68,10 +72,12 @@ function openSocialPublish(clip, platform) {
   const own = clip.date && clip.time && isFutureSlot(clip.date, clip.time);
   el("date").value = own ? clip.date : localDate(new Date(Date.now() + 24 * 3600 * 1000));
   el("time").value = own ? clip.time : "19:00";
-  // TikTok has one text field and no title of its own: the title goes on the first line.
-  const text = (tt && clip.tiktokCaption) || clip.description || "";
-  caption.value = (tt && clip.title && !text.includes(clip.title) ? `${clip.title}\n\n${text}` : text || clip.title || "").trim();
-  el("copy").onclick = async () => { if (await copyText(caption.value)) flashCopied(el("copy")); };
+  caption.value = (tt && clip.tiktokCaption) || clip.description || (tt ? "" : clip.title) || "";
+  if (tt) el("title").value = clip.title || "";
+  // TikTok has one text field and no title of its own: Direct Post sends the title on the first line.
+  const fullText = () => (tt ? [el("title").value.trim(), caption.value.trim()].filter(Boolean).join("\n\n") : caption.value);
+  for (const b of dialog.querySelectorAll("[data-copy]"))
+    b.onclick = async () => { if (await copyText(b.dataset.copy === "title" ? el("title").value : caption.value)) flashCopied(b); };
   let mode = tt ? "draft" : "schedule";                // TikTok: draft | direct, no schedule (its API has none); the others: schedule | now
   document.body.append(dialog);
   dialog.showModal();
@@ -146,7 +152,7 @@ function openSocialPublish(clip, platform) {
     el("hint").hidden = !tt;
     el("hint").textContent = inbox()
       ? "Draft: only the video is sent, to your TikTok inbox. Copy the title and caption below and paste them in the TikTok app, then post it there."
-      : "Direct Post: the title and caption go with the video, and it is posted without opening TikTok. Until TikTok has audited your app, this works only for a private account and only you can see the video.";
+      : "Direct Post: the title (first line) and caption go with the video, and it is posted without opening TikTok. Until TikTok has audited your app, this works only for a private account and only you can see the video.";
     el("options").hidden = !direct() || locked;
     el("consent").checked = false;
     el("fields").hidden = false;
@@ -157,7 +163,8 @@ function openSocialPublish(clip, platform) {
       el("warn").hidden = true;
       el("connect").hidden = false;
       line("failed", "Direct Post is not allowed yet");
-      msg.textContent = "Add the video.publish scope to your TikTok app. Then, in profile settings, enter both credentials again, tick “Request Direct Post permission too” and reconnect.";
+      msg.innerHTML = `Direct Post is not turned on yet for this account. Turn it on in your app at developers.tiktok.com, then reconnect in profile settings.
+        <a href="/guide/tiktok#tiktok-direct" target="_blank" rel="noopener" style="text-decoration:underline">See the steps in the Guide</a>`;
       return;
     }
     if (direct()) {
@@ -193,10 +200,10 @@ function openSocialPublish(clip, platform) {
     const now = isNow(), when = now ? 0 : new Date(`${el("date").value}T${el("time").value}`).getTime() / 1000;
     if (!now && !isFutureSlot(el("date").value, el("time").value)) return sync();       // the time passed while the dialog was open
     if (direct() && (!el("privacy").value || !el("consent").checked)) return fail(new Error("Choose privacy and confirm consent."));
-    if (!inbox() && caption.value.length > 2200) return fail(new Error("Shorten the caption to 2200 characters."));
+    if (!inbox() && fullText().length > 2200) return fail(new Error(`Shorten the ${tt ? "title and caption" : "caption"} to 2200 characters.`));
     if (now && !inbox() && !(await confirmDialog({ title: "Publish this video now?", message: title, tone: "caution", confirmText: "Publish now",
       warning: `It is posted on ${name} straight away; this cannot be undone from Klipian.` }))) return;
-    submit("publish", { when, target, stamp, caption: inbox() ? "" : caption.value, direct: direct(),
+    submit("publish", { when, target, stamp, caption: inbox() ? "" : fullText(), direct: direct(),
       interactions: [...dialog.querySelectorAll("[data-interaction]:checked")].map(box => box.dataset.interaction),
       privacy: el("privacy").value, consent: el("consent").checked });
   };
