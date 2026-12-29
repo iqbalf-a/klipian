@@ -130,7 +130,7 @@ function openSocialPublish(clip, platform) {
       const at = job.when ? new Date(job.when * 1000) : null;
       line({ failed: "failed", running: "uploading", queued: "pending" }[job.state] || "done",
         job.state === "queued" && at ? fmtWhen(localDate(at), localTime(at)) : SEND_STATE_TEXT[job.state] || "Uploaded");
-      msg.textContent = [job.message, "Account ID " + job.target, job.remote].filter(Boolean).join(" · ");
+      msg.textContent = [job.message, ...(job.state === "failed" && job.remote ? ["Reference " + job.remote] : [])].join(" · ");
       el("close").textContent = "Close";
       el("clear").hidden = !["failed", "queued", "inbox"].includes(job.state);
       el("clear").textContent = job.state === "queued" ? "Cancel job" : "Clear record";

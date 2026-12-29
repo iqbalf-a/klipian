@@ -21,6 +21,11 @@ _pending = {}
 
 class Problem(Exception):
     """Safe to show in the UI."""
+    http = 0                # the provider's HTTP status, when it answered with an error
+
+
+class Interrupted(Problem):
+    """No answer came back: only a request that is safe to repeat may be sent again."""
 
 
 def read(name):
@@ -81,14 +86,16 @@ def call(url, *, method="POST", token="", form=None, body=None, headers=None, ra
         response = conn.getresponse()
         data = response.read()
         if response.status not in (200, 201, 202, 206):
-            raise Problem(f"Provider HTTP {response.status}. Check permissions, account and video format." + reason(data, hide))
+            problem = Problem(f"Provider HTTP {response.status}. Check permissions, account and video format." + reason(data, hide))
+            problem.http = response.status
+            raise problem
         obj = json.loads(data) if data.strip().startswith(b"{") else {}
         err = obj.get("error")
         if err and (not isinstance(err, dict) or err.get("code") != "ok"):
             raise Problem("Provider declined the request. Check permissions and account limits." + reason(data, hide))
         return obj
-    except (OSError, http.client.HTTPException, ValueError):
-        raise Problem("Provider connection interrupted. Check the platform before retrying.") from None
+    except (OSError, http.client.HTTPException, ValueError) as exc:
+        raise Interrupted(f"Provider connection interrupted ({type(exc).__name__}). Check the platform before retrying.") from None
     finally:
         conn.close()
 
@@ -260,6 +267,36 @@ def creator(a):
     return info
 
 
+def poll(url, **request):
+    """One status question; {} when the connection dropped or the provider had a hiccup: ask again later."""
+    try:
+        return call(url, **request)
+    except Problem as exc:
+        if isinstance(exc, Interrupted) or exc.http >= 500:
+            return {}
+        raise
+
+
+def put_chunk(url, data, headers, last):
+    """Send one chunk; TikTok asks to resend it after a dropped connection or a 5xx."""
+    dropped = False
+    for wait in (3, 10, 30, 0):
+        try:
+            return call(url, method="PUT", raw=data, headers=headers)
+        except Problem as exc:
+            if exc.http == 416 and dropped:
+                return None                        # it had arrived, only the answer was lost
+            if not isinstance(exc, Interrupted) and exc.http < 500:
+                raise
+            dropped = True
+            if not wait:
+                if last:
+                    raise
+                raise Problem("The connection to TikTok kept dropping, so the video was not sent. "
+                              "Check your internet, clear this record and send again.") from None
+        time.sleep(wait)
+
+
 def upload_meta(job, file, a, progress):
     fb = job["platform"] == "facebook"
     token = a["token"]
@@ -290,7 +327,9 @@ def upload_meta(job, file, a, progress):
     detail = ""
     for _ in range(90):
         time.sleep(5)
-        data = call(GRAPH + media + "?fields=" + ("status" if fb else "status_code,status"), method="GET", token=token)
+        data = poll(GRAPH + media + "?fields=" + ("status" if fb else "status_code,status"), method="GET", token=token)
+        if not data:
+            continue
         if fb:
             info = data["status"]
             phases = [p for p in info.values() if isinstance(p, dict)]
@@ -314,7 +353,7 @@ def upload_meta(job, file, a, progress):
 def upload_tiktok(job, file, a, progress):
     token = a["token"]
     size = os.fstat(file.fileno()).st_size
-    chunk = min(size, 10 * 1024 * 1024)
+    chunk = min(size, 5 * 1024 * 1024)       # TikTok's minimum: a slow or dropped connection loses the least
     count = size // chunk
     payload = {"source_info": dict(source="FILE_UPLOAD", video_size=size, chunk_size=chunk, total_chunk_count=count)}
     endpoint = "inbox/video/init/"
@@ -337,14 +376,16 @@ def upload_tiktok(job, file, a, progress):
     for index in range(count):
         start = index * chunk
         length = chunk if index < count - 1 else size - start
-        progress(f"Uploading {index + 1}/{count}", remote)
-        call(url, method="PUT", raw=file.read(length), headers={"Content-Type": "video/mp4",
-             "Content-Range": f"bytes {start}-{start + length - 1}/{size}"})
+        progress(f"Uploading {index * 100 // count}%", remote)
+        put_chunk(url, file.read(length), {"Content-Type": "video/mp4",
+                  "Content-Range": f"bytes {start}-{start + length - 1}/{size}"}, index == count - 1)
     progress("Processing", remote)
     detail = ""
     for _ in range(90):
         time.sleep(5)
-        data = call(TT + "post/publish/status/fetch/", token=token, body={"publish_id": remote})["data"]
+        data = poll(TT + "post/publish/status/fetch/", token=token, body={"publish_id": remote}).get("data")
+        if not data:
+            continue
         state = data["status"]
         if state == "PUBLISH_COMPLETE" or (not job["direct"] and state == "SEND_TO_USER_INBOX"):
             return remote

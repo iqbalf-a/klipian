@@ -157,6 +157,39 @@ class SocialTest(unittest.TestCase):
         self.assertEqual(schedule.uploads_of(schedule.get_row("c"))["tiktok"]["state"], "none")
         self.assertEqual(self.net.call_args_list[-2].kwargs["headers"]["Content-Range"], "bytes 0-5/6")
 
+    def test_tiktok_dropped_connection_resends_only_the_chunk(self):
+        def refused(status):
+            exc = social.Problem("HTTP")
+            exc.http = status
+            return exc
+        drop = social.Interrupted("dropped")
+        init = {"data": {"publish_id": "post", "upload_url": "https://open-upload.tiktokapis.com/file"}}
+        self.file.write_bytes(b"x" * (11 * 1024 * 1024))
+        self.tiktok()
+        self.net.reset_mock()
+        self.net.side_effect = [init, drop, {}, refused(503), drop, refused(416), drop, {"data": {"status": "SEND_TO_USER_INBOX"}}]
+        jobs.process(self.queue("tiktok"))
+        self.assertEqual(jobs.view("c")["tiktok"]["state"], "inbox")
+        sent = [c.kwargs["headers"]["Content-Range"] for c in self.net.call_args_list if c.kwargs.get("method") == "PUT"]
+        a, b = "bytes 0-5242879/11534336", "bytes 5242880-11534335/11534336"
+        self.assertEqual(sent, [a, a, b, b, b])
+
+        jobs.handle(dict(action="clear", platform="tiktok", clip="c"))
+        self.net.reset_mock()
+        self.net.side_effect = [init, *[drop] * 4]
+        jobs.process(self.queue("tiktok"))
+        self.assertIn("was not sent", jobs.view("c")["tiktok"]["message"])
+        jobs.handle(dict(action="clear", platform="tiktok", clip="c"))
+        self.net.reset_mock()
+        self.net.side_effect = [init, refused(416)]
+        jobs.process(self.queue("tiktok"))
+        self.assertEqual(jobs.view("c")["tiktok"]["state"], "failed")
+        jobs.handle(dict(action="clear", platform="tiktok", clip="c"))
+        self.net.reset_mock()
+        self.net.side_effect = drop
+        jobs.process(self.queue("tiktok"))
+        self.net.assert_called_once()                    # opening a new upload is never repeated
+
     def test_tiktok_direct_box_alone_and_granted_scope(self):
         self.tiktok()
         blank = dict(client="", secret="", redirect=self.redirect)
