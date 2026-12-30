@@ -1,0 +1,376 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "fps": 60,
+  "question": "Sopir Jip yang Mengempiskan Bannya di Pasir",
+  "titles": [
+    "Sopir Jip yang Mengempiskan Bannya di Pasir",
+    "Ban Jip Sengaja Dikempiskan, Kok Malah Lolos dari Pasir?",
+    "Dua Jip di Pasir, Kok Cuma Satu yang Amblas?"
+  ],
+  "thumb": "Ban *dikempiskan* malah lolos?",
+  "duration": 100,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.6,
+      "narration": "Mas Jalu mengurangi angin di keempat ban jipnya.",
+      "text": "4 ban sengaja dikempiskan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "4 ban sengaja dikempiskan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kontrak",
+      "kind": "normal",
+      "dur": 4.5,
+      "narration": "Jalu dan Bang Bram berebut kontrak tur pantai dari hotel.",
+      "text": "Kontrak tur pantai",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kontrak tur pantai",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 5.4,
+      "narration": "Bram ngakak, \"Baru berangkat, kok bocor semua?\" Jalu cuma mengecek tekanan bannya.",
+      "text": "Bocor semua?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bocor semua?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tugas",
+      "kind": "normal",
+      "dur": 6.2,
+      "narration": "Masing-masing harus mengantar seorang fotografer ke mercusuar sebelum matahari terbit. Waktunya tinggal sebelas menit.",
+      "text": "11 menit lagi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "11 menit lagi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "alur",
+      "kind": "normal",
+      "dur": 10.3,
+      "narration": "Bram berangkat duluan. Tekanan bannya masih sama seperti di aspal. Di pasir padat, Bram unggul tiga tikungan. Masuk pasir gembur, ban belakangnya selip.",
+      "text": "Pasir mulai gembur",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pasir mulai gembur",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "selip",
+      "kind": "normal",
+      "dur": 6.7,
+      "narration": "Bram tambah gas. Pasir muncrat makin tinggi. Roda menggali makin dalam. Jipnya diam di tempat.",
+      "text": "Roda berputar, jip diam",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Roda berputar, jip diam",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "foto",
+      "kind": "normal",
+      "dur": 7.1,
+      "narration": "Bram turun sambil memeluk sekop. Melihat kamera mengarah padanya, Bram nyengir, \"Foto dulu, mumpung belum tenggelam!\"",
+      "text": "Mumpung belum tenggelam",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mumpung belum tenggelam",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lintas",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Jip Jalu lewat pelan di jalur sebelah. Bram mengukur kedua jejak pakai sekop. Jejak Jalu cuma sedalam ujung sekop.",
+      "text": "Jejak dangkal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jejak dangkal",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kejutan",
+      "kind": "normal",
+      "dur": 6.2,
+      "narration": "Tinggal semenit. Jalu sampai di mercusuar. Fotografernya berlari menaiki tangga sambil membuka tutup lensa.",
+      "text": "Tinggal semenit",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tinggal semenit",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jepret",
+      "kind": "normal",
+      "dur": 6.7,
+      "narration": "Begitu matahari mengintip dari laut, terdengar bunyi jepretan. Kedua fotografer mengirim hasilnya ke pemilik hotel.",
+      "text": "Tepat saat matahari terbit",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tepat saat matahari terbit",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kontras",
+      "kind": "normal",
+      "dur": 5.8,
+      "narration": "Satu foto matahari terbit dari puncak mercusuar. Satunya lagi, Bram nyengir memeluk sekop.",
+      "text": "Foto siapa ini?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Foto siapa ini?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "normal",
+      "dur": 7.6,
+      "narration": "Rahasianya ada di tapak ban. Saat tekanan angin dikurangi, bagian ban yang menyentuh pasir jadi lebih panjang.",
+      "text": "Tapak ban memanjang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tapak ban memanjang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "beban",
+      "kind": "result",
+      "dur": 7.1,
+      "narration": "Beban jip pun tersebar di permukaan yang lebih luas. Itu sebabnya ban Jalu nggak gampang amblas.",
+      "text": "Beban lebih tersebar",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Beban lebih tersebar",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pompa",
+      "kind": "normal",
+      "dur": 4.9,
+      "narration": "Sebelum masuk aspal, Jalu memompa lagi keempat bannya sesuai anjuran pabrikan.",
+      "text": "Kembali ke tekanan jalan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kembali ke tekanan jalan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Jalu dapat kontrak hotel. Besok paginya di tepi pasir, Bram menunjuk keempat bannya, \"Mas, kurangin angin punyaku juga, dong!\"",
+      "text": "Giliran Bram",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Giliran Bram",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.9,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Di pasir gembur, pengurangan tekanan ban yang sesuai dapat membantu kendaraan mempertahankan traksi.",
+      "beats": [
+        "hook",
+        "ejek",
+        "alur",
+        "lintas",
+        "akhir"
+      ],
+      "sources": [
+        "https://parks.qld.gov.au/before-you-visit/visit-with-care/four-wheel-drive-with-care/driving-on-sand",
+        "https://www.coopertires.com.au/wp-content/uploads/2024/09/tyre-pressure-guide-extract-1.pdf#page=3"
+      ]
+    },
+    {
+      "text": "Roda yang berputar selip di pasir bisa menggali makin dalam hingga kendaraan terjebak.",
+      "beats": [
+        "selip",
+        "foto"
+      ],
+      "sources": [
+        "https://www.nps.gov/asis/planyourvisit/osv.htm"
+      ]
+    },
+    {
+      "text": "Saat tekanan ban berkurang, bidang kontak ban dengan pasir memanjang.",
+      "beats": [
+        "rahasia"
+      ],
+      "sources": [
+        "https://www.coopertires.com.au/wp-content/uploads/2024/09/tyre-pressure-guide-extract-1.pdf#page=3"
+      ]
+    },
+    {
+      "text": "Bidang kontak yang lebih luas menyebarkan beban kendaraan sehingga ban cenderung tidak terbenam sedalam ban bertekanan tinggi di pasir lunak.",
+      "beats": [
+        "lintas",
+        "beban"
+      ],
+      "sources": [
+        "https://www.coopertires.com.au/wp-content/uploads/2024/09/tyre-pressure-guide-extract-1.pdf#page=3"
+      ]
+    },
+    {
+      "text": "Sebelum kembali ke jalan biasa, tekanan ban perlu dikembalikan sesuai spesifikasi pabrikan.",
+      "beats": [
+        "pompa"
+      ],
+      "sources": [
+        "https://parks.qld.gov.au/before-you-visit/visit-with-care/four-wheel-drive-with-care/driving-on-sand",
+        "https://www.nps.gov/moja/4x4-vehicles-and-off-pavement-travel-safety.htm"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Dua jip mengantar fotografer untuk memotret matahari terbit dari mercusuar. Kenapa jip yang angin bannya dikurangi justru meninggalkan jejak lebih dangkal? Jalu, Bram, selisih tiga tikungan, tenggat sebelas menit dan kontrak hotel dalam cerita ini rekaan. Prinsip tapak ban di pasir gembur nyata. Tekanan yang sesuai bergantung pada ban, beban kendaraan dan medan.",
+    "hashtags": [
+      "#jip",
+      "#offroad",
+      "#pasir",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "place: pantai | jalur resmi jip wisata dari pos hotel ke mercusuar di tepi laut menjelang fajar | peralihan pasir padat ke gembur menunjukkan perubahan jejak, mercusuar memberi tujuan dan matahari memberi tenggat | not: gurun, tambang pasir",
+    "Jalu dan Bram, dua fotografer berkalung kamera dan pemilik hotel. Dua jip penggerak empat roda sejenis dengan warna berbeda, sabuk terpasang selama berkendara.",
+    "Jalu memeriksa tekanan di pentil dengan manometer. Empat ban tetap berisi angin. Tanpa angka tekanan universal. Judul 4 BAN SENGAJA DIKEMPISKAN.",
+    "Penanda 11 menit, 3 tikungan dan 1 menit. Jalur berpasir terpisah, pengemudi tidak berpacu. Roda Bram selip dan mengeruk pasir lalu berhenti sebelum Bram turun.",
+    "Bram memeluk sekop saat difoto. Setelah jip Jalu lewat, ukur alur dalam dan dangkal dengan bilah sekop yang sama. Tak ada orang di lintasan jip yang bergerak.",
+    "Tangga dan balkon mercusuar, tutup lensa, matahari terbit. Dua kiriman foto di ponsel pemilik hotel, gambar kedua persis pose Bram dengan sekop.",
+    "Perbandingan samping ban berhenti dengan beban sama di pasir yang sama. Tapak memanjang searah laju saat tekanan diturunkan. Perlihatkan sebaran beban dan beda kedalaman alur.",
+    "Kompresor di pos sebelum aspal dan acuan tekanan kendaraan. Kontrak tur hotel. Esoknya Bram menunjuk ban sendiri di pos masuk pasir, kembali ke tangan Jalu dan pengukur di pembuka."
+  ],
+  "captions": true,
+  "music": {
+    "track": "bed-funk"
+  }
+}
