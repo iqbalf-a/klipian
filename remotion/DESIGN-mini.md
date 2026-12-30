@@ -108,7 +108,7 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 ### g. Camera and picture
 - The picture sits 120 px above the middle: `cam.setViewOffset(1080, 1920, 0, 120, 1080, 1920)`. No man in the lowest 30 %, where the caption is.
 - Mark the action verb and the point that explains it. Bring both sides of the action into view before the word begins. Carry the direction of travel across a cut. Verify with captions covered.
-- A rider sits **in** the seat: check the seat, the post and the man together from the side. On a pedal he stands; the sitting pose is only for a seat.
+- A rider sits **in** the seat: check the seat, the post and the man together from the side. On a pedal he stands; the sitting pose is only for a seat. The pedal is right under his soles through one whole turn, and never lower than the road: look at the pedal itself, not only at the man (ian 2026-12-30).
 - In a close-up of a mechanism the men stand behind it or on the far side, and both parts the voice names (both gears, both brake pads) are whole in the frame.
 - Check the last three seconds every 0.2 s: the man who walks back to the first place stays in the picture the whole way, and the camera never passes through a kerb, a step or a wall.
 - One shot per sentence or half sentence. A cut lies on a word, not on a musical beat. A slow move inside every shot.
@@ -170,6 +170,8 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 | The sign "TUTUP" landed 0.1 s before the cut and half outside the frame | A thing with words is whole in the frame at least 0.5 s before the cut |
 | The last walk back to the start left the frame for half a second | 16 g: check the last three seconds every 0.2 s |
 | A camera that rides along went through a wall and a counter for 0.2 s; the sheet of one frame a second did not show it | List the picture jumps of the mp4 (`ffmpeg`, `select='gt(scene,0.12)'`): every big jump is a cut of the shot table |
+| "Pedal roda depan ada di bawah tanah": the drop animation wrote over the height of the axle, while the men stood where the pedals should be | A part that drops in adds its drop to its resting place: `rest + drop`, never `drop` alone. Compare it with what stands on it after the landing |
+| A heap of sand for a later shot appeared in the middle of a shot, with the machine rolling through it | Things of a later shot are switched on at a cut of the shot table, never between two cuts |
 | The rhythm version (a cut on every beat, no voice) | "kurang cocok": the voice leads |
 
 ## Before you hand it back
