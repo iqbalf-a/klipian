@@ -37,7 +37,7 @@ yes(jalan(37) === 0 && jalan(45) > 3, "the stairs move by themselves");
 const pile = [1, 12, 17, 20, 30, GALI, 70, 82].map(gelas);
 yes(pile.every((x, i) => !i || x >= pile[i - 1]) && pile.at(-1)! >= 10 * pile[0] && gelas(LUAR) === gelas(0), `unsold glasses: ${pile}`);
 // the word is shut until its sentence
-yes(TAGS.every(([t, w]) => t >= MAL || !/\bMAL\b/.test(w)) && !/\bmal\b/i.test(story.beats.slice(0, -3).map((b) => b.narration).join(" ")) && TAGS[0][1] === TAGS.at(-1)![1], "nothing names it before the reveal, and the tags loop");
+yes(TAGS.every(([t, w]) => t >= MAL || !/\bMALL?\b/.test(w)) && !/\bmall?\b/i.test(story.beats.slice(0, -3).map((b) => b.narration).join(" ")) && TAGS[0][1] === TAGS.at(-1)![1], "nothing names it before the reveal, and the tags loop");
 
 // the checker: no FAIL (the musts and the motion language); its flags are read in the report, not hidden
 const check = spawnSync(process.execPath, [path.join(ROOT, "scripts", "styleCheck.mjs"), "niatnya-cuma-mau-jualan-es-teh"], { encoding: "utf8" });

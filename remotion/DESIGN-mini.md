@@ -113,6 +113,7 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - The tag has 60 px letters and leaves after 1.3 s (ian found the first one too large and too long on screen). The first one stands from frame 0, the last one is the same and stays, so the loop joins.
 - One thing at the top at a time: a count or a place name (`Plate`) hides the tag (`tag={false}`).
 - A count keeps the width of its longest number from the first frame (`minWidth`, `tabular-nums`), so its plate does not jump when a digit is added.
+- Spell a word as people see it on the real sign ("mall", not the dictionary's "mal", ian 2026-12-30), the same on the sign, in the tag, in the caption (`words.json`) and in the story.
 - The caption is the shared `CaptionLayer`; `<Mini>` draws it.
 
 ### i. Sound

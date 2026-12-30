@@ -210,14 +210,14 @@
       "id": "hasil",
       "kind": "result",
       "dur": 7,
-      "narration": "Akhirnya rame beneran. Padahal niatmu cuma mau jualan es teh. Sekarang kamu punya mal.",
-      "text": "Jadi mal",
+      "narration": "Akhirnya rame beneran. Padahal niatmu cuma mau jualan es teh. Sekarang kamu punya mall.",
+      "text": "Jadi mall",
       "scene": {
         "bg": "brand",
         "items": [
           {
             "type": "banner",
-            "text": "Jadi mal",
+            "text": "Jadi mall",
             "fs": 66
           }
         ]
