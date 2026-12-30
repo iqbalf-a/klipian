@@ -9,12 +9,12 @@
     "Dua Jip di Pasir, Kok Cuma Satu yang Amblas?"
   ],
   "thumb": "Ban *dikempiskan* malah lolos?",
-  "duration": 100,
+  "duration": 110.26,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.6,
+      "dur": 4.82,
       "narration": "Mas Jalu mengurangi angin di keempat ban jipnya.",
       "text": "4 ban sengaja dikempiskan",
       "scene": {
@@ -32,7 +32,7 @@
     {
       "id": "kontrak",
       "kind": "normal",
-      "dur": 4.5,
+      "dur": 4.36,
       "narration": "Jalu dan Bang Bram berebut kontrak tur pantai dari hotel.",
       "text": "Kontrak tur pantai",
       "scene": {
@@ -50,7 +50,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 5.4,
+      "dur": 6.54,
       "narration": "Bram ngakak, \"Baru berangkat, kok bocor semua?\" Jalu cuma mengecek tekanan bannya.",
       "text": "Bocor semua?",
       "scene": {
@@ -68,7 +68,7 @@
     {
       "id": "tugas",
       "kind": "normal",
-      "dur": 6.2,
+      "dur": 7.86,
       "narration": "Masing-masing harus mengantar seorang fotografer ke mercusuar sebelum matahari terbit. Waktunya tinggal sebelas menit.",
       "text": "11 menit lagi",
       "scene": {
@@ -86,7 +86,7 @@
     {
       "id": "alur",
       "kind": "normal",
-      "dur": 10.3,
+      "dur": 11.5,
       "narration": "Bram berangkat duluan. Tekanan bannya masih sama seperti di aspal. Di pasir padat, Bram unggul tiga tikungan. Masuk pasir gembur, ban belakangnya selip.",
       "text": "Pasir mulai gembur",
       "scene": {
@@ -104,7 +104,7 @@
     {
       "id": "selip",
       "kind": "normal",
-      "dur": 6.7,
+      "dur": 8.42,
       "narration": "Bram tambah gas. Pasir muncrat makin tinggi. Roda menggali makin dalam. Jipnya diam di tempat.",
       "text": "Roda berputar, jip diam",
       "scene": {
@@ -122,7 +122,7 @@
     {
       "id": "foto",
       "kind": "normal",
-      "dur": 7.1,
+      "dur": 8.04,
       "narration": "Bram turun sambil memeluk sekop. Melihat kamera mengarah padanya, Bram nyengir, \"Foto dulu, mumpung belum tenggelam!\"",
       "text": "Mumpung belum tenggelam",
       "scene": {
@@ -140,7 +140,7 @@
     {
       "id": "lintas",
       "kind": "normal",
-      "dur": 8.5,
+      "dur": 8.78,
       "narration": "Jip Jalu lewat pelan di jalur sebelah. Bram mengukur kedua jejak pakai sekop. Jejak Jalu cuma sedalam ujung sekop.",
       "text": "Jejak dangkal",
       "scene": {
@@ -158,7 +158,7 @@
     {
       "id": "kejutan",
       "kind": "normal",
-      "dur": 6.2,
+      "dur": 7.17,
       "narration": "Tinggal semenit. Jalu sampai di mercusuar. Fotografernya berlari menaiki tangga sambil membuka tutup lensa.",
       "text": "Tinggal semenit",
       "scene": {
@@ -176,7 +176,7 @@
     {
       "id": "jepret",
       "kind": "normal",
-      "dur": 6.7,
+      "dur": 7.57,
       "narration": "Begitu matahari mengintip dari laut, terdengar bunyi jepretan. Kedua fotografer mengirim hasilnya ke pemilik hotel.",
       "text": "Tepat saat matahari terbit",
       "scene": {
@@ -194,7 +194,7 @@
     {
       "id": "kontras",
       "kind": "normal",
-      "dur": 5.8,
+      "dur": 7.46,
       "narration": "Satu foto matahari terbit dari puncak mercusuar. Satunya lagi, Bram nyengir memeluk sekop.",
       "text": "Foto siapa ini?",
       "scene": {
@@ -212,7 +212,7 @@
     {
       "id": "rahasia",
       "kind": "normal",
-      "dur": 7.6,
+      "dur": 7.27,
       "narration": "Rahasianya ada di tapak ban. Saat tekanan angin dikurangi, bagian ban yang menyentuh pasir jadi lebih panjang.",
       "text": "Tapak ban memanjang",
       "scene": {
@@ -230,7 +230,7 @@
     {
       "id": "beban",
       "kind": "result",
-      "dur": 7.1,
+      "dur": 6.42,
       "narration": "Beban jip pun tersebar di permukaan yang lebih luas. Itu sebabnya ban Jalu nggak gampang amblas.",
       "text": "Beban lebih tersebar",
       "scene": {
@@ -248,7 +248,7 @@
     {
       "id": "pompa",
       "kind": "normal",
-      "dur": 4.9,
+      "dur": 5.33,
       "narration": "Sebelum masuk aspal, Jalu memompa lagi keempat bannya sesuai anjuran pabrikan.",
       "text": "Kembali ke tekanan jalan",
       "scene": {
@@ -266,7 +266,7 @@
     {
       "id": "akhir",
       "kind": "normal",
-      "dur": 8.5,
+      "dur": 8.02,
       "narration": "Jalu dapat kontrak hotel. Besok paginya di tepi pasir, Bram menunjuk keempat bannya, \"Mas, kurangin angin punyaku juga, dong!\"",
       "text": "Giliran Bram",
       "scene": {
@@ -284,7 +284,7 @@
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 0.9,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
@@ -371,6 +371,6 @@
   ],
   "captions": true,
   "music": {
-    "track": "bed-funk"
+    "track": "bed-train"
   }
 }
