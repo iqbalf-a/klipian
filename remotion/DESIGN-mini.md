@@ -16,7 +16,7 @@ Contents: [Current spec](#current-spec-by-topic) · [Shared rules that change](#
 | Place | One growing set in daylight. Use the painted Mini × Ricks treatment, option C (16 d) |
 | Objects | Richest detail on the subject, readable supporting shapes, quieter distance (16 e) |
 | Motion | Planted feet, shared grips, continuous changes of support, reactions after contact (16 c, e, i) |
-| Scale | Small thing: the men are thumb-sized. Big thing: the men are as big as a person (16 f) |
+| Scale | Always tiny men beside things of their real size, in a small and in a big topic (16 e2) |
 | Camera | Follows the voice, cuts on words, the picture sits 120 px above the middle (16 g) |
 | Text | One small tag: yellow problem, green solution, 1.3 s. The spoken caption below (16 h) |
 | Sound | Made in code, a plucked bed that goes silent for each big turn (16 i) |
@@ -74,6 +74,10 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - Give the subject of the current action the strongest light–dark separation, colour contrast and sharpest material edges. In a wide shot, clear a space around its silhouette. In close shots, reveal joints, fasteners, wear and restrained reflections. A supporting prop can take focus when the voice names it. Return focus to the build for the reveal. Check at 200 px wide.
 - For a fall or collision, choose a contact frame and point on the actual surface. Solve for the first touching edge including rotation and deformation. Start the material response there and let the object settle continuously.
 - No plain shape. Each object shows how it is made: screws and washers, rust below them, clips, ticks on a dial, cracks and air needles in ice, wires in a cable.
+- No smooth plain colour on a near thing. Wood shows grain and knots along its length, concrete joints, stains and cracks, metal brushing and rust, paint chips. One painted sheet with four fields does it for a whole set: `videos/niatnya-cuma-mau-jualan-es-teh/bahan.ts`. Compare with frames of the fridge and the bridge **before** the full render.
+- Leaves are facetted lumps with a light top and a deep green underside, in layers: bushes, broad trees, tall narrow trees, blue hills. Flat round discs and pale grass look unfinished.
+- A drink in a glass: the liquid runs from light at the top to dark at the bottom, the glass is a thin clear shell with a bright rim and one narrow highlight. An even, opaque colour reads as a plastic cup; a white shell washes the drink out.
+- Bolts and other tiny parts get no ink contour (`userData.noLine`): the line is wider than the bolt and turns it into a black dot.
 - `src/mini/rinci.ts` has worn zinc, foam, an ice block, printed plates, plaster, leaves and what lies round a building site; `derek.ts` the site's materials and a crane. Add new parts to the video's own folder.
 - Printed words are measured and fitted inside their plate (`plate`), and a plate on a round thing is curved with it.
 - **Printed words never tremble (ian 2026-12-28: "teks bakso di gerobak sepanjang video bergetar").** A texture is painted once, so the font must be there first. The render works in several browser tabs; a tab that paints too early keeps another font, and the letters change shape and size from frame to frame. `<Mini>` and `<View>` build the world only when the fonts are loaded, and `plate` and `dialMap` stop with an error when they are not. Lettering a video paints itself goes through `plate`, or is made inside the world that `<View>` builds.
@@ -83,6 +87,14 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - For repeated contacts like dripping or pumping, share a list of contact times or a cycle between the picture and sound. Put the ripple and plop at contact and the pressure beat at the bottom of the stroke. Let the last impact settle before the witness celebrates.
 - Things that stand behind the scene are hidden when the camera goes round to the back.
 - Flat glossy faces turn white in the sun: half-matt plastic, `clearcoat` low.
+
+### e2. Scale: tiny men, real things (ian 2026-12-30: "skala kuli kecil dibanding objek")
+- Things keep their real size, everybody is a toy: the crew, "kamu", the sellers and the crowd, all with one factor. Never a man at 1:1 with the thing he builds. This holds for a building or a street too, not only for a block of ice.
+- Measures that were approved in the look: a table is as high as a man, a drinking glass is more than half a man, a jar or a motorbike is higher than he is, a storey is about five men.
+- A man who would vanish behind a counter stands **on** it, beside the goods. Leave a gap between the goods for him.
+- Smaller men need more of them and a closer camera. Three to four times as many people fill the same floor. After each wide shot comes a shot in which a man is at least a tenth of the picture's height.
+- Scale the man, his stride, his hop and what he carries together. Give his places in the size of the world, never in his own.
+- Test: put one frame beside a frame of the fridge and of the bridge video. The man must look as small as there.
 
 ### f. A big thing (bridge, tower, dam)
 - A readable man stands in the same picture. The widest shots show the men only as dots, so a close shot of them follows.
@@ -138,6 +150,13 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 | "POMPA" trembled 7 times a second with the body of the pump | 16 e: a thing with words does not shake |
 | The plate of the wire count grew 6 px at the fifth digit | 16 h |
 | Old photos too bright to read as old | 16 f: brightness about 0.72 |
+| Men and the things of the mall almost 1:1, so it was a doll's house and not a tiny crew | 16 e2 |
+| Plain walls, flat round trees and pale grass beside two richly painted videos | 16 e |
+| Iced tea like a brown plastic cup, then washed out behind a white glass | 16 e |
+| Bolts as black dots | 16 e: no ink contour on tiny parts |
+| Blocks dug out of the ground flew at the camera and hid the whole building | They come out a hand's breadth and drop: thin slabs, never as deep as the hole |
+| Stones of the roadside hung in the air when the ground was cut open | 16 e: what lies on the ground belongs to the group that is hidden with it |
+| In the old photo a handrail and a hat brim hid the nervous face, and the waiter was cut off at the edge | 16 e: take the foreground rail away; both people of a joke are whole in the picture when the voice says it |
 | The rhythm version (a cut on every beat, no voice) | "kurang cocok": the voice leads |
 
 ## Before you hand it back
@@ -147,6 +166,7 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 - [ ] At the spoken verb, the working end, support and witness read at phone size. Faces stay clear of cables, particles and captions.
 - [ ] Check the landing, grip, release, seat and step in adjacent frames. Verify the support point and the timing of the response and sound. Compare the beginning, middle and late state of the thing in danger without captions.
 - [ ] Play the action at normal speed muted and with sound. Record the times checked and any limits of the review.
+- [ ] The men are as small beside the things as in the fridge and the bridge video, in every shot (16 e2).
 - [ ] Every object close to the camera shows how it is made; every printed word is inside its plate.
 - [ ] Every printed word is the same in 8 frames in a row of the **rendered mp4**, not only in a still: one still cannot show a tremble.
 - [ ] The last wide shot holds everything they built. First and last frame match.
