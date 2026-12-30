@@ -84,6 +84,13 @@ class SocialTest(unittest.TestCase):
         jobs.handle(dict(action="disconnect", provider="meta"))
         self.assertFalse(social.status()["meta"]["configured"])
 
+    def test_a_waiting_send_shows_its_time(self):
+        self.meta()
+        when = int(time.time()) + 3600
+        self.queue(when=when)
+        row = schedule.with_missing_flags(schedule.load_clips())[0]
+        self.assertEqual((row["sends"], row["sendsAt"]), ({"facebook": "queued"}, {"facebook": when}))
+
     def test_facebook_and_instagram(self):
         self.meta()
         fb = self.queue()

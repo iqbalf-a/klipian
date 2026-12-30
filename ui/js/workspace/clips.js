@@ -17,8 +17,7 @@
 
 const STATUS = ["Draft", "Ready", "Scheduled", "Posted", "Discarded"];
 const PLATFORM = ["YouTube", "TikTok", "YouTube + TikTok"];
-const INLINE_FIELDS = ["title", "date", "time"];
-// date and time are also table cells (INLINE_FIELDS): the same row fields, edited in either place
+const INLINE_FIELDS = ["title"];
 const DETAIL_FIELDS = ["episode", "file", "description", "tiktokCaption",
   "youtubeUrl", "tiktokUrl", "notes", "date", "time", "status", "platform"];
 const DETAIL_DEFAULT = { status: "Draft", platform: "YouTube + TikTok" };
@@ -27,10 +26,11 @@ let CLIPS = [];
 const clipSort = createSort("clips", "created");
 const clipSearch = createSearch($("#clipSearch"), () => { clipPager.first(); drawClips(); });
 const CLIP_GETTERS = {
-  status: (c) => c.status || "Draft", title: (c) => c.title, platform: (c) => c.platform,
-  date: (c) => (c.date ? `${c.date} ${c.time || ""}`.trim() : ""),       // no date: last, in both directions
+  title: (c) => c.title,
+  ...Object.fromEntries(UPLOAD_PLATFORMS.map((p) => [p.key, (c) => Object.values(uploadWhen(c, p.key)).join(" ").trim()])),   // no date: last, in both directions
   created: (c) => c.createdAt || c.at,
 };
+if (!CLIP_GETTERS[clipSort.col()]) clipSort.toggle("created");       // a remembered sort on a column that is gone
 const CLIP_FIELDS = ["title", "status", "platform", "episode", "file", "description", "tiktokCaption", "notes", "date"];
 /* What the table shows, before paging: the "deleted files" filter AND the search, then the sort. */
 function visibleClips() {
@@ -128,12 +128,11 @@ function draftRowHTML(d) {
       <td class="${td}"><input class="ws-input" type="text" data-draft-field="title" value="${escapeHTML(d.title)}" placeholder="New clip title / hook">
         <div class="ws-fileline"><button class="btn sm" type="button" data-draft-choose>Choose video…</button>
           <span class="data" data-draft-file>${d.file ? escapeHTML(d.file) : "no video file (for a clip Klipian did not render)"}</span></div></td>
-      <td class="${td}"><select class="ws-input ws-status" data-draft-field="status" data-v="${d.status}" aria-label="Clip status">${opt(STATUS, d.status)}</select>
+      <td class="${td}" colspan="2"><select class="ws-input ws-status" data-draft-field="status" data-v="${d.status}" aria-label="Clip status">${opt(STATUS, d.status)}</select>
         <select class="ws-input" data-draft-field="platform" aria-label="Planned for">${opt(PLATFORM, d.platform)}</select></td>
-      <td class="${td}"><div class="ws-when"><input class="ws-input" type="date" data-draft-field="date" value="${escapeHTML(d.date)}" aria-label="Upload date">
+      <td class="${td}" colspan="2"><div class="ws-when"><input class="ws-input" type="date" data-draft-field="date" value="${escapeHTML(d.date)}" aria-label="Upload date">
         <input class="ws-input" type="time" data-draft-field="time" value="${escapeHTML(d.time)}" aria-label="Upload time"></div></td>
-      <td class="${td}"><span class="data ws-created">not saved yet</span></td>
-      <td class="${td}">
+      <td class="${td}" colspan="2">
         <span class="ws-draft-actions">
           <button class="btn main" type="button" data-draft-save>Save</button>
           <button class="btn" type="button" data-draft-cancel>Cancel</button>
@@ -161,17 +160,18 @@ function fileLineHTML(c) {
   return `<div class="ws-fileline"><span class="data" title="out/${escapeHTML(c.fileFolder)}/${escapeHTML(c.file)}">${escapeHTML(c.file)}</span></div>`;
 }
 
-/* The Status column: one line per platform with its own state and its own button. A click on the state opens the small mark dialog. */
+/* One column per platform: its state, and under it its own date or its button. A click on the state opens the small mark dialog. */
 const UPLOAD_ACTION = { upload: "Upload", check: "Check", open: "Open" };
-function platformLinesHTML(c) {
+function platformCellsHTML(c, td) {
   return UPLOAD_PLATFORMS.map((p) => {
-    const u = uploadOf(c, p.key), s = platformStatus(c, p.key);
-    const tip = `${p.name}: ${s.text}${u.date ? ` (${u.date}${u.time ? " " + u.time : ""})` : ""}`;
+    const u = uploadOf(c, p.key), s = platformStatus(c, p.key), w = uploadWhen(c, p.key);
+    const tip = `${p.name}: ${s.text}${w.date ? ` (${w.date}${w.time ? " " + w.time : ""})` : ""}`;
+    const [, m, d] = w.date.split("-").map(Number);
     const label = `${UPLOAD_ACTION[s.action]} ${p.name}: ${c.title || "untitled clip"}`;
     const act = s.action === "open"
-      ? `<a class="btn sm" href="${escapeHTML(u.url)}" target="_blank" rel="noopener" aria-label="${escapeHTML(label)}">Open</a>`
-      : s.action ? `<button class="btn sm" type="button" data-send="${p.key}" aria-label="${escapeHTML(label)}">${UPLOAD_ACTION[s.action]}</button>` : "<span></span>";
-    return `<span class="ws-pname">${p.name}</span><button class="btn sm ws-upchip" type="button" data-upchip="${p.key}" data-state="${s.state}" title="${escapeHTML(tip)}. Click to change the mark" aria-label="${escapeHTML(tip)}. Change the mark">${escapeHTML(s.text)}${p.key === "youtube" ? warnChipHTML(c) : ""}</button>${act}`;
+      ? `<a class="ws-uplink" href="${escapeHTML(u.url)}" target="_blank" rel="noopener" aria-label="${escapeHTML(label)}">Open</a>`
+      : s.action ? `<button class="${w.date ? "ws-uplink" : "btn sm"}" type="button" data-send="${p.key}" aria-label="${escapeHTML(label)}">${UPLOAD_ACTION[s.action]}</button>` : "";
+    return `<td class="${td}"><button class="btn sm ws-upchip" type="button" data-upchip="${p.key}" data-state="${s.state}" title="${escapeHTML(tip)}. Click to change the mark" aria-label="${escapeHTML(tip)}. Change the mark">${escapeHTML(s.text)}${p.key === "youtube" ? warnChipHTML(c) : ""}</button><div class="ws-upline">${w.date ? `<span class="data">${d} ${MONTHS[m - 1]}${w.time ? " " + w.time : ""}</span>` : ""}${act}</div></td>`;
   }).join("");
 }
 
@@ -184,16 +184,12 @@ function stageTagHTML(c) {
 
 function row(c) {
   const who = escapeHTML(c.title || "untitled clip");
-  const LABEL = { title: "Title", date: "Upload date", time: "Upload time" };
-  const f = (name, type = "text") =>
-    `<input class="ws-input" type="${type}" data-field="${name}" aria-label="${LABEL[name]}: ${who}" value="${escapeHTML(c[name] || "")}">`;
   const td = "px-2 py-1 border-b border-glass-border";    // centred by pager.css
   return `
     <tr class="hover:bg-glass" data-id="${c.id}"${SELECTED.has(c.id) ? " data-selected" : ""}>
       <td class="${td}"><input type="checkbox" data-select aria-label="Select clip: ${who}"${SELECTED.has(c.id) ? " checked" : ""}></td>
-      <td class="${td}"><div class="ws-titlecell">${c.thumbUrl ? `<img class="ws-rowthumb" src="${escapeHTML(c.thumbUrl + "&w=72")}" width="36" height="64" alt="Thumbnail: ${who}" loading="lazy">` : ""}<div class="ws-titletext">${f("title")}${goneTagHTML(c)}${fileLineHTML(c)}${stageTagHTML(c)}${c.thumbError ? `<span class="ws-cutnote" title="${escapeHTML(c.thumbError)}">no thumbnail: ${escapeHTML(c.thumbError.slice(0, 50))}</span>` : ""}${c.thumbCut ? `<span class="ws-cutnote" title="The thumbnail text is a shortened title or hook: open Detail and check it">text cut: check</span>` : ""}</div></div></td>
-      <td class="${td}"><div class="ws-platforms" role="group" aria-label="Status per platform: ${who}">${platformLinesHTML(c)}</div></td>
-      <td class="${td}"><div class="ws-when">${f("date", "date")}${f("time", "time")}</div></td>
+      <td class="${td}"><div class="ws-titlecell">${c.thumbUrl ? `<img class="ws-rowthumb" src="${escapeHTML(c.thumbUrl + "&w=72")}" width="36" height="64" alt="Thumbnail: ${who}" loading="lazy">` : ""}<div class="ws-titletext"><input class="ws-input" type="text" data-field="title" aria-label="Title: ${who}" value="${escapeHTML(c.title || "")}">${goneTagHTML(c)}${fileLineHTML(c)}${stageTagHTML(c)}${c.thumbError ? `<span class="ws-cutnote" title="${escapeHTML(c.thumbError)}">no thumbnail: ${escapeHTML(c.thumbError.slice(0, 50))}</span>` : ""}${c.thumbCut ? `<span class="ws-cutnote" title="The thumbnail text is a shortened title or hook: open Detail and check it">text cut: check</span>` : ""}</div></div></td>
+      ${platformCellsHTML(c, td)}
       <td class="${td}"><span class="data ws-created" title="${escapeHTML(timeAgo(c.createdAt || c.at))}">${fmtCreated(c.createdAt || c.at)}</span></td>
       <td class="${td}"><span class="ws-row-btns">${c.fileUrl ? `<button class="btn sm" data-action="view" type="button" title="Play this clip's video">View</button>` : ""}<button class="btn sm" data-action="detail" type="button">Detail</button><button class="delete-btn" data-action="delete" type="button" title="Delete this clip">✕</button></span></td>
     </tr>`;
@@ -215,7 +211,7 @@ function drawClips() {
   queueMicrotask(updateBulkBar);
   if (!CLIPS.length) {
     clipPager.slice([]);
-    body.innerHTML = draftHTML + (DRAFT ? "" : `<tr><td colspan="6" class="empty">
+    body.innerHTML = draftHTML + (DRAFT ? "" : `<tr><td colspan="8" class="empty">
       No clips yet. Click "+ New clip" to start tracking your upload schedule.
     </td></tr>`);
     return;
@@ -226,7 +222,7 @@ function drawClips() {
   if (match) { match.hidden = !q; match.textContent = `${shown.length} of ${CLIPS.length} match`; }
   if (q && !shown.length) {
     clipPager.slice([]);
-    body.innerHTML = draftHTML + `<tr><td colspan="6" class="empty">No clip matches “${escapeHTML(q)}”.
+    body.innerHTML = draftHTML + `<tr><td colspan="8" class="empty">No clip matches “${escapeHTML(q)}”.
       <button class="btn sm" type="button" data-clear-search>Clear search</button></td></tr>`;
     return;
   }
@@ -297,10 +293,7 @@ $("#clipBody")?.addEventListener("change", (e) => {
     updateBulkBar();
     return;
   }
-  saveClip(collectRow(tr)).then(() => {                // the date feeds the old-field reading of the marks
-    const c = CLIPS.find((x) => x.id === tr.dataset.id), box = c && $(".ws-platforms", tr);
-    if (box) box.innerHTML = platformLinesHTML(c);
-  });
+  saveClip(collectRow(tr));
 });
 
 $("#clipGone")?.addEventListener("click", () => {

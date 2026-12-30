@@ -339,6 +339,7 @@ class WorkspaceRoutes:
                 req.pop("fileUrl", None)
                 req.pop("uploadsView", None)
                 req.pop("sends", None)
+                req.pop("sendsAt", None)
                 req.pop("thumbUrl", None)
                 req.pop("thumbCut", None)
 

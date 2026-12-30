@@ -50,6 +50,15 @@ def states():
     return out
 
 
+def times():
+    """{clip: {platform: epoch seconds}} of the sends still waiting: the date the Library shows for them."""
+    out = {}
+    for j in jobs().values():
+        if j["state"] == "queued" and j.get("when"):
+            out.setdefault(j["clip"], {})[j["platform"]] = j["when"]
+    return out
+
+
 def view(clip):
     with LOCK:
         marks = schedule.uploads_of(schedule.get_row(clip) or {})

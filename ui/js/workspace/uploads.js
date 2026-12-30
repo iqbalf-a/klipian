@@ -8,13 +8,22 @@ const SEND_STATE_TEXT = { queued: "Scheduled", running: "Sending", inbox: "In Ti
 
 const uploadOf = (clip, key) => (clip.uploadsView && clip.uploadsView[key]) || { state: "none", date: "", time: "", url: "" };
 
-/* One platform's line in the Status column: the state (also in words, never only a colour) and what its button does.
+/* One platform's cell in the Clips table: the state (also in words, never only a colour) and what its button does.
    A mark on the clip wins over the publish queue (clip.sends); "done" there with the mark cleared is history. */
 function platformStatus(clip, key) {
   const u = uploadOf(clip, key), sent = (clip.sends || {})[key];
   if (u.state !== "none") return { state: u.state, text: UPLOAD_STATE_TEXT[u.state], action: u.url ? "open" : "" };
   if (SEND_STATE_TEXT[sent]) return { state: sent, text: SEND_STATE_TEXT[sent], action: "check" };
   return { state: "none", text: UPLOAD_STATE_TEXT.none, action: clip.fileUrl ? "upload" : "" };
+}
+
+/* When it is (or goes) up on this platform: the mark's own date and time, else the time of a job waiting in the publish queue. */
+function uploadWhen(clip, key) {
+  const u = uploadOf(clip, key), at = (clip.sendsAt || {})[key];
+  if (u.state !== "none") return { date: u.date, time: u.time };
+  if (!at || (clip.sends || {})[key] !== "queued") return { date: "", time: "" };
+  const d = new Date(at * 1000), p = (n) => String(n).padStart(2, "0");
+  return { date: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`, time: `${p(d.getHours())}:${p(d.getMinutes())}` };
 }
 
 // the filter values: "" (all), "<platform>:none" (not uploaded there), "<platform>:done" (uploaded there)
@@ -27,4 +36,4 @@ function matchesUploadFilter(clip, filter) {
   return want === "done" ? state === "done" : state !== "done";          // "not uploaded" includes scheduled: it is not up yet
 }
 
-if (typeof module !== "undefined" && module.exports) Object.assign(module.exports, { UPLOAD_PLATFORMS, UPLOAD_STATE_TEXT, uploadOf, platformStatus, UPLOAD_FILTERS, matchesUploadFilter });
+if (typeof module !== "undefined" && module.exports) Object.assign(module.exports, { UPLOAD_PLATFORMS, UPLOAD_STATE_TEXT, uploadOf, platformStatus, uploadWhen, UPLOAD_FILTERS, matchesUploadFilter });

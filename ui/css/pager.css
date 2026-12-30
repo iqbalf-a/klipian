@@ -202,6 +202,7 @@ select.ws-input, .pager-size select, .ws-bulk select {
 .stale-banner button:disabled { opacity: .5; cursor: default; }
 
 /* "+ New clip" draft row: marked as not saved yet, with its Save / Cancel. */
+#clipBody tr.ws-draft .ws-fileline { flex-wrap: wrap; }
 #clipBody tr.ws-draft { background: var(--glass-strong); }
 #clipBody tr.ws-draft .ws-input { border-color: var(--text-muted); background-color: var(--bg-1); }
 .ws-draft-actions { display: inline-flex; align-items: center; gap: 8px; }
@@ -334,10 +335,11 @@ dialog.confirm-dlg:has(.bulk-plan) { width: min(560px, calc(100vw - 32px)); }
 .ws-thumbside { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .ws-thumbnone[hidden] { display: none; }
 .ws-thumbnone { flex: none; width: 135px; height: 240px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; border: 1px dashed var(--glass-border, rgba(255,255,255,.15)); border-radius: var(--r-xs); }
-/* one line per platform: its name, its state, its button */
-.ws-platforms { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; min-width: 244px; }
-.ws-pname { font-size: var(--t-12); color: var(--text-muted); }
-.ws-platforms .ws-upchip { justify-self: start; }
+@media (max-width: 1239px) { #clipTable :is(th, td):nth-child(7):not([colspan]) { display: none; } }   /* Created gives its room to the platforms */
+/* one column per platform: its state, and under it its date or its button */
+.ws-upline { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; font-size: var(--t-12); white-space: nowrap; }
+.ws-uplink { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.ws-upchip { white-space: nowrap; }
 .ws-upchip[data-state="failed"] { color: var(--danger); }
 .ws-upchip[data-state="done"] { color: var(--text); border-color: var(--ok); }   /* uploaded is a success: green like Posted */
 .ws-upchip:is([data-state="scheduled"], [data-state="queued"], [data-state="running"], [data-state="inbox"]) { color: var(--text); border-style: dashed; }

@@ -433,11 +433,11 @@ enter your own app credentials and select a Facebook Page with its linked profes
 account or authorize TikTok Desktop. Provider permissions and review still apply. Credentials
 are stored unencrypted under the profile’s local `secrets/` directory. Keep it private.
 
-In **Library → Clips**, the **Status** column has one line per platform. Press **Upload** on the
-TikTok, Instagram or Facebook line and review one MP4 and destination at a time. TikTok gets a draft in its inbox (its API has no schedule), which
+In **Library → Clips**, each platform has its own column: its status, its date and time, and its button. Press **Upload** in the
+TikTok, Instagram or Facebook column and review one MP4 and destination at a time. TikTok gets a draft in its inbox (its API has no schedule), which
 requires finishing in the app. Direct Post requires additional access and consent. Local scheduled
 jobs run sequentially while Klipian is open, including overdue jobs on restart. Press
-**Check** on that line to see or cancel a queued job. Check the provider before retrying an interrupted upload.
+**Check** in that column to see or cancel a queued job. Check the provider before retrying an interrupted upload.
 Manual FB/IG/TT status marks do not enqueue uploads.
 
 ## YouTube upload
@@ -509,7 +509,7 @@ but for what happens **after** a clip becomes an MP4.
 
 | Panel | Contents |
 |---|---|
-| **Clips** | upload schedule (a finished render adds a **Draft** row for its Result, with the title, file, source credit and the post text ready to paste; rendering that Result again updates the same row and never overwrites what you typed): status, title/hook, platform, date & time edited directly in the table; episode source, clip file, description + hashtags, TikTok caption, links, and notes live in a **Detail** dialog per row (the table itself stays to the essential columns, so it never needs horizontal scrolling). Saved to the profile's `schedule/clips.json`. Rows can be ticked for bulk actions (Mark as Posted, Set status, Delete, Upload to YouTube); a pasted YouTube/TikTok link marks a clip Posted; a row whose render file is gone is flagged "file deleted"; **Created** is sortable; deleting asks twice and can be undone |
+| **Clips** | upload schedule (a finished render adds a **Draft** row for its Result, with the title, file, source credit and the post text ready to paste; rendering that Result again updates the same row and never overwrites what you typed): the title/hook is edited directly in the table, with one column per platform (status, date & time, upload); the planned date & time, episode source, clip file, description + hashtags, TikTok caption, links, and notes live in a **Detail** dialog per row (the table itself stays to the essential columns, so it never needs horizontal scrolling). Saved to the profile's `schedule/clips.json`. Rows can be ticked for bulk actions (Mark as Posted, Set status, Delete, Upload to YouTube); a pasted YouTube/TikTok link marks a clip Posted; a row whose render file is gone is flagged "file deleted"; **Created** is sortable; deleting asks twice and can be undone |
 | **Sources** | the raw videos in this profile's `sources/` folder: size, length, when each came in, whether it has a transcript, and which projects use it (**not used** when none does). **Open folder** opens the profile's sources folder. Lengths are read once per file and cached in `workspace/cache/` (shared). Each row has a **Credit** (platform, creator, title, link: where the video came from), kept in the profile's `sources/credits.json`. klipian builds the credit line from it — `Sumber: YouTube Raditya Dika — "Title" (link)` — for the post text and the schedule; Claude is told the source but never writes the line. A credit is attribution, not permission to reuse the video |
 | **Rendered output** | the profile's `out/` as-is — same data source as the History screen in the editor; a file with no schedule row gets **Add to schedule** |
 | **Assets** | the profile's `assets/` folder (**Open folder**): a library of watermarks, logos, banners and templates. A project's Assets screen *imports* from it (it copies the file); a project's own images and sounds live in `projects/<id>/assets/` of the same profile |

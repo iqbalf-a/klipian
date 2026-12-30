@@ -1,6 +1,6 @@
 /* The upload marks per platform (ui/js/workspace/uploads.js): node tests/uploads.test.js */
 const assert = require("assert");
-const { UPLOAD_PLATFORMS, uploadOf, platformStatus, UPLOAD_FILTERS, matchesUploadFilter } = require("../ui/js/workspace/uploads.js");
+const { UPLOAD_PLATFORMS, uploadOf, platformStatus, uploadWhen, UPLOAD_FILTERS, matchesUploadFilter } = require("../ui/js/workspace/uploads.js");
 
 let n = 0;
 const eq = (got, want, what) => { n++; assert.deepStrictEqual(got, want, `${what}: got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`); };
@@ -15,6 +15,12 @@ eq(platformStatus({}, "tiktok").action, "", "no video file, no upload button");
 eq(platformStatus({ fileUrl: "/v.mp4", sends: { tiktok: "inbox" } }, "tiktok"), { state: "inbox", text: "In TikTok inbox", action: "check" }, "a video in the inbox is not sent twice");
 eq(platformStatus({ fileUrl: "/v.mp4", sends: { tiktok: "done" } }, "tiktok").action, "upload", "a cleared mark allows a new upload");
 eq(platformStatus({ ...sched, sends: { tiktok: "inbox" } }, "tiktok").text, "Uploaded", "the mark wins over the queue");
+
+const at = new Date(2026, 11, 31, 19, 5).getTime() / 1000, waiting = { sends: { facebook: "queued" }, sendsAt: { facebook: at } };
+eq(uploadWhen(waiting, "facebook"), { date: "2026-12-31", time: "19:05" }, "a waiting job shows its time");
+eq(uploadWhen({ ...waiting, sends: { facebook: "failed" } }, "facebook"), { date: "", time: "" }, "a failed job has no date");
+eq(uploadWhen({ ...waiting, uploadsView: { facebook: { state: "done", date: "2026-12-30", time: "" } } }, "facebook"), { date: "2026-12-30", time: "" }, "the mark's date wins");
+eq(uploadWhen({}, "youtube"), { date: "", time: "" }, "nowhere, no date");
 
 eq(matchesUploadFilter(gurita, ""), true, "no filter keeps all");
 eq(matchesUploadFilter(gurita, "tiktok:none"), true, "gurita is not on TikTok");
