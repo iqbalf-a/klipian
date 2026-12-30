@@ -2,17 +2,18 @@
    needs every two faces 3 parts apart (makeCast refuses it otherwise); the role samples all differ; a part outside its range is named. */
 import assert from "node:assert/strict";
 import { makeCast } from "../src/ricks3/act.ts";
-import { drawHead, type MouthShape, type Person } from "../src/ricks3/draw.ts";
+import { HEAD_SHAPES, drawHead, type MouthShape, type Person } from "../src/ricks3/draw.ts";
 import { FACE } from "../src/ricks3/rig.ts";
 import { FACE_PARTS, faceDiff, faceProblems } from "../src/ricks3/faces.ts";
-import { ROLE_SAMPLES } from "../src/ricks3/roles.ts";
+import { PORTRAITS } from "../src/ricks3/portraits.ts";
+import { ROLE_SAMPLES, roleProblems } from "../src/ricks3/roles.ts";
 
 let n = 0;
 const yes = (c: boolean, what: string) => { n++; assert.ok(c, what); };
 const a: Person = { skin: "#ffffff", face: "ricks", hair: "short", hairColor: "#222", shirt: "#3d8b5a", shirt2: "#2a6a42", garment: "tee", pants: "#333", shoe: "#333", build: "normal", role: "warga" };
 yes(faceDiff(a, { ...a }).length === 0, "the same person has the same face");
 yes(faceDiff(a, { ...a, hair: "keriting", hairColor: "#a55", hat: "cap", shirt: "#c0392b" }).length === 0, "hair, hat and clothes do not make a different face");
-const one: Partial<Person>[] = [{ head: "kotak" }, { headAspect: 0.89 }, { eyeSize: 1.12 }, { eyeGap: 1.1 }, { eyeHigh: 0.4 }, { lids: 0.15 }, { mouthW: 1.15 }, { mark: "tahi" }, { stubble: true }, { brow: "tebal" }, { mustache: true }, { beard: true }, { glasses: true }];
+const one: Partial<Person>[] = [{ eyeForm: "bundar" }, { head: "kotak" }, { headAspect: 0.89 }, { eyeSize: 1.12 }, { eyeGap: 1.1 }, { eyeHigh: 0.4 }, { lids: 0.15 }, { mouthW: 1.15 }, { mark: "tahi" }, { stubble: true }, { brow: "tebal" }, { mustache: true }, { beard: true }, { glasses: true }];
 yes(one.length === FACE_PARTS.length, "every face part is tried");
 for (const d of one) yes(faceDiff(a, { ...a, ...d }).length === 1, `a change of exactly its step makes a different part: ${JSON.stringify(d)}`);
 yes(faceDiff(a, { ...a, eyeSize: 1.08, mouthW: 1.1 }).length === 0, "a change smaller than the step does not");
@@ -22,6 +23,10 @@ yes(faceProblems([["A", { ...a, eyeSize: 2 }]]).some((s) => s.includes("eyeSize 
 yes(faceProblems(ROLE_SAMPLES.map(([r, p]) => [r, p])).length === 0, "the 22 role samples all have their own face");
 assert.throws(() => makeCast([{ name: "Adi", person: a, at: [0, 0] }, { name: "Bimo", person: { ...a, hair: "keriting" }, at: [2, 0] }], {}), /B121: Adi ~ Bimo/);
 yes(!!makeCast([{ name: "Adi", person: a, at: [0, 0] }, { name: "Bimo", person: { ...a, head: "lancip", lids: 0.3, mark: "bintik" }, at: [2, 0] }], {}), "makeCast takes faces 3 parts apart");
+const samples = PORTRAITS.map(p => ({ ...a, ...p }));
+yes(faceProblems(samples.map(p => [p.hair, p])).length === 0, "each portrait differs in three face parts even without hair");
+yes(samples.every(p => roleProblems(p).length === 0), "the portrait hair fits a general role");
+yes(faceDiff(a, { ...a, eyeForm: "oval" }).length === 0, "older casts use oval eyes");
 const old = { ...a, role: undefined };
 yes(!!makeCast([{ name: "Adi", person: old, at: [0, 0] }, { name: "Bimo", person: old, at: [2, 0] }], {}), "a cast without roles (a video made before B120) is not asked");
 // B209: at every turn of every head the ink of the mouth stays off the head line. A recording canvas gives the two outlines
@@ -39,7 +44,7 @@ const outlines = (p: Person, turn: number, shape: MouthShape) => {
   return { head, mouth };
 };
 const room = ([x, y]: P, o: P[]) => { let d = Infinity, inside = false; for (let i = 0, j = o.length - 1; i < o.length; j = i++) { const [ax, ay] = o[j], [bx, by] = o[i], ex = bx - ax, ey = by - ay, u = Math.min(1, Math.max(0, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey || 1))); d = Math.min(d, Math.hypot(x - ax - u * ex, y - ay - u * ey)); if (by > y !== ay > y && x < ((ax - bx) * (y - by)) / (ay - by) + bx) inside = !inside; } return inside ? d : -d; };
-for (const head of ["bulat", "kotak", "lancip", "lonjong", "lebar"] as const) for (const mouthW of [0.85, 1, 1.35]) for (const shape of ["line", "smirk", "talk", "E", "o", "U", "grin", "shout"] as const) for (const turn of [-1, -0.7, -0.4, 0, 0.4, 0.7, 1]) {
+for (const head of HEAD_SHAPES) for (const mouthW of [0.85, 1, 1.35]) for (const shape of ["line", "smirk", "talk", "E", "o", "U", "grin", "shout"] as const) for (const turn of [-1, -0.7, -0.4, 0, 0.4, 0.7, 1]) {
   const o = outlines({ ...a, head, mouthW }, turn, shape), least = Math.min(...o.mouth.map((q) => room(q, o.head)));
   yes(o.head.length === 65 && o.mouth.length > 9 && least > (shape === "shout" ? 0 : 29), `B209: ${shape} at turn ${turn} on a ${head} head (mouth ${mouthW}) is ${(least / 10).toFixed(1)} % of a head inside`);
 }

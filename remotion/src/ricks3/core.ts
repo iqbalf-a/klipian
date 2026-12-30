@@ -13,6 +13,19 @@ export type Cam = { pos: THREE.Vector3; look: THREE.Vector3; size?: Size; angle?
  *  like a card leaning back to face the camera, but it keeps standing on its spot, so a counter in front still hides it and a wall behind never cuts it. */
 export const cardStretch = (cam: Cam, x: number, soleY: number, z: number, W: number) =>
   Math.min(2, 1 / Math.cos(Math.atan2(Math.abs(cam.pos.y - (soleY + 1.5 * W)), Math.hypot(cam.pos.x - x, cam.pos.z - z))));
+/** B104: elevation as seen by this actor, independent of the shot label.
+ * The upright plane still cancels lens foreshortening. Inside the drawing
+ * project the torso and legs about the soles, leaving the skull round.
+ * A bent pose lowers the plane origin by drop*W, so cancel the extra
+ * displacement of the ankles from the outer plane's stretch as well. */
+export function personView(cam: Cam, x: number, sole: number, z: number, W: number, drop: number) {
+  const stretch = cardStretch(cam, x, sole - drop * W, z, W);
+  const above = cam.pos.y - (sole + (2.47 - drop) * W);
+  const pitch = clamp(Math.atan2(above, Math.hypot(cam.pos.x - x, cam.pos.z - z)) / (Math.PI / 3));
+  const height = 1 - 0.22 * pitch;
+  const offset = (2.54 - drop) * (1 - height) + drop * (1 - 1 / stretch);
+  return { pitch, height, offset, stretch };
+}
 /** a canvas painted by `draw`, as a repeating sRGB texture */
 export function painted(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, rx = 1, ry = 1): THREE.CanvasTexture {
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!);

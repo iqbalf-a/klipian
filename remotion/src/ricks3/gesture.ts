@@ -22,7 +22,7 @@ function held(name: FaceName | null, s: number, seed: number, loose = false): Ge
   if (name === "proud") return g({ back: [0.24, 0.62, 1], front: [0.24, 0.62, 1], lean: -7, dip: -0.03 * Math.max(0, osc(s, 0.6)), feet: [0.25, 0.25] });
   if (name === "smug") return g({ back: [0.24, 0.62, 1], front: [0.64, 0.2 + 0.05 * osc(s, 1.1), 0], lean: -7, feet: [0.13, 0.32] });
   // no face, or a calm one: the weight on one leg, the arms not alike, the weight moves to the other leg now and then
-  if (loose) { const k = EASE.io(clamp(0.5 + 1.6 * Math.sin(s / (0.75 + 0.3 * rnd(seed * 7)) + 6 * rnd(seed * 3)))), o = Math.sin(s * 1.9 + seed); return g({ back: [lerp(0.2, 0.32, k), lerp(0.95, 0.84, k) + 0.02 * o, 0], front: [lerp(0.38, 0.24, k), lerp(0.78, 0.92, k) - 0.02 * o, 0], lean: lerp(-3, 3, k), dip: 0.09 * Math.sin(Math.PI * k), feet: [lerp(0.13, 0.27, k), lerp(0.28, 0.14, k)] }); }
+  if (loose) { const k = EASE.io(clamp(0.5 + 1.6 * Math.sin(s / (0.75 + 0.3 * rnd(seed * 7)) + 6 * rnd(seed * 3)))), o = Math.sin(s * 1.9 + seed); return g({ back: [lerp(0.12, 0.2, k), lerp(1, 0.94, k) + 0.02 * o, 0], front: [lerp(0.25, 0.14, k), lerp(0.91, 0.99, k) - 0.02 * o, 0], lean: lerp(-3, 3, k), dip: 0.018 * Math.sin(Math.PI * k), feet: [0.16, 0.16] }); }
   const k = EASE.io(clamp(0.5 + 2.2 * Math.sin(s / (1.5 + 0.5 * rnd(seed * 7)) + 6 * rnd(seed * 3))));
   return g({ back: [lerp(0.12, 0.2, k), lerp(1.0, 0.93, k), 0], front: [lerp(0.22, 0.13, k), lerp(0.92, 0.99, k), 0], lean: lerp(-1.6, 1.6, k), feet: [lerp(0.13, 0.23, k), lerp(0.24, 0.14, k)] });
 }

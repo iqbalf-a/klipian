@@ -1,8 +1,9 @@
 // Self-check of the ricks3 kit (node scripts/ricks3KitCheck.mts): walks end where they say, feet do not slide, a too-fast walk throws, captions group in 1-3 words, shots cut.
 import assert from "node:assert/strict";
 import { makeCast } from "../src/ricks3/act.ts";
+import { drawBody, shoeProfile, traceLeg, type Pose } from "../src/ricks3/draw.ts";
 import { captionGroups, captionAt } from "../src/ricks3/captionLogic.ts";
-import { camAt, cardStretch, dolly, frame, mod, orbit, tiltTo, V } from "../src/ricks3/core.ts";
+import { camAt, cardStretch, dolly, frame, mod, orbit, personView, tiltTo, V } from "../src/ricks3/core.ts";
 import { KID } from "../src/ricks3/bengkelScene.ts";
 import { ARM, armTo, blendArm, BUILD_BW, FACE, idle, legFront, MOODS } from "../src/ricks3/rig.ts";
 import { fbm, kindOf } from "../src/ricks3/proctex.ts";
@@ -18,6 +19,134 @@ const foot = (t: number) => { const a = w.actors(t)[0], l = a.pose.leg!, st = l[
 let worst = 0; for (let t = 0.3; t < 2.7; t += 1 / 30) { const p = foot(t), q = foot(t + 1 / 30); if (p.id === q.id) worst = Math.max(worst, Math.abs(q.x - p.x)); }
 assert.ok(worst < 0.012, `a planted foot slides ${worst.toFixed(3)} m in one frame`);
 assert.throws(() => makeCast([m], { a: [{ t: 0, walk: [-3, 1], dur: 2 }] }), /B64/);
+// B101: a straight thigh and shin with a single, short rounded joint.
+{
+  for (const side of [-1, 1]) for (const bend of [0, 1]) {
+    const path: number[][] = [];
+    const record = (...args: number[]) => { path.push(args); };
+    const pen = { moveTo: record, lineTo: record, quadraticCurveTo: record };
+    traceLeg(pen, 0, 0, side * 30, 40, 0, 80, 100, bend);
+    assert.deepEqual(path.map(p => p.length), [2, 2, 4, 2]);
+    const [, [tx, ty], [kx, ky, sx, sy]] = path;
+    assert.deepEqual([kx, ky], [side * 30, 40]);
+    assert.deepEqual(path[3], [0, 80]);
+    // Both straight portions cover at least 70% of their segment.
+    assert.ok(ty >= 28 && ty < 40 && sy > 40 && sy <= 52);
+    assert.ok(Math.abs(tx * 40 - ty * kx) < 1e-6);
+    assert.ok(Math.abs(sx * 40 - (80 - sy) * kx) < 1e-6);
+    path.length = 0;
+    traceLeg(pen, 0, 0, 0, 0, 0, 50, 100, bend);
+    assert.deepEqual(path, [[0, 0], [0, 50]]);
+  }
+}
+// B211: a run has flight between alternating contacts. A planted shoe
+// stays in world space even during acceleration and the final brake.
+{
+  const runner = { ...m, W: 0.5, at: [0, 0] as [number, number], lively: true, loose: true };
+  // Each arm reads its prop just before drawing the hand. Trace both around the shirt fill.
+  const layers = (pose: Pose) => {
+    const order: string[] = [];
+    const pen = new Proxy({
+      set fillStyle(value: unknown) { if (value === KID.shirt) order.push("shirt"); },
+      createRadialGradient: () => ({ addColorStop() {} }),
+    }, { get: (o, k) => Reflect.get(o, k) ?? (() => {}) }) as unknown as CanvasRenderingContext2D;
+    drawBody(pen, 0, 0, 100, KID, {
+      ...pose,
+      get propL() { order.push("left"); return pose.propL; },
+      get prop() { order.push("right"); return pose.prop; },
+    }, { x: 0, y: -1 });
+    return order;
+  };
+  for (const [dx, dz] of [[4, 0], [-4, 0], [0, 4], [2.4, 3.2]]) {
+    const cast = makeCast([runner], { a: [{ t: 0, run: [dx, dz], dur: 2 }] });
+    let flights = 0, airborne = false, prev = [NaN, NaN], last = -1;
+    for (let i = 0; i <= 120; i++) {
+      const a = cast.actors(i / 60)[0], legs = a.pose.leg!;
+      if (dx && i > 0 && i < 120) {
+        const order = dx < 0 ? ["right", "shirt", "left"] : ["left", "shirt", "right"];
+        assert.deepEqual(layers(a.pose), order, `arm depth at frame ${i}, dx=${dx}`);
+        const reverse = { pos: V(a.x, 2, a.z - 5), look: V(a.x, 1, a.z) };
+        assert.deepEqual(layers(cast.actors(i / 60, reverse)[0].pose), order.reverse());
+      }
+      const feet = legs.map(l => a.y + (1.2 - a.drop - l[3]) * a.W);
+      if (Math.abs(dx) === 4 && a.y > 0.015) {
+        const leftAhead = legs[0][2] - legs[1][2];
+        const rightHandAhead = a.pose.rArm[2] + a.pose.lArm[2];
+        assert.ok(leftAhead * rightHandAhead > 0, "wrong arm leads during flight");
+      }
+      assert.ok(feet.every(y => y >= -1e-7), "running foot below ground");
+      const flying = feet.every(y => y > 1e-7);
+      if (flying && !airborne) flights++;
+      airborne = flying;
+      const planted = feet.findIndex(y => y < 1e-7);
+      if (planted !== -1 && feet[1 - planted] > 1e-7 && planted !== last) {
+        assert.equal(planted, (last + 1) % 2);
+        last = planted;
+      }
+      prev = legs.map((l, k) => {
+        if (feet[k] > 1e-7) return NaN;
+        const x = a.x + l[2] * a.W;
+        if (Number.isFinite(prev[k])) assert.ok(Math.abs(x - prev[k]) < 1e-6, "running foot slides");
+        return x;
+      });
+      if (i === 0 || i === 120) assert.ok(feet.every(y => Math.abs(y) < 1e-7));
+      if (i > 15 && i < 105) assert.ok(Math.abs(a.pose.footTurn! - dx / 4) < 1e-6);
+    }
+    assert.equal(flights, 6);
+    assert.deepEqual(cast.place("a", 2), [dx, dz]);
+  }
+  const mixed = makeCast([runner], { a: [
+    { t: 0, run: [2.6, 0], dur: 1, prop: { hand: "l", kind: "wrench" } },
+    { t: 1, walk: [3.6, 0], dur: 1 },
+  ] });
+  assert.equal(mixed.actors(0.5)[0].pose.propL, "wrench");
+  assert.equal(mixed.actors(1)[0].pose.propL, undefined);
+  assert.equal(mixed.actors(1)[0].pose.run, undefined);
+  assert.deepEqual(mixed.place("a", 2), [3.6, 0]);
+  assert.throws(() => makeCast([runner], { a: [{ t: 0, run: [2.61, 0], dur: 1 }] }), /B64/);
+  assert.throws(() => makeCast([runner], { a: [{ t: 0, run: [2, 0], dur: 1 }] },
+    [{ id: "post", x: [0.9, 1.1], z: [-0.1, 0.1] }]), /B107/);
+}
+// B128: the shoes track the ground through a camera orbit. A glance leaves both feet planted.
+{
+  const person = { ...m, at: [0, 0] as [number, number], lively: true, loose: true };
+  const standing = makeCast([person], { a: [{ t: -2, attend: [0, 1, 4] }, { t: 0, glance: [4, 1, 0], dur: 1 }] });
+  for (const degrees of [-90, -45, -1, 0, 1, 45, 90]) {
+    const r = degrees * Math.PI / 180;
+    const cam = { pos: V(5 * Math.sin(r), 1, 5 * Math.cos(r)), look: V(0, 1, 0) };
+    const pose = standing.actors(0.6, cam)[0].pose;
+    assert.ok(Math.abs(pose.footTurn! + Math.sin(r)) < 1e-6, `foot heading at ${degrees} degrees`);
+    assert.deepEqual(pose.leg!.map(l => l[2]), standing.actors(-0.1, cam)[0].pose.leg!.map(l => l[2]));
+  }
+  const front = shoeProfile(0), quarter = shoeProfile(0.5), side = shoeProfile(1);
+  assert.equal(front.toe, 0);
+  assert.ok(quarter.toe > 0 && quarter.toe < side.toe && front.depth > quarter.depth && quarter.depth > side.depth);
+  assert.equal(shoeProfile(-0.5).toe, -quarter.toe);
+  const towards = makeCast([person], { a: [{ t: 0, walk: [0, 2], dur: 2 }] });
+  for (let i = 15; i < 105; i++) {
+    const pose = towards.actors(i / 60)[0].pose;
+    assert.equal(pose.footTurn, 0);
+    assert.deepEqual(pose.leg!.map(l => l[2]), [-0.16, 0.16]);
+    const [left, right] = pose.leg!;
+    if (Math.abs(left[3] - right[3]) > 0.18)
+      assert.ok((right[3] - left[3]) * pose.hip! > 0, "weight should move towards the planted foot");
+  }
+  for (const dir of [-1, 1]) {
+    const across = makeCast([person], { a: [{ t: 0, walk: [2 * dir, 0], dur: 2 }] });
+    let low = Infinity, high = -Infinity;
+    for (let i = 15; i < 105; i++) {
+      const pose = across.actors(i / 60)[0].pose;
+      assert.equal(pose.footTurn, dir);
+      // The renderer mirrors the left arm's shoulder-local x.
+      assert.ok(Math.abs(pose.lArm![2] - pose.rArm![2]) < 1e-6);
+      const leftStep = pose.leg![0][2] + 0.16;
+      if (Math.abs(leftStep) > 0.25)
+        assert.ok((pose.rArm![2] - 0.09) * leftStep > 0, "right hand should advance with the left foot");
+      low = Math.min(low, pose.lArm![2]); high = Math.max(high, pose.lArm![2]);
+    }
+    assert.ok(high - low > 0.4);
+  }
+}
 // B107: a walk through a solid or through another person throws; a walk around it does not
 const bench = [{ id: "bench", x: [1, 2] as [number, number], z: [0.8, 1.2] as [number, number] }];
 assert.throws(() => makeCast([m], { a: [{ t: 0, walk: [0, 1], dur: 3 }] }, bench), /B107: a walks through bench/);
@@ -58,6 +187,39 @@ for (const fy of [1.2, 0.95, 0.8]) for (const s of [-1, 1]) { const [kx, , fx] =
   const arm = (g: [number, number, number]) => makeCast([{ name: "k", person: KID, at: [0, 0], W: 0.44 }], { k: [{ t: 0, dur: 5, operate: { grip: () => g, lean: () => 0, height: () => 1.03 } }] }).actors(2, cam)[0];
   const a = arm(K), b = arm(T); assert.ok(a.pose.rArm.every((v, i) => Math.abs(v - b.pose.rArm[i]) < 1e-6), `B102: the arm differs along one camera ray`); assert.ok(b.near, "B102: an operating actor reports the prop it holds"); }
 // B104: a card seen from above is stretched by 1 / cos of the view angle (not squashed), at most 2; at eye level it is not stretched
+{
+  const W = 0.5;
+  const grip = (s: number) => (t: number): [number, number, number] =>
+    [s * 0.15 * Math.cos(t * 0.3), 0.8 + s * 0.15 * Math.sin(t * 0.3), 0.22];
+  const cast = makeCast([{ ...m, W, at: [0, 0], lively: true, loose: true }], { a: [
+    { t: -1, dur: 9, operate: { grip: grip(1), gripL: grip(-1), height: () => 1, lean: () => 5 } },
+  ] });
+  let previous: number[] | undefined, height = 1;
+  for (let i = 0; i <= 180; i++) {
+    const t = i / 60, rad = t * 0.23;
+    const cam = { pos: V(0, 1.1 + 5 * Math.sin(rad), 5 * Math.cos(rad)), look: V(0, 0.8, 0) };
+    const { pose, drop } = cast.actors(t, cam)[0], view = personView(cam, 0, 0, 0, W, drop);
+    assert.ok(view.height <= height && view.height >= 0.78);
+    if (i === 0) assert.equal(view.height, 1);
+    height = view.height;
+    const worldY = (down: number) => W * (-drop + view.stretch * (2.54 - pose.view!.offset - down * pose.view!.height));
+    assert.ok(Math.abs(worldY(2.54 - drop)) < 1e-6, "sole left the ground");
+    const lean = pose.lean! * Math.PI / 180, elbows: number[] = [];
+    for (const s of [-1, 1]) {
+      const arm = s < 0 ? pose.lArm : pose.rArm;
+      elbows.push(arm[0], arm[1]);
+      const u = s * (0.4 * BUILD_BW[KID.build] + arm[2]) * (1 + 0.012 * pose.breath!);
+      const v = (arm[3] - 0.71) * (1 + 0.03 * pose.breath!);
+      const hx = W * (pose.hip! + u * Math.cos(lean) - v * Math.sin(lean));
+      const hy = worldY(1.27 + u * Math.sin(lean) + v * Math.cos(lean));
+      const [x, y, z] = grip(s)(t), q = cam.pos.z / (cam.pos.z - z);
+      assert.ok(Math.hypot(hx - q * x, hy - (cam.pos.y + q * (y - cam.pos.y))) < 1e-5, "hand left the grip");
+    }
+    if (previous) assert.ok(elbows.every((v, k) => Math.abs(v - previous![k]) < 0.05), "elbow flipped");
+    previous = elbows;
+  }
+  assert.ok(height < 0.88);
+}
 { const at = (y: number, d: number) => cardStretch({ pos: V(d, y, 0), look: V(0, 1, 0) }, 0, 0, 0, 0.5); assert.ok(Math.abs(at(0.75, 3) - 1) < 1e-9); assert.ok(Math.abs(at(3.75, 3) - Math.SQRT2) < 1e-9); assert.equal(at(20, 1), 2); }
 // B105: materials are made in code: old ids are aliases, an unknown kind is refused, the noise repeats without a seam
 assert.equal(kindOf("kitchen_wood"), "wood"); assert.equal(kindOf("tiles"), "tiles"); assert.throws(() => kindOf("marble_01"), /unknown material/);
@@ -95,7 +257,7 @@ for (const v of [0.1, 0.5, 0.9]) assert.ok(Math.abs(fbm(0, v, 4, 6, 3) - fbm(1, 
     assert.ok(Math.abs(p.lean!) <= 26.01 && Math.abs(p.lean! - was.lean!) < 14, `B211: ${what}: the lean goes from ${was.lean!.toFixed(1)} to ${p.lean!.toFixed(1)} at frame ${f}`); assert.ok(Math.abs(p.hip! - was.hip!) < 0.17, `B211: ${what}: the hips jump`); was = p; } };
   for (const n of faces) for (const k of faces) calm(`${n} to ${k}`, [{ t: 2, face: n, dur: 0.4 }, { t: 2.4, face: k, dur: 0.8 }]);
   for (const x of [2, -2]) calm(`a walk to ${x}`, [{ t: 2.5, walk: [x, 0], dur: 2 }]);
-  const job = { t: -5, dur: 20, operate: { grip: () => [0.3, 0.7, 0.2], lean: () => 5, height: () => 1 } }, hand = (loose: boolean, t: number) => { const { hip = 0, lean = 0, rArm } = act(loose, [job, { t: 2, face: "laugh", dur: 2 }]).actors(t)[0].pose, r = (lean * Math.PI) / 180, bw = 0.4 * BUILD_BW[KID.build], x = bw + rArm[2], y = -0.81 + rArm[3]; return [hip + x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
+  const job = { t: -5, dur: 20, operate: { grip: () => [0.3, 0.7, 0.2], lean: () => 5, height: () => 1 } }, hand = (loose: boolean, t: number) => { const { hip = 0, lean = 0, breath = 0, rArm } = act(loose, [job, { t: 2, face: "laugh", dur: 2 }]).actors(t)[0].pose, r = (lean * Math.PI) / 180, bw = 0.4 * BUILD_BW[KID.build], x = (bw + rArm[2]) * (1 + 0.012 * breath), y = (-0.71 + rArm[3]) * (1 + 0.03 * breath); return [hip + x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
   for (const t of [1, 2.2, 2.6, 3.4]) { const [a, b] = [hand(true, t), hand(true, t + 0.3)]; assert.ok(Math.abs(a[0] - b[0]) < 0.03, `B211: the hand leaves its grip (${a[0].toFixed(2)}, ${b[0].toFixed(2)})`); }
   assert.equal(act(false, []).actors(3)[0].pose.hip, undefined); }
 // B185: a lively person acts every face with the arms, mirrored for the other side; nothing is NaN or jumps, also when a face cuts into an unfinished one; without `lively` the arms do not react

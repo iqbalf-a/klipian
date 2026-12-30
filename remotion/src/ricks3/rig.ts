@@ -49,23 +49,114 @@ export function legFront(s: number, fx: number, fy: number): Leg {
   return [(hx + fx) / 2 + s * Math.min(0.035, 0.12 * bend), fy * 0.5, fx, fy];
 }
 
-// ---------- body geometry (draw.ts: the head centre is 1.37 W above the hips, the shoulders 0.81 W above them) ----------------------------
+// ---------- body geometry (draw.ts: the head centre is 1.27 W above the hips, the shoulders 0.71 W above them) ----------------------------
 export const BUILD_BW = { slim: 0.5, normal: 0.56, round: 0.66 };
 /** an arm that reaches a WORLD point: root = the figure's x (m), hipY = the hip height above the ground (m), lean = the body lean (deg). Metres in, an arm tuple (W) out. */
-export function reachWorld(p: Person, side: -1 | 1, rootX: number, hipY: number, lean: number, tx: number, ty: number, up = false, W = 0.5) {
-  const a = (lean * Math.PI) / 180, rx = (tx - rootX) / W, ry = (hipY - ty) / W, lx = rx * Math.cos(a) + ry * Math.sin(a), ly = -rx * Math.sin(a) + ry * Math.cos(a);
-  const sx = side * 0.4 * BUILD_BW[p.build], sy = -0.81; return armTo(side * (lx - sx), ly - sy, up);
+export function reachWorld(p: Person, side: -1 | 1, rootX: number, hipY: number, lean: number, tx: number, ty: number, up = false, W = 0.5, breathing = 0) {
+  const a = (lean * Math.PI) / 180, rx = (tx - rootX) / W, ry = (hipY - ty) / W, lx = (rx * Math.cos(a) + ry * Math.sin(a)) / (1 + 0.012 * breathing), ly = (-rx * Math.sin(a) + ry * Math.cos(a)) / (1 + 0.03 * breathing);
+  const sx = side * 0.4 * BUILD_BW[p.build], sy = -0.71;
+  const x = side * (lx - sx), y = ly - sy;
+  if (up) return armTo(x, y, true);
+  // A grip in front can project right over the shoulder. A planar solver
+  // switches between two opposite elbows there. Give the arm some depth
+  // as it folds, then project the outward/downward elbow onto the card.
+  const [upper, lower] = ARM, reach = upper + lower - 0.02;
+  const scale = reach / Math.max(reach, Math.hypot(x, y));
+  const hx = x * scale, hy = y * scale, flat2 = hx * hx + hy * hy;
+  const hz = 0.65 * Math.sqrt((reach + 0.01) ** 2 - flat2);
+  const d2 = flat2 + hz * hz;
+  const along = (upper ** 2 - lower ** 2 + d2) / (2 * d2);
+  const dot = (0.8 * hx + hy) / d2;
+  const ex = 0.8 - dot * hx, ey = 1 - dot * hy;
+  const bend = Math.sqrt(upper ** 2 - along ** 2 * d2) / Math.hypot(ex, ey, dot * hz);
+  return [along * hx + bend * ex, along * hy + bend * ey, hx, hy] as [number, number, number, number];
 }
 
 // ---------- the walk ------------------------------------------------------------------------------------------------------------------
 export const STEP = 1.1;   // the default step length in W: the root travels S (= STEP) W per half cycle; `S` can be set per walk so a walk of any length ends on a whole half cycle
 export type Walk = { legs: [Leg, Leg]; drop: number; armSwing: number; bobLean: number };
 /** phase in cycles (A = the left leg): at phase 0.25 + k/2 both feet are under the hip (the rest pose). `dir` = +1 walks to the screen right. `ramp` 0..1 scales the foot lift (so the walk starts and stops on the ground). */
-export function walkPose(phase: number, dir: number, ramp = 1, S = STEP): Walk {
+export function walkPose(phase: number, dir: number, ramp = 1, S = STEP, lateral = 1): Walk {
   const foot = (u0: number) => { const u = ((u0 % 1) + 1) % 1; if (u < 0.5) return { x: dir * (S / 2) * (1 - 4 * u), lift: 0, st: Math.abs(1 - 4 * u) * (S / 2) }; const v = (u - 0.5) / 0.5; return { x: dir * (-S / 2 + S * EASE.io(v)), lift: 0.26 * Math.sin(Math.PI * v) * ramp, st: -1 }; };
-  const A = foot(phase), B = foot(phase + 0.5), stance = A.st >= 0 ? A : B, hh = Math.sqrt(Math.max(0.5, 1.14 * 1.14 - stance.st * stance.st));
-  const lf = A.x + -0.14, rf = B.x + 0.14;
-  return { legs: [legTo(-1, lf, hh - A.lift, dir), legTo(1, rf, hh - B.lift, dir)], drop: 1.2 - hh, armSwing: Math.cos(2 * Math.PI * phase), bobLean: dir * 3 };
+  const A = foot(phase), B = foot(phase + 0.5), stance = A.st >= 0 ? A : B;
+  // Seen head-on, the hips still descend at contact even when the
+  // projected stride is zero. Rise as the moving foot passes the support.
+  const hh = Math.sqrt(Math.max(0.5, 1.14 * 1.14 - stance.st * stance.st))
+    - 0.045 * (1 - lateral) * Math.cos(2 * Math.PI * phase) ** 2 * ramp;
+  // Project the bend too. A knee pointing at the camera shortens the
+  // visible leg instead of buckling left or right as the camera crosses.
+  const leg = (side: number, f: typeof A): Leg => {
+    const x = f.x + side * 0.16, y = hh - f.lift;
+    const front = legFront(side, x, y), profile = legTo(side, x, y, dir);
+    // The support leg carries the weight almost straight. The knee
+    // comes forward as the heel clears the ground.
+    const bend = lateral * ramp * lerp(0.48, 0.76, clamp(f.lift / 0.26));
+    return [lerp(front[0], profile[0], bend), lerp(front[1], profile[1], bend), x, y];
+  };
+  return { legs: [leg(-1, A), leg(1, B)], drop: 1.2 - hh, armSwing: Math.cos(2 * Math.PI * phase), bobLean: dir * lateral * 3 };
+}
+
+/** B211: a run starts and ends over a planted foot. Ease velocity only on
+ * launch and braking, keeping the middle strides at a steady cadence. */
+export function runProgress(u: number, duration: number) {
+  const edge = Math.min(0.22, 0.14 / duration);
+  const t = Math.min(u, 1 - u);
+  const distance = (t < edge ? t * t / (2 * edge) : t - edge / 2) / (1 - edge);
+  return u < 0.5 ? distance : 1 - distance;
+}
+
+/** q counts steps, with alternating support at integer q. The ground moves
+ * exactly one step per unit q. A shoe counteracts that travel until toe-off. */
+export function runPose(q: number, steps: number, step: number, travel: number, weight: number) {
+  const contact = 0.32, lateral = Math.abs(travel);
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  const foot = (side: number) => {
+    const phase = (q + (side === 1 ? 1 : 0)) % 2;
+    // The two lanes overlap in profile. Change lanes only in the air,
+    // preserving the wide stance at the first and last contact.
+    const lane = (index: number) => side * (index <= 0 || index >= steps ? 0.16 : 0.16 - 0.12 * lateral);
+    if (phase <= contact || phase >= 2 - contact) {
+      const at = Math.round(q);
+      return { x: (at - q) * step * travel + lane(at), lift: 0 };
+    }
+    const v = (phase - contact) / (2 - 2 * contact), arc = Math.sin(Math.PI * v);
+    // The heel folds back under the thigh before the knee drives forward.
+    const from = Math.round(q - phase), u = smooth(v);
+    const x = (step * (2 * u - phase) - 0.27 * arc * arc) * travel + lerp(lane(from), lane(from + 2), u);
+    const lift = arc * (0.55 + 0.16 * Math.cos(Math.PI * v));
+    // The first and last swing cover half a cycle. Start and end at rest.
+    const edge = Math.min(q, steps - q);
+    if (edge >= 0.5) return { x, lift };
+    const k = smooth(2 * edge);
+    return { x: lerp(side * 0.16 + (q < 0.5 ? -edge : edge) * step * travel, x, k), lift: lift * k };
+  };
+  const left = foot(-1), right = foot(1), flight = Math.min(left.lift, right.lift);
+  const bounce = Math.cos(2 * Math.PI * q);
+  const hip = lerp(1.14, 1.005 - 0.075 * bounce, weight);
+  const leg = (s: number, f: typeof left): Leg => {
+    const x = f.x, y = hip - f.lift;
+    const front = legFront(s, x, y), profile = legTo(s, x, y, Math.sign(travel) || 1);
+    const bend = lateral * weight * lerp(0.58, 0.94, clamp(f.lift / 0.44));
+    return [lerp(front[0], profile[0], bend), lerp(front[1], profile[1], bend), x, y];
+  };
+  return {
+    legs: [leg(-1, left), leg(1, right)] as [Leg, Leg],
+    drop: 1.2 - hip + flight, flight, weight,
+    armSwing: -Math.sin(Math.PI * q), bobLean: travel * (16 + 2 * bounce),
+  };
+}
+
+/** Pump from the shoulder with a bent elbow. Local X is mirrored by drawBody.
+ * A carried object stays ahead of the torso while the free hand drives. */
+export function runArm(side: number, swing: number, travel: number, carrying: boolean) {
+  const drive = side * swing * (carrying ? 0.26 : 1);
+  const upper = ((carrying ? -4 : -27) + 54 * drive) * Math.PI / 180;
+  const fore = (71 + 43 * drive) * Math.PI / 180;
+  const reach = side * travel, depth = 1 - Math.abs(travel);
+  const ex = -0.09 + depth * 0.4 + reach * ARM[0] * Math.sin(upper);
+  const ey = ARM[0] * Math.cos(upper);
+  return [ex, ey, ex + reach * ARM[1] * Math.sin(fore) - depth * (0.2 + 0.19 * drive),
+    ey + ARM[1] * Math.cos(fore) - 0.08 * depth * drive];
 }
 
 /** a slow breath, -1..1: one cycle every 3.6 to 4.6 s with its own phase per person, so a cast never breathes together */

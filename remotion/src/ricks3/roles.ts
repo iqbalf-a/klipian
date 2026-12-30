@@ -8,7 +8,7 @@ type Hair = Person["hair"];
 type Item = "rag" | "backpack" | "badge" | "patch" | "idcard" | "tie";
 type Rule = { what: string; men?: true; garment: Garment[]; hat: (Hat | "none")[]; hair?: Hair[]; items: Item[]; must?: [string, (p: Person) => boolean][]; colour?: [string, (p: Person) => boolean][] };
 
-const NEAT: Hair[] = ["short", "cepak", "belah", "sapuan", "bald"];
+const NEAT: Hair[] = ["short", "cepak", "belah", "sapuan", "bald", "klimis", "rata"];
 const lum = (hex: string) => { const n = parseInt(hex.replace("#", "").slice(0, 6), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
 const light = (hex: string) => lum(hex) >= 0.82;
 const dark = (hex: string) => lum(hex) <= 0.32;

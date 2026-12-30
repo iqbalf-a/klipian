@@ -8,7 +8,7 @@ const eq = (k: keyof Person, d: unknown): Same => (a, b) => (a[k] ?? d) === (b[k
 const near = (k: keyof Person, d: number, step: number): Same => (a, b) => Math.abs(Number(a[k] ?? d) - Number(b[k] ?? d)) < step - 1e-9;   // a difference of exactly `step` counts
 /** each part with the step that makes two values read as different on a 1080 x 1920 frame */
 export const FACE_PARTS: [string, Same][] = [
-  ["head", eq("head", "bulat")], ["headAspect", near("headAspect", 0.95, 0.06)], ["eyeSize", near("eyeSize", 1, 0.12)], ["eyeGap", near("eyeGap", 1, 0.1)],
+  ["head", eq("head", "bulat")], ["eyeForm", eq("eyeForm", "oval")], ["headAspect", near("headAspect", 0.95, 0.06)], ["eyeSize", near("eyeSize", 1, 0.12)], ["eyeGap", near("eyeGap", 1, 0.1)],
   ["eyeHigh", near("eyeHigh", 0, 0.4)], ["lids", near("lids", 0, 0.15)], ["mouthW", near("mouthW", 1, 0.15)], ["mark", eq("mark", "")],
   ["stubble", eq("stubble", false)], ["brow", eq("brow", "garis")], ["mustache", eq("mustache", false)], ["beard", eq("beard", false)], ["glasses", eq("glasses", false)],
 ];
