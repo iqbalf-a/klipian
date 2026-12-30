@@ -94,6 +94,7 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - A man who would vanish behind a counter stands **on** it, beside the goods. Leave a gap between the goods for him.
 - Smaller men need more of them and a closer camera. Three to four times as many people fill the same floor. After each wide shot comes a shot in which a man is at least a tenth of the picture's height.
 - Scale the man, his stride, his hop and what he carries together. Give his places in the size of the world, never in his own.
+- A vehicle or machine that a man would steer alone is worked by the crew together: one on the seat, one on each pedal, two on the lever, the rest on the rack. That keeps the real size and gives every man a task.
 - Test: put one frame beside a frame of the fridge and of the bridge video. The man must look as small as there.
 
 ### f. A big thing (bridge, tower, dam)
@@ -101,11 +102,15 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - A true event gets its own old photo: a frame, sepia or grey, and `Plate` with "PLACE, YEAR". Never the story's own men in it.
 - A camera that runs along the thing stays between its cables or beams, so nothing crosses the man.
 - Keep the main witness and the cause visible together from just before impact through the reaction. Check cables, rails and foreground parts against the face at the extremes. Size droplets and debris against the nearest head.
+- A vehicle that rolls: the wheels, pedals and chain turn from the distance on the road, never from the time. A mark on the rim (a red patch) lets the viewer count the turns the voice names.
 - The sun's shadow box follows each shot. One box for a whole valley makes the men's shadows vanish.
 
 ### g. Camera and picture
 - The picture sits 120 px above the middle: `cam.setViewOffset(1080, 1920, 0, 120, 1080, 1920)`. No man in the lowest 30 %, where the caption is.
 - Mark the action verb and the point that explains it. Bring both sides of the action into view before the word begins. Carry the direction of travel across a cut. Verify with captions covered.
+- A rider sits **in** the seat: check the seat, the post and the man together from the side. On a pedal he stands; the sitting pose is only for a seat.
+- In a close-up of a mechanism the men stand behind it or on the far side, and both parts the voice names (both gears, both brake pads) are whole in the frame.
+- Check the last three seconds every 0.2 s: the man who walks back to the first place stays in the picture the whole way, and the camera never passes through a kerb, a step or a wall.
 - One shot per sentence or half sentence. A cut lies on a word, not on a musical beat. A slow move inside every shot.
 
 ### h. Text
@@ -158,6 +163,13 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 | Blocks dug out of the ground flew at the camera and hid the whole building | They come out a hand's breadth and drop: thin slabs, never as deep as the hole |
 | Stones of the roadside hung in the air when the ground was cut open | 16 e: what lies on the ground belongs to the group that is hidden with it |
 | In the old photo a handrail and a hat brim hid the nervous face, and the waiter was cut off at the edge | 16 e: take the foreground rail away; both people of a joke are whole in the picture when the voice says it |
+| A saddle floated above the frame, and the rider above the seat | 16 g: check seat, post and man from the side |
+| Men on the pedals with their legs stretched out as on a chair | 16 g: on a pedal he stands |
+| A man in front of the gears hid the very part the voice explained; the big gear was cut off | 16 g: men behind the mechanism, both parts whole |
+| Pale stones with dark cracks made the road look like giraffe skin | Small soft stones, no outline on the ground's own pattern |
+| The sign "TUTUP" landed 0.1 s before the cut and half outside the frame | A thing with words is whole in the frame at least 0.5 s before the cut |
+| The last walk back to the start left the frame for half a second | 16 g: check the last three seconds every 0.2 s |
+| A camera that rides along went through a wall and a counter for 0.2 s; the sheet of one frame a second did not show it | List the picture jumps of the mp4 (`ffmpeg`, `select='gt(scene,0.12)'`): every big jump is a cut of the shot table |
 | The rhythm version (a cut on every beat, no voice) | "kurang cocok": the voice leads |
 
 ## Before you hand it back
