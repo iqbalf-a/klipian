@@ -7,7 +7,7 @@
     "Auraku Nol, Tapi Timbangannya Meledak di Belakangku",
     "Monster Ini Mengangkat Satu Kota, Kecuali Tempat Dudukku"
   ],
-  "duration": 128.9,
+  "duration": 166.94,
   "thumb": "Auraku *nol*, kok meledak?",
   "captions": true,
   "stage": "round",
@@ -34,7 +34,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 6.1,
+      "dur": 7.03,
       "narration": "Di kota ini, semua orang wajib menimbang auranya. Pas giliranku, jarumnya nggak gerak sama sekali.",
       "text": "Wajib timbang aura",
       "scene": {
@@ -51,7 +51,7 @@
     {
       "id": "berat",
       "kind": "normal",
-      "dur": 9.4,
+      "dur": 12.72,
       "narration": "Timbangannya segede alun-alun. Tukang parkir, auranya seberat truk. Dia berdiri aja, motor-motor minggir sendiri. Tukang sate, seberat paus. Sekali kipas, asapnya jadi naga.",
       "text": "Makin berat, makin ditakuti",
       "scene": {
@@ -68,7 +68,7 @@
     {
       "id": "juara",
       "kind": "normal",
-      "dur": 9.0,
+      "dur": 9.01,
       "narration": "Yang paling berat, Bang Jarot. Jubahnya berkibar terus, padahal nggak ada angin. Jarumnya sampai setengah putaran. Satu putaran penuh? Belum pernah ada.",
       "text": "Rekor setengah putaran",
       "scene": {
@@ -85,7 +85,7 @@
     {
       "id": "aku",
       "kind": "normal",
-      "dur": 8.6,
+      "dur": 10.58,
       "narration": "Kalau aku, tiap duduk di bangku taman, bangkunya patah. Jadi aku makan cilok sambil berdiri. Satu buatku, satu masuk ke tas.",
       "text": "Satu buatku, satu buat tas",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "nol",
       "kind": "normal",
-      "dur": 9.0,
+      "dur": 12.9,
       "narration": "Terus namaku dipanggil. Aku naik. Jarumnya diem. Petugasnya teriak, “Nol!” Satu alun-alun ketawa. Aku cuma bilang, “Oh. Ya udah.” Terus aku pulang.",
       "text": "Nol!",
       "scene": {
@@ -119,7 +119,7 @@
     {
       "id": "ulang",
       "kind": "loose",
-      "dur": 9.0,
+      "dur": 11.61,
       "narration": "Baru sepuluh langkah, petugasnya muter ulang rekaman. Pelan-pelan. Ternyata, jarumnya bukan diem. Jarumnya muter sembilan ribu kali, terus balik lagi ke nol.",
       "text": "Sembilan ribu putaran",
       "scene": {
@@ -136,7 +136,7 @@
     {
       "id": "ledak",
       "kind": "loose",
-      "dur": 4.5,
+      "dur": 6.71,
       "narration": "Krek. Timbangannya meledak di belakangku. Aku nggak nengok. Ciloknya masih panas.",
       "text": "Krek",
       "scene": {
@@ -153,7 +153,7 @@
     {
       "id": "tutup",
       "kind": "loose",
-      "dur": 9.4,
+      "dur": 10.5,
       "narration": "Masalahnya, itu bukan timbangan. Itu tutup. Di bawah kota ini ada monster. Selama ini, mereka nyari orang yang cukup berat buat nahan dia.",
       "text": "Bukan timbangan",
       "scene": {
@@ -170,7 +170,7 @@
     {
       "id": "tangan",
       "kind": "loose",
-      "dur": 10.6,
+      "dur": 12.99,
       "narration": "Tanahnya jebol. Keluar satu tangan, lebih tinggi dari gedung. Bang Jarot lompat, ngeluarin seluruh auranya. Dia mental sampai nabrak bulan. Tukang sate, mental. Naganya ikut mental.",
       "text": "Tangannya keluar",
       "scene": {
@@ -187,7 +187,7 @@
     {
       "id": "duduk",
       "kind": "loose",
-      "dur": 10.6,
+      "dur": 12.84,
       "narration": "Aku nyari tempat duduk. Semua bangku udah patah. Jadi aku duduk di tangan itu. Bum! Tangannya amblas. Awan di atasku kebelah dua. Satu kota langsung hening.",
       "text": "Cuma mau duduk",
       "scene": {
@@ -204,7 +204,7 @@
     {
       "id": "tiga",
       "kind": "loose",
-      "dur": 6.1,
+      "dur": 9.09,
       "narration": "Dari bawah, ada suara berat. “Siapa di atas?” Aku lihat plastik cilokku. “Bentar. Tinggal tiga.”",
       "text": "Tinggal tiga",
       "scene": {
@@ -221,7 +221,7 @@
     {
       "id": "angkat",
       "kind": "loose",
-      "dur": 6.9,
+      "dur": 8.0,
       "narration": "Monsternya ngamuk. Gedung-gedung naik. Jalan raya naik. Satu kota keangkat ke langit. Cuma tempat dudukku yang nggak.",
       "text": "Satu kota keangkat",
       "scene": {
@@ -238,7 +238,7 @@
     {
       "id": "kakak",
       "kind": "result",
-      "dur": 9.8,
+      "dur": 13.46,
       "narration": "Akhirnya dia ngintip dari celah tanah. Bukan ke aku. Ke tasku. Resletingnya kebuka sedikit. Di dalamnya, ada satu mata merah. Monsternya langsung gemetar. “K-Kakak?”",
       "text": "Isi tasku",
       "scene": {
@@ -255,7 +255,7 @@
     {
       "id": "tidur",
       "kind": "result",
-      "dur": 7.8,
+      "dur": 12.51,
       "narration": "Dari dalam tasku, ada yang jawab. “Tidur.” Monsternya turun pelan-pelan. Kotanya ditaruh lagi. Lubangnya dia tutup sendiri, dari dalam.",
       "text": "Tidur",
       "scene": {
@@ -272,7 +272,7 @@
     {
       "id": "lagi",
       "kind": "result",
-      "dur": 11.4,
+      "dur": 16.29,
       "narration": "Besoknya, timbangannya udah baru. Aku disuruh nimbang ulang, kali ini tanpa tas. Jarumnya diem. Petugasnya lega. “Nol beneran.” Aku ambil tasku, terus jalan pulang. Baru sepuluh langkah... krek.",
       "text": "Timbang ulang",
       "scene": {
