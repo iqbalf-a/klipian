@@ -980,6 +980,9 @@ def check_manual() -> tuple[str, str]:
         # the file goes missing: flagged, and the upload says so
         (manual / "Bela_Diri Pagi.mp4").unlink()
         row = schedule.get_row(rid) or {**row}
+        (manual / Path(row["file"]).with_suffix(".jpg").name).write_bytes(b"jpg")
+        if not schedule.with_missing_flags([row])[0].get("thumbUrl"):
+            problems.append("a row whose video is deleted should keep its thumbnail")
         if not schedule.with_missing_flags([row])[0].get("fileMissing") or schedule.row_file(row) is not None:
             problems.append("a manual row whose file is gone should be flagged fileMissing")
         try:

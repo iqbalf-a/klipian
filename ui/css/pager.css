@@ -87,10 +87,9 @@ main.bulk-open { padding-bottom: 96px; }
 /* View + Detail side by side in a row; the View player sized to the video (Shorts are tall). */
 .ws-row-btns { display: inline-flex; align-items: center; gap: 6px; }
 .ws-when { display: flex; flex-direction: column; gap: 4px; }   /* date over time: one column, the row is as tall as its thumbnail anyway */
-/* View over Detail, the delete cross beside them: the narrow actions column leaves its width to Title / hook */
-#clipTable .ws-row-btns { display: grid; grid-template-columns: auto auto; gap: 4px 6px; justify-items: stretch; }
-#clipTable .ws-row-btns .btn { grid-column: 1; }
-#clipTable .ws-row-btns .delete-btn { grid-column: 2; grid-row: 1 / span 2; }
+.profile-menu.ws-rowmenu { position: fixed; inset: auto; margin: 0; min-width: 132px; }
+.ws-rowmenu:not(:popover-open) { display: none; }
+.ws-rowmenu .danger { color: var(--danger); }
 .ws-video-dialog { width: auto; max-width: min(92vw, 720px); }
 .ws-video-dialog video { display: block; max-height: 78vh; max-width: 100%; margin: 0 auto; border-radius: var(--r-s); background: #000; }
 .ws-bulk[hidden] { display: none; }
@@ -122,18 +121,11 @@ select.ws-input, .pager-size select, .ws-bulk select {
   background-position: right 10px center;
 }
 .pager-size select { height: var(--control-h); padding-top: 0; padding-bottom: 0; }
-#clipTable .ws-detail { height: var(--control-h); display: inline-flex; align-items: center; padding: 0 10px; }
-#clipTable .delete-btn { width: var(--control-h); height: var(--control-h); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .ws-created { display: inline-block; white-space: nowrap; }
 
 /* P19 A -- a render file that is gone, and a render file with no schedule row. */
-.ws-gone { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; padding-left: 8px; }
-.ws-gone-tag {
-  font-size: var(--t-11); font-weight: 700; color: var(--danger);
-  border: 1px solid var(--danger); border-radius: 999px; padding: 1px 8px;
-}
-.ws-gone .ws-mini.danger, .ws-add-schedule.danger { color: var(--danger); border-color: var(--danger); }
-.ws-gone-count { color: var(--danger); border-color: var(--danger); }
+.ws-gone-tag { flex: none; font-size: var(--t-11); color: var(--text-faint); }   /* a note, not an error: files are cleared after posting */
+.ws-add-schedule.danger { color: var(--danger); border-color: var(--danger); }
 .ws-row.render {
   grid-template-columns: minmax(0, 1fr) 64px 104px 118px 56px 100px;
 }
@@ -324,11 +316,14 @@ dialog.confirm-dlg:has(.bulk-plan) { width: min(560px, calc(100vw - 32px)); }
 
 /* upload marks per platform (js/workspace/clips.js): small bordered chips, the state in words */
 /* Clips table: the thumbnail is a fixed 9:16 box left of the title; every row has the same minimum height, with or without it */
-.ws-titlecell { display: flex; align-items: center; gap: 8px; min-height: 64px; }
+.ws-titlecell { display: flex; align-items: center; gap: 12px; min-height: 64px; }
 .ws-titletext { min-width: 0; flex: 1; }
+#clipTable .ws-titletext > .ws-input { width: calc(100% + 9px); margin-left: -9px; padding-left: 8px; }   /* its text (not its box) starts where the file name does */
+#clipTable .ws-titletext .ws-fileline { width: 0; min-width: 100%; }   /* a long file name is cut, it never widens the table */
 .ws-cutnote { display: inline-block; align-self: flex-start; margin-top: 3px; padding: 0 5px; font-size: var(--t-11); line-height: 16px; color: var(--text-faint); border: 1px solid var(--glass-border, rgba(255,255,255,.15)); border-radius: var(--r-xs); }
 .ws-cutnote[hidden] { display: none; }
-.ws-rowthumb { flex: none; width: 36px; height: 64px; object-fit: cover; border: 1px solid var(--glass-border, rgba(255,255,255,.15)); border-radius: var(--r-xs); }
+span.ws-rowthumb { border-style: dashed; }   /* no picture: the same box, so every row lines up */
+.ws-rowthumb { flex: none; box-sizing: border-box; width: 36px; height: 64px; object-fit: cover; border: 1px solid var(--glass-border, rgba(255,255,255,.15)); border-radius: var(--r-xs); }
 /* Detail: the card in its real 9:16 shape on the left, its text and buttons on the right (stacked on narrow widths) */
 .ws-thumbdetail { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
 .ws-thumbdetail .ws-thumb { flex: none; width: auto; height: 240px; aspect-ratio: 9 / 16; object-fit: contain; border: 1px solid var(--glass-border, rgba(255,255,255,.15)); border-radius: var(--r-xs); }

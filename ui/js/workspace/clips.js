@@ -101,14 +101,11 @@ function summarizeClips() {
    it is not stored). Draft and Ready: the row is probably not wanted, so it can be
    Discarded or deleted (each asks twice). Posted and Scheduled: just a note -- the
    row is the record of what was posted, and deleting the local file afterwards is normal. */
+const isOpenClip = (c) => c.status === "Draft" || c.status === "Ready" || !c.status;
 function goneTagHTML(c) {
   if (!c.fileMissing) return "";
-  const open = c.status === "Draft" || c.status === "Ready" || !c.status;
-  return `<div class="ws-gone">
-      <span class="ws-gone-tag" title="${open ? "The render file is no longer in out/: this clip may not be wanted any more." : "The render file is no longer in out/. Normal after posting: this row is the record of it."}">file deleted</span>
-      ${open ? `<button class="btn sm" type="button" data-gone="discard">Discard</button>
-      <button class="btn sm" type="button" data-gone="delete">Delete row</button>` : ""}
-    </div>`;
+  const unsent = isOpenClip(c) && !UPLOAD_PLATFORMS.some((p) => uploadOf(c, p.key).state === "done");      // uploaded somewhere: the file did its job
+  return `<span class="ws-gone-tag" title="${unsent ? "The render file is no longer in out/: this clip may not be wanted any more." : "The render file is no longer in out/. Normal after posting: this row is the record of it."}">${unsent ? `<span aria-hidden="true">⚠\uFE0E</span> ` : ""}file deleted</span>`;
 }
 
 /* A row that holds nothing yet: no title, file, link, text or notes. */
@@ -157,7 +154,7 @@ function warnChipHTML(c) {
 /* A clip with a video of its own (chosen by hand, kept in out/manual/, or rendered on /remotion into out/motion/) shows its file name under the title. */
 function fileLineHTML(c) {
   if ((c.fileFolder !== "manual" && c.fileFolder !== "motion") || !c.file) return "";
-  return `<div class="ws-fileline"><span class="data" title="out/${escapeHTML(c.fileFolder)}/${escapeHTML(c.file)}">${escapeHTML(c.file)}</span></div>`;
+  return `<span class="data" title="out/${escapeHTML(c.fileFolder)}/${escapeHTML(c.file)}">${escapeHTML(c.file)}</span>`;
 }
 
 /* One column per platform: its state, and under it its own date or its button. A click on the state opens the small mark dialog. */
@@ -182,16 +179,23 @@ function stageTagHTML(c) {
   return `<span class="ws-cutnote ws-status" data-v="${v}" title="Clip status: change it in Detail">${v}</span> `;
 }
 
+/* The row's one button: a native popover, so Esc and a click elsewhere close it. The items keep their data-action, handled on #clipBody. */
+function rowMenuHTML(c, who) {
+  const item = (attr, text) => `<button type="button" ${attr}>${text}</button>`;
+  return `<button class="btn sm" type="button" popovertarget="rowMenu-${c.id}" aria-label="Actions: ${who}">Actions <span aria-hidden="true">▾</span></button>
+    <div class="profile-menu ws-rowmenu" id="rowMenu-${c.id}" popover>${c.fileUrl ? item('data-action="view"', "View video") : ""}${item('data-action="detail"', "Detail")}${c.fileMissing && isOpenClip(c) ? item('data-gone="discard"', "Discard") : ""}${item('data-action="delete" class="danger"', "Delete")}</div>`;
+}
+
 function row(c) {
   const who = escapeHTML(c.title || "untitled clip");
   const td = "px-2 py-1 border-b border-glass-border";    // centred by pager.css
   return `
     <tr class="hover:bg-glass" data-id="${c.id}"${SELECTED.has(c.id) ? " data-selected" : ""}>
       <td class="${td}"><input type="checkbox" data-select aria-label="Select clip: ${who}"${SELECTED.has(c.id) ? " checked" : ""}></td>
-      <td class="${td}"><div class="ws-titlecell">${c.thumbUrl ? `<img class="ws-rowthumb" src="${escapeHTML(c.thumbUrl + "&w=72")}" width="36" height="64" alt="Thumbnail: ${who}" loading="lazy">` : ""}<div class="ws-titletext"><input class="ws-input" type="text" data-field="title" aria-label="Title: ${who}" value="${escapeHTML(c.title || "")}">${goneTagHTML(c)}${fileLineHTML(c)}${stageTagHTML(c)}${c.thumbError ? `<span class="ws-cutnote" title="${escapeHTML(c.thumbError)}">no thumbnail: ${escapeHTML(c.thumbError.slice(0, 50))}</span>` : ""}${c.thumbCut ? `<span class="ws-cutnote" title="The thumbnail text is a shortened title or hook: open Detail and check it">text cut: check</span>` : ""}</div></div></td>
+      <td class="${td}"><div class="ws-titlecell">${c.thumbUrl ? `<img class="ws-rowthumb" src="${escapeHTML(c.thumbUrl + "&w=72")}" width="36" height="64" alt="Thumbnail: ${who}" loading="lazy">` : `<span class="ws-rowthumb" title="No thumbnail"></span>`}<div class="ws-titletext"><input class="ws-input" type="text" data-field="title" aria-label="Title: ${who}" value="${escapeHTML(c.title || "")}"><div class="ws-fileline">${fileLineHTML(c)}${goneTagHTML(c)}</div>${stageTagHTML(c)}${c.thumbError ? `<span class="ws-cutnote" title="${escapeHTML(c.thumbError)}">no thumbnail: ${escapeHTML(c.thumbError.slice(0, 50))}</span>` : ""}${c.thumbCut ? `<span class="ws-cutnote" title="The thumbnail text is a shortened title or hook: open Detail and check it">text cut: check</span>` : ""}</div></div></td>
       ${platformCellsHTML(c, td)}
       <td class="${td}"><span class="data ws-created" title="${escapeHTML(timeAgo(c.createdAt || c.at))}">${fmtCreated(c.createdAt || c.at)}</span></td>
-      <td class="${td}"><span class="ws-row-btns">${c.fileUrl ? `<button class="btn sm" data-action="view" type="button" title="Play this clip's video">View</button>` : ""}<button class="btn sm" data-action="detail" type="button">Detail</button><button class="delete-btn" data-action="delete" type="button" title="Delete this clip">✕</button></span></td>
+      <td class="${td}">${rowMenuHTML(c, who)}</td>
     </tr>`;
 }
 
@@ -302,27 +306,27 @@ $("#clipGone")?.addEventListener("click", () => {
   drawClips();
 });
 
-/* Discard / Delete row on a row whose file is gone: asked first (a dialog), so one stray click
-   changes nothing. */
+/* The open row menu sits under its button (over it when there is no room below); a scroll closes it, a choice too. */
+$("#clipBody")?.addEventListener("toggle", (e) => {
+  if (e.newState !== "open" || !e.target.matches(".ws-rowmenu")) return;
+  const m = e.target, b = m.previousElementSibling.getBoundingClientRect(), below = b.bottom + 4;
+  m.style.left = `${Math.max(8, b.right - m.offsetWidth)}px`;
+  m.style.top = `${below + m.offsetHeight > innerHeight ? b.top - 4 - m.offsetHeight : below}px`;
+}, true);
+const closeRowMenu = () => document.querySelector(".ws-rowmenu:popover-open")?.hidePopover();
+document.addEventListener("scroll", closeRowMenu, true);
+$("#clipBody")?.addEventListener("click", (e) => { if (e.target.closest(".ws-rowmenu button")) closeRowMenu(); }, true);
+
+/* Discard on a row whose file is gone: asked first (a dialog), so one stray click changes nothing. */
 $("#clipBody")?.addEventListener("click", async (e) => {
-  const gone = e.target.closest("[data-gone]");
-  if (!gone) return;
-  e.stopImmediatePropagation();
-  const tr = gone.closest("tr[data-id]");
+  const gone = e.target.closest("[data-gone]"), tr = gone?.closest("tr[data-id]");
   if (!tr) return;
   const gtitle = (CLIPS.find((x) => x.id === tr.dataset.id)?.title || "").trim() || "(untitled)";
-  const discard = gone.dataset.gone === "discard";
-  if (!(await confirmDialog(discard
-    ? { title: "Discard this clip?", message: `${gtitle}: its video file is gone. It is marked Discarded and stays in the table.`, confirmText: "Discard" }
-    : { title: "Delete this clip?", message: `${gtitle}: its video file is gone.` }))) return;
-  if (discard) {
-    const clip = collectRow(tr);
-    clip.status = "Discarded";
-    if (await saveClip(clip)) drawClips();
-  } else {
-    await deleteClips([tr.dataset.id]);          // asked already; Undo follows
-  }
-}, true);
+  if (!(await confirmDialog({ title: "Discard this clip?", message: `${gtitle}: its video file is gone. It is marked Discarded and stays in the table.`, confirmText: "Discard" }))) return;
+  const clip = collectRow(tr);
+  clip.status = "Discarded";
+  if (await saveClip(clip)) drawClips();
+});
 
 /* "View": the clip's video in a player dialog (only rows whose file is on disk have the button). */
 const videoDialog = $("#clipVideoDialog");
@@ -392,7 +396,7 @@ $("#clipBody")?.addEventListener("click", async (e) => {
   await deleteClips([id]);
 });
 
-/* One delete for the row's x, "Delete row" and "Delete selected": the server keeps
+/* One delete for the row menu's Delete and "Delete selected": the server keeps
    what it deleted (clips.trash.json), and the notice offers Undo for a few seconds.
    Undo puts the rows back exactly as they were -- every column, createdAt included,
    in the same place. fetch() does not reject on 4xx/5xx, so the body is read: a
