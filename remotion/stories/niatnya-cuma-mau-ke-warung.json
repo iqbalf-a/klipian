@@ -7,12 +7,12 @@
     "Warungnya Mau Tutup, Terus Kamu Bikin Ini",
     "Cuma Mau ke Warung, Kok Repot Banget?"
   ],
-  "duration": 86.0,
+  "duration": 86.5,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 5.5,
+      "dur": 5.32,
       "narration": "Kamu cuma mau ke warung. Masalahnya, jauh, dan bentar lagi tutup.",
       "text": "Mau ke warung",
       "scene": {
@@ -30,7 +30,7 @@
     {
       "id": "papan",
       "kind": "normal",
-      "dur": 8.0,
+      "dur": 7.58,
       "narration": "Jalan kaki nggak bakal sempat. Jadi kamu pasangi papan dua roda. Duduk, terus dorong pakai kaki.",
       "text": "+ Dua roda",
       "scene": {
@@ -48,7 +48,7 @@
     {
       "id": "pedal",
       "kind": "normal",
-      "dur": 8.0,
+      "dur": 8.34,
       "narration": "Eh, kakimu tetap lari. Capek! Jadi kamu pasang pedal di roda depan. Kaki naik, tinggal genjot.",
       "text": "Capek! + Pedal",
       "scene": {
@@ -66,7 +66,7 @@
     {
       "id": "besar",
       "kind": "normal",
-      "dur": 8.0,
+      "dur": 9.32,
       "narration": "Tapi sekali genjot, rodanya cuma muter sekali. Pelan. Jadi rodanya kamu gedein. Sekali genjot, langsung jauh.",
       "text": "Pelan! + Roda raksasa",
       "scene": {
@@ -84,7 +84,7 @@
     {
       "id": "jatuh",
       "kind": "normal",
-      "dur": 6.0,
+      "dur": 5.12,
       "narration": "Eh, duduknya jadi tinggi banget. Kena satu batu, kamu nyungsep ke depan.",
       "text": "Nyungsep!",
       "scene": {
@@ -102,7 +102,7 @@
     {
       "id": "rantai",
       "kind": "normal",
-      "dur": 12.0,
+      "dur": 11.68,
       "narration": "Jadi dua rodanya kamu samain. Pedalnya pindah ke tengah, disambung rantai. Gigi depannya tiga kali lipat gigi belakang. Sekali genjot, rodanya muter tiga kali.",
       "text": "+ Rantai: 1 jadi 3",
       "scene": {
@@ -120,7 +120,7 @@
     {
       "id": "angin",
       "kind": "normal",
-      "dur": 13.0,
+      "dur": 12.08,
       "narration": "Tapi roda kecil, semua batunya kerasa. Badanmu ikut gemeteran. Jadi bannya kamu isi angin. Tahun 1887, dokter hewan di Belfast bikin ini buat roda tiga anaknya.",
       "text": "Gemeteran! + Ban angin",
       "scene": {
@@ -138,7 +138,7 @@
     {
       "id": "turun",
       "kind": "normal",
-      "dur": 5.5,
+      "dur": 7.22,
       "narration": "Mulus, kenceng. Aman? Belum. Jalannya turunan, dan kamu nggak bisa berhenti!",
       "text": "Nggak bisa berhenti!",
       "scene": {
@@ -156,7 +156,7 @@
     {
       "id": "rem",
       "kind": "normal",
-      "dur": 7.0,
+      "dur": 7.76,
       "narration": "Jadi kamu pasang rem. Tuas ditarik, karetnya jepit roda. Berhenti, pas di depan warung.",
       "text": "+ Rem",
       "scene": {
@@ -174,7 +174,7 @@
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 5.0,
+      "dur": 5.74,
       "narration": "Padahal niatmu cuma mau ke warung. Sekarang kamu punya sepeda.",
       "text": "Jadi sepeda",
       "scene": {
@@ -192,7 +192,7 @@
     {
       "id": "tapi",
       "kind": "normal",
-      "dur": 7.0,
+      "dur": 5.54,
       "narration": "Tinggal satu masalah. Warungnya udah tutup. Sepedanya dipinjam kuli, besok kamu jalan kaki lagi.",
       "text": "Tapi...",
       "scene": {
@@ -210,7 +210,7 @@
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1,
+      "dur": 0.8,
       "narration": "",
       "text": "",
       "scene": {
