@@ -7,12 +7,12 @@
     "Uang Seratus Ribu Ini Terus Ngikutin Aku di Pantai",
     "Aku Coba Nawar Uang yang Ngapung di Laut, Kok Dikasih?"
   ],
-  "duration": 123.25,
+  "duration": 141.76,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 7.14,
+      "dur": 8.29,
       "narration": "Di kota ini, dilarang ngambil barang yang ngapung di laut. Masalahnya, dari tadi ada duit seratus ribu ngikutin aku.",
       "text": "Jangan ambil yang ngapung!",
       "scene": {
@@ -29,7 +29,7 @@
     {
       "id": "selera",
       "kind": "normal",
-      "dur": 10.9,
+      "dur": 9.75,
       "narration": "Tiap orang yang lewat pantai, beda lagi barang yang muncul. Pas Bu Mimin lewat, ngapung satu set panci. Pas kurir lewat, muncul orang yang dari pagi nggak bisa dihubungi.",
       "text": "Kok tahu kesukaan kita?",
       "scene": {
@@ -46,7 +46,7 @@
     {
       "id": "dermaga",
       "kind": "normal",
-      "dur": 11.28,
+      "dur": 14.07,
       "narration": "Aku tiap sore mancing di ujung dermaga. Kemarin dapet ikan kerapu segede jempol. Sebelum kulepas, aku foto dulu. Tanganku kulurusin sampai ikannya mepet kamera. Di foto, gedean ikannya daripada aku!",
       "text": "Gedean ikannya!",
       "scene": {
@@ -63,7 +63,7 @@
     {
       "id": "tawar",
       "kind": "normal",
-      "dur": 7.89,
+      "dur": 8.19,
       "narration": "Nah, aku lagi nabung buat beli pancingan baru. Kurang dua ratus ribu. Aku jongkok di depan duit tadi. “Seratus lagi, deh.”",
       "text": "Bisa ditawar?",
       "scene": {
@@ -80,7 +80,7 @@
     {
       "id": "kembalian",
       "kind": "normal",
-      "dur": 3.76,
+      "dur": 5.7,
       "narration": "Duitnya tenggelam. Sebentar kemudian, muncul dua lembar. Lah, bisa nawar!",
       "text": "Pas dua ratus",
       "scene": {
@@ -97,7 +97,7 @@
     {
       "id": "akal",
       "kind": "normal",
-      "dur": 7.89,
+      "dur": 8.85,
       "narration": "Aku ambil serokan, terus kuangkat duitnya dari jauh. Aman. Begitu tanganku masuk serokan, kedua lembar duit itu langsung melilit pergelangan tanganku.",
       "text": "Masuk serokan",
       "scene": {
@@ -114,7 +114,7 @@
     {
       "id": "tarik",
       "kind": "normal",
-      "dur": 9.4,
+      "dur": 9.11,
       "narration": "Aku ketarik ke laut! Untung aku sempat megang tali kapal. Satu kapal ikut keseret. Di belakangnya ada tujuh kapal lagi. Semuanya masih diikat jadi satu!",
       "text": "Tarik!",
       "scene": {
@@ -131,7 +131,7 @@
     {
       "id": "lepas",
       "kind": "normal",
-      "dur": 8.65,
+      "dur": 9.71,
       "narration": "Mendadak tarikannya kendur. Eh, aku kenal trik ini. Kalau dapet ikan gede, aku juga suka ngulur senar dulu. Begitu ikannya capek, baru aku...",
       "text": "Kok kendur?",
       "scene": {
@@ -148,7 +148,7 @@
     {
       "id": "gulung",
       "kind": "normal",
-      "dur": 8.65,
+      "dur": 10.18,
       "narration": "Gulung! Peganganku lepas. Aku melesat ke dasar laut! Gelembung udara membungkus kepalaku. Di tengah jalan, aku nyalip kurir tadi. Dia masih ngejar orangnya.",
       "text": "Gulung!",
       "scene": {
@@ -165,7 +165,7 @@
     {
       "id": "lomba",
       "kind": "result",
-      "dur": 8.27,
+      "dur": 8.61,
       "narration": "Di bawahku, ribuan ikan duduk di pinggir jurang sambil megang joran. Ujung jorannya menghadap ke atas. Astaga. Mereka lagi lomba mancing manusia!",
       "text": "Lomba mancing manusia",
       "scene": {
@@ -182,7 +182,7 @@
     {
       "id": "ukur",
       "kind": "normal",
-      "dur": 9.77,
+      "dur": 10,
       "narration": "Dua ekor tuna sebesar truk membaringkanku di meja ukur. Di papan tertulis, tangkapan di bawah satu setengah meter wajib dilepas. Waduh. Tinggiku pas satu setengah meter.",
       "text": "Minimal satu setengah meter",
       "scene": {
@@ -199,7 +199,7 @@
     {
       "id": "sandal",
       "kind": "normal",
-      "dur": 6.77,
+      "dur": 9.87,
       "narration": "Juri mulai ngitung. Tiga. Dua. Eh, tunggu. Aku masih pakai sandal! Langsung kukibaskan kedua kakiku. Sandalnya copot. Satu!",
       "text": "Tiga detik lagi",
       "scene": {
@@ -216,7 +216,7 @@
     {
       "id": "potret",
       "kind": "result",
-      "dur": 12.03,
+      "dur": 17.37,
       "narration": "Satu meter empat puluh tujuh! Jurinya geleng-geleng. “Kekecilan, lepasin aja.” Tapi sebelum dilepas, kedua tuna tadi minta foto bareng. Aku diangkat, terus disodorin sampai mukaku mepet kamera. Lah, itu kan trik aku!",
       "text": "Foto dulu",
       "scene": {
@@ -233,7 +233,7 @@
     {
       "id": "pulang",
       "kind": "normal",
-      "dur": 7.14,
+      "dur": 8.14,
       "narration": "Aku dilempar sampai mendarat di dermaga. Baru tiga langkah aku jalan pulang, dua lembar seratus ribu tadi muncul lagi.",
       "text": "Balik ke dermaga",
       "scene": {
@@ -250,7 +250,7 @@
     {
       "id": "susu",
       "kind": "result",
-      "dur": 3.01,
+      "dur": 3.22,
       "narration": "Sekarang, di sebelahnya ada sekotak susu peninggi badan.",
       "text": "Kali ini ada bonus",
       "scene": {
