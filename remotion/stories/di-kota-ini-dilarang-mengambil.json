@@ -1,0 +1,302 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Dilarang Mengambil Barang yang Mengapung di Laut",
+  "titles": [
+    "Di Kota Ini, Dilarang Mengambil Barang yang Mengapung di Laut",
+    "Uang Seratus Ribu Ini Terus Ngikutin Aku di Pantai",
+    "Aku Coba Nawar Uang yang Ngapung di Laut, Kok Dikasih?"
+  ],
+  "duration": 123.25,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 7.14,
+      "narration": "Di kota ini, dilarang ngambil barang yang ngapung di laut. Masalahnya, dari tadi ada duit seratus ribu ngikutin aku.",
+      "text": "Jangan ambil yang ngapung!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jangan ambil yang ngapung!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "selera",
+      "kind": "normal",
+      "dur": 10.9,
+      "narration": "Tiap orang yang lewat pantai, beda lagi barang yang muncul. Pas Bu Mimin lewat, ngapung satu set panci. Pas kurir lewat, muncul orang yang dari pagi nggak bisa dihubungi.",
+      "text": "Kok tahu kesukaan kita?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok tahu kesukaan kita?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "dermaga",
+      "kind": "normal",
+      "dur": 11.28,
+      "narration": "Aku tiap sore mancing di ujung dermaga. Kemarin dapet ikan kerapu segede jempol. Sebelum kulepas, aku foto dulu. Tanganku kulurusin sampai ikannya mepet kamera. Di foto, gedean ikannya daripada aku!",
+      "text": "Gedean ikannya!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gedean ikannya!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tawar",
+      "kind": "normal",
+      "dur": 7.89,
+      "narration": "Nah, aku lagi nabung buat beli pancingan baru. Kurang dua ratus ribu. Aku jongkok di depan duit tadi. “Seratus lagi, deh.”",
+      "text": "Bisa ditawar?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bisa ditawar?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kembalian",
+      "kind": "normal",
+      "dur": 3.76,
+      "narration": "Duitnya tenggelam. Sebentar kemudian, muncul dua lembar. Lah, bisa nawar!",
+      "text": "Pas dua ratus",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pas dua ratus"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akal",
+      "kind": "normal",
+      "dur": 7.89,
+      "narration": "Aku ambil serokan, terus kuangkat duitnya dari jauh. Aman. Begitu tanganku masuk serokan, kedua lembar duit itu langsung melilit pergelangan tanganku.",
+      "text": "Masuk serokan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masuk serokan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tarik",
+      "kind": "normal",
+      "dur": 9.4,
+      "narration": "Aku ketarik ke laut! Untung aku sempat megang tali kapal. Satu kapal ikut keseret. Di belakangnya ada tujuh kapal lagi. Semuanya masih diikat jadi satu!",
+      "text": "Tarik!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tarik!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lepas",
+      "kind": "normal",
+      "dur": 8.65,
+      "narration": "Mendadak tarikannya kendur. Eh, aku kenal trik ini. Kalau dapet ikan gede, aku juga suka ngulur senar dulu. Begitu ikannya capek, baru aku...",
+      "text": "Kok kendur?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok kendur?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gulung",
+      "kind": "normal",
+      "dur": 8.65,
+      "narration": "Gulung! Peganganku lepas. Aku melesat ke dasar laut! Gelembung udara membungkus kepalaku. Di tengah jalan, aku nyalip kurir tadi. Dia masih ngejar orangnya.",
+      "text": "Gulung!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gulung!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lomba",
+      "kind": "result",
+      "dur": 8.27,
+      "narration": "Di bawahku, ribuan ikan duduk di pinggir jurang sambil megang joran. Ujung jorannya menghadap ke atas. Astaga. Mereka lagi lomba mancing manusia!",
+      "text": "Lomba mancing manusia",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lomba mancing manusia"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ukur",
+      "kind": "normal",
+      "dur": 9.77,
+      "narration": "Dua ekor tuna sebesar truk membaringkanku di meja ukur. Di papan tertulis, tangkapan di bawah satu setengah meter wajib dilepas. Waduh. Tinggiku pas satu setengah meter.",
+      "text": "Minimal satu setengah meter",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Minimal satu setengah meter"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sandal",
+      "kind": "normal",
+      "dur": 6.77,
+      "narration": "Juri mulai ngitung. Tiga. Dua. Eh, tunggu. Aku masih pakai sandal! Langsung kukibaskan kedua kakiku. Sandalnya copot. Satu!",
+      "text": "Tiga detik lagi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiga detik lagi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "potret",
+      "kind": "result",
+      "dur": 12.03,
+      "narration": "Satu meter empat puluh tujuh! Jurinya geleng-geleng. “Kekecilan, lepasin aja.” Tapi sebelum dilepas, kedua tuna tadi minta foto bareng. Aku diangkat, terus disodorin sampai mukaku mepet kamera. Lah, itu kan trik aku!",
+      "text": "Foto dulu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Foto dulu"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pulang",
+      "kind": "normal",
+      "dur": 7.14,
+      "narration": "Aku dilempar sampai mendarat di dermaga. Baru tiga langkah aku jalan pulang, dua lembar seratus ribu tadi muncul lagi.",
+      "text": "Balik ke dermaga",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Balik ke dermaga"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "susu",
+      "kind": "result",
+      "dur": 3.01,
+      "narration": "Sekarang, di sebelahnya ada sekotak susu peninggi badan.",
+      "text": "Kali ini ada bonus",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kali ini ada bonus"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Dari tadi uang seratus ribu ngikutin aku di pinggir pantai. Aku iseng minta tambah seratus ribu lagi. Duitnya tenggelam sebentar, terus muncul dua lembar.",
+    "hashtags": [
+      "#mancing",
+      "#ceritaabsurd",
+      "#shorts"
+    ]
+  },
+  "thumb": "Kok duitnya *ngikutin* aku?",
+  "needs": [
+    "Kota pesisir dengan dermaga, delapan kapal terikat dan warung alat pancing",
+    "Serokan, dua lembar uang yang bisa melilit, sandal tebal dan kotak susu",
+    "Kurir dengan paket dan penerimanya, Bu Mimin dan satu set panci",
+    "Jurang bawah laut, gelembung udara, tribun ikan dan joran mengarah ke permukaan",
+    "Dua tuna raksasa, juri, meja ukur dan kamera untuk foto tangkapan"
+  ],
+  "stage": "round",
+  "captions": true,
+  "music": {
+    "track": "none"
+  }
+}
