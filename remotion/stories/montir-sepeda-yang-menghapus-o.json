@@ -9,12 +9,12 @@
     "Empat Sepeda, Dua Tisu Hitam, Siapa yang Kalah?"
   ],
   "thumb": "Oli baru kok malah *dilap*?",
-  "duration": 100,
+  "duration": 107.94,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.5,
+      "dur": 2.86,
       "narration": "Mas Aji mengelap oli baru di dua rantai.",
       "text": "Oli baru malah dilap",
       "scene": {
@@ -32,7 +32,7 @@
     {
       "id": "taruhan",
       "kind": "normal",
-      "dur": 4.8,
+      "dur": 5.3,
       "narration": "Aji dan Bang Ucup bertaruh, yang kalah nyuci tujuh belas sepeda.",
       "text": "17 sepeda sewaan",
       "scene": {
@@ -50,7 +50,7 @@
     {
       "id": "lap",
       "kind": "normal",
-      "dur": 5.3,
+      "dur": 6.18,
       "narration": "Ucup ngakak, \"Yang diservis sepedanya apa kain lapnya?\" Aji cuma melipat lapnya.",
       "text": "Servis kain lap",
       "scene": {
@@ -68,7 +68,7 @@
     {
       "id": "kilap",
       "kind": "normal",
-      "dur": 7.4,
+      "dur": 7.1,
       "narration": "Ucup malah menambah oli sampai kedua rantainya mengilap. Di bawah salah satu mata rantai, setetes oli menggantung.",
       "text": "Sampai menetes",
       "scene": {
@@ -86,7 +86,7 @@
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 11.8,
+      "dur": 12.26,
       "narration": "Baru keluar bengkel, tetesan bening itu sudah berbintik cokelat. Empat pelanggan membawa sepeda sewaan tadi keliling kebun teh. Setelah tiga putaran, montir yang rantainya paling kotor kalah.",
       "text": "3 putaran",
       "scene": {
@@ -104,7 +104,7 @@
     {
       "id": "debu",
       "kind": "normal",
-      "dur": 6.6,
+      "dur": 5.73,
       "narration": "Dua sepeda garapan Ucup melesat duluan. Dua sepeda Aji di belakang sampai hilang ditelan debu.",
       "text": "Jalan berdebu",
       "scene": {
@@ -122,7 +122,7 @@
     {
       "id": "pulang",
       "kind": "normal",
-      "dur": 5.7,
+      "dur": 6.89,
       "narration": "Begitu mereka kembali, Ucup menepuk sadel sepeda Aji. Debunya mengepul sampai Ucup bersin.",
       "text": "Sadel penuh debu",
       "scene": {
@@ -140,7 +140,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 4.1,
+      "dur": 5.63,
       "narration": "Sambil menyodorkan ember, Ucup bilang, \"Nih, sekalian mandiin orangnya!\"",
       "text": "Mulai dari sadel",
       "scene": {
@@ -158,7 +158,7 @@
     {
       "id": "bukti",
       "kind": "normal",
-      "dur": 6.1,
+      "dur": 5.79,
       "narration": "Aji mengambil empat lembar tisu putih. Tiap lembar dia tekan ke sisi satu rantai.",
       "text": "4 lembar tisu",
       "scene": {
@@ -176,7 +176,7 @@
     {
       "id": "hasil",
       "kind": "normal",
-      "dur": 10.4,
+      "dur": 11.04,
       "narration": "Dua tisu dari sepeda Aji cuma bernoda tipis. Di dua tisu lainnya, bentuk mata rantainya tercetak jelas. Hitam, tebal, penuh butiran halus.",
       "text": "Cap rantai",
       "scene": {
@@ -194,7 +194,7 @@
     {
       "id": "kumis",
       "kind": "normal",
-      "dur": 4.4,
+      "dur": 6.96,
       "narration": "Ucup mencolek rantainya sendiri, lalu mengusap hidung. Sekarang Ucup berkumis.",
       "text": "Kumis baru",
       "scene": {
@@ -212,7 +212,7 @@
     {
       "id": "rahasia",
       "kind": "lens",
-      "dur": 8.3,
+      "dur": 8.99,
       "narration": "Rahasianya, oli yang mengurangi gesekan ada di sela-sela mata rantai. Sisa oli di permukaan justru bikin debu gampang menempel.",
       "text": "Di dalam mata rantai",
       "scene": {
@@ -230,7 +230,7 @@
     {
       "id": "cara",
       "kind": "tips",
-      "dur": 11.7,
+      "dur": 13.41,
       "narration": "Tadi, Aji meneteskan oli ke tiap rol kecil di rantai. Satu rol, satu tetes. Pedalnya dia putar mundur beberapa kali supaya oli meresap. Baru bagian luarnya dia lap.",
       "text": "1 tetes per rol",
       "scene": {
@@ -248,7 +248,7 @@
     {
       "id": "cuci",
       "kind": "result",
-      "dur": 3.5,
+      "dur": 3.1,
       "narration": "Sore itu, Ucup mencuci tujuh belas sepeda sendirian.",
       "text": "17 sepeda",
       "scene": {
@@ -266,7 +266,7 @@
     {
       "id": "balik",
       "kind": "result",
-      "dur": 5.7,
+      "dur": 6,
       "narration": "Besok paginya, Ucup menyodorkan dua sepeda ke Aji. \"Mas, jangan lupa servis kain lapnya!\"",
       "text": "Servis kain lap lagi",
       "scene": {

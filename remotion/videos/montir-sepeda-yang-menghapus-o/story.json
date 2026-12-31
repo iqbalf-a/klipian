@@ -1,0 +1,358 @@
+{
+  "bible": 1,
+  "question": "Montir Sepeda yang Menghapus Oli Barunya",
+  "titles": [
+    "Montir Sepeda yang Menghapus Oli Barunya",
+    "Oli Baru Kok Malah Dilap?",
+    "Empat Sepeda, Dua Tisu Hitam, Siapa yang Kalah?"
+  ],
+  "duration": 107.94,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 2.86,
+      "narration": "Mas Aji mengelap oli baru di dua rantai.",
+      "text": "Oli baru malah dilap",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Oli baru malah dilap",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "taruhan",
+      "kind": "normal",
+      "dur": 5.3,
+      "narration": "Aji dan Bang Ucup bertaruh, yang kalah nyuci tujuh belas sepeda.",
+      "text": "17 sepeda sewaan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "17 sepeda sewaan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lap",
+      "kind": "normal",
+      "dur": 6.18,
+      "narration": "Ucup ngakak, \"Yang diservis sepedanya apa kain lapnya?\" Aji cuma melipat lapnya.",
+      "text": "Servis kain lap",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Servis kain lap",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kilap",
+      "kind": "normal",
+      "dur": 7.1,
+      "narration": "Ucup malah menambah oli sampai kedua rantainya mengilap. Di bawah salah satu mata rantai, setetes oli menggantung.",
+      "text": "Sampai menetes",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sampai menetes",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 12.26,
+      "narration": "Baru keluar bengkel, tetesan bening itu sudah berbintik cokelat. Empat pelanggan membawa sepeda sewaan tadi keliling kebun teh. Setelah tiga putaran, montir yang rantainya paling kotor kalah.",
+      "text": "3 putaran",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "3 putaran",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "debu",
+      "kind": "normal",
+      "dur": 5.73,
+      "narration": "Dua sepeda garapan Ucup melesat duluan. Dua sepeda Aji di belakang sampai hilang ditelan debu.",
+      "text": "Jalan berdebu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jalan berdebu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pulang",
+      "kind": "normal",
+      "dur": 6.89,
+      "narration": "Begitu mereka kembali, Ucup menepuk sadel sepeda Aji. Debunya mengepul sampai Ucup bersin.",
+      "text": "Sadel penuh debu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sadel penuh debu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 5.63,
+      "narration": "Sambil menyodorkan ember, Ucup bilang, \"Nih, sekalian mandiin orangnya!\"",
+      "text": "Mulai dari sadel",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mulai dari sadel",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bukti",
+      "kind": "normal",
+      "dur": 5.79,
+      "narration": "Aji mengambil empat lembar tisu putih. Tiap lembar dia tekan ke sisi satu rantai.",
+      "text": "4 lembar tisu",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "4 lembar tisu",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "normal",
+      "dur": 11.04,
+      "narration": "Dua tisu dari sepeda Aji cuma bernoda tipis. Di dua tisu lainnya, bentuk mata rantainya tercetak jelas. Hitam, tebal, penuh butiran halus.",
+      "text": "Cap rantai",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Cap rantai",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kumis",
+      "kind": "normal",
+      "dur": 6.96,
+      "narration": "Ucup mencolek rantainya sendiri, lalu mengusap hidung. Sekarang Ucup berkumis.",
+      "text": "Kumis baru",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kumis baru",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rahasia",
+      "kind": "lens",
+      "dur": 8.99,
+      "narration": "Rahasianya, oli yang mengurangi gesekan ada di sela-sela mata rantai. Sisa oli di permukaan justru bikin debu gampang menempel.",
+      "text": "Di dalam mata rantai",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Di dalam mata rantai",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cara",
+      "kind": "tips",
+      "dur": 13.41,
+      "narration": "Tadi, Aji meneteskan oli ke tiap rol kecil di rantai. Satu rol, satu tetes. Pedalnya dia putar mundur beberapa kali supaya oli meresap. Baru bagian luarnya dia lap.",
+      "text": "1 tetes per rol",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "1 tetes per rol",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cuci",
+      "kind": "result",
+      "dur": 3.1,
+      "narration": "Sore itu, Ucup mencuci tujuh belas sepeda sendirian.",
+      "text": "17 sepeda",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "17 sepeda",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "result",
+      "dur": 6,
+      "narration": "Besok paginya, Ucup menyodorkan dua sepeda ke Aji. \"Mas, jangan lupa servis kain lapnya!\"",
+      "text": "Servis kain lap lagi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Servis kain lap lagi",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada rantai sepeda yang bersih dan kering, oli rantai bisa diteteskan satu tetes per rol. Putar pedal ke belakang beberapa kali agar pelumas masuk sebelum mengelap kelebihannya.",
+      "beats": [
+        "hook",
+        "cara"
+      ],
+      "sources": [
+        "https://bike.shimano.com/en-UK/stories/article/spring-tune-up--get-your-road-or-gravel-bike-ready-for-the-ride.html",
+        "https://www.kmcchain.eu/service/care-of-oiled-chains"
+      ]
+    },
+    {
+      "text": "Pelumas di sela komponen rantai yang bergerak, termasuk pin dan rol, membantu mengurangi gesekan.",
+      "beats": [
+        "rahasia",
+        "cara"
+      ],
+      "sources": [
+        "https://www.kmcchain.eu/service/care-of-oiled-chains",
+        "https://finishlineusa.com/blogs/maintenance-hub/bike-care-101-how-to-clean-amp-lubricate-your-chain-for-optimal-performance"
+      ]
+    },
+    {
+      "text": "Sisa oli berlebih di permukaan rantai memudahkan debu dan kotoran menempel, sehingga rantai lebih cepat kotor.",
+      "beats": [
+        "kilap",
+        "uji",
+        "hasil",
+        "rahasia"
+      ],
+      "sources": [
+        "https://bike.shimano.com/en-UK/stories/article/spring-tune-up--get-your-road-or-gravel-bike-ready-for-the-ride.html",
+        "https://finishlineusa.com/blogs/maintenance-hub/bike-care-101-how-to-clean-amp-lubricate-your-chain-for-optimal-performance"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Kedua sepeda garapan Aji pulang berselimut debu. Tapi begitu rantainya ditekan pakai tisu putih, Ucup berhenti tertawa. Aji, Ucup, taruhan dan hasil uji tisu ini rekaan. Cara melumasi rantai dengan oli sepeda mengikuti panduan perawatan rantai.",
+    "hashtags": [
+      "#rantaisepeda",
+      "#bengkelsepeda",
+      "#sepeda",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "thumb": "Oli baru kok malah *dilap*?",
+  "needs": [
+    "place: bengkel | bengkel penyewaan di pintu jalur sepeda kebun teh | lintasan kering berdebu kembali ke rak pemeriksaan dan tempat cuci armada | not: velodrom, garasi rumah",
+    "Dua montir muda. Aji memegang lap di sisi luar rantai sepeda yang diam, sepeda kedua sudah dilap. Ucup memakai oli rantai cair yang sama. Empat sepeda sejenis, satu warna per tim dengan tanda berbeda di rangka. Rak 17 sepeda termasuk 4 unit uji.",
+    "Judul OLI BARU MALAH DILAP. Penanda 2 rantai, 17 sepeda, 4 pelanggan berhelm, 3 putaran, 2 sepeda tiap montir, 4 tisu dan 1 tetes per rol. Dekati tetesan di bawah pelat, bintik debu muncul saat sepeda keluar.",
+    "Lintasan searah melewati barisan teh, gerbang putaran, jejak debu. Sadel berdebu ditepuk, Ucup bersin lalu menyodorkan ember. Perlihatkan kedua pasangan sepeda kembali ke bengkel dalam urutan semula.",
+    "signature-moment: hasil | empat cap rantai",
+    "Empat rantai berhenti. Satu tisu putih per rantai di sisi luar, dibuka berurutan di bawah sepeda masing-masing. Dua noda tipis lalu dua cap gelap berbutir. Jari Ucup meninggalkan kumis hitam.",
+    "Penampang satu mata rantai memperlihatkan pelat, pin dan rol bergerak, lapisan oli di celah dan debu di permukaan. Kilas balik ke rantai bersih kering. Satu tetes per rol, pedal diputar mundur, berhenti, lap kelebihan oli di luar, jauh dari gigi gir.",
+    "Ucup mencuci deretan sepeda. Pagi berikutnya dua sepeda didorong ke Aji bersama kain lap, kembali ke gerak pembuka."
+  ],
+  "look": "ricks",
+  "fps": 60,
+  "captions": true,
+  "music": {
+    "track": "bed-glow"
+  }
+}
