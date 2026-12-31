@@ -10,6 +10,12 @@ Do not take: any rider, clothing, branded tool, set, shot, sound or melody.
 signature-moment: hasil | empat cap rantai
 place: bengkel | rental workshop on the edge of a tea estate | dry trail, matching rental bikes and a return inspection bay | not: urban commute, velodrome
 
+## Revision checks
+- The close-up shows a single drop about half the spacing between chain pins. Dirt stays on the curved surface.
+- The four rental riders are the only people on the trail. This episode follows the requested count over B134's general seven-person aerial minimum. The workshop keeps its visitors.
+- Ucup steps left and extends the pail into the gap. Both wheels remain in front of it.
+- On the stand the freewheel turns as Aji backpedals. The wheels stay still. Follow the oiled pins from the upper run round the rear cog to the return run.
+
 ## Targets
 hook  0 Mas 0.18 Aji 0.52 mengelap 0.96 oli 1.18 baru 1.5 di 1.64 dua 1.8 rantai.
 taruhan  2.86 Aji 3.2 dan 3.38 Bang 3.56 Ucup 3.9 bertaruh, 4.58 yang 4.88 kalah 5.32 nyuci 5.6 tujuh 5.86 belas 5.96 sepeda.

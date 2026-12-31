@@ -28,6 +28,13 @@ Check the same action at playback speed and in slow motion. A single still can h
 
 For a quick comparison, render `RicksHairSheet` from `src/index.ts`. Each numbered pair shows the same person from the front and at three quarters. The labels give the haircut, head shape and eye form. The field values are in [portraits.ts](src/ricks3/portraits.ts). From `remotion/`, run `node scripts/ricks3KitCheck.mts` for motion and grip checks, `node tests/faces.test.ts` for face differences and mouth clearance, and `node tests/roles.test.ts` for role constraints.
 
+### Checking moving props in the rendered shot (B107, B220)
+
+- Check a hanging drop against the part it wets. Keep its neck attached underneath, round the lower contour and inspect the size against a nearby detail in both the approach and the closest frame. Dirt follows the surface of the drop.
+- In tracking shots, compare movement against the ground. Background walkers should fall behind riders. When the story counts a group, keep that group easy to count.
+- Follow the full outline of a carried object through the reach. Check the approach, extension and release against wheels, counters and other foreground objects. An obstacle between the camera and the actor must hide the part passing behind it.
+- For linked mechanisms, derive motion from one driver. Follow a marked part through the straight runs and turns at intervals of 0.1 s or less. Check both travel direction and the moment the driver stops.
+
 ### Living surroundings (B99, B100, B134, B140, B158)
 
 For a populated outdoor location, establish what happens next door. Frame nearby homes, working buildings and the street as a continuous neighbourhood. Give façades distinct uses through their entrances, signs, shade, planting or goods on display. Carry depth into the sides and foreground of the actual shots. Build these in the Ricks3 world, with flat Person cards for the cast. A full-frame custom 2D canvas does not implement this look.

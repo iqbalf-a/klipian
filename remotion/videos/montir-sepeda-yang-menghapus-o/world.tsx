@@ -1,3 +1,4 @@
+import {ratio} from "./drive.ts";
 import React from "react";
 import * as G from "three";
 import {Made,lathe} from "../../src/ricks3/made.tsx";
@@ -78,7 +79,7 @@ function Trail({t}:{t:number}){
  </group>)}
  </group>)}
  {many(4,i=>{const [x,z]=bikeAt(i,t),k=roll(i,t);return <group key={i}>
- <Cycle x={x} z={z} col={i<2?orange:teal} k={k} w={k*1.75}/>
+ <Cycle x={x} z={z} col={i<2?orange:teal} k={k} w={k*ratio}/>
  <LightPool p={[x,.01,z]} r={.91} strength={.55} color="#431918" stretch={.36}/>
  <GritPlume p={[x-.94,.18,z]} u={.52+.14*Math.sin(t*8+i)} r={.71}/>
  </group>})}

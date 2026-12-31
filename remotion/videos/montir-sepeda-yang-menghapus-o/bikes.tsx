@@ -1,8 +1,9 @@
+import {pin,pitch,count,ratio} from "./drive.ts";
 
 import * as G from "three";
 import {Made,lathe,tube} from "../../src/ricks3/made.tsx";
 import {Bevel,Blob,Lathe} from "../../src/ricks3/shapes.tsx";
-import {a,turn,sm,X,Y,T,sat,WASH,oil,wipe,fold,tissue,rub,pail} from "./cast.ts";
+import {a,turn,sm,X,Y,T,WASH,oil,wipe,fold,tissue,rub,pail} from "./cast.ts";
 
 export const many=<T,>(n:number,f:(i:number)=>T)=>Array.from({length:n},(_,i)=>f(i));
 const pi=Math.PI;
@@ -28,6 +29,30 @@ const wheel=()=>({
 });
 const sprocket=(x:number,r:number,n:number)=>[ring(r,.013,x,0,0),...many(n,i=>new G.BoxGeometry(.012,.021,.016).translate(0,r+.007,0).rotateZ(i*2*pi/n).translate(x,0,0)),...many(5,i=>bar([x,0,0],[x+r*Math.cos(i*1.257),r*Math.sin(i*1.257),0],.01))];
 const gears=()=>({steel:sprocket(0,.08,24),arms:[bar([-.13,0,-.19],[-.001,0,-.19],.014),bar([0,0,.021],[.13,0,.021],.014),bar([0,0,-.19],[0,0,.025],.021)]});
+const rearCog=()=>({iron:sprocket(0,.043,14)});
+function Drive({k}:{k:number}){
+ const pins=many(count,i=>pin(i,k));
+ const place=(rivets:boolean)=>(mesh:G.InstancedMesh|null)=>{
+  if(!mesh)return;
+  const m=new G.Matrix4();
+  pins.forEach(([x,y],i)=>{
+   const [u,v]=pins[(i+1)%count];
+   if(rivets)m.makeRotationX(pi/2).setPosition(x,y,.006);
+   else m.makeRotationZ(Math.atan2(v-y,u-x)).setPosition((x+u)/2,(y+v)/2,.003);
+   mesh.setMatrixAt(i,m);
+  });
+  mesh.instanceMatrix.needsUpdate=true;
+ };
+ return <>
+  <Made id="freewheel" parts={rearCog} mat={{iron:black}} pos={[-.5,0,0]} rot={[0,0,k*ratio]} stands={false}/>
+  <instancedMesh args={[undefined,undefined,count]} ref={place(false)} frustumCulled={false}>
+   <boxGeometry args={[pitch+.001,.014,.012]}/><meshPhongMaterial color="#343447"/>
+  </instancedMesh>
+  <instancedMesh args={[undefined,undefined,count]} ref={place(true)} frustumCulled={false}>
+   <cylinderGeometry args={[.0053,.0053,.019,12]}/><meshPhongMaterial color="#c8d6dc"/>
+  </instancedMesh>
+ </>;
+}
 const links=()=>({
  iron:[...sprocket(-.5,.043,12),...[-1,1].flatMap(s=>many(20,i=>new G.BoxGeometry(.027,.013,.012).rotateZ(.08*s).translate(-.503+i*.025,(.055+i*.002)*s,.004)))],
  rivets:[...[-1,1].flatMap(s=>many(21,i=>bar([-.513+i*.025,(.055+i*.002)*s,-.012],[-.513+i*.025,(.055+i*.002)*s,.014],.005)))],
@@ -35,7 +60,7 @@ const links=()=>({
 });
 export const teal="#00b4ba",orange="#ff5220";
 const stand=()=>({iron:[bar([-.5,.02,-.08],[-.5,.51,-.08],.024),bar([.5,.02,-.08],[.5,.51,-.08],.024),...[-.5,.5].map(x=>bar([x,.03,-.29],[x,.03,.26],.023)),bar([-.5,.086,-.08],[.5,.086,-.08],.025)]});
-export function Cycle({x,y=0,z=0,col,w=0,k=0,onStand=false,dirty=0}:{x:number;y?:number;z?:number;col:string;w?:number;k?:number;onStand?:boolean;dirty?:number}){
+export function Cycle({x,y=0,z=0,col,w=0,k=0,onStand=false,dirty=0,driven=false}:{x:number;y?:number;z?:number;col:string;w?:number;k?:number;onStand?:boolean;dirty?:number;driven?:boolean}){
  return <group position={[x,y,z]}>
  {onStand&&<Made id="truingFork" parts={stand} mat={{iron:black}} pos={[0,-y,0]}/>}
  {[-.5,.5].map(cx=><Made key={cx} id="valleyRim" stands={false} parts={wheel} mat={{tire:black,rim:metal,wire:metal,reflector:gold}} pos={[cx,.32,0]} rot={[0,0,w]}/>)}
@@ -43,7 +68,7 @@ export function Cycle({x,y=0,z=0,col,w=0,k=0,onStand=false,dirty=0}:{x:number;y?
  <group position={[0,.33,.091]}>
  <Made id="rentalCrank" parts={gears} mat={{steel:black,arms:metal}} rot={[0,0,k]} stands={false}/>
  {[-1,1].map(s=><Bevel key={s} size={[.094,.031,.085]} r={.007} pos={[s*.13*Math.cos(k),s*.13*Math.sin(k),s*.157-.091]} color="#292134"/>)}
- <Made id="rollerPlates" parts={links} mat={{iron:{...metal,color:"#343446"},rivets:metal,end:black}} tint={{iron:dirty>.5?"#392215":"#47485a"}} stands={false}/>
+ {!onStand||driven?<Drive k={k}/>:<Made id="rollerPlates" parts={links} mat={{iron:{...metal,color:"#343446"},rivets:metal,end:black}} tint={{iron:dirty>.5?"#392215":"#47485a"}} stands={false}/>}
  {dirty>0&&<group scale={[1,dirty,1]}>{many(14,i=><Blob key={i} pos={[-.49+i*.032,.055+i*.0026,.017]} size={[.03,.015,.008]} color={i%2?"#4d301f":"#291e1c"} seg={32}/>)}</group>}
  </group>
  </group>;
@@ -59,6 +84,29 @@ export function Rag({p,folded=false,c="#ffe895"}:{p:P;folded?:boolean;c?:string}
 }
 const tub=()=>({shell:lathe([[0,0],[.132,0],[.178,.27],[.19,.278],[.18,.29],[.16,.29],[.118,.025],[0,.025]],32),handle:tube([[-.17,.24,0],[-.108,.41,0],[0,.46,0],[.108,.41,0],[.17,.24,0]],.009),rim:ring(.181,.01).rotateX(pi/2).translate(0,.282,0)});
 export function Tub({p}:{p:P}){return <Made id="washPail" pos={p} parts={tub} mat={{shell:{color:"#139fd7",fin:"plastic"},handle:metal,rim:gold}}/>}
+// A pendant drop grows from the bottom edge of one plate. The same surface
+// carries the dirt, so the specks stay attached as the oil stretches.
+const contour=new G.CubicBezierCurve(
+ new G.Vector2(0,-.044),new G.Vector2(.009,-.044),
+ new G.Vector2(.015,-.038),new G.Vector2(.015,-.030));
+const neck=new G.CubicBezierCurve(
+ new G.Vector2(.015,-.030),new G.Vector2(.015,-.019),
+ new G.Vector2(.004,-.012),new G.Vector2(.005,.003));
+const profile:[number,number][]=[...contour.getPoints(18),...neck.getPoints(24).slice(1)].map(p=>[p.x,p.y]);
+function Pendant({growth,grit}:{growth:number;grit:number}){
+ return <group position={[.7,.5905,.095]} scale={.44*growth}>
+  <Lathe color="#dc7908" rough={.22} profile={profile} seg={72}/>
+  {many(14,i=>{
+    const u=(i*5%14)/14, noise=Math.sin(337*i+43)*927.31;
+    const angle=2.72*(noise-Math.floor(noise)-.5);
+    const [r,y]=profile[6+Math.floor(26*u)];
+    const size=.00053+.00076*(i%4)/3;
+    return <mesh key={i} position={[r*Math.sin(angle),y,r*Math.cos(angle)]} scale={size*sm(grit,i/17,i/17+.16)}>
+      <icosahedronGeometry args={[1,1]}/><meshPhongMaterial color={i%2?"#502b1a":"#81411b"}/>
+    </mesh>;
+  })}
+ </group>;
+}
 export function Service({t}:{t:number}){
  const home=t<T.road, repeat=t>=T.demo&&t<T.wash, back=t>=T.back&&t<T.cut, end=t>=T.again;
  const f=sm(t,a(33),a(38)), grit=sm(t,a(54),a(56)), b=pail(t);
@@ -67,18 +115,14 @@ export function Service({t}:{t:number}){
  {[-1,1].map((s,i)=>{
  const isLeft=s<0,good=swapped?!isLeft:isLeft;
  const shift=end?-.19*(1-sm(t,a(215),a(219))):0;
- return <Cycle key={s} x={s*Y-shift} y={.19} col={good?teal:orange} w={isLeft&&repeat?turn(t)*1.9:0} k={isLeft&&repeat?turn(t):0} onStand dirty={back&&!good?1:0}/>;
+ return <Cycle key={s} x={s*Y-shift} y={.19} col={good?teal:orange} driven={isLeft&&repeat&&t>=a(179)} k={isLeft&&repeat?turn(t):0} onStand dirty={back&&!good?1:0}/>;
  })}
  {(t<a(8)+.14||(repeat&&t>=a(200)))&&<Rag p={wipe(t)}/>}
  {t>=a(27)-.4&&t<a(31)&&<Rag p={fold(t)} folded={t>=a(29)+.26}/>}
  {((t>=a(31)-.22&&t<a(39))||(repeat&&t<a(191)-.32))&&pinOiler(home?Y:X,t)}
  {((home&&t>a(33)&&t<a(39))||(repeat&&t>=a(179)&&t<a(179)+9*.52))&&<group position={[oil(home?Y:X,t)[0],.651-.054*(home?(t*3)%1:sm((t-a(179))%.52,.01,.34)),.107]}><Blob size={[.016,.031,.016]} color="#ff9918" lumpy={0} seg={32}/></group>}
- {repeat&&t>=a(179)&&t<a(204)&&many(9,i=><Blob key={i} size={[.021,.013,.011]} seg={32} color="#ff9b00" scale={sm(t,a(179)+.27+i*.52,a(179)+.36+i*.52)*(1-sm(t,a(198),a(200)))} pos={[X-.326+i*.025,.59+.002*i,.108]}/>)}
- {home&&t>a(34)&&<group position={[.7,.596,.112]} scale={.01+.99*f}>
- <Lathe color="#d67509" rough={.16} profile={[[0,-.054],[.012,-.05],[.018,-.038],[.016,-.023],[.009,-.01],[.011,0],[.032,.006],[0,.009]]}/>
- <Blob pos={[-.006,-.032,.016]} size={[.006,.014,.002]} color="#fffaa1" seg={32}/>
- {many(42,i=>{const h=-.021-.03*((i*71%43)/43),d=i*2.4;return <Blob key={i} size={[.005,.004,.004]} seg={32} scale={sat(6*grit-i/9)} pos={[Math.sin(d)*.017,h,Math.cos(d)*.017]} color={i%2?"#552c19":"#854324"}/>})}
- </group>}
+ {repeat&&t>=a(179)&&t<a(204)&&many(9,i=>{const [x,y]=pin(7+i,turn(t));return <Blob key={i} size={[.021,.013,.011]} seg={32} color="#ff9b00" scale={sm(t,a(179)+.27+i*.52,a(179)+.36+i*.52)*(1-sm(t,a(198),a(200)))} pos={[X+x,.52+y,.108]}/>})}
+ {home&&t>a(34)&&<Pendant growth={f} grit={grit}/>}
  {back&&t<a(98)&&<Blob size={[.202,.019,.11]} seg={32} color="#c99758" pos={[Y-.18,1.028,0]}/>}
  {back&&t>=a(103)-.38&&t<a(112)-.34&&<Tub p={[b[0],b[1]-.455,b[2]]}/>}
  {back&&t>a(112)-.3&&t<T.paper&&<group position={tissue(t)}>{many(4,i=><Bevel key={i} size={[.183,.178,.004]} r={.002} pos={[i*.005,0,.006*i]} rot={[0,0,(i-2)*.09*(1-sm(t,a(118),a(120)))]} color="#fffaf2" ph="fabric"/>)}</group>}

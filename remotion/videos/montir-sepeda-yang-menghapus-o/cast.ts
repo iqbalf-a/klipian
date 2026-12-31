@@ -1,3 +1,4 @@
+import {pin} from "./drive.ts";
 import {makeCast,type Pt,type Beat,type Member,type Solid,type Actor} from "../../src/ricks3/act.ts";
 import type {Person,Leg} from "../../src/ricks3/draw.ts";
 import {V,dolly,type Cam,type Shot} from "../../src/ricks3/core.ts";
@@ -32,9 +33,13 @@ const bystanders:Person[]=[
 ];
 export const X=-.94,Y=.94;
 export const wipe=(t:number):Pt=>[X-.24+.136*Math.sin(7*t),.612,.126];
-export const oil=(x:number,t:number):Pt=>[x+(x===X?-.326+.025*Math.min(8,Math.max(0,Math.floor((t-a(179))/.52)+sm((t-a(179))%.52,.38,.51))):-.22+.082*Math.cos(t*4)),.812,.106];
+export const oil=(x:number,t:number):Pt=>[x+(x===X?pin(7+Math.min(8,Math.max(0,Math.floor((t-a(179))/.52)+sm((t-a(179))%.52,.38,.51))),0)[0]:-.22+.082*Math.cos(t*4)),.812,.106];
 export const tap=(t:number):Pt=>[Y-.18,1.026+.067*(1-sm(t,a(94)-.15,a(94)+.11))+.055*sm(t,a(95),a(95)+.13)*(1-sm(t,a(95)+.13,a(95)+.27)),.04];
-export const pail=(t:number):Pt=>[.84-.39*sm(t,a(104)-.2,a(105)+.2),.83+.055*Math.sin(4*t),.12];
+// Keep the handle and the full radius of the tub on the mechanic's side of the stand.
+export const pail=(t:number):Pt=>{
+ const u=sm(t,a(103)-.18,a(105)+.17);
+ return [.57-.54*u,.77+.062*u+.042*Math.sin(Math.PI*u),-.395];
+};
 export const fold=(t:number):Pt=>[X-.1,.76+.07*Math.sin(t*4),.16];
 export const rub=(t:number):Pt=>[Y-.2+.12*Math.sin(t*11),.64+.085*Math.cos(t*11),.13];
 export const tissue=(t:number):Pt=>[X-.11-.17*sm(t,a(118),a(121)),.89-.29*sm(t,a(118),a(121)),.135];
@@ -58,8 +63,8 @@ const tracks:Record<string,Beat[]>={
  {t:a(19),face:"laugh",dur:.8},talk(21,26),{t:a(22),point:[X-.18,.55,.1],hand:"l",dur:1.4,lean:9},{t:a(26)+.6,face:"laugh",dur:1.22},
  {t:a(31)-.35,attend:[Y-.27,.56,.11]},op(a(31),a(39),t=>oil(Y,t),-4),{t:a(36),face:"proud",dur:2.2},
  {t:T.back,attend:[Y-.21,1,.05]},op(a(93),a(98)-.41,tap),{t:a(95),face:"smug",dur:1.42},{t:a(99),face:"surprise",dur:.89},{t:a(101),body:"stoop",lean:-18,dur:1.03},{t:a(102),hop:.11,dur:.52,laugh:false},
- {t:a(103)-.25,attend:"aji"},op(a(103),a(112)-.6,pail,-7),{t:a(107),face:"smug",dur:2.4},talk(108,111),{t:a(111)+.5,face:"laugh",dur:.92},
- {t:a(114),face:"doubt",dur:2},{t:a(121),attend:tissue},
+ {t:a(102)+.5,walk:[.401,-.62],dur:.92},{t:a(103)-.25,attend:"aji"},op(a(103),a(112)-.6,pail,-7),{t:a(107),face:"smug",dur:2.4},talk(108,111),{t:a(111)+.5,face:"laugh",dur:.92},
+ {t:a(112)-.5,walk:[Y+.016,-.62],dur:.94},{t:a(114),face:"doubt",dur:2},{t:a(121),attend:tissue},
  {t:T.grab-.4,attend:touch},{t:T.grab,dur:a(154)-T.grab+.53,operate:{grip:()=>[Y+.28,.71,-.47],gripL:touch,lean:()=>-3,height:()=>1,stance:.32}},{t:a(149),face:"worried",dur:1.72},{t:a(154),attend:"aji"},{t:a(154),face:"surprise",dur:1.47},{t:a(155),face:"sheepish",dur:2.5},
  {t:T.wash-.7,attend:rub},op(T.wash,T.again-.23,rub,-9),{t:T.wash,face:"regret",dur:3.6},
  {t:T.again,attend:"aji"},{t:a(216),point:[.01,.74,.1],hand:"l",dur:1.8},{t:a(220),face:"sheepish",dur:3.62},talk(221,226)]
@@ -79,8 +84,8 @@ const members:Member[]=[
  ...bystanders.map((person,i):Member=>({name:"visitor"+i,person,at:[-2.16+1.38*i,-1.8],W:.435}))
 ].map((m,i)=>({...m,lively:true,loose:true,seed:144+i*13,tempo:.88+.073*(i%4)})) as Member[];
 bystanders.forEach((_,i)=>{
- const x=-2.16+1.38*i;
- tracks["visitor"+i]=[{t:0,attend:"aji"},{t:a(14)+.16*i,face:"surprise",dur:1.5},{t:a(21)+.12*i,face:"laugh",dur:1.5},{t:a(29),attend:"ucup"},{t:T.road,attend:[5,.7,1]},{t:T.road+.2,walk:[x+1.3,-1.8],dur:3.5},{t:a(77),walk:[x,-1.8],dur:3.2},{t:T.back,attend:"ucup"},{t:a(102),face:"laugh",dur:1.4},{t:a(114),attend:"aji"},{t:T.grab,attend:"ucup"},{t:a(154)+.1*i,face:"laugh",dur:3},{t:T.demo,attend:"aji"},{t:T.wash,attend:"ucup"}];
+
+ tracks["visitor"+i]=[{t:0,attend:"aji"},{t:a(14)+.16*i,face:"surprise",dur:1.5},{t:a(21)+.12*i,face:"laugh",dur:1.5},{t:a(29),attend:"ucup"},{t:T.back,attend:"ucup"},{t:a(102),face:"laugh",dur:1.4},{t:a(114),attend:"aji"},{t:T.grab,attend:"ucup"},{t:a(154)+.1*i,face:"laugh",dur:3},{t:T.demo,attend:"aji"},{t:T.wash,attend:"ucup"}];
  tracks["r"+i]=[{t:T.road-.5,attend:[24,1,4],amt:1},{t:a(79),face:i<2?"proud":"surprise",dur:2.7},{t:a(86),face:"focus",dur:2.8}];
 });
 const raw=makeCast(members,tracks,SOLIDS);
@@ -103,7 +108,7 @@ function rider(actor:Actor,t:number,i:number):Actor{
 export const cast={...raw,actors:(t:number,cam?:Cam)=>{
  if(cut(t)||paper(t))return [];
  const actors=raw.actors(t,cam);
- if(onRoad(t))return [...actors.slice(2,6).map((m,i)=>rider(m,t,i)),...actors.slice(6).map(m=>({...m,z:-2.16}))];
+ if(onRoad(t))return actors.slice(2,6).map((m,i)=>rider(m,t,i));
  if(t>=a(154)-.03&&t<T.cut)actors[1].person={...UCUP,mustache:true};
  return [...actors.slice(WASH(t)?1:0,2),...actors.slice(6).map((m,i)=>({...m,x:[-3.24,-2.21,2.19,3.23][i]}))];
 }};
