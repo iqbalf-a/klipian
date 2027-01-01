@@ -1,0 +1,318 @@
+{
+  "bible": 1,
+  "question": "Cuma mau balas chat, kok sampai gantung bola raksasa?",
+  "titles": [
+    "Niatnya Cuma Mau Balas Chat, Kok Malah Jadi Begini",
+    "Cuma Mau Balas Chat, Sampai Harus Gantung Bola Raksasa",
+    "Sinyalnya Kehalang Bukit, Terus Kamu Bikin Ini"
+  ],
+  "duration": 64,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.69,
+      "narration": "Kamu cuma mau balas chat, tapi sinyalnya kehalang bukit!",
+      "text": "Kehalang bukit!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kehalang bukit!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bata",
+      "kind": "normal",
+      "dur": 5.15,
+      "narration": "Jadi kamu naik ke tumpukan bata. Sinyalnya nongol, satu batang! Tumpuk lagi.",
+      "text": "+ Tumpukan bata",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Tumpukan bata",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tebal",
+      "kind": "normal",
+      "dur": 6.76,
+      "narration": "Tapi makin tinggi, bata paling bawah makin keberatan. Retak! Jadi tembok bawahnya kamu tebalin.",
+      "text": "Retak! + Tembok tebal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Retak! + Tembok tebal",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "baja",
+      "kind": "normal",
+      "dur": 8.4,
+      "narration": "Eh, makin tebal, dalamnya makin sempit. Kamu kejepit! Jadi kamu ganti rangka baja. Yang nahan sekarang tiangnya, bukan temboknya.",
+      "text": "Kejepit! + Rangka baja",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kejepit! + Rangka baja",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kaca",
+      "kind": "normal",
+      "dur": 9.35,
+      "narration": "Enteng, tinggal tumpuk ke atas. Tapi bolong semua, hujannya masuk. Hapemu basah! Jadi luarnya kamu tutup kaca, digantung di rangkanya.",
+      "text": "Hape basah! + Kaca",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hape basah! + Kaca",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "goyang",
+      "kind": "normal",
+      "dur": 6.17,
+      "narration": "Aman? Belum. Kacanya nangkap angin, kayak layar kapal. Semuanya goyang!",
+      "text": "Goyang!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Goyang!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "silang",
+      "kind": "normal",
+      "dur": 5.74,
+      "narration": "Jadi rangkanya kamu silangin baja, biar kaku. Tapi pucuknya masih goyang. Kamu mabuk!",
+      "text": "+ Baja silang. Masih goyang!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Baja silang. Masih goyang!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bola",
+      "kind": "normal",
+      "dur": 8.65,
+      "narration": "Jadi kamu gantung bola raksasa di pucuknya. Kamu ke kiri, bolanya narik ke kanan. Di Taipei, bola begini pernah goyang semeter gara-gara topan.",
+      "text": "+ Bola raksasa",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Bola raksasa",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 6.67,
+      "narration": "Tenang, sinyalnya penuh! Padahal niatmu cuma mau balas chat. Sekarang kamu punya gedung pencakar langit.",
+      "text": "Jadi pencakar langit",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jadi pencakar langit",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tapi",
+      "kind": "normal",
+      "dur": 2.92,
+      "narration": "Eh, baterainya habis, casannya di bawah!",
+      "text": "Kehalang bukit!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kehalang bukit!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.5,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Sinyal ponsel bisa hilang karena terhalang perbukitan. Menaikkan antena dari tanah mengurangi hambatan itu.",
+      "beats": [
+        "hook",
+        "bata"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mobile_phone_signal",
+        "https://en.wikipedia.org/wiki/Line-of-sight_propagation"
+      ]
+    },
+    {
+      "text": "Pada bangunan bata, tembok memikul beban lantai di atasnya: makin tinggi bangunannya, makin tebal tembok bawahnya. Monadnock di Chicago (16 lantai, 1891) butuh tembok bawah setebal 1,8 meter.",
+      "beats": [
+        "tebal",
+        "baja"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Monadnock_Building",
+        "https://en.wikipedia.org/wiki/Early_skyscrapers"
+      ]
+    },
+    {
+      "text": "Lebih tinggi lagi, temboknya akan begitu tebal sampai ruang di dalamnya terlalu banyak hilang.",
+      "beats": [
+        "baja"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Monadnock_Building",
+        "https://en.wikipedia.org/wiki/Skyscraper"
+      ]
+    },
+    {
+      "text": "Dengan rangka baja, tiang dan balok memikul beban, bukan tembok. Home Insurance Building di Chicago beratnya sepertiga bangunan bata yang setara.",
+      "beats": [
+        "baja",
+        "kaca"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Steel_frame",
+        "https://en.wikipedia.org/wiki/Home_Insurance_Building"
+      ]
+    },
+    {
+      "text": "Dinding kaca modern menggantung pada rangka, tidak ikut memikul bangunan, dan meneruskan dorongan angin ke rangka itu.",
+      "beats": [
+        "kaca",
+        "goyang"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Curtain_wall_(architecture)",
+        "https://en.wikipedia.org/wiki/Skyscraper"
+      ]
+    },
+    {
+      "text": "Angin bisa menggeser pucuk bangunan tinggi lebih dari satu meter, dan orang di atasnya bisa mabuk gerak.",
+      "beats": [
+        "goyang",
+        "silang"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tuned_mass_damper"
+      ]
+    },
+    {
+      "text": "Batang silang membuat rangka lebih kaku melawan dorongan dari samping seperti angin.",
+      "beats": [
+        "silang"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cross_bracing",
+        "https://en.wikipedia.org/wiki/Early_skyscrapers"
+      ]
+    },
+    {
+      "text": "Di Taipei 101, bola baja digantung di dekat pucuk untuk melawan ayunan gedung. Saat Topan Soudelor pada Agustus 2015 bola itu bergoyang satu meter, rekor terbesarnya.",
+      "beats": [
+        "bola"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Taipei_101",
+        "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper",
+        "https://vice.com/en/article/watch-taiwan-660-ton-skyscraper-damper-magnitude-69-earthquake-taipei-101"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Chatnya belum dibalas, sinyalnya kehalang bukit, baterainya tinggal sedikit. Tembok bata yang harus makin tebal, rangka baja, kaca yang digantung dan bola raksasa di Taipei itu nyata; bukitnya, para tukang dan urutan ceritanya rekaan.",
+    "hashtags": [
+      "#sinyal",
+      "#caraKerja",
+      "#sains",
+      "#shorts"
+    ]
+  },
+  "thumb": "Cuma mau *balas chat*?",
+  "needs": [
+    "Kata yang disimpan sampai kalimatnya: gedung pencakar langit. Tidak ada di judul, cover, tag, hashtag atau narasi sebelumnya",
+    "Frame 0: mandor dekat kamera dari depan, mengangkat hape setinggi setengah badannya; di belakangnya bukit menutupi menara pemancar. Gambar berganti sebelum 1,5 detik",
+    "Yang terancam: baterai hape, 5 persen di awal lalu turun di setiap masalah sampai mati; batang sinyalnya naik dari kosong sampai penuh. Potongan dekat singkat ke layar karena hape terlalu kecil di shot lebar; kembali 5 persen saat loop",
+    "Tempat baru di kaki bukit, bukan kampung pesisir, jurang atau jalan pasar; latar hidup di setiap shot (minimal tiga benda sehari-hari, satu bergerak)",
+    "Semua orang mini, bangunan dan hape ukuran asli (DESIGN-mini 16 e2): satu lantai kira-kira lima kuli",
+    "Tumpukan bata yang retak di bawah, tembok yang menebal ke dalam, rangka baja dengan baut, hujan, kaca yang digantung per lantai, angin, baja silang, bola raksasa berlapis pelat yang digantung kabel dengan peredam di bawahnya",
+    "Satu foto paling lama 4 detik: TAIPEI, 2015; bola baja raksasa berayun saat topan, abu-abu, bergerak dalam 2 detik. Tulisan tempat dan tahun hanya di gambar",
+    "Shot hasil memuat semua solusi: inti bata, rangka, kaca, baja silang dan bola",
+    "Penyederhanaan: lift, fondasi dan beton tidak diceritakan; urutan cerita bukan urutan sejarah; arah ayunan bola dan gedung dibuat berlawanan penuh supaya terlihat",
+    "Loop: baterai mati di pucuk, mandor meluncur turun ke colokan di bawah, gambar kembali ke frame 0 selama kalimat terakhir diucapkan"
+  ],
+  "look": "mini",
+  "captions": true,
+  "music": {
+    "track": "none"
+  }
+}

@@ -6,12 +6,12 @@
     "Cuma Mau Balas Chat, Sampai Harus Gantung Bola Raksasa",
     "Sinyalnya Kehalang Bukit, Terus Kamu Bikin Ini"
   ],
-  "duration": 70.5,
+  "duration": 64.0,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 4.5,
+      "dur": 3.69,
       "narration": "Kamu cuma mau balas chat, tapi sinyalnya kehalang bukit!",
       "text": "Kehalang bukit!",
       "scene": {
@@ -29,7 +29,7 @@
     {
       "id": "bata",
       "kind": "normal",
-      "dur": 6,
+      "dur": 5.15,
       "narration": "Jadi kamu naik ke tumpukan bata. Sinyalnya nongol, satu batang! Tumpuk lagi.",
       "text": "+ Tumpukan bata",
       "scene": {
@@ -47,7 +47,7 @@
     {
       "id": "tebal",
       "kind": "normal",
-      "dur": 7,
+      "dur": 6.76,
       "narration": "Tapi makin tinggi, bata paling bawah makin keberatan. Retak! Jadi tembok bawahnya kamu tebalin.",
       "text": "Retak! + Tembok tebal",
       "scene": {
@@ -65,7 +65,7 @@
     {
       "id": "baja",
       "kind": "normal",
-      "dur": 9.5,
+      "dur": 8.4,
       "narration": "Eh, makin tebal, dalamnya makin sempit. Kamu kejepit! Jadi kamu ganti rangka baja. Yang nahan sekarang tiangnya, bukan temboknya.",
       "text": "Kejepit! + Rangka baja",
       "scene": {
@@ -83,7 +83,7 @@
     {
       "id": "kaca",
       "kind": "normal",
-      "dur": 10,
+      "dur": 9.35,
       "narration": "Enteng, tinggal tumpuk ke atas. Tapi bolong semua, hujannya masuk. Hapemu basah! Jadi luarnya kamu tutup kaca, digantung di rangkanya.",
       "text": "Hape basah! + Kaca",
       "scene": {
@@ -101,7 +101,7 @@
     {
       "id": "goyang",
       "kind": "normal",
-      "dur": 5,
+      "dur": 6.17,
       "narration": "Aman? Belum. Kacanya nangkap angin, kayak layar kapal. Semuanya goyang!",
       "text": "Goyang!",
       "scene": {
@@ -119,7 +119,7 @@
     {
       "id": "silang",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 5.74,
       "narration": "Jadi rangkanya kamu silangin baja, biar kaku. Tapi pucuknya masih goyang. Kamu mabuk!",
       "text": "+ Baja silang. Masih goyang!",
       "scene": {
@@ -137,7 +137,7 @@
     {
       "id": "bola",
       "kind": "normal",
-      "dur": 11,
+      "dur": 8.65,
       "narration": "Jadi kamu gantung bola raksasa di pucuknya. Kamu ke kiri, bolanya narik ke kanan. Di Taipei, bola begini pernah goyang semeter gara-gara topan.",
       "text": "+ Bola raksasa",
       "scene": {
@@ -155,7 +155,7 @@
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 7.5,
+      "dur": 6.67,
       "narration": "Tenang, sinyalnya penuh! Padahal niatmu cuma mau balas chat. Sekarang kamu punya gedung pencakar langit.",
       "text": "Jadi pencakar langit",
       "scene": {
@@ -173,7 +173,7 @@
     {
       "id": "tapi",
       "kind": "normal",
-      "dur": 3,
+      "dur": 2.92,
       "narration": "Eh, baterainya habis, casannya di bawah!",
       "text": "Kehalang bukit!",
       "scene": {
