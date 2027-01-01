@@ -4,7 +4,7 @@
 
 | Episode | Judul | Cerita | Naskah | Video |
 |---|---|---|---|---|
-| 1 | Tas Aneh | dikunci ian | belum | belum |
+| 1 | Tas Aneh | dikunci ian | selesai, menunggu suara (`stories/tas-aneh-yang-jatuh-dari-langi.json`) | belum |
 | 2 | Bulan Merah | dikunci ian | belum | belum |
 | 3 | Di Bawah Kota | dikunci ian | belum | belum |
 | **4** | **video timbangan aura (judul aslinya tetap)** | **selesai** | **selesai** | **sudah tayang, tidak diubah** |

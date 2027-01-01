@@ -1,0 +1,308 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Tas Aneh - Yang Jatuh dari Langit Episode 1",
+  "titles": [
+    "Tas Aneh - Yang Jatuh dari Langit Episode 1",
+    "Tas Merah - Yang Jatuh dari Langit Episode 1",
+    "Tas yang Nggak Bisa Diangkat - Yang Jatuh dari Langit Episode 1"
+  ],
+  "duration": 167.2,
+  "thumb": "Kenapa tas ini *nggak bisa* diangkat?",
+  "captions": true,
+  "stage": "round",
+  "claims": [],
+  "post": {
+    "description": "Derek paling besar di kota gagal. Orang terkuat di kota gagal. Aku cuma butuh wadah buat cilokku. Episode 1 dari Yang Jatuh dari Langit, cerita sebelum timbangan aura meledak.",
+    "hashtags": [
+      "#animasi3d",
+      "#ceritafiksi",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "Trailer 5 sampai 7 detik dari video timbangan aura: timbangan meledak, mata merah di tas",
+    "Judul sekali saja di pembuka: YANG JATUH DARI LANGIT, kecil di bawahnya Episode 1: Tas Aneh, tanpa papan berwarna",
+    "Alun-alun senja dengan tas merah di tengah, belum ada timbangan; burung memutar menghindarinya",
+    "Derek besar yang talinya putus",
+    "Tiang lampu yang bengkok saat disandari, tidak disebut narasi",
+    "Puncak 1 di tarik: aura Bang Jarot, tanah retak, alun-alun miring, tas diam",
+    "Puncak 2 di angkat: gambar besar aku kecil memegang tas di alun-alun miring, tanpa narasi",
+    "Cilok menggelinding naik ke arah kakiku: petunjuk untuk Episode 3 dan 7",
+    "Sepuluh goresan panjang di tanah, dilihat dengan senter",
+    "Kamar malam, resleting menutup sendiri, lalu lubang di alun-alun menarik napas",
+    "Musik pelan dan gelap dengan satu tema pendek milik tas; hening sebelum tas diangkat"
+  ],
+  "music": {
+    "track": "none"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 10.1,
+      "narration": "Ada yang tinggal di dalam tasku. Monster pun takut sama dia. Ini awal aku ketemu dia.",
+      "text": "Yang Jatuh dari Langit",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Yang Jatuh dari Langit"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tas",
+      "kind": "normal",
+      "dur": 14.8,
+      "narration": "Di kota ini, ada tas yang nggak bisa diangkat siapa pun. Dari aku kecil, dia di situ terus. Di tengah alun-alun. Nggak ada yang tahu itu punya siapa.",
+      "text": "Tas di tengah alun-alun",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tas di tengah alun-alun"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "derek",
+      "kind": "normal",
+      "dur": 12.0,
+      "narration": "Burung nggak pernah lewat di atasnya. Derek paling besar di kota pernah narik dia. Talinya yang putus. Tasnya nggak geser sedikit pun.",
+      "text": "Talinya putus",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Talinya putus"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jarot",
+      "kind": "normal",
+      "dur": 9.1,
+      "narration": "Sore itu, satu kota kumpul. Bang Jarot mau coba. Belum pernah ada yang nggak bisa dia angkat.",
+      "text": "Orang terkuat di kota",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Orang terkuat di kota"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tiang",
+      "kind": "normal",
+      "dur": 7.7,
+      "narration": "Aku nonton dari paling belakang. Nyender di tiang lampu, sambil makan cilok.",
+      "text": "Dari belakang kerumunan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dari belakang kerumunan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tarik",
+      "kind": "loose",
+      "dur": 12.1,
+      "narration": "Bang Jarot megang talinya. Semua orang mundur. Dia ngeluarin seluruh auranya. Tanahnya retak. Terus, satu alun-alun miring.",
+      "text": "Seluruh auranya",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Seluruh auranya"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gagal",
+      "kind": "loose",
+      "dur": 9.6,
+      "narration": "Tasnya tetap diam. Bang Jarot lepas pelan-pelan. Tangannya gemetar. Dia cuma bilang, “Itu bukan tas.”",
+      "text": "Itu bukan tas",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Itu bukan tas"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "cilok",
+      "kind": "normal",
+      "dur": 12.0,
+      "narration": "Semua orang pulang. Nggak ada yang berani nengok lagi. Plastik cilokku bocor. Satu jatuh, terus menggelinding. Bukan turun. Naik, ke arahku.",
+      "text": "Menggelinding naik",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Menggelinding naik"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "angkat",
+      "kind": "loose",
+      "dur": 12.1,
+      "narration": "Aku nggak mikirin itu. Aku cuma butuh wadah. Jadi, tas itu kuambil. Pakai satu tangan.",
+      "text": "Satu tangan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu tangan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hening",
+      "kind": "normal",
+      "dur": 13.0,
+      "narration": "Satu kota berhenti jalan. Nggak ada yang napas. Aku nengok. “Nggak ada yang pakai, kan?” Nggak ada yang jawab. Ya udah, aku pulang.",
+      "text": "Nggak ada yang pakai?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Nggak ada yang pakai?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bekas",
+      "kind": "normal",
+      "dur": 14.9,
+      "narration": "Waktu udah sepi, satu petugas balik ke sana. Dia jongkok di bekas tas itu. Ada goresan. Panjang, dalam, sepuluh baris. Kayak jari yang nyengkeram tanah, terus keseret.",
+      "text": "Bekas di tanah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bekas di tanah"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pegangan",
+      "kind": "result",
+      "dur": 12.5,
+      "narration": "Petugas itu matiin senternya. “Selama ini dia bukan berat. Dia pegangan.” Dia lihat ke arah rumahku. “Dan barusan, dia kalah.”",
+      "text": "Dia pegangan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dia pegangan"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kamar",
+      "kind": "normal",
+      "dur": 11.1,
+      "narration": "Malamnya, tas itu kutaruh di kamar. Ringan, kayak nggak ada isinya. Aku masukin satu cilok. Resletingnya nutup sendiri.",
+      "text": "Satu cilok",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Satu cilok"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lagi",
+      "kind": "loose",
+      "dur": 6.3,
+      "narration": "Terus dari dalam, ada yang ngomong. “Lagi.”",
+      "text": "Lagi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lagi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "napas",
+      "kind": "loose",
+      "dur": 9.2,
+      "narration": "Dan di alun-alun, di lubang bekas tas itu, ada yang mulai narik napas.",
+      "text": "Lubangnya bernapas",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lubangnya bernapas"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "Yang Jatuh dari Langit",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ]
+}
