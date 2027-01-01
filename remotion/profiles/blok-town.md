@@ -100,7 +100,7 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
    - **Everybody else is `createNpc`**, varied by age, job and character, never in his hair or clothes.
    - Episodes made before this keep the lead they have.
 
-26. **The red bag series** (ian 2027-01-01). Seven Shorts around the aura video, next to the daily topics: story, tone, text on screen, camera and dates are in `remotion/docs/blok-town-tas-merah.md`. Read it before any episode of the series. Its tone (serious, no coloured word boards, longer shots) is for the series only; a daily topic keeps the rules above.
+26. **The series "Yang Jatuh dari Langit"** (ian 2027-01-01). Seven Shorts around the aura video, next to the daily topics: story, tone, text on screen, camera and dates are in `remotion/docs/blok-town-tas-merah.md`. Read it before any episode of the series. Its tone (serious, no coloured word boards, longer shots) is for the series only; a daily topic keeps the rules above.
 
 ## Published
 

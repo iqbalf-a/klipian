@@ -1,4 +1,4 @@
-# Seri Tas Merah (Blok Town)
+# Yang Jatuh dari Langit (seri Blok Town)
 
 Seri 7 episode di sekitar video Aura (`videos/di-kota-ini-semua-orang-waji-2`). Cerita Episode 1 sampai 3 **dikunci** ian, 2027-01-01. Episode 5 sampai 7 masih garis besar. Naskah belum ditulis. Baca berkas ini sebelum menulis, membangun, atau merevisi episode mana pun; aturan lain tetap di `DESIGN-blocky.md` dan `profiles/blok-town.md`.
 
@@ -8,6 +8,21 @@ Seri 7 episode di sekitar video Aura (`videos/di-kota-ini-semua-orang-waji-2`). 
 - Jam 12.00: Episode 1 Senin 2027-01-04, 2 Rabu 01-06, 3 Jumat 01-08, lalu 5 Senin 01-11, 6 Rabu 01-13, 7 Jumat 01-15. Video Aura adalah Episode 4. Gabungan semuanya: Minggu 01-17.
 - Short harian jam 19.00 tetap jalan, tanpa tas merah, bulan, atau monster.
 - Minggu 01-10 angkanya dilihat dulu sebelum Episode 5 dibuat. Prekuel sudah selesai sendiri, karena menyambung ke video Aura.
+
+## Judul (ian 2027-01-01: "tiap episode punya title sendiri, misalnya Tas Aneh - Yang Jatuh dari Langit Episode 1")
+
+YouTube: `<Judul episode> - Yang Jatuh dari Langit Episode <n>`, dengan tanda hubung, tidak pernah `|`.
+
+1. Tas Aneh - Yang Jatuh dari Langit Episode 1
+2. Bulan Merah - Yang Jatuh dari Langit Episode 2
+3. Di Bawah Kota - Yang Jatuh dari Langit Episode 3
+4. Video Aura: judulnya tetap selama views-nya naik
+5. Jangan Dibuka - Yang Jatuh dari Langit Episode 5
+6. Semua Tertarik - Yang Jatuh dari Langit Episode 6
+7. Titik Nol - Yang Jatuh dari Langit Episode 7
+
+- Di layar: YANG JATUH DARI LANGIT, dengan "Episode <n>: <Judul episode>" kecil di bawahnya, sekitar 1,5 detik, sama bentuknya di semua episode, tanpa papan berwarna.
+- Judul filmnya petunjuk: yang ketiga jatuh adalah aku. Jangan dijelaskan sebelum Episode 7.
 
 ## Nada (ian 2027-01-01: "kurangi narasi bercandanya", "kurangi tulisan teks background berwarna")
 
@@ -23,7 +38,7 @@ Seri 7 episode di sekitar video Aura (`videos/di-kota-ini-semua-orang-waji-2`). 
 - **Bang Jarot:** orang terkuat di kota, pembanding kekuatanku.
 - **Petugas:** yang pertama mengerti, dan yang menyembunyikannya dari warga.
 
-## Episode 1: Di Kota Ini, Ada Tas yang Nggak Bisa Diangkat Siapa Pun
+## Episode 1: Tas Aneh
 
 1. Trailer 5 sampai 7 detik dari video Aura: timbangan meledak, "K-Kakak?", mata merah. "Ini awal aku ketemu dia."
 2. Tas merah di tengah alun-alun. Burung tidak mau terbang di atasnya. Derek paling besar di kota pernah menariknya, dan talinya putus.
@@ -33,7 +48,7 @@ Seri 7 episode di sekitar video Aura (`videos/di-kota-ini-semua-orang-waji-2`). 
 6. Petugas berlutut di bekasnya: cengkeraman yang panjang dan dalam, seperti diseret. "Dia pegangan. Dan barusan, dia kalah."
 7. Malamnya kumasukkan satu cilok. Dari dalam: "Lagi." Di alun-alun, lubang bekas tas menarik napas.
 
-## Episode 2: Di Kota Ini, Dulu Bulannya Ada Dua
+## Episode 2: Bulan Merah
 
 1. Dulu ada bulan putih dan bulan merah. Tiap bulan merah, semua jendela ditutup, karena rasanya seperti ada yang melihat.
 2. Suatu malam bulan merah hilang, persis di malam aku lahir.
@@ -43,7 +58,7 @@ Seri 7 episode di sekitar video Aura (`videos/di-kota-ini-semua-orang-waji-2`). 
 6. "Kamu sebesar langit. Kenapa nurut sama aku?" Dia tidak menjawab. Resletingnya ditutup pelan-pelan, dari dalam.
 7. "Kenapa kamu ke sini?" Lama. "Adik-adikku jatuh ke sini." Napas di alun-alun makin keras.
 
-## Episode 3: Di Kota Ini, Ada yang Tidur di Bawah Alun-Alun
+## Episode 3: Di Bawah Kota
 
 1. Sejak tasnya kuangkat, tidak ada yang boleh berisik. Tiap napas dari lubang itu, gedung ikut naik dan turun. Kata petugas, cuma gempa kecil.
 2. Malamnya aku turun ke lubang bersama Kakak. Di bawah, adiknya tidur: monster yang lebih besar dari alun-alun.
@@ -55,9 +70,9 @@ Seri 7 episode di sekitar video Aura (`videos/di-kota-ini-semua-orang-waji-2`). 
 
 ## Minggu kedua (garis besar, belum dikunci)
 
-- **5, Semua Orang Dilarang Membuka Tasku:** Bang Jarot pulang dari bulan dan merebut tas. Isinya kosong. Malam itu bulan merah muncul lagi.
-- **6, Semua Benda Jatuh ke Arahku:** tanpa Kakak tidak ada yang menahanku. Bulan putih ikut tertarik, lalu membuka mata: ibu mereka.
-- **7, Auraku Ditimbang Terakhir Kali:** "Anakku tiga." Si bungsu itu aku. "Pulang." "Bentar. Tinggal tiga."
+- **5, Jangan Dibuka:** Bang Jarot pulang dari bulan dan merebut tas. Isinya kosong. Malam itu bulan merah muncul lagi.
+- **6, Semua Tertarik:** tanpa Kakak tidak ada yang menahanku. Bulan putih ikut tertarik, lalu membuka mata: ibu mereka.
+- **7, Titik Nol:** "Anakku tiga." Si bungsu itu aku. "Pulang." "Bentar. Tinggal tiga."
 
 Petunjuk yang harus ada di prekuel: benda kecil selalu menggelinding ke arahku (1), "malam aku lahir", "tiga yang jatuh" dan "adik-adik" (2), pertanyaan adik yang satu lagi yang tidak dijawab (3).
 
