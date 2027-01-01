@@ -1,6 +1,18 @@
 # Yang Jatuh dari Langit (seri Blok Town)
 
-Seri 7 episode di sekitar video Aura (`videos/di-kota-ini-semua-orang-waji-2`). Cerita Episode 1 sampai 3 **dikunci** ian, 2027-01-01. Episode 5 sampai 7 masih garis besar. Naskah belum ditulis. Baca berkas ini sebelum menulis, membangun, atau merevisi episode mana pun; aturan lain tetap di `DESIGN-blocky.md` dan `profiles/blok-town.md`.
+**Topik yang dijadikan movie: video timbangan aura**, "Di Kota Ini, Semua Orang Wajib Menimbang Auranya" (`videos/di-kota-ini-semua-orang-waji-2`). Video itu sudah tayang dan menjadi Episode 4, pusat ceritanya. Tiga episode sebelumnya (prekuel) menceritakan dari mana monster di tas itu, tiga episode sesudahnya menamatkannya.
+
+| Episode | Judul | Cerita | Naskah | Video |
+|---|---|---|---|---|
+| 1 | Tas Aneh | dikunci ian | belum | belum |
+| 2 | Bulan Merah | dikunci ian | belum | belum |
+| 3 | Di Bawah Kota | dikunci ian | belum | belum |
+| **4** | **video timbangan aura (judul aslinya tetap)** | **selesai** | **selesai** | **sudah tayang, tidak diubah** |
+| 5 | Jangan Dibuka | on going, garis besar | belum | belum |
+| 6 | Semua Tertarik | on going, garis besar | belum | belum |
+| 7 | Titik Nol | on going, garis besar | belum | belum |
+
+Ubah tabel ini tiap kali satu tahap selesai. Baca berkas ini sebelum menulis, membangun, atau merevisi episode mana pun; aturan lain tetap di `DESIGN-blocky.md` dan `profiles/blok-town.md`.
 
 ## Format
 
@@ -16,7 +28,7 @@ YouTube: `<Judul episode> - Yang Jatuh dari Langit Episode <n>`, dengan tanda hu
 1. Tas Aneh - Yang Jatuh dari Langit Episode 1
 2. Bulan Merah - Yang Jatuh dari Langit Episode 2
 3. Di Bawah Kota - Yang Jatuh dari Langit Episode 3
-4. Video Aura: judulnya tetap selama views-nya naik
+4. Video timbangan aura: judulnya tetap selama views-nya naik
 5. Jangan Dibuka - Yang Jatuh dari Langit Episode 5
 6. Semua Tertarik - Yang Jatuh dari Langit Episode 6
 7. Titik Nol - Yang Jatuh dari Langit Episode 7
@@ -68,7 +80,7 @@ YouTube: `<Judul episode> - Yang Jatuh dari Langit Episode <n>`, dengan tanda hu
 6. "Waktu kamu angkat aku, aku pegangan sekuat tenaga." "Oh. Kok nggak kerasa?" "Itu masalahnya." Lalu: "Aku di tas bukan buat sembunyi. Aku megangin kamu."
 7. Lubangnya ditutup timbangan raksasa. Semua orang wajib menimbang auranya. "Kalau auraku keberatan gimana?" "Nanti jarumnya kupegangin." Langsung masuk ke awal video Aura.
 
-## Minggu kedua (garis besar, belum dikunci)
+## Episode 5 sampai 7 (on going: garis besar, belum dikunci, belum ada naskah)
 
 - **5, Jangan Dibuka:** Bang Jarot pulang dari bulan dan merebut tas. Isinya kosong. Malam itu bulan merah muncul lagi.
 - **6, Semua Tertarik:** tanpa Kakak tidak ada yang menahanku. Bulan putih ikut tertarik, lalu membuka mata: ibu mereka.
