@@ -7,12 +7,12 @@
     "Sepedaku Hilang, Kok Ada yang Ngayuh di Bulan?",
     "Di Kota Ini, Ngintip Lewat Lubang Kunci Juga Dihitung"
   ],
-  "duration": 131.41,
+  "duration": 163.84,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 6.43,
+      "dur": 10,
       "narration": "Di kota ini, semua barang yang hilang jatuh ke Bulan. Barusan aku lihat sepedaku di sana. Lagi dikayuh.",
       "text": "Barang hilang jatuh ke Bulan",
       "scene": {
@@ -29,7 +29,7 @@
     {
       "id": "lemari",
       "kind": "normal",
-      "dur": 9.29,
+      "dur": 10.78,
       "narration": "Barang baru dianggap hilang kalau kamu nyari tiga kali di tempat yang sama. Makanya, tiap aku buka kulkas dua kali, Ibu langsung teriak, “Jangan dibuka lagi!”",
       "text": "Jangan sampai tiga kali",
       "scene": {
@@ -46,7 +46,7 @@
     {
       "id": "puding",
       "kind": "normal",
-      "dur": 5.71,
+      "dur": 8.36,
       "narration": "Pernah aku ngeyel. Puding cokelatku melesat nembus genteng. Ternyata dari tadi nyempil di balik botol kecap.",
       "text": "Puding meluncur",
       "scene": {
@@ -63,7 +63,7 @@
     {
       "id": "parkir",
       "kind": "normal",
-      "dur": 7.86,
+      "dur": 9.45,
       "narration": "Kalau lupa parkir, mending pulang naik angkot. Pak Gafur kemarin muterin baris yang sama tiga kali. Mobilnya sekarang kelihatan kalau bulan purnama.",
       "text": "Baris C",
       "scene": {
@@ -80,7 +80,7 @@
     {
       "id": "balap",
       "kind": "normal",
-      "dur": 11.79,
+      "dur": 13.23,
       "narration": "Besok aku ikut final balap sepeda. Tadi sore aku nyari sepedaku di garasi dua kali. Pintunya kututup. Terus aku ngintip lewat lubang kunci. Eh, kok ada bunyi bel? Sepedaku terbang dari halaman belakang!",
       "text": "Ngintip juga dihitung",
       "scene": {
@@ -97,7 +97,7 @@
     {
       "id": "lensa",
       "kind": "normal",
-      "dur": 7.14,
+      "dur": 7.9,
       "narration": "Untung aku punya teropong perak yang dulu jatuh di genteng rumahku. Saking canggihnya, sela gigi orang di Bulan aja kelihatan.",
       "text": "Teropong perak",
       "scene": {
@@ -114,7 +114,7 @@
     {
       "id": "kejar",
       "kind": "normal",
-      "dur": 6.07,
+      "dur": 6.62,
       "narration": "Nah, bocah yang naik sepedaku ini aneh. Dia bolak-balik ngelewatin mobil Pak Gafur sambil nyeret tongkat panjang.",
       "text": "Itu sepedaku!",
       "scene": {
@@ -131,7 +131,7 @@
     {
       "id": "debu",
       "kind": "normal",
-      "dur": 5.71,
+      "dur": 8.91,
       "narration": "Pas aku kecilin gambarnya, ternyata dia lagi nulis di debu. Hurufnya segede lapangan bola. “Balikin teropongku!”",
       "text": "Baca dari jauh",
       "scene": {
@@ -148,7 +148,7 @@
     {
       "id": "sadar",
       "kind": "normal",
-      "dur": 8.21,
+      "dur": 9.76,
       "narration": "Aku cek stiker di teropong. Ada foto dia! Pantesan sering ada barang perak nyangkut di genteng. Buat orang Bulan, kita ini bulannya mereka!",
       "text": "Bulannya mereka",
       "scene": {
@@ -165,7 +165,7 @@
     {
       "id": "pesan",
       "kind": "normal",
-      "dur": 11.43,
+      "dur": 13.69,
       "narration": "Aku tulis surat. Aku minta dia parkir sepedaku di samping mobil Pak Gafur, terus cari di bagasinya tiga kali. Suratnya kumasukin ke saku. Aku cari di laci. Sekali. Dua kali. Tiga kali!",
       "text": "Kirim lewat laci",
       "scene": {
@@ -182,7 +182,7 @@
     {
       "id": "jawab",
       "kind": "normal",
-      "dur": 9.64,
+      "dur": 12.6,
       "narration": "Suratnya terbang tepat ke mukanya. Dia baca, terus ngacungin jempol. Begitu dia buka bagasi ketiga kalinya, sepedaku jatuh di alun-alun. Ada tulisan di sadelnya. “Sekarang giliran kamu.”",
       "text": "Satu balasan",
       "scene": {
@@ -199,7 +199,7 @@
     {
       "id": "tukar",
       "kind": "normal",
-      "dur": 9.29,
+      "dur": 10.75,
       "narration": "Aku balikin teropongnya pakai trik yang sama. Pak Gafur nitip pesan buat mobilnya. Tetanggaku minta pancinya dibalikin. Akhirnya, dua kota janjian tukeran barang jam delapan malam.",
       "text": "Buka serentak",
       "scene": {
@@ -216,7 +216,7 @@
     {
       "id": "hujan",
       "kind": "normal",
-      "dur": 8.57,
+      "dur": 11.8,
       "narration": "Tiga, dua, satu! Jutaan laci kebuka buat ketiga kalinya. Dua hujan meteor berpapasan di langit! Mobil Pak Gafur mendarat mulus di baris yang sama.",
       "text": "Tiga, dua, satu!",
       "scene": {
@@ -233,7 +233,7 @@
     {
       "id": "ketuk",
       "kind": "normal",
-      "dur": 12.86,
+      "dur": 13.93,
       "narration": "Aku lagi masang nomor balap waktu ada yang ngetuk jendela. Lah, bocah Bulan tadi! Kok bisa sampai sini? Katanya, dia main petak umpet. Ibunya nyari dia di lemari tiga kali. Terus dia langsung lari ke dapur.",
       "text": "Ada yang mengetuk",
       "scene": {
@@ -250,7 +250,7 @@
     {
       "id": "ibu",
       "kind": "result",
-      "dur": 10.71,
+      "dur": 15.36,
       "narration": "Ibu teriak, “Jangan dibuka lagi!” Telat. Si bocah udah buka kulkas tiga kali. Puding cokelatku terbang lagi! Aku tanya, “Kamu sengaja, ya?” Dia ngangguk. “Yang kemarin enak. Ibuku mau coba.”",
       "text": "Jangan dibuka lagi!",
       "scene": {
