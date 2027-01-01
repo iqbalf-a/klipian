@@ -9,12 +9,12 @@
     "Kenapa Ujung Paku Ini Dipukul Dulu?"
   ],
   "thumb": "Paku baru malah *ditumpulkan*?",
-  "duration": 100,
+  "duration": 90.66,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3.25,
+      "dur": 3.41,
       "narration": "Bang Parman sengaja menumpulkan delapan paku barunya.",
       "text": "Paku baru ditumpulkan",
       "scene": {
@@ -32,7 +32,7 @@
     {
       "id": "pesanan",
       "kind": "normal",
-      "dur": 5,
+      "dur": 5.07,
       "narration": "Parman dan Mas Diko berebut pesanan tiga puluh tujuh peti jeruk.",
       "text": "37 peti jeruk",
       "scene": {
@@ -50,7 +50,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 6.25,
+      "dur": 6.01,
       "narration": "Diko ngakak, \"Mau bikin peti apa jual paku bekas?\" Parman cuma membalik paku berikutnya.",
       "text": "Paku bekas",
       "scene": {
@@ -68,7 +68,7 @@
     {
       "id": "contoh",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 5.6,
       "narration": "Pemilik kebun minta satu peti contoh dari tiap tukang. Satu papan retak saja, langsung gugur.",
       "text": "1 peti per orang",
       "scene": {
@@ -86,7 +86,7 @@
     {
       "id": "retak",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 6.13,
       "narration": "Diko memilih paku paling runcing. Begitu pakunya masuk, muncul garis setipis rambut di ujung papan.",
       "text": "Retak sehelai rambut",
       "scene": {
@@ -104,7 +104,7 @@
     {
       "id": "stiker",
       "kind": "normal",
-      "dur": 7,
+      "dur": 7.64,
       "narration": "Diko menggosoknya pakai jempol. Garisnya masih ada. Dia menutupinya pakai stiker jeruk. Satu sudut stikernya terlipat.",
       "text": "Pas di pojok",
       "scene": {
@@ -122,7 +122,7 @@
     {
       "id": "duluan",
       "kind": "normal",
-      "dur": 6.25,
+      "dur": 5.04,
       "narration": "Saat Parman baru memasang papan terakhir, Diko sudah pamer. \"Punyaku malah udah berbuah, Bang!\"",
       "text": "Peti pertama",
       "scene": {
@@ -140,7 +140,7 @@
     {
       "id": "periksa",
       "kind": "normal",
-      "dur": 8.5,
+      "dur": 7.0,
       "narration": "Pemilik kebun datang. Dia meraba tiap sudut peti Diko, lalu mengacungkan jempol. Diko langsung memanggul petinya ke arah truk.",
       "text": "Semua sudut diperiksa",
       "scene": {
@@ -158,7 +158,7 @@
     {
       "id": "lupa",
       "kind": "normal",
-      "dur": 7,
+      "dur": 7.88,
       "narration": "Baru tiga langkah, Parman berseru, \"Mas, jeruknya ketinggalan!\" Stiker tadi ternyata nempel di jempol pemilik kebun.",
       "text": "Ada yang ketinggalan",
       "scene": {
@@ -176,7 +176,7 @@
     {
       "id": "jejak",
       "kind": "normal",
-      "dur": 5.75,
+      "dur": 5.35,
       "narration": "Diko buru-buru menurunkan petinya. Dari lubang paku, retakan menjalar sampai ke ujung papan.",
       "text": "Retaknya sampai ke ujung",
       "scene": {
@@ -194,7 +194,7 @@
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 11.25,
+      "dur": 9.42,
       "narration": "Diko menyalahkan palunya. Parman menyodorkan potongan dari papan yang sama dan sebatang paku tumpul. Diko memakunya dekat ujung papan pakai palu tadi. Papannya tetap utuh.",
       "text": "Palu yang sama",
       "scene": {
@@ -212,7 +212,7 @@
     {
       "id": "serat",
       "kind": "lens",
-      "dur": 7,
+      "dur": 5.37,
       "narration": "Ujung paku runcing mendorong serat kayu ke samping. Kalau terlalu dekat ujung papan, kayunya bisa terbelah.",
       "text": "Ujung runcing",
       "scene": {
@@ -230,7 +230,7 @@
     {
       "id": "tumpul",
       "kind": "tips",
-      "dur": 7,
+      "dur": 5.87,
       "narration": "Ujung yang sedikit ditumpulkan justru memutus sebagian serat di depannya. Jadi, risiko kayu terbelah berkurang.",
       "text": "Ujung sedikit tumpul",
       "scene": {
@@ -248,7 +248,7 @@
     {
       "id": "menang",
       "kind": "result",
-      "dur": 5.75,
+      "dur": 5.17,
       "narration": "Semua sudut peti Parman utuh. Pesanan tiga puluh tujuh peti jatuh ke Parman.",
       "text": "Pesanan untuk Parman",
       "scene": {
@@ -266,7 +266,7 @@
     {
       "id": "bekas",
       "kind": "result",
-      "dur": 6.25,
+      "dur": 5.0,
       "narration": "Besoknya, Diko menyodorkan sekotak paku baru ke Parman. \"Bang, tolong jadiin paku bekas semua!\"",
       "text": "Borong paku bekas",
       "scene": {
@@ -284,7 +284,7 @@
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 0.75,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
@@ -348,7 +348,7 @@
     "place: kebun | bangsal pengepakan jeruk di samping kebun saat panen | meja tukang menghadap jalur muat peti ke truk | not: bengkel sepeda, toko perkakas",
     "Parman dan Diko, dua tukang berbeda siluet dan warna celemek. Pemilik kebun memeriksa sendiri. Pekerja memilah jeruk di belakang. Pakai kacamata pelindung saat memaku, tangan jauh dari lintasan palu.",
     "Pembuka PAKU BARU DITUMPULKAN. Kepala paku bertumpu pada landasan baja, ujung runcing di atas sedikit dipipihkan, lalu paku dibalik untuk dipasang. Delapan paku, label pesanan 37 peti, 1 peti contoh per tukang.",
-    "Papan tipis melintang di bilah sudut. Retak halus sejak detik 20?30 mengikuti serat dari lubang paku menuju ujung. Stiker jeruk menutupinya, satu sudut gagal merekat. Diko menunjuk stiker ketika meledek.",
+    "Papan tipis melintang di bilah sudut. Retak halus sejak detik 20-30 mengikuti serat dari lubang paku menuju ujung. Stiker jeruk menutupinya, satu sudut gagal merekat. Diko menunjuk stiker ketika meledek.",
     "signature-moment: lupa | jeruk di jempol",
     "Jempol menyangkut sisi stiker yang terlipat. Saat jempol diangkat, tahan pandangan dari sisi kuku sampai Diko berjalan 3 langkah. Pemilik kebun memutar tangan, tampak jeruk di bantalan jempol. Peti diturunkan sebelum retakan diperlihatkan.",
     "Diko memakai palu yang sama pada potongan papan sejenis dengan jarak paku setara dari ujung. Tampilkan satu contoh, tanpa menyiratkan semua paku runcing pasti membelah kayu.",
