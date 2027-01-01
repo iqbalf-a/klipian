@@ -1,0 +1,376 @@
+{
+  "bible": 1,
+  "look": "ricks",
+  "fps": 60,
+  "question": "Tukang Laundry yang Memasukkan Bola Tenis ke Mesin Pengering",
+  "titles": [
+    "Tukang Laundry yang Memasukkan Bola Tenis ke Mesin Pengering",
+    "Dua Bola Tenis di Pengering Jaket Bulu Angsa",
+    "Kok Ada Kelereng di Jaket Pendaki?"
+  ],
+  "thumb": "Jaket dikeringkan pakai *bola tenis*?",
+  "duration": 100,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 4,
+      "narration": "Mbak Wulan melempar dua bola tenis ke pengering.",
+      "text": "Bola tenis di pengering",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bola tenis di pengering",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "order",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Wulan dan Bang Ikin berebut pesanan cuci dua puluh tujuh jaket pendaki.",
+      "text": "27 jaket pendaki",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "27 jaket pendaki",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ejek",
+      "kind": "normal",
+      "dur": 5,
+      "narration": "Ikin ngakak. \"Sekalian masukin raketnya, Mbak!\" Wulan cuma menutup pintu mesin.",
+      "text": "Mana raketnya?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Mana raketnya?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "contoh",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Masing-masing kebagian satu jaket bulu angsa. Sesuai petunjuk di label, keduanya pakai suhu rendah.",
+      "text": "Suhu rendah",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Suhu rendah",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kempis",
+      "kind": "loose",
+      "dur": 9,
+      "narration": "Sejam kemudian, jaket Wulan mulai menggembung. Punya Ikin masih kempis, kecuali satu benjolan kecil di dekat saku.",
+      "text": "Dekat saku",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Dekat saku",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jeda",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Tiap dua puluh menit, Wulan mengeluarkan jaketnya sebentar. Dia mengguncangnya pelan, lalu memijat bagian yang menggumpal.",
+      "text": "Tiap 20 menit",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tiap 20 menit",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bungkus",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Ikin meraba bagian luar jaketnya. Kering. Dia langsung membungkusnya, lengkap dengan pita emas.",
+      "text": "Sudah kering?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Sudah kering?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "serah",
+      "kind": "normal",
+      "dur": 6,
+      "narration": "Begitu ketua klub pendaki datang, Ikin menyerahkan bungkusan itu. Mesin Wulan masih berputar.",
+      "text": "Ikin duluan",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ikin duluan",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "raba",
+      "kind": "loose",
+      "dur": 6,
+      "narration": "Ketua klub membuka bungkusan dan meraba benjolan tadi. Ikin nyengir. \"Kelerengnya ikut kecuci, Pak!\"",
+      "text": "Kelereng?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kelereng?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "saku",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Ikin membalik ketiga saku jaket itu satu per satu. Kosong semua. Dia menggoyang jaketnya di atas meja.",
+      "text": "Kok kosong?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kok kosong?",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tekan",
+      "kind": "loose",
+      "dur": 6,
+      "narration": "Tak ada yang jatuh. Ketua klub menekan benjolan itu. Kelerengnya malah gepeng.",
+      "text": "Kelerengnya gepeng",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kelerengnya gepeng",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "isi",
+      "kind": "lens",
+      "dur": 7,
+      "narration": "Ternyata, bulu angsa di satu ruas jaket itu masih lembap dan menggumpal sebesar kelereng.",
+      "text": "Bulu masih lembap",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Bulu masih lembap",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "bola",
+      "kind": "normal",
+      "dur": 7,
+      "narration": "Di mesin Wulan, benturan dua bola tenis bersih membantu mengurai gumpalan supaya bulunya mengembang lagi.",
+      "text": "Gumpalan terurai",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gumpalan terurai",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "menang",
+      "kind": "result",
+      "dur": 6,
+      "narration": "Jaket Wulan akhirnya kering sampai ke dalam dan mengembang merata. Wulan dapat pesanannya.",
+      "text": "Wulan menang",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Wulan menang",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ganda",
+      "kind": "result",
+      "dur": 9,
+      "narration": "Besoknya, Ikin datang membawa raket. Di atas senarnya ada dua bola tenis bersih. Ikin berbisik, \"Mbak, boleh ikut main ganda?\"",
+      "text": "Main ganda",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Main ganda",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 1,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Untuk jaket bulu angsa yang labelnya mengizinkan pengering mesin, panas rendah bisa digunakan sesuai petunjuk perawatan.",
+      "beats": [
+        "contoh"
+      ],
+      "sources": [
+        "https://www.norrona.com/us/en/knowledge/how-to-wash-a-down-jacket",
+        "https://www.patagonia.com/stories/culture/worn-wear/how-to-wash-and-care-for-your-down-jacket/story-18839.html"
+      ]
+    },
+    {
+      "text": "Selama pengeringan, jaket bisa dikeluarkan tiap dua puluh sampai tiga puluh menit untuk diguncang pelan dan gumpalan bulunya diurai dengan tangan.",
+      "beats": [
+        "jeda"
+      ],
+      "sources": [
+        "https://rab.equipment/rab-lab/how-to/how-to-wash-a-down-jacket",
+        "https://www.patagonia.com/stories/culture/worn-wear/how-to-wash-and-care-for-your-down-jacket/story-18839.html"
+      ]
+    },
+    {
+      "text": "Kain luar jaket dapat terasa kering saat isian bulu di dalamnya masih lembap.",
+      "beats": [
+        "bungkus",
+        "isi"
+      ],
+      "sources": [
+        "https://rab.equipment/rab-lab/how-to/how-to-wash-a-down-jacket"
+      ]
+    },
+    {
+      "text": "Bulu basah dari satu ruas jaket dapat menggumpal hingga seukuran kelereng.",
+      "beats": [
+        "kempis",
+        "raba",
+        "tekan",
+        "isi"
+      ],
+      "sources": [
+        "https://www.patagonia.com/stories/culture/worn-wear/how-to-wash-and-care-for-your-down-jacket/story-18839.html"
+      ]
+    },
+    {
+      "text": "Dua bola tenis bersih yang ikut berputar di mesin pengering dapat membantu mengurai gumpalan bulu dan mengembalikan volume isian jaket.",
+      "beats": [
+        "hook",
+        "bola",
+        "menang",
+        "ganda"
+      ],
+      "sources": [
+        "https://www.patagonia.com/stories/culture/worn-wear/how-to-wash-and-care-for-your-down-jacket/story-18839.html",
+        "https://rab.equipment/rab-lab/how-to/how-to-wash-a-down-jacket"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Ikin membalik tiga saku jaket pendaki. Semuanya kosong, tapi benjolan sebesar kelereng itu masih ada. Wulan, Ikin, dan pesanan 27 jaket adalah rekaan. Bola tenis bersih memang bisa membantu mengurai gumpalan bulu saat pengeringan. Ikuti label perawatan masing-masing jaket.",
+    "hashtags": [
+      "#laundry",
+      "#jaket",
+      "#bolatenis",
+      "#sebatangcerita",
+      "#shorts"
+    ]
+  },
+  "needs": [
+    "place: laundry | penatu di sebelah persewaan alat pendakian, kaki gunung | dua mesin pengering berjendela bulat menghadap meja bungkus dan rak tas pendaki | not: lapangan tenis, pabrik tekstil",
+    "Wulan dan Ikin menangani dua jaket bulu angsa model sama, dibedakan lewat warna. Ketua klub membawa nota 27 jaket. Tangan titik hitam bawaan stickman, termasuk saat mengurai bulu dan menekan kain.",
+    "Dua bola tenis hijau limau masuk ke tabung Wulan yang sudah berisi jaket basah. Ikin mengeringkan tanpa bola. Baca label sebelum mulai. Tabung berhenti tiap kali pintunya dibuka.",
+    "Detik 21 sampai 30, ruas jaket Wulan mengembang, satu ruas jaket Ikin tetap kempis dengan tonjolan kecil di samping saku. Pertahankan posisi dan ukurannya ketika dibungkus dengan pita emas.",
+    "signature-moment: Ikin membalik dua saku samping dan satu saku dada. Ketua klub menekan tonjolan sampai pipih di balik kain. Tidak pernah ada kelereng sungguhan. Penampang satu ruas mengikuti gumpalan bulu, lalu tunjukkan benturan bola dari luar kain.",
+    "Bola tetap terpisah dari isian. Tunjukkan Wulan memeriksa kekeringan bagian dalam sebelum menyerahkan jaket. Raket baru terlihat di akhir sebagai nampan berisi dua bola bersih, lalu gerakan Wulan menyambung ke lemparan pembuka."
+  ],
+  "captions": true,
+  "music": {
+    "track": "bed-orbit"
+  }
+}
