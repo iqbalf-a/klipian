@@ -13,10 +13,11 @@ import { SpeedLines, Shockwave, Rays } from "../../src/ricks3/hyper.tsx";
 import type { StoryT } from "../../src/schema.ts";
 import data from "./story.json";
 import words from "./words.json";
-import { end, W } from "./cast.ts";
+import { end, shots, start, W } from "./cast.ts";
 import { build } from "./world.ts";
 import { sat, type V } from "./art.ts";
 export const story = data as unknown as StoryT;
+const parkingShot = shots.findIndex((shot) => shot[1] === "traffic");
 const caps = words.map((x) => ({ ...x, w: x.w.replace(/[“”]/g, "") }));
 const tags: [number, number, string][] = [
   [15, 16, "MASINIS?!"],
@@ -148,7 +149,9 @@ export const Video: React.FC<{ story: StoryT; layoutDebug?: boolean }> = ({
         <AbsoluteFill
           style={{
             transform:
-              (t >= W[129] && t < W[140]) || (t >= W[174] && t < W[200])
+              (t >= start(parkingShot) && t < start(parkingShot + 1)) ||
+              (t >= W[129] && t < W[140]) ||
+              (t >= W[174] && t < W[200])
                 ? "translateY(184px)"
                 : undefined,
           }}

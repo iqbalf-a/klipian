@@ -4,6 +4,7 @@ import { createCityLife } from "../../src/blocky/cityLife.ts";
 import { createSoft3D } from "../../src/blocky/soft3d.ts";
 import { createHero, createNpc } from "../../src/blocky/wardrobe.ts";
 import { face, STAND } from "../../src/blocky/kit.ts";
+import { parkingAt } from "./parking.ts";
 import { cameraAt, W } from "./cast.ts";
 import {
   tools,
@@ -479,13 +480,8 @@ export function build(gl: T.WebGLRenderer) {
       });
     }
     if (bum) {
-      pose(guard, 0.41 * sin(8 * t), 0, 0, pi + 0.24 * sin(8 * t), "confused", {
-        torsoPitch: 22,
-        headYaw: 44,
-        "L.elbow": 43,
-        "R.elbow": 46,
-      });
-      guard.root.rotation.z = 0.16 * sin(t * 8);
+      const a = parkingAt(t);
+      pose(guard, a.x, 0, a.z, a.yaw, "confused", a.pose, a.scale);
     }
     if (flash) pose(teen, 0, 0, 0, 0.13, "happy", waving(r(70)));
     if (eating) {
