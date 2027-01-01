@@ -37,14 +37,14 @@ Still binding as written: sources for every claim (the look is **not** fiction, 
 ## 16. The mini look
 
 ### a. The story
-1. A small wish and one job, said to "kamu", in at most two sentences.
+1. A small wish and its trouble, said to "kamu" in one breath: "Kamu cuma mau beli bakso, tapi gerobaknya di seberang jurang." At most ten words. The word that names the trouble ends by 3 s, the first "Jadi kamu" starts by 4 s.
 2. Problem > solution > problem. Every new problem is caused by the last solution or is what it left open. "Tapi" or "Eh" opens a problem, "Jadi kamu" opens a solution. A true event may prove a step ("Ini beneran dipakai di Niagara").
 3. One thing in danger stays in the picture and gets worse at every problem: the ice shrinks, the bakso queue grows. Choose a visible measure of that change. Plan its initial, intermediate and last state before the reveal. Compare the three pictures at a similar scale. If the wide shot makes the change too small, cut back briefly at a natural pause. Restore the starting state at the loop.
-4. "Padahal niatmu cuma …" names what it became, at 85 to 93 %.
-5. One last, small, funny problem leads back to the first frame.
+4. "Padahal niatmu cuma …" names what it became; that word falls at 93 to 96 %.
+5. One last, small, funny problem leads back to the first frame: one sentence of at most eight words, straight after the reveal. No sentence announces it ("Tinggal satu masalah" tells the viewer that the story is over).
 
-The title, the hook, the tags and the script never say what it becomes before that sentence. A title has the shape "Niatnya Cuma …, Kok Malah Jadi Begini".
-Six to nine problems fit 70 to 100 s; at 40 s take three or four and keep the shape. About 2 words a second.
+The title, the hook, the tags and the script never say what it becomes before that sentence. A title has the shape "Niatnya Cuma …, Kok Malah Jadi Begini", or another shape of the profile.
+Five to seven problems fit 60 to 80 s; at 40 s take three or four and keep the shape. About 2 words a second. From one problem to the next at most 10 s. A true event is one sentence. When a story is too long, take out the pauses first, then the step that changes the picture least.
 Say only what a source says, and write down in `TREATMENT.md` what the picture simplifies. When the order of the story is not the real order of work, never say that it is.
 
 ### b. A topic that fits
@@ -99,7 +99,7 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 
 ### f. A big thing (bridge, tower, dam)
 - A readable man stands in the same picture. The widest shots show the men only as dots, so a close shot of them follows.
-- A true event gets its own old photo: a frame, sepia or grey, and `Plate` with "PLACE, YEAR". Never the story's own men in it.
+- A true event gets its own old photo: a frame, sepia or grey, and `Plate` with "PLACE, YEAR". Never the story's own men in it. At most 4 s, and something new happens within 2 s. A camera that only keeps pace with a man looks still: go nearer to his face, or cut to what he looks at.
 - A camera that runs along the thing stays between its cables or beams, so nothing crosses the man.
 - Keep the main witness and the cause visible together from just before impact through the reaction. Check cables, rails and foreground parts against the face at the extremes. Size droplets and debris against the nearest head.
 - A vehicle that rolls: the wheels, pedals and chain turn from the distance on the road, never from the time. A mark on the rim (a red patch) lets the viewer count the turns the voice names.
@@ -111,15 +111,18 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - A rider sits **in** the seat: check the seat, the post and the man together from the side. On a pedal he stands; the sitting pose is only for a seat. The pedal is right under his soles through one whole turn, and never lower than the road: look at the pedal itself, not only at the man (ian 2026-12-30).
 - In a close-up of a mechanism the men stand behind it or on the far side, and both parts the voice names (both gears, both brake pads) are whole in the frame.
 - Check the last three seconds every 0.2 s: the man who walks back to the first place stays in the picture the whole way, and the camera never passes through a kerb, a step or a wall.
+- **The first two seconds:** in frame 0 something already moves or goes wrong, and the foreman is near, seen from the front or the side. Never a small man from behind before a far, pale view. When the trouble is far away, a long lens (about 18 degrees) puts his face and the far thing in one picture, both large. The picture changes (a hit, a cut, a big move) by 1.5 s.
+- **No empty shot.** The man or the thing that is acted on fills at least half the width or a third of the height; bare road, ground and sky take at most 35 % of the picture above the caption (B25). When the emptiness is the trouble ("sepi"), the man stands large in front and the empty road runs behind him. When a thing is still to come, cut so that it lands within 0.5 s.
+- **The background lives (ian 2027-01-01: the background was "sangat sepi").** In every outdoor shot at least three things of daily life stand in the middle distance and one of them moves: washing in the wind, a seller, a cat, a neighbour who looks up. Set them out in slots along the whole road, so that no camera finds a gap (`kampung.ts` of `videos/niatnya-cuma-mau-ke-warung-v2/`), and mute the colours of the houses. They stay quieter in detail and contrast than the subject, and clear of its silhouette (16 e).
 - One shot per sentence or half sentence. A cut lies on a word, not on a musical beat. A slow move inside every shot.
 
 ### h. Text
 - `TAGS` in `jam.ts`: `[second, "WORDS", true]`; `true` is green, a solution ("+ ATAP"). Yellow names the problem ("KEPANASAN!"). At most three words.
-- The tag has 60 px letters and leaves after 1.3 s (ian found the first one too large and too long on screen). The first one stands from frame 0, the last one is the same and stays, so the loop joins.
+- The tag has 60 px letters and leaves after 1.3 s (ian found the first one too large and too long on screen). The first one stands from frame 0 and names the trouble ("KEBURU TUTUP!"), not the wish, which the caption already says. The last one is the same and stays, so the loop joins.
 - One thing at the top at a time: a count or a place name (`Plate`) hides the tag (`tag={false}`).
 - A count keeps the width of its longest number from the first frame (`minWidth`, `tabular-nums`), so its plate does not jump when a digit is added.
 - Spell a word as people see it on the real sign ("mall", not the dictionary's "mal", ian 2026-12-30), the same on the sign, in the tag, in the caption (`words.json`) and in the story.
-- The caption is the shared `CaptionLayer`; `<Mini>` draws it.
+- The caption is the shared `CaptionLayer`; `<Mini>` draws it with `steady`: its box is solid in every frame and never fades between two sentences.
 
 ### i. Sound
 - `sfx.ts` places effects on the clock of `jam.ts` and returns `mixOwn(seconds, effects(), bed(seconds, roots, minors, quiet))` from `own`. The kit is `src/mini/suara.ts`; the primitives are `src/blocky/synth.ts`.
@@ -128,12 +131,13 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - Choose other roots than the last mini video.
 
 ### j. The loop
-The last problem ends in the first frame: same camera, same place, same tag, the men where they began. Compare the first and last frame.
+The last problem ends in the first frame: same camera, same place, same tag, the men where they began. Compare the first and last frame. From the end of the reveal word to the end of the file at most 4 s, and the last sentence is spoken while the picture goes back.
 
 ### k. How a -create mini video is built
 Voice first, one narrator, one wav, matched on the Motion page as for blocky.
 1. `TREATMENT.md`: the chain as a table (problem, solution, spoken words, picture, what the thing in danger looks like), then the script, then the voice.
-2. With the wav: `words.json` (the word times) and the retimed `story.json`.
+   In the voice text a `<short pause>` stands only before "Aman? Belum." and a `<long pause>` nowhere. This replaces the pause tags of the shared voice text.
+2. With the wav: first measure its pauses. Cut each one over 0.6 s to 0.35 s in a copy of the file, except at most two that the picture needs (a snap, "Aman? Belum."). All pauses over 0.5 s together stay under 8 % of the length. Use the copy from here on, also for the Motion page, and leave the original as it is. Then `words.json` (the word times) and the retimed `story.json`.
 3. `jam.ts`: `TOTAL` (the story's `duration`), one named second per hit, each on a word of `words.json`, and `TAGS`. Picture and sound both read it; no other file holds a time of its own that is not derived from a hit.
 4. `scene.ts`: `create…(gl): World`, built with `studio`, `site`, `builder` and the parts. `update(t, camera)` sets everything from `t` alone, so any frame can be drawn on its own.
 5. `index.tsx`: `<Mini make words tags total>` from `src/mini/Layar.tsx`. Keep it small; what lies over the picture is its children.
@@ -172,6 +176,16 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 | A camera that rides along went through a wall and a counter for 0.2 s; the sheet of one frame a second did not show it | List the picture jumps of the mp4 (`ffmpeg`, `select='gt(scene,0.12)'`): every big jump is a cut of the shot table |
 | "Pedal roda depan ada di bawah tanah": the drop animation wrote over the height of the axle, while the men stood where the pedals should be | A part that drops in adds its drop to its resting place: `rest + drop`, never `drop` alone. Compare it with what stands on it after the landing |
 | A heap of sand for a later shot appeared in the middle of a shot, with the machine rolling through it | Things of a later shot are switched on at a cut of the shot table, never between two cuts |
+| A third of the bridge video was silence between sentences (31 of 101 s) | 16 k: no pause tags, cut the pauses in a copy of the wav |
+| After "jembatan gantung" came 6.4 s more, 2.2 s of them silent on a picture of the start: the curve fell from 51 to 39 % there | 16 j: at most 4 s after the reveal word |
+| The bridge video opened on a small man from behind before a pale gorge, and the trouble was said at 5 s: 47 of 100 swiped away | 16 a 1 and 16 g: the trouble by 3 s, something moves in frame 0 |
+| "Jalannya sepi" was mostly bare road with the stall in a corner, then two small men stood on bare ground for 1.5 s before the stall fell | 16 g: no empty shot |
+| The old photo of the moving stairs lasted 6 s with the camera beside the man | 16 f: at most 4 s, something new within 2 s |
+| The box of the caption was gone for a frame or two and half clear for another at every new sentence | 16 h: `steady` |
+| The crew stood beside the giant wheel, but all outside the frame: only half a foreman at the edge | Count the men in the still, not in the list of places: a camera that looks in from the side shows less of the near ground |
+| "Karetnya jepit roda" showed the lamp and one pad: on the slope the machine leans and the camera did not | 16 g: a close-up on a slope turns with the machine; look along the wheel, so both pads are seen |
+| A neighbour in the foreground stood behind the caption | 16 g: bystanders stand behind the action, never between it and the camera |
+| A heap of round, evenly coloured vegetables looked like a ball pit | 16 e: each kind has its own shape and leaves |
 | The rhythm version (a cut on every beat, no voice) | "kurang cocok": the voice leads |
 
 ## Before you hand it back
@@ -184,5 +198,6 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 - [ ] The men are as small beside the things as in the fridge and the bridge video, in every shot (16 e2).
 - [ ] Every object close to the camera shows how it is made; every printed word is inside its plate.
 - [ ] Every printed word is the same in 8 frames in a row of the **rendered mp4**, not only in a still: one still cannot show a tremble.
+- [ ] Measured from `words.json`: the trouble word ends by 3 s, no step is over 10 s, pauses are under 8 %, at most 4 s follow the reveal word.
 - [ ] The last wide shot holds everything they built. First and last frame match.
 - [ ] The bed is silent at each big turn, and the voice is clear over the effects.

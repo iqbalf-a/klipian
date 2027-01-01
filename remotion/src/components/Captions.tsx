@@ -14,7 +14,8 @@ export const CaptionStyleCtx = React.createContext<CaptionStyle>("classic");
 /** The platforms the story is posted to (youtube when it says none): with several, the caption ends above the strictest bottom (B24). */
 export const PlatformsCtx = React.createContext<readonly PlatformName[]>(["youtube"]);
 
-export const CaptionLayer: React.FC<{ beat: { narration: string; dur: number; words?: readonly { w: string; a: number; b: number }[] }; t: number }> = ({ beat, t }) => {
+/** `steady`: the box is solid from its first frame and does not fade in at each new page (look mini, DESIGN-mini.md 16 h). */
+export const CaptionLayer: React.FC<{ beat: { narration: string; dur: number; words?: readonly { w: string; a: number; b: number }[] }; t: number; steady?: boolean }> = ({ beat, t, steady }) => {
   const style = React.useContext(CaptionStyleCtx), platforms = React.useContext(PlatformsCtx);   // read every render: the hooks keep their order
   const v = captionVariant(style, platforms);
   const pages = React.useMemo(() => pagesOf(wordsOfBeat(beat), v.fs, v.maxTextWidth, v.maxLines, v.maxWords), [beat, v]);
@@ -23,7 +24,7 @@ export const CaptionLayer: React.FC<{ beat: { narration: string; dur: number; wo
   const act = activeWord(page, t), space = textWidthEstimate(" ", v.fs);
   const widths = page.lines.map((line) => line.reduce((n, i, k) => n + textWidthEstimate(page.words[i].w, v.fs) + (k ? space : 0), 0));
   const boxW = Math.max(...widths) + v.padX * 2, boxH = page.lines.length * v.fs * 1.22 + v.padY * 2 - v.fs * 0.1;
-  const pop = springAt(t, page.a - 0.05, true), cx = v.cx;
+  const pop = steady ? 1 : springAt(t, page.a - 0.05, true), cx = v.cx;
   const y0 = v.bottom - boxH;
   return (
     <g opacity={Math.min(1, pop * 2)} transform={`translate(0 ${(1 - pop) * 14})`}>

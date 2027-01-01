@@ -47,7 +47,7 @@ export const Mini: React.FC<SetProps & { lens?: Partial<Lens>; words: { w: strin
       <AbsoluteFill style={{ filter }}><View t={t} make={make} dressing={dressing} lens={{ blur: 1.6, ao: 0.55, exposure: 0.92, maxblur: 0.011, ...lens }} /></AbsoluteFill>
       {children}
       {tag && <TagLayer tags={tags} t={t} />}
-      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><CaptionLayer beat={{ narration: "", dur: total, words }} t={t} /></svg>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><CaptionLayer beat={{ narration: "", dur: total, words }} t={t} steady /></svg>
     </AbsoluteFill>
   );
 };
