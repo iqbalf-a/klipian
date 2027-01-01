@@ -7,7 +7,7 @@
     "Tas Merah - Yang Jatuh dari Langit Episode 1",
     "Tas yang Nggak Bisa Diangkat - Yang Jatuh dari Langit Episode 1"
   ],
-  "duration": 167.2,
+  "duration": 150.36,
   "thumb": "Kenapa tas ini *nggak bisa* diangkat?",
   "captions": true,
   "stage": "round",
@@ -40,7 +40,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 10.1,
+      "dur": 9.39,
       "narration": "Ada yang tinggal di dalam tasku. Monster pun takut sama dia. Ini awal aku ketemu dia.",
       "text": "Yang Jatuh dari Langit",
       "scene": {
@@ -57,7 +57,7 @@
     {
       "id": "tas",
       "kind": "normal",
-      "dur": 14.8,
+      "dur": 10.9,
       "narration": "Di kota ini, ada tas yang nggak bisa diangkat siapa pun. Dari aku kecil, dia di situ terus. Di tengah alun-alun. Nggak ada yang tahu itu punya siapa.",
       "text": "Tas di tengah alun-alun",
       "scene": {
@@ -74,7 +74,7 @@
     {
       "id": "derek",
       "kind": "normal",
-      "dur": 12.0,
+      "dur": 9.4,
       "narration": "Burung nggak pernah lewat di atasnya. Derek paling besar di kota pernah narik dia. Talinya yang putus. Tasnya nggak geser sedikit pun.",
       "text": "Talinya putus",
       "scene": {
@@ -91,7 +91,7 @@
     {
       "id": "jarot",
       "kind": "normal",
-      "dur": 9.1,
+      "dur": 7.09,
       "narration": "Sore itu, satu kota kumpul. Bang Jarot mau coba. Belum pernah ada yang nggak bisa dia angkat.",
       "text": "Orang terkuat di kota",
       "scene": {
@@ -108,7 +108,7 @@
     {
       "id": "tiang",
       "kind": "normal",
-      "dur": 7.7,
+      "dur": 6.07,
       "narration": "Aku nonton dari paling belakang. Nyender di tiang lampu, sambil makan cilok.",
       "text": "Dari belakang kerumunan",
       "scene": {
@@ -125,7 +125,7 @@
     {
       "id": "tarik",
       "kind": "loose",
-      "dur": 12.1,
+      "dur": 14.26,
       "narration": "Bang Jarot megang talinya. Semua orang mundur. Dia ngeluarin seluruh auranya. Tanahnya retak. Terus, satu alun-alun miring.",
       "text": "Seluruh auranya",
       "scene": {
@@ -142,7 +142,7 @@
     {
       "id": "gagal",
       "kind": "loose",
-      "dur": 9.6,
+      "dur": 9.51,
       "narration": "Tasnya tetap diam. Bang Jarot lepas pelan-pelan. Tangannya gemetar. Dia cuma bilang, “Itu bukan tas.”",
       "text": "Itu bukan tas",
       "scene": {
@@ -159,7 +159,7 @@
     {
       "id": "cilok",
       "kind": "normal",
-      "dur": 12.0,
+      "dur": 13.45,
       "narration": "Semua orang pulang. Nggak ada yang berani nengok lagi. Plastik cilokku bocor. Satu jatuh, terus menggelinding. Bukan turun. Naik, ke arahku.",
       "text": "Menggelinding naik",
       "scene": {
@@ -176,7 +176,7 @@
     {
       "id": "angkat",
       "kind": "loose",
-      "dur": 12.1,
+      "dur": 11.75,
       "narration": "Aku nggak mikirin itu. Aku cuma butuh wadah. Jadi, tas itu kuambil. Pakai satu tangan.",
       "text": "Satu tangan",
       "scene": {
@@ -193,7 +193,7 @@
     {
       "id": "hening",
       "kind": "normal",
-      "dur": 13.0,
+      "dur": 10.71,
       "narration": "Satu kota berhenti jalan. Nggak ada yang napas. Aku nengok. “Nggak ada yang pakai, kan?” Nggak ada yang jawab. Ya udah, aku pulang.",
       "text": "Nggak ada yang pakai?",
       "scene": {
@@ -210,7 +210,7 @@
     {
       "id": "bekas",
       "kind": "normal",
-      "dur": 14.9,
+      "dur": 13.35,
       "narration": "Waktu udah sepi, satu petugas balik ke sana. Dia jongkok di bekas tas itu. Ada goresan. Panjang, dalam, sepuluh baris. Kayak jari yang nyengkeram tanah, terus keseret.",
       "text": "Bekas di tanah",
       "scene": {
@@ -227,7 +227,7 @@
     {
       "id": "pegangan",
       "kind": "result",
-      "dur": 12.5,
+      "dur": 11.36,
       "narration": "Petugas itu matiin senternya. “Selama ini dia bukan berat. Dia pegangan.” Dia lihat ke arah rumahku. “Dan barusan, dia kalah.”",
       "text": "Dia pegangan",
       "scene": {
@@ -244,7 +244,7 @@
     {
       "id": "kamar",
       "kind": "normal",
-      "dur": 11.1,
+      "dur": 9.74,
       "narration": "Malamnya, tas itu kutaruh di kamar. Ringan, kayak nggak ada isinya. Aku masukin satu cilok. Resletingnya nutup sendiri.",
       "text": "Satu cilok",
       "scene": {
@@ -261,7 +261,7 @@
     {
       "id": "lagi",
       "kind": "loose",
-      "dur": 6.3,
+      "dur": 5.51,
       "narration": "Terus dari dalam, ada yang ngomong. “Lagi.”",
       "text": "Lagi",
       "scene": {
@@ -278,7 +278,7 @@
     {
       "id": "napas",
       "kind": "loose",
-      "dur": 9.2,
+      "dur": 7.17,
       "narration": "Dan di alun-alun, di lubang bekas tas itu, ada yang mulai narik napas.",
       "text": "Lubangnya bernapas",
       "scene": {
