@@ -100,6 +100,8 @@ Studied from the voice and a still every 6 s: Weirdvale "In This World, Our Town
    - **Everybody else is `createNpc`**, varied by age, job and character, never in his hair or clothes.
    - Episodes made before this keep the lead they have.
 
+26. **The red bag series** (ian 2027-01-01). Seven Shorts around the aura video, next to the daily topics: story, tone, text on screen, camera and dates are in `remotion/docs/blok-town-tas-merah.md`. Read it before any episode of the series. Its tone (serious, no coloured word boards, longer shots) is for the series only; a daily topic keeps the rules above.
+
 ## Published
 
 - *Di Kota Ini, Gedung Pindah Tempat Tiap Malam* (`di-kota-ini-gedung-pindah-temp`): published, told by ian 2026-12-25. Do not re-render it with the newer city; its numbers belong here once ian shares them. Its topic (buildings that walk) is used.
