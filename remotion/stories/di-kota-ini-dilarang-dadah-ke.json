@@ -7,12 +7,12 @@
     "Cuma Ngusir Lalat, Aku Malah Jadi Masinis Kereta ke Saturnus",
     "Kenapa Satu Stadion Mendadak Duduk di Atas Tangan Sendiri?"
   ],
-  "duration": 120,
+  "duration": 150.64,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 6,
+      "dur": 7.18,
       "narration": "Di kota ini, dilarang dadah ke kereta merah. Aku tadi cuma ngusir lalat. Sekarang aku masinisnya.",
       "text": "Jangan dadah ke kereta merah!",
       "scene": {
@@ -29,7 +29,7 @@
     {
       "id": "sirene",
       "kind": "normal",
-      "dur": 9,
+      "dur": 9.84,
       "narration": "Begitu sirene stasiun bunyi, semua orang langsung masukin tangan ke saku. Tukang parkir ngarahin mobil pakai pantat. Anak-anak yang mau berangkat piknik dadahnya pakai kaki.",
       "text": "Tangan masuk saku!",
       "scene": {
@@ -46,7 +46,7 @@
     {
       "id": "ban",
       "kind": "normal",
-      "dur": 9,
+      "dur": 9.56,
       "narration": "Pak Rojak, pemilik toko ban, lebih panik lagi. Kipas boneka joget ijo di tokonya nggak bisa dimatiin. Dia lindes kipasnya pakai truk. Baru deh, kempes.",
       "text": "Matikan kipas",
       "scene": {
@@ -63,7 +63,7 @@
     {
       "id": "ayam",
       "kind": "normal",
-      "dur": 10,
+      "dur": 10.56,
       "narration": "Soalnya, siapa pun yang dadah ke kereta itu langsung tukeran tempat sama masinisnya. Aku lagi makan ayam geprek di warung sebelah stasiun. Eh, ada lalat hinggap di sambelku.",
       "text": "Tukar tempat",
       "scene": {
@@ -80,7 +80,7 @@
     {
       "id": "topi",
       "kind": "normal",
-      "dur": 8,
+      "dur": 11.06,
       "narration": "Baru sekali tanganku begini, tahu-tahu aku udah pakai topi masinis. Di bangkuku sekarang ada kakek-kakek. Dia teriak, “Makasih ya, Dek!” Eh, ayamku dimakan!",
       "text": "Lho, ayamku!",
       "scene": {
@@ -97,7 +97,7 @@
     {
       "id": "rute",
       "kind": "normal",
-      "dur": 9,
+      "dur": 13.42,
       "narration": "Aku tarik rem. Tuasnya copot. Ada tulisan kecil di bawahnya. Rem hiasan. Aku cek jadwal. Habis alun-alun, pemberhentian berikutnya... Saturnus. Balik ke sini tiga puluh tahun lagi!",
       "text": "Pulang 30 tahun lagi",
       "scene": {
@@ -114,7 +114,7 @@
     {
       "id": "lapangan",
       "kind": "normal",
-      "dur": 8,
+      "dur": 9.44,
       "narration": "Aku punya waktu satu menit buat cari pengganti sebelum masuk terowongan! Pas lewat stadion, aku bunyiin klakson. Empat puluh ribu penonton kompak dudukin tangan masing-masing.",
       "text": "Ada yang mau gantian?",
       "scene": {
@@ -131,7 +131,7 @@
     {
       "id": "album",
       "kind": "normal",
-      "dur": 10,
+      "dur": 13.8,
       "narration": "Aku bongkar laci, nyari rem yang asli. Malah nemu album foto masinis. Di foto ini, kakek tadi masih seumuranku. Sebelumnya, ada orang-orangan sawah. Sebelumnya lagi... sarung tangan karet nyangkut di ranting.",
       "text": "Foto para masinis",
       "scene": {
@@ -148,7 +148,7 @@
     {
       "id": "telepon",
       "kind": "normal",
-      "dur": 7,
+      "dur": 8.32,
       "narration": "Lah, benda mati juga bisa? Aku langsung telepon toko ban. “Pak, ada kipas cadangan?” Kata Pak Rojak, “Ada. Ikut kelindes.”",
       "text": "Kipasnya mati!",
       "scene": {
@@ -165,7 +165,7 @@
     {
       "id": "angin",
       "kind": "normal",
-      "dur": 7,
+      "dur": 8.8,
       "narration": "Sisa tiga puluh detik. Kereta ngelewatin gudang. Atap sengnya sampai kegulung kayak karpet. Sebentar. Kalau angin dari kereta aja sekenceng itu...",
       "text": "Belokan terakhir",
       "scene": {
@@ -182,7 +182,7 @@
     {
       "id": "balik",
       "kind": "normal",
-      "dur": 6,
+      "dur": 6.9,
       "narration": "Di belokan terakhir ada toko ban! Aku suruh Pak Rojak copot bonekanya, terus arahin lubang bawahnya ke kereta.",
       "text": "Hadapkan ke kereta!",
       "scene": {
@@ -199,7 +199,7 @@
     {
       "id": "raksasa",
       "kind": "result",
-      "dur": 8,
+      "dur": 12.42,
       "narration": "Tiga, dua, satu! Aku gas pol! Angin dari kereta langsung masuk ke situ. Bonekanya menggembung sampai lebih tinggi dari menara jam. Tangannya ngayun sekali.",
       "text": "3, 2, 1",
       "scene": {
@@ -216,7 +216,7 @@
     {
       "id": "selamat",
       "kind": "result",
-      "dur": 8,
+      "dur": 9.54,
       "narration": "Aku langsung pindah ke depan toko ban. Di jendela masinis, dua tangan ijo masih joget-joget. Saking senengnya, aku teriak, “Makasih ya, Pak!”",
       "text": "Akhirnya turun!",
       "scene": {
@@ -233,7 +233,7 @@
     {
       "id": "gerbong",
       "kind": "result",
-      "dur": 9,
+      "dur": 12.24,
       "narration": "Pak Rojak malah lompat buat nangkep tanganku. Telat. Lokomotifnya emang udah masuk terowongan. Tapi gerbong terakhirnya masih lewat di depanku. Dan tadi aku bilang makasih sambil...",
       "text": "Masih ada gerbong!",
       "scene": {
@@ -250,7 +250,7 @@
     {
       "id": "akhir",
       "kind": "result",
-      "dur": 5,
+      "dur": 6.86,
       "narration": "Sekarang aku di Saturnus. Ribuan alien berjejer nyambut aku. Semuanya dadah pakai kaki.",
       "text": "Selamat datang di Saturnus",
       "scene": {
@@ -267,7 +267,7 @@
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {

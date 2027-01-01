@@ -1,0 +1,303 @@
+{
+  "bible": 1,
+  "look": "blocky",
+  "question": "Di Kota Ini, Dilarang Dadah ke Kereta Merah",
+  "titles": [
+    "Di Kota Ini, Dilarang Dadah ke Kereta Merah",
+    "Cuma Ngusir Lalat, Aku Malah Jadi Masinis Kereta ke Saturnus",
+    "Kenapa Satu Stadion Mendadak Duduk di Atas Tangan Sendiri?"
+  ],
+  "duration": 150.64,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 7.18,
+      "narration": "Di kota ini, dilarang dadah ke kereta merah. Aku tadi cuma ngusir lalat. Sekarang aku masinisnya.",
+      "text": "Jangan dadah ke kereta merah!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jangan dadah ke kereta merah!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "sirene",
+      "kind": "normal",
+      "dur": 9.84,
+      "narration": "Begitu sirene stasiun bunyi, semua orang langsung masukin tangan ke saku. Tukang parkir ngarahin mobil pakai pantat. Anak-anak yang mau berangkat piknik dadahnya pakai kaki.",
+      "text": "Tangan masuk saku!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tangan masuk saku!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ban",
+      "kind": "normal",
+      "dur": 9.56,
+      "narration": "Pak Rojak, pemilik toko ban, lebih panik lagi. Kipas boneka joget ijo di tokonya nggak bisa dimatiin. Dia lindes kipasnya pakai truk. Baru deh, kempes.",
+      "text": "Matikan kipas",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Matikan kipas"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "ayam",
+      "kind": "normal",
+      "dur": 10.56,
+      "narration": "Soalnya, siapa pun yang dadah ke kereta itu langsung tukeran tempat sama masinisnya. Aku lagi makan ayam geprek di warung sebelah stasiun. Eh, ada lalat hinggap di sambelku.",
+      "text": "Tukar tempat",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Tukar tempat"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "topi",
+      "kind": "normal",
+      "dur": 11.06,
+      "narration": "Baru sekali tanganku begini, tahu-tahu aku udah pakai topi masinis. Di bangkuku sekarang ada kakek-kakek. Dia teriak, “Makasih ya, Dek!” Eh, ayamku dimakan!",
+      "text": "Lho, ayamku!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Lho, ayamku!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rute",
+      "kind": "normal",
+      "dur": 13.42,
+      "narration": "Aku tarik rem. Tuasnya copot. Ada tulisan kecil di bawahnya. Rem hiasan. Aku cek jadwal. Habis alun-alun, pemberhentian berikutnya... Saturnus. Balik ke sini tiga puluh tahun lagi!",
+      "text": "Pulang 30 tahun lagi",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pulang 30 tahun lagi"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "lapangan",
+      "kind": "normal",
+      "dur": 9.44,
+      "narration": "Aku punya waktu satu menit buat cari pengganti sebelum masuk terowongan! Pas lewat stadion, aku bunyiin klakson. Empat puluh ribu penonton kompak dudukin tangan masing-masing.",
+      "text": "Ada yang mau gantian?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Ada yang mau gantian?"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "album",
+      "kind": "normal",
+      "dur": 13.8,
+      "narration": "Aku bongkar laci, nyari rem yang asli. Malah nemu album foto masinis. Di foto ini, kakek tadi masih seumuranku. Sebelumnya, ada orang-orangan sawah. Sebelumnya lagi... sarung tangan karet nyangkut di ranting.",
+      "text": "Foto para masinis",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Foto para masinis"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "telepon",
+      "kind": "normal",
+      "dur": 8.32,
+      "narration": "Lah, benda mati juga bisa? Aku langsung telepon toko ban. “Pak, ada kipas cadangan?” Kata Pak Rojak, “Ada. Ikut kelindes.”",
+      "text": "Kipasnya mati!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Kipasnya mati!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "angin",
+      "kind": "normal",
+      "dur": 8.8,
+      "narration": "Sisa tiga puluh detik. Kereta ngelewatin gudang. Atap sengnya sampai kegulung kayak karpet. Sebentar. Kalau angin dari kereta aja sekenceng itu...",
+      "text": "Belokan terakhir",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Belokan terakhir"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "balik",
+      "kind": "normal",
+      "dur": 6.9,
+      "narration": "Di belokan terakhir ada toko ban! Aku suruh Pak Rojak copot bonekanya, terus arahin lubang bawahnya ke kereta.",
+      "text": "Hadapkan ke kereta!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Hadapkan ke kereta!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "raksasa",
+      "kind": "result",
+      "dur": 12.42,
+      "narration": "Tiga, dua, satu! Aku gas pol! Angin dari kereta langsung masuk ke situ. Bonekanya menggembung sampai lebih tinggi dari menara jam. Tangannya ngayun sekali.",
+      "text": "3, 2, 1",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "3, 2, 1"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "selamat",
+      "kind": "result",
+      "dur": 9.54,
+      "narration": "Aku langsung pindah ke depan toko ban. Di jendela masinis, dua tangan ijo masih joget-joget. Saking senengnya, aku teriak, “Makasih ya, Pak!”",
+      "text": "Akhirnya turun!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Akhirnya turun!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "gerbong",
+      "kind": "result",
+      "dur": 12.24,
+      "narration": "Pak Rojak malah lompat buat nangkep tanganku. Telat. Lokomotifnya emang udah masuk terowongan. Tapi gerbong terakhirnya masih lewat di depanku. Dan tadi aku bilang makasih sambil...",
+      "text": "Masih ada gerbong!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Masih ada gerbong!"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "akhir",
+      "kind": "result",
+      "dur": 6.86,
+      "narration": "Sekarang aku di Saturnus. Ribuan alien berjejer nyambut aku. Semuanya dadah pakai kaki.",
+      "text": "Selamat datang di Saturnus",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Selamat datang di Saturnus"
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [],
+  "post": {
+    "description": "Aku cuma mau ngusir lalat dari sambel. Sekarang aku harus cari masinis pengganti dalam satu menit. Di stadion ada empat puluh ribu orang, masa nggak ada yang mau dadah?",
+    "hashtags": [
+      "#keretamerah",
+      "#ceritaabsurd",
+      "#shorts"
+    ]
+  },
+  "thumb": "Ngusir lalat kok jadi *masinis*?",
+  "needs": [
+    "Stasiun di sisi alun-alun, warung geprek, menara jam dan jalur melengkung dari stadion lewat gudang dan toko ban menuju terowongan antariksa",
+    "Kereta merah panjang dengan kabin, rem hiasan yang copot, jadwal Saturnus, telepon dan album masinis lintas generasi",
+    "Aku dengan topi masinis saat bertugas, kakek dan versi mudanya, Pak Rojak, tukang parkir, rombongan piknik dan penonton stadion",
+    "Lalat di sambal, dua kipas gepeng, truk dan boneka joget hijau dengan pangkal kain terbuka",
+    "Atap seng tergulung, boneka menjulang di atas menara jam, topi berpindah saat bertukar tempat dan gerbong paling belakang melintas",
+    "Peron di cincin Saturnus dengan alien yang melambaikan kaki"
+  ],
+  "stage": "round",
+  "captions": true,
+  "music": {
+    "track": "none"
+  }
+}
