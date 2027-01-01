@@ -9,12 +9,12 @@
     "Kok Ada Kelereng di Jaket Pendaki?"
   ],
   "thumb": "Jaket dikeringkan pakai *bola tenis*?",
-  "duration": 100,
+  "duration": 92.09,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 4,
+      "dur": 3.42,
       "narration": "Mbak Wulan melempar dua bola tenis ke pengering.",
       "text": "Bola tenis di pengering",
       "scene": {
@@ -32,7 +32,7 @@
     {
       "id": "order",
       "kind": "normal",
-      "dur": 5,
+      "dur": 4.38,
       "narration": "Wulan dan Bang Ikin berebut pesanan cuci dua puluh tujuh jaket pendaki.",
       "text": "27 jaket pendaki",
       "scene": {
@@ -50,7 +50,7 @@
     {
       "id": "ejek",
       "kind": "normal",
-      "dur": 5,
+      "dur": 4.92,
       "narration": "Ikin ngakak. \"Sekalian masukin raketnya, Mbak!\" Wulan cuma menutup pintu mesin.",
       "text": "Mana raketnya?",
       "scene": {
@@ -68,7 +68,7 @@
     {
       "id": "contoh",
       "kind": "normal",
-      "dur": 7,
+      "dur": 6.18,
       "narration": "Masing-masing kebagian satu jaket bulu angsa. Sesuai petunjuk di label, keduanya pakai suhu rendah.",
       "text": "Suhu rendah",
       "scene": {
@@ -86,7 +86,7 @@
     {
       "id": "kempis",
       "kind": "loose",
-      "dur": 9,
+      "dur": 7.6,
       "narration": "Sejam kemudian, jaket Wulan mulai menggembung. Punya Ikin masih kempis, kecuali satu benjolan kecil di dekat saku.",
       "text": "Dekat saku",
       "scene": {
@@ -104,7 +104,7 @@
     {
       "id": "jeda",
       "kind": "normal",
-      "dur": 8,
+      "dur": 7.28,
       "narration": "Tiap dua puluh menit, Wulan mengeluarkan jaketnya sebentar. Dia mengguncangnya pelan, lalu memijat bagian yang menggumpal.",
       "text": "Tiap 20 menit",
       "scene": {
@@ -122,7 +122,7 @@
     {
       "id": "bungkus",
       "kind": "normal",
-      "dur": 6,
+      "dur": 6.42,
       "narration": "Ikin meraba bagian luar jaketnya. Kering. Dia langsung membungkusnya, lengkap dengan pita emas.",
       "text": "Sudah kering?",
       "scene": {
@@ -140,7 +140,7 @@
     {
       "id": "serah",
       "kind": "normal",
-      "dur": 6,
+      "dur": 6.27,
       "narration": "Begitu ketua klub pendaki datang, Ikin menyerahkan bungkusan itu. Mesin Wulan masih berputar.",
       "text": "Ikin duluan",
       "scene": {
@@ -158,7 +158,7 @@
     {
       "id": "raba",
       "kind": "loose",
-      "dur": 6,
+      "dur": 7.52,
       "narration": "Ketua klub membuka bungkusan dan meraba benjolan tadi. Ikin nyengir. \"Kelerengnya ikut kecuci, Pak!\"",
       "text": "Kelereng?",
       "scene": {
@@ -176,7 +176,7 @@
     {
       "id": "saku",
       "kind": "normal",
-      "dur": 8,
+      "dur": 6.23,
       "narration": "Ikin membalik ketiga saku jaket itu satu per satu. Kosong semua. Dia menggoyang jaketnya di atas meja.",
       "text": "Kok kosong?",
       "scene": {
@@ -194,7 +194,7 @@
     {
       "id": "tekan",
       "kind": "loose",
-      "dur": 6,
+      "dur": 5.98,
       "narration": "Tak ada yang jatuh. Ketua klub menekan benjolan itu. Kelerengnya malah gepeng.",
       "text": "Kelerengnya gepeng",
       "scene": {
@@ -212,7 +212,7 @@
     {
       "id": "isi",
       "kind": "lens",
-      "dur": 7,
+      "dur": 5.28,
       "narration": "Ternyata, bulu angsa di satu ruas jaket itu masih lembap dan menggumpal sebesar kelereng.",
       "text": "Bulu masih lembap",
       "scene": {
@@ -230,7 +230,7 @@
     {
       "id": "bola",
       "kind": "normal",
-      "dur": 7,
+      "dur": 5.72,
       "narration": "Di mesin Wulan, benturan dua bola tenis bersih membantu mengurai gumpalan supaya bulunya mengembang lagi.",
       "text": "Gumpalan terurai",
       "scene": {
@@ -248,7 +248,7 @@
     {
       "id": "menang",
       "kind": "result",
-      "dur": 6,
+      "dur": 6.08,
       "narration": "Jaket Wulan akhirnya kering sampai ke dalam dan mengembang merata. Wulan dapat pesanannya.",
       "text": "Wulan menang",
       "scene": {
@@ -266,7 +266,7 @@
     {
       "id": "ganda",
       "kind": "result",
-      "dur": 9,
+      "dur": 8.11,
       "narration": "Besoknya, Ikin datang membawa raket. Di atas senarnya ada dua bola tenis bersih. Ikin berbisik, \"Mbak, boleh ikut main ganda?\"",
       "text": "Main ganda",
       "scene": {
@@ -284,7 +284,7 @@
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 1,
+      "dur": 0.7,
       "narration": "",
       "text": "",
       "scene": {
