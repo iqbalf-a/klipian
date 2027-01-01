@@ -95,6 +95,7 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - Smaller men need more of them and a closer camera. Three to four times as many people fill the same floor. After each wide shot comes a shot in which a man is at least a tenth of the picture's height.
 - Scale the man, his stride, his hop and what he carries together. Give his places in the size of the world, never in his own.
 - A vehicle or machine that a man would steer alone is worked by the crew together: one on the seat, one on each pedal, two on the lever, the rest on the rack. That keeps the real size and gives every man a task.
+- The kit's man is 0.48 high with his helmet. In a world of one unit = one metre with storeys of 1.6, scale the whole crew and the crowd by 0.7 (one constant for both).
 - Test: put one frame beside a frame of the fridge and of the bridge video. The man must look as small as there.
 
 ### f. A big thing (bridge, tower, dam)
@@ -103,6 +104,8 @@ A real place in the sun with things from daily life, not a grey studio. It stays
 - A camera that runs along the thing stays between its cables or beams, so nothing crosses the man.
 - Keep the main witness and the cause visible together from just before impact through the reaction. Check cables, rails and foreground parts against the face at the extremes. Size droplets and debris against the nearest head.
 - A vehicle that rolls: the wheels, pedals and chain turn from the distance on the road, never from the time. A mark on the rim (a red patch) lets the viewer count the turns the voice names.
+- On something that sways, a close shot of a man rides along with the sway (`geser` added to the eye and the look-at); in the wide shots the camera stands still, so the lean is seen.
+- A look down from a great height stands almost straight above the man, a little to the far side of him: then he and the thing far below are both in the picture, and a big bright thing (a striped parasol) marks the place down there.
 - The sun's shadow box follows each shot. One box for a whole valley makes the men's shadows vanish.
 
 ### g. Camera and picture
@@ -186,6 +189,12 @@ Worked examples, in reading order: `videos/niatnya-cuma-jaga-es-batu/` (a small 
 | "Karetnya jepit roda" showed the lamp and one pad: on the slope the machine leans and the camera did not | 16 g: a close-up on a slope turns with the machine; look along the wheel, so both pads are seen |
 | A neighbour in the foreground stood behind the caption | 16 g: bystanders stand behind the action, never between it and the camera |
 | A heap of round, evenly coloured vegetables looked like a ball pit | 16 e: each kind has its own shape and leaves |
+| The crack was named, but the bricks that bulge hid it, and then it stood outside the frame | Draw a crack a hand in front of the wall and in the middle of the close shot; look at the still of the very word |
+| "Kamu mabuk!" left the frame on both sides, because the roof swayed and the camera did not | 16 f: a close shot rides along |
+| "Casannya di bawah" showed a corner of the roof and no charger, no man | 16 f: look down from straight above him |
+| The phone on the helmet hid behind the helmet's brim | What a man holds up stands above his helmet, whole, with its screen to the camera |
+| "SINYAL PENUH!" lay over the bars on the phone it was about | 16 h: the tag never covers the part it names; keep that part under y 0.18 of the picture |
+| The picture turned dark in one frame when the rain began | A change of light inside a shot takes about a second; a jump only at a cut |
 | The rhythm version (a cut on every beat, no voice) | "kurang cocok": the voice leads |
 
 ## Before you hand it back
