@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import { Vector3 } from "three";
 import { Avatar15, LEG } from "../src/blocky/r15.ts";
+import {
+  arriveAt,
+  carryAt,
+  catchAt,
+  drawerAt,
+  picnicAt,
+  retreatAt,
+  seatAt,
+} from "../videos/di-kota-ini-dilarang-dadah-ke/movement.ts";
 import { parkingAt } from "../videos/di-kota-ini-dilarang-dadah-ke/parking.ts";
 import { readFileSync } from "node:fs";
 import { validateStory } from "../src/schema.ts";
@@ -128,3 +137,119 @@ for (const side of ["L", "R"]) {
   assert.ok(peak[side + ".knee"] > rest[side + ".knee"] + 20);
   assert.ok(peak[side + ".elbow"] > rest[side + ".elbow"] + 15);
 }
+
+// Exercise the same joint chain as the video, without textures or a renderer.
+const sides = ["L", "R"] as const;
+const near = (a: number, b: number) =>
+  assert.ok(Math.abs(a - b) < 1e-6, `${a} != ${b}`);
+function stand(
+  pose: Record<string, number>,
+  z = 0,
+  scale = 0.6,
+  x = 0,
+  yaw = 0,
+) {
+  guard.root.position.set(x, 0, z);
+  guard.root.rotation.set(0, yaw, 0);
+  guard.root.scale.setScalar(scale);
+  guard.setPose(pose);
+}
+function shoe(side: "L" | "R") {
+  const joint = guard.ankleAnchor(side);
+  const heel = joint.localToWorld(new Vector3(0, -LEG.sole, -0.445));
+  const toe = joint.localToWorld(new Vector3(0, -LEG.sole, 0.685));
+  near(heel.y, toe.y);
+  assert.ok(heel.y >= -1e-6);
+  return joint.localToWorld(new Vector3(0, -LEG.sole, 0));
+}
+function palm(side: "L" | "R") {
+  return guard.handAnchor(side).localToWorld(new Vector3(0, 0.27, 0));
+}
+const lastFoot = new Map<string, Vector3>();
+const steps = new Set<string>();
+for (let f = 0; f < 4520; f++) {
+  const t = f / 30;
+  const { id, set } = cameraAt(t);
+  if (set === "kids") {
+    for (let i = 0; i < 3; i++) {
+      const p = picnicAt(t, i);
+      stand(p, 0, 0.514);
+      const planted = shoe(i === 0 ? "L" : "R");
+      near(planted.y, 0);
+      near(planted.z, 0);
+      if (t > W[38] + 0.5) assert.ok(p[i === 0 ? "R.knee" : "L.knee"] > 20);
+    }
+  }
+  if (set === "stadium") {
+    const a = seatAt(t);
+    stand(a.pose, a.z, 0.588);
+    for (const side of sides) {
+      const sole = shoe(side);
+      near(sole.z, 2.11);
+      near(sole.y, 0);
+      const knee = guard
+        .ankleAnchor(side)
+        .parent!.getWorldPosition(new Vector3());
+      assert.ok(Math.min(knee.z, sole.z) - 0.42 * 0.588 > 1.16 + 1.19 / 2);
+    }
+  }
+  if (id === 169 || id === 174) {
+    const a = drawerAt(t);
+    stand(a.pose, a.z, 0.6, a.x);
+    near(shoe("R").z, -0.99);
+    if (t >= W[170] && t <= W[170] + 0.77) {
+      const hand = palm("R");
+      near(hand.x, -0.25);
+      near(hand.y + 1.62, 2.74);
+      near(hand.z, a.slideZ - 0.26);
+    }
+  }
+  if ([252, 257, 261, 265, 269].includes(id)) {
+    stand(carryAt(t).pose);
+    const left = palm("L"),
+      right = palm("R");
+    near(left.y, right.y);
+    near(left.z, right.z);
+    near(left.x - right.x, 1.488);
+    // The palm touches the rim but must stay outside the clear opening.
+    assert.ok(left.x - 0.34 * 0.6 > (0.626 - 0.071) * 0.79);
+    assert.ok(left.x < (0.83 + 0.24) * 0.79);
+    for (const side of sides) near(shoe(side).y, 0);
+  }
+  if (id >= 272 && id < 283) {
+    const a = retreatAt(t);
+    stand(a.pose, 0, 0.6, a.x, -Math.PI / 2);
+    for (const side of sides) {
+      const p = shoe(side),
+        prev = lastFoot.get(side);
+      if (p.y > 0.05) steps.add(side);
+      if (prev && prev.y < 1e-6 && p.y < 1e-6) near(prev.x, p.x);
+      lastFoot.set(side, p);
+    }
+  }
+  if (id === 283) {
+    stand(arriveAt(t));
+    for (const side of sides) {
+      const sole = shoe(side);
+      if (t >= W[285] + 0.2) near(sole.y, 0);
+    }
+  }
+  if (id === 305) {
+    const a = catchAt(t);
+    stand(a.pose, 0, 0.6, a.x, -1.24);
+    for (const side of sides) {
+      const sole = shoe(side);
+      if (t <= W[308] || t >= W[308] + 0.61) near(sole.y, 0);
+      else assert.ok(sole.y > 0);
+    }
+  }
+}
+assert.equal(steps.size, 2);
+for (const side of sides) {
+  assert.ok(arriveAt(W[285] + 0.34)[side + ".knee"] > 60);
+  for (const offset of [-0.14, 0.74])
+    assert.ok(catchAt(W[308] + offset).pose[side + ".knee"] > 60);
+}
+console.log(
+  "OK planted feet, seat clearance, drawer travel, grip spacing, steps and landings",
+);

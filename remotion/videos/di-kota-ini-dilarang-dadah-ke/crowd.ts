@@ -21,7 +21,6 @@ export function audience(g: T.Group, k: Kit) {
   box(model, "#d79965", 0, 1.69, 0, 0.76, 0.71, 0.69);
   box(model, ink, 0, 2, 0, 0.8, 0.23, 0.72);
   for (let s of [-1, 1]) {
-    box(model, ink, s * 0.19, 0.3, 0, 0.26, 0.64, 0.29);
     box(model, gold, s * 0.43, 1.07, 0, 0.175, 0.66, 0.32);
     box(model, ink, s * 0.15, 1.73, 0.355, 0.067, 0.12, 0.015);
   }
@@ -29,6 +28,8 @@ export function audience(g: T.Group, k: Kit) {
   for (let j = 0; j < 16; j++) {
     const y = 0.73 * j,
       z = -1.42 * j - 0.63;
+    // The row sits back onto its bench. The planted shins stay on the step.
+    box(stands, red, 0, y + 0.175, z - 0.57, 50.9, 0.19, 0.45);
     box(
       stands,
       j % 2 ? "#343e5d" : steelTint(),
@@ -40,6 +41,17 @@ export function audience(g: T.Group, k: Kit) {
       1.62,
     );
     for (let i = -20; i <= 20; i++) {
+      for (const side of [-1, 1])
+        box(
+          stands,
+          ink,
+          i * 1.222 + side * 0.19,
+          y + 0.265,
+          z,
+          0.26,
+          0.53,
+          0.32,
+        );
       let p = model.clone();
       fans.add(p);
       p.position.set(i * 1.222, y, z);
@@ -169,7 +181,7 @@ export function audience(g: T.Group, k: Kit) {
     space,
     aliens,
     animate(t: number, lift: number, sit: number) {
-      fans.position.y = -0.47 * sit + 0.043 * sin(t * 4);
+      fans.position.set(0, -0.21 * sit, -0.26 * sit);
       legs.forEach((p, i) => {
         p.rotation.x = -lift * (2.4 + 0.48 * cos(t * 10 + i));
         p.rotation.z = 0.58 * lift * sin(t * 9 + i);

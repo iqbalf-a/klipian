@@ -328,5 +328,10 @@ export function controls(g: T.Group, k: Kit) {
     tube(p, s < 0 ? red : gold, 0, 0.63, 0, 0.124, 0.49, "x");
     return p;
   });
-  return { slide, handles };
+  // The inside pull stands clear of the panel so the palm can wrap it.
+  const grip = group(slide);
+  for (const x of [-0.27, 0.27])
+    tube(grip, gold, x, 0, 0.16, 0.045, 0.24, "z");
+  tube(grip, gold, 0, 0, 0.26, 0.065, 0.66, "x");
+  return { slide, handles, grip };
 }

@@ -4,6 +4,15 @@ import { createCityLife } from "../../src/blocky/cityLife.ts";
 import { createSoft3D } from "../../src/blocky/soft3d.ts";
 import { createHero, createNpc } from "../../src/blocky/wardrobe.ts";
 import { face, STAND } from "../../src/blocky/kit.ts";
+import {
+  arriveAt,
+  carryAt,
+  catchAt,
+  drawerAt,
+  picnicAt,
+  retreatAt,
+  seatAt,
+} from "./movement.ts";
 import { parkingAt } from "./parking.ts";
 import { cameraAt, W } from "./cast.ts";
 import {
@@ -65,6 +74,10 @@ export function build(gl: T.WebGLRenderer) {
       0.27,
       0.21,
     );
+  sleeve.scale.set(0.79, 0.79, 0.52);
+  for (const side of [-1, 1]) {
+    k.tube(sleeve, "#8ed942", side * 0.83, 0, 0, 0.113, 0.48, "x");
+  }
   const helmet = cap(rail.engine, k);
   const actors = {
     boy: createHero(look),
@@ -94,7 +107,7 @@ export function build(gl: T.WebGLRenderer) {
     }
   }
   const phones = [actors.boy, actors.man].map((a) => {
-    let p = group(a.handAnchor("R"), 0.149, -0.47, 0.23);
+    let p = group(a.handAnchor("R"), 0.115, -0.185, 0.19);
     p.rotation.x = 2.48;
     p.rotation.y = -0.65;
     k.box(p, ink, 0, 0, 0, 0.46, 0.81, 0.16, 0.062);
@@ -149,9 +162,9 @@ export function build(gl: T.WebGLRenderer) {
   const fog = new T.FogExp2(day.haze, 0.006),
     chairs = group(crowd.stadium);
   for (let i = -1; i <= 1; i++) {
-    k.box(chairs, red, i * 2, 0.83, 1.09, 1.73, 0.22, 1.36, 0.11);
-    k.box(chairs, red, i * 2, 1.71, 0.39, 1.73, 1.72, 0.28, 0.07);
-    k.box(chairs, ink, i * 2, 0.41, 1.1, 0.29, 0.81, 0.43);
+    k.box(chairs, red, i * 2, 0.39, 1.16, 1.77, 0.22, 1.19, 0.11);
+    k.box(chairs, red, i * 2, 1.32, 0.75, 1.77, 1.72, 0.28, 0.07);
+    k.box(chairs, ink, i * 2, 0.145, 1.1, 0.29, 0.29, 0.43);
   }
   function update(t: number, camera: T.PerspectiveCamera, scene: T.Scene) {
     const { set, id, aim, eye, fov, d: distance, u } = cameraAt(t);
@@ -252,7 +265,11 @@ export function build(gl: T.WebGLRenderer) {
     cabSock.base.position.set(0, 2.54, 0.51);
     if (helmet.visible) cabSock.wave(t, 0.53);
     const { handles, slide } = consoleParts;
-    slide.position.z = 2.09 + 1.17 * r(170, 0.66) * (1 - r(178));
+    const drawer = id === 169 || id === 174 ? drawerAt(t) : null;
+    consoleParts.grip.visible = !!drawer;
+    slide.rotation.y = drawer ? pi : 0;
+    if (drawer) slide.position.set(-0.25, 2.74, drawer.slideZ);
+    else slide.position.set(0, 2.51, 2.09);
     const lever = handles[0];
     lever.position.set(-0.73, 3.09, 0.95);
     lever.scale.y = 1;
@@ -286,12 +303,8 @@ export function build(gl: T.WebGLRenderer) {
         giant,
       );
     sleeve.visible = carry;
-    sleeve.position.set(0.74, 0.33 + 1.13 * r(251, 0.68), 0.86);
-    sleeve.rotation.set(
-      -0.74 + 0.77 * r(254, 0.64),
-      -0.23 * r(254, 0.8),
-      0.11 * sin(t * 11),
-    );
+    sleeve.position.set(1.25, 0.56, 1.18);
+    sleeve.rotation.set(-0.48, -0.23, 0);
     if (eating) snack(t);
     for (let a of all) a.root.visible = false;
     const pose = (
@@ -335,8 +348,9 @@ export function build(gl: T.WebGLRenderer) {
       "R.elbow": 143,
       "R.shoulderRoll": 4,
       headRoll: 5,
+      torsoPitch: 0,
     };
-    phones[0].visible = between(207, 220);
+    phones[0].visible = id === 205 || id === 210;
     phones[1].visible = id === 214 || id === 247;
     chicken.visible = id === 114;
     hat.visible =
@@ -383,13 +397,8 @@ export function build(gl: T.WebGLRenderer) {
           }
         : phone
           ? call
-          : id === 169 || id === 174
-            ? {
-                "R.shoulderPitch": 45 + 13 * sin(10 * t),
-                "L.shoulderPitch": 41 + 16 * sin(9 * t),
-                torsoPitch: 8,
-                headPitch: 12,
-              }
+          : drawer
+            ? drawer.pose
             : id === 262
               ? {
                   "L.shoulderPitch": 58 + 18 * r(263, 0.3),
@@ -411,7 +420,8 @@ export function build(gl: T.WebGLRenderer) {
                     id === 233 ? 11 - 14 * r(234) : id === 140 ? -13 : 1,
                 };
       const a = old ? elder : boy;
-      pose(a, xx, 1.62 + 0.018 * sin(t * 22), z - 0.054, 0, mood, action);
+      if (drawer) pose(a, drawer.x, 1.62, drawer.z, 0, mood, action);
+      else pose(a, xx, 1.62 + 0.018 * sin(t * 22), z - 0.054, 0, mood, action);
       if (id === 262) {
         const throttle = handles[1],
           offset = a
@@ -441,25 +451,11 @@ export function build(gl: T.WebGLRenderer) {
     if (set === "street" || set === "kids" || stage) {
       [girl, guard, child].forEach((a, i) => {
         const picnic = set === "kids",
-          u = r(38, 0.39),
-          s = i === 0 ? -1 : 1,
-          sitDown = r(166, 0.32);
+          seat = seatAt(t);
         const opt: Record<string, number> = picnic
-          ? {
-              "L.hipPitch": s > 0 ? u * (98 + 19 * sin(t * 12 + i)) : 0,
-              "R.hipPitch": s < 0 ? u * (107 + 18 * sin(t * 12)) : 0,
-              torsoPitch: -11 * u,
-              "R.shoulderRoll": 18,
-              "L.shoulderRoll": 16,
-            }
+          ? picnicAt(t, i)
           : stage
-            ? {
-                "L.hipPitch": 83 * sitDown,
-                "R.hipPitch": 83 * sitDown,
-                "L.knee": 85 * sitDown,
-                "R.knee": 85 * sitDown,
-                torsoPitch: 13 * sin(pi * sitDown),
-              }
+            ? seat.pose
             : {
                 "L.shoulderRoll": 33 - 47 * r(23, 0.42),
                 "R.shoulderRoll": 26 - 40 * r(23, 0.48),
@@ -470,9 +466,9 @@ export function build(gl: T.WebGLRenderer) {
         pose(
           a,
           (i - 1) * 1.99,
-          stage ? -0.35 * sitDown : 0,
-          stage ? 1.22 : i === 1 ? 0 : -0.31,
-          -0.15 * (i - 1),
+          0,
+          stage ? seat.z : i === 1 ? 0 : -0.31,
+          stage ? 0 : -0.15 * (i - 1),
           picnic ? "laugh" : stage ? "grimace" : "shock",
           opt,
           picnic ? 0.514 : 0.588,
@@ -535,18 +531,14 @@ export function build(gl: T.WebGLRenderer) {
     }
     if (photos && id === 181) pose(man2, 0, 1.36, 0.29, 0, "smile", {}, 0.392);
     if (store && !close && id !== 218 && id < 283) {
+      const walk = retreatAt(t);
+      const hold = carryAt(t);
       pose(
         man,
-        giant
-          ? 1.76 + 2.48 * r(273, 1.08)
-          : carry
-            ? 1.57
-            : id === 55
-              ? 2.83
-              : 1.76,
+        giant ? walk.x : carry ? 1.57 : id === 55 ? 2.83 : 1.76,
         0,
         0.013,
-        -0.24,
+        giant ? -pi / 2 : -0.24,
         id === 214
           ? talk(217, 218)
             ? "shock"
@@ -556,32 +548,34 @@ export function build(gl: T.WebGLRenderer) {
             : "grimace",
         phones[1].visible
           ? call
-          : carry
-            ? {
-                "R.shoulderPitch": 32 + 19 * r(251, 0.73),
-                "R.elbow": 22,
-                "L.shoulderPitch": 46,
-                "L.shoulderRoll": -25,
-                headPitch: 18,
-                torsoPitch: 10 - 5 * r(251, 0.7),
-              }
-            : {
-                headPitch: giant ? -34 : r(55) * 19,
-                headYaw: giant ? -30 : -7,
-                "R.shoulderRoll": 28,
-                "L.shoulderRoll": 27,
-                "R.elbow": 50,
-                "L.elbow": 53,
-              },
+          : giant
+            ? walk.pose
+            : carry
+              ? hold.pose
+              : {
+                  headPitch: r(55) * 19,
+                  headYaw: -7,
+                  "R.shoulderRoll": 28,
+                  "L.shoulderRoll": 27,
+                  "R.elbow": 50,
+                  "L.elbow": 53,
+                },
       );
+      if (carry && !phones[1].visible) {
+        const palm = (side: "L" | "R") =>
+          man.handAnchor(side).localToWorld(new T.Vector3(0, 0.27, 0));
+        sleeve.position.copy(
+          d.shop.worldToLocal(palm("L").lerp(palm("R"), 0.5)),
+        );
+        sleeve.rotation.set(hold.tilt, -0.24, 0, "YXZ");
+      }
     }
     if (id === 283 || last) {
-      const jump = r(308, 0.61),
-        ho = sin(pi * jump);
+      const jump = r(308, 0.61);
       pose(
         boy,
         0,
-        id === 283 ? 0.43 * (1 - r(285, 0.38)) : 0,
+        0,
         0,
         0.17,
         id === 298
@@ -591,29 +585,26 @@ export function build(gl: T.WebGLRenderer) {
           : last
             ? "shock"
             : "confused",
-        {
-          ...waving(r(302, 0.61)),
-          "L.shoulderRoll":
-            id >= 305
-              ? 152 + 5 * sin(7 * t)
-              : 13 + r(302, 0.61) * (121 + 19 * sin(11 * t)),
-          headYaw: id === 325 ? -33 * r(328, 0.47) : 6,
-        },
+        id === 283
+          ? arriveAt(t)
+          : {
+              ...waving(r(302, 0.61)),
+              "L.shoulderRoll":
+                id >= 305
+                  ? 152 + 5 * sin(7 * t)
+                  : 13 + r(302, 0.61) * (121 + 19 * sin(11 * t)),
+              headYaw: id === 325 ? -33 * r(328, 0.47) : 6,
+            },
       );
+      const leap = catchAt(t);
       pose(
         man,
-        3.15 - jump * 0.13 - 0.49 * ho,
-        1.05 * ho,
+        leap.x,
+        0,
         -0.21,
         -1.24,
         jump > 0.3 ? "grimace" : "smile",
-        {
-          "R.shoulderPitch": 24 + 63 * ho + 25 * jump,
-          "L.shoulderPitch": 24 + 56 * ho + 16 * jump,
-          "R.knee": 56 * ho,
-          "L.knee": 44 * ho,
-          torsoPitch: 5 * jump,
-        },
+        leap.pose,
       );
     }
     if (set === "space")
