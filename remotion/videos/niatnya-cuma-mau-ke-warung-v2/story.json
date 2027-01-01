@@ -1,0 +1,319 @@
+{
+  "bible": 1,
+  "question": "Cuma mau ke warung, sampai harus naik roda raksasa?",
+  "titles": [
+    "Cuma Mau ke Warung, Sampai Harus Naik Roda Raksasa",
+    "Niatnya Cuma Mau ke Warung, Kok Malah Jadi Begini",
+    "Warungnya Mau Tutup, Terus Kamu Bikin Ini"
+  ],
+  "duration": 70.2,
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3.23,
+      "narration": "Kamu cuma mau ke warung, tapi bentar lagi tutup!",
+      "text": "Keburu tutup!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Keburu tutup!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "papan",
+      "kind": "normal",
+      "dur": 5.91,
+      "narration": "Jadi kamu naik papan dua roda, terus dorong pakai kaki. Lumayan, daripada lari.",
+      "text": "+ Dua roda",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Dua roda",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "pedal",
+      "kind": "normal",
+      "dur": 6.96,
+      "narration": "Eh, kakimu ikut lari juga. Capek! Jadi kamu pasang pedal di roda depan. Kaki naik, tinggal genjot.",
+      "text": "Capek! + Pedal",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Capek! + Pedal",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "besar",
+      "kind": "normal",
+      "dur": 9.1,
+      "narration": "Tapi sekali genjot, rodanya cuma muter sekali. Pelan! Jadi roda depannya kamu gedein, sampai harus dipanjat. Sekali genjot, langsung jauh.",
+      "text": "Pelan! + Roda raksasa",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Pelan! + Roda raksasa",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "jatuh",
+      "kind": "normal",
+      "dur": 4.8,
+      "narration": "Eh, duduknya jadi ketinggian. Kena satu batu, kamu nyungsep ke depan.",
+      "text": "Nyungsep!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Nyungsep!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rantai",
+      "kind": "normal",
+      "dur": 9.06,
+      "narration": "Jadi rodanya kamu samain, pedalnya ke tengah, disambung rantai. Gigi depannya tiga kali lipat yang belakang, jadi sekali genjot, rodanya muter tiga kali.",
+      "text": "+ Rantai: 1 jadi 3",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Rantai: 1 jadi 3",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "angin",
+      "kind": "normal",
+      "dur": 9.76,
+      "narration": "Tapi rodanya kecil, semua batu kerasa. Badanmu gemeteran! Jadi bannya kamu isi angin. Dulu, dokter hewan bikin ini buat roda tiga anaknya.",
+      "text": "Gemeteran! + Ban angin",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Gemeteran! + Ban angin",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "turun",
+      "kind": "normal",
+      "dur": 7.1,
+      "narration": "Mulus, kenceng. Aman? Belum. Jalannya turunan, dan kamu nggak bisa berhenti!",
+      "text": "Nggak bisa berhenti!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Nggak bisa berhenti!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rem",
+      "kind": "normal",
+      "dur": 6.78,
+      "narration": "Jadi kamu pasang rem. Tuasnya ditarik, karetnya jepit roda. Berhenti, pas di depan warung!",
+      "text": "+ Rem",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "+ Rem",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "hasil",
+      "kind": "result",
+      "dur": 4.28,
+      "narration": "Padahal niatmu cuma mau ke warung. Sekarang kamu punya sepeda.",
+      "text": "Jadi sepeda",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Jadi sepeda",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tapi",
+      "kind": "normal",
+      "dur": 2.72,
+      "narration": "Eh, warungnya tutup, sepedanya dipinjam kuli.",
+      "text": "Keburu tutup!",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Keburu tutup!",
+            "fs": 66
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.5,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Pada 1817 Karl von Drais membuat kendaraan dua roda sebaris: pengendaranya duduk dan mendorong tanah dengan kaki.",
+      "beats": [
+        "papan"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dandy_horse",
+        "https://en.wikipedia.org/wiki/History_of_the_bicycle"
+      ]
+    },
+    {
+      "text": "Pada 1860-an pedal dipasang di roda depan, sehingga kaki tidak lagi mendorong tanah.",
+      "beats": [
+        "pedal"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_the_bicycle",
+        "https://en.wikipedia.org/wiki/Velocipede"
+      ]
+    },
+    {
+      "text": "Kalau pedal menempel langsung di roda, satu putaran pedal adalah satu putaran roda; roda yang lebih besar menempuh jarak lebih jauh tiap putaran.",
+      "beats": [
+        "besar"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Penny-farthing"
+      ]
+    },
+    {
+      "text": "Pengendara roda tinggi duduk hampir di atas poros depan, jadi kena rintangan ia bisa terlempar ke depan dengan kepala lebih dulu.",
+      "beats": [
+        "jatuh"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Penny-farthing"
+      ]
+    },
+    {
+      "text": "Pada 1885 John Kemp Starley membuat model dengan dua roda yang hampir sama besar dan rantai ke roda belakang. Kalau gigi depan tiga kali lipat gigi belakang, satu putaran pedal memutar roda tiga kali.",
+      "beats": [
+        "rantai"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_the_bicycle",
+        "https://en.wikipedia.org/wiki/Bicycle_gearing"
+      ]
+    },
+    {
+      "text": "Roda besar lebih mulus di jalan sebelum ada ban angin. Pada Oktober 1887 John Boyd Dunlop, dokter hewan di Belfast, membuat ban berisi angin untuk roda tiga anaknya.",
+      "beats": [
+        "angin"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/John_Boyd_Dunlop",
+        "https://en.wikipedia.org/wiki/Penny-farthing"
+      ]
+    },
+    {
+      "text": "Rem pelek bekerja dengan menekan kampas ke pelek roda yang berputar; pengendara menarik tuas di setang.",
+      "beats": [
+        "rem"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bicycle_brake"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Warungnya jauh, dan bentar lagi tutup. Roda yang didorong kaki, roda depan raksasa, rantai dan ban angin buatan dokter hewan di Belfast itu nyata; warung, para tukang dan urutan ceritanya rekaan.",
+    "hashtags": [
+      "#warung",
+      "#caraKerja",
+      "#sains",
+      "#shorts"
+    ]
+  },
+  "thumb": "Warungnya *mau tutup*!",
+  "needs": [
+    "Versi 2 dari niatnya-cuma-mau-ke-warung: rantai fakta sama, naskah, suara dan semua shot baru. Formula: masalah selesai disebut sebelum detik 3, paling lama 4 detik setelah kata sepeda, jeda rapat",
+    "Frame 0: mandor dekat kamera, dari depan, kaget melihat pintu gulung warung yang sedang turun; pintu turun satu langkah di 0,5 detik pertama, gambar berganti sebelum 1,5 detik. Bukan kuli kecil dari belakang di jalan kosong",
+    "Tidak ada shot kosong: pemain atau benda yang dikerjakan minimal setengah lebar atau sepertiga tinggi gambar; jalan, tanah dan langit polos paling banyak 35 persen",
+    "Latar hidup di setiap shot: kampung pesisir pagi yang ramai, rumah rapat, jemuran tertiup angin, tukang sayur, ayam, kucing, warga menyapu dan menoleh, perahu di laut; minimal tiga benda sehari-hari di jarak tengah dan satu bergerak. Detailnya lebih tenang daripada benda utama",
+    "Semua orang mini, benda ukuran asli (DESIGN-mini 16 e2): roda lebih tinggi dari kuli, para tukang memanjat rangka",
+    "Yang terancam: pintu gulung warung, makin turun di setiap langkah; potongan dekat singkat bila terlalu kecil di shot lebar; terbuka lagi saat loop",
+    "Papan dua roda, pedal di roda depan, roda depan raksasa, dua roda sama besar dengan rantai dan gigi 48 dan 16, ban karet berisi angin dengan pompa, turunan, rem pelek dengan tuas",
+    "Satu foto lama paling lama 4 detik: BELFAST, 1887; dokter hewan memompa ban roda tiga anaknya, anaknya melaju dalam 2 detik. Tulisan tempat dan tahun hanya di gambar",
+    "Penyederhanaan: urutan ceritanya bukan urutan sejarah yang lengkap; rem sudah ada sejak kendaraan pertama tahun 1817, dan narasi tidak bilang rem datang terakhir",
+    "Kata yang disimpan sampai kalimatnya: sepeda. Tidak ada di judul, cover, tag, hashtag atau narasi sebelumnya",
+    "Loop: pintu warung jatuh tertutup, para tukang pergi naik benda itu, gambar kembali ke frame 0 selama kalimat terakhir diucapkan"
+  ],
+  "look": "mini",
+  "captions": true,
+  "music": {
+    "track": "none"
+  }
+}

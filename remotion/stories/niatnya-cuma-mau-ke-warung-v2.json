@@ -1,18 +1,17 @@
 {
   "bible": 1,
-  "look": "mini",
   "question": "Cuma mau ke warung, sampai harus naik roda raksasa?",
   "titles": [
     "Cuma Mau ke Warung, Sampai Harus Naik Roda Raksasa",
     "Niatnya Cuma Mau ke Warung, Kok Malah Jadi Begini",
     "Warungnya Mau Tutup, Terus Kamu Bikin Ini"
   ],
-  "duration": 78.7,
+  "duration": 70.2,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 4.5,
+      "dur": 3.23,
       "narration": "Kamu cuma mau ke warung, tapi bentar lagi tutup!",
       "text": "Keburu tutup!",
       "scene": {
@@ -30,7 +29,7 @@
     {
       "id": "papan",
       "kind": "normal",
-      "dur": 6.5,
+      "dur": 5.91,
       "narration": "Jadi kamu naik papan dua roda, terus dorong pakai kaki. Lumayan, daripada lari.",
       "text": "+ Dua roda",
       "scene": {
@@ -48,7 +47,7 @@
     {
       "id": "pedal",
       "kind": "normal",
-      "dur": 8.5,
+      "dur": 6.96,
       "narration": "Eh, kakimu ikut lari juga. Capek! Jadi kamu pasang pedal di roda depan. Kaki naik, tinggal genjot.",
       "text": "Capek! + Pedal",
       "scene": {
@@ -66,7 +65,7 @@
     {
       "id": "besar",
       "kind": "normal",
-      "dur": 10.0,
+      "dur": 9.1,
       "narration": "Tapi sekali genjot, rodanya cuma muter sekali. Pelan! Jadi roda depannya kamu gedein, sampai harus dipanjat. Sekali genjot, langsung jauh.",
       "text": "Pelan! + Roda raksasa",
       "scene": {
@@ -84,7 +83,7 @@
     {
       "id": "jatuh",
       "kind": "normal",
-      "dur": 5.5,
+      "dur": 4.8,
       "narration": "Eh, duduknya jadi ketinggian. Kena satu batu, kamu nyungsep ke depan.",
       "text": "Nyungsep!",
       "scene": {
@@ -102,7 +101,7 @@
     {
       "id": "rantai",
       "kind": "normal",
-      "dur": 11.5,
+      "dur": 9.06,
       "narration": "Jadi rodanya kamu samain, pedalnya ke tengah, disambung rantai. Gigi depannya tiga kali lipat yang belakang, jadi sekali genjot, rodanya muter tiga kali.",
       "text": "+ Rantai: 1 jadi 3",
       "scene": {
@@ -120,7 +119,7 @@
     {
       "id": "angin",
       "kind": "normal",
-      "dur": 11.0,
+      "dur": 9.76,
       "narration": "Tapi rodanya kecil, semua batu kerasa. Badanmu gemeteran! Jadi bannya kamu isi angin. Dulu, dokter hewan bikin ini buat roda tiga anaknya.",
       "text": "Gemeteran! + Ban angin",
       "scene": {
@@ -138,7 +137,7 @@
     {
       "id": "turun",
       "kind": "normal",
-      "dur": 5.5,
+      "dur": 7.1,
       "narration": "Mulus, kenceng. Aman? Belum. Jalannya turunan, dan kamu nggak bisa berhenti!",
       "text": "Nggak bisa berhenti!",
       "scene": {
@@ -156,7 +155,7 @@
     {
       "id": "rem",
       "kind": "normal",
-      "dur": 7.0,
+      "dur": 6.78,
       "narration": "Jadi kamu pasang rem. Tuasnya ditarik, karetnya jepit roda. Berhenti, pas di depan warung!",
       "text": "+ Rem",
       "scene": {
@@ -174,7 +173,7 @@
     {
       "id": "hasil",
       "kind": "result",
-      "dur": 5.0,
+      "dur": 4.28,
       "narration": "Padahal niatmu cuma mau ke warung. Sekarang kamu punya sepeda.",
       "text": "Jadi sepeda",
       "scene": {
@@ -192,7 +191,7 @@
     {
       "id": "tapi",
       "kind": "normal",
-      "dur": 3.0,
+      "dur": 2.72,
       "narration": "Eh, warungnya tutup, sepedanya dipinjam kuli.",
       "text": "Keburu tutup!",
       "scene": {
@@ -210,7 +209,7 @@
     {
       "id": "outro",
       "kind": "outro",
-      "dur": 0.7,
+      "dur": 0.5,
       "narration": "",
       "text": "",
       "scene": {
@@ -312,6 +311,7 @@
     "Kata yang disimpan sampai kalimatnya: sepeda. Tidak ada di judul, cover, tag, hashtag atau narasi sebelumnya",
     "Loop: pintu warung jatuh tertutup, para tukang pergi naik benda itu, gambar kembali ke frame 0 selama kalimat terakhir diucapkan"
   ],
+  "look": "mini",
   "captions": true,
   "music": {
     "track": "none"
