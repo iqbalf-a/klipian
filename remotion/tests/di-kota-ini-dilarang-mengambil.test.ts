@@ -5,6 +5,9 @@ import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { cord, linePoint, towLoad } from "../videos/di-kota-ini-dilarang-mengambil/rigging.ts";
+import { cuts, end, W } from "../videos/di-kota-ini-dilarang-mengambil/cast.ts";
+import { cameraAt } from "../src/blocky/camera.ts";
 import { makePlan } from "../videos/di-kota-ini-dilarang-mengambil/plan.ts";
 import { validateStory } from "../src/schema.ts";
 
@@ -24,6 +27,49 @@ yes(P.total === story.duration, "the plan's total is the story's duration");
 yes(P.m.sting === story.beats[0].dur, "the sting starts where the hook ends (must 1)");
 yes(story.beats.at(-1)?.kind === "outro" && P.m.outro === P.total - story.beats.at(-1)!.dur, "the outro starts at the last beat (must 2)");
 yes(P.loopWeight(P.m.outro) === 0 && P.loopWeight(P.total) === 1, "the loop weight runs from 0 at the outro to 1 at the end");
+
+// Each move settles within one frame of its final mark or earlier. A hold can last through several words.
+yes(cuts[0].start === 0 && cuts.every(({start,path}, i) => {
+  const duration = (cuts[i + 1]?.start ?? end) - start;
+  return path[0][0] === 0 && path.at(-1)![0] <= duration + 1 / 30 &&
+    path.every(([t,,,,radius], j) => radius > 0 && (!j || t > path[j - 1][0]));
+}), "lens marks run forward and finish inside their take");
+const wait = cuts.find(c => c.start === W[99])!;
+const view = (t: number) => cameraAt(t - wait.start, [wait.path]);
+yes(wait.anchor === "set" && !cuts.some(c => c.start > W[99] && c.start < W[106]),
+  "the submerged note and both returning notes share a single view");
+assert.deepEqual(view(W[101]), view(W[103] - 0.2), "hold on the empty patch of water");
+const score = cuts.find(c => c.start === W[267])!;
+yes(score.anchor === "set" && score.start + score.path.at(-1)![0] < W[269],
+  "the lens settles before the judge reads out the last digits");
+
+// The tow follows both anchors, even when a render worker seeks backwards.
+const start: [number, number, number] = [0, 1, 2];
+const bow: [number, number, number] = [-2, 1, -4];
+const sagAt = (time: number, link = 0) => towLoad(time, link).sag;
+yes(sagAt(W[157]+0.4) > sagAt(W[155]) + 0.8 && sagAt(W[178]+0.3) < 0.3,
+  "slack is visible before the next pull");
+yes(sagAt(W[178]+0.3, 1) < sagAt(W[178]+0.3, 7),
+  "the pull travels down the fleet");
+const tow = cord(0.078, 48, true);
+function sampleTow(t: number) {
+  const load = towLoad(t, 0);
+  assert.deepEqual(linePoint(start, bow, 0, t, load), start);
+  assert.deepEqual(linePoint(start, bow, 1, t, load), bow);
+  tow.bend(start, bow, t, load);
+  const positions = tow.shape.getAttribute("position");
+  for (let i = 0; i <= 48; i++) {
+    const center = linePoint(start, bow, i / 48, t, load);
+    const k = i * 13;
+    const r = Math.hypot(positions.getX(k) - center[0], positions.getY(k) - center[1], positions.getZ(k) - center[2]);
+    assert.ok(Math.abs(r - 0.078) < 1e-5);
+  }
+  return positions.array.slice();
+}
+const slack = sampleTow(W[157]+0.4);
+sampleTow(W[178]+0.3);
+assert.deepEqual(sampleTow(W[157]+0.4), slack);
+tow.shape.dispose();
 
 // the checker: no FAIL (the musts and the motion language); its flags are read in the report, not hidden
 const check = spawnSync(process.execPath, [path.join(ROOT, "scripts", "styleCheck.mjs"), "di-kota-ini-dilarang-mengambil"], { encoding: "utf8" });

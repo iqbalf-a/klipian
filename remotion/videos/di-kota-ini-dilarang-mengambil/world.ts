@@ -1,3 +1,4 @@
+import { rigging } from "./rigging.ts";
 import * as T from "three";
 import { createSoft3D } from "../../src/blocky/soft3d.ts";
 import { createOutdoor } from "../../src/blocky/outdoor.tsx";
@@ -12,7 +13,7 @@ import { W, cameraAt, timeline, mix, ease } from "./cast.ts";
 export function build(gl: T.WebGLRenderer) {
   const root = new T.Group(),
     f = forms(),
-    { group, box, bar, oval } = f;
+    { group, box, oval } = f;
   const day = createOutdoor(gl, [0, 1, 0]),
     look = createSoft3D(),
     land = group(root),
@@ -26,19 +27,8 @@ export function build(gl: T.WebGLRenderer) {
   const dock = port(land, f, day),
     arena = reef(deep, f, look),
     gearbox = gear(root, f);
-  const {
-    bills,
-    photo,
-    milk,
-    pole,
-    line,
-    pack,
-    pots,
-    dome,
-    fish,
-    net,
-    handle,
-  } = gearbox;
+  const { bills, photo, milk, pole, tip, pack, pots, dome, fish, net, handle } =
+    gearbox;
   const hero = createHero(look),
     bu = createNpc(look, { hair: 26, outfit: "B40", skin: "#c78a68" }),
     runner = createNpc(look, { hair: 23, outfit: "B36", skin: "#d89970" }),
@@ -64,10 +54,7 @@ export function build(gl: T.WebGLRenderer) {
     box(slide, [0, 0.079, 0.32], [0.71, 0.022, 0.115], "#fff4ac");
     return { slide, i };
   });
-  const fleet = Array.from({ length: 8 }, () =>
-    bar(root, v(), v(1), 0.078, "#ce843b"),
-  );
-  const cable = bar(root, v(), v(1), 0.019, "#e6fbff");
+  const ropes = rigging(root, f);
   const mitts = [-1, 1].map((k, i) => {
     const g = group(deep);
     const arm = oval(g, v(), [1, 1, 1], i ? "#2156a3" : "#1e83ba"),
@@ -371,10 +358,16 @@ export function build(gl: T.WebGLRenderer) {
     fish.move(t);
     fn(pole, right, rod);
     pole.rotation.x = 0.51 - 0.61 * (q(55) - q(61)) + 0.12 * wave;
-    pole.rotation.z = 0.31;
+    const showLine = at(48, 55)
+      ? 1 - q(54, 0.61)
+      : at(163, 168)
+        ? 1 - q(167, 0.38)
+        : 0;
+    pole.rotation.z = 0.31 - 0.24 * showLine;
+    pole.rotation.x -= 0.25 * showLine;
+    if (rod) gearbox.spool(t, q(169, 1.24));
     pole.rotation.y = at(168, 173) ? 1.6 * q(170) : 0;
-    line.visible = rod && !at(78, 86);
-    span(line, point(pole, 0, 3.38, 0), [-3.58, -0.44, 4.25], 0.01);
+    ropes.cast(t, rod && !at(78, 86), point(pole, ...tip));
     const hoop = mix([0, -0.24, 1.87], [0.16, 1.79, 1.32], q(113, 1.39));
     hoop[1] += 0.19 * q(119) - 0.77 * q(126, 0.73);
     hoop[0] += 0.24 * q(119) - 0.58 * q(126, 0.73);
@@ -437,15 +430,10 @@ export function build(gl: T.WebGLRenderer) {
         0.065 * Math.sin(4 * t + i),
       );
       wake.visible = at(142, 157);
-      const end = point(g, 0, 1, 3.86);
-      const a = i
-        ? point(dock.boats[i - 1].g, 0, 1, -4)
-        : mix(right, [-1, -0.48, -3], q(180, 0.34));
-      fleet[i].visible = haul;
-      span(fleet[i], a, end, 0.067);
+      const stern = i ? point(dock.boats[i - 1].stern, 0, 0, 0) : right;
+      ropes.tow(t, i, haul, stern, point(dock.boats[i].bow, 0, 0, 0));
     });
-    cable.visible = at(128, 163) || at(173, 197);
-    span(cable, wrist, [2, -8, 5], 0.018);
+    ropes.catchLine(t, at(128, 163) || at(173, 197), wrist);
     arena.tuna.forEach((fish, i) => {
       const k = i ? 1 : -1;
       fish.g.visible = measure || at(299, 302);
@@ -468,14 +456,13 @@ export function build(gl: T.WebGLRenderer) {
       arm.lookAt(b);
       pad.position.copy(b);
     });
-    const targets: Record<string, V> = {
+    const targets = {
       face: head,
       body: p,
-      home: p,
+      chase: [(p[0] + floatX) / 2, 0, 0] as V,
       bu: bu.root.position.toArray() as V,
       parcel: runner.root.position.toArray() as V,
       fish: fish.g.position.toArray() as V,
-      portrait: fish.g.position.toArray() as V,
       phone: left,
       reel: point(pole, 0.1, 0.22, 0),
       wrist,

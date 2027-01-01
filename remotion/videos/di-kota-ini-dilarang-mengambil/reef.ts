@@ -1,3 +1,4 @@
+import { cord } from "./rigging.ts";
 import * as T from "three";
 import { batch, hash, pi, v, type Kit } from "./forms.ts";
 import { createSoft3D } from "../../src/blocky/soft3d.ts";
@@ -148,6 +149,9 @@ export function reef(
       ).rotation.z = -j * 0.39;
   }
   // Two banks of the canyon, a break in the middle for the falling courier.
+  // Batch nearby lines by current, sharing the same flexible mesh per group.
+  const leaders = Array.from({ length: 5 }, () => cord(0.011, 16));
+  const thread = color("#bde4d7", 0, 0.18);
   for (let i = 0; i < 1560; i++) {
     const row = Math.floor(i / 60),
       a = (((i % 60) + 0.45 * (row % 2)) * pi) / 30,
@@ -172,7 +176,13 @@ export function reef(
     bar(p, [0.49, -0.27, 0.32], [0.49, 2.65, 0.97], 0.034, navy);
     oval(p, [0.49, 2.65, 0.97], [0.053, 0.08, 0.056], brass);
     if (i < 120) {
-      bar(p, [0.49, 2.65, 0.97], [0.49, 12, 0.97], 0.009, "#bde4d7");
+      mesh(
+        p,
+        leaders[i % leaders.length].shape,
+        thread,
+        [0.49, 2.65, 0.97],
+        false,
+      );
       drum(p, [0.452, 0.19, 0.35], 0.11, 0.118, brass).rotation.z = pi / 2;
     }
     box(
@@ -192,6 +202,16 @@ export function reef(
         part.castShadow = false;
       }
   }
+  function drift(t: number) {
+    leaders.forEach((line, i) =>
+      line.bend(v(), [0.14 * i - 0.3, 9.35, 0.57], t + i * 0.31, {
+        drift: 0.35 * Math.sin(t * 0.91 + i),
+        sag: 0,
+        ripple: 0.19,
+      }),
+    );
+  }
+  drift(0);
   batch(crowd);
   for (const bank of [...crowd.children])
     if (!bank.children.length && bank instanceof T.Group)
@@ -294,6 +314,7 @@ export function reef(
     foam,
     beams,
     update(t: number, done: boolean) {
+      if (crowd.visible) drift(t);
       result.visible = done;
       start.visible = !done;
       beams.position.x = Math.sin(t * 0.35);

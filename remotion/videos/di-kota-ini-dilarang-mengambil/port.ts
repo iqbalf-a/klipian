@@ -195,6 +195,13 @@ export function port(
     drum(h, [0, 4.3, -1], 0.08, 2.5, cream);
     box(h, [0.66, 5.21, -1], [1.35, 0.63, 0.06], hue);
     ring(h, [0, 1.58, 1.32], 0.425, 0.121, "#f24c18");
+    function hitch(side: number) {
+      const fitting = group(g, [0, 1.01, side * 4.12]);
+      box(fitting, [0, 0, -side * 0.13], [0.42, 0.32, 0.12], "#304561", 0.05);
+      ring(fitting, v(), 0.136, 0.042, cream).rotation.y = pi / 2;
+      return fitting;
+    }
+    const bow = hitch(1), stern = hitch(-1);
     batch(h);
     const wake = group(g);
     for (let j = 0; j < 23; j++)
@@ -206,7 +213,7 @@ export function port(
           j % 2 ? "#c9ffff" : "#74dedf",
         );
     batch(wake);
-    return { g, wake };
+    return { g, wake, bow, stern };
   }
   const boats = Array.from({ length: 8 }, (_, i) => trawler(i));
   return {

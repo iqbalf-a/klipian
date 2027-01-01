@@ -17,7 +17,7 @@ import {
   hat,
   type Buf,
 } from "../../src/blocky/synth.ts";
-import { W, cuts } from "./cast.ts";
+import { W } from "./cast.ts";
 export function sfx(_story: StoryT): SfxEvent[] {
   return [];
 }
@@ -129,14 +129,21 @@ export function own(_story: StoryT, seconds: number): [Buf, Buf] {
       0.055,
       0.49 * Math.sin(j),
     );
-  for (const [i] of cuts)
-    if (i > 0 && i !== 267)
-      add(
-        surf(i + 21, 0.19, i % 2 ? 1480 : 2400, 0.113),
-        W[i] - 0.12,
-        0.082,
-        Math.sin(i) * 0.48,
-      );
+  // Preserve the original water accents even when the lens continues across cues.
+  for (const i of [
+    5, 10, 14, 17, 19, 24, 29, 33, 37, 40, 44, 48, 51, 55, 58, 61, 64, 66, 69,
+    72, 78, 83, 86, 90, 94, 96, 99, 101, 104, 106, 109, 112, 115, 117, 118, 122,
+    127, 130, 134, 137, 140, 144, 150, 155, 158, 163, 168, 173, 176, 178, 179,
+    181, 184, 186, 190, 194, 197, 201, 204, 209, 212, 217, 218, 223, 228, 232,
+    238, 243, 245, 249, 252, 254, 256, 260, 264, 266, 270, 272, 274, 277, 280,
+    284, 286, 289, 291, 294, 299, 302, 305, 311, 316, 318, 321,
+  ])
+    add(
+      surf(i + 21, 0.19, i % 2 ? 1480 : 2400, 0.113),
+      W[i] - 0.12,
+      0.082,
+      Math.sin(i) * 0.48,
+    );
   for (const i of [
     7, 14, 33, 40, 99, 103, 104, 113, 131, 143, 178, 181, 186, 194, 203, 215,
     265, 300, 316, 317, 322,

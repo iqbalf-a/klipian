@@ -1,4 +1,5 @@
 import * as T from "three";
+import { cord } from "./rigging.ts";
 import { pi, v, type Kit } from "./forms.ts";
 import { swimmer } from "./reef.ts";
 export function gear(root: T.Group, f: Kit) {
@@ -93,12 +94,43 @@ export function gear(root: T.Group, f: Kit) {
     drum(pole, [0.117 + k * 0.085, 0.22, 0], 0.166, 0.021, red).rotation.z =
       pi / 2;
   }
-  bar(pole, [0.215, 0.22, 0], [0.256, 0.33, 0.064], 0.025, navy);
-  bar(pole, [0.256, 0.33, 0.064], [0.334, 0.33, 0.064], 0.039, navy);
-  for (let i = 0; i < 5; i++)
-    ring(pole, [0, 0.985 + i * 0.59, 0.048], 0.06, 0.014, navy).rotation.y =
-      pi / 2;
-  const line = bar(root, v(), v(1), 0.014, "#fff2c7");
+  const crank = group(pole, [0.215, 0.22, 0]);
+  bar(crank, v(), [0.041, 0.11, 0.064], 0.025, navy);
+  bar(crank, [0.041, 0.11, 0.064], [0.119, 0.11, 0.064], 0.039, navy);
+  const winding = color("#ffdf8c", 0.17, 0.13);
+  for (let n = 0; n < 10; n++) {
+    ring(
+      pole,
+      [0.051 + n * 0.0145, 0.22, 0],
+      0.143,
+      0.008,
+      winding,
+    ).rotation.y = pi / 2;
+  }
+  // Feed the reel through guides normal to the shaft and use the final eye as the anchor.
+  const tip = v(0, 3.345, 0.105);
+  for (let i = 0; i < 5; i++) {
+    ring(
+      pole,
+      [0, tip[1] - (4 - i) * 0.59, tip[2]],
+      0.069,
+      0.016,
+      navy,
+    ).rotation.x = pi / 2;
+  }
+  const thread = color("#fff3be", 0, 0.21);
+  const feed = cord(0.011, 18);
+  mesh(pole, feed.shape, thread, v(), false);
+  function spool(t: number, payout: number) {
+    crank.rotation.x = -payout * 3.6 * pi;
+    const give = Math.sin(pi * payout);
+    feed.bend([0.117, 0.235, 0.148], [0, 0.985, tip[2]], t, {
+      sag: 0.019 + 0.061 * give,
+      drift: 0.028 + 0.081 * give,
+      ripple: 0.008 + 0.026 * give,
+    });
+  }
+  bar(pole, [0, 0.985, tip[2]], tip, 0.011, thread);
   const fish = swimmer(f, root, "#ea7935", "#922635");
   fish.g.scale.setScalar(0.111);
   const net = group(root),
@@ -165,7 +197,8 @@ export function gear(root: T.Group, f: Kit) {
     pots,
     milk,
     pole,
-    line,
+    tip,
+    spool,
     fish,
     net,
     handle,
