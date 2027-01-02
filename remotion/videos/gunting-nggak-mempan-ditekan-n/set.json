@@ -1,0 +1,12 @@
+{
+  "kind": "alas-potong",
+  "name": "Alas potong dan papan alat",
+  "fits": "Satu gunting dilihat dari tiga sisi: rebah di alas potong, berdiri di tepinya, lalu dari ujung bilah.",
+  "recipe": "Alas potong gelap dengan garis ukur, penggaris dan batu asah. Papan alat berlubang untuk tampak tepi. Penampang dua bilah untuk tampak depan.",
+  "places": [
+    "Baja sikat di balik pembuka",
+    "Alas potong dengan batu asah",
+    "Papan alat berlubang",
+    "Ujung bilah dari depan"
+  ]
+}

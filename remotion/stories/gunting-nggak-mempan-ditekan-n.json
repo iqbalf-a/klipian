@@ -6,19 +6,45 @@
     "Gunting Tumpul atau Cuma Renggang? Cek Celah Ini Dulu",
     "Kenapa Gunting Biasa Susah Dipakai Tangan Kiri?"
   ],
-  "look": "2d",
-  "duration": 61.7,
-  "captions": true,
-  "thumb": "Nggak diasah, *motong lagi?*",
-  "music": {
-    "track": "bed-lofi"
-  },
+  "duration": 48.268,
   "beats": [
     {
       "id": "hook",
       "kind": "hook",
-      "dur": 3,
+      "dur": 2.667,
       "narration": "Gunting nggak mempan, kertasnya malah kejepit?",
+      "words": [
+        {
+          "w": "Gunting",
+          "a": 0,
+          "b": 0.25
+        },
+        {
+          "w": "nggak",
+          "a": 0.25,
+          "b": 0.41
+        },
+        {
+          "w": "mempan,",
+          "a": 0.41,
+          "b": 0.99
+        },
+        {
+          "w": "kertasnya",
+          "a": 1.18,
+          "b": 1.56
+        },
+        {
+          "w": "malah",
+          "a": 1.56,
+          "b": 1.75
+        },
+        {
+          "w": "kejepit?",
+          "a": 1.75,
+          "b": 2.15
+        }
+      ],
       "text": "Nggak diasah, motong lagi?",
       "scene": {
         "bg": "brand",
@@ -35,8 +61,50 @@
     {
       "id": "duga",
       "kind": "normal",
-      "dur": 4,
+      "dur": 3.333,
       "narration": "Kamu kira guntingnya tumpul. Eits, jangan diasah dulu.",
+      "words": [
+        {
+          "w": "Kamu",
+          "a": 0.023,
+          "b": 0.283
+        },
+        {
+          "w": "kira",
+          "a": 0.283,
+          "b": 0.453
+        },
+        {
+          "w": "guntingnya",
+          "a": 0.453,
+          "b": 0.783
+        },
+        {
+          "w": "tumpul.",
+          "a": 0.783,
+          "b": 1.323
+        },
+        {
+          "w": "Eits,",
+          "a": 1.543,
+          "b": 1.893
+        },
+        {
+          "w": "jangan",
+          "a": 2.043,
+          "b": 2.243
+        },
+        {
+          "w": "diasah",
+          "a": 2.243,
+          "b": 2.493
+        },
+        {
+          "w": "dulu.",
+          "a": 2.493,
+          "b": 2.823
+        }
+      ],
       "text": "Guntingnya tumpul?",
       "scene": {
         "bg": "room",
@@ -47,8 +115,90 @@
     {
       "id": "uji",
       "kind": "normal",
-      "dur": 8,
+      "dur": 6.367,
       "narration": "Coba lagi pakai tangan kanan. Jempol dorong ke luar, jari lain tarik ke dalam. Tuh, kepotong!",
+      "words": [
+        {
+          "w": "Coba",
+          "a": 0.02,
+          "b": 0.23
+        },
+        {
+          "w": "lagi",
+          "a": 0.23,
+          "b": 0.4
+        },
+        {
+          "w": "pakai",
+          "a": 0.4,
+          "b": 0.55
+        },
+        {
+          "w": "tangan",
+          "a": 0.55,
+          "b": 0.78
+        },
+        {
+          "w": "kanan.",
+          "a": 0.78,
+          "b": 1.15
+        },
+        {
+          "w": "Jempol",
+          "a": 1.52,
+          "b": 1.87
+        },
+        {
+          "w": "dorong",
+          "a": 1.87,
+          "b": 2.08
+        },
+        {
+          "w": "ke",
+          "a": 2.08,
+          "b": 2.17
+        },
+        {
+          "w": "luar,",
+          "a": 2.17,
+          "b": 2.73
+        },
+        {
+          "w": "jari",
+          "a": 2.89,
+          "b": 3.08
+        },
+        {
+          "w": "lain",
+          "a": 3.08,
+          "b": 3.29
+        },
+        {
+          "w": "tarik",
+          "a": 3.29,
+          "b": 3.56
+        },
+        {
+          "w": "ke",
+          "a": 3.56,
+          "b": 3.62
+        },
+        {
+          "w": "dalam.",
+          "a": 3.62,
+          "b": 4.01
+        },
+        {
+          "w": "Tuh,",
+          "a": 4.74,
+          "b": 4.95
+        },
+        {
+          "w": "kepotong!",
+          "a": 5.27,
+          "b": 5.81
+        }
+      ],
       "text": "Jempol dorong, jari tarik",
       "scene": {
         "bg": "room",
@@ -59,8 +209,45 @@
     {
       "id": "tanya",
       "kind": "normal",
-      "dur": 3.5,
+      "dur": 2.267,
       "narration": "Padahal nggak ada yang diasah. Kok bisa?",
+      "words": [
+        {
+          "w": "Padahal",
+          "a": 0.013,
+          "b": 0.273
+        },
+        {
+          "w": "nggak",
+          "a": 0.273,
+          "b": 0.433
+        },
+        {
+          "w": "ada",
+          "a": 0.433,
+          "b": 0.523
+        },
+        {
+          "w": "yang",
+          "a": 0.523,
+          "b": 0.663
+        },
+        {
+          "w": "diasah.",
+          "a": 0.663,
+          "b": 0.933
+        },
+        {
+          "w": "Kok",
+          "a": 1.163,
+          "b": 1.303
+        },
+        {
+          "w": "bisa?",
+          "a": 1.303,
+          "b": 1.563
+        }
+      ],
       "text": "Guntingnya masih sama",
       "scene": {
         "bg": "room",
@@ -71,8 +258,95 @@
     {
       "id": "celah",
       "kind": "normal",
-      "dur": 8.5,
+      "dur": 6.533,
       "narration": "Lihat ujung guntingnya dari depan. Di antara dua bilahnya ada celah. Kertasnya nekuk, lalu nyelip di situ.",
+      "words": [
+        {
+          "w": "Lihat",
+          "a": 0.007,
+          "b": 0.217
+        },
+        {
+          "w": "ujung",
+          "a": 0.217,
+          "b": 0.437
+        },
+        {
+          "w": "guntingnya",
+          "a": 0.437,
+          "b": 0.717
+        },
+        {
+          "w": "dari",
+          "a": 0.717,
+          "b": 0.887
+        },
+        {
+          "w": "depan.",
+          "a": 0.887,
+          "b": 1.207
+        },
+        {
+          "w": "Di",
+          "a": 1.587,
+          "b": 1.717
+        },
+        {
+          "w": "antara",
+          "a": 1.717,
+          "b": 1.987
+        },
+        {
+          "w": "dua",
+          "a": 1.987,
+          "b": 2.197
+        },
+        {
+          "w": "bilahnya",
+          "a": 2.197,
+          "b": 2.857
+        },
+        {
+          "w": "ada",
+          "a": 2.957,
+          "b": 3.107
+        },
+        {
+          "w": "celah.",
+          "a": 3.107,
+          "b": 3.487
+        },
+        {
+          "w": "Kertasnya",
+          "a": 3.997,
+          "b": 4.467
+        },
+        {
+          "w": "nekuk,",
+          "a": 4.467,
+          "b": 5.157
+        },
+        {
+          "w": "lalu",
+          "a": 5.157,
+          "b": 5.387
+        },
+        {
+          "w": "nyelip",
+          "a": 5.387,
+          "b": 5.747
+        },
+        {
+          "w": "di",
+          "a": 5.747,
+          "b": 5.827
+        },
+        {
+          "w": "situ.",
+          "a": 5.827,
+          "b": 6.187
+        }
+      ],
       "text": "Ada celah di sini",
       "scene": {
         "bg": "room",
@@ -83,8 +357,65 @@
     {
       "id": "geser",
       "kind": "normal",
-      "dur": 5.5,
+      "dur": 4.2,
       "narration": "Gunting itu memotong waktu kedua mata tajamnya saling bergeser dan bersentuhan.",
+      "words": [
+        {
+          "w": "Gunting",
+          "a": 0.023,
+          "b": 0.293
+        },
+        {
+          "w": "itu",
+          "a": 0.293,
+          "b": 0.433
+        },
+        {
+          "w": "memotong",
+          "a": 0.433,
+          "b": 0.843
+        },
+        {
+          "w": "waktu",
+          "a": 0.843,
+          "b": 1.133
+        },
+        {
+          "w": "kedua",
+          "a": 1.133,
+          "b": 1.383
+        },
+        {
+          "w": "mata",
+          "a": 1.383,
+          "b": 1.613
+        },
+        {
+          "w": "tajamnya",
+          "a": 1.613,
+          "b": 2.033
+        },
+        {
+          "w": "saling",
+          "a": 2.033,
+          "b": 2.293
+        },
+        {
+          "w": "bergeser",
+          "a": 2.293,
+          "b": 2.813
+        },
+        {
+          "w": "dan",
+          "a": 2.813,
+          "b": 2.983
+        },
+        {
+          "w": "bersentuhan.",
+          "a": 2.983,
+          "b": 3.683
+        }
+      ],
       "text": "Harus saling bersentuhan",
       "scene": {
         "bg": "room",
@@ -95,8 +426,95 @@
     {
       "id": "rapat",
       "kind": "result",
-      "dur": 8.5,
+      "dur": 6.767,
       "narration": "Waktu jempol mendorong dan jari menarik, kedua bilah tadi jadi saling menekan. Celahnya hilang, kertasnya langsung putus.",
+      "words": [
+        {
+          "w": "Waktu",
+          "a": 0.003,
+          "b": 0.263
+        },
+        {
+          "w": "jempol",
+          "a": 0.263,
+          "b": 0.533
+        },
+        {
+          "w": "mendorong",
+          "a": 0.533,
+          "b": 0.933
+        },
+        {
+          "w": "dan",
+          "a": 0.933,
+          "b": 1.083
+        },
+        {
+          "w": "jari",
+          "a": 1.083,
+          "b": 1.253
+        },
+        {
+          "w": "menarik,",
+          "a": 1.253,
+          "b": 1.843
+        },
+        {
+          "w": "kedua",
+          "a": 1.843,
+          "b": 2.073
+        },
+        {
+          "w": "bilah",
+          "a": 2.073,
+          "b": 2.303
+        },
+        {
+          "w": "tadi",
+          "a": 2.303,
+          "b": 2.693
+        },
+        {
+          "w": "jadi",
+          "a": 2.693,
+          "b": 2.883
+        },
+        {
+          "w": "saling",
+          "a": 2.883,
+          "b": 3.093
+        },
+        {
+          "w": "menekan.",
+          "a": 3.093,
+          "b": 3.613
+        },
+        {
+          "w": "Celahnya",
+          "a": 3.943,
+          "b": 4.253
+        },
+        {
+          "w": "hilang,",
+          "a": 4.253,
+          "b": 4.753
+        },
+        {
+          "w": "kertasnya",
+          "a": 4.753,
+          "b": 5.343
+        },
+        {
+          "w": "langsung",
+          "a": 5.343,
+          "b": 5.873
+        },
+        {
+          "w": "putus.",
+          "a": 5.873,
+          "b": 6.323
+        }
+      ],
       "text": "Celahnya hilang",
       "scene": {
         "bg": "room",
@@ -107,8 +525,100 @@
     {
       "id": "kiri",
       "kind": "normal",
-      "dur": 8.5,
+      "dur": 6.9,
       "narration": "Di tangan kiri, arah dorongannya kebalik. Bilahnya malah makin renggang. Makanya gunting biasa sering bandel buat orang kidal.",
+      "words": [
+        {
+          "w": "Di",
+          "a": 0.027,
+          "b": 0.137
+        },
+        {
+          "w": "tangan",
+          "a": 0.137,
+          "b": 0.457
+        },
+        {
+          "w": "kiri,",
+          "a": 0.457,
+          "b": 0.827
+        },
+        {
+          "w": "arah",
+          "a": 0.827,
+          "b": 1.027
+        },
+        {
+          "w": "dorongannya",
+          "a": 1.027,
+          "b": 1.377
+        },
+        {
+          "w": "kebalik.",
+          "a": 1.377,
+          "b": 1.807
+        },
+        {
+          "w": "Bilahnya",
+          "a": 2.057,
+          "b": 2.457
+        },
+        {
+          "w": "malah",
+          "a": 2.457,
+          "b": 2.617
+        },
+        {
+          "w": "makin",
+          "a": 2.617,
+          "b": 2.847
+        },
+        {
+          "w": "renggang.",
+          "a": 2.847,
+          "b": 3.367
+        },
+        {
+          "w": "Makanya",
+          "a": 3.727,
+          "b": 4.387
+        },
+        {
+          "w": "gunting",
+          "a": 4.387,
+          "b": 4.697
+        },
+        {
+          "w": "biasa",
+          "a": 4.697,
+          "b": 4.947
+        },
+        {
+          "w": "sering",
+          "a": 4.947,
+          "b": 5.197
+        },
+        {
+          "w": "bandel",
+          "a": 5.197,
+          "b": 5.547
+        },
+        {
+          "w": "buat",
+          "a": 5.547,
+          "b": 5.717
+        },
+        {
+          "w": "orang",
+          "a": 5.717,
+          "b": 5.887
+        },
+        {
+          "w": "kidal.",
+          "a": 5.887,
+          "b": 6.427
+        }
+      ],
       "text": "Di tangan kiri, kebalik",
       "scene": {
         "bg": "room",
@@ -119,8 +629,80 @@
     {
       "id": "baut",
       "kind": "tips",
-      "dur": 7,
+      "dur": 5.367,
       "narration": "Mau beres tanpa ditekan? Kencangkan baut tengahnya sedikit, lalu coba lagi. Jangan sampai seret.",
+      "words": [
+        {
+          "w": "Mau",
+          "a": 0.027,
+          "b": 0.207
+        },
+        {
+          "w": "beres",
+          "a": 0.207,
+          "b": 0.397
+        },
+        {
+          "w": "tanpa",
+          "a": 0.397,
+          "b": 0.627
+        },
+        {
+          "w": "ditekan?",
+          "a": 0.627,
+          "b": 1.117
+        },
+        {
+          "w": "Kencangkan",
+          "a": 1.407,
+          "b": 1.927
+        },
+        {
+          "w": "baut",
+          "a": 1.927,
+          "b": 2.107
+        },
+        {
+          "w": "tengahnya",
+          "a": 2.107,
+          "b": 2.477
+        },
+        {
+          "w": "sedikit,",
+          "a": 2.477,
+          "b": 3.187
+        },
+        {
+          "w": "lalu",
+          "a": 3.187,
+          "b": 3.457
+        },
+        {
+          "w": "coba",
+          "a": 3.457,
+          "b": 3.627
+        },
+        {
+          "w": "lagi.",
+          "a": 3.627,
+          "b": 3.867
+        },
+        {
+          "w": "Jangan",
+          "a": 4.187,
+          "b": 4.377
+        },
+        {
+          "w": "sampai",
+          "a": 4.377,
+          "b": 4.537
+        },
+        {
+          "w": "seret.",
+          "a": 4.537,
+          "b": 4.787
+        }
+      ],
       "text": "Kencangkan baut tengahnya",
       "scene": {
         "bg": "room",
@@ -131,8 +713,55 @@
     {
       "id": "tumpul",
       "kind": "tips",
-      "dur": 4.5,
+      "dur": 3.167,
       "narration": "Sudah rapat tapi masih kejepit? Nah, itu baru tumpul.",
+      "words": [
+        {
+          "w": "Sudah",
+          "a": 0.03,
+          "b": 0.32
+        },
+        {
+          "w": "rapat",
+          "a": 0.32,
+          "b": 0.64
+        },
+        {
+          "w": "tapi",
+          "a": 0.64,
+          "b": 0.8
+        },
+        {
+          "w": "masih",
+          "a": 0.8,
+          "b": 1.03
+        },
+        {
+          "w": "kejepit?",
+          "a": 1.03,
+          "b": 1.46
+        },
+        {
+          "w": "Nah,",
+          "a": 1.6,
+          "b": 1.98
+        },
+        {
+          "w": "itu",
+          "a": 1.98,
+          "b": 2.34
+        },
+        {
+          "w": "baru",
+          "a": 2.34,
+          "b": 2.64
+        },
+        {
+          "w": "tumpul.",
+          "a": 2.64,
+          "b": 3.16
+        }
+      ],
       "text": "Ini baru tumpul",
       "scene": {
         "bg": "room",
@@ -219,11 +848,17 @@
       "#Shorts"
     ]
   },
+  "thumb": "Nggak diasah, *motong lagi?*",
   "needs": [
     "Intip Yuk 2D tanpa tokoh. Detik nol: gunting rumah bergagang plastik menutup, tetapi kertas menekuk dan terselip di antara bilahnya. Gambar bilah atas dan bawah, sisi miring mata potong, goresan gerinda, punggung bilah, baut poros beralur, ring, pangkal logam, gagang berlapis karet, cincin jempol dan cincin jari. Cetak INTIP kecil di logam dekat poros dan jaga menempel saat gunting berputar.",
     "Uji: gunting, kertas dan tangan kanan yang sama. Tangan utuh sesuai B56, jempol di cincin atas dan jari di cincin bawah. Panah jempol menjauhi telapak, panah jari ke arah telapak. Garis potong baru muncul saat narator berkata kepotong. Bilah atas ada di sisi kanan, periksa dari arah pegangan.",
     "Tampak depan dari ujung gunting: dua penampang bilah dengan sisi miring, celah di antaranya dan tepi kertas yang turun lalu menekuk ke celah. Pada beat rapat, kamera dan kertas sama, celah menutup lebih dulu, baru serat kertas putus. Celah dibuat lebih lebar daripada aslinya supaya terlihat.",
     "Tangan kiri: gunting yang sama, arah kedua panah terbalik dan celah melebar. Jangan membalik gambar gunting karena susunan bilahnya ikut berubah.",
     "Baut: obeng memutar baut poros sedikit searah jarum jam, celah menyempit, lalu gunting dicoba lagi. Bedakan dengan mata tumpul: bilah sudah rapat tetapi tepinya membulat dan kertas tetap terjepit. Tutup dengan gerak pembuka untuk loop tanpa ucapan."
-  ]
+  ],
+  "look": "2d",
+  "captions": true,
+  "music": {
+    "track": "bed-lofi"
+  }
 }
