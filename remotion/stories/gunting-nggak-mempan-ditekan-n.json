@@ -1,0 +1,229 @@
+{
+  "bible": 1,
+  "question": "Gunting Nggak Mempan, Ditekan Nyamping Kok Bisa Motong Lagi?",
+  "titles": [
+    "Gunting Nggak Mempan, Ditekan Nyamping Kok Bisa Motong Lagi?",
+    "Gunting Tumpul atau Cuma Renggang? Cek Celah Ini Dulu",
+    "Kenapa Gunting Biasa Susah Dipakai Tangan Kiri?"
+  ],
+  "look": "2d",
+  "duration": 61.7,
+  "captions": true,
+  "thumb": "Nggak diasah, *motong lagi?*",
+  "music": {
+    "track": "bed-lofi"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "dur": 3,
+      "narration": "Gunting nggak mempan, kertasnya malah kejepit?",
+      "text": "Nggak diasah, motong lagi?",
+      "scene": {
+        "bg": "brand",
+        "items": [
+          {
+            "type": "banner",
+            "text": "Nggak diasah, motong lagi?",
+            "fs": 76
+          }
+        ]
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "duga",
+      "kind": "normal",
+      "dur": 4,
+      "narration": "Kamu kira guntingnya tumpul. Eits, jangan diasah dulu.",
+      "text": "Guntingnya tumpul?",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "uji",
+      "kind": "normal",
+      "dur": 8,
+      "narration": "Coba lagi pakai tangan kanan. Jempol dorong ke luar, jari lain tarik ke dalam. Tuh, kepotong!",
+      "text": "Jempol dorong, jari tarik",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tanya",
+      "kind": "normal",
+      "dur": 3.5,
+      "narration": "Padahal nggak ada yang diasah. Kok bisa?",
+      "text": "Guntingnya masih sama",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "celah",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Lihat ujung guntingnya dari depan. Di antara dua bilahnya ada celah. Kertasnya nekuk, lalu nyelip di situ.",
+      "text": "Ada celah di sini",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "geser",
+      "kind": "normal",
+      "dur": 5.5,
+      "narration": "Gunting itu memotong waktu kedua mata tajamnya saling bergeser dan bersentuhan.",
+      "text": "Harus saling bersentuhan",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "rapat",
+      "kind": "result",
+      "dur": 8.5,
+      "narration": "Waktu jempol mendorong dan jari menarik, kedua bilah tadi jadi saling menekan. Celahnya hilang, kertasnya langsung putus.",
+      "text": "Celahnya hilang",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "kiri",
+      "kind": "normal",
+      "dur": 8.5,
+      "narration": "Di tangan kiri, arah dorongannya kebalik. Bilahnya malah makin renggang. Makanya gunting biasa sering bandel buat orang kidal.",
+      "text": "Di tangan kiri, kebalik",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "baut",
+      "kind": "tips",
+      "dur": 7,
+      "narration": "Mau beres tanpa ditekan? Kencangkan baut tengahnya sedikit, lalu coba lagi. Jangan sampai seret.",
+      "text": "Kencangkan baut tengahnya",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "tumpul",
+      "kind": "tips",
+      "dur": 4.5,
+      "narration": "Sudah rapat tapi masih kejepit? Nah, itu baru tumpul.",
+      "text": "Ini baru tumpul",
+      "scene": {
+        "bg": "room",
+        "items": []
+      },
+      "sfx": "none"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "dur": 0.7,
+      "narration": "",
+      "text": "",
+      "scene": {
+        "bg": "brand",
+        "items": []
+      },
+      "sfx": "none"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Gunting bisa menjepit bahan, bukan memotongnya, kalau sambungannya longgar: jarak antara sisi dalam kedua bilah terlalu besar sehingga mata potongnya tidak saling menyentuh. Mata yang tumpul memberi gejala yang sama, jadi keduanya perlu dibedakan.",
+      "beats": [
+        "hook",
+        "duga",
+        "celah",
+        "tumpul"
+      ],
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10762704/"
+      ]
+    },
+    {
+      "text": "Gunting memotong saat kedua mata tajamnya bergeser rapat melewati satu sama lain.",
+      "beats": [
+        "geser",
+        "rapat"
+      ],
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10762704/",
+        "https://en.wikipedia.org/wiki/Scissors"
+      ]
+    },
+    {
+      "text": "Saat gunting ditutup, jempol dan jari juga bergerak menyamping. Gerak itu diteruskan lewat poros dan merapatkan bilah gunting tangan kanan yang dipegang tangan kanan. Di tangan kiri, gaya yang sama cenderung merenggangkan bilahnya.",
+      "beats": [
+        "uji",
+        "tanya",
+        "rapat",
+        "kiri"
+      ],
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2048636/"
+      ]
+    },
+    {
+      "text": "Pada gunting tangan kanan, bilah atas berada di sisi kanan atau luar. Dari susunan itu, jempol yang mendorong menjauhi telapak dan jari yang menarik ke arah telapak membuat bagian depan kedua bilah saling mendekat. Arah ini diturunkan dari susunan bilah dan poros.",
+      "beats": [
+        "uji",
+        "rapat"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Scissors",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2048636/"
+      ]
+    },
+    {
+      "text": "Sambungan yang memakai sekrup bisa dikencangkan kalau longgar. Coba guntingnya setiap kali disetel supaya sambungan tidak terlalu kencang.",
+      "beats": [
+        "baut"
+      ],
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10762704/"
+      ]
+    }
+  ],
+  "post": {
+    "description": "Kertas kejepit di antara bilah gunting belum tentu tanda guntingnya tumpul. Kalau sambungannya longgar, ada celah tempat kertas bisa menekuk. Cara di video ini berlaku untuk gunting biasa yang dipegang tangan kanan. Kalau guntingmu memakai baut, kencangkan sedikit demi sedikit dan coba lagi. Jauhkan jari dari bilahnya.\n\nGunting di rumahmu pernah begini juga?",
+    "hashtags": [
+      "#Gunting",
+      "#Sains",
+      "#IntipYuk",
+      "#Shorts"
+    ]
+  },
+  "needs": [
+    "Intip Yuk 2D tanpa tokoh. Detik nol: gunting rumah bergagang plastik menutup, tetapi kertas menekuk dan terselip di antara bilahnya. Gambar bilah atas dan bawah, sisi miring mata potong, goresan gerinda, punggung bilah, baut poros beralur, ring, pangkal logam, gagang berlapis karet, cincin jempol dan cincin jari. Cetak INTIP kecil di logam dekat poros dan jaga menempel saat gunting berputar.",
+    "Uji: gunting, kertas dan tangan kanan yang sama. Tangan utuh sesuai B56, jempol di cincin atas dan jari di cincin bawah. Panah jempol menjauhi telapak, panah jari ke arah telapak. Garis potong baru muncul saat narator berkata kepotong. Bilah atas ada di sisi kanan, periksa dari arah pegangan.",
+    "Tampak depan dari ujung gunting: dua penampang bilah dengan sisi miring, celah di antaranya dan tepi kertas yang turun lalu menekuk ke celah. Pada beat rapat, kamera dan kertas sama, celah menutup lebih dulu, baru serat kertas putus. Celah dibuat lebih lebar daripada aslinya supaya terlihat.",
+    "Tangan kiri: gunting yang sama, arah kedua panah terbalik dan celah melebar. Jangan membalik gambar gunting karena susunan bilahnya ikut berubah.",
+    "Baut: obeng memutar baut poros sedikit searah jarum jam, celah menyempit, lalu gunting dicoba lagi. Bedakan dengan mata tumpul: bilah sudah rapat tetapi tepinya membulat dan kertas tetap terjepit. Tutup dengan gerak pembuka untuk loop tanpa ucapan."
+  ]
+}
